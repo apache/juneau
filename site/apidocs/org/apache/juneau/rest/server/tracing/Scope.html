@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="NoOpTracerHook.NoOpScope.html" title="class in org.apache.juneau.rest.server.tracing">NoOpTracerHook.NoOpScope</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-36">Scope</a></span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-34">Scope</a></span><span class="extends-implements">
 extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></span></div>
 <div class="block">Handle to one in-flight <a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing"><code>TracerHook</code></a>-managed span.
 
@@ -98,10 +98,6 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
  <code>io.opentelemetry.api.trace.Span</code> plus its <code>io.opentelemetry.context.Scope</code>: setters
  translate to span attribute / status writes; <code>close()</code> ends the span and closes the OTel
  scope.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -154,7 +150,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="setStatusCode(int)">
 <h3>setStatusCode</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-51">setStatusCode</a></span><wbr><span class="parameters">(int&nbsp;statusCode)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-49">setStatusCode</a></span><wbr><span class="parameters">(int&nbsp;statusCode)</span></div>
 <div class="block">Records the HTTP response status code on the span.
 
  <p>
@@ -173,7 +169,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="setError(java.lang.Throwable)">
 <h3>setError</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-64">setError</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;error)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-62">setError</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;error)</span></div>
 <div class="block">Records the exception (if any) the <code>@RestOp</code> handler threw on the span.
 
  <p>
@@ -190,7 +186,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="close()">
 <h3>close</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-76">close</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-74">close</a></span>()</div>
 <div class="block">Closes the span.
 
  <p>
@@ -208,7 +204,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="recordRpcError(int,java.lang.String)">
 <h3>recordRpcError</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-99">recordRpcError</a></span><wbr><span class="parameters">(int&nbsp;code,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/Scope.html#line-97">recordRpcError</a></span><wbr><span class="parameters">(int&nbsp;code,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
 <div class="block">Records a JSON-RPC-level error outcome on this span.
 

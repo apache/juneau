@@ -4730,7 +4730,7 @@
 <span class="source-line-no">4717</span><span id="line-4717">      if (x instanceof Short || x instanceof Byte)</span>
 <span class="source-line-no">4718</span><span id="line-4718">         return maximum == null || x.shortValue() &lt; maximum.shortValue() || (x.intValue() == maximum.shortValue() &amp;&amp; (! exclusiveMaximum));</span>
 <span class="source-line-no">4719</span><span id="line-4719">      if (x instanceof Long || x instanceof AtomicLong || x instanceof BigInteger)</span>
-<span class="source-line-no">4720</span><span id="line-4720">         return maximum == null || x.longValue() &lt; maximum.longValue() || (x.intValue() == maximum.longValue() &amp;&amp; (! exclusiveMaximum));</span>
+<span class="source-line-no">4720</span><span id="line-4720">         return maximum == null || x.longValue() &lt; maximum.longValue() || (x.longValue() == maximum.longValue() &amp;&amp; (! exclusiveMaximum));</span>
 <span class="source-line-no">4721</span><span id="line-4721">      if (x instanceof Float)</span>
 <span class="source-line-no">4722</span><span id="line-4722">         return maximum == null || x.floatValue() &lt; maximum.floatValue() || (x.floatValue() == maximum.floatValue() &amp;&amp; (! exclusiveMaximum));</span>
 <span class="source-line-no">4723</span><span id="line-4723">      if (x instanceof Double || x instanceof BigDecimal)</span>
@@ -4774,7 +4774,7 @@
 <span class="source-line-no">4761</span><span id="line-4761">      if (x instanceof Short || x instanceof Byte)</span>
 <span class="source-line-no">4762</span><span id="line-4762">         return minimum == null || x.shortValue() &gt; minimum.shortValue() || (x.intValue() == minimum.shortValue() &amp;&amp; (! exclusiveMinimum));</span>
 <span class="source-line-no">4763</span><span id="line-4763">      if (x instanceof Long || x instanceof AtomicLong || x instanceof BigInteger)</span>
-<span class="source-line-no">4764</span><span id="line-4764">         return minimum == null || x.longValue() &gt; minimum.longValue() || (x.intValue() == minimum.longValue() &amp;&amp; (! exclusiveMinimum));</span>
+<span class="source-line-no">4764</span><span id="line-4764">         return minimum == null || x.longValue() &gt; minimum.longValue() || (x.longValue() == minimum.longValue() &amp;&amp; (! exclusiveMinimum));</span>
 <span class="source-line-no">4765</span><span id="line-4765">      if (x instanceof Float)</span>
 <span class="source-line-no">4766</span><span id="line-4766">         return minimum == null || x.floatValue() &gt; minimum.floatValue() || (x.floatValue() == minimum.floatValue() &amp;&amp; (! exclusiveMinimum));</span>
 <span class="source-line-no">4767</span><span id="line-4767">      if (x instanceof Double || x instanceof BigDecimal)</span>

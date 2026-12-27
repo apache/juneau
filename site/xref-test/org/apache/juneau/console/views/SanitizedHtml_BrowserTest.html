@@ -38,7 +38,7 @@
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.condition.*;
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * Opt-in Chromium XSS canary for {@link FieldFormat#SANITIZED_HTML}.</em>
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * Opt-in Chromium script canary for {@link FieldFormat#SANITIZED_HTML}.</em>
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * {@link ViewsJs_RowDetail_Test}'s {@code b17*} battery already proves the copier's behavior against this</em>
@@ -119,10 +119,10 @@
 <a class="jxr_linenumber" name="L111" href="#L111">111</a> 	}
 <a class="jxr_linenumber" name="L112" href="#L112">112</a> 
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 	@Test <strong class="jxr_keyword">void</strong> a02_scriptAndOnerrorPayload_doNotExecute_realParser() {
-<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertEquals(Boolean.FALSE, report.get(<span class="jxr_string">"xssFired"</span>), () -&gt; report.toString());
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertEquals(Boolean.FALSE, report.get(<span class="jxr_string">"scriptFired"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertEquals(Boolean.FALSE, report.get(<span class="jxr_string">"hasScript"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L116" href="#L116">116</a> 		assertEquals(Boolean.TRUE, report.get(<span class="jxr_string">"survivorBold"</span>),
-<a class="jxr_linenumber" name="L117" href="#L117">117</a> 			() -&gt; <span class="jxr_string">"a benign &lt;b&gt; beside the dropped hostile markup must survive: "</span> + report);
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 			() -&gt; <span class="jxr_string">"a benign &lt;b&gt; beside the dropped script-bearing markup must survive: "</span> + report);
 <a class="jxr_linenumber" name="L118" href="#L118">118</a> 	}
 <a class="jxr_linenumber" name="L119" href="#L119">119</a> 
 <a class="jxr_linenumber" name="L120" href="#L120">120</a> 	@Test <strong class="jxr_keyword">void</strong> a03_benignMarkup_rendersAsRealElements_notEscapedText() {

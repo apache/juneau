@@ -443,10 +443,28 @@
 <a class="jxr_linenumber" name="L435" href="#L435">435</a> 		assertEquals(Map.of(<span class="jxr_string">"count"</span>, 1, <span class="jxr_string">"first"</span>, <strong class="jxr_keyword">true</strong>, <span class="jxr_string">"active"</span>, <strong class="jxr_keyword">true</strong>, <span class="jxr_string">"buttons"</span>, List.of(<span class="jxr_string">"Show fewer"</span>)), r);
 <a class="jxr_linenumber" name="L436" href="#L436">436</a> 	}
 <a class="jxr_linenumber" name="L437" href="#L437">437</a> 
-<a class="jxr_linenumber" name="L438" href="#L438">438</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; rowOnly(Map&lt;?,?&gt; m) {
-<a class="jxr_linenumber" name="L439" href="#L439">439</a> 		<strong class="jxr_keyword">return</strong> row((String)m.get(<span class="jxr_string">"value"</span>), <strong class="jxr_keyword">null</strong>, (Boolean)m.get(<span class="jxr_string">"checked"</span>), (Boolean)m.get(<span class="jxr_string">"missing"</span>));
-<a class="jxr_linenumber" name="L440" href="#L440">440</a> 	}
-<a class="jxr_linenumber" name="L441" href="#L441">441</a> }
+<a class="jxr_linenumber" name="L438" href="#L438">438</a> 	@Test <strong class="jxr_keyword">void</strong> a27_layoutHook() {
+<a class="jxr_linenumber" name="L439" href="#L439">439</a> 		<strong class="jxr_keyword">var</strong> h = part(<span class="jxr_string">"layoutHook"</span>);
+<a class="jxr_linenumber" name="L440" href="#L440">440</a> 		assertEquals(false, h.get(<span class="jxr_string">"notEditable"</span>));
+<a class="jxr_linenumber" name="L441" href="#L441">441</a> 		assertEquals(0, ((Number)h.get(<span class="jxr_string">"notEditableWarnings"</span>)).intValue());
+<a class="jxr_linenumber" name="L442" href="#L442">442</a> 		assertEquals(false, h.get(<span class="jxr_string">"missingAsset"</span>));
+<a class="jxr_linenumber" name="L443" href="#L443">443</a> 		assertEquals(1, ((Number)h.get(<span class="jxr_string">"missingAssetWarnings"</span>)).intValue());
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> 		assertEquals(<span class="jxr_string">"[juneau-dashboard] E-JS-129: dashboard 'd' is editable but the layout script did not load; the layout stays as authored"</span>, h.get(<span class="jxr_string">"missingAssetText"</span>));
+<a class="jxr_linenumber" name="L445" href="#L445">445</a> 		assertEquals(false, h.get(<span class="jxr_string">"noLayoutObject"</span>));
+<a class="jxr_linenumber" name="L446" href="#L446">446</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, h.get(<span class="jxr_string">"attached"</span>));
+<a class="jxr_linenumber" name="L447" href="#L447">447</a> 		assertEquals(<span class="jxr_string">"dash,doc,parts,sanitize,store"</span>, h.get(<span class="jxr_string">"ctxKeys"</span>));
+<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		assertEquals(1, ((Number)h.get(<span class="jxr_string">"ctxDocPassed"</span>)).intValue());
+<a class="jxr_linenumber" name="L449" href="#L449">449</a> 		assertNull(h.get(<span class="jxr_string">"sanitizeRejects"</span>));
+<a class="jxr_linenumber" name="L450" href="#L450">450</a> 		assertNull(h.get(<span class="jxr_string">"sanitizeBanned"</span>));
+<a class="jxr_linenumber" name="L451" href="#L451">451</a> 		assertEquals(<span class="jxr_string">"{\&quot;a\&quot;:[1,{\&quot;b\&quot;:2}]}"</span>, h.get(<span class="jxr_string">"sanitizeOk"</span>));
+<a class="jxr_linenumber" name="L452" href="#L452">452</a> 		assertEquals(false, h.get(<span class="jxr_string">"throwing"</span>));
+<a class="jxr_linenumber" name="L453" href="#L453">453</a> 		assertEquals(<span class="jxr_string">"[juneau-dashboard] layout editing failed to attach: boom"</span>, h.get(<span class="jxr_string">"throwingError"</span>));
+<a class="jxr_linenumber" name="L454" href="#L454">454</a> 	}
+<a class="jxr_linenumber" name="L455" href="#L455">455</a> 
+<a class="jxr_linenumber" name="L456" href="#L456">456</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; rowOnly(Map&lt;?,?&gt; m) {
+<a class="jxr_linenumber" name="L457" href="#L457">457</a> 		<strong class="jxr_keyword">return</strong> row((String)m.get(<span class="jxr_string">"value"</span>), <strong class="jxr_keyword">null</strong>, (Boolean)m.get(<span class="jxr_string">"checked"</span>), (Boolean)m.get(<span class="jxr_string">"missing"</span>));
+<a class="jxr_linenumber" name="L458" href="#L458">458</a> 	}
+<a class="jxr_linenumber" name="L459" href="#L459">459</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

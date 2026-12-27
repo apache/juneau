@@ -77,9 +77,14 @@ loadScripts(document, 'script');</script>
 <div class="inheritance">org.apache.juneau.rest.server.docs.OpenApiMixin</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></code></dd>
+</dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-103">OpenApiMixin</a></span>
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-110">OpenApiMixin</a></span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
+implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></span></div>
 <div class="block">Mixin that publishes the OpenAPI 3.1 spec endpoints for a resource.
 
  <p>
@@ -146,11 +151,15 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="SwaggerUiMixin.html" title="class in org.apache.juneau.rest.server.docs"><code>SwaggerUiMixin</code></a>
    <li class='jc'><a href="RedocMixin.html" title="class in org.apache.juneau.rest.server.docs"><code>RedocMixin</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
- </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
+ </ul>
+
+ <h2 class='section'>Default-deny security posture:</h2>
+
+ <p>
+ This class implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>, so every request is refused with <code>403 Forbidden</code> until the
+ host enables management endpoints with <a href="../Rest.html#management()"><code>@Rest(management)</code></a> (<js>"AUTHENTICATED"</js>,
+ <js>"ROLES"</js> or <js>"DELEGATE"</js>).  The check runs in front of any <a href="../guard/RestGuardList.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuardList</code></a> the application
+ registers, and both must pass.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -215,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>OpenApiMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-112">OpenApiMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-119">OpenApiMixin</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -229,7 +238,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getOpenApi(org.apache.juneau.rest.server.RestRequest)">
 <h3>getOpenApi</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../bean/openapi3/OpenApi.html" title="class in org.apache.juneau.bean.openapi3">OpenApi</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-126">getOpenApi</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../bean/openapi3/OpenApi.html" title="class in org.apache.juneau.bean.openapi3">OpenApi</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-133">getOpenApi</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[GET /openapi] &mdash; emit the OpenAPI 3.1 document for this resource.
 
  <p>
@@ -249,7 +258,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getOpenApiJson(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>getOpenApiJson</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-161">getOpenApiJson</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-168">getOpenApiJson</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                     throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /openapi.json] &mdash; emit the OpenAPI 3.1 document as JSON, ignoring the <code>Accept</code> header.
@@ -270,7 +279,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getOpenApiYaml(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>getOpenApiYaml</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-184">getOpenApiYaml</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/OpenApiMixin.html#line-191">getOpenApiYaml</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                     throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /openapi.yaml] &mdash; emit the OpenAPI 3.1 document as YAML, ignoring the <code>Accept</code> header.

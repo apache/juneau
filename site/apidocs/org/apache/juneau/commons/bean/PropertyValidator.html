@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidator.html#line-43">PropertyValidator</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidator.html#line-42">PropertyValidator</a></span></div>
 <div class="block">Validates a bean-property value against a schema.
 
  <p>
@@ -102,8 +102,6 @@ loadScripts(document, 'script');</script>
  Implementations must be safe to invoke from multiple threads concurrently, since a single validator is shared by all
  marshalling sessions for a given <a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean"><code>BeanMeta</code></a>.</div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -148,7 +146,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validate(java.lang.Object)">
 <h3>validate</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidator.html#line-52">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidator.html#line-51">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span>
        throws <span class="exceptions"><a href="../httppart/SchemaValidationException.html" title="class in org.apache.juneau.commons.httppart">SchemaValidationException</a></span></div>
 <div class="block">Validates the given value against the schema this validator was built from.</div>
 <dl class="notes">

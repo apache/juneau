@@ -31,45 +31,53 @@
 <span class="source-line-no">018</span><span id="line-18"></span>
 <span class="source-line-no">019</span><span id="line-19">import org.apache.juneau.marshall.collections.*;</span>
 <span class="source-line-no">020</span><span id="line-20">import org.apache.juneau.rest.server.*;</span>
-<span class="source-line-no">021</span><span id="line-21">import org.apache.juneau.rest.server.servlet.*;</span>
-<span class="source-line-no">022</span><span id="line-22"></span>
-<span class="source-line-no">023</span><span id="line-23">/**</span>
-<span class="source-line-no">024</span><span id="line-24"> * Mixin flavor of the {@code /info} endpoint:  renders the running application's manifest</span>
-<span class="source-line-no">025</span><span id="line-25"> * (build/version/git metadata) resolved from the host bean store.</span>
-<span class="source-line-no">026</span><span id="line-26"> *</span>
-<span class="source-line-no">027</span><span id="line-27"> * &lt;p&gt;</span>
-<span class="source-line-no">028</span><span id="line-28"> * Composes into a host resource via {@link Rest#mixins() @Rest(mixins=InfoMixin.class)} and delegates to a</span>
-<span class="source-line-no">029</span><span id="line-29"> * shared {@link InfoManager} worker so the mixin and {@link InfoResource resource} flavors cannot drift.</span>
-<span class="source-line-no">030</span><span id="line-30"> * When no {@link org.apache.juneau.commons.runtime.ManifestFile ManifestFile} bean is present the endpoint</span>
-<span class="source-line-no">031</span><span id="line-31"> * degrades cleanly to an empty map.</span>
-<span class="source-line-no">032</span><span id="line-32"> *</span>
-<span class="source-line-no">033</span><span id="line-33"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">034</span><span id="line-34"> *    &lt;li class='jc'&gt;{@link InfoResource}</span>
-<span class="source-line-no">035</span><span id="line-35"> *    &lt;li class='jc'&gt;{@link InfoManager}</span>
-<span class="source-line-no">036</span><span id="line-36"> * &lt;/ul&gt;</span>
-<span class="source-line-no">037</span><span id="line-37"> *</span>
-<span class="source-line-no">038</span><span id="line-38"> * @since 10.0.0</span>
-<span class="source-line-no">039</span><span id="line-39"> */</span>
-<span class="source-line-no">040</span><span id="line-40">@Rest</span>
-<span class="source-line-no">041</span><span id="line-41">public class InfoMixin extends RestMixin {</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   private final InfoManager manager = new InfoManager();</span>
-<span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   /**</span>
-<span class="source-line-no">046</span><span id="line-46">    * [GET /info] - Application build/version/git metadata from the manifest.</span>
-<span class="source-line-no">047</span><span id="line-47">    *</span>
-<span class="source-line-no">048</span><span id="line-48">    * @param req The HTTP request.</span>
-<span class="source-line-no">049</span><span id="line-49">    * @return The manifest main attributes as a sorted map (empty when no manifest is registered).</span>
-<span class="source-line-no">050</span><span id="line-50">    */</span>
-<span class="source-line-no">051</span><span id="line-51">   @RestGet(</span>
-<span class="source-line-no">052</span><span id="line-52">      path="/info",</span>
-<span class="source-line-no">053</span><span id="line-53">      summary="Application info",</span>
-<span class="source-line-no">054</span><span id="line-54">      description="Renders the running application's manifest main attributes (build/version/git metadata)."</span>
-<span class="source-line-no">055</span><span id="line-55">   )</span>
-<span class="source-line-no">056</span><span id="line-56">   public JsonMap getInfo(RestRequest req) {</span>
-<span class="source-line-no">057</span><span id="line-57">      return manager.getInfo(manager.resolveManifest(req.getContext()));</span>
-<span class="source-line-no">058</span><span id="line-58">   }</span>
-<span class="source-line-no">059</span><span id="line-59">}</span>
+<span class="source-line-no">021</span><span id="line-21">import org.apache.juneau.rest.server.guard.*;</span>
+<span class="source-line-no">022</span><span id="line-22">import org.apache.juneau.rest.server.servlet.*;</span>
+<span class="source-line-no">023</span><span id="line-23"></span>
+<span class="source-line-no">024</span><span id="line-24">/**</span>
+<span class="source-line-no">025</span><span id="line-25"> * Mixin flavor of the {@code /info} endpoint:  renders the running application's manifest</span>
+<span class="source-line-no">026</span><span id="line-26"> * (build/version/git metadata) resolved from the host bean store.</span>
+<span class="source-line-no">027</span><span id="line-27"> *</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;p&gt;</span>
+<span class="source-line-no">029</span><span id="line-29"> * Composes into a host resource via {@link Rest#mixins() @Rest(mixins=InfoMixin.class)} and delegates to a</span>
+<span class="source-line-no">030</span><span id="line-30"> * shared {@link InfoManager} worker so the mixin and {@link InfoResource resource} flavors cannot drift.</span>
+<span class="source-line-no">031</span><span id="line-31"> * When no {@link org.apache.juneau.commons.runtime.ManifestFile ManifestFile} bean is present the endpoint</span>
+<span class="source-line-no">032</span><span id="line-32"> * degrades cleanly to an empty map.</span>
+<span class="source-line-no">033</span><span id="line-33"> *</span>
+<span class="source-line-no">034</span><span id="line-34"> * &lt;h2 class='section'&gt;Default-deny security posture:&lt;/h2&gt;</span>
+<span class="source-line-no">035</span><span id="line-35"> *</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;p&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is</span>
+<span class="source-line-no">038</span><span id="line-38"> * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to</span>
+<span class="source-line-no">039</span><span id="line-39"> * &lt;js&gt;"DENY"&lt;/js&gt;, &lt;js&gt;"AUTHENTICATED"&lt;/js&gt; or &lt;js&gt;"ROLES"&lt;/js&gt; to restrict it.  The management check runs in front of any</span>
+<span class="source-line-no">040</span><span id="line-40"> * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare</span>
+<span class="source-line-no">041</span><span id="line-41"> * {@code 403 Forbidden}.</span>
+<span class="source-line-no">042</span><span id="line-42"> *</span>
+<span class="source-line-no">043</span><span id="line-43"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">044</span><span id="line-44"> *    &lt;li class='jc'&gt;{@link InfoResource}</span>
+<span class="source-line-no">045</span><span id="line-45"> *    &lt;li class='jc'&gt;{@link InfoManager}</span>
+<span class="source-line-no">046</span><span id="line-46"> * &lt;/ul&gt;</span>
+<span class="source-line-no">047</span><span id="line-47"> */</span>
+<span class="source-line-no">048</span><span id="line-48">@Rest</span>
+<span class="source-line-no">049</span><span id="line-49">public class InfoMixin extends RestMixin implements ReadOnlyManagementEndpoint {</span>
+<span class="source-line-no">050</span><span id="line-50"></span>
+<span class="source-line-no">051</span><span id="line-51">   private final InfoManager manager = new InfoManager();</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   /**</span>
+<span class="source-line-no">054</span><span id="line-54">    * [GET /info] - Application build/version/git metadata from the manifest.</span>
+<span class="source-line-no">055</span><span id="line-55">    *</span>
+<span class="source-line-no">056</span><span id="line-56">    * @param req The HTTP request.</span>
+<span class="source-line-no">057</span><span id="line-57">    * @return The manifest main attributes as a sorted map (empty when no manifest is registered).</span>
+<span class="source-line-no">058</span><span id="line-58">    */</span>
+<span class="source-line-no">059</span><span id="line-59">   @RestGet(</span>
+<span class="source-line-no">060</span><span id="line-60">      path="/info",</span>
+<span class="source-line-no">061</span><span id="line-61">      summary="Application info",</span>
+<span class="source-line-no">062</span><span id="line-62">      description="Renders the running application's manifest main attributes (build/version/git metadata)."</span>
+<span class="source-line-no">063</span><span id="line-63">   )</span>
+<span class="source-line-no">064</span><span id="line-64">   public JsonMap getInfo(RestRequest req) {</span>
+<span class="source-line-no">065</span><span id="line-65">      return manager.getInfo(manager.resolveManifest(req.getContext()));</span>
+<span class="source-line-no">066</span><span id="line-66">   }</span>
+<span class="source-line-no">067</span><span id="line-67">}</span>
 
 
 

@@ -76,99 +76,97 @@
 <span class="source-line-no">063</span><span id="line-63"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7519#section-4"&gt;RFC 7519 &amp;sect;4 &amp;mdash; JWT Claims&lt;/a&gt;</span>
 <span class="source-line-no">064</span><span id="line-64"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards"&gt;AuthN Guards — Bearer / API-Key / JWT&lt;/a&gt;</span>
 <span class="source-line-no">065</span><span id="line-65"> * &lt;/ul&gt;</span>
-<span class="source-line-no">066</span><span id="line-66"> *</span>
-<span class="source-line-no">067</span><span id="line-67"> * @since 10.0.0</span>
-<span class="source-line-no">068</span><span id="line-68"> */</span>
-<span class="source-line-no">069</span><span id="line-69">public class ClaimsPrincipal implements Principal {</span>
-<span class="source-line-no">070</span><span id="line-70"></span>
-<span class="source-line-no">071</span><span id="line-71">   private final String name;</span>
-<span class="source-line-no">072</span><span id="line-72">   private final Map&lt;String,Object&gt; claims;</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   /**</span>
-<span class="source-line-no">075</span><span id="line-75">    * Constructor.</span>
-<span class="source-line-no">076</span><span id="line-76">    *</span>
-<span class="source-line-no">077</span><span id="line-77">    * @param name The principal name. Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">078</span><span id="line-78">    * @param claims The claim map. May be &lt;jk&gt;null&lt;/jk&gt; (treated as an empty map). Defensively copied.</span>
-<span class="source-line-no">079</span><span id="line-79">    */</span>
-<span class="source-line-no">080</span><span id="line-80">   public ClaimsPrincipal(String name, Map&lt;String,Object&gt; claims) {</span>
-<span class="source-line-no">081</span><span id="line-81">      reqnb("name", name);</span>
-<span class="source-line-no">082</span><span id="line-82">      this.name = name;</span>
-<span class="source-line-no">083</span><span id="line-83">      this.claims = claims == null</span>
-<span class="source-line-no">084</span><span id="line-84">         ? Collections.emptyMap()</span>
-<span class="source-line-no">085</span><span id="line-85">         : u(cp(claims));</span>
-<span class="source-line-no">086</span><span id="line-86">   }</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">   @Override /* Overridden from Principal */</span>
-<span class="source-line-no">089</span><span id="line-89">   public String getName() {</span>
-<span class="source-line-no">090</span><span id="line-90">      return name;</span>
-<span class="source-line-no">091</span><span id="line-91">   }</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">   /**</span>
-<span class="source-line-no">094</span><span id="line-94">    * Returns an unmodifiable view of the full claim set.</span>
-<span class="source-line-no">095</span><span id="line-95">    *</span>
-<span class="source-line-no">096</span><span id="line-96">    * @return The full claim map. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">097</span><span id="line-97">    */</span>
-<span class="source-line-no">098</span><span id="line-98">   public Map&lt;String,Object&gt; getClaims() {</span>
-<span class="source-line-no">099</span><span id="line-99">      return claims;</span>
-<span class="source-line-no">100</span><span id="line-100">   }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   /**</span>
-<span class="source-line-no">103</span><span id="line-103">    * Returns the value of a claim by name with the supplied target type.</span>
-<span class="source-line-no">104</span><span id="line-104">    *</span>
-<span class="source-line-no">105</span><span id="line-105">    * &lt;p&gt;</span>
-<span class="source-line-no">106</span><span id="line-106">    * See the class-level Javadoc for the coercion contract.</span>
-<span class="source-line-no">107</span><span id="line-107">    *</span>
-<span class="source-line-no">108</span><span id="line-108">    * @param &lt;T&gt; The target type.</span>
-<span class="source-line-no">109</span><span id="line-109">    * @param claimName The claim name. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">110</span><span id="line-110">    * @param type The target type. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">111</span><span id="line-111">    * @return The coerced value, or {@link Optional#empty()} if the claim is absent or cannot be coerced.</span>
-<span class="source-line-no">112</span><span id="line-112">    */</span>
-<span class="source-line-no">113</span><span id="line-113">   public &lt;T&gt; Optional&lt;T&gt; getClaim(String claimName, Class&lt;T&gt; type) {</span>
-<span class="source-line-no">114</span><span id="line-114">      reqnn("claimName", claimName);</span>
-<span class="source-line-no">115</span><span id="line-115">      reqnn("type", type);</span>
-<span class="source-line-no">116</span><span id="line-116">      var v = claims.get(claimName);</span>
-<span class="source-line-no">117</span><span id="line-117">      if (v == null)</span>
-<span class="source-line-no">118</span><span id="line-118">         return oe();</span>
-<span class="source-line-no">119</span><span id="line-119">      return o(coerce(v, type));</span>
-<span class="source-line-no">120</span><span id="line-120">   }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">   /**</span>
-<span class="source-line-no">123</span><span id="line-123">    * Returns &lt;jk&gt;true&lt;/jk&gt; if a claim with the supplied name exists in the claim set.</span>
-<span class="source-line-no">124</span><span id="line-124">    *</span>
-<span class="source-line-no">125</span><span id="line-125">    * @param claimName The claim name. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">126</span><span id="line-126">    * @return &lt;jk&gt;true&lt;/jk&gt; if the claim is present, even if its value is the JSON {@code null} literal.</span>
-<span class="source-line-no">127</span><span id="line-127">    */</span>
-<span class="source-line-no">128</span><span id="line-128">   public boolean hasClaim(String claimName) {</span>
-<span class="source-line-no">129</span><span id="line-129">      reqnn("claimName", claimName);</span>
-<span class="source-line-no">130</span><span id="line-130">      return claims.containsKey(claimName);</span>
-<span class="source-line-no">131</span><span id="line-131">   }</span>
-<span class="source-line-no">132</span><span id="line-132"></span>
-<span class="source-line-no">133</span><span id="line-133">   @SuppressWarnings({</span>
-<span class="source-line-no">134</span><span id="line-134">      "unchecked" // Cast is safe: type parameter is verified by isInstance check before casting.</span>
-<span class="source-line-no">135</span><span id="line-135">   })</span>
-<span class="source-line-no">136</span><span id="line-136">   private static &lt;T&gt; T coerce(Object v, Class&lt;T&gt; type) {</span>
-<span class="source-line-no">137</span><span id="line-137">      if (type.isInstance(v))</span>
-<span class="source-line-no">138</span><span id="line-138">         return (T) v;</span>
-<span class="source-line-no">139</span><span id="line-139">      if (type == String.class)</span>
-<span class="source-line-no">140</span><span id="line-140">         return (T) v.toString();</span>
-<span class="source-line-no">141</span><span id="line-141">      if (v instanceof Number v2) {</span>
-<span class="source-line-no">142</span><span id="line-142">         if (type == Integer.class || type == int.class)</span>
-<span class="source-line-no">143</span><span id="line-143">            return (T) Integer.valueOf(v2.intValue());</span>
-<span class="source-line-no">144</span><span id="line-144">         if (type == Long.class || type == long.class)</span>
-<span class="source-line-no">145</span><span id="line-145">            return (T) Long.valueOf(v2.longValue());</span>
-<span class="source-line-no">146</span><span id="line-146">         if (type == Double.class || type == double.class)</span>
-<span class="source-line-no">147</span><span id="line-147">            return (T) Double.valueOf(v2.doubleValue());</span>
-<span class="source-line-no">148</span><span id="line-148">         if (type == Float.class || type == float.class)</span>
-<span class="source-line-no">149</span><span id="line-149">            return (T) Float.valueOf(v2.floatValue());</span>
-<span class="source-line-no">150</span><span id="line-150">      }</span>
-<span class="source-line-no">151</span><span id="line-151">      return null;</span>
-<span class="source-line-no">152</span><span id="line-152">   }</span>
-<span class="source-line-no">153</span><span id="line-153"></span>
-<span class="source-line-no">154</span><span id="line-154">   @Override /* Overridden from Object */</span>
-<span class="source-line-no">155</span><span id="line-155">   public String toString() {</span>
-<span class="source-line-no">156</span><span id="line-156">      return "ClaimsPrincipal[name=" + name + ", claims=" + claims.keySet() + "]";</span>
-<span class="source-line-no">157</span><span id="line-157">   }</span>
-<span class="source-line-no">158</span><span id="line-158">}</span>
+<span class="source-line-no">066</span><span id="line-66"> */</span>
+<span class="source-line-no">067</span><span id="line-67">public class ClaimsPrincipal implements Principal {</span>
+<span class="source-line-no">068</span><span id="line-68"></span>
+<span class="source-line-no">069</span><span id="line-69">   private final String name;</span>
+<span class="source-line-no">070</span><span id="line-70">   private final Map&lt;String,Object&gt; claims;</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">   /**</span>
+<span class="source-line-no">073</span><span id="line-73">    * Constructor.</span>
+<span class="source-line-no">074</span><span id="line-74">    *</span>
+<span class="source-line-no">075</span><span id="line-75">    * @param name The principal name. Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">076</span><span id="line-76">    * @param claims The claim map. May be &lt;jk&gt;null&lt;/jk&gt; (treated as an empty map). Defensively copied.</span>
+<span class="source-line-no">077</span><span id="line-77">    */</span>
+<span class="source-line-no">078</span><span id="line-78">   public ClaimsPrincipal(String name, Map&lt;String,Object&gt; claims) {</span>
+<span class="source-line-no">079</span><span id="line-79">      reqnb("name", name);</span>
+<span class="source-line-no">080</span><span id="line-80">      this.name = name;</span>
+<span class="source-line-no">081</span><span id="line-81">      this.claims = claims == null</span>
+<span class="source-line-no">082</span><span id="line-82">         ? Collections.emptyMap()</span>
+<span class="source-line-no">083</span><span id="line-83">         : u(cp(claims));</span>
+<span class="source-line-no">084</span><span id="line-84">   }</span>
+<span class="source-line-no">085</span><span id="line-85"></span>
+<span class="source-line-no">086</span><span id="line-86">   @Override /* Overridden from Principal */</span>
+<span class="source-line-no">087</span><span id="line-87">   public String getName() {</span>
+<span class="source-line-no">088</span><span id="line-88">      return name;</span>
+<span class="source-line-no">089</span><span id="line-89">   }</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">   /**</span>
+<span class="source-line-no">092</span><span id="line-92">    * Returns an unmodifiable view of the full claim set.</span>
+<span class="source-line-no">093</span><span id="line-93">    *</span>
+<span class="source-line-no">094</span><span id="line-94">    * @return The full claim map. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">095</span><span id="line-95">    */</span>
+<span class="source-line-no">096</span><span id="line-96">   public Map&lt;String,Object&gt; getClaims() {</span>
+<span class="source-line-no">097</span><span id="line-97">      return claims;</span>
+<span class="source-line-no">098</span><span id="line-98">   }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   /**</span>
+<span class="source-line-no">101</span><span id="line-101">    * Returns the value of a claim by name with the supplied target type.</span>
+<span class="source-line-no">102</span><span id="line-102">    *</span>
+<span class="source-line-no">103</span><span id="line-103">    * &lt;p&gt;</span>
+<span class="source-line-no">104</span><span id="line-104">    * See the class-level Javadoc for the coercion contract.</span>
+<span class="source-line-no">105</span><span id="line-105">    *</span>
+<span class="source-line-no">106</span><span id="line-106">    * @param &lt;T&gt; The target type.</span>
+<span class="source-line-no">107</span><span id="line-107">    * @param claimName The claim name. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">108</span><span id="line-108">    * @param type The target type. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">109</span><span id="line-109">    * @return The coerced value, or {@link Optional#empty()} if the claim is absent or cannot be coerced.</span>
+<span class="source-line-no">110</span><span id="line-110">    */</span>
+<span class="source-line-no">111</span><span id="line-111">   public &lt;T&gt; Optional&lt;T&gt; getClaim(String claimName, Class&lt;T&gt; type) {</span>
+<span class="source-line-no">112</span><span id="line-112">      reqnn("claimName", claimName);</span>
+<span class="source-line-no">113</span><span id="line-113">      reqnn("type", type);</span>
+<span class="source-line-no">114</span><span id="line-114">      var v = claims.get(claimName);</span>
+<span class="source-line-no">115</span><span id="line-115">      if (v == null)</span>
+<span class="source-line-no">116</span><span id="line-116">         return oe();</span>
+<span class="source-line-no">117</span><span id="line-117">      return o(coerce(v, type));</span>
+<span class="source-line-no">118</span><span id="line-118">   }</span>
+<span class="source-line-no">119</span><span id="line-119"></span>
+<span class="source-line-no">120</span><span id="line-120">   /**</span>
+<span class="source-line-no">121</span><span id="line-121">    * Returns &lt;jk&gt;true&lt;/jk&gt; if a claim with the supplied name exists in the claim set.</span>
+<span class="source-line-no">122</span><span id="line-122">    *</span>
+<span class="source-line-no">123</span><span id="line-123">    * @param claimName The claim name. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">124</span><span id="line-124">    * @return &lt;jk&gt;true&lt;/jk&gt; if the claim is present, even if its value is the JSON {@code null} literal.</span>
+<span class="source-line-no">125</span><span id="line-125">    */</span>
+<span class="source-line-no">126</span><span id="line-126">   public boolean hasClaim(String claimName) {</span>
+<span class="source-line-no">127</span><span id="line-127">      reqnn("claimName", claimName);</span>
+<span class="source-line-no">128</span><span id="line-128">      return claims.containsKey(claimName);</span>
+<span class="source-line-no">129</span><span id="line-129">   }</span>
+<span class="source-line-no">130</span><span id="line-130"></span>
+<span class="source-line-no">131</span><span id="line-131">   @SuppressWarnings({</span>
+<span class="source-line-no">132</span><span id="line-132">      "unchecked" // Cast is safe: type parameter is verified by isInstance check before casting.</span>
+<span class="source-line-no">133</span><span id="line-133">   })</span>
+<span class="source-line-no">134</span><span id="line-134">   private static &lt;T&gt; T coerce(Object v, Class&lt;T&gt; type) {</span>
+<span class="source-line-no">135</span><span id="line-135">      if (type.isInstance(v))</span>
+<span class="source-line-no">136</span><span id="line-136">         return (T) v;</span>
+<span class="source-line-no">137</span><span id="line-137">      if (type == String.class)</span>
+<span class="source-line-no">138</span><span id="line-138">         return (T) v.toString();</span>
+<span class="source-line-no">139</span><span id="line-139">      if (v instanceof Number v2) {</span>
+<span class="source-line-no">140</span><span id="line-140">         if (type == Integer.class || type == int.class)</span>
+<span class="source-line-no">141</span><span id="line-141">            return (T) Integer.valueOf(v2.intValue());</span>
+<span class="source-line-no">142</span><span id="line-142">         if (type == Long.class || type == long.class)</span>
+<span class="source-line-no">143</span><span id="line-143">            return (T) Long.valueOf(v2.longValue());</span>
+<span class="source-line-no">144</span><span id="line-144">         if (type == Double.class || type == double.class)</span>
+<span class="source-line-no">145</span><span id="line-145">            return (T) Double.valueOf(v2.doubleValue());</span>
+<span class="source-line-no">146</span><span id="line-146">         if (type == Float.class || type == float.class)</span>
+<span class="source-line-no">147</span><span id="line-147">            return (T) Float.valueOf(v2.floatValue());</span>
+<span class="source-line-no">148</span><span id="line-148">      }</span>
+<span class="source-line-no">149</span><span id="line-149">      return null;</span>
+<span class="source-line-no">150</span><span id="line-150">   }</span>
+<span class="source-line-no">151</span><span id="line-151"></span>
+<span class="source-line-no">152</span><span id="line-152">   @Override /* Overridden from Object */</span>
+<span class="source-line-no">153</span><span id="line-153">   public String toString() {</span>
+<span class="source-line-no">154</span><span id="line-154">      return "ClaimsPrincipal[name=" + name + ", claims=" + claims.keySet() + "]";</span>
+<span class="source-line-no">155</span><span id="line-155">   }</span>
+<span class="source-line-no">156</span><span id="line-156">}</span>
 
 
 

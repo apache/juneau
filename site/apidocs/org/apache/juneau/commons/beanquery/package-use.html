@@ -307,13 +307,17 @@ loadScripts(document, 'script');</script>
 <div class="block">A protocol-agnostic query request against a collection of beans: what to search, which columns to return, how to
  sort, and which page to return (design §5.1, §5.3).</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/BeanQueryContext.html#org.apache.juneau.console.datatables.adapter">BeanQueryContext</a></div>
+<div class="col-first odd-row-color"><a href="class-use/BeanQuery.Builder.html#org.apache.juneau.console.datatables.adapter">BeanQuery.Builder</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Builds an immutable <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/BeanQueryContext.html#org.apache.juneau.console.datatables.adapter">BeanQueryContext</a></div>
+<div class="col-last even-row-color">
 <div class="block">The reusable, immutable, server-side half of a BeanQuery engine: which columns may be searched, sorted and viewed,
  which operators apply, and the limits every session enforces.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/BeanQuerySession.html#org.apache.juneau.console.datatables.adapter">BeanQuerySession</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/BeanQuerySession.html#org.apache.juneau.console.datatables.adapter">BeanQuerySession</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One unit of query work against a <a href="BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQueryContext</code></a>: the rows (or connection) to query, plus optional
  per-request narrowing of the context's settings.</div>
 </div>
@@ -326,6 +330,15 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/BeanQuery.Builder.html#org.apache.juneau.console.views">BeanQuery.Builder</a></div>
+<div class="col-last even-row-color">
+<div class="block">Builds an immutable <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/BeanQuerySession.html#org.apache.juneau.console.views">BeanQuerySession</a></div>
+<div class="col-last odd-row-color">
+<div class="block">One unit of query work against a <a href="BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQueryContext</code></a>: the rows (or connection) to query, plus optional
+ per-request narrowing of the context's settings.</div>
+</div>
 <div class="col-first even-row-color"><a href="class-use/SearchOperator.html#org.apache.juneau.console.views">SearchOperator</a></div>
 <div class="col-last even-row-color">
 <div class="block">The immutable definition of a single <code>$</code>-search operator &mdash; its <code>$</code>-name, arity, the value types

@@ -319,7 +319,18 @@ loadScripts(document, 'script');</script>
  <div class='warn'>
  As a general rule, variables that resolve user-entered data should not be recursively resolved as this may
  cause a security hole.
- </div></div>
+ </div>
+
+ <p>
+ When this method returns <jk>false</jk>, the resolved value is treated as literal text wherever it ends up:
+ <ul>
+   <li>If it is passed as an argument to another variable (e.g. <js>"${X:${Y:xxx}}"</js>), the value returned by
+      the outer variable is not recursively resolved either when the literal text contains <js>'$'</js>.
+   <li>Commas and backslashes in the literal text are not treated as argument separators or escapes by
+      <a href="../../../commons/svl/MultipartVar.html" title="class in org.apache.juneau.commons.svl"><code>MultipartVar</code></a>, <a href="../../../commons/svl/MultipartResolvingVar.html" title="class in org.apache.juneau.commons.svl"><code>MultipartResolvingVar</code></a>, and <a href="../../../commons/svl/DefaultingVar.html" title="class in org.apache.juneau.commons.svl"><code>DefaultingVar</code></a> variables.
+ </ul>
+ <p>
+ The output of <c>#{...}</c> expressions is treated the same way.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="../../../commons/svl/Var.html#allowRecurse()">allowRecurse</a></code>&nbsp;in class&nbsp;<code><a href="../../../commons/svl/Var.html" title="class in org.apache.juneau.commons.svl">Var</a></code></dd>

@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="ids,idempotencyKey")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-40">BulkRequest</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-38">BulkRequest</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The request body of an <code>aggregate</code>-mode bulk action (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
  every selected row's stable id, plus a client-generated idempotency key so a retried submit (e.g. after a
@@ -90,10 +90,6 @@ loadScripts(document, 'script');</script>
       <jc>// ... apply, then record the result under request.idempotencyKey ...</jc>
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -153,14 +149,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ids">
 <h3>ids</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-44">ids</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-42">ids</a></span></div>
 <div class="block">The stable ids of every row the client submitted this action for.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="idempotencyKey">
 <h3>idempotencyKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-47">idempotencyKey</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-45">idempotencyKey</a></span></div>
 <div class="block">A client-generated token unique to this submit, so a retried request is never double-applied.</div>
 </section>
 </li>
@@ -175,7 +171,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BulkRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-41">BulkRequest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkRequest.html#line-39">BulkRequest</a></span>()</div>
 </section>
 </li>
 </ul>

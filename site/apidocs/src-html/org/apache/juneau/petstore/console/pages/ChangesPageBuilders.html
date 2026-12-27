@@ -71,7 +71,7 @@
 <span class="source-line-no">058</span><span id="line-58">               Column.create("state").label("State").render(PillRenders.changeState()).searchType(SearchType.ENUM),</span>
 <span class="source-line-no">059</span><span id="line-59">               Column.create("message").label("Message").searchType(SearchType.TEXT).defaultVisible(false))</span>
 <span class="source-line-no">060</span><span id="line-60">            .columnConfig(true)</span>
-<span class="source-line-no">061</span><span id="line-61">            .ribbon(Ribbons.standard()</span>
+<span class="source-line-no">061</span><span id="line-61">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
 <span class="source-line-no">062</span><span id="line-62">               .filter(RibbonItem.option("pending-only").title("Pending only").symbol("hourglass").column("state").value("$eq(PENDING)").defaultOn())</span>
 <span class="source-line-no">063</span><span id="line-63">               .build())</span>
 <span class="source-line-no">064</span><span id="line-64">            .rowActions(</span>

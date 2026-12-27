@@ -163,7 +163,13 @@
 <a class="jxr_linenumber" name="L155" href="#L155">155</a> 		<strong class="jxr_keyword">var</strong> arr = m.get(<span class="jxr_string">"arr"</span>);
 <a class="jxr_linenumber" name="L156" href="#L156">156</a> 		assertTrue(arr instanceof List);
 <a class="jxr_linenumber" name="L157" href="#L157">157</a> 	}
-<a class="jxr_linenumber" name="L158" href="#L158">158</a> }
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 	@Test <strong class="jxr_keyword">void</strong> z01_trimStringsAppliesToQuotedRootValue() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 		<strong class="jxr_keyword">var</strong> p = HjsonParser.create().trimStrings().build();
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 		assertEquals(<span class="jxr_string">"foo bar"</span>, p.read(<span class="jxr_string">"\&quot; foo bar \&quot;"</span>, String.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 		assertEquals(<span class="jxr_string">" foo bar "</span>, HjsonParser.DEFAULT.read(<span class="jxr_string">"\&quot; foo bar \&quot;"</span>, String.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 	}
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

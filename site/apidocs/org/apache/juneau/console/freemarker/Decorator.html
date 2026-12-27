@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Annotations.html" title="class in org.apache.juneau.console.freemarker">Annotations</a></code>, <code><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></code>, <code><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></code>, <code><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Decorator.html#line-33">Decorator</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Decorator.html#line-31">Decorator</a></span></div>
 <div class="block">A chart decorator entry: one element of a chart card's <code>decorators[]</code>, run in the browser by the decorator
  registered under its <code>use</code> name (<code>JuneauCharts.decorator</code>).
 
@@ -88,10 +88,6 @@ loadScripts(document, 'script');</script>
    ChartDef.<jsm>line</jsm>(<js>"t"</js>).src(<js>"/s"</js>).x(<js>"d"</js>).series(<js>"v"</js>, <js>"V"</js>)
       .decorate(Markers.<jsm>now</jsm>(<js>"Today"</js>)).decorate(Thresholds.<jsm>at</jsm>(500).label(<js>"SLO"</js>));
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -126,7 +122,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toJson()">
 <h3>toJson</h3>
-<div class="member-signature"><span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Decorator.html#line-39">toJson</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Decorator.html#line-37">toJson</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A new map <code>{"use": name, ...args}</code>; a string <code>topic</code> key is published on click, and

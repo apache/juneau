@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-108">ViewsMixin</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-106">ViewsMixin</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Mixin that serves the first-party rich-view runtime assets &mdash; <code>juneau-views.js</code>,
  <code>juneau-ribbon.js</code>, <code>juneau-renders.js</code>, <code>juneau-views.css</code>, the opt-in
@@ -150,10 +150,6 @@ loadScripts(document, 'script');</script>
  <ul>
    <li class='jc'><a href="ViewTable.html" title="class in org.apache.juneau.console.views"><code>ViewTable</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -193,35 +189,45 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#CONFIG_CSS_PATH" class="member-name-link">CONFIG_CSS_PATH</a></code></div>
+<div class="col-second even-row-color"><code><a href="#COLAYOUT_JS_PATH" class="member-name-link">COLAYOUT_JS_PATH</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The URL path at which the table column-layout logic is served (relative to the host mount).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#CONFIG_CSS_PATH" class="member-name-link">CONFIG_CSS_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The URL path at which the opt-in column-chooser stylesheet is served (relative to the host mount).</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#CONFIG_JS_PATH" class="member-name-link">CONFIG_JS_PATH</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#CONFIG_JS_PATH" class="member-name-link">CONFIG_JS_PATH</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The URL path at which the opt-in column-chooser runtime is served (relative to the host mount).</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#CONSOLE_JS_PATH" class="member-name-link">CONSOLE_JS_PATH</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#CONSOLE_JS_PATH" class="member-name-link">CONSOLE_JS_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The URL path at which the console shell runtime is served (relative to the host mount).</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#CONTRACT_VERSION" class="member-name-link">CONTRACT_VERSION</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#CONTRACT_VERSION" class="member-name-link">CONTRACT_VERSION</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The frozen <code>VIEW_META</code> contract-version handshake constant.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#DATA_JS_PATH" class="member-name-link">DATA_JS_PATH</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#DATA_JS_PATH" class="member-name-link">DATA_JS_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">[GET] path of the DataRegistry runtime (<code>JuneauViews.data</code>): the frames behind <code>data:</code> bus topics.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#DATATABLES_JS_PATH" class="member-name-link">DATATABLES_JS_PATH</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DATATABLES_JS_PATH" class="member-name-link">DATATABLES_JS_PATH</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The URL path of the DataTables glue script, <code>juneau-datatables.js</code> (the same path as
  <a href="../datatables/DataTablesMixin.html#GLUE_PATH"><code>DataTablesMixin.GLUE_PATH</code></a>).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#GRID_JS_PATH" class="member-name-link">GRID_JS_PATH</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The URL path at which the table keyboard-grid logic is served (relative to the host mount).</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#HEADER_CONTRACT_VERSION" class="member-name-link">HEADER_CONTRACT_VERSION</a></code></div>
@@ -269,54 +275,69 @@ loadScripts(document, 'script');</script>
 <div class="block">The URL path at which the ribbon runtime is served (relative to the host mount).</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#RUN_VIEW_JS_PATH" class="member-name-link">RUN_VIEW_JS_PATH</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#ROWCACHE_JS_PATH" class="member-name-link">ROWCACHE_JS_PATH</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The URL path at which the opt-in terminal-view module is served (relative to the host mount).</div>
+<div class="block">[GET] path of the cached-table row store and query engine (<code>JuneauViews.rowCache</code>).</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#SEARCH_JS_PATH" class="member-name-link">SEARCH_JS_PATH</a></code></div>
+<div class="col-second even-row-color"><code><a href="#RUN_VIEW_JS_PATH" class="member-name-link">RUN_VIEW_JS_PATH</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The URL path at which the column-search engine is served (relative to the host mount).</div>
+<div class="block">The URL path at which the opt-in terminal-view module is served (relative to the host mount).</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#SLOT_CONTRACT_VERSION" class="member-name-link">SLOT_CONTRACT_VERSION</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SEARCH_JS_PATH" class="member-name-link">SEARCH_JS_PATH</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The URL path at which the column-search engine is served (relative to the host mount).</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#SLOT_CONTRACT_VERSION" class="member-name-link">SLOT_CONTRACT_VERSION</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The slot-envelope (<code>SLOT_META</code>) contract-version handshake constant that <code>juneau-views.js</code>
  bakes in.</div>
 </div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SVG_CSS_PATH" class="member-name-link">SVG_CSS_PATH</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The URL path at which the SVG drawing kit stylesheet is served (relative to the host mount).</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#SYMBOL_SVG_PATH" class="member-name-link">SYMBOL_SVG_PATH</a></code></div>
+<div class="col-second even-row-color"><code><a href="#SVG_JS_PATH" class="member-name-link">SVG_JS_PATH</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The URL path at which the SVG drawing kit (<code>window.JuneauSvg</code>) is served (relative to the host mount).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SYMBOL_SVG_PATH" class="member-name-link">SYMBOL_SVG_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The path of the single-symbol SVG route.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#SYMBOLS_LUCIDE_SVG_PATH" class="member-name-link">SYMBOLS_LUCIDE_SVG_PATH</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#SYMBOLS_LUCIDE_SVG_PATH" class="member-name-link">SYMBOLS_LUCIDE_SVG_PATH</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The URL path at which the Lucide base sprite is served (relative to the host mount).</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#SYMBOLS_MATERIAL_SVG_PATH" class="member-name-link">SYMBOLS_MATERIAL_SVG_PATH</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SYMBOLS_MATERIAL_SVG_PATH" class="member-name-link">SYMBOLS_MATERIAL_SVG_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The URL path at which the opt-in Material Symbols Outlined sprite is served (relative to the host mount).</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#SYMBOLS_SVG_PATH" class="member-name-link">SYMBOLS_SVG_PATH</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#SYMBOLS_SVG_PATH" class="member-name-link">SYMBOLS_SVG_PATH</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The URL path at which the shared SVG symbol sprite is served (relative to the host mount).</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#URLSTATE_JS_PATH" class="member-name-link">URLSTATE_JS_PATH</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#URLSTATE_JS_PATH" class="member-name-link">URLSTATE_JS_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The URL path at which the shareable "Copy link" URL-state codec is served (relative to the host mount).</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#VIEWS_CSS_PATH" class="member-name-link">VIEWS_CSS_PATH</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#VIEWS_CSS_PATH" class="member-name-link">VIEWS_CSS_PATH</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The URL path at which the base view stylesheet is served (relative to the host mount).</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#VIEWS_JS_PATH" class="member-name-link">VIEWS_JS_PATH</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#VIEWS_JS_PATH" class="member-name-link">VIEWS_JS_PATH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The URL path at which the client initializer is served (relative to the host mount).</div>
 </div>
 </div>
@@ -366,24 +387,34 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfigScript()" class="member-name-link">getConfigScript</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColayoutScript()" class="member-name-link">getColayoutScript</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">[GET /juneau-colayout.js] &mdash; serve the table column-layout logic.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfigScript()" class="member-name-link">getConfigScript</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-config.js] &mdash; serve the opt-in column-chooser runtime (column configuration is localStorage-persisted).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfigStylesheet()" class="member-name-link">getConfigStylesheet</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfigStylesheet()" class="member-name-link">getConfigStylesheet</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-config.css] &mdash; serve the opt-in column-chooser stylesheet.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConsoleJs()" class="member-name-link">getConsoleJs</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConsoleJs()" class="member-name-link">getConsoleJs</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-console.js] &mdash; serve the console shell runtime from the console-ui module's classpath.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDataScript()" class="member-name-link">getDataScript</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDataScript()" class="member-name-link">getDataScript</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-data.js] &mdash; serve the DataRegistry runtime.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGridScript()" class="member-name-link">getGridScript</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">[GET /juneau-grid.js] &mdash; serve the table keyboard-grid logic.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHelpersScript()" class="member-name-link">getHelpersScript</a>()</code></div>
@@ -426,61 +457,76 @@ loadScripts(document, 'script');</script>
 <div class="block">[GET /juneau-ribbon.js] &mdash; serve the ribbon/toolbar runtime.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSearchScript()" class="member-name-link">getSearchScript</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRowCacheScript()" class="member-name-link">getRowCacheScript</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">[GET /juneau-rowcache.js] &mdash; serve the cached-table row store and query engine.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSearchScript()" class="member-name-link">getSearchScript</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-search.js] &mdash; serve the column-search engine.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSvgScript()" class="member-name-link">getSvgScript</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">[GET /juneau-svg.js] &mdash; serve the SVG drawing kit.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbol(java.lang.String)" class="member-name-link">getSymbol</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;file)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSvgStylesheet()" class="member-name-link">getSvgStylesheet</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">[GET /juneau-svg.css] &mdash; serve the SVG drawing kit stylesheet.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbol(java.lang.String)" class="member-name-link">getSymbol</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;file)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-symbol/{name}.svg] &mdash; serve one built-in symbol as a standalone SVG, for use as a favicon.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbolsLucideSvg()" class="member-name-link">getSymbolsLucideSvg</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbolsLucideSvg()" class="member-name-link">getSymbolsLucideSvg</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-symbols-lucide.svg] &mdash; serve the Lucide base sprite (the lowest icon layer).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbolsMaterialSvg()" class="member-name-link">getSymbolsMaterialSvg</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbolsMaterialSvg()" class="member-name-link">getSymbolsMaterialSvg</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-symbols-material.svg] &mdash; serve the opt-in Material Symbols Outlined sprite.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbolsSvg()" class="member-name-link">getSymbolsSvg</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSymbolsSvg()" class="member-name-link">getSymbolsSvg</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-symbols.svg] &mdash; serve the shared SVG symbol sprite.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTerminalViewScript()" class="member-name-link">getTerminalViewScript</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTerminalViewScript()" class="member-name-link">getTerminalViewScript</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-terminal-view.js] &mdash; serve the opt-in terminal-view module.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUrlStateScript()" class="member-name-link">getUrlStateScript</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUrlStateScript()" class="member-name-link">getUrlStateScript</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-urlstate.js] &mdash; serve the shareable-link URL-state codec.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getViewsScript()" class="member-name-link">getViewsScript</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getViewsScript()" class="member-name-link">getViewsScript</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-views.js] &mdash; serve the client initializer.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getViewsStylesheet()" class="member-name-link">getViewsStylesheet</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getViewsStylesheet()" class="member-name-link">getViewsStylesheet</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">[GET /juneau-views.css] &mdash; serve the base view stylesheet.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#viewAssetUrl(java.lang.String)" class="member-name-link">viewAssetUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#viewAssetUrl(java.lang.String)" class="member-name-link">viewAssetUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the servlet-relative URL for a served asset, carrying a <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-
  sensitive cache-buster suitable for a page's <code>head=</code> block (see the class Javadoc's cache-busting
  section for why the buster is content- rather than purely version-keyed).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#viewAssetUrl(org.apache.juneau.rest.server.RestRequest,java.lang.String)" class="member-name-link">viewAssetUrl</a><wbr>(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#viewAssetUrl(org.apache.juneau.rest.server.RestRequest,java.lang.String)" class="member-name-link">viewAssetUrl</a><wbr>(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a real, browser-fetchable <b>absolute</b> URL for a served asset, resolved against the given
  request's context path and mount &mdash; carrying the same <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-
  sensitive cache-buster as <a href="#viewAssetUrl(java.lang.String)"><code>viewAssetUrl(String)</code></a> (see the class Javadoc's cache-busting section).</div>
@@ -505,7 +551,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="VIEWS_JS_PATH">
 <h3>VIEWS_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-129">VIEWS_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-127">VIEWS_JS_PATH</a></span></div>
 <div class="block">The URL path at which the client initializer is served (relative to the host mount).  A page with any
  datatables card must load <code>juneau-datatables.js</code> (<a href="#DATATABLES_JS_PATH"><code>DATATABLES_JS_PATH</code></a>) <b>before</b> this script,
  so <code>window.JuneauDataTables</code> is already present when <code>buildOptions</code> wires up that card's ajax.
@@ -532,7 +578,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DATATABLES_JS_PATH">
 <h3>DATATABLES_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-153">DATATABLES_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-151">DATATABLES_JS_PATH</a></span></div>
 <div class="block">The URL path of the DataTables glue script, <code>juneau-datatables.js</code> (the same path as
  <a href="../datatables/DataTablesMixin.html#GLUE_PATH"><code>DataTablesMixin.GLUE_PATH</code></a>).
 
@@ -566,7 +612,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="RIBBON_JS_PATH">
 <h3>RIBBON_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-156">RIBBON_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-154">RIBBON_JS_PATH</a></span></div>
 <div class="block">The URL path at which the ribbon runtime is served (relative to the host mount).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -579,9 +625,39 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="GRID_JS_PATH">
+<h3>GRID_JS_PATH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-157">GRID_JS_PATH</a></span></div>
+<div class="block">The URL path at which the table keyboard-grid logic is served (relative to the host mount).</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.ViewsMixin.GRID_JS_PATH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="COLAYOUT_JS_PATH">
+<h3>COLAYOUT_JS_PATH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-160">COLAYOUT_JS_PATH</a></span></div>
+<div class="block">The URL path at which the table column-layout logic is served (relative to the host mount).</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.ViewsMixin.COLAYOUT_JS_PATH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="RENDERS_JS_PATH">
 <h3>RENDERS_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-159">RENDERS_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-163">RENDERS_JS_PATH</a></span></div>
 <div class="block">The URL path at which the renderer registry is served (relative to the host mount).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -596,7 +672,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="VIEWS_CSS_PATH">
 <h3>VIEWS_CSS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-162">VIEWS_CSS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-166">VIEWS_CSS_PATH</a></span></div>
 <div class="block">The URL path at which the base view stylesheet is served (relative to the host mount).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -609,9 +685,41 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="SVG_JS_PATH">
+<h3>SVG_JS_PATH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-173">SVG_JS_PATH</a></span></div>
+<div class="block">The URL path at which the SVG drawing kit (<code>window.JuneauSvg</code>) is served (relative to the host mount).
+ This dependency-free <code>&lt;script&gt;</code> is the whole of the <code>"svg"</code> toolkit pack; the <code>"views"</code> pack
+ depends on it, so it loads before the bus.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.ViewsMixin.SVG_JS_PATH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="SVG_CSS_PATH">
+<h3>SVG_CSS_PATH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-176">SVG_CSS_PATH</a></span></div>
+<div class="block">The URL path at which the SVG drawing kit stylesheet is served (relative to the host mount).</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.ViewsMixin.SVG_CSS_PATH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="ICONS_JS_PATH">
 <h3>ICONS_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-175">ICONS_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-189">ICONS_JS_PATH</a></span></div>
 <div class="block">The URL path at which the icon registry is served (relative to the host mount).
 
  <h4 class='section'>Example:</h4>
@@ -634,7 +742,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SEARCH_JS_PATH">
 <h3>SEARCH_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-184">SEARCH_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-198">SEARCH_JS_PATH</a></span></div>
 <div class="block">The URL path at which the column-search engine is served (relative to the host mount).  This
  dependency-free <code>&lt;script&gt;</code> loads before <code>juneau-views.js</code> (like the icon registry): it publishes
  <code>JuneauViews.search</code> &mdash; the client mirror of the server-side <a href="../../commons/beanquery/SearchExpressionParser.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchExpressionParser</code></a>/
@@ -653,7 +761,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PAGESTATE_JS_PATH">
 <h3>PAGESTATE_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-193">PAGESTATE_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-207">PAGESTATE_JS_PATH</a></span></div>
 <div class="block">The URL path at which the general page-state store is served (relative to the host mount).  This
  dependency-free <code>&lt;script&gt;</code> loads before <code>juneau-views.js</code> and <code>juneau-config.js</code> (like the
  icon registry and column-search engine): it publishes <code>JuneauViews.pageState</code> &mdash; a per-table /
@@ -672,7 +780,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="URLSTATE_JS_PATH">
 <h3>URLSTATE_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-202">URLSTATE_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-216">URLSTATE_JS_PATH</a></span></div>
 <div class="block">The URL path at which the shareable "Copy link" URL-state codec is served (relative to the host mount).  This
  dependency-free <code>&lt;script&gt;</code> loads before <code>juneau-views.js</code> and <code>juneau-config.js</code> (like the
  icon registry, column-search engine, and page-state store): it publishes <code>JuneauViews.urlState</code> &mdash;
@@ -691,12 +799,12 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="BUS_JS_PATH">
 <h3>BUS_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-219">BUS_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-233">BUS_JS_PATH</a></span></div>
 <div class="block">The URL path at which the in-page message bus is served (relative to the host mount).  This dependency-free
  <code>&lt;script&gt;</code> publishes <code>JuneauViews.bus</code> &mdash; topic declare/claim, publish/subscribe with optional
  retention, and the frame and source bridges &mdash; and it <b>must</b> load before <code>juneau-views.js</code>,
  <code>juneau-regions.js</code> and <code>juneau-console.js</code>, all of which read it.  The <code>"views"</code> toolkit pack
- lists it first.  A page that wires topics without it fails loud with <code>E-JS-46</code>.
+ lists the <code>"svg"</code> pack's script first (it has no bus dependency), then the bus.  A page that wires topics without the bus fails loud with <code>E-JS-46</code>.
 
  <h4 class='section'>Example:</h4>
  <p class='bjava'>
@@ -718,7 +826,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="MODEL_JS_PATH">
 <h3>MODEL_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-225">MODEL_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-239">MODEL_JS_PATH</a></span></div>
 <div class="block">The URL path at which the client object model (<code>JuneauViews.model</code>) is served (relative to the host mount).
  Loaded right after <a href="#BUS_JS_PATH"><code>BUS_JS_PATH</code></a>; the <code>"views"</code> toolkit pack lists it second.</div>
 <dl class="notes">
@@ -734,7 +842,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="MODEL_INLINE_JS_PATH">
 <h3>MODEL_INLINE_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-233">MODEL_INLINE_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-247">MODEL_INLINE_JS_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in inline-handler compiler is served (relative to the host mount).  It is the only
  shipped script that compiles code from strings, so it belongs to no toolkit pack: a page that opts in with
  <code>allowInlineHandlers(true)</code> gets it as a separate script tag after the runtime pack, and the response CSP
@@ -752,7 +860,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SYMBOLS_SVG_PATH">
 <h3>SYMBOLS_SVG_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-249">SYMBOLS_SVG_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-263">SYMBOLS_SVG_PATH</a></span></div>
 <div class="block">The URL path at which the shared SVG symbol sprite is served (relative to the host mount).
  <code>juneau-icons.js</code> fetches this next to itself by default (pack <code>original</code>); the key/legend
  file is not served to browsers.  An app replaces part or all of this shipped set per page with a replacement
@@ -778,7 +886,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SYMBOLS_MATERIAL_SVG_PATH">
 <h3>SYMBOLS_MATERIAL_SVG_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-267">SYMBOLS_MATERIAL_SVG_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-281">SYMBOLS_MATERIAL_SVG_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in Material Symbols Outlined sprite is served (relative to the host mount).
  Selected as the legacy replacement layer by <code>JuneauViews.icons.pack("material")</code> /
  <code>data-juneau-icon-pack="material"</code>; new apps point <code>data-juneau-icon-replacement</code> /
@@ -806,7 +914,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SYMBOLS_LUCIDE_SVG_PATH">
 <h3>SYMBOLS_LUCIDE_SVG_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-274">SYMBOLS_LUCIDE_SVG_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-288">SYMBOLS_LUCIDE_SVG_PATH</a></span></div>
 <div class="block">The URL path at which the Lucide base sprite is served (relative to the host mount).  It is the lowest icon
  layer: any stem the shipped sprite, a replacement or an override also carries wins over it, and a failed
  fetch leaves the shipped glyphs in place.</div>
@@ -823,7 +931,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGIONS_JS_PATH">
 <h3>REGIONS_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-286">REGIONS_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-300">REGIONS_JS_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in region-populate runtime is served (relative to the host mount).  A page with
  no <code>data-juneau-region</code> element never needs to load it.
 
@@ -845,7 +953,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="HELPERS_JS_PATH">
 <h3>HELPERS_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-299">HELPERS_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-313">HELPERS_JS_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in region-populate paint library is served (relative to the host mount).  A
  page of purely custom regions (every populate hand-writes its own DOM) never needs to load it.
 
@@ -868,7 +976,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DATA_JS_PATH">
 <h3>DATA_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-305">DATA_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-319">DATA_JS_PATH</a></span></div>
 <div class="block">[GET] path of the DataRegistry runtime (<code>JuneauViews.data</code>): the frames behind <code>data:</code> bus topics.
  Loaded after <a href="#BUS_JS_PATH"><code>BUS_JS_PATH</code></a>; the <code>"data"</code> toolkit pack serves it.</div>
 <dl class="notes">
@@ -882,9 +990,26 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="ROWCACHE_JS_PATH">
+<h3>ROWCACHE_JS_PATH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-326">ROWCACHE_JS_PATH</a></span></div>
+<div class="block">[GET] path of the cached-table row store and query engine (<code>JuneauViews.rowCache</code>).
+ Loaded after the views runtime; the <code>"rowcache"</code> toolkit pack serves it, and only for pages that
+ have a <code>dataMode: cached</code> table.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.ViewsMixin.ROWCACHE_JS_PATH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="RUN_VIEW_JS_PATH">
 <h3>RUN_VIEW_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-319">RUN_VIEW_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-338">RUN_VIEW_JS_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in terminal-view module is served (relative to the host mount).
 
  <h4 class='section'>Load order is a contract, not a preference:</h4>
@@ -894,8 +1019,6 @@ loadScripts(document, 'script');</script>
  icons are built through <code>JuneauViews.helpers.icon</code>, which is resolved at call time, so loading before
  <code>juneau-helpers.js</code> is safe.</div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -908,7 +1031,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONFIG_JS_PATH">
 <h3>CONFIG_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-325">CONFIG_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-344">CONFIG_JS_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in column-chooser runtime is served (relative to the host mount).  A
  consumer adds this <code>&lt;script&gt;</code> after <code>juneau-views.js</code>; a non-configurable table never loads it.</div>
 <dl class="notes">
@@ -924,7 +1047,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONFIG_CSS_PATH">
 <h3>CONFIG_CSS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-330">CONFIG_CSS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-349">CONFIG_CSS_PATH</a></span></div>
 <div class="block">The URL path at which the opt-in column-chooser stylesheet is served (relative to the host mount).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -941,7 +1064,7 @@ loadScripts(document, 'script');</script>
 <h3>CALENDAR_JS_PATH</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="10.0.0",
             <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=false)
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-348">CALENDAR_JS_PATH</a></span></div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-367">CALENDAR_JS_PATH</a></span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">The calendar runtime now ships in the widget module; compose
    <a href="../widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> and use its constant of the same name.  This one
@@ -972,7 +1095,7 @@ loadScripts(document, 'script');</script>
 <h3>CALENDAR_CSS_PATH</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="10.0.0",
             <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=false)
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-358">CALENDAR_CSS_PATH</a></span></div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-377">CALENDAR_CSS_PATH</a></span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">The calendar stylesheet now ships in the widget module; compose
    <a href="../widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> and use its constant of the same name.  This one
@@ -992,7 +1115,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONSOLE_JS_PATH">
 <h3>CONSOLE_JS_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-382">CONSOLE_JS_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-401">CONSOLE_JS_PATH</a></span></div>
 <div class="block">The URL path at which the console shell runtime is served (relative to the host mount).
 
  <p>
@@ -1025,7 +1148,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-393">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-412">CONTRACT_VERSION</a></span></div>
 <div class="block">The frozen <code>VIEW_META</code> contract-version handshake constant. FTL <code>&lt;@card type="datatables"&gt;</code>
  catalogs emit this on the lifted <code>view</code> object.
 
@@ -1046,7 +1169,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="HEADER_CONTRACT_VERSION">
 <h3>HEADER_CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-400">HEADER_CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-419">HEADER_CONTRACT_VERSION</a></span></div>
 <div class="block">The app-header refresh-envelope contract-version handshake constant that the console shell bakes in.
  Deliberately distinct from <a href="#CONTRACT_VERSION"><code>CONTRACT_VERSION</code></a> and <a href="#BAR_CONTRACT_VERSION"><code>BAR_CONTRACT_VERSION</code></a>: a header-envelope
  revision must never force a view-sidecar or bar-sidecar bump, or vice-versa.</div>
@@ -1063,7 +1186,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="BAR_CONTRACT_VERSION">
 <h3>BAR_CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-406">BAR_CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-425">BAR_CONTRACT_VERSION</a></span></div>
 <div class="block">The bar-slot refresh-envelope contract-version handshake constant that the console shell bakes in.
  Deliberately a distinct constant from <a href="#HEADER_CONTRACT_VERSION"><code>HEADER_CONTRACT_VERSION</code></a> (see that constant).</div>
 <dl class="notes">
@@ -1079,7 +1202,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SLOT_CONTRACT_VERSION">
 <h3>SLOT_CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-413">SLOT_CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-432">SLOT_CONTRACT_VERSION</a></span></div>
 <div class="block">The slot-envelope (<code>SLOT_META</code>) contract-version handshake constant that <code>juneau-views.js</code>
  bakes in. Deliberately a distinct constant from <a href="#CONTRACT_VERSION"><code>CONTRACT_VERSION</code></a> (the
  inner <code>VIEW_META</code> object): a slot-envelope revision must never force a view-sidecar bump, or vice-versa.</div>
@@ -1096,7 +1219,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SYMBOL_SVG_PATH">
 <h3>SYMBOL_SVG_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-932">SYMBOL_SVG_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-1040">SYMBOL_SVG_PATH</a></span></div>
 <div class="block">The path of the single-symbol SVG route.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -1119,7 +1242,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ViewsMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-112">ViewsMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-110">ViewsMixin</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -1133,7 +1256,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getViewsScript()">
 <h3>getViewsScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-545">getViewsScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-579">getViewsScript</a></span>()</div>
 <div class="block">[GET /juneau-views.js] &mdash; serve the client initializer.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1144,7 +1267,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRibbonScript()">
 <h3>getRibbonScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-560">getRibbonScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-594">getRibbonScript</a></span>()</div>
 <div class="block">[GET /juneau-ribbon.js] &mdash; serve the ribbon/toolbar runtime.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1153,9 +1276,31 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getGridScript()">
+<h3>getGridScript</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-609">getGridScript</a></span>()</div>
+<div class="block">[GET /juneau-grid.js] &mdash; serve the table keyboard-grid logic.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The keyboard-grid script as a JavaScript <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getColayoutScript()">
+<h3>getColayoutScript</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-624">getColayoutScript</a></span>()</div>
+<div class="block">[GET /juneau-colayout.js] &mdash; serve the table column-layout logic.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The column-layout script as a JavaScript <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="getRendersScript()">
 <h3>getRendersScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-575">getRendersScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-639">getRendersScript</a></span>()</div>
 <div class="block">[GET /juneau-renders.js] &mdash; serve the renderer registry.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1166,7 +1311,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getViewsStylesheet()">
 <h3>getViewsStylesheet</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-590">getViewsStylesheet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-654">getViewsStylesheet</a></span>()</div>
 <div class="block">[GET /juneau-views.css] &mdash; serve the base view stylesheet.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1175,9 +1320,31 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getSvgScript()">
+<h3>getSvgScript</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-669">getSvgScript</a></span>()</div>
+<div class="block">[GET /juneau-svg.js] &mdash; serve the SVG drawing kit.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The SVG drawing kit as a JavaScript <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getSvgStylesheet()">
+<h3>getSvgStylesheet</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-684">getSvgStylesheet</a></span>()</div>
+<div class="block">[GET /juneau-svg.css] &mdash; serve the SVG drawing kit stylesheet.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The SVG drawing kit stylesheet as a CSS <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="getIconsScript()">
 <h3>getIconsScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-605">getIconsScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-699">getIconsScript</a></span>()</div>
 <div class="block">[GET /juneau-icons.js] &mdash; serve the icon registry.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1188,7 +1355,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSearchScript()">
 <h3>getSearchScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-620">getSearchScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-714">getSearchScript</a></span>()</div>
 <div class="block">[GET /juneau-search.js] &mdash; serve the column-search engine.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1199,7 +1366,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getPageStateScript()">
 <h3>getPageStateScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-635">getPageStateScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-729">getPageStateScript</a></span>()</div>
 <div class="block">[GET /juneau-pagestate.js] &mdash; serve the general page-state store.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1210,7 +1377,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getUrlStateScript()">
 <h3>getUrlStateScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-650">getUrlStateScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-744">getUrlStateScript</a></span>()</div>
 <div class="block">[GET /juneau-urlstate.js] &mdash; serve the shareable-link URL-state codec.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1221,7 +1388,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getBusScript()">
 <h3>getBusScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-665">getBusScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-759">getBusScript</a></span>()</div>
 <div class="block">[GET /juneau-bus.js] &mdash; serve the in-page message bus.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1232,7 +1399,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getModelScript()">
 <h3>getModelScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-680">getModelScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-774">getModelScript</a></span>()</div>
 <div class="block">[GET /juneau-model.js] &mdash; serve the client object model.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1243,7 +1410,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getModelInlineScript()">
 <h3>getModelInlineScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-695">getModelInlineScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-789">getModelInlineScript</a></span>()</div>
 <div class="block">[GET /juneau-model-inline.js] &mdash; serve the opt-in inline-handler compiler.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1254,7 +1421,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSymbolsSvg()">
 <h3>getSymbolsSvg</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-710">getSymbolsSvg</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-804">getSymbolsSvg</a></span>()</div>
 <div class="block">[GET /juneau-symbols.svg] &mdash; serve the shared SVG symbol sprite.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1265,7 +1432,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSymbolsMaterialSvg()">
 <h3>getSymbolsMaterialSvg</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-725">getSymbolsMaterialSvg</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-819">getSymbolsMaterialSvg</a></span>()</div>
 <div class="block">[GET /juneau-symbols-material.svg] &mdash; serve the opt-in Material Symbols Outlined sprite.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1276,7 +1443,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSymbolsLucideSvg()">
 <h3>getSymbolsLucideSvg</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-740">getSymbolsLucideSvg</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-834">getSymbolsLucideSvg</a></span>()</div>
 <div class="block">[GET /juneau-symbols-lucide.svg] &mdash; serve the Lucide base sprite (the lowest icon layer).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1287,7 +1454,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRegionsScript()">
 <h3>getRegionsScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-755">getRegionsScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-849">getRegionsScript</a></span>()</div>
 <div class="block">[GET /juneau-regions.js] &mdash; serve the opt-in region-populate runtime.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1298,7 +1465,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getHelpersScript()">
 <h3>getHelpersScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-770">getHelpersScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-864">getHelpersScript</a></span>()</div>
 <div class="block">[GET /juneau-helpers.js] &mdash; serve the opt-in region-populate paint library.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1309,8 +1476,19 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getDataScript()">
 <h3>getDataScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-785">getDataScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-879">getDataScript</a></span>()</div>
 <div class="block">[GET /juneau-data.js] &mdash; serve the DataRegistry runtime.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The runtime as a JavaScript <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getRowCacheScript()">
+<h3>getRowCacheScript</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-894">getRowCacheScript</a></span>()</div>
+<div class="block">[GET /juneau-rowcache.js] &mdash; serve the cached-table row store and query engine.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The runtime as a JavaScript <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
@@ -1320,20 +1498,18 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getTerminalViewScript()">
 <h3>getTerminalViewScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-801">getTerminalViewScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-909">getTerminalViewScript</a></span>()</div>
 <div class="block">[GET /juneau-terminal-view.js] &mdash; serve the opt-in terminal-view module.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The terminal-view module as a JavaScript <a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a>.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getConfigScript()">
 <h3>getConfigScript</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-816">getConfigScript</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-924">getConfigScript</a></span>()</div>
 <div class="block">[GET /juneau-config.js] &mdash; serve the opt-in column-chooser runtime (column configuration is localStorage-persisted).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1344,7 +1520,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getConfigStylesheet()">
 <h3>getConfigStylesheet</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-831">getConfigStylesheet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-939">getConfigStylesheet</a></span>()</div>
 <div class="block">[GET /juneau-config.css] &mdash; serve the opt-in column-chooser stylesheet.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1355,7 +1531,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="viewAssetUrl(java.lang.String)">
 <h3>viewAssetUrl</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-852">viewAssetUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-960">viewAssetUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <div class="block">Returns the servlet-relative URL for a served asset, carrying a <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-
  sensitive cache-buster suitable for a page's <code>head=</code> block (see the class Javadoc's cache-busting
  section for why the buster is content- rather than purely version-keyed).</div>
@@ -1363,8 +1539,8 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>path</code> - One of the asset path constants (<a href="#VIEWS_JS_PATH"><code>VIEWS_JS_PATH</code></a>, <a href="#RIBBON_JS_PATH"><code>RIBBON_JS_PATH</code></a>,
    <a href="#BUS_JS_PATH"><code>BUS_JS_PATH</code></a>, <a href="#RENDERS_JS_PATH"><code>RENDERS_JS_PATH</code></a>, <a href="#VIEWS_CSS_PATH"><code>VIEWS_CSS_PATH</code></a>, <a href="#ICONS_JS_PATH"><code>ICONS_JS_PATH</code></a>, <a href="#SYMBOLS_SVG_PATH"><code>SYMBOLS_SVG_PATH</code></a>,
-   <a href="#SYMBOLS_MATERIAL_SVG_PATH"><code>SYMBOLS_MATERIAL_SVG_PATH</code></a>, <a href="#SYMBOLS_LUCIDE_SVG_PATH"><code>SYMBOLS_LUCIDE_SVG_PATH</code></a>, <a href="#REGIONS_JS_PATH"><code>REGIONS_JS_PATH</code></a>, <a href="#HELPERS_JS_PATH"><code>HELPERS_JS_PATH</code></a>, <a href="#DATA_JS_PATH"><code>DATA_JS_PATH</code></a>, <a href="#RUN_VIEW_JS_PATH"><code>RUN_VIEW_JS_PATH</code></a>, <a href="#CONFIG_JS_PATH"><code>CONFIG_JS_PATH</code></a>, <a href="#CONFIG_CSS_PATH"><code>CONFIG_CSS_PATH</code></a>,
-   <a href="#CALENDAR_JS_PATH"><code>CALENDAR_JS_PATH</code></a>, <a href="#CALENDAR_CSS_PATH"><code>CALENDAR_CSS_PATH</code></a>, <a href="#DATATABLES_JS_PATH"><code>DATATABLES_JS_PATH</code></a>, <a href="#MODEL_JS_PATH"><code>MODEL_JS_PATH</code></a>, <a href="#MODEL_INLINE_JS_PATH"><code>MODEL_INLINE_JS_PATH</code></a>).</dd>
+   <a href="#SYMBOLS_MATERIAL_SVG_PATH"><code>SYMBOLS_MATERIAL_SVG_PATH</code></a>, <a href="#SYMBOLS_LUCIDE_SVG_PATH"><code>SYMBOLS_LUCIDE_SVG_PATH</code></a>, <a href="#REGIONS_JS_PATH"><code>REGIONS_JS_PATH</code></a>, <a href="#HELPERS_JS_PATH"><code>HELPERS_JS_PATH</code></a>, <a href="#DATA_JS_PATH"><code>DATA_JS_PATH</code></a>, <a href="#ROWCACHE_JS_PATH"><code>ROWCACHE_JS_PATH</code></a>, <a href="#RUN_VIEW_JS_PATH"><code>RUN_VIEW_JS_PATH</code></a>, <a href="#CONFIG_JS_PATH"><code>CONFIG_JS_PATH</code></a>, <a href="#CONFIG_CSS_PATH"><code>CONFIG_CSS_PATH</code></a>,
+   <a href="#CALENDAR_JS_PATH"><code>CALENDAR_JS_PATH</code></a>, <a href="#CALENDAR_CSS_PATH"><code>CALENDAR_CSS_PATH</code></a>, <a href="#DATATABLES_JS_PATH"><code>DATATABLES_JS_PATH</code></a>, <a href="#MODEL_JS_PATH"><code>MODEL_JS_PATH</code></a>, <a href="#MODEL_INLINE_JS_PATH"><code>MODEL_INLINE_JS_PATH</code></a>, <a href="#SVG_JS_PATH"><code>SVG_JS_PATH</code></a>, <a href="#SVG_CSS_PATH"><code>SVG_CSS_PATH</code></a>).</dd>
 <dt>Returns:</dt>
 <dd>The servlet-relative asset URL with the version+content-hash cache-buster appended.</dd>
 </dl>
@@ -1373,7 +1549,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="viewAssetUrl(org.apache.juneau.rest.server.RestRequest,java.lang.String)">
 <h3>viewAssetUrl</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-876">viewAssetUrl</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-984">viewAssetUrl</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <div class="block">Returns a real, browser-fetchable <b>absolute</b> URL for a served asset, resolved against the given
  request's context path and mount &mdash; carrying the same <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-
@@ -1391,8 +1567,8 @@ loadScripts(document, 'script');</script>
 <dd><code>req</code> - The current request, supplying the context path/mount to resolve against.</dd>
 <dd><code>path</code> - One of the asset path constants (<a href="#VIEWS_JS_PATH"><code>VIEWS_JS_PATH</code></a>, <a href="#RIBBON_JS_PATH"><code>RIBBON_JS_PATH</code></a>,
    <a href="#BUS_JS_PATH"><code>BUS_JS_PATH</code></a>, <a href="#RENDERS_JS_PATH"><code>RENDERS_JS_PATH</code></a>, <a href="#VIEWS_CSS_PATH"><code>VIEWS_CSS_PATH</code></a>, <a href="#ICONS_JS_PATH"><code>ICONS_JS_PATH</code></a>, <a href="#SYMBOLS_SVG_PATH"><code>SYMBOLS_SVG_PATH</code></a>,
-   <a href="#SYMBOLS_MATERIAL_SVG_PATH"><code>SYMBOLS_MATERIAL_SVG_PATH</code></a>, <a href="#SYMBOLS_LUCIDE_SVG_PATH"><code>SYMBOLS_LUCIDE_SVG_PATH</code></a>, <a href="#REGIONS_JS_PATH"><code>REGIONS_JS_PATH</code></a>, <a href="#HELPERS_JS_PATH"><code>HELPERS_JS_PATH</code></a>, <a href="#DATA_JS_PATH"><code>DATA_JS_PATH</code></a>, <a href="#RUN_VIEW_JS_PATH"><code>RUN_VIEW_JS_PATH</code></a>, <a href="#CONFIG_JS_PATH"><code>CONFIG_JS_PATH</code></a>, <a href="#CONFIG_CSS_PATH"><code>CONFIG_CSS_PATH</code></a>,
-   <a href="#CALENDAR_JS_PATH"><code>CALENDAR_JS_PATH</code></a>, <a href="#CALENDAR_CSS_PATH"><code>CALENDAR_CSS_PATH</code></a>, <a href="#DATATABLES_JS_PATH"><code>DATATABLES_JS_PATH</code></a>, <a href="#MODEL_JS_PATH"><code>MODEL_JS_PATH</code></a>, <a href="#MODEL_INLINE_JS_PATH"><code>MODEL_INLINE_JS_PATH</code></a>).</dd>
+   <a href="#SYMBOLS_MATERIAL_SVG_PATH"><code>SYMBOLS_MATERIAL_SVG_PATH</code></a>, <a href="#SYMBOLS_LUCIDE_SVG_PATH"><code>SYMBOLS_LUCIDE_SVG_PATH</code></a>, <a href="#REGIONS_JS_PATH"><code>REGIONS_JS_PATH</code></a>, <a href="#HELPERS_JS_PATH"><code>HELPERS_JS_PATH</code></a>, <a href="#DATA_JS_PATH"><code>DATA_JS_PATH</code></a>, <a href="#ROWCACHE_JS_PATH"><code>ROWCACHE_JS_PATH</code></a>, <a href="#RUN_VIEW_JS_PATH"><code>RUN_VIEW_JS_PATH</code></a>, <a href="#CONFIG_JS_PATH"><code>CONFIG_JS_PATH</code></a>, <a href="#CONFIG_CSS_PATH"><code>CONFIG_CSS_PATH</code></a>,
+   <a href="#CALENDAR_JS_PATH"><code>CALENDAR_JS_PATH</code></a>, <a href="#CALENDAR_CSS_PATH"><code>CALENDAR_CSS_PATH</code></a>, <a href="#DATATABLES_JS_PATH"><code>DATATABLES_JS_PATH</code></a>, <a href="#MODEL_JS_PATH"><code>MODEL_JS_PATH</code></a>, <a href="#MODEL_INLINE_JS_PATH"><code>MODEL_INLINE_JS_PATH</code></a>, <a href="#SVG_JS_PATH"><code>SVG_JS_PATH</code></a>, <a href="#SVG_CSS_PATH"><code>SVG_CSS_PATH</code></a>).</dd>
 <dt>Returns:</dt>
 <dd>The absolute asset URL with the version+content-hash cache-buster appended.</dd>
 </dl>
@@ -1403,7 +1579,7 @@ loadScripts(document, 'script');</script>
 <h3>getCalendarScript</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="10.0.0",
             <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=false)
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-887">getCalendarScript</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-995">getCalendarScript</a></span>()</div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">Compose <a href="../widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.  This mount stays so that an
    application composing only this mixin keeps serving the asset at the same URL with the same body.</div>
@@ -1420,7 +1596,7 @@ loadScripts(document, 'script');</script>
 <h3>getCalendarStylesheet</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="10.0.0",
             <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=false)
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-905">getCalendarStylesheet</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-1013">getCalendarStylesheet</a></span>()</div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">Compose <a href="../widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.  This mount stays so that an
    application composing only this mixin keeps serving the asset at the same URL with the same body.</div>
@@ -1435,7 +1611,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getConsoleJs()">
 <h3>getConsoleJs</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-921">getConsoleJs</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-1029">getConsoleJs</a></span>()</div>
 <div class="block">[GET /juneau-console.js] &mdash; serve the console shell runtime from the console-ui module's classpath.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1446,7 +1622,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSymbol(java.lang.String)">
 <h3>getSymbol</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-943">getSymbol</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("file")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewsMixin.html#line-1051">getSymbol</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("file")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;file)</span></div>
 <div class="block">[GET /juneau-symbol/{name}.svg] &mdash; serve one built-in symbol as a standalone SVG, for use as a favicon.</div>
 <dl class="notes">

@@ -84,17 +84,13 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-34">HttpUriPart</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-32">HttpUriPart</a></span>
 <span class="extends-implements">extends <a href="HttpPartBean.html" title="class in org.apache.juneau.http.part">HttpPartBean</a></span></div>
 <div class="block">An <a href="../HttpPart.html" title="interface in org.apache.juneau.http"><code>HttpPart</code></a> whose value is a URI.
 
  <p>
  Mirrors the semantics of <code>BasicUriPart</code> from <code>juneau-rest-common-classic</code> without
  the Apache HttpCore dependency.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -191,7 +187,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,java.lang.String)">
 <h3>HttpUriPart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-81">HttpUriPart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-79">HttpUriPart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Constructor accepting a wire-format string value.</div>
 <dl class="notes">
@@ -204,7 +200,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,java.net.URI)">
 <h3>HttpUriPart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-93">HttpUriPart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-91">HttpUriPart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&nbsp;value)</span></div>
 <div class="block">Constructor accepting a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link"><code>URI</code></a> value.</div>
 <dl class="notes">
@@ -217,7 +213,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,java.util.function.Supplier)">
 <h3>HttpUriPart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-105">HttpUriPart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-103">HttpUriPart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&gt;&nbsp;supplier)</span></div>
 <div class="block">Constructor accepting a lazy <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link"><code>URI</code></a> supplier.</div>
 <dl class="notes">
@@ -238,7 +234,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.net.URI)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpUriPart.html" title="class in org.apache.juneau.http.part">HttpUriPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-46">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpUriPart.html" title="class in org.apache.juneau.http.part">HttpUriPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-44">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&nbsp;value)</span></div>
 <div class="block">Creates an <a href="HttpUriPart.html" title="class in org.apache.juneau.http.part"><code>HttpUriPart</code></a> with the given name and URI value.</div>
 <dl class="notes">
@@ -253,7 +249,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofString(java.lang.String,java.lang.String)">
 <h3>ofString</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpUriPart.html" title="class in org.apache.juneau.http.part">HttpUriPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-57">ofString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpUriPart.html" title="class in org.apache.juneau.http.part">HttpUriPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-55">ofString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Creates an <a href="HttpUriPart.html" title="class in org.apache.juneau.http.part"><code>HttpUriPart</code></a> by parsing the given wire value.</div>
 <dl class="notes">
@@ -268,7 +264,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofLazy(java.lang.String,java.util.function.Supplier)">
 <h3>ofLazy</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpUriPart.html" title="class in org.apache.juneau.http.part">HttpUriPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-68">ofLazy</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpUriPart.html" title="class in org.apache.juneau.http.part">HttpUriPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-66">ofLazy</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&gt;&nbsp;supplier)</span></div>
 <div class="block">Creates an <a href="HttpUriPart.html" title="class in org.apache.juneau.http.part"><code>HttpUriPart</code></a> with a lazy URI supplier.</div>
 <dl class="notes">
@@ -283,7 +279,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="asUri()">
 <h3>asUri</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-119">asUri</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-117">asUri</a></span>()</div>
 <div class="block">Returns the value as an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link"><code>Optional</code></a><code>&lt;URI&gt;</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -294,7 +290,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="orElse(java.net.URI)">
 <h3>orElse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-129">orElse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&nbsp;other)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-127">orElse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&nbsp;other)</span></div>
 <div class="block">Returns the value if present, otherwise returns <code>other</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -307,7 +303,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toUri()">
 <h3>toUri</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-139">toUri</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpUriPart.html#line-137">toUri</a></span>()</div>
 <div class="block">Returns the value as a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link"><code>URI</code></a>, or <code>null</code> if not set.</div>
 <dl class="notes">
 <dt>Returns:</dt>

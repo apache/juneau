@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpElicitationHandler.html#line-45">McpElicitationHandler</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpElicitationHandler.html#line-43">McpElicitationHandler</a></span></div>
 <div class="block">Caller-supplied callback that answers one round of server&rarr;client MCP <code>2026-07-28</code> SEP-2322
  elicitation requests during a client-side Multi-Round-Trip-Request (MRTR) auto-resume loop.
 
@@ -98,10 +98,6 @@ loadScripts(document, 'script');</script>
  <a href="../../../../bean/mcp/v20260728/ElicitAction.html#DECLINE"><code>ElicitAction.DECLINE</code></a>/<a href="../../../../bean/mcp/v20260728/ElicitAction.html#CANCEL"><code>ElicitAction.CANCEL</code></a> to refuse. Decline/cancel answers are still sent back
  to the server (which decides the terminal outcome of a refused elicitation); the client does not short-circuit
  them locally.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -138,7 +134,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="elicit(java.util.Map)">
 <h3>elicit</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitResult</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpElicitationHandler.html#line-67">elicit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../../../bean/mcp/v20260728/ElicitRequest.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitRequest</a>&gt;&nbsp;requests)</span>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitResult</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpElicitationHandler.html#line-65">elicit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../../../bean/mcp/v20260728/ElicitRequest.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitRequest</a>&gt;&nbsp;requests)</span>
                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Answers one round of elicitation requests.
 

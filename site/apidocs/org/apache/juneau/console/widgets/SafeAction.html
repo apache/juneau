@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code>, <code><a href="ActionBarItem.html" title="interface in org.apache.juneau.console.widgets">ActionBarItem</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-29">SafeAction</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-27">SafeAction</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a>&gt;
 implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.console.widgets">ActionBarItem</a></span></div>
 <div class="block">A client-only <a href="ActionBarItem.html" title="interface in org.apache.juneau.console.widgets"><code>ActionBarItem</code></a> with no endpoint.
@@ -93,10 +93,6 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
  This slice ships <a href="#COLLAPSE"><code>COLLAPSE</code></a> (collapse the child row).  Unlike an <a href="ActionRef.html" title="class in org.apache.juneau.console.widgets"><code>ActionRef</code></a>, a safe action is
  enabled immediately &mdash; including during an in-flight expand GET and after a failed GET &mdash; so the
  user can dismiss a loading or error panel.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -179,7 +175,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="COLLAPSE">
 <h3>COLLAPSE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-32">COLLAPSE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-30">COLLAPSE</a></span></div>
 <div class="block">Collapse the expanded child row.</div>
 </section>
 </li>
@@ -194,7 +190,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-29">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-27">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -206,7 +202,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-29">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SafeAction.html" title="enum class in org.apache.juneau.console.widgets">SafeAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-27">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -225,7 +221,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-47">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-45">wire</a></span>()</div>
 <div class="block">Returns the wire token stamped onto <code>data-juneau-safe</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -236,7 +232,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="label()">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-56">label</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/SafeAction.html#line-54">label</a></span>()</div>
 <div class="block">Returns the built-in button label, painted with <code>textContent</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>

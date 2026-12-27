@@ -72,50 +72,49 @@
 <span class="source-line-no">059</span><span id="line-59"> * &lt;/ul&gt;</span>
 <span class="source-line-no">060</span><span id="line-60"> *</span>
 <span class="source-line-no">061</span><span id="line-61"> * @serial exclude</span>
-<span class="source-line-no">062</span><span id="line-62"> * @since 10.0.0</span>
-<span class="source-line-no">063</span><span id="line-63"> */</span>
-<span class="source-line-no">064</span><span id="line-64">@Rest</span>
-<span class="source-line-no">065</span><span id="line-65">public abstract class ViewServlet extends RestServlet {</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   private static final long serialVersionUID = 1L;</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">   /**</span>
-<span class="source-line-no">070</span><span id="line-70">    * Returns the per-engine {@link RawTemplateDispatcher} this servlet delegates raw template</span>
-<span class="source-line-no">071</span><span id="line-71">    * dispatch to.</span>
-<span class="source-line-no">072</span><span id="line-72">    *</span>
-<span class="source-line-no">073</span><span id="line-73">    * &lt;p&gt;</span>
-<span class="source-line-no">074</span><span id="line-74">    * Typically the matching flavor-neutral {@code &lt;Engine&gt;Dispatcher} worker (which implements</span>
-<span class="source-line-no">075</span><span id="line-75">    * {@link RawTemplateDispatcher}).  Never {@code null}.</span>
-<span class="source-line-no">076</span><span id="line-76">    *</span>
-<span class="source-line-no">077</span><span id="line-77">    * @return The raw-template dispatcher. Never {@code null}.</span>
-<span class="source-line-no">078</span><span id="line-78">    */</span>
-<span class="source-line-no">079</span><span id="line-79">   protected abstract RawTemplateDispatcher dispatcher();</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">   /**</span>
-<span class="source-line-no">082</span><span id="line-82">    * [GET /*] &amp;mdash; render the raw template identified by the trailing path under this servlet's</span>
-<span class="source-line-no">083</span><span id="line-83">    * sibling top-level mount.</span>
-<span class="source-line-no">084</span><span id="line-84">    *</span>
-<span class="source-line-no">085</span><span id="line-85">    * &lt;p&gt;</span>
-<span class="source-line-no">086</span><span id="line-86">    * The {@code @Path("/*") String path} captures the multi-segment remainder after the mount</span>
-<span class="source-line-no">087</span><span id="line-87">    * prefix (e.g. a request for {@code /jsp/admin/dashboard.jsp} on a servlet mounted at</span>
-<span class="source-line-no">088</span><span id="line-88">    * {@code /jsp/*} matches with {@code path = "admin/dashboard.jsp"}).  Delegates verbatim to the</span>
-<span class="source-line-no">089</span><span id="line-89">    * shared {@link RawTemplateDispatcher}.</span>
-<span class="source-line-no">090</span><span id="line-90">    *</span>
-<span class="source-line-no">091</span><span id="line-91">    * @param path The trailing path segment after the mount prefix.</span>
-<span class="source-line-no">092</span><span id="line-92">    * @param req The current REST request.</span>
-<span class="source-line-no">093</span><span id="line-93">    * @param res The current REST response.</span>
-<span class="source-line-no">094</span><span id="line-94">    * @throws IOException If the underlying response writer fails.</span>
-<span class="source-line-no">095</span><span id="line-95">    */</span>
-<span class="source-line-no">096</span><span id="line-96">   @RestGet(</span>
-<span class="source-line-no">097</span><span id="line-97">      path="/*",</span>
-<span class="source-line-no">098</span><span id="line-98">      summary="View",</span>
-<span class="source-line-no">099</span><span id="line-99">      description="Render a raw template under this servlet's sibling top-level mount.",</span>
-<span class="source-line-no">100</span><span id="line-100">      swagger=@OpSwagger(ignore=true)</span>
-<span class="source-line-no">101</span><span id="line-101">   )</span>
-<span class="source-line-no">102</span><span id="line-102">   public void render(@Path("/*") String path, RestRequest req, RestResponse res) throws IOException {</span>
-<span class="source-line-no">103</span><span id="line-103">      dispatcher().render(path, req, res);</span>
-<span class="source-line-no">104</span><span id="line-104">   }</span>
-<span class="source-line-no">105</span><span id="line-105">}</span>
+<span class="source-line-no">062</span><span id="line-62"> */</span>
+<span class="source-line-no">063</span><span id="line-63">@Rest</span>
+<span class="source-line-no">064</span><span id="line-64">public abstract class ViewServlet extends RestServlet {</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">   private static final long serialVersionUID = 1L;</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /**</span>
+<span class="source-line-no">069</span><span id="line-69">    * Returns the per-engine {@link RawTemplateDispatcher} this servlet delegates raw template</span>
+<span class="source-line-no">070</span><span id="line-70">    * dispatch to.</span>
+<span class="source-line-no">071</span><span id="line-71">    *</span>
+<span class="source-line-no">072</span><span id="line-72">    * &lt;p&gt;</span>
+<span class="source-line-no">073</span><span id="line-73">    * Typically the matching flavor-neutral {@code &lt;Engine&gt;Dispatcher} worker (which implements</span>
+<span class="source-line-no">074</span><span id="line-74">    * {@link RawTemplateDispatcher}).  Never {@code null}.</span>
+<span class="source-line-no">075</span><span id="line-75">    *</span>
+<span class="source-line-no">076</span><span id="line-76">    * @return The raw-template dispatcher. Never {@code null}.</span>
+<span class="source-line-no">077</span><span id="line-77">    */</span>
+<span class="source-line-no">078</span><span id="line-78">   protected abstract RawTemplateDispatcher dispatcher();</span>
+<span class="source-line-no">079</span><span id="line-79"></span>
+<span class="source-line-no">080</span><span id="line-80">   /**</span>
+<span class="source-line-no">081</span><span id="line-81">    * [GET /*] &amp;mdash; render the raw template identified by the trailing path under this servlet's</span>
+<span class="source-line-no">082</span><span id="line-82">    * sibling top-level mount.</span>
+<span class="source-line-no">083</span><span id="line-83">    *</span>
+<span class="source-line-no">084</span><span id="line-84">    * &lt;p&gt;</span>
+<span class="source-line-no">085</span><span id="line-85">    * The {@code @Path("/*") String path} captures the multi-segment remainder after the mount</span>
+<span class="source-line-no">086</span><span id="line-86">    * prefix (e.g. a request for {@code /jsp/admin/dashboard.jsp} on a servlet mounted at</span>
+<span class="source-line-no">087</span><span id="line-87">    * {@code /jsp/*} matches with {@code path = "admin/dashboard.jsp"}).  Delegates verbatim to the</span>
+<span class="source-line-no">088</span><span id="line-88">    * shared {@link RawTemplateDispatcher}.</span>
+<span class="source-line-no">089</span><span id="line-89">    *</span>
+<span class="source-line-no">090</span><span id="line-90">    * @param path The trailing path segment after the mount prefix.</span>
+<span class="source-line-no">091</span><span id="line-91">    * @param req The current REST request.</span>
+<span class="source-line-no">092</span><span id="line-92">    * @param res The current REST response.</span>
+<span class="source-line-no">093</span><span id="line-93">    * @throws IOException If the underlying response writer fails.</span>
+<span class="source-line-no">094</span><span id="line-94">    */</span>
+<span class="source-line-no">095</span><span id="line-95">   @RestGet(</span>
+<span class="source-line-no">096</span><span id="line-96">      path="/*",</span>
+<span class="source-line-no">097</span><span id="line-97">      summary="View",</span>
+<span class="source-line-no">098</span><span id="line-98">      description="Render a raw template under this servlet's sibling top-level mount.",</span>
+<span class="source-line-no">099</span><span id="line-99">      swagger=@OpSwagger(ignore=true)</span>
+<span class="source-line-no">100</span><span id="line-100">   )</span>
+<span class="source-line-no">101</span><span id="line-101">   public void render(@Path("/*") String path, RestRequest req, RestResponse res) throws IOException {</span>
+<span class="source-line-no">102</span><span id="line-102">      dispatcher().render(path, req, res);</span>
+<span class="source-line-no">103</span><span id="line-103">   }</span>
+<span class="source-line-no">104</span><span id="line-104">}</span>
 
 
 

@@ -716,7 +716,18 @@
 <a class="jxr_linenumber" name="L708" href="#L708">708</a> 		assertNull(read(x, <span class="jxr_string">"files/test1/dir/e.txt"</span>));
 <a class="jxr_linenumber" name="L709" href="#L709">709</a> 		assertContains(<span class="jxr_string">"[home:/files/test1/e.txt]"</span>, read(x, <span class="jxr_string">"files/test1/e.txt"</span>));
 <a class="jxr_linenumber" name="L710" href="#L710">710</a> 	}
-<a class="jxr_linenumber" name="L711" href="#L711">711</a> }
+<a class="jxr_linenumber" name="L711" href="#L711">711</a> 
+<a class="jxr_linenumber" name="L712" href="#L712">712</a> 	@Test <strong class="jxr_keyword">void</strong> f02_baselineExclusionsSurviveCustomExclude(@TempDir Path dir) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L713" href="#L713">713</a> 		Files.writeString(dir.resolve(<span class="jxr_string">"a.properties"</span>), <span class="jxr_string">"k=v"</span>);
+<a class="jxr_linenumber" name="L714" href="#L714">714</a> 		Files.writeString(dir.resolve(<span class="jxr_string">"b.txt"</span>), <span class="jxr_string">"hello"</span>);
+<a class="jxr_linenumber" name="L715" href="#L715">715</a> 		<strong class="jxr_keyword">var</strong> x = FileFinder.create().path(dir).exclude(<span class="jxr_string">"(.*/)?nomatch"</span>).build();
+<a class="jxr_linenumber" name="L716" href="#L716">716</a> 		assertNull(read(x, <span class="jxr_string">"a.properties"</span>));
+<a class="jxr_linenumber" name="L717" href="#L717">717</a> 		assertContains(<span class="jxr_string">"hello"</span>, read(x, <span class="jxr_string">"b.txt"</span>));
+<a class="jxr_linenumber" name="L718" href="#L718">718</a> 		<strong class="jxr_keyword">var</strong> y = FileFinder.create().path(dir).exclude().build();
+<a class="jxr_linenumber" name="L719" href="#L719">719</a> 		assertNull(read(y, <span class="jxr_string">"a.properties"</span>));
+<a class="jxr_linenumber" name="L720" href="#L720">720</a> 		assertContains(<span class="jxr_string">"hello"</span>, read(y, <span class="jxr_string">"b.txt"</span>));
+<a class="jxr_linenumber" name="L721" href="#L721">721</a> 	}
+<a class="jxr_linenumber" name="L722" href="#L722">722</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

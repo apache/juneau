@@ -100,7 +100,7 @@
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  				<em class="jxr_comment">// Sort by id, newest first, so the placed order is the first row.  With the View Settings gear the sort controls are Juneau's .juneau-view-col-sort-icon; the Id column is first.</em>
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  				eval(<span class="jxr_string">"window.__orderId = /Placed order '(&#92;&#92;d+)'/.exec(document.body.textContent)[1]"</span>),
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>  				eval(<span class="jxr_string">"document.querySelector('th .juneau-view-col-sort-icon').click()"</span>),
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  				wait(<span class="jxr_string">"document.querySelector('table tbody tr td:nth-child(2)')?.textContent.trim() === window.__orderId"</span>)),
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  				wait(<span class="jxr_string">"(() =&gt; { const i = Array.from(document.querySelectorAll('table thead th')).findIndex(h =&gt; h.textContent.trim().startsWith('Id')); return i &gt;= 0 &amp;&amp; document.querySelector('table tbody tr')?.children[i]?.textContent.trim() === window.__orderId; })()"</span>)),
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  			<span class="jxr_string">"queries"</span>, Map.ofEntries(
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  				Map.entry(<span class="jxr_string">"step1"</span>, <span class="jxr_string">"window.__step1"</span>), Map.entry(<span class="jxr_string">"dateType"</span>, <span class="jxr_string">"window.__dateType"</span>),
 <a class="jxr_linenumber" name="L98" href="#L98">98</a>  				Map.entry(<span class="jxr_string">"firstFits"</span>, <span class="jxr_string">"window.__firstFits"</span>), Map.entry(<span class="jxr_string">"firstWidth"</span>, <span class="jxr_string">"window.__firstWidth"</span>), Map.entry(<span class="jxr_string">"fontPx"</span>, <span class="jxr_string">"window.__fontPx"</span>), Map.entry(<span class="jxr_string">"innerWidth"</span>, <span class="jxr_string">"window.__innerWidth"</span>), Map.entry(<span class="jxr_string">"firstRect"</span>, <span class="jxr_string">"window.__firstRect"</span>), Map.entry(<span class="jxr_string">"petId"</span>, <span class="jxr_string">"window.__petId"</span>),
@@ -156,7 +156,7 @@
 <a class="jxr_linenumber" name="L148" href="#L148">148</a> 		assertTrue(row.startsWith(String.valueOf(query(c, <span class="jxr_string">"orderId"</span>)) + query(c, <span class="jxr_string">"petId"</span>)), row);
 <a class="jxr_linenumber" name="L149" href="#L149">149</a> 		<em class="jxr_comment">// A date-only value renders as the calendar day it names, in any browser time zone.</em>
 <a class="jxr_linenumber" name="L150" href="#L150">150</a> 		assertTrue(row.matches(<span class="jxr_string">".*"</span> + shown + <span class="jxr_string">".*"</span>), row);
-<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertTrue(row.endsWith(<span class="jxr_string">"PLACED"</span>), row);
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertTrue(row.contains(<span class="jxr_string">"PLACED"</span>), row);
 <a class="jxr_linenumber" name="L152" href="#L152">152</a> 	}
 <a class="jxr_linenumber" name="L153" href="#L153">153</a> 
 <a class="jxr_linenumber" name="L154" href="#L154">154</a> 	@Test <strong class="jxr_keyword">void</strong> a01_wideViewport() {

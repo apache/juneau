@@ -81,7 +81,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="../../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../../commons/bean/BeanType.html#properties()">properties</a>="path,methods,summary,description,deprecated",
           <a href="../../../commons/bean/BeanType.html#findFluentSetters()">findFluentSetters</a>=true)
 <a href="../../../http/Response.html" title="annotation interface in org.apache.juneau.http">@Response</a>(<a href="../../../http/Response.html#schema()">schema</a>=<a href="../../../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../../../commons/Schema.html#ignore()">ignore</a>=true))
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-51">RouteDescription</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-50">RouteDescription</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Describes a single route (an <code>@RestOp</code>-annotated method) in a route-index listing.
 
@@ -103,10 +103,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="ResourceDescription.html" title="class in org.apache.juneau.rest.server.beans"><code>ResourceDescription</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/UtilityBeans">Utility Beans</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -214,14 +210,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>RouteDescription</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-62">RouteDescription</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-61">RouteDescription</a></span>()</div>
 <div class="block">No-arg bean constructor.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,java.util.List,java.lang.String,java.lang.String,boolean)">
 <h3>RouteDescription</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-73">RouteDescription</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-72">RouteDescription</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;methods,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;summary,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description,
@@ -249,7 +245,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getPath()">
 <h3>getPath</h3>
 <div class="member-signature"><span class="annotations"><a href="../../../marshall/html/Html.html" title="annotation interface in org.apache.juneau.marshall.html">@Html</a>(<a href="../../../marshall/html/Html.html#link()">link</a>="servlet:{path}")
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-89">getPath</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-88">getPath</a></span>()</div>
 <div class="block">Returns the mount path of the operation.
 
  <p>
@@ -263,7 +259,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="path(java.lang.String)">
 <h3>path</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-98">path</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-97">path</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the mount path of the operation.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -276,7 +272,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getMethods()">
 <h3>getMethods</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-108">getMethods</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-107">getMethods</a></span>()</div>
 <div class="block">Returns the HTTP methods the operation responds to.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -287,7 +283,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="methods(java.util.List)">
 <h3>methods</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-116">methods</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-115">methods</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
 <div class="block">Sets the HTTP methods the operation responds to.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -300,7 +296,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSummary()">
 <h3>getSummary</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-126">getSummary</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-125">getSummary</a></span>()</div>
 <div class="block">Returns the operation summary.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -311,7 +307,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="summary(java.lang.String)">
 <h3>summary</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-134">summary</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-133">summary</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the operation summary.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -324,7 +320,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getDescription()">
 <h3>getDescription</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-144">getDescription</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-143">getDescription</a></span>()</div>
 <div class="block">Returns the operation description.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -335,7 +331,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="description(java.lang.String)">
 <h3>description</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-152">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-151">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the operation description.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -348,7 +344,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isDeprecated()">
 <h3>isDeprecated</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-162">isDeprecated</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-161">isDeprecated</a></span>()</div>
 <div class="block">Returns whether the operation is deprecated.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -359,7 +355,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="deprecated(boolean)">
 <h3>deprecated</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-170">deprecated</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RouteDescription.html" title="class in org.apache.juneau.rest.server.beans">RouteDescription</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/beans/RouteDescription.html#line-169">deprecated</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Sets whether the operation is deprecated.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

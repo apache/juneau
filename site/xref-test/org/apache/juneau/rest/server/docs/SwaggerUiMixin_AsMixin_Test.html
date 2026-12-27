@@ -50,7 +50,7 @@
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  <strong class="jxr_keyword">class</strong> <a name="SwaggerUiMixin_AsMixin_Test" href="../../../../../../org/apache/juneau/rest/server/docs/SwaggerUiMixin_AsMixin_Test.html#SwaggerUiMixin_AsMixin_Test">SwaggerUiMixin_AsMixin_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	@Rest(mixins=SwaggerUiMixin.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	@Rest(mixins=SwaggerUiMixin.<strong class="jxr_keyword">class</strong>, management=<span class="jxr_string">"DELEGATE"</span>)
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> A <strong class="jxr_keyword">extends</strong> BasicRestServlet {
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  		@RestGet(path=<span class="jxr_string">"/items"</span>) <strong class="jxr_keyword">public</strong> String items() { <strong class="jxr_keyword">return</strong> <span class="jxr_string">"items"</span>; }

@@ -763,443 +763,438 @@
 <span class="source-line-no">750</span><span id="line-750">    * &lt;/ul&gt;</span>
 <span class="source-line-no">751</span><span id="line-751">    *</span>
 <span class="source-line-no">752</span><span id="line-752">    * @return The annotation value.</span>
-<span class="source-line-no">753</span><span id="line-753">    * @since 10.0.0</span>
-<span class="source-line-no">754</span><span id="line-754">    */</span>
-<span class="source-line-no">755</span><span id="line-755">   String observability() default "";</span>
-<span class="source-line-no">756</span><span id="line-756"></span>
-<span class="source-line-no">757</span><span id="line-757">   /**</span>
-<span class="source-line-no">758</span><span id="line-758">    * Per-operation metric name override.</span>
-<span class="source-line-no">759</span><span id="line-759">    *</span>
-<span class="source-line-no">760</span><span id="line-760">    * &lt;p&gt;</span>
-<span class="source-line-no">761</span><span id="line-761">    * Overrides the metric name passed to {@link MetricsRecorder#record(String, String, String, int, java.time.Duration, Throwable, String, String) record()}</span>
-<span class="source-line-no">762</span><span id="line-762">    * for this operation.  When empty (default), the recorder uses its own default name derivation (typically the</span>
-<span class="source-line-no">763</span><span id="line-763">    * fully-qualified operation name).</span>
-<span class="source-line-no">764</span><span id="line-764">    *</span>
-<span class="source-line-no">765</span><span id="line-765">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">766</span><span id="line-766">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">767</span><span id="line-767">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;.</span>
-<span class="source-line-no">768</span><span id="line-768">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">769</span><span id="line-769">    *       Has no effect when observability is disabled for this operation.</span>
-<span class="source-line-no">770</span><span id="line-770">    * &lt;/ul&gt;</span>
-<span class="source-line-no">771</span><span id="line-771">    *</span>
-<span class="source-line-no">772</span><span id="line-772">    * @return The annotation value.</span>
-<span class="source-line-no">773</span><span id="line-773">    * @since 10.0.0</span>
-<span class="source-line-no">774</span><span id="line-774">    */</span>
-<span class="source-line-no">775</span><span id="line-775">   String metricName() default "";</span>
-<span class="source-line-no">776</span><span id="line-776"></span>
-<span class="source-line-no">777</span><span id="line-777">   /**</span>
-<span class="source-line-no">778</span><span id="line-778">    * Per-operation metric tags.</span>
-<span class="source-line-no">779</span><span id="line-779">    *</span>
-<span class="source-line-no">780</span><span id="line-780">    * &lt;p&gt;</span>
-<span class="source-line-no">781</span><span id="line-781">    * Additional metric tags to pass to {@link MetricsRecorder#record(String, String, String, int, java.time.Duration, Throwable, String, String) record()}.</span>
-<span class="source-line-no">782</span><span id="line-782">    * Format: comma-separated {@code key=value} pairs, e.g. {@code "team=payments,region=us-east"}.</span>
-<span class="source-line-no">783</span><span id="line-783">    * When empty (default), no additional tags are passed.</span>
-<span class="source-line-no">784</span><span id="line-784">    *</span>
-<span class="source-line-no">785</span><span id="line-785">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">753</span><span id="line-753">    */</span>
+<span class="source-line-no">754</span><span id="line-754">   String observability() default "";</span>
+<span class="source-line-no">755</span><span id="line-755"></span>
+<span class="source-line-no">756</span><span id="line-756">   /**</span>
+<span class="source-line-no">757</span><span id="line-757">    * Per-operation metric name override.</span>
+<span class="source-line-no">758</span><span id="line-758">    *</span>
+<span class="source-line-no">759</span><span id="line-759">    * &lt;p&gt;</span>
+<span class="source-line-no">760</span><span id="line-760">    * Overrides the metric name passed to {@link MetricsRecorder#record(String, String, String, int, java.time.Duration, Throwable, String, String) record()}</span>
+<span class="source-line-no">761</span><span id="line-761">    * for this operation.  When empty (default), the recorder uses its own default name derivation (typically the</span>
+<span class="source-line-no">762</span><span id="line-762">    * fully-qualified operation name).</span>
+<span class="source-line-no">763</span><span id="line-763">    *</span>
+<span class="source-line-no">764</span><span id="line-764">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">765</span><span id="line-765">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">766</span><span id="line-766">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;.</span>
+<span class="source-line-no">767</span><span id="line-767">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">768</span><span id="line-768">    *       Has no effect when observability is disabled for this operation.</span>
+<span class="source-line-no">769</span><span id="line-769">    * &lt;/ul&gt;</span>
+<span class="source-line-no">770</span><span id="line-770">    *</span>
+<span class="source-line-no">771</span><span id="line-771">    * @return The annotation value.</span>
+<span class="source-line-no">772</span><span id="line-772">    */</span>
+<span class="source-line-no">773</span><span id="line-773">   String metricName() default "";</span>
+<span class="source-line-no">774</span><span id="line-774"></span>
+<span class="source-line-no">775</span><span id="line-775">   /**</span>
+<span class="source-line-no">776</span><span id="line-776">    * Per-operation metric tags.</span>
+<span class="source-line-no">777</span><span id="line-777">    *</span>
+<span class="source-line-no">778</span><span id="line-778">    * &lt;p&gt;</span>
+<span class="source-line-no">779</span><span id="line-779">    * Additional metric tags to pass to {@link MetricsRecorder#record(String, String, String, int, java.time.Duration, Throwable, String, String) record()}.</span>
+<span class="source-line-no">780</span><span id="line-780">    * Format: comma-separated {@code key=value} pairs, e.g. {@code "team=payments,region=us-east"}.</span>
+<span class="source-line-no">781</span><span id="line-781">    * When empty (default), no additional tags are passed.</span>
+<span class="source-line-no">782</span><span id="line-782">    *</span>
+<span class="source-line-no">783</span><span id="line-783">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">784</span><span id="line-784">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">785</span><span id="line-785">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;.</span>
 <span class="source-line-no">786</span><span id="line-786">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">787</span><span id="line-787">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;.</span>
+<span class="source-line-no">787</span><span id="line-787">    *       The recorder implementation is responsible for parsing the comma-separated {@code key=value} string.</span>
 <span class="source-line-no">788</span><span id="line-788">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">789</span><span id="line-789">    *       The recorder implementation is responsible for parsing the comma-separated {@code key=value} string.</span>
-<span class="source-line-no">790</span><span id="line-790">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">791</span><span id="line-791">    *       Has no effect when observability is disabled for this operation.</span>
-<span class="source-line-no">792</span><span id="line-792">    * &lt;/ul&gt;</span>
-<span class="source-line-no">793</span><span id="line-793">    *</span>
-<span class="source-line-no">794</span><span id="line-794">    * @return The annotation value.</span>
-<span class="source-line-no">795</span><span id="line-795">    * @since 10.0.0</span>
-<span class="source-line-no">796</span><span id="line-796">    */</span>
-<span class="source-line-no">797</span><span id="line-797">   String metricTags() default "";</span>
-<span class="source-line-no">798</span><span id="line-798"></span>
-<span class="source-line-no">799</span><span id="line-799">   /**</span>
-<span class="source-line-no">800</span><span id="line-800">    * Per-operation override for {@link Rest#asyncTimeoutMillis() @Rest(asyncTimeoutMillis)}.</span>
-<span class="source-line-no">801</span><span id="line-801">    *</span>
-<span class="source-line-no">802</span><span id="line-802">    * &lt;p&gt;</span>
-<span class="source-line-no">803</span><span id="line-803">    * Configurable timeout (milliseconds) applied to {@link java.util.concurrent.CompletableFuture}-returning</span>
-<span class="source-line-no">804</span><span id="line-804">    * handlers. Default is 30,000 ms inherited from the resource. Set to {@code "0"} to disable the timeout.</span>
-<span class="source-line-no">805</span><span id="line-805">    *</span>
-<span class="source-line-no">806</span><span id="line-806">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">807</span><span id="line-807">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">808</span><span id="line-808">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;.</span>
-<span class="source-line-no">809</span><span id="line-809">    * &lt;/ul&gt;</span>
-<span class="source-line-no">810</span><span id="line-810">    *</span>
-<span class="source-line-no">811</span><span id="line-811">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">812</span><span id="line-812">    *    &lt;li class='ja'&gt;{@link Rest#asyncTimeoutMillis()}</span>
-<span class="source-line-no">813</span><span id="line-813">    * &lt;/ul&gt;</span>
-<span class="source-line-no">814</span><span id="line-814">    *</span>
-<span class="source-line-no">815</span><span id="line-815">    * @return The annotation value.</span>
-<span class="source-line-no">816</span><span id="line-816">    */</span>
-<span class="source-line-no">817</span><span id="line-817">   String asyncTimeoutMillis() default "";</span>
-<span class="source-line-no">818</span><span id="line-818"></span>
-<span class="source-line-no">819</span><span id="line-819">   /**</span>
-<span class="source-line-no">820</span><span id="line-820">    * Per-operation override for {@link Rest#asyncCompletionExecutor() @Rest(asyncCompletionExecutor)}.</span>
-<span class="source-line-no">821</span><span id="line-821">    *</span>
-<span class="source-line-no">822</span><span id="line-822">    * &lt;p&gt;</span>
-<span class="source-line-no">823</span><span id="line-823">    * Names the {@link java.util.concurrent.Executor} bean used to route completion callbacks for this</span>
-<span class="source-line-no">824</span><span id="line-824">    * specific operation through a dedicated thread pool. Empty string (default) inherits from</span>
-<span class="source-line-no">825</span><span id="line-825">    * {@link Rest#asyncCompletionExecutor()}.</span>
-<span class="source-line-no">826</span><span id="line-826">    *</span>
-<span class="source-line-no">827</span><span id="line-827">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">828</span><span id="line-828">    *    &lt;li class='ja'&gt;{@link Rest#asyncCompletionExecutor()}</span>
-<span class="source-line-no">829</span><span id="line-829">    * &lt;/ul&gt;</span>
-<span class="source-line-no">830</span><span id="line-830">    *</span>
-<span class="source-line-no">831</span><span id="line-831">    * @return The annotation value.</span>
-<span class="source-line-no">832</span><span id="line-832">    * @since 10.0.0</span>
-<span class="source-line-no">833</span><span id="line-833">    */</span>
-<span class="source-line-no">834</span><span id="line-834">   String asyncCompletionExecutor() default "";</span>
-<span class="source-line-no">835</span><span id="line-835"></span>
-<span class="source-line-no">836</span><span id="line-836">   /**</span>
-<span class="source-line-no">837</span><span id="line-837">    * Supported accept media types.</span>
-<span class="source-line-no">838</span><span id="line-838">    *</span>
-<span class="source-line-no">839</span><span id="line-839">    * &lt;p&gt;</span>
-<span class="source-line-no">840</span><span id="line-840">    * Overrides the media types inferred from the serializers that identify what media types can be produced by the resource.</span>
-<span class="source-line-no">841</span><span id="line-841">    *</span>
-<span class="source-line-no">842</span><span id="line-842">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">843</span><span id="line-843">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">844</span><span id="line-844">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
-<span class="source-line-no">845</span><span id="line-845">    *       (e.g. &lt;js&gt;"${S:mySystemProperty}"&lt;/js&gt;).</span>
+<span class="source-line-no">789</span><span id="line-789">    *       Has no effect when observability is disabled for this operation.</span>
+<span class="source-line-no">790</span><span id="line-790">    * &lt;/ul&gt;</span>
+<span class="source-line-no">791</span><span id="line-791">    *</span>
+<span class="source-line-no">792</span><span id="line-792">    * @return The annotation value.</span>
+<span class="source-line-no">793</span><span id="line-793">    */</span>
+<span class="source-line-no">794</span><span id="line-794">   String metricTags() default "";</span>
+<span class="source-line-no">795</span><span id="line-795"></span>
+<span class="source-line-no">796</span><span id="line-796">   /**</span>
+<span class="source-line-no">797</span><span id="line-797">    * Per-operation override for {@link Rest#asyncTimeoutMillis() @Rest(asyncTimeoutMillis)}.</span>
+<span class="source-line-no">798</span><span id="line-798">    *</span>
+<span class="source-line-no">799</span><span id="line-799">    * &lt;p&gt;</span>
+<span class="source-line-no">800</span><span id="line-800">    * Configurable timeout (milliseconds) applied to {@link java.util.concurrent.CompletableFuture}-returning</span>
+<span class="source-line-no">801</span><span id="line-801">    * handlers. Default is 30,000 ms inherited from the resource. Set to {@code "0"} to disable the timeout.</span>
+<span class="source-line-no">802</span><span id="line-802">    *</span>
+<span class="source-line-no">803</span><span id="line-803">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">804</span><span id="line-804">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">805</span><span id="line-805">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;.</span>
+<span class="source-line-no">806</span><span id="line-806">    * &lt;/ul&gt;</span>
+<span class="source-line-no">807</span><span id="line-807">    *</span>
+<span class="source-line-no">808</span><span id="line-808">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">809</span><span id="line-809">    *    &lt;li class='ja'&gt;{@link Rest#asyncTimeoutMillis()}</span>
+<span class="source-line-no">810</span><span id="line-810">    * &lt;/ul&gt;</span>
+<span class="source-line-no">811</span><span id="line-811">    *</span>
+<span class="source-line-no">812</span><span id="line-812">    * @return The annotation value.</span>
+<span class="source-line-no">813</span><span id="line-813">    */</span>
+<span class="source-line-no">814</span><span id="line-814">   String asyncTimeoutMillis() default "";</span>
+<span class="source-line-no">815</span><span id="line-815"></span>
+<span class="source-line-no">816</span><span id="line-816">   /**</span>
+<span class="source-line-no">817</span><span id="line-817">    * Per-operation override for {@link Rest#asyncCompletionExecutor() @Rest(asyncCompletionExecutor)}.</span>
+<span class="source-line-no">818</span><span id="line-818">    *</span>
+<span class="source-line-no">819</span><span id="line-819">    * &lt;p&gt;</span>
+<span class="source-line-no">820</span><span id="line-820">    * Names the {@link java.util.concurrent.Executor} bean used to route completion callbacks for this</span>
+<span class="source-line-no">821</span><span id="line-821">    * specific operation through a dedicated thread pool. Empty string (default) inherits from</span>
+<span class="source-line-no">822</span><span id="line-822">    * {@link Rest#asyncCompletionExecutor()}.</span>
+<span class="source-line-no">823</span><span id="line-823">    *</span>
+<span class="source-line-no">824</span><span id="line-824">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">825</span><span id="line-825">    *    &lt;li class='ja'&gt;{@link Rest#asyncCompletionExecutor()}</span>
+<span class="source-line-no">826</span><span id="line-826">    * &lt;/ul&gt;</span>
+<span class="source-line-no">827</span><span id="line-827">    *</span>
+<span class="source-line-no">828</span><span id="line-828">    * @return The annotation value.</span>
+<span class="source-line-no">829</span><span id="line-829">    */</span>
+<span class="source-line-no">830</span><span id="line-830">   String asyncCompletionExecutor() default "";</span>
+<span class="source-line-no">831</span><span id="line-831"></span>
+<span class="source-line-no">832</span><span id="line-832">   /**</span>
+<span class="source-line-no">833</span><span id="line-833">    * Supported accept media types.</span>
+<span class="source-line-no">834</span><span id="line-834">    *</span>
+<span class="source-line-no">835</span><span id="line-835">    * &lt;p&gt;</span>
+<span class="source-line-no">836</span><span id="line-836">    * Overrides the media types inferred from the serializers that identify what media types can be produced by the resource.</span>
+<span class="source-line-no">837</span><span id="line-837">    *</span>
+<span class="source-line-no">838</span><span id="line-838">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">839</span><span id="line-839">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">840</span><span id="line-840">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
+<span class="source-line-no">841</span><span id="line-841">    *       (e.g. &lt;js&gt;"${S:mySystemProperty}"&lt;/js&gt;).</span>
+<span class="source-line-no">842</span><span id="line-842">    * &lt;/ul&gt;</span>
+<span class="source-line-no">843</span><span id="line-843">    *</span>
+<span class="source-line-no">844</span><span id="line-844">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">845</span><span id="line-845">    *    &lt;li class='jm'&gt;{@link RestOpContext#getSupportedAcceptTypes()}</span>
 <span class="source-line-no">846</span><span id="line-846">    * &lt;/ul&gt;</span>
 <span class="source-line-no">847</span><span id="line-847">    *</span>
-<span class="source-line-no">848</span><span id="line-848">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">849</span><span id="line-849">    *    &lt;li class='jm'&gt;{@link RestOpContext#getSupportedAcceptTypes()}</span>
-<span class="source-line-no">850</span><span id="line-850">    * &lt;/ul&gt;</span>
-<span class="source-line-no">851</span><span id="line-851">    *</span>
-<span class="source-line-no">852</span><span id="line-852">    * @return The annotation value.</span>
-<span class="source-line-no">853</span><span id="line-853">    */</span>
-<span class="source-line-no">854</span><span id="line-854">   String[] produces() default {};</span>
-<span class="source-line-no">855</span><span id="line-855"></span>
-<span class="source-line-no">856</span><span id="line-856">   /**</span>
-<span class="source-line-no">857</span><span id="line-857">    * Allowed serializer session option keys for this operation (ordered merge, prefix {@code -key} removes a key).</span>
-<span class="source-line-no">858</span><span id="line-858">    *</span>
-<span class="source-line-no">859</span><span id="line-859">    * &lt;p&gt;</span>
-<span class="source-line-no">860</span><span id="line-860">    * Comma-delimited list of session property keys that clients may send via the &lt;js&gt;"X-Juneau-Serializer-Options"&lt;/js&gt;</span>
-<span class="source-line-no">861</span><span id="line-861">    * header or &lt;js&gt;"juneauSerializerOptions"&lt;/js&gt; query parameter.</span>
-<span class="source-line-no">862</span><span id="line-862">    * Merged on top of resource-level {@link Rest#allowedSerializerOptions()} values.</span>
-<span class="source-line-no">863</span><span id="line-863">    * Use {@link #noInherit()} to replace rather than extend the resource-level list.</span>
+<span class="source-line-no">848</span><span id="line-848">    * @return The annotation value.</span>
+<span class="source-line-no">849</span><span id="line-849">    */</span>
+<span class="source-line-no">850</span><span id="line-850">   String[] produces() default {};</span>
+<span class="source-line-no">851</span><span id="line-851"></span>
+<span class="source-line-no">852</span><span id="line-852">   /**</span>
+<span class="source-line-no">853</span><span id="line-853">    * Allowed serializer session option keys for this operation (ordered merge, prefix {@code -key} removes a key).</span>
+<span class="source-line-no">854</span><span id="line-854">    *</span>
+<span class="source-line-no">855</span><span id="line-855">    * &lt;p&gt;</span>
+<span class="source-line-no">856</span><span id="line-856">    * Comma-delimited list of session property keys that clients may send via the &lt;js&gt;"X-Juneau-Serializer-Options"&lt;/js&gt;</span>
+<span class="source-line-no">857</span><span id="line-857">    * header or &lt;js&gt;"juneauSerializerOptions"&lt;/js&gt; query parameter.</span>
+<span class="source-line-no">858</span><span id="line-858">    * Merged on top of resource-level {@link Rest#allowedSerializerOptions()} values.</span>
+<span class="source-line-no">859</span><span id="line-859">    * Use {@link #noInherit()} to replace rather than extend the resource-level list.</span>
+<span class="source-line-no">860</span><span id="line-860">    *</span>
+<span class="source-line-no">861</span><span id="line-861">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">862</span><span id="line-862">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SessionOptions#safe-properties"&gt;Safe Properties&lt;/a&gt;</span>
+<span class="source-line-no">863</span><span id="line-863">    * &lt;/ul&gt;</span>
 <span class="source-line-no">864</span><span id="line-864">    *</span>
-<span class="source-line-no">865</span><span id="line-865">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">866</span><span id="line-866">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SessionOptions#safe-properties"&gt;Safe Properties&lt;/a&gt;</span>
-<span class="source-line-no">867</span><span id="line-867">    * &lt;/ul&gt;</span>
-<span class="source-line-no">868</span><span id="line-868">    *</span>
-<span class="source-line-no">869</span><span id="line-869">    * @return The annotation value.</span>
-<span class="source-line-no">870</span><span id="line-870">    */</span>
-<span class="source-line-no">871</span><span id="line-871">   String[] allowedSerializerOptions() default {};</span>
-<span class="source-line-no">872</span><span id="line-872"></span>
-<span class="source-line-no">873</span><span id="line-873">   /**</span>
-<span class="source-line-no">874</span><span id="line-874">    * Allowed parser session option keys for this operation (ordered merge, prefix {@code -key} removes a key).</span>
-<span class="source-line-no">875</span><span id="line-875">    *</span>
-<span class="source-line-no">876</span><span id="line-876">    * &lt;p&gt;</span>
-<span class="source-line-no">877</span><span id="line-877">    * Comma-delimited list of session property keys that clients may send via the &lt;js&gt;"X-Juneau-Parser-Options"&lt;/js&gt;</span>
-<span class="source-line-no">878</span><span id="line-878">    * header or &lt;js&gt;"juneauParserOptions"&lt;/js&gt; query parameter.</span>
-<span class="source-line-no">879</span><span id="line-879">    * Merged on top of resource-level {@link Rest#allowedParserOptions()} values.</span>
-<span class="source-line-no">880</span><span id="line-880">    * Use {@link #noInherit()} to replace rather than extend the resource-level list.</span>
+<span class="source-line-no">865</span><span id="line-865">    * @return The annotation value.</span>
+<span class="source-line-no">866</span><span id="line-866">    */</span>
+<span class="source-line-no">867</span><span id="line-867">   String[] allowedSerializerOptions() default {};</span>
+<span class="source-line-no">868</span><span id="line-868"></span>
+<span class="source-line-no">869</span><span id="line-869">   /**</span>
+<span class="source-line-no">870</span><span id="line-870">    * Allowed parser session option keys for this operation (ordered merge, prefix {@code -key} removes a key).</span>
+<span class="source-line-no">871</span><span id="line-871">    *</span>
+<span class="source-line-no">872</span><span id="line-872">    * &lt;p&gt;</span>
+<span class="source-line-no">873</span><span id="line-873">    * Comma-delimited list of session property keys that clients may send via the &lt;js&gt;"X-Juneau-Parser-Options"&lt;/js&gt;</span>
+<span class="source-line-no">874</span><span id="line-874">    * header or &lt;js&gt;"juneauParserOptions"&lt;/js&gt; query parameter.</span>
+<span class="source-line-no">875</span><span id="line-875">    * Merged on top of resource-level {@link Rest#allowedParserOptions()} values.</span>
+<span class="source-line-no">876</span><span id="line-876">    * Use {@link #noInherit()} to replace rather than extend the resource-level list.</span>
+<span class="source-line-no">877</span><span id="line-877">    *</span>
+<span class="source-line-no">878</span><span id="line-878">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">879</span><span id="line-879">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SessionOptions#safe-properties"&gt;Safe Properties&lt;/a&gt;</span>
+<span class="source-line-no">880</span><span id="line-880">    * &lt;/ul&gt;</span>
 <span class="source-line-no">881</span><span id="line-881">    *</span>
-<span class="source-line-no">882</span><span id="line-882">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">883</span><span id="line-883">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SessionOptions#safe-properties"&gt;Safe Properties&lt;/a&gt;</span>
-<span class="source-line-no">884</span><span id="line-884">    * &lt;/ul&gt;</span>
-<span class="source-line-no">885</span><span id="line-885">    *</span>
-<span class="source-line-no">886</span><span id="line-886">    * @return The annotation value.</span>
-<span class="source-line-no">887</span><span id="line-887">    */</span>
-<span class="source-line-no">888</span><span id="line-888">   String[] allowedParserOptions() default {};</span>
-<span class="source-line-no">889</span><span id="line-889"></span>
-<span class="source-line-no">890</span><span id="line-890">   /**</span>
-<span class="source-line-no">891</span><span id="line-891">    * Property names for which less-derived contributions are NOT inherited.</span>
-<span class="source-line-no">892</span><span id="line-892">    *</span>
-<span class="source-line-no">893</span><span id="line-893">    * &lt;p&gt;</span>
-<span class="source-line-no">894</span><span id="line-894">    * Accepted values: {@code "allowedSerializerOptions"}, {@code "allowedParserOptions"},</span>
-<span class="source-line-no">895</span><span id="line-895">    * {@code "problemDetails"}, {@code "debugMarshalling"}.</span>
-<span class="source-line-no">896</span><span id="line-896">    * Prevents the named property from inheriting values from the enclosing {@code @Rest} annotation.</span>
-<span class="source-line-no">897</span><span id="line-897">    * The {@code noInherit} attribute itself is never inherited.</span>
+<span class="source-line-no">882</span><span id="line-882">    * @return The annotation value.</span>
+<span class="source-line-no">883</span><span id="line-883">    */</span>
+<span class="source-line-no">884</span><span id="line-884">   String[] allowedParserOptions() default {};</span>
+<span class="source-line-no">885</span><span id="line-885"></span>
+<span class="source-line-no">886</span><span id="line-886">   /**</span>
+<span class="source-line-no">887</span><span id="line-887">    * Property names for which less-derived contributions are NOT inherited.</span>
+<span class="source-line-no">888</span><span id="line-888">    *</span>
+<span class="source-line-no">889</span><span id="line-889">    * &lt;p&gt;</span>
+<span class="source-line-no">890</span><span id="line-890">    * Accepted values: {@code "allowedSerializerOptions"}, {@code "allowedParserOptions"},</span>
+<span class="source-line-no">891</span><span id="line-891">    * {@code "problemDetails"}, {@code "debugMarshalling"}.</span>
+<span class="source-line-no">892</span><span id="line-892">    * Prevents the named property from inheriting values from the enclosing {@code @Rest} annotation.</span>
+<span class="source-line-no">893</span><span id="line-893">    * The {@code noInherit} attribute itself is never inherited.</span>
+<span class="source-line-no">894</span><span id="line-894">    *</span>
+<span class="source-line-no">895</span><span id="line-895">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">896</span><span id="line-896">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SessionOptions"&gt;Session Options via HTTP&lt;/a&gt;</span>
+<span class="source-line-no">897</span><span id="line-897">    * &lt;/ul&gt;</span>
 <span class="source-line-no">898</span><span id="line-898">    *</span>
-<span class="source-line-no">899</span><span id="line-899">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">900</span><span id="line-900">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SessionOptions"&gt;Session Options via HTTP&lt;/a&gt;</span>
-<span class="source-line-no">901</span><span id="line-901">    * &lt;/ul&gt;</span>
-<span class="source-line-no">902</span><span id="line-902">    *</span>
-<span class="source-line-no">903</span><span id="line-903">    * @return The annotation value.</span>
-<span class="source-line-no">904</span><span id="line-904">    */</span>
-<span class="source-line-no">905</span><span id="line-905">   String[] noInherit() default {};</span>
-<span class="source-line-no">906</span><span id="line-906"></span>
-<span class="source-line-no">907</span><span id="line-907">   /**</span>
-<span class="source-line-no">908</span><span id="line-908">    * Declares that this operation's custom method is a read.</span>
-<span class="source-line-no">909</span><span id="line-909">    *</span>
-<span class="source-line-no">910</span><span id="line-910">    * &lt;p&gt;</span>
-<span class="source-line-no">911</span><span id="line-911">    * A request whose request line is safe (&lt;c&gt;GET&lt;/c&gt;, &lt;c&gt;HEAD&lt;/c&gt;, &lt;c&gt;OPTIONS&lt;/c&gt; or &lt;c&gt;TRACE&lt;/c&gt;) may be overridden</span>
-<span class="source-line-no">912</span><span id="line-912">    * (through the {@code method} query parameter or an override header, see {@link Rest#allowedMethodParams()} and</span>
-<span class="source-line-no">913</span><span id="line-913">    * {@link Rest#allowedMethodHeaders()}) only to another safe method, or to the method of an operation declared</span>
-<span class="source-line-no">914</span><span id="line-914">    * &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt;.  Any other override of a safe request is refused with &lt;c&gt;405 Method Not Allowed&lt;/c&gt;,</span>
-<span class="source-line-no">915</span><span id="line-915">    * so a link, a crawler or a prefetcher following a plain &lt;c&gt;GET&lt;/c&gt; can never reach an operation that changes state.</span>
-<span class="source-line-no">916</span><span id="line-916">    *</span>
-<span class="source-line-no">917</span><span id="line-917">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">918</span><span id="line-918">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">919</span><span id="line-919">    *    &lt;jc&gt;// Reachable as GET /files/foo.txt?method=VIEW, as well as VIEW /files/foo.txt.&lt;/jc&gt;</span>
-<span class="source-line-no">920</span><span id="line-920">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(method=&lt;js&gt;"VIEW"&lt;/js&gt;, path=&lt;js&gt;"/files/*"&lt;/js&gt;, read=&lt;jk&gt;true&lt;/jk&gt;)</span>
-<span class="source-line-no">921</span><span id="line-921">    *    &lt;jk&gt;public&lt;/jk&gt; Reader view(...) {...}</span>
-<span class="source-line-no">922</span><span id="line-922">    * &lt;/p&gt;</span>
+<span class="source-line-no">899</span><span id="line-899">    * @return The annotation value.</span>
+<span class="source-line-no">900</span><span id="line-900">    */</span>
+<span class="source-line-no">901</span><span id="line-901">   String[] noInherit() default {};</span>
+<span class="source-line-no">902</span><span id="line-902"></span>
+<span class="source-line-no">903</span><span id="line-903">   /**</span>
+<span class="source-line-no">904</span><span id="line-904">    * Declares that this operation's custom method is a read.</span>
+<span class="source-line-no">905</span><span id="line-905">    *</span>
+<span class="source-line-no">906</span><span id="line-906">    * &lt;p&gt;</span>
+<span class="source-line-no">907</span><span id="line-907">    * A request whose request line is safe (&lt;c&gt;GET&lt;/c&gt;, &lt;c&gt;HEAD&lt;/c&gt;, &lt;c&gt;OPTIONS&lt;/c&gt; or &lt;c&gt;TRACE&lt;/c&gt;) may be overridden</span>
+<span class="source-line-no">908</span><span id="line-908">    * (through the {@code method} query parameter or an override header, see {@link Rest#allowedMethodParams()} and</span>
+<span class="source-line-no">909</span><span id="line-909">    * {@link Rest#allowedMethodHeaders()}) only to another safe method, or to the method of an operation declared</span>
+<span class="source-line-no">910</span><span id="line-910">    * &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt;.  Any other override of a safe request is refused with &lt;c&gt;405 Method Not Allowed&lt;/c&gt;,</span>
+<span class="source-line-no">911</span><span id="line-911">    * so a link, a crawler or a prefetcher following a plain &lt;c&gt;GET&lt;/c&gt; can never reach an operation that changes state.</span>
+<span class="source-line-no">912</span><span id="line-912">    *</span>
+<span class="source-line-no">913</span><span id="line-913">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">914</span><span id="line-914">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">915</span><span id="line-915">    *    &lt;jc&gt;// Reachable as GET /files/foo.txt?method=VIEW, as well as VIEW /files/foo.txt.&lt;/jc&gt;</span>
+<span class="source-line-no">916</span><span id="line-916">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(method=&lt;js&gt;"VIEW"&lt;/js&gt;, path=&lt;js&gt;"/files/*"&lt;/js&gt;, read=&lt;jk&gt;true&lt;/jk&gt;)</span>
+<span class="source-line-no">917</span><span id="line-917">    *    &lt;jk&gt;public&lt;/jk&gt; Reader view(...) {...}</span>
+<span class="source-line-no">918</span><span id="line-918">    * &lt;/p&gt;</span>
+<span class="source-line-no">919</span><span id="line-919">    *</span>
+<span class="source-line-no">920</span><span id="line-920">    * &lt;p&gt;</span>
+<span class="source-line-no">921</span><span id="line-921">    * The declaration is the developer's promise that the operation does not change state, exactly as &lt;c&gt;GET&lt;/c&gt;</span>
+<span class="source-line-no">922</span><span id="line-922">    * promises.  Nothing can verify it.  {@link Mutating @Mutating} is the opposite promise.</span>
 <span class="source-line-no">923</span><span id="line-923">    *</span>
-<span class="source-line-no">924</span><span id="line-924">    * &lt;p&gt;</span>
-<span class="source-line-no">925</span><span id="line-925">    * The declaration is the developer's promise that the operation does not change state, exactly as &lt;c&gt;GET&lt;/c&gt;</span>
-<span class="source-line-no">926</span><span id="line-926">    * promises.  Nothing can verify it.  {@link Mutating @Mutating} is the opposite promise.</span>
-<span class="source-line-no">927</span><span id="line-927">    *</span>
-<span class="source-line-no">928</span><span id="line-928">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">929</span><span id="line-929">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">930</span><span id="line-930">    *       The attribute is read from the annotation that supplies the operation's method (or, when the method is</span>
-<span class="source-line-no">931</span><span id="line-931">    *       inferred from the Java method name, from the nearest &lt;ja&gt;@RestOp&lt;/ja&gt;).  A subclass that re-declares the method</span>
-<span class="source-line-no">932</span><span id="line-932">    *       therefore also re-declares whether it is a read: &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt; on an overridden annotation that</span>
-<span class="source-line-no">933</span><span id="line-933">    *       names its own method is replaced along with that method.  &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt; on another</span>
-<span class="source-line-no">934</span><span id="line-934">    *       &lt;ja&gt;@RestOp&lt;/ja&gt; in the chain that names no method would be silently ignored, so it fails the resource when</span>
-<span class="source-line-no">935</span><span id="line-935">    *       its operations are assembled.</span>
+<span class="source-line-no">924</span><span id="line-924">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">925</span><span id="line-925">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">926</span><span id="line-926">    *       The attribute is read from the annotation that supplies the operation's method (or, when the method is</span>
+<span class="source-line-no">927</span><span id="line-927">    *       inferred from the Java method name, from the nearest &lt;ja&gt;@RestOp&lt;/ja&gt;).  A subclass that re-declares the method</span>
+<span class="source-line-no">928</span><span id="line-928">    *       therefore also re-declares whether it is a read: &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt; on an overridden annotation that</span>
+<span class="source-line-no">929</span><span id="line-929">    *       names its own method is replaced along with that method.  &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt; on another</span>
+<span class="source-line-no">930</span><span id="line-930">    *       &lt;ja&gt;@RestOp&lt;/ja&gt; in the chain that names no method would be silently ignored, so it fails the resource when</span>
+<span class="source-line-no">931</span><span id="line-931">    *       its operations are assembled.</span>
+<span class="source-line-no">932</span><span id="line-932">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">933</span><span id="line-933">    *       &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt; fails the resource when the method is &lt;c&gt;POST&lt;/c&gt;, &lt;c&gt;PUT&lt;/c&gt;, &lt;c&gt;PATCH&lt;/c&gt;,</span>
+<span class="source-line-no">934</span><span id="line-934">    *       &lt;c&gt;DELETE&lt;/c&gt;, &lt;c&gt;CONNECT&lt;/c&gt;, &lt;js&gt;"*"&lt;/js&gt; or &lt;js&gt;"RRPC"&lt;/js&gt;, or when the Java method is also</span>
+<span class="source-line-no">935</span><span id="line-935">    *       {@link Mutating @Mutating}.  On a safe method it is redundant and has no effect.</span>
 <span class="source-line-no">936</span><span id="line-936">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">937</span><span id="line-937">    *       &lt;c&gt;read=&lt;jk&gt;true&lt;/jk&gt;&lt;/c&gt; fails the resource when the method is &lt;c&gt;POST&lt;/c&gt;, &lt;c&gt;PUT&lt;/c&gt;, &lt;c&gt;PATCH&lt;/c&gt;,</span>
-<span class="source-line-no">938</span><span id="line-938">    *       &lt;c&gt;DELETE&lt;/c&gt;, &lt;c&gt;CONNECT&lt;/c&gt;, &lt;js&gt;"*"&lt;/js&gt; or &lt;js&gt;"RRPC"&lt;/js&gt;, or when the Java method is also</span>
-<span class="source-line-no">939</span><span id="line-939">    *       {@link Mutating @Mutating}.  On a safe method it is redundant and has no effect.</span>
-<span class="source-line-no">940</span><span id="line-940">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">941</span><span id="line-941">    *       A CSRF or loopback boundary filter still judges a request on the method it claims, so behind a boundary a</span>
-<span class="source-line-no">942</span><span id="line-942">    *       &lt;c&gt;GET ?method=VIEW&lt;/c&gt; is treated as a write.  Prefer path-based links (&lt;c&gt;/view/{file}&lt;/c&gt;) for reads.</span>
-<span class="source-line-no">943</span><span id="line-943">    * &lt;/ul&gt;</span>
-<span class="source-line-no">944</span><span id="line-944">    *</span>
-<span class="source-line-no">945</span><span id="line-945">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">946</span><span id="line-946">    *    &lt;li class='ja'&gt;{@link Mutating}</span>
-<span class="source-line-no">947</span><span id="line-947">    *    &lt;li class='jm'&gt;{@link MethodSafety#check(java.util.List)}</span>
-<span class="source-line-no">948</span><span id="line-948">    * &lt;/ul&gt;</span>
-<span class="source-line-no">949</span><span id="line-949">    *</span>
-<span class="source-line-no">950</span><span id="line-950">    * @return The annotation value.</span>
-<span class="source-line-no">951</span><span id="line-951">    * @since 10.0.0</span>
-<span class="source-line-no">952</span><span id="line-952">    */</span>
-<span class="source-line-no">953</span><span id="line-953">   boolean read() default false;</span>
-<span class="source-line-no">954</span><span id="line-954"></span>
-<span class="source-line-no">955</span><span id="line-955">   /**</span>
-<span class="source-line-no">956</span><span id="line-956">    * Role guard.</span>
-<span class="source-line-no">957</span><span id="line-957">    *</span>
-<span class="source-line-no">958</span><span id="line-958">    * &lt;p&gt;</span>
-<span class="source-line-no">959</span><span id="line-959">    * An expression defining if a user with the specified roles are allowed to access this method.</span>
-<span class="source-line-no">960</span><span id="line-960">    *</span>
-<span class="source-line-no">961</span><span id="line-961">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">962</span><span id="line-962">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">963</span><span id="line-963">    *    &lt;jk&gt;public class&lt;/jk&gt; MyResource &lt;jk&gt;extends&lt;/jk&gt; BasicRestServlet {</span>
-<span class="source-line-no">964</span><span id="line-964">    *</span>
-<span class="source-line-no">965</span><span id="line-965">    *       &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
-<span class="source-line-no">966</span><span id="line-966">    *          method=&lt;jsf&gt;GET&lt;/jsf&gt;,</span>
-<span class="source-line-no">967</span><span id="line-967">    *          path=&lt;js&gt;"/foo"&lt;/js&gt;,</span>
-<span class="source-line-no">968</span><span id="line-968">    *          roleGuard=&lt;js&gt;"ROLE_ADMIN || (ROLE_READ_WRITE &amp;amp;&amp;amp; ROLE_SPECIAL)"&lt;/js&gt;</span>
-<span class="source-line-no">969</span><span id="line-969">    *       )</span>
-<span class="source-line-no">970</span><span id="line-970">    *       &lt;jk&gt;public&lt;/jk&gt; Object doGet() {</span>
-<span class="source-line-no">971</span><span id="line-971">    *       }</span>
-<span class="source-line-no">972</span><span id="line-972">    *    }</span>
-<span class="source-line-no">973</span><span id="line-973">    * &lt;/p&gt;</span>
-<span class="source-line-no">974</span><span id="line-974">    *</span>
-<span class="source-line-no">975</span><span id="line-975">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">976</span><span id="line-976">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">977</span><span id="line-977">    *       Supports any of the following expression constructs:</span>
-<span class="source-line-no">978</span><span id="line-978">    *       &lt;ul&gt;</span>
-<span class="source-line-no">979</span><span id="line-979">    *          &lt;li&gt;&lt;js&gt;"foo"&lt;/js&gt; - Single arguments.</span>
-<span class="source-line-no">980</span><span id="line-980">    *          &lt;li&gt;&lt;js&gt;"foo,bar,baz"&lt;/js&gt; - Multiple OR'ed arguments.</span>
-<span class="source-line-no">981</span><span id="line-981">    *          &lt;li&gt;&lt;js&gt;"foo | bar | baz"&lt;/js&gt; - Multiple OR'ed arguments, pipe syntax.</span>
-<span class="source-line-no">982</span><span id="line-982">    *          &lt;li&gt;&lt;js&gt;"foo || bar || baz"&lt;/js&gt; - Multiple OR'ed arguments, Java-OR syntax.</span>
-<span class="source-line-no">983</span><span id="line-983">    *          &lt;li&gt;&lt;js&gt;"fo*"&lt;/js&gt; - Patterns including &lt;js&gt;'*'&lt;/js&gt; and &lt;js&gt;'?'&lt;/js&gt;.</span>
-<span class="source-line-no">984</span><span id="line-984">    *          &lt;li&gt;&lt;js&gt;"fo* &amp;amp; *oo"&lt;/js&gt; - Multiple AND'ed arguments, ampersand syntax.</span>
-<span class="source-line-no">985</span><span id="line-985">    *          &lt;li&gt;&lt;js&gt;"fo* &amp;amp;&amp;amp; *oo"&lt;/js&gt; - Multiple AND'ed arguments, Java-AND syntax.</span>
-<span class="source-line-no">986</span><span id="line-986">    *          &lt;li&gt;&lt;js&gt;"fo* || (*oo || bar)"&lt;/js&gt; - Parenthesis.</span>
-<span class="source-line-no">987</span><span id="line-987">    *       &lt;/ul&gt;</span>
-<span class="source-line-no">988</span><span id="line-988">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">989</span><span id="line-989">    *       AND operations take precedence over OR operations (as expected).</span>
-<span class="source-line-no">990</span><span id="line-990">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">991</span><span id="line-991">    *       Whitespace is ignored.</span>
-<span class="source-line-no">992</span><span id="line-992">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">993</span><span id="line-993">    *       &lt;jk&gt;null&lt;/jk&gt; or empty expressions always match as &lt;jk&gt;false&lt;/jk&gt;.</span>
+<span class="source-line-no">937</span><span id="line-937">    *       A CSRF or loopback boundary filter still judges a request on the method it claims, so behind a boundary a</span>
+<span class="source-line-no">938</span><span id="line-938">    *       &lt;c&gt;GET ?method=VIEW&lt;/c&gt; is treated as a write.  Prefer path-based links (&lt;c&gt;/view/{file}&lt;/c&gt;) for reads.</span>
+<span class="source-line-no">939</span><span id="line-939">    * &lt;/ul&gt;</span>
+<span class="source-line-no">940</span><span id="line-940">    *</span>
+<span class="source-line-no">941</span><span id="line-941">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">942</span><span id="line-942">    *    &lt;li class='ja'&gt;{@link Mutating}</span>
+<span class="source-line-no">943</span><span id="line-943">    *    &lt;li class='jm'&gt;{@link MethodSafety#check(java.util.List)}</span>
+<span class="source-line-no">944</span><span id="line-944">    * &lt;/ul&gt;</span>
+<span class="source-line-no">945</span><span id="line-945">    *</span>
+<span class="source-line-no">946</span><span id="line-946">    * @return The annotation value.</span>
+<span class="source-line-no">947</span><span id="line-947">    */</span>
+<span class="source-line-no">948</span><span id="line-948">   boolean read() default false;</span>
+<span class="source-line-no">949</span><span id="line-949"></span>
+<span class="source-line-no">950</span><span id="line-950">   /**</span>
+<span class="source-line-no">951</span><span id="line-951">    * Role guard.</span>
+<span class="source-line-no">952</span><span id="line-952">    *</span>
+<span class="source-line-no">953</span><span id="line-953">    * &lt;p&gt;</span>
+<span class="source-line-no">954</span><span id="line-954">    * An expression defining if a user with the specified roles are allowed to access this method.</span>
+<span class="source-line-no">955</span><span id="line-955">    *</span>
+<span class="source-line-no">956</span><span id="line-956">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">957</span><span id="line-957">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">958</span><span id="line-958">    *    &lt;jk&gt;public class&lt;/jk&gt; MyResource &lt;jk&gt;extends&lt;/jk&gt; BasicRestServlet {</span>
+<span class="source-line-no">959</span><span id="line-959">    *</span>
+<span class="source-line-no">960</span><span id="line-960">    *       &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
+<span class="source-line-no">961</span><span id="line-961">    *          method=&lt;jsf&gt;GET&lt;/jsf&gt;,</span>
+<span class="source-line-no">962</span><span id="line-962">    *          path=&lt;js&gt;"/foo"&lt;/js&gt;,</span>
+<span class="source-line-no">963</span><span id="line-963">    *          roleGuard=&lt;js&gt;"ROLE_ADMIN || (ROLE_READ_WRITE &amp;amp;&amp;amp; ROLE_SPECIAL)"&lt;/js&gt;</span>
+<span class="source-line-no">964</span><span id="line-964">    *       )</span>
+<span class="source-line-no">965</span><span id="line-965">    *       &lt;jk&gt;public&lt;/jk&gt; Object doGet() {</span>
+<span class="source-line-no">966</span><span id="line-966">    *       }</span>
+<span class="source-line-no">967</span><span id="line-967">    *    }</span>
+<span class="source-line-no">968</span><span id="line-968">    * &lt;/p&gt;</span>
+<span class="source-line-no">969</span><span id="line-969">    *</span>
+<span class="source-line-no">970</span><span id="line-970">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">971</span><span id="line-971">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">972</span><span id="line-972">    *       Supports any of the following expression constructs:</span>
+<span class="source-line-no">973</span><span id="line-973">    *       &lt;ul&gt;</span>
+<span class="source-line-no">974</span><span id="line-974">    *          &lt;li&gt;&lt;js&gt;"foo"&lt;/js&gt; - Single arguments.</span>
+<span class="source-line-no">975</span><span id="line-975">    *          &lt;li&gt;&lt;js&gt;"foo,bar,baz"&lt;/js&gt; - Multiple OR'ed arguments.</span>
+<span class="source-line-no">976</span><span id="line-976">    *          &lt;li&gt;&lt;js&gt;"foo | bar | baz"&lt;/js&gt; - Multiple OR'ed arguments, pipe syntax.</span>
+<span class="source-line-no">977</span><span id="line-977">    *          &lt;li&gt;&lt;js&gt;"foo || bar || baz"&lt;/js&gt; - Multiple OR'ed arguments, Java-OR syntax.</span>
+<span class="source-line-no">978</span><span id="line-978">    *          &lt;li&gt;&lt;js&gt;"fo*"&lt;/js&gt; - Patterns including &lt;js&gt;'*'&lt;/js&gt; and &lt;js&gt;'?'&lt;/js&gt;.</span>
+<span class="source-line-no">979</span><span id="line-979">    *          &lt;li&gt;&lt;js&gt;"fo* &amp;amp; *oo"&lt;/js&gt; - Multiple AND'ed arguments, ampersand syntax.</span>
+<span class="source-line-no">980</span><span id="line-980">    *          &lt;li&gt;&lt;js&gt;"fo* &amp;amp;&amp;amp; *oo"&lt;/js&gt; - Multiple AND'ed arguments, Java-AND syntax.</span>
+<span class="source-line-no">981</span><span id="line-981">    *          &lt;li&gt;&lt;js&gt;"fo* || (*oo || bar)"&lt;/js&gt; - Parenthesis.</span>
+<span class="source-line-no">982</span><span id="line-982">    *       &lt;/ul&gt;</span>
+<span class="source-line-no">983</span><span id="line-983">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">984</span><span id="line-984">    *       AND operations take precedence over OR operations (as expected).</span>
+<span class="source-line-no">985</span><span id="line-985">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">986</span><span id="line-986">    *       Whitespace is ignored.</span>
+<span class="source-line-no">987</span><span id="line-987">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">988</span><span id="line-988">    *       &lt;jk&gt;null&lt;/jk&gt; or empty expressions always match as &lt;jk&gt;false&lt;/jk&gt;.</span>
+<span class="source-line-no">989</span><span id="line-989">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">990</span><span id="line-990">    *       If patterns are used, you must specify the list of declared roles using {@link #rolesDeclared()}.</span>
+<span class="source-line-no">991</span><span id="line-991">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">992</span><span id="line-992">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
+<span class="source-line-no">993</span><span id="line-993">    *       (e.g. &lt;js&gt;"${L:my.localized.variable}"&lt;/js&gt;).</span>
 <span class="source-line-no">994</span><span id="line-994">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">995</span><span id="line-995">    *       If patterns are used, you must specify the list of declared roles using {@link #rolesDeclared()}.</span>
-<span class="source-line-no">996</span><span id="line-996">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">997</span><span id="line-997">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
-<span class="source-line-no">998</span><span id="line-998">    *       (e.g. &lt;js&gt;"${L:my.localized.variable}"&lt;/js&gt;).</span>
-<span class="source-line-no">999</span><span id="line-999">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1000</span><span id="line-1000">    *       When defined on parent/child classes and methods, ALL guards within the hierarchy must pass.</span>
-<span class="source-line-no">1001</span><span id="line-1001">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1002</span><span id="line-1002">    *</span>
-<span class="source-line-no">1003</span><span id="line-1003">    * @return The annotation value.</span>
-<span class="source-line-no">1004</span><span id="line-1004">    */</span>
-<span class="source-line-no">1005</span><span id="line-1005">   String roleGuard() default "";</span>
-<span class="source-line-no">1006</span><span id="line-1006"></span>
-<span class="source-line-no">1007</span><span id="line-1007">   /**</span>
-<span class="source-line-no">1008</span><span id="line-1008">    * Declared roles.</span>
-<span class="source-line-no">1009</span><span id="line-1009">    *</span>
-<span class="source-line-no">1010</span><span id="line-1010">    * &lt;p&gt;</span>
-<span class="source-line-no">1011</span><span id="line-1011">    * A comma-delimited list of all possible user roles.</span>
-<span class="source-line-no">1012</span><span id="line-1012">    *</span>
-<span class="source-line-no">1013</span><span id="line-1013">    * &lt;p&gt;</span>
-<span class="source-line-no">1014</span><span id="line-1014">    * Used in conjunction with {@link #roleGuard()} is used with patterns.</span>
-<span class="source-line-no">1015</span><span id="line-1015">    *</span>
-<span class="source-line-no">1016</span><span id="line-1016">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">1017</span><span id="line-1017">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">1018</span><span id="line-1018">    *    &lt;jk&gt;public class&lt;/jk&gt; MyResource &lt;jk&gt;extends&lt;/jk&gt; BasicRestServlet {</span>
-<span class="source-line-no">1019</span><span id="line-1019">    *</span>
-<span class="source-line-no">1020</span><span id="line-1020">    *       &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
-<span class="source-line-no">1021</span><span id="line-1021">    *          method=&lt;jsf&gt;GET&lt;/jsf&gt;,</span>
-<span class="source-line-no">1022</span><span id="line-1022">    *          path=&lt;js&gt;"/foo"&lt;/js&gt;,</span>
-<span class="source-line-no">1023</span><span id="line-1023">    *          rolesDeclared=&lt;js&gt;"ROLE_ADMIN,ROLE_READ_WRITE,ROLE_READ_ONLY,ROLE_SPECIAL"&lt;/js&gt;,</span>
-<span class="source-line-no">1024</span><span id="line-1024">    *          roleGuard=&lt;js&gt;"ROLE_ADMIN || (ROLE_READ_WRITE &amp;amp;&amp;amp; ROLE_SPECIAL)"&lt;/js&gt;</span>
-<span class="source-line-no">1025</span><span id="line-1025">    *       )</span>
-<span class="source-line-no">1026</span><span id="line-1026">    *       &lt;jk&gt;public&lt;/jk&gt; Object doGet() {</span>
-<span class="source-line-no">1027</span><span id="line-1027">    *       }</span>
-<span class="source-line-no">1028</span><span id="line-1028">    *    }</span>
-<span class="source-line-no">1029</span><span id="line-1029">    * &lt;/p&gt;</span>
-<span class="source-line-no">1030</span><span id="line-1030">    *</span>
-<span class="source-line-no">1031</span><span id="line-1031">    * @return The annotation value.</span>
-<span class="source-line-no">1032</span><span id="line-1032">    */</span>
-<span class="source-line-no">1033</span><span id="line-1033">   String rolesDeclared() default "";</span>
-<span class="source-line-no">1034</span><span id="line-1034"></span>
-<span class="source-line-no">1035</span><span id="line-1035">   /**</span>
-<span class="source-line-no">1036</span><span id="line-1036">    * Specifies the serializers for marshalling POJOs into response bodies for this method.</span>
-<span class="source-line-no">1037</span><span id="line-1037">    *</span>
-<span class="source-line-no">1038</span><span id="line-1038">    * &lt;p&gt;</span>
-<span class="source-line-no">1039</span><span id="line-1039">    * Serializer are used to convert POJOs to HTTP response bodies.</span>
-<span class="source-line-no">1040</span><span id="line-1040">    * &lt;br&gt;Any of the Juneau framework serializers can be used in this setting.</span>
-<span class="source-line-no">1041</span><span id="line-1041">    * &lt;br&gt;The serializer selected is based on the request &lt;c&gt;Accept&lt;/c&gt; header matched against the values returned by the following method</span>
-<span class="source-line-no">1042</span><span id="line-1042">    * using a best-match algorithm:</span>
-<span class="source-line-no">1043</span><span id="line-1043">    * &lt;ul class='javatree'&gt;</span>
-<span class="source-line-no">1044</span><span id="line-1044">    *    &lt;li class='jm'&gt;{@link Serializer#getMediaTypeRanges()}</span>
-<span class="source-line-no">1045</span><span id="line-1045">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1046</span><span id="line-1046">    *</span>
-<span class="source-line-no">1047</span><span id="line-1047">    * &lt;p&gt;</span>
-<span class="source-line-no">1048</span><span id="line-1048">    * This value overrides serializers specified at the class level using {@link Rest#serializers()}.</span>
-<span class="source-line-no">1049</span><span id="line-1049">    * The {@link org.apache.juneau.marshall.serializer.SerializerSet.Inherit SerializerSet.Inherit} class can be used to include values from the parent class.</span>
-<span class="source-line-no">1050</span><span id="line-1050">    *</span>
-<span class="source-line-no">1051</span><span id="line-1051">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">1052</span><span id="line-1052">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">1053</span><span id="line-1053">    *    &lt;jc&gt;// Define a REST resource that can produce JSON and HTML.&lt;/jc&gt;</span>
-<span class="source-line-no">1054</span><span id="line-1054">    *    &lt;ja&gt;@Rest&lt;/ja&gt;(</span>
-<span class="source-line-no">1055</span><span id="line-1055">    *       serializers={</span>
-<span class="source-line-no">1056</span><span id="line-1056">    *          JsonParser.&lt;jk&gt;class&lt;/jk&gt;,</span>
-<span class="source-line-no">1057</span><span id="line-1057">    *          HtmlParser.&lt;jk&gt;class&lt;/jk&gt;</span>
-<span class="source-line-no">1058</span><span id="line-1058">    *       }</span>
-<span class="source-line-no">1059</span><span id="line-1059">    *    )</span>
-<span class="source-line-no">1060</span><span id="line-1060">    *    &lt;jk&gt;public class&lt;/jk&gt; MyResource {</span>
-<span class="source-line-no">1061</span><span id="line-1061">    *</span>
-<span class="source-line-no">1062</span><span id="line-1062">    *       &lt;jc&gt;// Define a REST method that can also produce XML.&lt;/jc&gt;</span>
-<span class="source-line-no">1063</span><span id="line-1063">    *       &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
-<span class="source-line-no">1064</span><span id="line-1064">    *          method=&lt;jsf&gt;POST&lt;/jsf&gt;,</span>
-<span class="source-line-no">1065</span><span id="line-1065">    *          parsers={</span>
-<span class="source-line-no">1066</span><span id="line-1066">    *             SerializerSet.Inherit.&lt;jk&gt;class&lt;/jk&gt;, XmlParser.&lt;jk&gt;class&lt;/jk&gt;</span>
-<span class="source-line-no">1067</span><span id="line-1067">    *          }</span>
-<span class="source-line-no">1068</span><span id="line-1068">    *       )</span>
-<span class="source-line-no">1069</span><span id="line-1069">    *       &lt;jk&gt;public void&lt;/jk&gt; doPost(MyBean &lt;jv&gt;bean&lt;/jv&gt;) {</span>
-<span class="source-line-no">1070</span><span id="line-1070">    *          ...</span>
-<span class="source-line-no">1071</span><span id="line-1071">    *       }</span>
-<span class="source-line-no">1072</span><span id="line-1072">    *    }</span>
-<span class="source-line-no">1073</span><span id="line-1073">    * &lt;/p&gt;</span>
-<span class="source-line-no">1074</span><span id="line-1074">    *</span>
-<span class="source-line-no">1075</span><span id="line-1075">    * &lt;p&gt;</span>
-<span class="source-line-no">1076</span><span id="line-1076">    * For programmatic equivalents, contribute a {@link SerializerSet} bean via</span>
-<span class="source-line-no">1077</span><span id="line-1077">    * {@link Bean @Bean(name="serializers")} (use methodScope to scope to specific operation methods).</span>
-<span class="source-line-no">1078</span><span id="line-1078">    *</span>
-<span class="source-line-no">1079</span><span id="line-1079">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1080</span><span id="line-1080">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/Marshalling"&gt;Marshalling&lt;/a&gt;</span>
-<span class="source-line-no">1081</span><span id="line-1081">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1082</span><span id="line-1082">    *</span>
-<span class="source-line-no">1083</span><span id="line-1083">    * @return The annotation value.</span>
-<span class="source-line-no">1084</span><span id="line-1084">    */</span>
-<span class="source-line-no">1085</span><span id="line-1085">   Class&lt;? extends Serializer&gt;[] serializers() default {};</span>
-<span class="source-line-no">1086</span><span id="line-1086"></span>
-<span class="source-line-no">1087</span><span id="line-1087">   /**</span>
-<span class="source-line-no">1088</span><span id="line-1088">    * Optional summary for the exposed API.</span>
-<span class="source-line-no">1089</span><span id="line-1089">    *</span>
-<span class="source-line-no">1090</span><span id="line-1090">    * &lt;p&gt;</span>
-<span class="source-line-no">1091</span><span id="line-1091">    * This summary is used in the following locations:</span>
-<span class="source-line-no">1092</span><span id="line-1092">    * &lt;ul class='spaced-list'&gt;</span>
-<span class="source-line-no">1093</span><span id="line-1093">    *    &lt;li&gt;</span>
-<span class="source-line-no">1094</span><span id="line-1094">    *       The value returned by {@link Operation#getSummary()} in the auto-generated swagger.</span>
-<span class="source-line-no">1095</span><span id="line-1095">    *    &lt;li&gt;</span>
-<span class="source-line-no">1096</span><span id="line-1096">    *       The &lt;js&gt;"${RS:operationSummary}"&lt;/js&gt; variable.</span>
-<span class="source-line-no">1097</span><span id="line-1097">    *    &lt;li&gt;</span>
-<span class="source-line-no">1098</span><span id="line-1098">    *       The summary of the method in the Swagger page.</span>
-<span class="source-line-no">1099</span><span id="line-1099">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1100</span><span id="line-1100">    *</span>
-<span class="source-line-no">1101</span><span id="line-1101">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1102</span><span id="line-1102">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1103</span><span id="line-1103">    *       Corresponds to the swagger field &lt;c&gt;/paths/{path}/{method}/summary&lt;/c&gt;.</span>
-<span class="source-line-no">1104</span><span id="line-1104">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1105</span><span id="line-1105">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
-<span class="source-line-no">1106</span><span id="line-1106">    *       (e.g. &lt;js&gt;"${L:my.localized.variable}"&lt;/js&gt;).</span>
-<span class="source-line-no">1107</span><span id="line-1107">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1108</span><span id="line-1108">    *</span>
-<span class="source-line-no">1109</span><span id="line-1109">    * @return The annotation value.</span>
-<span class="source-line-no">1110</span><span id="line-1110">    */</span>
-<span class="source-line-no">1111</span><span id="line-1111">   String summary() default "";</span>
-<span class="source-line-no">1112</span><span id="line-1112"></span>
-<span class="source-line-no">1113</span><span id="line-1113">   /**</span>
-<span class="source-line-no">1114</span><span id="line-1114">    * Provides swagger-specific metadata on this method.</span>
-<span class="source-line-no">1115</span><span id="line-1115">    *</span>
-<span class="source-line-no">1116</span><span id="line-1116">    * &lt;p&gt;</span>
-<span class="source-line-no">1117</span><span id="line-1117">    * Used to populate the auto-generated OPTIONS swagger documentation.</span>
-<span class="source-line-no">1118</span><span id="line-1118">    *</span>
-<span class="source-line-no">1119</span><span id="line-1119">    * &lt;p&gt;</span>
-<span class="source-line-no">1120</span><span id="line-1120">    * The format of this annotation is JSON when all individual parts are concatenated.</span>
-<span class="source-line-no">1121</span><span id="line-1121">    * &lt;br&gt;The starting and ending &lt;js&gt;'{'&lt;/js&gt;/&lt;js&gt;'}'&lt;/js&gt; characters around the entire value are optional.</span>
-<span class="source-line-no">1122</span><span id="line-1122">    *</span>
-<span class="source-line-no">1123</span><span id="line-1123">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">1124</span><span id="line-1124">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">1125</span><span id="line-1125">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
-<span class="source-line-no">1126</span><span id="line-1126">    *       method=&lt;jsf&gt;PUT&lt;/jsf&gt;,</span>
-<span class="source-line-no">1127</span><span id="line-1127">    *       path=&lt;js&gt;"/{propertyName}"&lt;/js&gt;,</span>
-<span class="source-line-no">1128</span><span id="line-1128">    *</span>
-<span class="source-line-no">1129</span><span id="line-1129">    *       &lt;jc&gt;// Swagger info.&lt;/jc&gt;</span>
-<span class="source-line-no">1130</span><span id="line-1130">    *       swagger={</span>
-<span class="source-line-no">1131</span><span id="line-1131">    *          &lt;js&gt;"parameters:["&lt;/js&gt;,</span>
-<span class="source-line-no">1132</span><span id="line-1132">    *             &lt;js&gt;"{name:'propertyName',in:'path',description:'The system property name.'},"&lt;/js&gt;,</span>
-<span class="source-line-no">1133</span><span id="line-1133">    *             &lt;js&gt;"{in:'body',description:'The new system property value.'}"&lt;/js&gt;,</span>
-<span class="source-line-no">1134</span><span id="line-1134">    *          &lt;js&gt;"],"&lt;/js&gt;,</span>
-<span class="source-line-no">1135</span><span id="line-1135">    *          &lt;js&gt;"responses:{"&lt;/js&gt;,</span>
-<span class="source-line-no">1136</span><span id="line-1136">    *             &lt;js&gt;"302: {headers:{Location:{description:'The root URL of this resource.'}}},"&lt;/js&gt;,</span>
-<span class="source-line-no">1137</span><span id="line-1137">    *             &lt;js&gt;"403: {description:'User is not an admin.'}"&lt;/js&gt;,</span>
-<span class="source-line-no">1138</span><span id="line-1138">    *          &lt;js&gt;"}"&lt;/js&gt;</span>
-<span class="source-line-no">1139</span><span id="line-1139">    *       }</span>
-<span class="source-line-no">1140</span><span id="line-1140">    *    )</span>
-<span class="source-line-no">1141</span><span id="line-1141">    * &lt;/p&gt;</span>
-<span class="source-line-no">1142</span><span id="line-1142">    *</span>
-<span class="source-line-no">1143</span><span id="line-1143">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">995</span><span id="line-995">    *       When defined on parent/child classes and methods, ALL guards within the hierarchy must pass.</span>
+<span class="source-line-no">996</span><span id="line-996">    * &lt;/ul&gt;</span>
+<span class="source-line-no">997</span><span id="line-997">    *</span>
+<span class="source-line-no">998</span><span id="line-998">    * @return The annotation value.</span>
+<span class="source-line-no">999</span><span id="line-999">    */</span>
+<span class="source-line-no">1000</span><span id="line-1000">   String roleGuard() default "";</span>
+<span class="source-line-no">1001</span><span id="line-1001"></span>
+<span class="source-line-no">1002</span><span id="line-1002">   /**</span>
+<span class="source-line-no">1003</span><span id="line-1003">    * Declared roles.</span>
+<span class="source-line-no">1004</span><span id="line-1004">    *</span>
+<span class="source-line-no">1005</span><span id="line-1005">    * &lt;p&gt;</span>
+<span class="source-line-no">1006</span><span id="line-1006">    * A comma-delimited list of all possible user roles.</span>
+<span class="source-line-no">1007</span><span id="line-1007">    *</span>
+<span class="source-line-no">1008</span><span id="line-1008">    * &lt;p&gt;</span>
+<span class="source-line-no">1009</span><span id="line-1009">    * Used in conjunction with {@link #roleGuard()} is used with patterns.</span>
+<span class="source-line-no">1010</span><span id="line-1010">    *</span>
+<span class="source-line-no">1011</span><span id="line-1011">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">1012</span><span id="line-1012">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">1013</span><span id="line-1013">    *    &lt;jk&gt;public class&lt;/jk&gt; MyResource &lt;jk&gt;extends&lt;/jk&gt; BasicRestServlet {</span>
+<span class="source-line-no">1014</span><span id="line-1014">    *</span>
+<span class="source-line-no">1015</span><span id="line-1015">    *       &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
+<span class="source-line-no">1016</span><span id="line-1016">    *          method=&lt;jsf&gt;GET&lt;/jsf&gt;,</span>
+<span class="source-line-no">1017</span><span id="line-1017">    *          path=&lt;js&gt;"/foo"&lt;/js&gt;,</span>
+<span class="source-line-no">1018</span><span id="line-1018">    *          rolesDeclared=&lt;js&gt;"ROLE_ADMIN,ROLE_READ_WRITE,ROLE_READ_ONLY,ROLE_SPECIAL"&lt;/js&gt;,</span>
+<span class="source-line-no">1019</span><span id="line-1019">    *          roleGuard=&lt;js&gt;"ROLE_ADMIN || (ROLE_READ_WRITE &amp;amp;&amp;amp; ROLE_SPECIAL)"&lt;/js&gt;</span>
+<span class="source-line-no">1020</span><span id="line-1020">    *       )</span>
+<span class="source-line-no">1021</span><span id="line-1021">    *       &lt;jk&gt;public&lt;/jk&gt; Object doGet() {</span>
+<span class="source-line-no">1022</span><span id="line-1022">    *       }</span>
+<span class="source-line-no">1023</span><span id="line-1023">    *    }</span>
+<span class="source-line-no">1024</span><span id="line-1024">    * &lt;/p&gt;</span>
+<span class="source-line-no">1025</span><span id="line-1025">    *</span>
+<span class="source-line-no">1026</span><span id="line-1026">    * @return The annotation value.</span>
+<span class="source-line-no">1027</span><span id="line-1027">    */</span>
+<span class="source-line-no">1028</span><span id="line-1028">   String rolesDeclared() default "";</span>
+<span class="source-line-no">1029</span><span id="line-1029"></span>
+<span class="source-line-no">1030</span><span id="line-1030">   /**</span>
+<span class="source-line-no">1031</span><span id="line-1031">    * Specifies the serializers for marshalling POJOs into response bodies for this method.</span>
+<span class="source-line-no">1032</span><span id="line-1032">    *</span>
+<span class="source-line-no">1033</span><span id="line-1033">    * &lt;p&gt;</span>
+<span class="source-line-no">1034</span><span id="line-1034">    * Serializer are used to convert POJOs to HTTP response bodies.</span>
+<span class="source-line-no">1035</span><span id="line-1035">    * &lt;br&gt;Any of the Juneau framework serializers can be used in this setting.</span>
+<span class="source-line-no">1036</span><span id="line-1036">    * &lt;br&gt;The serializer selected is based on the request &lt;c&gt;Accept&lt;/c&gt; header matched against the values returned by the following method</span>
+<span class="source-line-no">1037</span><span id="line-1037">    * using a best-match algorithm:</span>
+<span class="source-line-no">1038</span><span id="line-1038">    * &lt;ul class='javatree'&gt;</span>
+<span class="source-line-no">1039</span><span id="line-1039">    *    &lt;li class='jm'&gt;{@link Serializer#getMediaTypeRanges()}</span>
+<span class="source-line-no">1040</span><span id="line-1040">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1041</span><span id="line-1041">    *</span>
+<span class="source-line-no">1042</span><span id="line-1042">    * &lt;p&gt;</span>
+<span class="source-line-no">1043</span><span id="line-1043">    * This value overrides serializers specified at the class level using {@link Rest#serializers()}.</span>
+<span class="source-line-no">1044</span><span id="line-1044">    * The {@link org.apache.juneau.marshall.serializer.SerializerSet.Inherit SerializerSet.Inherit} class can be used to include values from the parent class.</span>
+<span class="source-line-no">1045</span><span id="line-1045">    *</span>
+<span class="source-line-no">1046</span><span id="line-1046">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">1047</span><span id="line-1047">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">1048</span><span id="line-1048">    *    &lt;jc&gt;// Define a REST resource that can produce JSON and HTML.&lt;/jc&gt;</span>
+<span class="source-line-no">1049</span><span id="line-1049">    *    &lt;ja&gt;@Rest&lt;/ja&gt;(</span>
+<span class="source-line-no">1050</span><span id="line-1050">    *       serializers={</span>
+<span class="source-line-no">1051</span><span id="line-1051">    *          JsonParser.&lt;jk&gt;class&lt;/jk&gt;,</span>
+<span class="source-line-no">1052</span><span id="line-1052">    *          HtmlParser.&lt;jk&gt;class&lt;/jk&gt;</span>
+<span class="source-line-no">1053</span><span id="line-1053">    *       }</span>
+<span class="source-line-no">1054</span><span id="line-1054">    *    )</span>
+<span class="source-line-no">1055</span><span id="line-1055">    *    &lt;jk&gt;public class&lt;/jk&gt; MyResource {</span>
+<span class="source-line-no">1056</span><span id="line-1056">    *</span>
+<span class="source-line-no">1057</span><span id="line-1057">    *       &lt;jc&gt;// Define a REST method that can also produce XML.&lt;/jc&gt;</span>
+<span class="source-line-no">1058</span><span id="line-1058">    *       &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
+<span class="source-line-no">1059</span><span id="line-1059">    *          method=&lt;jsf&gt;POST&lt;/jsf&gt;,</span>
+<span class="source-line-no">1060</span><span id="line-1060">    *          parsers={</span>
+<span class="source-line-no">1061</span><span id="line-1061">    *             SerializerSet.Inherit.&lt;jk&gt;class&lt;/jk&gt;, XmlParser.&lt;jk&gt;class&lt;/jk&gt;</span>
+<span class="source-line-no">1062</span><span id="line-1062">    *          }</span>
+<span class="source-line-no">1063</span><span id="line-1063">    *       )</span>
+<span class="source-line-no">1064</span><span id="line-1064">    *       &lt;jk&gt;public void&lt;/jk&gt; doPost(MyBean &lt;jv&gt;bean&lt;/jv&gt;) {</span>
+<span class="source-line-no">1065</span><span id="line-1065">    *          ...</span>
+<span class="source-line-no">1066</span><span id="line-1066">    *       }</span>
+<span class="source-line-no">1067</span><span id="line-1067">    *    }</span>
+<span class="source-line-no">1068</span><span id="line-1068">    * &lt;/p&gt;</span>
+<span class="source-line-no">1069</span><span id="line-1069">    *</span>
+<span class="source-line-no">1070</span><span id="line-1070">    * &lt;p&gt;</span>
+<span class="source-line-no">1071</span><span id="line-1071">    * For programmatic equivalents, contribute a {@link SerializerSet} bean via</span>
+<span class="source-line-no">1072</span><span id="line-1072">    * {@link Bean @Bean(name="serializers")} (use methodScope to scope to specific operation methods).</span>
+<span class="source-line-no">1073</span><span id="line-1073">    *</span>
+<span class="source-line-no">1074</span><span id="line-1074">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1075</span><span id="line-1075">    *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/Marshalling"&gt;Marshalling&lt;/a&gt;</span>
+<span class="source-line-no">1076</span><span id="line-1076">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1077</span><span id="line-1077">    *</span>
+<span class="source-line-no">1078</span><span id="line-1078">    * @return The annotation value.</span>
+<span class="source-line-no">1079</span><span id="line-1079">    */</span>
+<span class="source-line-no">1080</span><span id="line-1080">   Class&lt;? extends Serializer&gt;[] serializers() default {};</span>
+<span class="source-line-no">1081</span><span id="line-1081"></span>
+<span class="source-line-no">1082</span><span id="line-1082">   /**</span>
+<span class="source-line-no">1083</span><span id="line-1083">    * Optional summary for the exposed API.</span>
+<span class="source-line-no">1084</span><span id="line-1084">    *</span>
+<span class="source-line-no">1085</span><span id="line-1085">    * &lt;p&gt;</span>
+<span class="source-line-no">1086</span><span id="line-1086">    * This summary is used in the following locations:</span>
+<span class="source-line-no">1087</span><span id="line-1087">    * &lt;ul class='spaced-list'&gt;</span>
+<span class="source-line-no">1088</span><span id="line-1088">    *    &lt;li&gt;</span>
+<span class="source-line-no">1089</span><span id="line-1089">    *       The value returned by {@link Operation#getSummary()} in the auto-generated swagger.</span>
+<span class="source-line-no">1090</span><span id="line-1090">    *    &lt;li&gt;</span>
+<span class="source-line-no">1091</span><span id="line-1091">    *       The &lt;js&gt;"${RS:operationSummary}"&lt;/js&gt; variable.</span>
+<span class="source-line-no">1092</span><span id="line-1092">    *    &lt;li&gt;</span>
+<span class="source-line-no">1093</span><span id="line-1093">    *       The summary of the method in the Swagger page.</span>
+<span class="source-line-no">1094</span><span id="line-1094">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1095</span><span id="line-1095">    *</span>
+<span class="source-line-no">1096</span><span id="line-1096">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1097</span><span id="line-1097">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1098</span><span id="line-1098">    *       Corresponds to the swagger field &lt;c&gt;/paths/{path}/{method}/summary&lt;/c&gt;.</span>
+<span class="source-line-no">1099</span><span id="line-1099">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1100</span><span id="line-1100">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
+<span class="source-line-no">1101</span><span id="line-1101">    *       (e.g. &lt;js&gt;"${L:my.localized.variable}"&lt;/js&gt;).</span>
+<span class="source-line-no">1102</span><span id="line-1102">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1103</span><span id="line-1103">    *</span>
+<span class="source-line-no">1104</span><span id="line-1104">    * @return The annotation value.</span>
+<span class="source-line-no">1105</span><span id="line-1105">    */</span>
+<span class="source-line-no">1106</span><span id="line-1106">   String summary() default "";</span>
+<span class="source-line-no">1107</span><span id="line-1107"></span>
+<span class="source-line-no">1108</span><span id="line-1108">   /**</span>
+<span class="source-line-no">1109</span><span id="line-1109">    * Provides swagger-specific metadata on this method.</span>
+<span class="source-line-no">1110</span><span id="line-1110">    *</span>
+<span class="source-line-no">1111</span><span id="line-1111">    * &lt;p&gt;</span>
+<span class="source-line-no">1112</span><span id="line-1112">    * Used to populate the auto-generated OPTIONS swagger documentation.</span>
+<span class="source-line-no">1113</span><span id="line-1113">    *</span>
+<span class="source-line-no">1114</span><span id="line-1114">    * &lt;p&gt;</span>
+<span class="source-line-no">1115</span><span id="line-1115">    * The format of this annotation is JSON when all individual parts are concatenated.</span>
+<span class="source-line-no">1116</span><span id="line-1116">    * &lt;br&gt;The starting and ending &lt;js&gt;'{'&lt;/js&gt;/&lt;js&gt;'}'&lt;/js&gt; characters around the entire value are optional.</span>
+<span class="source-line-no">1117</span><span id="line-1117">    *</span>
+<span class="source-line-no">1118</span><span id="line-1118">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">1119</span><span id="line-1119">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">1120</span><span id="line-1120">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(</span>
+<span class="source-line-no">1121</span><span id="line-1121">    *       method=&lt;jsf&gt;PUT&lt;/jsf&gt;,</span>
+<span class="source-line-no">1122</span><span id="line-1122">    *       path=&lt;js&gt;"/{propertyName}"&lt;/js&gt;,</span>
+<span class="source-line-no">1123</span><span id="line-1123">    *</span>
+<span class="source-line-no">1124</span><span id="line-1124">    *       &lt;jc&gt;// Swagger info.&lt;/jc&gt;</span>
+<span class="source-line-no">1125</span><span id="line-1125">    *       swagger={</span>
+<span class="source-line-no">1126</span><span id="line-1126">    *          &lt;js&gt;"parameters:["&lt;/js&gt;,</span>
+<span class="source-line-no">1127</span><span id="line-1127">    *             &lt;js&gt;"{name:'propertyName',in:'path',description:'The system property name.'},"&lt;/js&gt;,</span>
+<span class="source-line-no">1128</span><span id="line-1128">    *             &lt;js&gt;"{in:'body',description:'The new system property value.'}"&lt;/js&gt;,</span>
+<span class="source-line-no">1129</span><span id="line-1129">    *          &lt;js&gt;"],"&lt;/js&gt;,</span>
+<span class="source-line-no">1130</span><span id="line-1130">    *          &lt;js&gt;"responses:{"&lt;/js&gt;,</span>
+<span class="source-line-no">1131</span><span id="line-1131">    *             &lt;js&gt;"302: {headers:{Location:{description:'The root URL of this resource.'}}},"&lt;/js&gt;,</span>
+<span class="source-line-no">1132</span><span id="line-1132">    *             &lt;js&gt;"403: {description:'User is not an admin.'}"&lt;/js&gt;,</span>
+<span class="source-line-no">1133</span><span id="line-1133">    *          &lt;js&gt;"}"&lt;/js&gt;</span>
+<span class="source-line-no">1134</span><span id="line-1134">    *       }</span>
+<span class="source-line-no">1135</span><span id="line-1135">    *    )</span>
+<span class="source-line-no">1136</span><span id="line-1136">    * &lt;/p&gt;</span>
+<span class="source-line-no">1137</span><span id="line-1137">    *</span>
+<span class="source-line-no">1138</span><span id="line-1138">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1139</span><span id="line-1139">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1140</span><span id="line-1140">    *       The format is &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanSwagger2"&gt;juneau-bean-swagger-v2&lt;/a&gt;.</span>
+<span class="source-line-no">1141</span><span id="line-1141">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
+<span class="source-line-no">1142</span><span id="line-1142">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1143</span><span id="line-1143">    *       The starting and ending &lt;js&gt;'{'&lt;/js&gt;/&lt;js&gt;'}'&lt;/js&gt; characters around the entire value are optional.</span>
 <span class="source-line-no">1144</span><span id="line-1144">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1145</span><span id="line-1145">    *       The format is &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanSwagger2"&gt;juneau-bean-swagger-v2&lt;/a&gt;.</span>
-<span class="source-line-no">1146</span><span id="line-1146">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
-<span class="source-line-no">1147</span><span id="line-1147">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1148</span><span id="line-1148">    *       The starting and ending &lt;js&gt;'{'&lt;/js&gt;/&lt;js&gt;'}'&lt;/js&gt; characters around the entire value are optional.</span>
-<span class="source-line-no">1149</span><span id="line-1149">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1150</span><span id="line-1150">    *       These values are superimposed on top of any Swagger JSON file present for the resource in the classpath.</span>
-<span class="source-line-no">1151</span><span id="line-1151">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1152</span><span id="line-1152">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
-<span class="source-line-no">1153</span><span id="line-1153">    *       (e.g. &lt;js&gt;"${L:my.localized.variable}"&lt;/js&gt;).</span>
+<span class="source-line-no">1145</span><span id="line-1145">    *       These values are superimposed on top of any Swagger JSON file present for the resource in the classpath.</span>
+<span class="source-line-no">1146</span><span id="line-1146">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1147</span><span id="line-1147">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables"&gt;REST Server SVL Variables&lt;/a&gt;</span>
+<span class="source-line-no">1148</span><span id="line-1148">    *       (e.g. &lt;js&gt;"${L:my.localized.variable}"&lt;/js&gt;).</span>
+<span class="source-line-no">1149</span><span id="line-1149">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1150</span><span id="line-1150">    *</span>
+<span class="source-line-no">1151</span><span id="line-1151">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1152</span><span id="line-1152">    *    &lt;li class='ja'&gt;{@link OpSwagger}</span>
+<span class="source-line-no">1153</span><span id="line-1153">    *    &lt;li class='jc'&gt;{@link SwaggerProvider}</span>
 <span class="source-line-no">1154</span><span id="line-1154">    * &lt;/ul&gt;</span>
 <span class="source-line-no">1155</span><span id="line-1155">    *</span>
-<span class="source-line-no">1156</span><span id="line-1156">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1157</span><span id="line-1157">    *    &lt;li class='ja'&gt;{@link OpSwagger}</span>
-<span class="source-line-no">1158</span><span id="line-1158">    *    &lt;li class='jc'&gt;{@link SwaggerProvider}</span>
-<span class="source-line-no">1159</span><span id="line-1159">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1160</span><span id="line-1160">    *</span>
-<span class="source-line-no">1161</span><span id="line-1161">    * @return The annotation value.</span>
-<span class="source-line-no">1162</span><span id="line-1162">    */</span>
-<span class="source-line-no">1163</span><span id="line-1163">   OpSwagger swagger() default @OpSwagger;</span>
-<span class="source-line-no">1164</span><span id="line-1164"></span>
-<span class="source-line-no">1165</span><span id="line-1165">   /**</span>
-<span class="source-line-no">1166</span><span id="line-1166">    * REST method name and path.</span>
-<span class="source-line-no">1167</span><span id="line-1167">    *</span>
-<span class="source-line-no">1168</span><span id="line-1168">    * &lt;p&gt;</span>
-<span class="source-line-no">1169</span><span id="line-1169">    * Can be used to provide a shortened combined form for the {@link #method()} and {@link #path()} values.</span>
-<span class="source-line-no">1170</span><span id="line-1170">    *</span>
-<span class="source-line-no">1171</span><span id="line-1171">    * &lt;p&gt;</span>
-<span class="source-line-no">1172</span><span id="line-1172">    * The following examples are considered equivalent.</span>
-<span class="source-line-no">1173</span><span id="line-1173">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">1174</span><span id="line-1174">    *    &lt;jc&gt;// Normal form&lt;/jc&gt;</span>
-<span class="source-line-no">1175</span><span id="line-1175">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(method=&lt;jsf&gt;PUT&lt;/jsf&gt;, path=&lt;js&gt;"/{propertyName}"&lt;/js&gt;)</span>
-<span class="source-line-no">1176</span><span id="line-1176">    *</span>
-<span class="source-line-no">1177</span><span id="line-1177">    *    &lt;jc&gt;// Shortened form&lt;/jc&gt;</span>
-<span class="source-line-no">1178</span><span id="line-1178">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(&lt;js&gt;"PUT /{propertyName}"&lt;/js&gt;)</span>
-<span class="source-line-no">1179</span><span id="line-1179">    * &lt;/p&gt;</span>
+<span class="source-line-no">1156</span><span id="line-1156">    * @return The annotation value.</span>
+<span class="source-line-no">1157</span><span id="line-1157">    */</span>
+<span class="source-line-no">1158</span><span id="line-1158">   OpSwagger swagger() default @OpSwagger;</span>
+<span class="source-line-no">1159</span><span id="line-1159"></span>
+<span class="source-line-no">1160</span><span id="line-1160">   /**</span>
+<span class="source-line-no">1161</span><span id="line-1161">    * REST method name and path.</span>
+<span class="source-line-no">1162</span><span id="line-1162">    *</span>
+<span class="source-line-no">1163</span><span id="line-1163">    * &lt;p&gt;</span>
+<span class="source-line-no">1164</span><span id="line-1164">    * Can be used to provide a shortened combined form for the {@link #method()} and {@link #path()} values.</span>
+<span class="source-line-no">1165</span><span id="line-1165">    *</span>
+<span class="source-line-no">1166</span><span id="line-1166">    * &lt;p&gt;</span>
+<span class="source-line-no">1167</span><span id="line-1167">    * The following examples are considered equivalent.</span>
+<span class="source-line-no">1168</span><span id="line-1168">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">1169</span><span id="line-1169">    *    &lt;jc&gt;// Normal form&lt;/jc&gt;</span>
+<span class="source-line-no">1170</span><span id="line-1170">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(method=&lt;jsf&gt;PUT&lt;/jsf&gt;, path=&lt;js&gt;"/{propertyName}"&lt;/js&gt;)</span>
+<span class="source-line-no">1171</span><span id="line-1171">    *</span>
+<span class="source-line-no">1172</span><span id="line-1172">    *    &lt;jc&gt;// Shortened form&lt;/jc&gt;</span>
+<span class="source-line-no">1173</span><span id="line-1173">    *    &lt;ja&gt;@RestOp&lt;/ja&gt;(&lt;js&gt;"PUT /{propertyName}"&lt;/js&gt;)</span>
+<span class="source-line-no">1174</span><span id="line-1174">    * &lt;/p&gt;</span>
+<span class="source-line-no">1175</span><span id="line-1175">    *</span>
+<span class="source-line-no">1176</span><span id="line-1176">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1177</span><span id="line-1177">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1178</span><span id="line-1178">    *       The path portion is optional.</span>
+<span class="source-line-no">1179</span><span id="line-1179">    * &lt;/ul&gt;</span>
 <span class="source-line-no">1180</span><span id="line-1180">    *</span>
-<span class="source-line-no">1181</span><span id="line-1181">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1182</span><span id="line-1182">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1183</span><span id="line-1183">    *       The path portion is optional.</span>
-<span class="source-line-no">1184</span><span id="line-1184">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1185</span><span id="line-1185">    *</span>
-<span class="source-line-no">1186</span><span id="line-1186">    * @return The annotation value.</span>
-<span class="source-line-no">1187</span><span id="line-1187">    */</span>
-<span class="source-line-no">1188</span><span id="line-1188">   String value() default "";</span>
-<span class="source-line-no">1189</span><span id="line-1189">}</span>
+<span class="source-line-no">1181</span><span id="line-1181">    * @return The annotation value.</span>
+<span class="source-line-no">1182</span><span id="line-1182">    */</span>
+<span class="source-line-no">1183</span><span id="line-1183">   String value() default "";</span>
+<span class="source-line-no">1184</span><span id="line-1184">}</span>
 
 
 

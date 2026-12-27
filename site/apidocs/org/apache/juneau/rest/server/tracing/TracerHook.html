@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-87">TracerHook</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-85">TracerHook</a></span></div>
 <div class="block">SPI for receiving per-request tracing events from <code>juneau-rest-server</code>.
 
  <p>
@@ -146,10 +146,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../metrics/MetricsRecorder.html" title="interface in org.apache.juneau.rest.server.metrics"><code>MetricsRecorder</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -204,7 +200,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="startSpan(org.apache.juneau.rest.server.RestRequest)">
 <h3>startSpan</h3>
-<div class="member-signature"><span class="return-type"><a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-104">startSpan</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request)</span></div>
+<div class="member-signature"><span class="return-type"><a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-102">startSpan</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request)</span></div>
 <div class="block">Opens a new span for the in-flight request.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -222,7 +218,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="startSpan(java.lang.String)">
 <h3>startSpan</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-125">startSpan</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spanName)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-123">startSpan</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spanName)</span></div>
 <div class="block">Opens a new span for a custom (non-request) observation.
 
  <p>
@@ -248,7 +244,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="startSpan(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.http.tracing.TraceContextCarrier,org.apache.juneau.rest.server.tracing.TraceOperation)">
 <h3>startSpan</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-151">startSpan</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-149">startSpan</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request,
  <a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing">TraceContextCarrier</a>&nbsp;carrier,
  <a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a>&nbsp;operation)</span></div>
 <div class="block">Opens a new span for the in-flight request, given a pre-extracted non-HTTP
@@ -279,7 +275,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="inject(org.apache.juneau.http.tracing.TraceContextCarrier)">
 <h3>inject</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-167">inject</a></span><wbr><span class="parameters">(<a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing">TraceContextCarrier</a>&nbsp;carrier)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TracerHook.html#line-165">inject</a></span><wbr><span class="parameters">(<a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing">TraceContextCarrier</a>&nbsp;carrier)</span></div>
 <div class="block">Renders this hook's active trace context (if any) into <c>carrier</c>.
 
  <p>

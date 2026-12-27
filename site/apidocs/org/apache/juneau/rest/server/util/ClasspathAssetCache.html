@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-55">ClasspathAssetCache</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-53">ClasspathAssetCache</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A themeable/configurable asset-serving mixin's cache of classpath-shipped assets: reads each configured
  resource's bytes once, computes and caches its <a href="../../../commons/utils/ChecksumUtils.html#hash8(byte%5B%5D)"><code>content hash</code></a>, and wraps
@@ -100,10 +100,6 @@ loadScripts(document, 'script');</script>
  <p>
  Backed by <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html" title="class or interface in java.util.concurrent" class="external-link"><code>ConcurrentHashMap</code></a>s; safe to share across concurrent requests. Classpath-shipped resources
  are assumed immutable for the lifetime of the JVM, so bytes and hashes are computed at most once per resource.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -193,7 +189,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.Class)">
 <h3>ClasspathAssetCache</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-69">ClasspathAssetCache</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;anchor)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-67">ClasspathAssetCache</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;anchor)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -214,7 +210,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="bytes(java.lang.String)">
 <h3>bytes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-85">bytes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-83">bytes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource)</span></div>
 <div class="block">Reads (and caches) the given classpath resource's bytes, resolved relative to this cache's anchor class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hash(java.lang.String)">
 <h3>hash</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-105">hash</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-103">hash</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource)</span></div>
 <div class="block">Computes (and caches) the given classpath resource's 8-hex-char content hash.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="buildVersion()">
 <h3>buildVersion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-116">buildVersion</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-114">buildVersion</a></span>()</div>
 <div class="block">Resolves the framework build version for asset cache-busting from this cache's anchor class's package,
  falling back to <code>"dev"</code> when unset (e.g. running from an IDE/test classpath rather than a packaged
  jar) - see the class javadoc's version-anchor section.</div>
@@ -254,7 +250,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="cacheBuster(java.lang.String)">
 <h3>cacheBuster</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-128">cacheBuster</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-126">cacheBuster</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource)</span></div>
 <div class="block">Builds the <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-sensitive cache-buster query suffix for the given
  classpath resource, suitable for appending to that resource's served URL.</div>
 <dl class="notes">
@@ -268,7 +264,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="wrap(byte[],java.lang.String,java.lang.String)">
 <h3>wrap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-141">wrap</a></span><wbr><span class="parameters">(byte[]&nbsp;bytes,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-139">wrap</a></span><wbr><span class="parameters">(byte[]&nbsp;bytes,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;contentType,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cacheControl)</span></div>
 <div class="block">Wraps pre-computed bytes as a cacheable <a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a> carrying the given content type and
@@ -286,7 +282,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="serve(java.lang.String,java.lang.String,java.lang.String)">
 <h3>serve</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-157">serve</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/util/ClasspathAssetCache.html#line-155">serve</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;classpathResource,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;contentType,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cacheControl)</span></div>
 <div class="block">Reads (and caches) the given classpath resource and wraps it as a cacheable <a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http"><code>HttpResource</code></a> - the

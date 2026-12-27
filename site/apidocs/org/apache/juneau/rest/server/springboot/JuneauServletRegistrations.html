@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#line-59">JuneauServletRegistrations</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#line-57">JuneauServletRegistrations</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Always-available factory helper that builds a Spring Boot <code>ServletRegistrationBean</code> whose
  URL mappings are derived from a Juneau servlet's self-declared top-level paths.
@@ -108,10 +108,6 @@ loadScripts(document, 'script');</script>
    <li class='jm'><a href="../RestContext.html#resolveTopLevelPaths(java.lang.Class,java.lang.Object,org.apache.juneau.commons.inject.BeanStore)"><code>RestContext.resolveTopLevelPaths(Class, Object, BeanStore)</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauRestServerSpringboot">juneau-rest-server-springboot</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -154,7 +150,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="forServlet(T,org.apache.juneau.commons.inject.BeanStore)">
 <h3 id="forServlet(jakarta.servlet.Servlet,org.apache.juneau.commons.inject.BeanStore)">forServlet</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T extends jakarta.servlet.Servlet&gt;</span>
-<span class="return-type">org.springframework.boot.web.servlet.ServletRegistrationBean&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#line-78">forServlet</a></span><wbr><span class="parameters">(T&nbsp;servlet,
+<span class="return-type">org.springframework.boot.web.servlet.ServletRegistrationBean&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#line-76">forServlet</a></span><wbr><span class="parameters">(T&nbsp;servlet,
  <a href="../../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;beanStore)</span></div>
 <div class="block">Builds a <code>ServletRegistrationBean</code> for the supplied Juneau servlet, mapping it at the
  top-level paths it self-declares.</div>

@@ -47,13 +47,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../Handled.html" title="interface in org.apache.juneau.console">Handled</a>&lt;<a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&gt;</code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-64">TableSpec</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-74">TableSpec</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../Handled.html" title="interface in org.apache.juneau.console">Handled</a>&lt;<a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&gt;</span></div>
 <div class="block">Java description of one datatables view: data source, columns, ribbon, row styling, row actions, row detail,
@@ -93,7 +93,16 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 
  <p>
  <a href="Column.html#defaultVisible(boolean)"><code>Column.defaultVisible(false)</code></a> only hides a column when the client's
- <code>columnConfig</code> (juneau-config.js) is on.
+ <code>columnConfig</code> (juneau-config.js) is on; it is a display preference, not an access rule.  A server export
+ accepts any column the spec lists, hidden by default or not, and a viewer can show or request it.  To keep a column
+ from a viewer, narrow the query session with
+ <code>BeanQuerySession.Builder.restrictColumns(String...)</code>: a column the session does not have is refused by the
+ table query and by the export alike.
+
+ <p>
+ A server export orders rows by the viewer's sort and then by <a href="#rowIdField(java.lang.String)"><code>rowIdField</code></a> ascending, so
+ rows with equal sort values come out in row-id order.  The table's own query endpoint does not add that tiebreaker,
+ so ties can be ordered differently on screen.
 
  <h2 class='section'>Example:</h2>
  <p class='bjava'>
@@ -105,7 +114,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
          Column.<jsm>create</jsm>(<js>"pod"</js>).label(<js>"Pod"</js>).className(<js>"ssc-id-cell"</js>),
          Column.<jsm>create</jsm>(<js>"incidentKey"</js>).label(<js>"Incident"</js>).render(<js>"linked"</js>).href(<js>"{incidentUrl}"</js>),
          Column.<jsm>create</jsm>(<js>"rootCause"</js>).label(<js>"Root cause"</js>).defaultVisible(<jk>false</jk>))
-      .ribbon(RibbonItem.<jsm>refresh</jsm>(), RibbonItem.<jsm>export</jsm>(<js>"copy"</js>, <js>"csv"</js>))
+      .ribbon(RibbonItem.<jsm>refresh</jsm>(), RibbonItem.<jsm>exportButtons</jsm>(<js>"export-copy"</js>, <js>"csv"</js>))
       .rowClass(<js>"analysisState"</js>, Op.<jsf>EQ</jsf>, <js>"degraded"</js>, <js>"row-degraded"</js>)
       .rowActions(RowAction.<jsm>create</jsm>(<js>"analyze"</js>).label(<js>"Analyze pod"</js>)
          .endpoint(<js>"/rest/slo/analyze"</js>).method(RowAction.Method.<jsf>POST</jsf>))
@@ -114,10 +123,6 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
    <jv>t</jv>.validate();
    Map&lt;String,Object&gt; <jv>body</jv> = <jv>t</jv>.toCardBody();   // the unwrapped catalog
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -143,6 +148,63 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </div>
 </section>
 </li>
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#AGGREGATE_MAX_ROWS_DEFAULT" class="member-name-link">AGGREGATE_MAX_ROWS_DEFAULT</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The default for <a href="#aggregateMaxRows(int)"><code>aggregateMaxRows(int)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#COPY_MAX_ROWS_DEFAULT" class="member-name-link">COPY_MAX_ROWS_DEFAULT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The default for <a href="#copyMaxRows(int)"><code>copyMaxRows(int)</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#COPY_MAX_ROWS_LIMIT" class="member-name-link">COPY_MAX_ROWS_LIMIT</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The upper bound for <a href="#copyMaxRows(int)"><code>copyMaxRows(int)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final long</code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT_EXPORT_ASYNC_ABOVE" class="member-name-link">DEFAULT_EXPORT_ASYNC_ABOVE</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default matching-row count above which a server export runs as a background job.</div>
+</div>
+<div class="col-first even-row-color"><code>static final long</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_EXPORT_MAX_ROWS" class="member-name-link">DEFAULT_EXPORT_MAX_ROWS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default hard cap on exported rows.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#FOOTER_LABEL_DEFAULT" class="member-name-link">FOOTER_LABEL_DEFAULT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The default for <a href="#footerLabel(java.lang.String)"><code>footerLabel(String)</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#GROUP_COLUMNS_LIMIT" class="member-name-link">GROUP_COLUMNS_LIMIT</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The most columns <a href="#groupBy(java.lang.String...)"><code>groupBy(String...)</code></a> takes.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#GROUP_MAX_GROUPS_DEFAULT" class="member-name-link">GROUP_MAX_GROUPS_DEFAULT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The default for <a href="#groupMaxGroups(int)"><code>groupMaxGroups(int)</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_SORT_KEYS_LIMIT" class="member-name-link">MAX_SORT_KEYS_LIMIT</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Highest number of simultaneous sort keys; matches the server default and the URL-state codec.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -154,10 +216,31 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bulk(org.apache.juneau.console.views.BulkMutateDef)" class="member-name-link">bulk</a><wbr>(<a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a>&nbsp;value)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../datatables/adapter/DataTablesAggregates.Builder.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.Builder</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregateEngine()" class="member-name-link">aggregateEngine</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Starts the server-side footer totals helper for this table, already allowing each declared aggregate and using
+ <a href="#aggregateMaxRows(int)"><code>aggregateMaxRows(int)</code></a> and the table's row-id field.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregateMaxRows()" class="member-name-link">aggregateMaxRows</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the most rows a server-mode footer total reads.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregateMaxRows(int)" class="member-name-link">aggregateMaxRows</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the most rows a server-mode footer total reads.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bulk(org.apache.juneau.console.views.BulkMutateDef)" class="member-name-link">bulk</a><wbr>(<a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the bulk-mutate opt-in.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cache(org.apache.juneau.console.views.CacheDef)" class="member-name-link">cache</a><wbr>(<a href="CacheDef.html" title="class in org.apache.juneau.console.views">CacheDef</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the browser row-cache settings used when <a href="#dataMode(org.apache.juneau.console.views.TableSpec.DataMode)"><code>dataMode(DataMode)</code></a> is <a href="TableSpec.DataMode.html#CACHED"><code>TableSpec.DataMode.CACHED</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cleanAddress(boolean)" class="member-name-link">cleanAddress</a><wbr>(boolean&nbsp;v)</code></div>
@@ -175,46 +258,66 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="block">Sets the View Settings dialog options, serialized as the <code>columnConfig</code> object (for example
  <code>{"chooser": true}</code>).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns()" class="member-name-link">columns</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns(org.apache.juneau.console.views.Column...)" class="member-name-link">columns</a><wbr>(<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>...&nbsp;cols)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Appends columns, in display order.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columnSearchHelpUrl(java.lang.String)" class="member-name-link">columnSearchHelpUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columnResize(boolean)" class="member-name-link">columnResize</a><wbr>(boolean&nbsp;on)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the help link shown in the column-search popover.</div>
+<div class="block">Turns the column resize handles on or off for this table.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyLink(boolean)" class="member-name-link">copyLink</a><wbr>(boolean&nbsp;v)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets whether the table offers a copy-link control for its current view state.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create(java.lang.String)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Starts a new table definition.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cssClass()" class="member-name-link">cssClass</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns()" class="member-name-link">columns</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cssClass(java.lang.String)" class="member-name-link">cssClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns(org.apache.juneau.console.views.Column...)" class="member-name-link">columns</a><wbr>(<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>...&nbsp;cols)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the CSS class applied to this table's card.</div>
+<div class="block">Appends columns, in display order.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dataMode(org.apache.juneau.console.views.TableSpec.DataMode)" class="member-name-link">dataMode</a><wbr>(<a href="TableSpec.DataMode.html" title="enum class in org.apache.juneau.console.views">TableSpec.DataMode</a>&nbsp;mode)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columnSearchHelpUrl(java.lang.String)" class="member-name-link">columnSearchHelpUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets whether paging/sorting/search run client-side or against <code>dataUrl</code> on every draw.</div>
+<div class="block">Sets the help link shown in the column-search popover.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dataUrl(java.lang.String)" class="member-name-link">dataUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyLink(boolean)" class="member-name-link">copyLink</a><wbr>(boolean&nbsp;v)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether the table offers a copy-link control for its current view state.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyMaxRows()" class="member-name-link">copyMaxRows</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the most rows one copy takes, <a href="#COPY_MAX_ROWS_DEFAULT">10000</a> unless <a href="#copyMaxRows(int)"><code>copyMaxRows(int)</code></a> set it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyMaxRows(int)" class="member-name-link">copyMaxRows</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the most rows one copy or CSV download from the ribbon's <a href="RibbonItem.html#copy(java.lang.String...)"><code>copy</code></a> item takes.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create(java.lang.String)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Starts a new table definition.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cssClass()" class="member-name-link">cssClass</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cssClass(java.lang.String)" class="member-name-link">cssClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the CSS class applied to this table's card.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dataMode(org.apache.juneau.console.views.TableSpec.DataMode)" class="member-name-link">dataMode</a><wbr>(<a href="TableSpec.DataMode.html" title="enum class in org.apache.juneau.console.views">TableSpec.DataMode</a>&nbsp;mode)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether paging/sorting/search run client-side or against <code>dataUrl</code> on every draw.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dataUrl(java.lang.String)" class="member-name-link">dataUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the table's data source URL.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#defaultFilter(java.lang.String)" class="member-name-link">defaultFilter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;presetId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the preset applied on open when the user has made no choice of their own.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#defaultOrder(java.lang.String,org.apache.juneau.console.views.TableSpec.Sort)" class="member-name-link">defaultOrder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
@@ -230,43 +333,183 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the per-row detail panel.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportAsyncAbove()" class="member-name-link">exportAsyncAbove</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the async threshold.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportAsyncAbove(long)" class="member-name-link">exportAsyncAbove</a><wbr>(long&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the matching-row count above which an export runs as a background job.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportFilename()" class="member-name-link">exportFilename</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the base export filename.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportFilename(java.lang.String)" class="member-name-link">exportFilename</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the base filename (no extension, no path characters); the server appends a UTC timestamp and extension.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportMaxRows()" class="member-name-link">exportMaxRows</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the row cap.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportMaxRows(long)" class="member-name-link">exportMaxRows</a><wbr>(long&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the hard cap on exported rows; larger exports are refused with a 413.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportUrl()" class="member-name-link">exportUrl</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the export endpoint.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportUrl(java.lang.String)" class="member-name-link">exportUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the app endpoint that accepts the export envelope (typically a sibling of the query endpoint).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#filterPreset(org.apache.juneau.console.views.FilterPreset)" class="member-name-link">filterPreset</a><wbr>(<a href="FilterPreset.html" title="class in org.apache.juneau.console.views">FilterPreset</a>&nbsp;preset)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds an author-declared saved filter.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#footerLabel()" class="member-name-link">footerLabel</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the footer label.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#footerLabel(java.lang.String)" class="member-name-link">footerLabel</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the label in the footer row's first cell.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FooterScope.html" title="enum class in org.apache.juneau.console.views">FooterScope</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#footerScope()" class="member-name-link">footerScope</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the footer scope.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#footerScope(org.apache.juneau.console.views.FooterScope)" class="member-name-link">footerScope</a><wbr>(<a href="FooterScope.html" title="enum class in org.apache.juneau.console.views">FooterScope</a>&nbsp;scope)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets which rows the footer totals cover.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#freezeColumns(int)" class="member-name-link">freezeColumns</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Freezes the first columns of this table so they stay in view while the rest scroll sideways.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupBy()" class="member-name-link">groupBy</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the default group columns.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupBy(java.lang.String...)" class="member-name-link">groupBy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;columns)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the columns the table is grouped by when it first opens.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupCollapsedByDefault()" class="member-name-link">groupCollapsedByDefault</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether groups start collapsed.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupCollapsedByDefault(boolean)" class="member-name-link">groupCollapsedByDefault</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether groups start collapsed.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupHeaderCount()" class="member-name-link">groupHeaderCount</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether a group header shows the row count.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupHeaderCount(boolean)" class="member-name-link">groupHeaderCount</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether a group header shows the number of rows in the group.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupMaxGroups()" class="member-name-link">groupMaxGroups</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the most distinct groups one server request produces.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupMaxGroups(int)" class="member-name-link">groupMaxGroups</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the most distinct groups one server request produces.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasFooter()" class="member-name-link">hasFooter</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether any column declares a footer <a href="Column.html#aggregate(org.apache.juneau.console.views.Aggregate)"><code>aggregate</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasGrouping()" class="member-name-link">hasGrouping</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether any column is <a href="Column.html#groupable(boolean)"><code>groupable</code></a>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasInlineHandlers()" class="member-name-link">hasInlineHandlers</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#id()" class="member-name-link">id</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modelBlock()" class="member-name-link">modelBlock</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#keyboardGrid(boolean)" class="member-name-link">keyboardGrid</a><wbr>(boolean&nbsp;on)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Turns the keyboard grid model on or off for this table.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxSortKeys()" class="member-name-link">maxSortKeys</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the most sort keys a viewer can use, <a href="#MAX_SORT_KEYS_LIMIT">8</a> unless <a href="#maxSortKeys(int)"><code>maxSortKeys(int)</code></a> set it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxSortKeys(int)" class="member-name-link">maxSortKeys</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the most columns a viewer can sort by at once (Shift-click adds a further key).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modelBlock()" class="member-name-link">modelBlock</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the element's model block.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#operators(org.apache.juneau.commons.beanquery.SearchOperatorSet)" class="member-name-link">operators</a><wbr>(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;table)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#operators(org.apache.juneau.commons.beanquery.SearchOperatorSet)" class="member-name-link">operators</a><wbr>(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;table)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the table-level default <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a>, inherited by any searchable column that declares
  none of its own.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pausePollingWhileEditing(boolean)" class="member-name-link">pausePollingWhileEditing</a><wbr>(boolean&nbsp;v)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pausePollingWhileEditing(boolean)" class="member-name-link">pausePollingWhileEditing</a><wbr>(boolean&nbsp;v)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets whether polling pauses while an editing surface (an open detail row or action dialog) is bound to this table.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pollIntervalMs(long)" class="member-name-link">pollIntervalMs</a><wbr>(long&nbsp;ms)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pollIntervalMs(long)" class="member-name-link">pollIntervalMs</a><wbr>(long&nbsp;ms)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the auto-refresh poll interval.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#primary(boolean)" class="member-name-link">primary</a><wbr>(boolean&nbsp;v)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#primary(boolean)" class="member-name-link">primary</a><wbr>(boolean&nbsp;v)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets whether this table is the page's primary table (affects layout only).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#quickStats(java.lang.String,org.apache.juneau.console.views.QuickStat...)" class="member-name-link">quickStats</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#quickStats(java.lang.String,org.apache.juneau.console.views.QuickStat...)" class="member-name-link">quickStats</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a>...&nbsp;items)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the table's quick-stats strip.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#responsive(boolean)" class="member-name-link">responsive</a><wbr>(boolean&nbsp;on)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Turns responsive column priority on or off for this table.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ribbon(java.util.List)" class="member-name-link">ribbon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>&gt;&nbsp;items)</code></div>
@@ -317,8 +560,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rowType(java.lang.Class)" class="member-name-link">rowType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;type)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the row type by its simple name, as <code>TableCatalog</code> did — documentation metadata only; it has no
- effect on rendering or validation.</div>
+<div class="block">Sets the row type by its simple name, as <code>TableCatalog</code> did.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rowType(java.lang.String)" class="member-name-link">rowType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
@@ -326,9 +568,10 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="block">Sets the row type by name directly.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#savedViewsInRibbon(boolean)" class="member-name-link">savedViewsInRibbon</a><wbr>(boolean&nbsp;v)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#savedFiltersInRibbon(boolean)" class="member-name-link">savedFiltersInRibbon</a><wbr>(boolean&nbsp;v)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets whether the ribbon shows a saved-views drop-down (when the table has two or more views); on by default.</div>
+<div class="block">Sets whether the ribbon shows the Saved filters drop-down (when the table has at least one entry besides
+ Default); on by default.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selection(org.apache.juneau.console.views.SelectionDef)" class="member-name-link">selection</a><wbr>(<a href="SelectionDef.html" title="class in org.apache.juneau.console.views">SelectionDef</a>&nbsp;value)</code></div>
@@ -339,6 +582,16 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#self()" class="member-name-link">self</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns this builder.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stickyHeader(boolean)" class="member-name-link">stickyHeader</a><wbr>(boolean&nbsp;on)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Turns the sticky table header on or off.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stickyHeader(java.lang.String)" class="member-name-link">stickyHeader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;maxHeight)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Turns the sticky table header on with an explicit maximum height for the scroll region.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toCardBody()" class="member-name-link">toCardBody</a>()</code></div>
@@ -382,6 +635,149 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="DEFAULT_EXPORT_ASYNC_ABOVE">
+<h3>DEFAULT_EXPORT_ASYNC_ABOVE</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-137">DEFAULT_EXPORT_ASYNC_ABOVE</a></span></div>
+<div class="block">Default matching-row count above which a server export runs as a background job.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.DEFAULT_EXPORT_ASYNC_ABOVE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="DEFAULT_EXPORT_MAX_ROWS">
+<h3>DEFAULT_EXPORT_MAX_ROWS</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-142">DEFAULT_EXPORT_MAX_ROWS</a></span></div>
+<div class="block">Default hard cap on exported rows.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.DEFAULT_EXPORT_MAX_ROWS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="MAX_SORT_KEYS_LIMIT">
+<h3>MAX_SORT_KEYS_LIMIT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-145">MAX_SORT_KEYS_LIMIT</a></span></div>
+<div class="block">Highest number of simultaneous sort keys; matches the server default and the URL-state codec.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.MAX_SORT_KEYS_LIMIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="COPY_MAX_ROWS_DEFAULT">
+<h3>COPY_MAX_ROWS_DEFAULT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-148">COPY_MAX_ROWS_DEFAULT</a></span></div>
+<div class="block">The default for <a href="#copyMaxRows(int)"><code>copyMaxRows(int)</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.COPY_MAX_ROWS_DEFAULT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="AGGREGATE_MAX_ROWS_DEFAULT">
+<h3>AGGREGATE_MAX_ROWS_DEFAULT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-151">AGGREGATE_MAX_ROWS_DEFAULT</a></span></div>
+<div class="block">The default for <a href="#aggregateMaxRows(int)"><code>aggregateMaxRows(int)</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.AGGREGATE_MAX_ROWS_DEFAULT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="FOOTER_LABEL_DEFAULT">
+<h3>FOOTER_LABEL_DEFAULT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-154">FOOTER_LABEL_DEFAULT</a></span></div>
+<div class="block">The default for <a href="#footerLabel(java.lang.String)"><code>footerLabel(String)</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.FOOTER_LABEL_DEFAULT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="GROUP_MAX_GROUPS_DEFAULT">
+<h3>GROUP_MAX_GROUPS_DEFAULT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-157">GROUP_MAX_GROUPS_DEFAULT</a></span></div>
+<div class="block">The default for <a href="#groupMaxGroups(int)"><code>groupMaxGroups(int)</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.GROUP_MAX_GROUPS_DEFAULT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="GROUP_COLUMNS_LIMIT">
+<h3>GROUP_COLUMNS_LIMIT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-160">GROUP_COLUMNS_LIMIT</a></span></div>
+<div class="block">The most columns <a href="#groupBy(java.lang.String...)"><code>groupBy(String...)</code></a> takes.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.GROUP_COLUMNS_LIMIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="COPY_MAX_ROWS_LIMIT">
+<h3>COPY_MAX_ROWS_LIMIT</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-163">COPY_MAX_ROWS_LIMIT</a></span></div>
+<div class="block">The upper bound for <a href="#copyMaxRows(int)"><code>copyMaxRows(int)</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.TableSpec.COPY_MAX_ROWS_LIMIT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -390,7 +786,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="modelBlock()">
 <h3>modelBlock</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-153">modelBlock</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-226">modelBlock</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../Handled.html#modelBlock()">Handled</a></code></span></div>
 <div class="block">Returns the element's model block.</div>
 <dl class="notes">
@@ -404,7 +800,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="self()">
 <h3>self</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-156">self</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-229">self</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../Handled.html#self()">Handled</a></code></span></div>
 <div class="block">Returns this builder.</div>
 <dl class="notes">
@@ -418,7 +814,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="hasInlineHandlers()">
 <h3>hasInlineHandlers</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-160">hasInlineHandlers</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-233">hasInlineHandlers</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>Whether this table, its row detail or any of its ribbon items holds an inline handler reference.</dd>
@@ -428,7 +824,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-172">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-245">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Starts a new table definition.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -444,9 +840,10 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowType(java.lang.Class)">
 <h3>rowType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-187">rowType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;type)</span></div>
-<div class="block">Sets the row type by its simple name, as <code>TableCatalog</code> did — documentation metadata only; it has no
- effect on rendering or validation.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-261">rowType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;type)</span></div>
+<div class="block">Sets the row type by its simple name, as <code>TableCatalog</code> did.  The name is documentation metadata; the class
+ is also read by <a href="#toCardBody()"><code>toCardBody()</code></a> to give a date column that sets no <a href="Column.html#exportFormat(org.apache.juneau.console.views.ExportFormat)"><code>Column.exportFormat(ExportFormat)</code></a>
+ the <code>iso</code> export format, so the browser copy writes the same date text as the server export.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>type</code> - The row type. Can be <jk>null</jk> to unset.</dd>
@@ -458,7 +855,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowType(java.lang.String)">
 <h3>rowType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-198">rowType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-273">rowType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Sets the row type by name directly.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -471,7 +868,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="dataUrl(java.lang.String)">
 <h3>dataUrl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-209">dataUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-285">dataUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</span></div>
 <div class="block">Sets the table's data source URL.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -484,7 +881,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="dataMode(org.apache.juneau.console.views.TableSpec.DataMode)">
 <h3>dataMode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-221">dataMode</a></span><wbr><span class="parameters">(<a href="TableSpec.DataMode.html" title="enum class in org.apache.juneau.console.views">TableSpec.DataMode</a>&nbsp;mode)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-297">dataMode</a></span><wbr><span class="parameters">(<a href="TableSpec.DataMode.html" title="enum class in org.apache.juneau.console.views">TableSpec.DataMode</a>&nbsp;mode)</span></div>
 <div class="block">Sets whether paging/sorting/search run client-side or against <code>dataUrl</code> on every draw.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -496,9 +893,22 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="cache(org.apache.juneau.console.views.CacheDef)">
+<h3>cache</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-308">cache</a></span><wbr><span class="parameters">(<a href="CacheDef.html" title="class in org.apache.juneau.console.views">CacheDef</a>&nbsp;value)</span></div>
+<div class="block">Sets the browser row-cache settings used when <a href="#dataMode(org.apache.juneau.console.views.TableSpec.DataMode)"><code>dataMode(DataMode)</code></a> is <a href="TableSpec.DataMode.html#CACHED"><code>TableSpec.DataMode.CACHED</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The cache settings.  <jk>null</jk> means every default.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="defaultOrder(java.lang.String,org.apache.juneau.console.views.TableSpec.Sort)">
 <h3>defaultOrder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-234">defaultOrder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-321">defaultOrder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="TableSpec.Sort.html" title="enum class in org.apache.juneau.console.views">TableSpec.Sort</a>&nbsp;dir)</span></div>
 <div class="block">Appends one default sort column. Repeatable — later calls add secondary sort keys.</div>
 <dl class="notes">
@@ -515,7 +925,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="columns(org.apache.juneau.console.views.Column...)">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-254">columns</a></span><wbr><span class="parameters">(<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>...&nbsp;cols)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-341">columns</a></span><wbr><span class="parameters">(<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>...&nbsp;cols)</span></div>
 <div class="block">Appends columns, in display order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -531,7 +941,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="operators(org.apache.juneau.commons.beanquery.SearchOperatorSet)">
 <h3>operators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-271">operators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;table)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-358">operators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;table)</span></div>
 <div class="block">Sets the table-level default <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a>, inherited by any searchable column that declares
  none of its own.</div>
 <dl class="notes">
@@ -545,7 +955,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="ribbon(org.apache.juneau.console.views.RibbonItem...)">
 <h3>ribbon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-282">ribbon</a></span><wbr><span class="parameters">(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-369">ribbon</a></span><wbr><span class="parameters">(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</span></div>
 <div class="block">Appends ribbon (toolbar) items, in display order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -558,7 +968,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="ribbon(java.util.List)">
 <h3>ribbon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-296">ribbon</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>&gt;&nbsp;items)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-383">ribbon</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>&gt;&nbsp;items)</span></div>
 <div class="block">Appends the ribbon items of a list, such as the result of <a href="Ribbons.Standard.html#build()"><code>Ribbons.Standard.build()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -571,7 +981,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowClass(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.Object,java.lang.String)">
 <h3>rowClass</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-313">rowClass</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-400">rowClass</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
  <a href="../widgets/Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&nbsp;op,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cssClass)</span></div>
@@ -595,7 +1005,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowClass(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.String)">
 <h3>rowClass</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-339">rowClass</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-426">rowClass</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
  <a href="../widgets/Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&nbsp;op,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cssClass)</span></div>
 <div class="block">Appends a presence-based row-class rule: a row whose <code>field</code> is <a href="../widgets/Op.html#PRESENT"><code>present</code></a>/
@@ -616,7 +1026,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowActions(org.apache.juneau.console.views.RowAction...)">
 <h3>rowActions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-368">rowActions</a></span><wbr><span class="parameters">(<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>...&nbsp;actions)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-455">rowActions</a></span><wbr><span class="parameters">(<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>...&nbsp;actions)</span></div>
 <div class="block">Appends row actions, in menu order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -629,7 +1039,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowActions(java.util.List)">
 <h3>rowActions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-379">rowActions</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>&gt;&nbsp;actions)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-466">rowActions</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>&gt;&nbsp;actions)</span></div>
 <div class="block">Appends row actions from a list, in menu order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -642,7 +1052,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="detail(org.apache.juneau.console.views.RowDetail)">
 <h3>detail</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-390">detail</a></span><wbr><span class="parameters">(<a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-477">detail</a></span><wbr><span class="parameters">(<a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&nbsp;value)</span></div>
 <div class="block">Sets the per-row detail panel.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -655,7 +1065,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="selection(org.apache.juneau.console.views.SelectionDef)">
 <h3>selection</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-401">selection</a></span><wbr><span class="parameters">(<a href="SelectionDef.html" title="class in org.apache.juneau.console.views">SelectionDef</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-488">selection</a></span><wbr><span class="parameters">(<a href="SelectionDef.html" title="class in org.apache.juneau.console.views">SelectionDef</a>&nbsp;value)</span></div>
 <div class="block">Sets the row-selection opt-in.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -668,7 +1078,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowIdField(java.lang.String)">
 <h3>rowIdField</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-418">rowIdField</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-505">rowIdField</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the row-id field without enabling selection.
 
  <p>
@@ -685,9 +1095,105 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="exportUrl(java.lang.String)">
+<h3>exportUrl</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-516">exportUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Sets the app endpoint that accepts the export envelope (typically a sibling of the query endpoint).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The endpoint URL.  Required when the ribbon has a server <a href="RibbonItem.html#export(java.lang.String...)"><code>export</code></a> item.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportAsyncAbove(long)">
+<h3>exportAsyncAbove</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-527">exportAsyncAbove</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
+<div class="block">Sets the matching-row count above which an export runs as a background job.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Must be at least 1 and at most <a href="#exportMaxRows(long)"><code>exportMaxRows(long)</code></a>.  Default <a href="#DEFAULT_EXPORT_ASYNC_ABOVE">50000L</a>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportMaxRows(long)">
+<h3>exportMaxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-538">exportMaxRows</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
+<div class="block">Sets the hard cap on exported rows; larger exports are refused with a 413.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Default <a href="#DEFAULT_EXPORT_MAX_ROWS">1000000L</a>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportFilename(java.lang.String)">
+<h3>exportFilename</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-549">exportFilename</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Sets the base filename (no extension, no path characters); the server appends a UTC timestamp and extension.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Must match <code>[A-Za-z0-9._-]{1,64}</code>.  Default is the table id.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportUrl()">
+<h3>exportUrl</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-559">exportUrl</a></span>()</div>
+<div class="block">Returns the export endpoint.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The export endpoint, or <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportAsyncAbove()">
+<h3>exportAsyncAbove</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-568">exportAsyncAbove</a></span>()</div>
+<div class="block">Returns the async threshold.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The async threshold, falling back to <a href="#DEFAULT_EXPORT_ASYNC_ABOVE"><code>DEFAULT_EXPORT_ASYNC_ABOVE</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportMaxRows()">
+<h3>exportMaxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-577">exportMaxRows</a></span>()</div>
+<div class="block">Returns the row cap.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The row cap, falling back to <a href="#DEFAULT_EXPORT_MAX_ROWS"><code>DEFAULT_EXPORT_MAX_ROWS</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportFilename()">
+<h3>exportFilename</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-586">exportFilename</a></span>()</div>
+<div class="block">Returns the base export filename.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The base filename, falling back to the table id.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="bulk(org.apache.juneau.console.views.BulkMutateDef)">
 <h3>bulk</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-429">bulk</a></span><wbr><span class="parameters">(<a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-596">bulk</a></span><wbr><span class="parameters">(<a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a>&nbsp;value)</span></div>
 <div class="block">Sets the bulk-mutate opt-in. Requires <a href="#selection(org.apache.juneau.console.views.SelectionDef)"><code>selection(SelectionDef)</code></a> to also be set.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -700,7 +1206,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="columnSearchHelpUrl(java.lang.String)">
 <h3>columnSearchHelpUrl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-441">columnSearchHelpUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-608">columnSearchHelpUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <div class="block">Sets the help link shown in the column-search popover.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -715,7 +1221,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="pollIntervalMs(long)">
 <h3>pollIntervalMs</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-455">pollIntervalMs</a></span><wbr><span class="parameters">(long&nbsp;ms)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-622">pollIntervalMs</a></span><wbr><span class="parameters">(long&nbsp;ms)</span></div>
 <div class="block">Sets the auto-refresh poll interval.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -730,7 +1236,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="quickStats(java.lang.String,org.apache.juneau.console.views.QuickStat...)">
 <h3>quickStats</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-470">quickStats</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-637">quickStats</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a>...&nbsp;items)</span></div>
 <div class="block">Sets the table's quick-stats strip.</div>
 <dl class="notes">
@@ -747,7 +1253,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="urlState(java.lang.String...)">
 <h3>urlState</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-495">urlState</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-662">urlState</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
 <div class="block">Declares URL-state directives this table's address bar carries, so their values reach the table's server requests.
 
  <p>
@@ -770,7 +1276,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="urlStateDayParam(java.lang.String)">
 <h3>urlStateDayParam</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-515">urlStateDayParam</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;param)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-682">urlStateDayParam</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;param)</span></div>
 <div class="block">Declares the <code>day</code> URL-state directive and names the request query parameter it sends the selected day under.
 
  <p>
@@ -790,7 +1296,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="urlState(java.lang.String,java.util.Map)">
 <h3>urlState</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-561">urlState</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-728">urlState</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;config)</span></div>
 <div class="block">Declares a URL-state directive together with its options.
 
@@ -837,7 +1343,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="primary(boolean)">
 <h3>primary</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-647">primary</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-814">primary</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether this table is the page's primary table (affects layout only).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -850,7 +1356,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="columnConfig(boolean)">
 <h3>columnConfig</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-658">columnConfig</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-825">columnConfig</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether this table offers the View Settings dialog (column chooser, search and sort settings).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -863,7 +1369,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="columnConfig(java.util.Map)">
 <h3>columnConfig</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-670">columnConfig</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;options)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-837">columnConfig</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;options)</span></div>
 <div class="block">Sets the View Settings dialog options, serialized as the <code>columnConfig</code> object (for example
  <code>{"chooser": true}</code>).</div>
 <dl class="notes">
@@ -877,7 +1383,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="copyLink(boolean)">
 <h3>copyLink</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-681">copyLink</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-848">copyLink</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether the table offers a copy-link control for its current view state.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -888,10 +1394,401 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
-<section class="detail" id="savedViewsInRibbon(boolean)">
-<h3>savedViewsInRibbon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-692">savedViewsInRibbon</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
-<div class="block">Sets whether the ribbon shows a saved-views drop-down (when the table has two or more views); on by default.</div>
+<section class="detail" id="keyboardGrid(boolean)">
+<h3>keyboardGrid</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-865">keyboardGrid</a></span><wbr><span class="parameters">(boolean&nbsp;on)</span></div>
+<div class="block">Turns the keyboard grid model on or off for this table.
+
+ <p>
+ On by default.  When on, the table is one tab stop and the arrow, Home, End, PageUp, PageDown, Enter, F2,
+ Space and <code>/</code> keys move around and act on it, and the table is described to assistive technology as an
+ ARIA grid.  Pass <jk>false</jk> to keep the plain table markup and the browser tab order, for a table that
+ is a simple read-only listing or that embeds its own widgets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>on</code> - <jk>false</jk> to turn the keyboard grid off.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="freezeColumns(int)">
+<h3>freezeColumns</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-882">freezeColumns</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="block">Freezes the first columns of this table so they stay in view while the rest scroll sideways.
+
+ <p>
+ The count covers data columns; the row detail and selection columns that lead the table freeze with them
+ whenever the count is 1 or more.  The frozen block never takes more than half of the table's width, so a narrow
+ window shows fewer frozen columns instead of none that scroll.  A user can change the count in the View
+ Settings dialog; that choice is stored with the view.  0 (the default) freezes nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>n</code> - The number of data columns to freeze.  Checked by <a href="#validate()"><code>validate()</code></a>: must not be negative.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="columnResize(boolean)">
+<h3>columnResize</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-898">columnResize</a></span><wbr><span class="parameters">(boolean&nbsp;on)</span></div>
+<div class="block">Turns the column resize handles on or off for this table.
+
+ <p>
+ On by default.  A user can drag a header edge, or use the arrow keys on it, to change a column's width, and the
+ width is stored with the view.  Pass <jk>false</jk> to remove the handles for every column of this table; a single
+ column opts out with <a href="Column.html#resizable(boolean)"><code>Column.resizable(boolean)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>on</code> - <jk>false</jk> to turn resizing off.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="responsive(boolean)">
+<h3>responsive</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-914">responsive</a></span><wbr><span class="parameters">(boolean&nbsp;on)</span></div>
+<div class="block">Turns responsive column priority on or off for this table.
+
+ <p>
+ Off by default.  When on and the table is wider than its container, the lowest-priority columns fold into the row
+ detail, one at a time, until the rest fit.  See <a href="Column.html#priority(java.lang.Integer)"><code>Column.priority(Integer)</code></a>.  Frozen columns and the
+ leading selection and detail columns never fold.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>on</code> - <jk>true</jk> to fold columns that do not fit.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="stickyHeader(boolean)">
+<h3>stickyHeader</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-931">stickyHeader</a></span><wbr><span class="parameters">(boolean&nbsp;on)</span></div>
+<div class="block">Turns the sticky table header on or off.
+
+ <p>
+ When on, a long table scrolls inside its own region and the header row stays visible at the top of that
+ region.  When unset, top-level tables are sticky with a maximum height of <code>75vh</code> and nested tables are not.
+ A table inside a dashboard card that already bounds its own height should set a smaller
+ <a href="#stickyHeader(java.lang.String)"><code>length</code></a> or pass <jk>false</jk> and let the card own the scroll.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>on</code> - <jk>true</jk> for the default maximum height, <jk>false</jk> to turn it off.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="stickyHeader(java.lang.String)">
+<h3>stickyHeader</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-948">stickyHeader</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;maxHeight)</span></div>
+<div class="block">Turns the sticky table header on with an explicit maximum height for the scroll region.
+
+ <p>
+ The value is a non-negative number followed by <code>px</code>, <code>em</code>, <code>rem</code>, <code>vh</code>, <code>dvh</code>,
+ <code>svh</code>, <code>lvh</code> or <code>%</code>, for example <code>"60vh"</code> or <code>"480px"</code>.  It is checked by
+ <a href="#validate()"><code>validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>maxHeight</code> - The maximum height of the scroll region.  Must not be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>maxHeight</code> is <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="maxSortKeys(int)">
+<h3>maxSortKeys</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-965">maxSortKeys</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="block">Sets the most columns a viewer can sort by at once (Shift-click adds a further key).
+
+ <p>
+ The range is 1 to <a href="#MAX_SORT_KEYS_LIMIT">8</a>; <code>1</code> turns multi-column sorting off for this table.
+ The range is checked by <a href="#validate()"><code>validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>n</code> - The most sort keys.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="maxSortKeys()">
+<h3>maxSortKeys</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-975">maxSortKeys</a></span>()</div>
+<div class="block">Returns the most sort keys a viewer can use, <a href="#MAX_SORT_KEYS_LIMIT">8</a> unless <a href="#maxSortKeys(int)"><code>maxSortKeys(int)</code></a> set it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The limit.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="copyMaxRows(int)">
+<h3>copyMaxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-989">copyMaxRows</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="block">Sets the most rows one copy or CSV download from the ribbon's <a href="RibbonItem.html#copy(java.lang.String...)"><code>copy</code></a> item takes.
+
+ <p>
+ The range is 1 to <a href="#COPY_MAX_ROWS_LIMIT">100000</a>; a larger table copies its first rows and says so.  The range is
+ checked by <a href="#validate()"><code>validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>n</code> - The most rows.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="footerLabel(java.lang.String)">
+<h3>footerLabel</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1000">footerLabel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</span></div>
+<div class="block">Sets the label in the footer row's first cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>label</code> - The label, <a href="#FOOTER_LABEL_DEFAULT">"Total"</a> by default.  Must not be blank.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="footerLabel()">
+<h3>footerLabel</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1010">footerLabel</a></span>()</div>
+<div class="block">Returns the footer label.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The label, <a href="#FOOTER_LABEL_DEFAULT">"Total"</a> unless <a href="#footerLabel(java.lang.String)"><code>footerLabel(String)</code></a> set it.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="footerScope(org.apache.juneau.console.views.FooterScope)">
+<h3>footerScope</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1020">footerScope</a></span><wbr><span class="parameters">(<a href="FooterScope.html" title="enum class in org.apache.juneau.console.views">FooterScope</a>&nbsp;scope)</span></div>
+<div class="block">Sets which rows the footer totals cover.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>scope</code> - The scope, <a href="FooterScope.html#FILTERED"><code>FooterScope.FILTERED</code></a> by default.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="footerScope()">
+<h3>footerScope</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="FooterScope.html" title="enum class in org.apache.juneau.console.views">FooterScope</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1030">footerScope</a></span>()</div>
+<div class="block">Returns the footer scope.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The scope, <a href="FooterScope.html#FILTERED"><code>FooterScope.FILTERED</code></a> unless <a href="#footerScope(org.apache.juneau.console.views.FooterScope)"><code>footerScope(FooterScope)</code></a> set it.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregateMaxRows(int)">
+<h3>aggregateMaxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1044">aggregateMaxRows</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="block">Sets the most rows a server-mode footer total reads.
+
+ <p>
+ A larger result is totalled over its first rows and the table marks the total as approximate.  Must be
+ positive; checked by <a href="#validate()"><code>validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>n</code> - The most rows, <a href="#AGGREGATE_MAX_ROWS_DEFAULT">100000</a> by default.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregateMaxRows()">
+<h3>aggregateMaxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1054">aggregateMaxRows</a></span>()</div>
+<div class="block">Returns the most rows a server-mode footer total reads.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The limit, <a href="#AGGREGATE_MAX_ROWS_DEFAULT">100000</a> unless <a href="#aggregateMaxRows(int)"><code>aggregateMaxRows(int)</code></a> set it.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupBy(java.lang.String...)">
+<h3>groupBy</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1070">groupBy</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;columns)</span></div>
+<div class="block">Sets the columns the table is grouped by when it first opens.
+
+ <p>
+ One or two columns, each declared <a href="Column.html#groupable(boolean)"><code>groupable</code></a>; checked by <a href="#validate()"><code>validate()</code></a>.  Rows
+ are ordered by these columns first, then by the viewer's own sort, and a collapsible header row shows where the group
+ value changes.  Viewers can change or clear the grouping.  A server-mode table needs <a href="#rowIdField(java.lang.String)"><code>rowIdField(String)</code></a> and a
+ <a href="#maxSortKeys(int)"><code>maxSortKeys(int)</code></a> of at least one more than the group columns.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>columns</code> - The column names.  Empty for no default grouping.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupBy()">
+<h3>groupBy</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1081">groupBy</a></span>()</div>
+<div class="block">Returns the default group columns.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The column names, empty when the table opens ungrouped.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupCollapsedByDefault(boolean)">
+<h3>groupCollapsedByDefault</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1091">groupCollapsedByDefault</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block">Sets whether groups start collapsed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - <jk>true</jk> to start collapsed.  Default <jk>false</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupCollapsedByDefault()">
+<h3>groupCollapsedByDefault</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1101">groupCollapsedByDefault</a></span>()</div>
+<div class="block">Returns whether groups start collapsed.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if groups start collapsed.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupHeaderCount(boolean)">
+<h3>groupHeaderCount</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1111">groupHeaderCount</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block">Sets whether a group header shows the number of rows in the group.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - <jk>false</jk> to leave the count out.  Default <jk>true</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupHeaderCount()">
+<h3>groupHeaderCount</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1121">groupHeaderCount</a></span>()</div>
+<div class="block">Returns whether a group header shows the row count.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> unless <a href="#groupHeaderCount(boolean)"><code>groupHeaderCount(boolean)</code></a> turned it off.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupMaxGroups(int)">
+<h3>groupMaxGroups</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1135">groupMaxGroups</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="block">Sets the most distinct groups one server request produces.
+
+ <p>
+ A request whose filtered rows fall into more groups gets no group counts or totals, and the table says so.  Must
+ be positive; checked by <a href="#validate()"><code>validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>n</code> - The limit, <a href="#GROUP_MAX_GROUPS_DEFAULT">500</a> by default.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupMaxGroups()">
+<h3>groupMaxGroups</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1145">groupMaxGroups</a></span>()</div>
+<div class="block">Returns the most distinct groups one server request produces.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The limit, <a href="#GROUP_MAX_GROUPS_DEFAULT">500</a> unless <a href="#groupMaxGroups(int)"><code>groupMaxGroups(int)</code></a> set it.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasGrouping()">
+<h3>hasGrouping</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1154">hasGrouping</a></span>()</div>
+<div class="block">Returns whether any column is <a href="Column.html#groupable(boolean)"><code>groupable</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if viewers can group this table.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregateEngine()">
+<h3>aggregateEngine</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../datatables/adapter/DataTablesAggregates.Builder.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1169">aggregateEngine</a></span>()</div>
+<div class="block">Starts the server-side footer totals helper for this table, already allowing each declared aggregate and using
+ <a href="#aggregateMaxRows(int)"><code>aggregateMaxRows(int)</code></a> and the table's row-id field.
+
+ <p>
+ Build it once and keep it (it caches results for a few seconds), then call
+ <a href="../datatables/adapter/DataTablesAggregates.html#attach(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.datatables.DataTablesResults,java.lang.String)"><code>DataTablesAggregates.attach(org.apache.juneau.console.datatables.DataTablesRequest, org.apache.juneau.commons.beanquery.BeanQuerySession&lt;T&gt;, org.apache.juneau.console.datatables.DataTablesResults&lt;T&gt;, java.lang.String)</code></a> next to the page query.  Add a
+ tenant guard (<code>DataTablesAggregates.Builder.tenantGuard</code>) when the page query has one.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>A builder; call <c>build()</c> on it.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasFooter()">
+<h3>hasFooter</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1186">hasFooter</a></span>()</div>
+<div class="block">Returns whether any column declares a footer <a href="Column.html#aggregate(org.apache.juneau.console.views.Aggregate)"><code>aggregate</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if the table has a footer.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="copyMaxRows()">
+<h3>copyMaxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1195">copyMaxRows</a></span>()</div>
+<div class="block">Returns the most rows one copy takes, <a href="#COPY_MAX_ROWS_DEFAULT">10000</a> unless <a href="#copyMaxRows(int)"><code>copyMaxRows(int)</code></a> set it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The limit.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="savedFiltersInRibbon(boolean)">
+<h3>savedFiltersInRibbon</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1206">savedFiltersInRibbon</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="block">Sets whether the ribbon shows the Saved filters drop-down (when the table has at least one entry besides
+ Default); on by default.  The dialog bar always remains.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The new value.</dd>
@@ -901,9 +1798,37 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="filterPreset(org.apache.juneau.console.views.FilterPreset)">
+<h3>filterPreset</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1219">filterPreset</a></span><wbr><span class="parameters">(<a href="FilterPreset.html" title="class in org.apache.juneau.console.views">FilterPreset</a>&nbsp;preset)</span></div>
+<div class="block">Adds an author-declared saved filter.  Call order is display order.  Requires
+ <a href="#columnConfig(boolean)"><code>columnConfig</code></a>, because the Saved filters control belongs to the View Settings
+ feature.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>preset</code> - The preset. Must not be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="defaultFilter(java.lang.String)">
+<h3>defaultFilter</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1230">defaultFilter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;presetId)</span></div>
+<div class="block">Sets the preset applied on open when the user has made no choice of their own.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>presetId</code> - The id of a declared <a href="#filterPreset(org.apache.juneau.console.views.FilterPreset)"><code>preset</code></a>. Must not be blank.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="cleanAddress(boolean)">
 <h3>cleanAddress</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-703">cleanAddress</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1243">cleanAddress</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether the browser address bar is cleaned of the table's view-state parameters.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -916,7 +1841,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="pausePollingWhileEditing(boolean)">
 <h3>pausePollingWhileEditing</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-714">pausePollingWhileEditing</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1254">pausePollingWhileEditing</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether polling pauses while an editing surface (an open detail row or action dialog) is bound to this table.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -929,7 +1854,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="cssClass(java.lang.String)">
 <h3>cssClass</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-726">cssClass</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1266">cssClass</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the CSS class applied to this table's card.  It is carried on the card placement, not in the card body
  returned by <a href="#toCardBody()"><code>toCardBody()</code></a>.</div>
 <dl class="notes">
@@ -943,7 +1868,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-732">id</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1272">id</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This table's id.</dd>
@@ -953,7 +1878,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="columns()">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-737">columns</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1277">columns</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The columns, in display order.</dd>
@@ -963,7 +1888,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="rowActions()">
 <h3>rowActions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-742">rowActions</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1282">rowActions</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The row actions, in menu order.</dd>
@@ -973,7 +1898,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="cssClass()">
 <h3>cssClass</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-747">cssClass</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1287">cssClass</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The card CSS class, or <jk>null</jk>.</dd>
@@ -983,7 +1908,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="detail()">
 <h3>detail</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-752">detail</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1292">detail</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The per-row detail panel, if set.</dd>
@@ -993,7 +1918,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-763">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1303">validate</a></span>()</div>
 <div class="block">Validates this table.  A duplicate column and a rowClass op/value mismatch are checked eagerly by
  <a href="#columns(org.apache.juneau.console.views.Column...)"><code>columns(Column...)</code></a> and <a href="#rowClass(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.Object,java.lang.String)"><code>rowClass</code></a>, and an unknown export button
  by <a href="RibbonItem.html#export(java.lang.String...)"><code>RibbonItem.export(String...)</code></a>, so none of those can be seen here.</div>
@@ -1006,7 +1931,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="toCardBody()">
 <h3>toCardBody</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-831">toCardBody</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/TableSpec.html#line-1547">toCardBody</a></span>()</div>
 <div class="block">Builds this table's catalog-form card body, with no <code>contractVersion</code> anywhere (the client stamps every
  contract version).  This is the only place in this type that knows the datatables wire shape.  The result is
  the unwrapped catalog the <code>datatables</code> card type reads, and is rendered the same single way

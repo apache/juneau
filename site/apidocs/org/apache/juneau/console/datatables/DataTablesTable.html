@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-62">DataTablesTable</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-60">DataTablesTable</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builds a DataTables-ready HTML <a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5"><code>Table</code></a> DOM bean from a collection of rows &mdash; a server-rendered "plain
  table" that the browser upgrades in place with <code>$('#id').DataTable()</code>.
@@ -110,10 +110,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="DataTablesMixin.html" title="class in org.apache.juneau.console.datatables"><code>DataTablesMixin</code></a>
    <li class='link'><a class="doclink" href="https://datatables.net/examples/data_sources/dom">DataTables from a pre-rendered DOM table</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -208,7 +204,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="MARKER_ATTR">
 <h3>MARKER_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-65">MARKER_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-63">MARKER_ATTR</a></span></div>
 <div class="block">Marker attribute the shipped <code>juneau-datatables.js</code> glue looks for to auto-initialize a table.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -223,7 +219,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="AJAX_ATTR">
 <h3>AJAX_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-72">AJAX_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-70">AJAX_ATTR</a></span></div>
 <div class="block">Marker attribute carrying a server endpoint URL that the shipped <code>juneau-datatables.js</code> glue auto-wires
  into <code>opts.ajax</code> via <code>JuneauDataTables.ajax(url)</code> (with <code>opts.serverSide</code> defaulted to
  <jk>true</jk>) when the parsed <a href="#MARKER_ATTR"><code>MARKER_ATTR</code></a> options have no <code>ajax</code> key.</div>
@@ -248,7 +244,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.util.Collection,java.lang.Class)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-85">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-83">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;?&gt;&nbsp;rows,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;rowType)</span></div>
 <div class="block">Builds a DataTables-ready table, deriving the columns from the specified row bean type via
@@ -266,7 +262,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.marshall.MarshallingContext,java.lang.String,java.util.Collection,java.lang.Class)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-117">of</a></span><wbr><span class="parameters">(<a href="../../marshall/MarshallingContext.html" title="class in org.apache.juneau.marshall">MarshallingContext</a>&nbsp;ctx,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-115">of</a></span><wbr><span class="parameters">(<a href="../../marshall/MarshallingContext.html" title="class in org.apache.juneau.marshall">MarshallingContext</a>&nbsp;ctx,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;?&gt;&nbsp;rows,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;rowType)</span></div>
@@ -303,7 +299,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.util.Collection,java.util.List)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-183">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-181">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;?&gt;&nbsp;rows,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;&nbsp;columns)</span></div>
 <div class="block">Builds a DataTables-ready table from an explicit column list (e.g. one produced by <a href="DataTablesColumns.html" title="class in org.apache.juneau.console.datatables"><code>DataTablesColumns</code></a> and
@@ -322,7 +318,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.marshall.MarshallingContext,java.lang.String,java.util.Collection,java.util.List)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-198">of</a></span><wbr><span class="parameters">(<a href="../../marshall/MarshallingContext.html" title="class in org.apache.juneau.marshall">MarshallingContext</a>&nbsp;ctx,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Table.html" title="class in org.apache.juneau.bean.html5">Table</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/datatables/DataTablesTable.html#line-196">of</a></span><wbr><span class="parameters">(<a href="../../marshall/MarshallingContext.html" title="class in org.apache.juneau.marshall">MarshallingContext</a>&nbsp;ctx,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;?&gt;&nbsp;rows,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;&nbsp;columns)</span></div>

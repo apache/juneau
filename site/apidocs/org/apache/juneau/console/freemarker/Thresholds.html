@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-36">Thresholds</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-34">Thresholds</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></span></div>
 <div class="block">The built-in <code>thresholds</code> decorator: a horizontal mark line at a y value, on a carrier series
@@ -92,10 +92,6 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
  <p class='bjava'>
    Thresholds.<jsm>at</jsm>(500).label(<js>"SLO"</js>).tone(<js>"danger"</js>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -142,7 +138,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="at(java.lang.Number)">
 <h3>at</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-45">at</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;y)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-43">at</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;y)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>y</code> - The y value. @return A new decorator.</dd>
@@ -152,7 +148,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-54">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-52">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The line label. @return This object.</dd>
@@ -162,7 +158,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="tone(java.lang.String)">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-57">tone</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-55">tone</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - <code>danger</code>, <code>ok</code> or <code>warning</code>. @return This object.</dd>
@@ -172,7 +168,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="toJson()">
 <h3>toJson</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-64">toJson</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Thresholds.html#line-62">toJson</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Decorator.html#toJson()">toJson</a></code>&nbsp;in interface&nbsp;<code><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></code></dd>

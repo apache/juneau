@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="freemarker/CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a></code>, <code><a href="views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code>, <code><a href="freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code>, <code><a href="views/RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a></code>, <code><a href="views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code>, <code><a href="freemarker/SwitcherDef.Section.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef.Section</a></code>, <code><a href="freemarker/SwitcherDef.View.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef.View</a></code>, <code><a href="views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-36">Handled</a>&lt;T&gt;</span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-35">Handled</a>&lt;T&gt;</span></div>
 <div class="block">Mixin for element builders that can carry a client object-model block: handler actions, lifecycle bindings and
  handler subscriptions.  Implementers supply <a href="#modelBlock()"><code>modelBlock()</code></a> and <a href="#self()"><code>self()</code></a>.
 
@@ -94,10 +94,6 @@ loadScripts(document, 'script');</script>
      .on(<js>"rendered"</js>, <js>"orders.wire"</js>)
      .subscribe(<js>"selection:orders"</js>, <js>"orders.onSelect"</js>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -183,7 +179,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="modelBlock()">
 <h3>modelBlock</h3>
-<div class="member-signature"><span class="return-type"><a href="ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-43">modelBlock</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-42">modelBlock</a></span>()</div>
 <div class="block">Returns the element's model block.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -194,7 +190,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="self()">
 <h3>self</h3>
-<div class="member-signature"><span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-50">self</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-49">self</a></span>()</div>
 <div class="block">Returns this builder.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -205,7 +201,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="action(java.lang.String,java.lang.String,java.lang.String)">
 <h3>action</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-60">action</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-59">action</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;icon,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;handler)</span></div>
 <div class="block">Adds a click action calling a named handler.</div>
@@ -222,7 +218,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="action(java.lang.String,java.lang.String,java.lang.String,java.util.Map)">
 <h3>action</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-73">action</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-72">action</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;icon,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;handler,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;payload)</span></div>
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="action(org.apache.juneau.console.ModelAction)">
 <h3>action</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-83">action</a></span><wbr><span class="parameters">(<a href="ModelAction.html" title="class in org.apache.juneau.console">ModelAction</a>&nbsp;a)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-82">action</a></span><wbr><span class="parameters">(<a href="ModelAction.html" title="class in org.apache.juneau.console">ModelAction</a>&nbsp;a)</span></div>
 <div class="block">Adds a fully specified action.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -254,7 +250,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="on(java.lang.String,java.lang.String)">
 <h3>on</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-95">on</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;event,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-94">on</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;event,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;handler)</span></div>
 <div class="block">Binds a lifecycle event to a named handler.</div>
 <dl class="notes">
@@ -269,7 +265,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="on(java.lang.String,org.apache.juneau.console.HandlerRef)">
 <h3>on</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-106">on</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;event,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-105">on</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;event,
  <a href="HandlerRef.html" title="class in org.apache.juneau.console">HandlerRef</a>&nbsp;handler)</span></div>
 <div class="block">Binds a lifecycle event.</div>
 <dl class="notes">
@@ -284,7 +280,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="subscribe(java.lang.String,java.lang.String)">
 <h3>subscribe</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-118">subscribe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-117">subscribe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;handler)</span></div>
 <div class="block">Subscribes a named handler to a topic.</div>
 <dl class="notes">
@@ -299,7 +295,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="subscribe(java.lang.String,org.apache.juneau.console.HandlerRef)">
 <h3>subscribe</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-129">subscribe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Handled.html" title="type parameter in Handled">T</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/Handled.html#line-128">subscribe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
  <a href="HandlerRef.html" title="class in org.apache.juneau.console">HandlerRef</a>&nbsp;handler)</span></div>
 <div class="block">Subscribes a handler to a topic.</div>
 <dl class="notes">

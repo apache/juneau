@@ -61,61 +61,59 @@
 <span class="source-line-no">048</span><span id="line-48"> * &lt;p&gt;</span>
 <span class="source-line-no">049</span><span id="line-49"> * Implementations are free to be process-local ({@link InMemoryMcpResponseCache}, the built-in default) or backed</span>
 <span class="source-line-no">050</span><span id="line-50"> * by an external store; the SPI itself makes no assumption about storage.</span>
-<span class="source-line-no">051</span><span id="line-51"> *</span>
-<span class="source-line-no">052</span><span id="line-52"> * @since 10.0.0</span>
-<span class="source-line-no">053</span><span id="line-53"> */</span>
-<span class="source-line-no">054</span><span id="line-54">public interface McpResponseCache {</span>
-<span class="source-line-no">055</span><span id="line-55"></span>
-<span class="source-line-no">056</span><span id="line-56">   /**</span>
-<span class="source-line-no">057</span><span id="line-57">    * Looks up a cached value.</span>
-<span class="source-line-no">058</span><span id="line-58">    *</span>
-<span class="source-line-no">059</span><span id="line-59">    * @param scope The cache-scope partition key. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">060</span><span id="line-60">    * @param key The cache key (typically method + canonical params). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">061</span><span id="line-61">    * @return The cached value, or {@link Optional#empty()} if absent or expired.</span>
-<span class="source-line-no">062</span><span id="line-62">    */</span>
-<span class="source-line-no">063</span><span id="line-63">   Optional&lt;Object&gt; get(String scope, String key);</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   /**</span>
-<span class="source-line-no">066</span><span id="line-66">    * Stores a value.</span>
-<span class="source-line-no">067</span><span id="line-67">    *</span>
-<span class="source-line-no">068</span><span id="line-68">    * @param scope The cache-scope partition key. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">069</span><span id="line-69">    * @param key The cache key (typically method + canonical params). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">070</span><span id="line-70">    * @param value The value to cache. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">071</span><span id="line-71">    * @param ttlMs The time-to-live in milliseconds. A value {@code &lt;= 0} means the entry never expires.</span>
-<span class="source-line-no">072</span><span id="line-72">    */</span>
-<span class="source-line-no">073</span><span id="line-73">   void put(String scope, String key, Object value, long ttlMs);</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">   /**</span>
-<span class="source-line-no">076</span><span id="line-76">    * Convenience entry point for an adapter that wants to cache the raw JSON-RPC {@code result} straight off a</span>
-<span class="source-line-no">077</span><span id="line-77">    * {@link JsonRpcResponse}: stores it, or does nothing if the response is &lt;jk&gt;null&lt;/jk&gt;, carries a JSON-RPC</span>
-<span class="source-line-no">078</span><span id="line-78">    * {@code error}, or has a &lt;jk&gt;null&lt;/jk&gt; {@code result}.</span>
-<span class="source-line-no">079</span><span id="line-79">    *</span>
-<span class="source-line-no">080</span><span id="line-80">    * &lt;p&gt;</span>
-<span class="source-line-no">081</span><span id="line-81">    * Callers never need to check for an error response themselves before caching, since this method never</span>
-<span class="source-line-no">082</span><span id="line-82">    * forwards one to {@link #put(String, String, Object, long)}. Note that this caches the raw wire</span>
-<span class="source-line-no">083</span><span id="line-83">    * {@code result} (e.g. a {@code Map}), not a typed result bean — an adapter that instead caches an</span>
-<span class="source-line-no">084</span><span id="line-84">    * already-re-marshaled typed bean (as the {@code 2026-07-28} client adapter does) should call</span>
-<span class="source-line-no">085</span><span id="line-85">    * {@link #put(String, String, Object, long)} directly instead of this method.</span>
-<span class="source-line-no">086</span><span id="line-86">    *</span>
-<span class="source-line-no">087</span><span id="line-87">    * @param scope The cache-scope partition key. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">088</span><span id="line-88">    * @param key The cache key (typically method + canonical params). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">089</span><span id="line-89">    * @param response The JSON-RPC response to conditionally cache. May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">090</span><span id="line-90">    * @param ttlMs The time-to-live in milliseconds. A value {@code &lt;= 0} means the entry never expires.</span>
-<span class="source-line-no">091</span><span id="line-91">    */</span>
-<span class="source-line-no">092</span><span id="line-92">   default void putResult(String scope, String key, JsonRpcResponse response, long ttlMs) {</span>
-<span class="source-line-no">093</span><span id="line-93">      if (response == null || response.getError() != null)</span>
-<span class="source-line-no">094</span><span id="line-94">         return;</span>
-<span class="source-line-no">095</span><span id="line-95">      var result = response.getResult();</span>
-<span class="source-line-no">096</span><span id="line-96">      if (result == null)</span>
-<span class="source-line-no">097</span><span id="line-97">         return;</span>
-<span class="source-line-no">098</span><span id="line-98">      put(scope, key, result, ttlMs);</span>
-<span class="source-line-no">099</span><span id="line-99">   }</span>
-<span class="source-line-no">100</span><span id="line-100"></span>
-<span class="source-line-no">101</span><span id="line-101">   /**</span>
-<span class="source-line-no">102</span><span id="line-102">    * Removes all cached entries across all scopes.</span>
-<span class="source-line-no">103</span><span id="line-103">    */</span>
-<span class="source-line-no">104</span><span id="line-104">   void clear();</span>
-<span class="source-line-no">105</span><span id="line-105">}</span>
+<span class="source-line-no">051</span><span id="line-51"> */</span>
+<span class="source-line-no">052</span><span id="line-52">public interface McpResponseCache {</span>
+<span class="source-line-no">053</span><span id="line-53"></span>
+<span class="source-line-no">054</span><span id="line-54">   /**</span>
+<span class="source-line-no">055</span><span id="line-55">    * Looks up a cached value.</span>
+<span class="source-line-no">056</span><span id="line-56">    *</span>
+<span class="source-line-no">057</span><span id="line-57">    * @param scope The cache-scope partition key. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">058</span><span id="line-58">    * @param key The cache key (typically method + canonical params). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">059</span><span id="line-59">    * @return The cached value, or {@link Optional#empty()} if absent or expired.</span>
+<span class="source-line-no">060</span><span id="line-60">    */</span>
+<span class="source-line-no">061</span><span id="line-61">   Optional&lt;Object&gt; get(String scope, String key);</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">   /**</span>
+<span class="source-line-no">064</span><span id="line-64">    * Stores a value.</span>
+<span class="source-line-no">065</span><span id="line-65">    *</span>
+<span class="source-line-no">066</span><span id="line-66">    * @param scope The cache-scope partition key. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">067</span><span id="line-67">    * @param key The cache key (typically method + canonical params). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">068</span><span id="line-68">    * @param value The value to cache. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">069</span><span id="line-69">    * @param ttlMs The time-to-live in milliseconds. A value {@code &lt;= 0} means the entry never expires.</span>
+<span class="source-line-no">070</span><span id="line-70">    */</span>
+<span class="source-line-no">071</span><span id="line-71">   void put(String scope, String key, Object value, long ttlMs);</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">   /**</span>
+<span class="source-line-no">074</span><span id="line-74">    * Convenience entry point for an adapter that wants to cache the raw JSON-RPC {@code result} straight off a</span>
+<span class="source-line-no">075</span><span id="line-75">    * {@link JsonRpcResponse}: stores it, or does nothing if the response is &lt;jk&gt;null&lt;/jk&gt;, carries a JSON-RPC</span>
+<span class="source-line-no">076</span><span id="line-76">    * {@code error}, or has a &lt;jk&gt;null&lt;/jk&gt; {@code result}.</span>
+<span class="source-line-no">077</span><span id="line-77">    *</span>
+<span class="source-line-no">078</span><span id="line-78">    * &lt;p&gt;</span>
+<span class="source-line-no">079</span><span id="line-79">    * Callers never need to check for an error response themselves before caching, since this method never</span>
+<span class="source-line-no">080</span><span id="line-80">    * forwards one to {@link #put(String, String, Object, long)}. Note that this caches the raw wire</span>
+<span class="source-line-no">081</span><span id="line-81">    * {@code result} (e.g. a {@code Map}), not a typed result bean — an adapter that instead caches an</span>
+<span class="source-line-no">082</span><span id="line-82">    * already-re-marshaled typed bean (as the {@code 2026-07-28} client adapter does) should call</span>
+<span class="source-line-no">083</span><span id="line-83">    * {@link #put(String, String, Object, long)} directly instead of this method.</span>
+<span class="source-line-no">084</span><span id="line-84">    *</span>
+<span class="source-line-no">085</span><span id="line-85">    * @param scope The cache-scope partition key. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">086</span><span id="line-86">    * @param key The cache key (typically method + canonical params). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">087</span><span id="line-87">    * @param response The JSON-RPC response to conditionally cache. May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">088</span><span id="line-88">    * @param ttlMs The time-to-live in milliseconds. A value {@code &lt;= 0} means the entry never expires.</span>
+<span class="source-line-no">089</span><span id="line-89">    */</span>
+<span class="source-line-no">090</span><span id="line-90">   default void putResult(String scope, String key, JsonRpcResponse response, long ttlMs) {</span>
+<span class="source-line-no">091</span><span id="line-91">      if (response == null || response.getError() != null)</span>
+<span class="source-line-no">092</span><span id="line-92">         return;</span>
+<span class="source-line-no">093</span><span id="line-93">      var result = response.getResult();</span>
+<span class="source-line-no">094</span><span id="line-94">      if (result == null)</span>
+<span class="source-line-no">095</span><span id="line-95">         return;</span>
+<span class="source-line-no">096</span><span id="line-96">      put(scope, key, result, ttlMs);</span>
+<span class="source-line-no">097</span><span id="line-97">   }</span>
+<span class="source-line-no">098</span><span id="line-98"></span>
+<span class="source-line-no">099</span><span id="line-99">   /**</span>
+<span class="source-line-no">100</span><span id="line-100">    * Removes all cached entries across all scopes.</span>
+<span class="source-line-no">101</span><span id="line-101">    */</span>
+<span class="source-line-no">102</span><span id="line-102">   void clear();</span>
+<span class="source-line-no">103</span><span id="line-103">}</span>
 
 
 

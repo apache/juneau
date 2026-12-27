@@ -114,7 +114,14 @@
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 		assertString(<span class="jxr_string">"&lt;base href='a'/&gt;"</span>, x1);
 <a class="jxr_linenumber" name="L107" href="#L107">107</a> 
 <a class="jxr_linenumber" name="L108" href="#L108">108</a> 	}
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> }
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 	@Test <strong class="jxr_keyword">void</strong> a04_hrefSchemes() {
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertString(<span class="jxr_string">"&lt;base href='https://example.com/a'/&gt;"</span>, base().href(<span class="jxr_string">"https://example.com/a"</span>));
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		assertString(<span class="jxr_string">"&lt;base href='a/b'/&gt;"</span>, base().href(<span class="jxr_string">"a/b"</span>));
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 		assertString(<span class="jxr_string">"&lt;base/&gt;"</span>, base().href(<span class="jxr_string">"custom:abc"</span>));
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertString(<span class="jxr_string">"&lt;base/&gt;"</span>, base().href(<span class="jxr_string">" custom:abc"</span>));
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 	}
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

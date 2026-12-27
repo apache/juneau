@@ -62,33 +62,31 @@
 <span class="source-line-no">049</span><span id="line-49"> *    &lt;li class='jc'&gt;{@link EphemeralKeyProvider}</span>
 <span class="source-line-no">050</span><span id="line-50"> *    &lt;li class='jc'&gt;{@link StaticKeyProvider}</span>
 <span class="source-line-no">051</span><span id="line-51"> * &lt;/ul&gt;</span>
-<span class="source-line-no">052</span><span id="line-52"> *</span>
-<span class="source-line-no">053</span><span id="line-53"> * @since 10.0.0</span>
-<span class="source-line-no">054</span><span id="line-54"> */</span>
-<span class="source-line-no">055</span><span id="line-55">public interface KeyProvider {</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">   /**</span>
-<span class="source-line-no">058</span><span id="line-58">    * The key to seal new tokens with, together with its identifier.</span>
-<span class="source-line-no">059</span><span id="line-59">    *</span>
-<span class="source-line-no">060</span><span id="line-60">    * &lt;p&gt;</span>
-<span class="source-line-no">061</span><span id="line-61">    * May return a different value over time &amp;mdash; a changing return value is the sanctioned mechanism for</span>
-<span class="source-line-no">062</span><span id="line-62">    * live runtime key rotation in a custom provider. Built-in providers ({@link EphemeralKeyProvider},</span>
-<span class="source-line-no">063</span><span id="line-63">    * {@link StaticKeyProvider}) return a fixed value for the lifetime of the instance.</span>
-<span class="source-line-no">064</span><span id="line-64">    *</span>
-<span class="source-line-no">065</span><span id="line-65">    * @return The current sealing key. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">066</span><span id="line-66">    */</span>
-<span class="source-line-no">067</span><span id="line-67">   KeyedSecret currentKey();</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">   /**</span>
-<span class="source-line-no">070</span><span id="line-70">    * Resolves a {@code keyId} seen on an incoming token to the key that sealed it.</span>
-<span class="source-line-no">071</span><span id="line-71">    *</span>
-<span class="source-line-no">072</span><span id="line-72">    * @param keyId The key identifier read from the untrusted, client-supplied token, before decryption. Never</span>
-<span class="source-line-no">073</span><span id="line-73">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">074</span><span id="line-74">    * @return The resolved key, or {@link Optional#empty()} if {@code keyId} is unknown or retired. Never</span>
-<span class="source-line-no">075</span><span id="line-75">    *    throws.</span>
-<span class="source-line-no">076</span><span id="line-76">    */</span>
-<span class="source-line-no">077</span><span id="line-77">   Optional&lt;SecretKey&gt; resolveKey(String keyId);</span>
-<span class="source-line-no">078</span><span id="line-78">}</span>
+<span class="source-line-no">052</span><span id="line-52"> */</span>
+<span class="source-line-no">053</span><span id="line-53">public interface KeyProvider {</span>
+<span class="source-line-no">054</span><span id="line-54"></span>
+<span class="source-line-no">055</span><span id="line-55">   /**</span>
+<span class="source-line-no">056</span><span id="line-56">    * The key to seal new tokens with, together with its identifier.</span>
+<span class="source-line-no">057</span><span id="line-57">    *</span>
+<span class="source-line-no">058</span><span id="line-58">    * &lt;p&gt;</span>
+<span class="source-line-no">059</span><span id="line-59">    * May return a different value over time &amp;mdash; a changing return value is the sanctioned mechanism for</span>
+<span class="source-line-no">060</span><span id="line-60">    * live runtime key rotation in a custom provider. Built-in providers ({@link EphemeralKeyProvider},</span>
+<span class="source-line-no">061</span><span id="line-61">    * {@link StaticKeyProvider}) return a fixed value for the lifetime of the instance.</span>
+<span class="source-line-no">062</span><span id="line-62">    *</span>
+<span class="source-line-no">063</span><span id="line-63">    * @return The current sealing key. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">064</span><span id="line-64">    */</span>
+<span class="source-line-no">065</span><span id="line-65">   KeyedSecret currentKey();</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   /**</span>
+<span class="source-line-no">068</span><span id="line-68">    * Resolves a {@code keyId} seen on an incoming token to the key that sealed it.</span>
+<span class="source-line-no">069</span><span id="line-69">    *</span>
+<span class="source-line-no">070</span><span id="line-70">    * @param keyId The key identifier read from the untrusted, client-supplied token, before decryption. Never</span>
+<span class="source-line-no">071</span><span id="line-71">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">072</span><span id="line-72">    * @return The resolved key, or {@link Optional#empty()} if {@code keyId} is unknown or retired. Never</span>
+<span class="source-line-no">073</span><span id="line-73">    *    throws.</span>
+<span class="source-line-no">074</span><span id="line-74">    */</span>
+<span class="source-line-no">075</span><span id="line-75">   Optional&lt;SecretKey&gt; resolveKey(String keyId);</span>
+<span class="source-line-no">076</span><span id="line-76">}</span>
 
 
 

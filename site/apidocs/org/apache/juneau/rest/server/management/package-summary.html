@@ -78,18 +78,14 @@ loadScripts(document, 'script');</script>
  <p>
  <b>Exposure policy (deny-by-default for mutating/sensitive ops):</b> the <code>/loggers</code> read endpoints are
  always on, but the set-level writes are deny-by-default via <a href="LoggersSettings.html" title="class in org.apache.juneau.rest.server.management"><code>LoggersSettings</code></a>;
- the <code>/threaddump</code> and <code>/heapdump</code> diagnostics are deny-by-default via
- <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>.  No auth provider is auto-wired &mdash; a
- consumer opts each sensitive op in explicitly by registering the corresponding settings bean.
+ the <code>/threaddump</code> and <code>/heapdump</code> diagnostics are deny-by-default via the
+ management level (<a href="../Rest.html#management()"><code>@Rest(management)</code></a>).  No auth provider is auto-wired &mdash; a
+ consumer opts in explicitly by setting the level on the host resource.
 
  <p>
  The <code>/metrics</code> Micrometer-registry adapter lives in the <code>juneau-rest-server-metrics-micrometer</code>
  module; the <code>/info</code> endpoint and the convenience <code>BasicActuatorGroup</code> assembly live in the
  <code>juneau-microservice</code> module, where the manifest/build metadata they surface is available.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -129,14 +125,6 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="DumpsResource.html" title="class in org.apache.juneau.rest.server.management">DumpsResource</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Child-resource flavor of the diagnostic dump endpoints (<code>/threaddump</code>, <code>/heapdump</code>).</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management">DumpsSettings</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Deny-by-default exposure settings for the diagnostic dump endpoints (<code>/threaddump</code>, <code>/heapdump</code>).</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DumpsSettings.Builder.html" title="class in org.apache.juneau.rest.server.management">DumpsSettings.Builder</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Builder for <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JulLogBackend.html" title="class in org.apache.juneau.rest.server.management">JulLogBackend</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">

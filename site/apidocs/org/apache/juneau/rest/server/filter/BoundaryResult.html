@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-30">BoundaryResult</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-28">BoundaryResult</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The outcome of <a href="RequestBoundary.html#check(jakarta.servlet.http.HttpServletRequest)"><code>RequestBoundary.check(jakarta.servlet.http.HttpServletRequest)</code></a>: either allowed, or a
  rejection carrying the reason, the HTTP status to answer with, and a message safe to return to the caller.
@@ -87,10 +87,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter"><code>BoundaryReason</code></a>
    <li class='jc'><a href="RequestBoundaryFilter.html" title="class in org.apache.juneau.rest.server.filter"><code>RequestBoundaryFilter</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -165,7 +161,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ALLOWED">
 <h3>ALLOWED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-33">ALLOWED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-31">ALLOWED</a></span></div>
 <div class="block">The outcome of a request that passed every applicable check.</div>
 </section>
 </li>
@@ -180,7 +176,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isAllowed()">
 <h3>isAllowed</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-50">isAllowed</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-48">isAllowed</a></span>()</div>
 <div class="block">Whether the request passed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -191,7 +187,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="reason()">
 <h3>reason</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-57">reason</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-55">reason</a></span>()</div>
 <div class="block">Why the request was rejected.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -202,7 +198,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="status()">
 <h3>status</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-64">status</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-62">status</a></span>()</div>
 <div class="block">The HTTP status to answer a rejected request with.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -213,7 +209,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="message()">
 <h3>message</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-75">message</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-73">message</a></span>()</div>
 <div class="block">A message describing the rejection.
 
  <p>
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-77">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryResult.html#line-75">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

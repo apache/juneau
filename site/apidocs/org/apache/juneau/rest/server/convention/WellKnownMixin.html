@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-105">WellKnownMixin</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-103">WellKnownMixin</a></span>
 <span class="extends-implements">extends <a href="../servlet/RestMixin.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin</a></span></div>
 <div class="block">Mixin that serves <a href="https://www.rfc-editor.org/rfc/rfc8615">RFC 8615</a>
  <code>/.well-known/*</code> discovery endpoints.
@@ -157,10 +157,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://www.rfc-editor.org/rfc/rfc9116">RFC 9116 &mdash; security.txt</a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -256,14 +252,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>WellKnownMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-120">WellKnownMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-118">WellKnownMixin</a></span>()</div>
 <div class="block">No-arg constructor &mdash; results in a 404 on <code>/.well-known/security.txt</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.convention.WellKnownMixin.Builder)">
 <h3>WellKnownMixin</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-134">WellKnownMixin</a></span><wbr><span class="parameters">(<a href="WellKnownMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">WellKnownMixin.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-132">WellKnownMixin</a></span><wbr><span class="parameters">(<a href="WellKnownMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">WellKnownMixin.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Builder constructor.
 
  <p>
@@ -287,7 +283,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WellKnownMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">WellKnownMixin.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-113">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WellKnownMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">WellKnownMixin.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-111">create</a></span>()</div>
 <div class="block">Creates a new builder.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -298,7 +294,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSecurityTxt(org.apache.juneau.rest.server.RestResponse)">
 <h3>getSecurityTxt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-147">getSecurityTxt</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-145">getSecurityTxt</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                     throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /.well-known/security.txt] &mdash; emit the configured RFC 9116 body, or 404 when
  unset.</div>
@@ -314,7 +310,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSecurityTxtBody()">
 <h3>getSecurityTxtBody</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-166">getSecurityTxtBody</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/WellKnownMixin.html#line-164">getSecurityTxtBody</a></span>()</div>
 <div class="block">Returns the configured <code>security.txt</code> body (test/inspection helper).</div>
 <dl class="notes">
 <dt>Returns:</dt>

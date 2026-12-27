@@ -73,33 +73,49 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#create(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">create</a><wbr>(<a href="../RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#copy(java.lang.String...)" class="member-name-link">copy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;formats)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Adds the copy item (item id <code>copy</code>, group <code>export</code>): copy rows as TSV or Markdown, or download CSV, in the browser.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#create(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">create</a><wbr>(<a href="../RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Adds items to the create slot (group <code>entity</code>); repeatable.</div>
 </div>
+<div class="col-first even-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#export(java.lang.String...)" class="member-name-link">export</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;formats)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Adds the server export cluster (item id <code>export</code>, group <code>export</code>).</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#export(java.lang.String...)" class="member-name-link">export</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#exportButtons(java.lang.String...)" class="member-name-link">exportButtons</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Adds optional export buttons (for example <code>"excel"</code>, <code>"pdf"</code>) after copy and csv.</div>
+<div class="block">Adds the browser-side DataTables Buttons export cluster (item id <code>export-buttons</code>, group <code>export</code>).</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#filter(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">filter</a><wbr>(<a href="../RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#exportOptional(java.lang.String...)" class="member-name-link">exportOptional</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Adds optional buttons (for example <code>"excel"</code>, <code>"pdf"</code>) to the <a href="../Ribbons.Standard.html#exportButtons(java.lang.String...)"><code>exportButtons(String...)</code></a>
+ cluster, which is added with its <code>export-copy</code> and <code>csv</code> buttons if it was not requested.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#filter(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">filter</a><wbr>(<a href="../RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Adds items to the filter slot (group <code>filter</code>); repeatable.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#refreshId(java.lang.String)" class="member-name-link">refreshId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#refreshId(java.lang.String)" class="member-name-link">refreshId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Renames the refresh item (default <code>"refresh"</code>).</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Ribbons.</span><code><a href="../Ribbons.html#standard()" class="member-name-link">standard</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static <a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.</span><code><a href="../Ribbons.html#standard()" class="member-name-link">standard</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Starts the standard preset.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#without(java.lang.String)" class="member-name-link">without</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Ribbons.Standard.</span><code><a href="../Ribbons.Standard.html#without(java.lang.String)" class="member-name-link">without</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Drops a preset item or export button by id.</div>
 </div>
 </div>

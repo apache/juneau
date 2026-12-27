@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="InMemoryLoginStateStore.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">InMemoryLoginStateStore</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-74">LoginStateStore</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-72">LoginStateStore</a></span></div>
 <div class="block">SPI for the single-use, TTL-bounded <code>state</code> &rarr; (<code>nonce</code>, PKCE <code>code_verifier</code>,
  redirect target) association created during <a href="OidcRelyingParty.html#startLogin(jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse)"><code>OidcRelyingParty.startLogin(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)</code></a> and consumed during
  <a href="OidcRelyingParty.html#completeLogin(jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse)"><code>OidcRelyingParty.completeLogin(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)</code></a>.
@@ -128,10 +128,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="OidcRelyingParty.Builder.html#loginStateStore(org.apache.juneau.rest.server.auth.oidc.rp.LoginStateStore)"><code>OidcRelyingParty.Builder.loginStateStore(LoginStateStore)</code></a>
    <li class='jc'><a href="SessionStore.html" title="interface in org.apache.juneau.rest.server.auth.oidc.rp"><code>SessionStore</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -208,7 +204,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="MAX_TTL">
 <h3>MAX_TTL</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-77">MAX_TTL</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-75">MAX_TTL</a></span></div>
 <div class="block">Hard cap on the framework-enforced login-state TTL &mdash; the single public home for the ceiling.</div>
 </section>
 </li>
@@ -223,7 +219,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="store(java.lang.String,org.apache.juneau.rest.server.auth.oidc.rp.LoginStateStore.PendingLogin)">
 <h3>store</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-135">store</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;state,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-133">store</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;state,
  <a href="LoginStateStore.PendingLogin.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">LoginStateStore.PendingLogin</a>&nbsp;pending)</span></div>
 <div class="block">Stores a framework-built pending-login association keyed by <code>state</code>.
 
@@ -252,7 +248,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="consume(java.lang.String)">
 <h3>consume</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="LoginStateStore.PendingLogin.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">LoginStateStore.PendingLogin</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-173">consume</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;state)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="LoginStateStore.PendingLogin.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">LoginStateStore.PendingLogin</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/LoginStateStore.html#line-171">consume</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;state)</span></div>
 <div class="block">Atomically removes and returns the pending-login association for <code>state</code>, if present.
 
  <p>

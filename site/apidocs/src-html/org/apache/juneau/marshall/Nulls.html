@@ -53,62 +53,60 @@
 <span class="source-line-no">040</span><span id="line-40"> * For an {@link Optional}-typed property, {@link #EMPTY} and {@link #DEFAULT} both resolve to</span>
 <span class="source-line-no">041</span><span id="line-41"> * {@link Optional#empty()} — never a bare {@code null} inside the {@link Optional}.  The same rule</span>
 <span class="source-line-no">042</span><span id="line-42"> * applies to {@link OptionalInt}, {@link OptionalLong}, and {@link OptionalDouble}.</span>
-<span class="source-line-no">043</span><span id="line-43"> *</span>
-<span class="source-line-no">044</span><span id="line-44"> * @since 10.0.0</span>
-<span class="source-line-no">045</span><span id="line-45"> */</span>
-<span class="source-line-no">046</span><span id="line-46">public enum Nulls {</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">   /** Sentinel meaning "no value configured" — falls through to the next-higher precedence level. */</span>
-<span class="source-line-no">049</span><span id="line-49">   NOT_SET,</span>
-<span class="source-line-no">050</span><span id="line-50"></span>
-<span class="source-line-no">051</span><span id="line-51">   /**</span>
-<span class="source-line-no">052</span><span id="line-52">    * Pass the {@code null} value through to the setter unchanged.</span>
-<span class="source-line-no">053</span><span id="line-53">    *</span>
-<span class="source-line-no">054</span><span id="line-54">    * &lt;p&gt;</span>
-<span class="source-line-no">055</span><span id="line-55">    * For an {@link Optional}-typed property this resolves to {@link Optional#empty()} per the shared</span>
-<span class="source-line-no">056</span><span id="line-56">    * Optional contract — never a bare {@code null} inside the {@link Optional}.</span>
-<span class="source-line-no">057</span><span id="line-57">    *</span>
-<span class="source-line-no">058</span><span id="line-58">    * &lt;p&gt;</span>
-<span class="source-line-no">059</span><span id="line-59">    * This is the default behavior when no policy is configured.</span>
-<span class="source-line-no">060</span><span id="line-60">    */</span>
-<span class="source-line-no">061</span><span id="line-61">   LEAVE,</span>
-<span class="source-line-no">062</span><span id="line-62"></span>
-<span class="source-line-no">063</span><span id="line-63">   /**</span>
-<span class="source-line-no">064</span><span id="line-64">    * Substitute the type's "empty" value:</span>
-<span class="source-line-no">065</span><span id="line-65">    * &lt;ul&gt;</span>
-<span class="source-line-no">066</span><span id="line-66">    *    &lt;li&gt;{@link String} → {@code ""}</span>
-<span class="source-line-no">067</span><span id="line-67">    *    &lt;li&gt;{@link Collection} → empty collection (preserves declared type when possible)</span>
-<span class="source-line-no">068</span><span id="line-68">    *    &lt;li&gt;{@link Map} → empty map</span>
-<span class="source-line-no">069</span><span id="line-69">    *    &lt;li&gt;Array → zero-length array of the declared element type</span>
-<span class="source-line-no">070</span><span id="line-70">    *    &lt;li&gt;{@link Optional} / {@link OptionalInt} / {@link OptionalLong} / {@link OptionalDouble} →</span>
-<span class="source-line-no">071</span><span id="line-71">    *       the corresponding {@code empty()} sentinel</span>
-<span class="source-line-no">072</span><span id="line-72">    *    &lt;li&gt;Primitive — the Java primitive default ({@code 0}, {@code false}, {@code (char)0})</span>
-<span class="source-line-no">073</span><span id="line-73">    *    &lt;li&gt;Other reference types — falls back to {@link #LEAVE}</span>
-<span class="source-line-no">074</span><span id="line-74">    * &lt;/ul&gt;</span>
-<span class="source-line-no">075</span><span id="line-75">    */</span>
-<span class="source-line-no">076</span><span id="line-76">   EMPTY,</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">   /**</span>
-<span class="source-line-no">079</span><span id="line-79">    * Substitute the bean-constructed default for this property — the value the property holds on a</span>
-<span class="source-line-no">080</span><span id="line-80">    * fresh no-arg-constructed instance of the bean.</span>
-<span class="source-line-no">081</span><span id="line-81">    *</span>
-<span class="source-line-no">082</span><span id="line-82">    * &lt;p&gt;</span>
-<span class="source-line-no">083</span><span id="line-83">    * The reference instance is built once per bean class (and cached on its {@code ClassMeta}).  When</span>
-<span class="source-line-no">084</span><span id="line-84">    * no reference instance can be built (no accessible no-arg ctor / constructor throws), this mode</span>
-<span class="source-line-no">085</span><span id="line-85">    * silently falls back to {@link #LEAVE}.</span>
-<span class="source-line-no">086</span><span id="line-86">    */</span>
-<span class="source-line-no">087</span><span id="line-87">   DEFAULT,</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">   /**</span>
-<span class="source-line-no">090</span><span id="line-90">    * Do not call the setter at all.</span>
-<span class="source-line-no">091</span><span id="line-91">    *</span>
-<span class="source-line-no">092</span><span id="line-92">    * &lt;p&gt;</span>
-<span class="source-line-no">093</span><span id="line-93">    * Any value already present on the bean (typically the bean's own field-initializer value) is</span>
-<span class="source-line-no">094</span><span id="line-94">    * preserved.  This is useful for properties whose absence on the wire should be treated as "no</span>
-<span class="source-line-no">095</span><span id="line-95">    * change" rather than "reset to null".</span>
-<span class="source-line-no">096</span><span id="line-96">    */</span>
-<span class="source-line-no">097</span><span id="line-97">   SKIP;</span>
-<span class="source-line-no">098</span><span id="line-98">}</span>
+<span class="source-line-no">043</span><span id="line-43"> */</span>
+<span class="source-line-no">044</span><span id="line-44">public enum Nulls {</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   /** Sentinel meaning "no value configured" — falls through to the next-higher precedence level. */</span>
+<span class="source-line-no">047</span><span id="line-47">   NOT_SET,</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">   /**</span>
+<span class="source-line-no">050</span><span id="line-50">    * Pass the {@code null} value through to the setter unchanged.</span>
+<span class="source-line-no">051</span><span id="line-51">    *</span>
+<span class="source-line-no">052</span><span id="line-52">    * &lt;p&gt;</span>
+<span class="source-line-no">053</span><span id="line-53">    * For an {@link Optional}-typed property this resolves to {@link Optional#empty()} per the shared</span>
+<span class="source-line-no">054</span><span id="line-54">    * Optional contract — never a bare {@code null} inside the {@link Optional}.</span>
+<span class="source-line-no">055</span><span id="line-55">    *</span>
+<span class="source-line-no">056</span><span id="line-56">    * &lt;p&gt;</span>
+<span class="source-line-no">057</span><span id="line-57">    * This is the default behavior when no policy is configured.</span>
+<span class="source-line-no">058</span><span id="line-58">    */</span>
+<span class="source-line-no">059</span><span id="line-59">   LEAVE,</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">   /**</span>
+<span class="source-line-no">062</span><span id="line-62">    * Substitute the type's "empty" value:</span>
+<span class="source-line-no">063</span><span id="line-63">    * &lt;ul&gt;</span>
+<span class="source-line-no">064</span><span id="line-64">    *    &lt;li&gt;{@link String} → {@code ""}</span>
+<span class="source-line-no">065</span><span id="line-65">    *    &lt;li&gt;{@link Collection} → empty collection (preserves declared type when possible)</span>
+<span class="source-line-no">066</span><span id="line-66">    *    &lt;li&gt;{@link Map} → empty map</span>
+<span class="source-line-no">067</span><span id="line-67">    *    &lt;li&gt;Array → zero-length array of the declared element type</span>
+<span class="source-line-no">068</span><span id="line-68">    *    &lt;li&gt;{@link Optional} / {@link OptionalInt} / {@link OptionalLong} / {@link OptionalDouble} →</span>
+<span class="source-line-no">069</span><span id="line-69">    *       the corresponding {@code empty()} sentinel</span>
+<span class="source-line-no">070</span><span id="line-70">    *    &lt;li&gt;Primitive — the Java primitive default ({@code 0}, {@code false}, {@code (char)0})</span>
+<span class="source-line-no">071</span><span id="line-71">    *    &lt;li&gt;Other reference types — falls back to {@link #LEAVE}</span>
+<span class="source-line-no">072</span><span id="line-72">    * &lt;/ul&gt;</span>
+<span class="source-line-no">073</span><span id="line-73">    */</span>
+<span class="source-line-no">074</span><span id="line-74">   EMPTY,</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * Substitute the bean-constructed default for this property — the value the property holds on a</span>
+<span class="source-line-no">078</span><span id="line-78">    * fresh no-arg-constructed instance of the bean.</span>
+<span class="source-line-no">079</span><span id="line-79">    *</span>
+<span class="source-line-no">080</span><span id="line-80">    * &lt;p&gt;</span>
+<span class="source-line-no">081</span><span id="line-81">    * The reference instance is built once per bean class (and cached on its {@code ClassMeta}).  When</span>
+<span class="source-line-no">082</span><span id="line-82">    * no reference instance can be built (no accessible no-arg ctor / constructor throws), this mode</span>
+<span class="source-line-no">083</span><span id="line-83">    * silently falls back to {@link #LEAVE}.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   DEFAULT,</span>
+<span class="source-line-no">086</span><span id="line-86"></span>
+<span class="source-line-no">087</span><span id="line-87">   /**</span>
+<span class="source-line-no">088</span><span id="line-88">    * Do not call the setter at all.</span>
+<span class="source-line-no">089</span><span id="line-89">    *</span>
+<span class="source-line-no">090</span><span id="line-90">    * &lt;p&gt;</span>
+<span class="source-line-no">091</span><span id="line-91">    * Any value already present on the bean (typically the bean's own field-initializer value) is</span>
+<span class="source-line-no">092</span><span id="line-92">    * preserved.  This is useful for properties whose absence on the wire should be treated as "no</span>
+<span class="source-line-no">093</span><span id="line-93">    * change" rather than "reset to null".</span>
+<span class="source-line-no">094</span><span id="line-94">    */</span>
+<span class="source-line-no">095</span><span id="line-95">   SKIP;</span>
+<span class="source-line-no">096</span><span id="line-96">}</span>
 
 
 

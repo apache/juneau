@@ -80,14 +80,14 @@
 <a class="jxr_linenumber" name="L72" href="#L72">72</a>  
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  	@Test
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  	<strong class="jxr_keyword">void</strong> a01_multiOverload_dispatchSkipsNonMatchingArityToFindLaterMatch() {
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> Substring()).build();
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> Substring()).build();
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>  		assertEquals(<span class="jxr_string">"llo"</span>, vr.resolve(<span class="jxr_string">"#{substring('hello', 2)}"</span>));
 <a class="jxr_linenumber" name="L77" href="#L77">77</a>  		assertEquals(<span class="jxr_string">"el"</span>, vr.resolve(<span class="jxr_string">"#{substring('hello', 1, 3)}"</span>));
 <a class="jxr_linenumber" name="L78" href="#L78">78</a>  	}
 <a class="jxr_linenumber" name="L79" href="#L79">79</a>  
 <a class="jxr_linenumber" name="L80" href="#L80">80</a>  	@Test
 <a class="jxr_linenumber" name="L81" href="#L81">81</a>  	<strong class="jxr_keyword">void</strong> a02_fixedArityOverloadCombinedWithVariadic_fixedArityPreferredWhenMatching() {
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> MultiVariadic()).build();
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> MultiVariadic()).build();
 <a class="jxr_linenumber" name="L83" href="#L83">83</a>  		assertEquals(<span class="jxr_string">"pair:a,b"</span>, vr.resolve(<span class="jxr_string">"#{multi('a', 'b')}"</span>));
 <a class="jxr_linenumber" name="L84" href="#L84">84</a>  		assertEquals(<span class="jxr_string">"variadic:3"</span>, vr.resolve(<span class="jxr_string">"#{multi('a', 'b', 'c')}"</span>));
 <a class="jxr_linenumber" name="L85" href="#L85">85</a>  	}
@@ -97,19 +97,19 @@
 <a class="jxr_linenumber" name="L89" href="#L89">89</a>  		<em class="jxr_comment">// MultiVariadic's variadic overload has fixedCount 0 (String[] alone), so any n &gt;= 0 matches it,</em>
 <a class="jxr_linenumber" name="L90" href="#L90">90</a>  		<em class="jxr_comment">// but the 2-arg fixed overload takes precedence for n==2. Verify a 0-arg call still resolves via</em>
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<em class="jxr_comment">// the variadic overload (n=0 &gt;= fixedCount=0), confirming acceptsArity's variadic branch works both ways.</em>
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> MultiVariadic()).build();
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> MultiVariadic()).build();
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  		assertEquals(<span class="jxr_string">"variadic:0"</span>, vr.resolve(<span class="jxr_string">"#{multi()}"</span>));
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>  	}
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>  
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  	@Test
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  	<strong class="jxr_keyword">void</strong> a04_nullInvokeResult_resolvesToEmptyString() {
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> NullReturning()).build();
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> NullReturning()).build();
 <a class="jxr_linenumber" name="L99" href="#L99">99</a>  		assertEquals(<span class="jxr_string">""</span>, vr.resolve(<span class="jxr_string">"#{nullfn('x')}"</span>));
 <a class="jxr_linenumber" name="L100" href="#L100">100</a> 	}
 <a class="jxr_linenumber" name="L101" href="#L101">101</a> 
 <a class="jxr_linenumber" name="L102" href="#L102">102</a> 	@Test
 <a class="jxr_linenumber" name="L103" href="#L103">103</a> 	<strong class="jxr_keyword">void</strong> a05_checkedExceptionFromInvoke_wrappedAsExprException() {
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> CheckedThrower()).build();
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> CheckedThrower()).build();
 <a class="jxr_linenumber" name="L105" href="#L105">105</a> 		<strong class="jxr_keyword">var</strong> ex = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; vr.resolve(<span class="jxr_string">"#{checkedthrow('x')}"</span>));
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 		assertTrue(ex.getMessage().contains(<span class="jxr_string">"checkedthrow"</span>), ex.getMessage());
 <a class="jxr_linenumber" name="L107" href="#L107">107</a> 		assertTrue(ex.getMessage().contains(<span class="jxr_string">"boom"</span>), ex.getMessage());
@@ -117,7 +117,7 @@
 <a class="jxr_linenumber" name="L109" href="#L109">109</a> 
 <a class="jxr_linenumber" name="L110" href="#L110">110</a> 	@Test
 <a class="jxr_linenumber" name="L111" href="#L111">111</a> 	<strong class="jxr_keyword">void</strong> a06_runtimeExceptionFromInvoke_wrappedAsExprExceptionCause() {
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> RuntimeThrower()).build();
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> RuntimeThrower()).build();
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 		<strong class="jxr_keyword">var</strong> ex = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; vr.resolve(<span class="jxr_string">"#{runtimethrow('x')}"</span>));
 <a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertInstanceOf(IllegalStateException.<strong class="jxr_keyword">class</strong>, ex.getCause());
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertEquals(<span class="jxr_string">"kaboom"</span>, ex.getCause().getMessage());

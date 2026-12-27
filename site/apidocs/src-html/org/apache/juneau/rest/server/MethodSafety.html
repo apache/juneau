@@ -84,244 +84,241 @@
 <span class="source-line-no">071</span><span id="line-71"> *    &lt;li class='ja'&gt;{@link Mutating}</span>
 <span class="source-line-no">072</span><span id="line-72"> *    &lt;li class='jc'&gt;{@link org.apache.juneau.rest.server.filter.LoopbackBoundary}</span>
 <span class="source-line-no">073</span><span id="line-73"> * &lt;/ul&gt;</span>
-<span class="source-line-no">074</span><span id="line-74"> *</span>
-<span class="source-line-no">075</span><span id="line-75"> * @since 10.0.0</span>
-<span class="source-line-no">076</span><span id="line-76"> */</span>
-<span class="source-line-no">077</span><span id="line-77">public class MethodSafety {</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   /**</span>
-<span class="source-line-no">080</span><span id="line-80">    * The request methods RFC 9110 defines as safe.</span>
-<span class="source-line-no">081</span><span id="line-81">    *</span>
-<span class="source-line-no">082</span><span id="line-82">    * &lt;p&gt;</span>
-<span class="source-line-no">083</span><span id="line-83">    * A method absent from this set &amp;mdash; including one this framework does not recognize &amp;mdash; is treated as</span>
-<span class="source-line-no">084</span><span id="line-84">    * state-changing, so an unusual or future method fails closed rather than skipping write checks.</span>
-<span class="source-line-no">085</span><span id="line-85">    */</span>
-<span class="source-line-no">086</span><span id="line-86">   private static final Set&lt;String&gt; SAFE_METHODS = Set.of("GET", "HEAD", "OPTIONS", "TRACE");</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">   /** The standard methods defined as unsafe, which an operation can never declare a read. */</span>
-<span class="source-line-no">089</span><span id="line-89">   private static final Set&lt;String&gt; UNSAFE_METHODS = Set.of("POST", "PUT", "PATCH", "DELETE", "CONNECT");</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">   /** The query parameter that can claim a request's method. */</span>
-<span class="source-line-no">092</span><span id="line-92">   private static final String OVERRIDE_PARAM = "method";</span>
-<span class="source-line-no">093</span><span id="line-93"></span>
-<span class="source-line-no">094</span><span id="line-94">   /** The headers that can claim a request's method. */</span>
-<span class="source-line-no">095</span><span id="line-95">   private static final List&lt;String&gt; OVERRIDE_HEADERS = List.of("X-Method", "X-HTTP-Method-Override", "X-HTTP-Method", "X-Method-Override");</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">   /**</span>
-<span class="source-line-no">098</span><span id="line-98">    * Constructor.</span>
-<span class="source-line-no">099</span><span id="line-99">    */</span>
-<span class="source-line-no">100</span><span id="line-100">   protected MethodSafety() {}</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   /**</span>
-<span class="source-line-no">103</span><span id="line-103">    * Whether {@code method} is defined as safe, and therefore promises not to change state.</span>
-<span class="source-line-no">104</span><span id="line-104">    *</span>
-<span class="source-line-no">105</span><span id="line-105">    * @param method The request method.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is not safe.</span>
-<span class="source-line-no">106</span><span id="line-106">    * @return &lt;jk&gt;true&lt;/jk&gt; if the method is one of {@code GET}, {@code HEAD}, {@code OPTIONS} or {@code TRACE}.</span>
-<span class="source-line-no">107</span><span id="line-107">    */</span>
-<span class="source-line-no">108</span><span id="line-108">   public static boolean isSafe(String method) {</span>
-<span class="source-line-no">109</span><span id="line-109">      return method != null &amp;&amp; SAFE_METHODS.contains(method.toUpperCase(Locale.ROOT));</span>
-<span class="source-line-no">110</span><span id="line-110">   }</span>
-<span class="source-line-no">111</span><span id="line-111"></span>
-<span class="source-line-no">112</span><span id="line-112">   /**</span>
-<span class="source-line-no">113</span><span id="line-113">    * The method a request is judged on by a write-protection check.</span>
-<span class="source-line-no">114</span><span id="line-114">    *</span>
-<span class="source-line-no">115</span><span id="line-115">    * &lt;p&gt;</span>
-<span class="source-line-no">116</span><span id="line-116">    * A request is judged on the method it &lt;b&gt;claims&lt;/b&gt;, not only on its request line.  A {@code method} query</span>
-<span class="source-line-no">117</span><span id="line-117">    * parameter, or an {@code X-Method}, {@code X-HTTP-Method-Override}, {@code X-HTTP-Method} or</span>
-<span class="source-line-no">118</span><span id="line-118">    * {@code X-Method-Override} header, naming anything other than a safe method makes the request a write, whether or</span>
-<span class="source-line-no">119</span><span id="line-119">    * not the resource it reaches is configured to honour that override.  A check that followed dispatch's override</span>
-<span class="source-line-no">120</span><span id="line-120">    * configuration instead would open a hole the day a resource's allowed overrides changed.</span>
-<span class="source-line-no">121</span><span id="line-121">    *</span>
-<span class="source-line-no">122</span><span id="line-122">    * &lt;p&gt;</span>
-<span class="source-line-no">123</span><span id="line-123">    * The rules fail closed:</span>
-<span class="source-line-no">124</span><span id="line-124">    * &lt;ul&gt;</span>
-<span class="source-line-no">125</span><span id="line-125">    *    &lt;li&gt;The request-line method is the floor.  An unsafe request line is returned (upper-cased); an override can raise a</span>
-<span class="source-line-no">126</span><span id="line-126">    *       request's severity but never lower it, so {@code POST ?method=GET} stays {@code POST}.</span>
-<span class="source-line-no">127</span><span id="line-127">    *    &lt;li&gt;Any unsafe claim wins, so {@code ?method=GET&amp;method=DELETE} is {@code DELETE}.</span>
-<span class="source-line-no">128</span><span id="line-128">    *    &lt;li&gt;An unknown method is unsafe, so {@code ?method=FROB} is judged as a write.</span>
-<span class="source-line-no">129</span><span id="line-129">    *    &lt;li&gt;A claim with a malformed percent-escape is judged on its raw text, which is never a safe method name.</span>
-<span class="source-line-no">130</span><span id="line-130">    *    &lt;li&gt;A blank claim is ignored.</span>
-<span class="source-line-no">131</span><span id="line-131">    * &lt;/ul&gt;</span>
-<span class="source-line-no">132</span><span id="line-132">    *</span>
-<span class="source-line-no">133</span><span id="line-133">    * @param method The request line's method.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is returned as &lt;jk&gt;null&lt;/jk&gt; (unsafe).</span>
-<span class="source-line-no">134</span><span id="line-134">    * @param rawQuery The raw, undecoded query string.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">135</span><span id="line-135">    * @param headers Looks up a request header by name, returning &lt;jk&gt;null&lt;/jk&gt; when absent.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">136</span><span id="line-136">    * @return The upper-cased request-line method when it is not safe, else the first unsafe claim (upper-cased), else</span>
-<span class="source-line-no">137</span><span id="line-137">    *    the upper-cased request-line method.</span>
-<span class="source-line-no">138</span><span id="line-138">    */</span>
-<span class="source-line-no">139</span><span id="line-139">   public static String effectiveMethod(String method, String rawQuery, UnaryOperator&lt;String&gt; headers) {</span>
-<span class="source-line-no">140</span><span id="line-140">      reqnn("headers", headers);</span>
-<span class="source-line-no">141</span><span id="line-141">      var m = method == null ? null : method.toUpperCase(Locale.ROOT);</span>
-<span class="source-line-no">142</span><span id="line-142">      if (! isSafe(m))</span>
-<span class="source-line-no">143</span><span id="line-143">         return m;</span>
-<span class="source-line-no">144</span><span id="line-144">      for (var claim : queryClaims(rawQuery)) {</span>
-<span class="source-line-no">145</span><span id="line-145">         var c = unsafeClaim(claim);</span>
-<span class="source-line-no">146</span><span id="line-146">         if (c != null)</span>
-<span class="source-line-no">147</span><span id="line-147">            return c;</span>
-<span class="source-line-no">148</span><span id="line-148">      }</span>
-<span class="source-line-no">149</span><span id="line-149">      for (var h : OVERRIDE_HEADERS) {</span>
-<span class="source-line-no">150</span><span id="line-150">         var c = unsafeClaim(headers.apply(h));</span>
-<span class="source-line-no">151</span><span id="line-151">         if (c != null)</span>
-<span class="source-line-no">152</span><span id="line-152">            return c;</span>
-<span class="source-line-no">153</span><span id="line-153">      }</span>
-<span class="source-line-no">154</span><span id="line-154">      return m;</span>
-<span class="source-line-no">155</span><span id="line-155">   }</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">   /**</span>
-<span class="source-line-no">158</span><span id="line-158">    * The names of the request headers that can claim a request's method, in precedence order.</span>
-<span class="source-line-no">159</span><span id="line-159">    *</span>
-<span class="source-line-no">160</span><span id="line-160">    * &lt;p&gt;</span>
-<span class="source-line-no">161</span><span id="line-161">    * The order is part of the contract: dispatch honours the first admitted header in this order.</span>
-<span class="source-line-no">162</span><span id="line-162">    *</span>
-<span class="source-line-no">163</span><span id="line-163">    * @return An immutable list of header names.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">164</span><span id="line-164">    */</span>
-<span class="source-line-no">165</span><span id="line-165">   public static List&lt;String&gt; overrideHeaders() {</span>
-<span class="source-line-no">166</span><span id="line-166">      return OVERRIDE_HEADERS;</span>
-<span class="source-line-no">167</span><span id="line-167">   }</span>
-<span class="source-line-no">168</span><span id="line-168"></span>
-<span class="source-line-no">169</span><span id="line-169">   /**</span>
-<span class="source-line-no">170</span><span id="line-170">    * Every value of the {@code method} query parameter, in order.</span>
-<span class="source-line-no">171</span><span id="line-171">    *</span>
-<span class="source-line-no">172</span><span id="line-172">    * &lt;p&gt;</span>
-<span class="source-line-no">173</span><span id="line-173">    * The one parser shared by the write-protection filters and by dispatch, so they cannot disagree about what a query</span>
-<span class="source-line-no">174</span><span id="line-174">    * string claims.  The raw query is split on {@code &amp;}, each name and value is percent-decoded, and the name is matched</span>
-<span class="source-line-no">175</span><span id="line-175">    * case-insensitively.  Values are returned untrimmed.  A malformed percent-escape leaves the raw text.</span>
-<span class="source-line-no">176</span><span id="line-176">    *</span>
-<span class="source-line-no">177</span><span id="line-177">    * @param rawQuery The raw, undecoded query string.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">178</span><span id="line-178">    * @return The decoded values, in order.  Never &lt;jk&gt;null&lt;/jk&gt;; empty when there is no claim.</span>
-<span class="source-line-no">179</span><span id="line-179">    */</span>
-<span class="source-line-no">180</span><span id="line-180">   public static List&lt;String&gt; queryClaims(String rawQuery) {</span>
-<span class="source-line-no">181</span><span id="line-181">      if (rawQuery == null)</span>
-<span class="source-line-no">182</span><span id="line-182">         return List.of();</span>
-<span class="source-line-no">183</span><span id="line-183">      var l = new ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">184</span><span id="line-184">      for (var pair : rawQuery.split("&amp;")) {</span>
-<span class="source-line-no">185</span><span id="line-185">         var i = pair.indexOf('=');</span>
-<span class="source-line-no">186</span><span id="line-186">         if (i &gt; 0 &amp;&amp; OVERRIDE_PARAM.equalsIgnoreCase(decode(pair.substring(0, i))))</span>
-<span class="source-line-no">187</span><span id="line-187">            l.add(decode(pair.substring(i + 1)));</span>
-<span class="source-line-no">188</span><span id="line-188">      }</span>
-<span class="source-line-no">189</span><span id="line-189">      return List.copyOf(l);</span>
-<span class="source-line-no">190</span><span id="line-190">   }</span>
-<span class="source-line-no">191</span><span id="line-191"></span>
-<span class="source-line-no">192</span><span id="line-192">   /** The claimed method upper-cased when it is unsafe, else &lt;jk&gt;null&lt;/jk&gt; (absent, blank or safe). */</span>
-<span class="source-line-no">193</span><span id="line-193">   private static String unsafeClaim(String claim) {</span>
-<span class="source-line-no">194</span><span id="line-194">      if (ib(claim))</span>
-<span class="source-line-no">195</span><span id="line-195">         return null;</span>
-<span class="source-line-no">196</span><span id="line-196">      var c = claim.trim().toUpperCase(Locale.ROOT);</span>
-<span class="source-line-no">197</span><span id="line-197">      return isSafe(c) ? null : c;</span>
-<span class="source-line-no">198</span><span id="line-198">   }</span>
-<span class="source-line-no">199</span><span id="line-199"></span>
-<span class="source-line-no">200</span><span id="line-200">   /** Decodes a query-string component; a malformed escape leaves the raw text, which is then judged as is. */</span>
-<span class="source-line-no">201</span><span id="line-201">   private static String decode(String s) {</span>
-<span class="source-line-no">202</span><span id="line-202">      try {</span>
-<span class="source-line-no">203</span><span id="line-203">         return URLDecoder.decode(s, StandardCharsets.UTF_8);</span>
-<span class="source-line-no">204</span><span id="line-204">      } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">205</span><span id="line-205">         return s;</span>
-<span class="source-line-no">206</span><span id="line-206">      }</span>
-<span class="source-line-no">207</span><span id="line-207">   }</span>
-<span class="source-line-no">208</span><span id="line-208"></span>
-<span class="source-line-no">209</span><span id="line-209">   /**</span>
-<span class="source-line-no">210</span><span id="line-210">    * Fails when any operation declared {@link Mutating @Mutating} is bound to a safe method, or any operation</span>
-<span class="source-line-no">211</span><span id="line-211">    * declared {@link RestOp#read() read=true} is bound to a method that cannot be a read.</span>
-<span class="source-line-no">212</span><span id="line-212">    *</span>
-<span class="source-line-no">213</span><span id="line-213">    * @param ops The operations of one resource.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">214</span><span id="line-214">    * @throws InternalServerError If a mutating operation is bound to a safe method, or a read declaration is</span>
-<span class="source-line-no">215</span><span id="line-215">    *    misplaced or contradicts the operation's method or a {@link Mutating @Mutating} declaration.</span>
-<span class="source-line-no">216</span><span id="line-216">    */</span>
-<span class="source-line-no">217</span><span id="line-217">   public static void check(List&lt;RestOpContext&gt; ops) {</span>
-<span class="source-line-no">218</span><span id="line-218">      reqnn("ops", ops);</span>
-<span class="source-line-no">219</span><span id="line-219">      for (var op : ops)</span>
-<span class="source-line-no">220</span><span id="line-220">         checkOperation(op.getHttpMethod(), op.getJavaMethod(), op.isRead());</span>
-<span class="source-line-no">221</span><span id="line-221">   }</span>
-<span class="source-line-no">222</span><span id="line-222"></span>
-<span class="source-line-no">223</span><span id="line-223">   /**</span>
-<span class="source-line-no">224</span><span id="line-224">    * Fails when {@code javaMethod} is declared {@link Mutating @Mutating} and {@code httpMethod} is safe.</span>
-<span class="source-line-no">225</span><span id="line-225">    *</span>
-<span class="source-line-no">226</span><span id="line-226">    * &lt;p&gt;</span>
-<span class="source-line-no">227</span><span id="line-227">    * The per-operation half of {@link #check(List)}, taking the two facts it compares rather than a built</span>
-<span class="source-line-no">228</span><span id="line-228">    * {@link RestOpContext}, so the rule can be exercised directly.</span>
-<span class="source-line-no">229</span><span id="line-229">    *</span>
-<span class="source-line-no">230</span><span id="line-230">    * @param httpMethod The resolved HTTP method, as dispatch sees it.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is not safe.</span>
-<span class="source-line-no">231</span><span id="line-231">    *    {@code "*"} matches every method and is therefore treated as including a safe one.</span>
-<span class="source-line-no">232</span><span id="line-232">    * @param javaMethod The Java method implementing the operation.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">233</span><span id="line-233">    * @throws InternalServerError If {@code javaMethod} is declared mutating and {@code httpMethod} is safe.</span>
-<span class="source-line-no">234</span><span id="line-234">    */</span>
-<span class="source-line-no">235</span><span id="line-235">   public static void checkOperation(String httpMethod, Method javaMethod) {</span>
-<span class="source-line-no">236</span><span id="line-236">      checkOperation(httpMethod, javaMethod, false);</span>
-<span class="source-line-no">237</span><span id="line-237">   }</span>
-<span class="source-line-no">238</span><span id="line-238"></span>
-<span class="source-line-no">239</span><span id="line-239">   /**</span>
-<span class="source-line-no">240</span><span id="line-240">    * Fails when {@code javaMethod} is declared {@link Mutating @Mutating} and {@code httpMethod} is safe, or when the</span>
-<span class="source-line-no">241</span><span id="line-241">    * operation is declared {@link RestOp#read() read=true} and {@code httpMethod} cannot be a read.</span>
-<span class="source-line-no">242</span><span id="line-242">    *</span>
-<span class="source-line-no">243</span><span id="line-243">    * &lt;p&gt;</span>
-<span class="source-line-no">244</span><span id="line-244">    * A read declaration is refused on the methods defined as unsafe ({@code POST}, {@code PUT}, {@code PATCH},</span>
-<span class="source-line-no">245</span><span id="line-245">    * {@code DELETE}, {@code CONNECT}), on {@code "*"} (which answers {@code DELETE} too), on {@code "RRPC"} (which</span>
-<span class="source-line-no">246</span><span id="line-246">    * dispatches arbitrary interface methods), and together with {@link Mutating @Mutating}.  It is accepted on a</span>
-<span class="source-line-no">247</span><span id="line-247">    * custom method, and is redundant on a safe one.</span>
-<span class="source-line-no">248</span><span id="line-248">    *</span>
-<span class="source-line-no">249</span><span id="line-249">    * @param httpMethod The resolved HTTP method, as dispatch sees it.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is not safe.</span>
-<span class="source-line-no">250</span><span id="line-250">    *    {@code "*"} matches every method and is therefore treated as including a safe one.</span>
-<span class="source-line-no">251</span><span id="line-251">    * @param javaMethod The Java method implementing the operation.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">252</span><span id="line-252">    * @param read Whether the operation is declared {@link RestOp#read() read=true}.</span>
-<span class="source-line-no">253</span><span id="line-253">    * @throws InternalServerError If the declarations contradict each other or the method.</span>
-<span class="source-line-no">254</span><span id="line-254">    * @since 10.0.0</span>
-<span class="source-line-no">255</span><span id="line-255">    */</span>
-<span class="source-line-no">256</span><span id="line-256">   public static void checkOperation(String httpMethod, Method javaMethod, boolean read) {</span>
-<span class="source-line-no">257</span><span id="line-257">      reqnn("javaMethod", javaMethod);</span>
-<span class="source-line-no">258</span><span id="line-258"></span>
-<span class="source-line-no">259</span><span id="line-259">      // Resolved through MethodInfo rather than Method.getAnnotation, so that an operation inheriting its</span>
-<span class="source-line-no">260</span><span id="line-260">      // declaration from a superclass or interface method is seen. Method.getAnnotation does not walk overrides,</span>
-<span class="source-line-no">261</span><span id="line-261">      // which would let an inherited @Mutating go unchecked; MethodInfo walks matching methods child-to-parent,</span>
-<span class="source-line-no">262</span><span id="line-262">      // the same way the framework resolves every other method annotation.</span>
-<span class="source-line-no">263</span><span id="line-263">      var mutating = MethodInfo.of(javaMethod.getDeclaringClass(), javaMethod).getAnnotations(Mutating.class)</span>
-<span class="source-line-no">264</span><span id="line-264">         .findFirst().map(AnnotationInfo::inner).orElse(null);</span>
-<span class="source-line-no">265</span><span id="line-265">      if (read)</span>
-<span class="source-line-no">266</span><span id="line-266">         checkRead(httpMethod, javaMethod, nn(mutating));</span>
-<span class="source-line-no">267</span><span id="line-267">      if (mutating == null)</span>
-<span class="source-line-no">268</span><span id="line-268">         return;</span>
-<span class="source-line-no">269</span><span id="line-269"></span>
-<span class="source-line-no">270</span><span id="line-270">      // A wildcard operation answers GET along with everything else, so it is bound to a safe method too.</span>
-<span class="source-line-no">271</span><span id="line-271">      var wildcard = eq(httpMethod, "*");</span>
-<span class="source-line-no">272</span><span id="line-272">      if (! wildcard &amp;&amp; ! isSafe(httpMethod))</span>
-<span class="source-line-no">273</span><span id="line-273">         return;</span>
-<span class="source-line-no">274</span><span id="line-274"></span>
-<span class="source-line-no">275</span><span id="line-275">      var what = mutating.value().isBlank() ? "" : " It changes: " + mutating.value() + ".";</span>
-<span class="source-line-no">276</span><span id="line-276">      throw new InternalServerError(</span>
-<span class="source-line-no">277</span><span id="line-277">         "Operation '" + javaMethod.getDeclaringClass().getSimpleName() + "." + javaMethod.getName()</span>
-<span class="source-line-no">278</span><span id="line-278">         + "' is annotated @Mutating but is bound to "</span>
-<span class="source-line-no">279</span><span id="line-279">         + (wildcard ? "every method, including safe ones" : "'" + httpMethod + "', which is a safe method")</span>
-<span class="source-line-no">280</span><span id="line-280">         + "." + what</span>
-<span class="source-line-no">281</span><span id="line-281">         + " A safe method promises not to change state, and CSRF and origin checks are applied only to methods"</span>
-<span class="source-line-no">282</span><span id="line-282">         + " that are not safe, so this operation would be reachable without them."</span>
-<span class="source-line-no">283</span><span id="line-283">         + " Bind it to POST/PUT/PATCH/DELETE, or remove @Mutating if it does not actually change state."</span>
-<span class="source-line-no">284</span><span id="line-284">         + " Note that @RestOp with no method= infers the method from the Java method name and defaults to GET.");</span>
-<span class="source-line-no">285</span><span id="line-285">   }</span>
-<span class="source-line-no">286</span><span id="line-286"></span>
-<span class="source-line-no">287</span><span id="line-287">   /** Fails when a read declaration contradicts the operation's method or a {@link Mutating @Mutating} declaration. */</span>
-<span class="source-line-no">288</span><span id="line-288">   private static void checkRead(String httpMethod, Method javaMethod, boolean mutating) {</span>
-<span class="source-line-no">289</span><span id="line-289">      // Normalized as the operation table does, so a direct caller passing "rrpc" or "METHOD" gets the same verdict.</span>
-<span class="source-line-no">290</span><span id="line-290">      var m = httpMethod == null ? null : ucr(httpMethod);</span>
-<span class="source-line-no">291</span><span id="line-291">      if (eq(m, "METHOD"))</span>
-<span class="source-line-no">292</span><span id="line-292">         m = "*";</span>
-<span class="source-line-no">293</span><span id="line-293">      String why;</span>
-<span class="source-line-no">294</span><span id="line-294">      if (mutating)</span>
-<span class="source-line-no">295</span><span id="line-295">         why = "is also annotated @Mutating, which declares the opposite";</span>
-<span class="source-line-no">296</span><span id="line-296">      else if (eq(m, "*"))</span>
-<span class="source-line-no">297</span><span id="line-297">         why = "is bound to every method, including unsafe ones such as DELETE";</span>
-<span class="source-line-no">298</span><span id="line-298">      else if (eq(m, "RRPC"))</span>
-<span class="source-line-no">299</span><span id="line-299">         why = "is a remote-proxy (RRPC) operation, which dispatches arbitrary interface methods";</span>
-<span class="source-line-no">300</span><span id="line-300">      else if (nn(m) &amp;&amp; UNSAFE_METHODS.contains(m))</span>
-<span class="source-line-no">301</span><span id="line-301">         why = "is bound to '" + m + "', which is defined as unsafe";</span>
-<span class="source-line-no">302</span><span id="line-302">      else</span>
-<span class="source-line-no">303</span><span id="line-303">         return;</span>
-<span class="source-line-no">304</span><span id="line-304">      throw new InternalServerError(</span>
-<span class="source-line-no">305</span><span id="line-305">         "Operation '" + javaMethod.getDeclaringClass().getSimpleName() + "." + javaMethod.getName()</span>
-<span class="source-line-no">306</span><span id="line-306">         + "' is declared @RestOp(read=true) but " + why + "."</span>
-<span class="source-line-no">307</span><span id="line-307">         + " A read can be reached by overriding a GET, so declaring a write a read would let a plain link change state."</span>
-<span class="source-line-no">308</span><span id="line-308">         + " Remove read=true, or bind the operation to a custom method that does not change state."</span>
-<span class="source-line-no">309</span><span id="line-309">         + " Note that @RestOp with no method= infers the method from the Java method name.");</span>
-<span class="source-line-no">310</span><span id="line-310">   }</span>
-<span class="source-line-no">311</span><span id="line-311">}</span>
+<span class="source-line-no">074</span><span id="line-74"> */</span>
+<span class="source-line-no">075</span><span id="line-75">public class MethodSafety {</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">   /**</span>
+<span class="source-line-no">078</span><span id="line-78">    * The request methods RFC 9110 defines as safe.</span>
+<span class="source-line-no">079</span><span id="line-79">    *</span>
+<span class="source-line-no">080</span><span id="line-80">    * &lt;p&gt;</span>
+<span class="source-line-no">081</span><span id="line-81">    * A method absent from this set &amp;mdash; including one this framework does not recognize &amp;mdash; is treated as</span>
+<span class="source-line-no">082</span><span id="line-82">    * state-changing, so an unusual or future method fails closed rather than skipping write checks.</span>
+<span class="source-line-no">083</span><span id="line-83">    */</span>
+<span class="source-line-no">084</span><span id="line-84">   private static final Set&lt;String&gt; SAFE_METHODS = Set.of("GET", "HEAD", "OPTIONS", "TRACE");</span>
+<span class="source-line-no">085</span><span id="line-85"></span>
+<span class="source-line-no">086</span><span id="line-86">   /** The standard methods defined as unsafe, which an operation can never declare a read. */</span>
+<span class="source-line-no">087</span><span id="line-87">   private static final Set&lt;String&gt; UNSAFE_METHODS = Set.of("POST", "PUT", "PATCH", "DELETE", "CONNECT");</span>
+<span class="source-line-no">088</span><span id="line-88"></span>
+<span class="source-line-no">089</span><span id="line-89">   /** The query parameter that can claim a request's method. */</span>
+<span class="source-line-no">090</span><span id="line-90">   private static final String OVERRIDE_PARAM = "method";</span>
+<span class="source-line-no">091</span><span id="line-91"></span>
+<span class="source-line-no">092</span><span id="line-92">   /** The headers that can claim a request's method. */</span>
+<span class="source-line-no">093</span><span id="line-93">   private static final List&lt;String&gt; OVERRIDE_HEADERS = List.of("X-Method", "X-HTTP-Method-Override", "X-HTTP-Method", "X-Method-Override");</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">   /**</span>
+<span class="source-line-no">096</span><span id="line-96">    * Constructor.</span>
+<span class="source-line-no">097</span><span id="line-97">    */</span>
+<span class="source-line-no">098</span><span id="line-98">   protected MethodSafety() {}</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   /**</span>
+<span class="source-line-no">101</span><span id="line-101">    * Whether {@code method} is defined as safe, and therefore promises not to change state.</span>
+<span class="source-line-no">102</span><span id="line-102">    *</span>
+<span class="source-line-no">103</span><span id="line-103">    * @param method The request method.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is not safe.</span>
+<span class="source-line-no">104</span><span id="line-104">    * @return &lt;jk&gt;true&lt;/jk&gt; if the method is one of {@code GET}, {@code HEAD}, {@code OPTIONS} or {@code TRACE}.</span>
+<span class="source-line-no">105</span><span id="line-105">    */</span>
+<span class="source-line-no">106</span><span id="line-106">   public static boolean isSafe(String method) {</span>
+<span class="source-line-no">107</span><span id="line-107">      return method != null &amp;&amp; SAFE_METHODS.contains(method.toUpperCase(Locale.ROOT));</span>
+<span class="source-line-no">108</span><span id="line-108">   }</span>
+<span class="source-line-no">109</span><span id="line-109"></span>
+<span class="source-line-no">110</span><span id="line-110">   /**</span>
+<span class="source-line-no">111</span><span id="line-111">    * The method a request is judged on by a write-protection check.</span>
+<span class="source-line-no">112</span><span id="line-112">    *</span>
+<span class="source-line-no">113</span><span id="line-113">    * &lt;p&gt;</span>
+<span class="source-line-no">114</span><span id="line-114">    * A request is judged on the method it &lt;b&gt;claims&lt;/b&gt;, not only on its request line.  A {@code method} query</span>
+<span class="source-line-no">115</span><span id="line-115">    * parameter, or an {@code X-Method}, {@code X-HTTP-Method-Override}, {@code X-HTTP-Method} or</span>
+<span class="source-line-no">116</span><span id="line-116">    * {@code X-Method-Override} header, naming anything other than a safe method makes the request a write, whether or</span>
+<span class="source-line-no">117</span><span id="line-117">    * not the resource it reaches is configured to honour that override.  A check that followed dispatch's override</span>
+<span class="source-line-no">118</span><span id="line-118">    * configuration instead would open a hole the day a resource's allowed overrides changed.</span>
+<span class="source-line-no">119</span><span id="line-119">    *</span>
+<span class="source-line-no">120</span><span id="line-120">    * &lt;p&gt;</span>
+<span class="source-line-no">121</span><span id="line-121">    * The rules fail closed:</span>
+<span class="source-line-no">122</span><span id="line-122">    * &lt;ul&gt;</span>
+<span class="source-line-no">123</span><span id="line-123">    *    &lt;li&gt;The request-line method is the floor.  An unsafe request line is returned (upper-cased); an override can raise a</span>
+<span class="source-line-no">124</span><span id="line-124">    *       request's severity but never lower it, so {@code POST ?method=GET} stays {@code POST}.</span>
+<span class="source-line-no">125</span><span id="line-125">    *    &lt;li&gt;Any unsafe claim wins, so {@code ?method=GET&amp;method=DELETE} is {@code DELETE}.</span>
+<span class="source-line-no">126</span><span id="line-126">    *    &lt;li&gt;An unknown method is unsafe, so {@code ?method=FROB} is judged as a write.</span>
+<span class="source-line-no">127</span><span id="line-127">    *    &lt;li&gt;A claim with a malformed percent-escape is judged on its raw text, which is never a safe method name.</span>
+<span class="source-line-no">128</span><span id="line-128">    *    &lt;li&gt;A blank claim is ignored.</span>
+<span class="source-line-no">129</span><span id="line-129">    * &lt;/ul&gt;</span>
+<span class="source-line-no">130</span><span id="line-130">    *</span>
+<span class="source-line-no">131</span><span id="line-131">    * @param method The request line's method.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is returned as &lt;jk&gt;null&lt;/jk&gt; (unsafe).</span>
+<span class="source-line-no">132</span><span id="line-132">    * @param rawQuery The raw, undecoded query string.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">133</span><span id="line-133">    * @param headers Looks up a request header by name, returning &lt;jk&gt;null&lt;/jk&gt; when absent.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">134</span><span id="line-134">    * @return The upper-cased request-line method when it is not safe, else the first unsafe claim (upper-cased), else</span>
+<span class="source-line-no">135</span><span id="line-135">    *    the upper-cased request-line method.</span>
+<span class="source-line-no">136</span><span id="line-136">    */</span>
+<span class="source-line-no">137</span><span id="line-137">   public static String effectiveMethod(String method, String rawQuery, UnaryOperator&lt;String&gt; headers) {</span>
+<span class="source-line-no">138</span><span id="line-138">      reqnn("headers", headers);</span>
+<span class="source-line-no">139</span><span id="line-139">      var m = method == null ? null : method.toUpperCase(Locale.ROOT);</span>
+<span class="source-line-no">140</span><span id="line-140">      if (! isSafe(m))</span>
+<span class="source-line-no">141</span><span id="line-141">         return m;</span>
+<span class="source-line-no">142</span><span id="line-142">      for (var claim : queryClaims(rawQuery)) {</span>
+<span class="source-line-no">143</span><span id="line-143">         var c = unsafeClaim(claim);</span>
+<span class="source-line-no">144</span><span id="line-144">         if (c != null)</span>
+<span class="source-line-no">145</span><span id="line-145">            return c;</span>
+<span class="source-line-no">146</span><span id="line-146">      }</span>
+<span class="source-line-no">147</span><span id="line-147">      for (var h : OVERRIDE_HEADERS) {</span>
+<span class="source-line-no">148</span><span id="line-148">         var c = unsafeClaim(headers.apply(h));</span>
+<span class="source-line-no">149</span><span id="line-149">         if (c != null)</span>
+<span class="source-line-no">150</span><span id="line-150">            return c;</span>
+<span class="source-line-no">151</span><span id="line-151">      }</span>
+<span class="source-line-no">152</span><span id="line-152">      return m;</span>
+<span class="source-line-no">153</span><span id="line-153">   }</span>
+<span class="source-line-no">154</span><span id="line-154"></span>
+<span class="source-line-no">155</span><span id="line-155">   /**</span>
+<span class="source-line-no">156</span><span id="line-156">    * The names of the request headers that can claim a request's method, in precedence order.</span>
+<span class="source-line-no">157</span><span id="line-157">    *</span>
+<span class="source-line-no">158</span><span id="line-158">    * &lt;p&gt;</span>
+<span class="source-line-no">159</span><span id="line-159">    * The order is part of the contract: dispatch honours the first admitted header in this order.</span>
+<span class="source-line-no">160</span><span id="line-160">    *</span>
+<span class="source-line-no">161</span><span id="line-161">    * @return An immutable list of header names.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">162</span><span id="line-162">    */</span>
+<span class="source-line-no">163</span><span id="line-163">   public static List&lt;String&gt; overrideHeaders() {</span>
+<span class="source-line-no">164</span><span id="line-164">      return OVERRIDE_HEADERS;</span>
+<span class="source-line-no">165</span><span id="line-165">   }</span>
+<span class="source-line-no">166</span><span id="line-166"></span>
+<span class="source-line-no">167</span><span id="line-167">   /**</span>
+<span class="source-line-no">168</span><span id="line-168">    * Every value of the {@code method} query parameter, in order.</span>
+<span class="source-line-no">169</span><span id="line-169">    *</span>
+<span class="source-line-no">170</span><span id="line-170">    * &lt;p&gt;</span>
+<span class="source-line-no">171</span><span id="line-171">    * The one parser shared by the write-protection filters and by dispatch, so they cannot disagree about what a query</span>
+<span class="source-line-no">172</span><span id="line-172">    * string claims.  The raw query is split on {@code &amp;}, each name and value is percent-decoded, and the name is matched</span>
+<span class="source-line-no">173</span><span id="line-173">    * case-insensitively.  Values are returned untrimmed.  A malformed percent-escape leaves the raw text.</span>
+<span class="source-line-no">174</span><span id="line-174">    *</span>
+<span class="source-line-no">175</span><span id="line-175">    * @param rawQuery The raw, undecoded query string.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">176</span><span id="line-176">    * @return The decoded values, in order.  Never &lt;jk&gt;null&lt;/jk&gt;; empty when there is no claim.</span>
+<span class="source-line-no">177</span><span id="line-177">    */</span>
+<span class="source-line-no">178</span><span id="line-178">   public static List&lt;String&gt; queryClaims(String rawQuery) {</span>
+<span class="source-line-no">179</span><span id="line-179">      if (rawQuery == null)</span>
+<span class="source-line-no">180</span><span id="line-180">         return List.of();</span>
+<span class="source-line-no">181</span><span id="line-181">      var l = new ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">182</span><span id="line-182">      for (var pair : rawQuery.split("&amp;")) {</span>
+<span class="source-line-no">183</span><span id="line-183">         var i = pair.indexOf('=');</span>
+<span class="source-line-no">184</span><span id="line-184">         if (i &gt; 0 &amp;&amp; OVERRIDE_PARAM.equalsIgnoreCase(decode(pair.substring(0, i))))</span>
+<span class="source-line-no">185</span><span id="line-185">            l.add(decode(pair.substring(i + 1)));</span>
+<span class="source-line-no">186</span><span id="line-186">      }</span>
+<span class="source-line-no">187</span><span id="line-187">      return List.copyOf(l);</span>
+<span class="source-line-no">188</span><span id="line-188">   }</span>
+<span class="source-line-no">189</span><span id="line-189"></span>
+<span class="source-line-no">190</span><span id="line-190">   /** The claimed method upper-cased when it is unsafe, else &lt;jk&gt;null&lt;/jk&gt; (absent, blank or safe). */</span>
+<span class="source-line-no">191</span><span id="line-191">   private static String unsafeClaim(String claim) {</span>
+<span class="source-line-no">192</span><span id="line-192">      if (ib(claim))</span>
+<span class="source-line-no">193</span><span id="line-193">         return null;</span>
+<span class="source-line-no">194</span><span id="line-194">      var c = claim.trim().toUpperCase(Locale.ROOT);</span>
+<span class="source-line-no">195</span><span id="line-195">      return isSafe(c) ? null : c;</span>
+<span class="source-line-no">196</span><span id="line-196">   }</span>
+<span class="source-line-no">197</span><span id="line-197"></span>
+<span class="source-line-no">198</span><span id="line-198">   /** Decodes a query-string component; a malformed escape leaves the raw text, which is then judged as is. */</span>
+<span class="source-line-no">199</span><span id="line-199">   private static String decode(String s) {</span>
+<span class="source-line-no">200</span><span id="line-200">      try {</span>
+<span class="source-line-no">201</span><span id="line-201">         return URLDecoder.decode(s, StandardCharsets.UTF_8);</span>
+<span class="source-line-no">202</span><span id="line-202">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">203</span><span id="line-203">         return s;</span>
+<span class="source-line-no">204</span><span id="line-204">      }</span>
+<span class="source-line-no">205</span><span id="line-205">   }</span>
+<span class="source-line-no">206</span><span id="line-206"></span>
+<span class="source-line-no">207</span><span id="line-207">   /**</span>
+<span class="source-line-no">208</span><span id="line-208">    * Fails when any operation declared {@link Mutating @Mutating} is bound to a safe method, or any operation</span>
+<span class="source-line-no">209</span><span id="line-209">    * declared {@link RestOp#read() read=true} is bound to a method that cannot be a read.</span>
+<span class="source-line-no">210</span><span id="line-210">    *</span>
+<span class="source-line-no">211</span><span id="line-211">    * @param ops The operations of one resource.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">212</span><span id="line-212">    * @throws InternalServerError If a mutating operation is bound to a safe method, or a read declaration is</span>
+<span class="source-line-no">213</span><span id="line-213">    *    misplaced or contradicts the operation's method or a {@link Mutating @Mutating} declaration.</span>
+<span class="source-line-no">214</span><span id="line-214">    */</span>
+<span class="source-line-no">215</span><span id="line-215">   public static void check(List&lt;RestOpContext&gt; ops) {</span>
+<span class="source-line-no">216</span><span id="line-216">      reqnn("ops", ops);</span>
+<span class="source-line-no">217</span><span id="line-217">      for (var op : ops)</span>
+<span class="source-line-no">218</span><span id="line-218">         checkOperation(op.getHttpMethod(), op.getJavaMethod(), op.isRead());</span>
+<span class="source-line-no">219</span><span id="line-219">   }</span>
+<span class="source-line-no">220</span><span id="line-220"></span>
+<span class="source-line-no">221</span><span id="line-221">   /**</span>
+<span class="source-line-no">222</span><span id="line-222">    * Fails when {@code javaMethod} is declared {@link Mutating @Mutating} and {@code httpMethod} is safe.</span>
+<span class="source-line-no">223</span><span id="line-223">    *</span>
+<span class="source-line-no">224</span><span id="line-224">    * &lt;p&gt;</span>
+<span class="source-line-no">225</span><span id="line-225">    * The per-operation half of {@link #check(List)}, taking the two facts it compares rather than a built</span>
+<span class="source-line-no">226</span><span id="line-226">    * {@link RestOpContext}, so the rule can be exercised directly.</span>
+<span class="source-line-no">227</span><span id="line-227">    *</span>
+<span class="source-line-no">228</span><span id="line-228">    * @param httpMethod The resolved HTTP method, as dispatch sees it.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is not safe.</span>
+<span class="source-line-no">229</span><span id="line-229">    *    {@code "*"} matches every method and is therefore treated as including a safe one.</span>
+<span class="source-line-no">230</span><span id="line-230">    * @param javaMethod The Java method implementing the operation.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">231</span><span id="line-231">    * @throws InternalServerError If {@code javaMethod} is declared mutating and {@code httpMethod} is safe.</span>
+<span class="source-line-no">232</span><span id="line-232">    */</span>
+<span class="source-line-no">233</span><span id="line-233">   public static void checkOperation(String httpMethod, Method javaMethod) {</span>
+<span class="source-line-no">234</span><span id="line-234">      checkOperation(httpMethod, javaMethod, false);</span>
+<span class="source-line-no">235</span><span id="line-235">   }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">   /**</span>
+<span class="source-line-no">238</span><span id="line-238">    * Fails when {@code javaMethod} is declared {@link Mutating @Mutating} and {@code httpMethod} is safe, or when the</span>
+<span class="source-line-no">239</span><span id="line-239">    * operation is declared {@link RestOp#read() read=true} and {@code httpMethod} cannot be a read.</span>
+<span class="source-line-no">240</span><span id="line-240">    *</span>
+<span class="source-line-no">241</span><span id="line-241">    * &lt;p&gt;</span>
+<span class="source-line-no">242</span><span id="line-242">    * A read declaration is refused on the methods defined as unsafe ({@code POST}, {@code PUT}, {@code PATCH},</span>
+<span class="source-line-no">243</span><span id="line-243">    * {@code DELETE}, {@code CONNECT}), on {@code "*"} (which answers {@code DELETE} too), on {@code "RRPC"} (which</span>
+<span class="source-line-no">244</span><span id="line-244">    * dispatches arbitrary interface methods), and together with {@link Mutating @Mutating}.  It is accepted on a</span>
+<span class="source-line-no">245</span><span id="line-245">    * custom method, and is redundant on a safe one.</span>
+<span class="source-line-no">246</span><span id="line-246">    *</span>
+<span class="source-line-no">247</span><span id="line-247">    * @param httpMethod The resolved HTTP method, as dispatch sees it.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is not safe.</span>
+<span class="source-line-no">248</span><span id="line-248">    *    {@code "*"} matches every method and is therefore treated as including a safe one.</span>
+<span class="source-line-no">249</span><span id="line-249">    * @param javaMethod The Java method implementing the operation.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">250</span><span id="line-250">    * @param read Whether the operation is declared {@link RestOp#read() read=true}.</span>
+<span class="source-line-no">251</span><span id="line-251">    * @throws InternalServerError If the declarations contradict each other or the method.</span>
+<span class="source-line-no">252</span><span id="line-252">    */</span>
+<span class="source-line-no">253</span><span id="line-253">   public static void checkOperation(String httpMethod, Method javaMethod, boolean read) {</span>
+<span class="source-line-no">254</span><span id="line-254">      reqnn("javaMethod", javaMethod);</span>
+<span class="source-line-no">255</span><span id="line-255"></span>
+<span class="source-line-no">256</span><span id="line-256">      // Resolved through MethodInfo rather than Method.getAnnotation, so that an operation inheriting its</span>
+<span class="source-line-no">257</span><span id="line-257">      // declaration from a superclass or interface method is seen. Method.getAnnotation does not walk overrides,</span>
+<span class="source-line-no">258</span><span id="line-258">      // which would let an inherited @Mutating go unchecked; MethodInfo walks matching methods child-to-parent,</span>
+<span class="source-line-no">259</span><span id="line-259">      // the same way the framework resolves every other method annotation.</span>
+<span class="source-line-no">260</span><span id="line-260">      var mutating = MethodInfo.of(javaMethod.getDeclaringClass(), javaMethod).getAnnotations(Mutating.class)</span>
+<span class="source-line-no">261</span><span id="line-261">         .findFirst().map(AnnotationInfo::inner).orElse(null);</span>
+<span class="source-line-no">262</span><span id="line-262">      if (read)</span>
+<span class="source-line-no">263</span><span id="line-263">         checkRead(httpMethod, javaMethod, nn(mutating));</span>
+<span class="source-line-no">264</span><span id="line-264">      if (mutating == null)</span>
+<span class="source-line-no">265</span><span id="line-265">         return;</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">      // A wildcard operation answers GET along with everything else, so it is bound to a safe method too.</span>
+<span class="source-line-no">268</span><span id="line-268">      var wildcard = eq(httpMethod, "*");</span>
+<span class="source-line-no">269</span><span id="line-269">      if (! wildcard &amp;&amp; ! isSafe(httpMethod))</span>
+<span class="source-line-no">270</span><span id="line-270">         return;</span>
+<span class="source-line-no">271</span><span id="line-271"></span>
+<span class="source-line-no">272</span><span id="line-272">      var what = mutating.value().isBlank() ? "" : " It changes: " + mutating.value() + ".";</span>
+<span class="source-line-no">273</span><span id="line-273">      throw new InternalServerError(</span>
+<span class="source-line-no">274</span><span id="line-274">         "Operation '" + javaMethod.getDeclaringClass().getSimpleName() + "." + javaMethod.getName()</span>
+<span class="source-line-no">275</span><span id="line-275">         + "' is annotated @Mutating but is bound to "</span>
+<span class="source-line-no">276</span><span id="line-276">         + (wildcard ? "every method, including safe ones" : "'" + httpMethod + "', which is a safe method")</span>
+<span class="source-line-no">277</span><span id="line-277">         + "." + what</span>
+<span class="source-line-no">278</span><span id="line-278">         + " A safe method promises not to change state, and CSRF and origin checks are applied only to methods"</span>
+<span class="source-line-no">279</span><span id="line-279">         + " that are not safe, so this operation would be reachable without them."</span>
+<span class="source-line-no">280</span><span id="line-280">         + " Bind it to POST/PUT/PATCH/DELETE, or remove @Mutating if it does not actually change state."</span>
+<span class="source-line-no">281</span><span id="line-281">         + " Note that @RestOp with no method= infers the method from the Java method name and defaults to GET.");</span>
+<span class="source-line-no">282</span><span id="line-282">   }</span>
+<span class="source-line-no">283</span><span id="line-283"></span>
+<span class="source-line-no">284</span><span id="line-284">   /** Fails when a read declaration contradicts the operation's method or a {@link Mutating @Mutating} declaration. */</span>
+<span class="source-line-no">285</span><span id="line-285">   private static void checkRead(String httpMethod, Method javaMethod, boolean mutating) {</span>
+<span class="source-line-no">286</span><span id="line-286">      // Normalized as the operation table does, so a direct caller passing "rrpc" or "METHOD" gets the same verdict.</span>
+<span class="source-line-no">287</span><span id="line-287">      var m = httpMethod == null ? null : ucr(httpMethod);</span>
+<span class="source-line-no">288</span><span id="line-288">      if (eq(m, "METHOD"))</span>
+<span class="source-line-no">289</span><span id="line-289">         m = "*";</span>
+<span class="source-line-no">290</span><span id="line-290">      String why;</span>
+<span class="source-line-no">291</span><span id="line-291">      if (mutating)</span>
+<span class="source-line-no">292</span><span id="line-292">         why = "is also annotated @Mutating, which declares the opposite";</span>
+<span class="source-line-no">293</span><span id="line-293">      else if (eq(m, "*"))</span>
+<span class="source-line-no">294</span><span id="line-294">         why = "is bound to every method, including unsafe ones such as DELETE";</span>
+<span class="source-line-no">295</span><span id="line-295">      else if (eq(m, "RRPC"))</span>
+<span class="source-line-no">296</span><span id="line-296">         why = "is a remote-proxy (RRPC) operation, which dispatches arbitrary interface methods";</span>
+<span class="source-line-no">297</span><span id="line-297">      else if (nn(m) &amp;&amp; UNSAFE_METHODS.contains(m))</span>
+<span class="source-line-no">298</span><span id="line-298">         why = "is bound to '" + m + "', which is defined as unsafe";</span>
+<span class="source-line-no">299</span><span id="line-299">      else</span>
+<span class="source-line-no">300</span><span id="line-300">         return;</span>
+<span class="source-line-no">301</span><span id="line-301">      throw new InternalServerError(</span>
+<span class="source-line-no">302</span><span id="line-302">         "Operation '" + javaMethod.getDeclaringClass().getSimpleName() + "." + javaMethod.getName()</span>
+<span class="source-line-no">303</span><span id="line-303">         + "' is declared @RestOp(read=true) but " + why + "."</span>
+<span class="source-line-no">304</span><span id="line-304">         + " A read can be reached by overriding a GET, so declaring a write a read would let a plain link change state."</span>
+<span class="source-line-no">305</span><span id="line-305">         + " Remove read=true, or bind the operation to a custom method that does not change state."</span>
+<span class="source-line-no">306</span><span id="line-306">         + " Note that @RestOp with no method= infers the method from the Java method name.");</span>
+<span class="source-line-no">307</span><span id="line-307">   }</span>
+<span class="source-line-no">308</span><span id="line-308">}</span>
 
 
 

@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/inject/Configuration.html" title="annotation interface in org.apache.juneau.commons.inject">@Configuration</a>
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-63">TomcatConfiguration</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-61">TomcatConfiguration</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><c>@Configuration</c> class that wires embedded Tomcat into a <a href="../Microservice.html" title="class in org.apache.juneau.microservice"><code>Microservice</code></a> bootstrap.
 
@@ -118,10 +118,6 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauMicroserviceTomcat">juneau-microservice-tomcat</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -195,7 +191,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>TomcatConfiguration</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-71">TomcatConfiguration</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-69">TomcatConfiguration</a></span>()</div>
 <div class="block">Constructor.</div>
 </section>
 </li>
@@ -211,7 +207,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="tomcatServerFactory()">
 <h3>tomcatServerFactory</h3>
 <div class="member-signature"><span class="annotations"><a href="../../commons/inject/ConditionalOnMissingBean.html" title="annotation interface in org.apache.juneau.commons.inject">@ConditionalOnMissingBean</a>(<a href="TomcatServerFactory.html" title="interface in org.apache.juneau.microservice.tomcat">TomcatServerFactory.class</a>)
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TomcatServerFactory.html" title="interface in org.apache.juneau.microservice.tomcat">TomcatServerFactory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-79">tomcatServerFactory</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TomcatServerFactory.html" title="interface in org.apache.juneau.microservice.tomcat">TomcatServerFactory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-77">tomcatServerFactory</a></span>()</div>
 <div class="block">Contributes the default Tomcat server factory used to build the
  <code>Tomcat</code> instance.</div>
 <dl class="notes">
@@ -224,7 +220,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="tomcatSettings()">
 <h3>tomcatSettings</h3>
 <div class="member-signature"><span class="annotations"><a href="../../commons/inject/ConditionalOnMissingBean.html" title="annotation interface in org.apache.juneau.commons.inject">@ConditionalOnMissingBean</a>(<a href="TomcatSettings.html" title="class in org.apache.juneau.microservice.tomcat">TomcatSettings.class</a>)
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TomcatSettings.html" title="class in org.apache.juneau.microservice.tomcat">TomcatSettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-91">tomcatSettings</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TomcatSettings.html" title="class in org.apache.juneau.microservice.tomcat">TomcatSettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-89">tomcatSettings</a></span>()</div>
 <div class="block">Contributes an empty default <a href="TomcatSettings.html" title="class in org.apache.juneau.microservice.tomcat"><code>TomcatSettings</code></a> so <a href="TomcatServerComponent.html" title="class in org.apache.juneau.microservice.tomcat"><code>TomcatServerComponent</code></a> always finds one in the
  store.  Users who need programmatic overrides supply their own <c>@Bean TomcatSettings</c>.</div>
 <dl class="notes">
@@ -236,7 +232,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tomcatServerComponent()">
 <h3>tomcatServerComponent</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TomcatServerComponent.html" title="class in org.apache.juneau.microservice.tomcat">TomcatServerComponent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-102">tomcatServerComponent</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TomcatServerComponent.html" title="class in org.apache.juneau.microservice.tomcat">TomcatServerComponent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-100">tomcatServerComponent</a></span>()</div>
 <div class="block">Contributes the <a href="TomcatServerComponent.html" title="class in org.apache.juneau.microservice.tomcat"><code>TomcatServerComponent</code></a> bean under its own type for direct lookup by external callers.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -247,7 +243,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tomcatServerListener()">
 <h3>tomcatServerListener</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../MicroserviceListener.html" title="interface in org.apache.juneau.microservice">MicroserviceListener</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-114">tomcatServerListener</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../MicroserviceListener.html" title="interface in org.apache.juneau.microservice">MicroserviceListener</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatConfiguration.html#line-112">tomcatServerListener</a></span>()</div>
 <div class="block">Contributes the same <a href="TomcatServerComponent.html" title="class in org.apache.juneau.microservice.tomcat"><code>TomcatServerComponent</code></a> instance under <a href="../MicroserviceListener.html" title="interface in org.apache.juneau.microservice"><code>MicroserviceListener</code></a> (named
  <c>tomcatServerListener</c>) so it participates in the <a href="../Microservice.html#start()"><code>Microservice.start()</code></a> / <a href="../Microservice.html#stop()"><code>Microservice.stop()</code></a>
  fan-out without clobbering any user-supplied unnamed <code>MicroserviceListener</code>.</div>

@@ -58,28 +58,29 @@
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  			Map.of(<span class="jxr_string">"name"</span>, <span class="jxr_string">"click-dev"</span>, <span class="jxr_string">"waitUntil"</span>, <span class="jxr_string">"networkidle"</span>, <span class="jxr_string">"path"</span>, <span class="jxr_string">"/console/store"</span>,
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  				<span class="jxr_string">"actions"</span>, List.of(
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  					Map.of(<span class="jxr_string">"click"</span>, <span class="jxr_string">"[data-juneau-nav-id=\&quot;dev\&quot;]"</span>),
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, <span class="jxr_string">"location.pathname.startsWith('/console/dev/')"</span>)),
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  				<span class="jxr_string">"queries"</span>, Map.of(<span class="jxr_string">"current"</span>, CURRENT, <span class="jxr_string">"path"</span>, <span class="jxr_string">"location.pathname"</span>))));
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	}
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	@Test <strong class="jxr_keyword">void</strong> a01_depth3PathIsCurrentAtEachLevel() {
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"flavor-html"</span>);
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		assertList(query(c, <span class="jxr_string">"current"</span>), <span class="jxr_string">"dev"</span>, <span class="jxr_string">"flavors"</span>, <span class="jxr_string">"html"</span>);
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		assertString(<span class="jxr_string">"2"</span>, String.valueOf(query(c, <span class="jxr_string">"rows"</span>)));
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	}
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	@Test <strong class="jxr_keyword">void</strong> a02_leafSectionHasNoChildRow() {
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"about"</span>);
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		assertList(query(c, <span class="jxr_string">"current"</span>), <span class="jxr_string">"about"</span>);
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertString(<span class="jxr_string">"0"</span>, String.valueOf(query(c, <span class="jxr_string">"rows"</span>)));
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	}
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	@Test <strong class="jxr_keyword">void</strong> a03_clickingASectionNavigates() {
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"click-dev"</span>);
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		assertString(<span class="jxr_string">"/console/dev/cards"</span>, query(c, <span class="jxr_string">"path"</span>));
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		assertList(query(c, <span class="jxr_string">"current"</span>), <span class="jxr_string">"dev"</span>, <span class="jxr_string">"cards"</span>);
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	}
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  }
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, <span class="jxr_string">"location.pathname.startsWith('/console/dev/')"</span>),
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, <span class="jxr_string">"document.querySelectorAll('[data-juneau-nav-id][aria-current=\&quot;page\&quot;]').length &gt;= 2"</span>)),
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  				<span class="jxr_string">"queries"</span>, Map.of(<span class="jxr_string">"current"</span>, CURRENT, <span class="jxr_string">"path"</span>, <span class="jxr_string">"location.pathname"</span>))));
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  	}
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  	@Test <strong class="jxr_keyword">void</strong> a01_depth3PathIsCurrentAtEachLevel() {
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"flavor-html"</span>);
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		assertList(query(c, <span class="jxr_string">"current"</span>), <span class="jxr_string">"dev"</span>, <span class="jxr_string">"flavors"</span>, <span class="jxr_string">"html"</span>);
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		assertString(<span class="jxr_string">"2"</span>, String.valueOf(query(c, <span class="jxr_string">"rows"</span>)));
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	}
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  	@Test <strong class="jxr_keyword">void</strong> a02_leafSectionHasNoChildRow() {
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"about"</span>);
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertList(query(c, <span class="jxr_string">"current"</span>), <span class="jxr_string">"about"</span>);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		assertString(<span class="jxr_string">"0"</span>, String.valueOf(query(c, <span class="jxr_string">"rows"</span>)));
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	}
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  	@Test <strong class="jxr_keyword">void</strong> a03_clickingASectionNavigates() {
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"click-dev"</span>);
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		assertString(<span class="jxr_string">"/console/dev/cards"</span>, query(c, <span class="jxr_string">"path"</span>));
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		assertList(query(c, <span class="jxr_string">"current"</span>), <span class="jxr_string">"dev"</span>, <span class="jxr_string">"cards"</span>);
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	}
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/inject/Configuration.html" title="annotation interface in org.apache.juneau.commons.inject">@Configuration</a>
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-63">JettyConfiguration</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-61">JettyConfiguration</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><c>@Configuration</c> class that wires Jetty into a <a href="../Microservice.html" title="class in org.apache.juneau.microservice"><code>Microservice</code></a> bootstrap.
 
@@ -118,10 +118,6 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauMicroserviceJetty">juneau-microservice-jetty</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -193,7 +189,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>JettyConfiguration</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-64">JettyConfiguration</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-62">JettyConfiguration</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -208,7 +204,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="jettyServerFactory()">
 <h3>jettyServerFactory</h3>
 <div class="member-signature"><span class="annotations"><a href="../../commons/inject/ConditionalOnMissingBean.html" title="annotation interface in org.apache.juneau.commons.inject">@ConditionalOnMissingBean</a>(<a href="JettyServerFactory.html" title="interface in org.apache.juneau.microservice.jetty">JettyServerFactory.class</a>)
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JettyServerFactory.html" title="interface in org.apache.juneau.microservice.jetty">JettyServerFactory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-74">jettyServerFactory</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JettyServerFactory.html" title="interface in org.apache.juneau.microservice.jetty">JettyServerFactory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-72">jettyServerFactory</a></span>()</div>
 <div class="block">Contributes the default Jetty server factory used to build the <code>Server</code>
  from a <c>jetty.xml</c> file.</div>
 <dl class="notes">
@@ -221,7 +217,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="jettySettings()">
 <h3>jettySettings</h3>
 <div class="member-signature"><span class="annotations"><a href="../../commons/inject/ConditionalOnMissingBean.html" title="annotation interface in org.apache.juneau.commons.inject">@ConditionalOnMissingBean</a>(<a href="JettySettings.html" title="class in org.apache.juneau.microservice.jetty">JettySettings.class</a>)
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JettySettings.html" title="class in org.apache.juneau.microservice.jetty">JettySettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-86">jettySettings</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JettySettings.html" title="class in org.apache.juneau.microservice.jetty">JettySettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-84">jettySettings</a></span>()</div>
 <div class="block">Contributes an empty default <a href="JettySettings.html" title="class in org.apache.juneau.microservice.jetty"><code>JettySettings</code></a> so <a href="JettyServerComponent.html" title="class in org.apache.juneau.microservice.jetty"><code>JettyServerComponent</code></a> always finds one in the
  store.  Users who need programmatic overrides supply their own <c>@Bean JettySettings</c>.</div>
 <dl class="notes">
@@ -233,7 +229,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="jettyServerComponent()">
 <h3>jettyServerComponent</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JettyServerComponent.html" title="class in org.apache.juneau.microservice.jetty">JettyServerComponent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-97">jettyServerComponent</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JettyServerComponent.html" title="class in org.apache.juneau.microservice.jetty">JettyServerComponent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-95">jettyServerComponent</a></span>()</div>
 <div class="block">Contributes the <a href="JettyServerComponent.html" title="class in org.apache.juneau.microservice.jetty"><code>JettyServerComponent</code></a> bean under its own type for direct lookup by external callers.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -244,7 +240,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="jettyServerListener()">
 <h3>jettyServerListener</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../MicroserviceListener.html" title="interface in org.apache.juneau.microservice">MicroserviceListener</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-109">jettyServerListener</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../MicroserviceListener.html" title="interface in org.apache.juneau.microservice">MicroserviceListener</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/jetty/JettyConfiguration.html#line-107">jettyServerListener</a></span>()</div>
 <div class="block">Contributes the same <a href="JettyServerComponent.html" title="class in org.apache.juneau.microservice.jetty"><code>JettyServerComponent</code></a> instance under <a href="../MicroserviceListener.html" title="interface in org.apache.juneau.microservice"><code>MicroserviceListener</code></a> (named
  <c>jettyServerListener</c>) so it participates in the <a href="../Microservice.html#start()"><code>Microservice.start()</code></a> / <a href="../Microservice.html#stop()"><code>Microservice.stop()</code></a>
  fan-out without clobbering any user-supplied unnamed <code>MicroserviceListener</code>.</div>

@@ -199,7 +199,63 @@
 <a class="jxr_linenumber" name="L191" href="#L191">191</a> 		assertEquals(<span class="jxr_string">"E-77: dashboard 'd': status lists topic 'data:orders' twice"</span>,
 <a class="jxr_linenumber" name="L192" href="#L192">192</a> 			e77(() -&gt; DashboardSpec.create(<span class="jxr_string">"d"</span>).status(Topics.data(<span class="jxr_string">"orders"</span>), Topics.data(<span class="jxr_string">"orders"</span>)).toJson()));
 <a class="jxr_linenumber" name="L193" href="#L193">193</a> 	}
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> }
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 	<em class="jxr_comment">// editable layout</em>
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	@Test <strong class="jxr_keyword">void</strong> e01_notEditableByDefault() {
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 		<strong class="jxr_keyword">var</strong> json = full().toJson(page(<span class="jxr_string">"notes"</span>));
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 		assertFalse(json.containsKey(<span class="jxr_string">"editable"</span>));
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		assertFalse(json.containsKey(<span class="jxr_string">"layoutVersion"</span>));
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> p : (List&lt;?&gt;)json.get(<span class="jxr_string">"panels"</span>))
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 			assertFalse(((Map&lt;?,?&gt;)p).containsKey(<span class="jxr_string">"required"</span>));
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	}
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 	@Test <strong class="jxr_keyword">void</strong> e02_editableEmitsFlagAndDefaultVersion() {
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 		<strong class="jxr_keyword">var</strong> json = full().editableLayout().toJson(page(<span class="jxr_string">"notes"</span>));
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 		assertEquals(Boolean.TRUE, json.get(<span class="jxr_string">"editable"</span>));
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 		assertEquals(1, json.get(<span class="jxr_string">"layoutVersion"</span>));
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 	}
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 	@Test <strong class="jxr_keyword">void</strong> e03_editableVersionIsEmitted() {
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 		assertEquals(4, full().editableLayout(4).toJson(page(<span class="jxr_string">"notes"</span>)).get(<span class="jxr_string">"layoutVersion"</span>));
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 	}
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 	@Test <strong class="jxr_keyword">void</strong> e04_requiredPanelIsEmitted() {
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		<strong class="jxr_keyword">var</strong> json = DashboardSpec.create(<span class="jxr_string">"d"</span>).editableLayout().panel(byReason(), 1, <strong class="jxr_keyword">true</strong>).panel(daily()).toJson();
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		<strong class="jxr_keyword">var</strong> panels = (List&lt;?&gt;)json.get(<span class="jxr_string">"panels"</span>);
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 		assertEquals(Boolean.TRUE, ((Map&lt;?,?&gt;)panels.get(0)).get(<span class="jxr_string">"required"</span>));
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> 		assertFalse(((Map&lt;?,?&gt;)panels.get(1)).containsKey(<span class="jxr_string">"required"</span>));
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> 	}
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> 
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 	@Test <strong class="jxr_keyword">void</strong> e05_requiredByIdAndByChart() {
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 		<strong class="jxr_keyword">var</strong> json = DashboardSpec.create(<span class="jxr_string">"d"</span>).editableLayout()
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> 			.panel(<span class="jxr_string">"notes"</span>, 1, <strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> 			.panel(ChartDef.bar(<span class="jxr_string">"x"</span>).title(<span class="jxr_string">"X"</span>).data(ROWS).x(<span class="jxr_string">"d"</span>).series(<span class="jxr_string">"v"</span>, <span class="jxr_string">"V"</span>), 1, <strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 			.toJson(page(<span class="jxr_string">"notes"</span>));
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> 		<strong class="jxr_keyword">var</strong> panels = (List&lt;?&gt;)json.get(<span class="jxr_string">"panels"</span>);
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> 		assertEquals(Boolean.TRUE, ((Map&lt;?,?&gt;)panels.get(0)).get(<span class="jxr_string">"required"</span>));
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> 		assertEquals(Boolean.TRUE, ((Map&lt;?,?&gt;)panels.get(1)).get(<span class="jxr_string">"required"</span>));
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 	}
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 	@Test <strong class="jxr_keyword">void</strong> e06_requiredWithoutEditableIsE77() {
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 		assertEquals(<span class="jxr_string">"E-77: dashboard 'd': panel 'by-reason' is required but the dashboard has no editableLayout()"</span>,
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 			e77(() -&gt; DashboardSpec.create(<span class="jxr_string">"d"</span>).panel(byReason(), 1, <strong class="jxr_keyword">true</strong>).toJson()));
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 	}
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 	@Test <strong class="jxr_keyword">void</strong> e07_layoutVersionBelowOneIsE77() {
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		assertEquals(<span class="jxr_string">"E-77: dashboard 'd': layout version 0 must be at least 1"</span>,
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 			e77(() -&gt; DashboardSpec.create(<span class="jxr_string">"d"</span>).editableLayout(0).toJson()));
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 	}
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 	@Test <strong class="jxr_keyword">void</strong> e08_duplicateSectionIdsStillRejected() {
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 		<em class="jxr_comment">// The "two sections share a stable id" rule is already covered by the section id checks.</em>
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 		assertEquals(<span class="jxr_string">"E-77: dashboard 'd': section id 'r' is used twice"</span>,
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 			e77(() -&gt; DashboardSpec.create(<span class="jxr_string">"d"</span>).editableLayout().rail(Rail.left().sections(
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 				SearchSection.create().publishes(Topics.filter(<span class="jxr_string">"r"</span>)), SearchSection.create().publishes(Topics.filter(<span class="jxr_string">"r"</span>)))).toJson()));
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 	}
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

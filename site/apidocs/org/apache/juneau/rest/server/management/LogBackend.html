@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="JulLogBackend.html" title="class in org.apache.juneau.rest.server.management">JulLogBackend</a></code>, <code><a href="logging/Log4j2LogBackend.html" title="class in org.apache.juneau.rest.server.management.logging">Log4j2LogBackend</a></code>, <code><a href="logging/LogbackLogBackend.html" title="class in org.apache.juneau.rest.server.management.logging">LogbackLogBackend</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-58">LogBackend</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-56">LogBackend</a></span></div>
 <div class="block">SPI behind the <code>/loggers</code> management endpoint: reads and sets logger levels for one concrete logging
  backend at runtime.
 
@@ -113,10 +113,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="LoggersSettings.html" title="class in org.apache.juneau.rest.server.management"><code>LoggersSettings</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface">Management Surface (Actuator-style endpoints)</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -164,7 +160,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getLevels()">
 <h3>getLevels</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-66">getLevels</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-64">getLevels</a></span>()</div>
 <div class="block">Returns a snapshot of all known loggers and their configured levels.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -176,7 +172,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getLevel(java.lang.String)">
 <h3>getLevel</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-75">getLevel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-73">getLevel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the configured level of a single logger.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -190,7 +186,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setLevel(java.lang.String,java.lang.String)">
 <h3>setLevel</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-85">setLevel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LogBackend.html#line-83">setLevel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;level)</span></div>
 <div class="block">Sets (or clears) the level of a single logger at runtime (process-lifetime-only).</div>
 <dl class="notes">

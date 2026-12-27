@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a></code>, <code><a href="../../beanquery/sql/SqlBeanQueryContext.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQueryContext</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-59">BeanQueryContext</a>&lt;T&gt;</span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-58">BeanQueryContext</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The reusable, immutable, server-side half of a BeanQuery engine: which columns may be searched, sorted and viewed,
  which operators apply, and the limits every session enforces.
@@ -118,10 +118,6 @@ loadScripts(document, 'script');</script>
       Page&lt;Person&gt; <jv>page</jv> = <jv>session</jv>.find(<jv>query</jv>);
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.commons.beanquery.BeanQueryContext.Builder)">
 <h3>BeanQueryContext</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-315">BeanQueryContext</a></span><wbr><span class="parameters">(<a href="BeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext.Builder</a>&lt;<a href="BeanQueryContext.html" title="type parameter in BeanQueryContext">T</a>,<wbr>?&gt;&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-314">BeanQueryContext</a></span><wbr><span class="parameters">(<a href="BeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext.Builder</a>&lt;<a href="BeanQueryContext.html" title="type parameter in BeanQueryContext">T</a>,<wbr>?&gt;&nbsp;builder)</span></div>
 <div class="block">Constructor.  Takes a private copy of the builder's settings and validates it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -262,7 +258,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="columns()">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-325">columns</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-324">columns</a></span>()</div>
 <div class="block">Returns the declared columns, in order: the allow-list for search, sort and view, and the default view.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -273,7 +269,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operatorSet()">
 <h3>operatorSet</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-334">operatorSet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-333">operatorSet</a></span>()</div>
 <div class="block">Returns the default operator set a client may use.  <code>$regex</code> is absent if regex is disallowed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -284,7 +280,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operatorSet(java.lang.String)">
 <h3>operatorSet</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-344">operatorSet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-343">operatorSet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
 <div class="block">Returns the operator set a client may use on one column.  <code>$regex</code> is absent if regex is disallowed.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -297,7 +293,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getColumnType(java.lang.String)">
 <h3>getColumnType</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-361">getColumnType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-360">getColumnType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the type stored for a declared column: the type given to <a href="BeanQueryContext.Builder.html#column(java.lang.String,org.apache.juneau.commons.beanquery.SearchType)"><code>column</code></a>, or the type inferred for it (for example, <a href="InMemoryBeanQueryContext.html#create(java.lang.Class)"><code>InMemoryBeanQueryContext.create(Class)</code></a> infers one per bean getter).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -312,7 +308,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getMaxSearchClauses()">
 <h3>getMaxSearchClauses</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-372">getMaxSearchClauses</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-371">getMaxSearchClauses</a></span>()</div>
 <div class="block">Returns the largest number of search clauses a query may use.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -323,7 +319,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getMaxSortKeys()">
 <h3>getMaxSortKeys</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-381">getMaxSortKeys</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-380">getMaxSortKeys</a></span>()</div>
 <div class="block">Returns the largest number of sort keys a query may use.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -334,7 +330,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolve(org.apache.juneau.commons.beanquery.BeanQuery)">
 <h3>resolve</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-392">resolve</a></span><wbr><span class="parameters">(<a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a>&nbsp;query)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-391">resolve</a></span><wbr><span class="parameters">(<a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a>&nbsp;query)</span></div>
 <div class="block">Validates a query against this context's rules without running it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -349,7 +345,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="checkOrigin(org.apache.juneau.commons.beanquery.ResolvedQuery)">
 <h3>checkOrigin</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-406">checkOrigin</a></span><wbr><span class="parameters">(<a href="ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a>&nbsp;query)</span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-405">checkOrigin</a></span><wbr><span class="parameters">(<a href="ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a>&nbsp;query)</span></div>
 <div class="block">Confirms that <code>query</code> was produced by resolving against this context (directly, or through a session
  built from it) before an engine uses it.  An engine's rendering/execution code that accepts a caller-supplied
  <a href="ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>ResolvedQuery</code></a> &mdash; rather than one it just resolved itself &mdash; calls this first, so a query
@@ -366,7 +362,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="BeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext.Builder</a>&lt;<a href="BeanQueryContext.html" title="type parameter in BeanQueryContext">T</a>,<wbr>?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-415">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="BeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext.Builder</a>&lt;<a href="BeanQueryContext.html" title="type parameter in BeanQueryContext">T</a>,<wbr>?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-414">copy</a></span>()</div>
 <div class="block">Returns a builder initialized from this context.  Building it leaves this context unchanged.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -377,7 +373,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="BeanQuerySession.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession.Builder</a>&lt;<a href="BeanQueryContext.html" title="type parameter in BeanQueryContext">T</a>,<wbr>?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-422">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="BeanQuerySession.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession.Builder</a>&lt;<a href="BeanQueryContext.html" title="type parameter in BeanQueryContext">T</a>,<wbr>?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQueryContext.html#line-421">createSession</a></span>()</div>
 <div class="block">Returns a builder for a session over this context.</div>
 <dl class="notes">
 <dt>Returns:</dt>

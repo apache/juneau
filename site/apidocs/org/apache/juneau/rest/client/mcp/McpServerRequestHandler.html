@@ -80,14 +80,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpServerRequestHandler.html#line-29">McpServerRequestHandler</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpServerRequestHandler.html#line-27">McpServerRequestHandler</a></span></div>
 <div class="block">Callback invoked by <a href="McpDuplexDispatcher.html" title="class in org.apache.juneau.rest.client.mcp"><code>McpDuplexDispatcher</code></a> to handle a single server-initiated JSON-RPC request
  delivered over an MCP client's duplex event-stream channel (for example <code>sampling/createMessage</code>;
  illustrative only, as sampling is deprecated per SEP-2577).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -125,7 +121,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="handle(org.apache.juneau.bean.jsonrpc.JsonRpcRequest,org.apache.juneau.commons.inject.BeanStore)">
 <h3>handle</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpServerRequestHandler.html#line-47">handle</a></span><wbr><span class="parameters">(<a href="../../../bean/jsonrpc/JsonRpcRequest.html" title="class in org.apache.juneau.bean.jsonrpc">JsonRpcRequest</a>&nbsp;request,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpServerRequestHandler.html#line-45">handle</a></span><wbr><span class="parameters">(<a href="../../../bean/jsonrpc/JsonRpcRequest.html" title="class in org.apache.juneau.bean.jsonrpc">JsonRpcRequest</a>&nbsp;request,
  <a href="../../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;ctx)</span>
        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
 <div class="block">Handles a single server-initiated request.</div>

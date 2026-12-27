@@ -194,144 +194,182 @@
 <a class="jxr_linenumber" name="L186" href="#L186">186</a> 			assertBean(row, <span class="jxr_string">"status"</span>, <span class="jxr_string">"PLACED"</span>);
 <a class="jxr_linenumber" name="L187" href="#L187">187</a> 	}
 <a class="jxr_linenumber" name="L188" href="#L188">188</a> 
-<a class="jxr_linenumber" name="L189" href="#L189">189</a> 	@Test <strong class="jxr_keyword">void</strong> a02_badExpressionIsAnErrorEnvelope() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L190" href="#L190">190</a> 		<strong class="jxr_keyword">var</strong> body = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:5,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;status\&quot;,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;$nope(\&quot;}}]}"</span>;
-<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		client().post(<span class="jxr_string">"/console/orders/query"</span>, body).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"error"</span>);
-<a class="jxr_linenumber" name="L192" href="#L192">192</a> 	}
-<a class="jxr_linenumber" name="L193" href="#L193">193</a> 
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 	@Test <strong class="jxr_keyword">void</strong> b01_approveThenDeliver() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L195" href="#L195">195</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L196" href="#L196">196</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L197" href="#L197">197</a> 		c.post(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">""</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"APPROVED"</span>);
-<a class="jxr_linenumber" name="L198" href="#L198">198</a> 		c.post(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/deliver"</span>, <span class="jxr_string">""</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"DELIVERED"</span>);
-<a class="jxr_linenumber" name="L199" href="#L199">199</a> 		c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertContent().isContains(<span class="jxr_string">"DELIVERED"</span>);
-<a class="jxr_linenumber" name="L200" href="#L200">200</a> 	}
-<a class="jxr_linenumber" name="L201" href="#L201">201</a> 
-<a class="jxr_linenumber" name="L202" href="#L202">202</a> 	@Test <strong class="jxr_keyword">void</strong> b02_illegalTransition409() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L203" href="#L203">203</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"DELIVERED"</span>);
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		c.post(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">""</span>).run()
-<a class="jxr_linenumber" name="L206" href="#L206">206</a> 			.assertStatus(409).assertContent().isContains(<span class="jxr_string">"Order '"</span> + id + <span class="jxr_string">"' is 'DELIVERED'; cannot 'approve'"</span>);
-<a class="jxr_linenumber" name="L207" href="#L207">207</a> 	}
-<a class="jxr_linenumber" name="L208" href="#L208">208</a> 
-<a class="jxr_linenumber" name="L209" href="#L209">209</a> 	@Test <strong class="jxr_keyword">void</strong> b03_unknown404() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 		client().post(<span class="jxr_string">"/console/orders/99999/approve"</span>, <span class="jxr_string">""</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown order '99999'"</span>);
-<a class="jxr_linenumber" name="L211" href="#L211">211</a> 	}
-<a class="jxr_linenumber" name="L212" href="#L212">212</a> 
-<a class="jxr_linenumber" name="L213" href="#L213">213</a> 	@Test <strong class="jxr_keyword">void</strong> b04_deleteIsShared() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L214" href="#L214">214</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L215" href="#L215">215</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L216" href="#L216">216</a> 		c.delete(<span class="jxr_string">"/console/orders/"</span> + id).run().assertStatus(200);
-<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertStatus(404);
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 	@Test <strong class="jxr_keyword">void</strong> a01c_theTotalFooterIsAskedForAndAnswered() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 		<strong class="jxr_keyword">var</strong> body = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:5,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;id\&quot;},{\&quot;data\&quot;:\&quot;total\&quot;}],\&quot;juneau\&quot;:{\&quot;aggregates\&quot;:[{\&quot;column\&quot;:\&quot;total\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]}}"</span>;
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> JsonMap(client().post(<span class="jxr_string">"/console/orders/query"</span>, body).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 		assertNotEmpty(r.getList(<span class="jxr_string">"aggregates"</span>));
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 		<strong class="jxr_keyword">var</strong> plain = <strong class="jxr_keyword">new</strong> JsonMap(client().post(<span class="jxr_string">"/console/orders/query"</span>, ALL).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		Assertions.assertFalse(plain.containsKey(<span class="jxr_string">"aggregates"</span>), <span class="jxr_string">"no aggregates unless asked for"</span>);
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 	}
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	@Test <strong class="jxr_keyword">void</strong> a01d_theStatusGroupsAreAskedForAndAnswered() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 		<strong class="jxr_keyword">var</strong> body = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:5,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;id\&quot;},{\&quot;data\&quot;:\&quot;status\&quot;}],\&quot;juneau\&quot;:{\&quot;groups\&quot;:{\&quot;by\&quot;:[\&quot;status\&quot;],\&quot;aggregates\&quot;:[{\&quot;column\&quot;:\&quot;total\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]}}}"</span>;
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 		<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> JsonMap(client().post(<span class="jxr_string">"/console/orders/query"</span>, body).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 		assertNotEmpty(r.getList(<span class="jxr_string">"groups"</span>));
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 		<strong class="jxr_keyword">var</strong> plain = <strong class="jxr_keyword">new</strong> JsonMap(client().post(<span class="jxr_string">"/console/orders/query"</span>, ALL).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		Assertions.assertFalse(plain.containsKey(<span class="jxr_string">"groups"</span>), <span class="jxr_string">"no groups unless asked for"</span>);
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 	}
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	@Test <strong class="jxr_keyword">void</strong> a01b_rowsCarryTheMoneyAndBooleanFields() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 		<strong class="jxr_keyword">var</strong> body = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:5,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;id\&quot;},{\&quot;data\&quot;:\&quot;total\&quot;},{\&quot;data\&quot;:\&quot;expedited\&quot;}]}"</span>;
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 		<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> JsonMap(client().post(<span class="jxr_string">"/console/orders/query"</span>, body).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 		assertNotEmpty(r.getList(<span class="jxr_string">"data"</span>));
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> row : r.getList(<span class="jxr_string">"data"</span>).elements(JsonMap.<strong class="jxr_keyword">class</strong>)) {
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 			Assertions.assertTrue(row.containsKey(<span class="jxr_string">"total"</span>), row.toString());
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 			Assertions.assertTrue(row.containsKey(<span class="jxr_string">"expedited"</span>), row.toString());
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 		}
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 	}
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 	@Test <strong class="jxr_keyword">void</strong> a02_badExpressionIsAnErrorEnvelope() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">var</strong> body = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:5,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;status\&quot;,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;$nope(\&quot;}}]}"</span>;
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		client().post(<span class="jxr_string">"/console/orders/query"</span>, body).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"error"</span>);
 <a class="jxr_linenumber" name="L218" href="#L218">218</a> 	}
 <a class="jxr_linenumber" name="L219" href="#L219">219</a> 
-<a class="jxr_linenumber" name="L220" href="#L220">220</a> 	@Test <strong class="jxr_keyword">void</strong> b05_cancelRecordsTheReason() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 	@Test <strong class="jxr_keyword">void</strong> b01_approveThenDeliver() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L221" href="#L221">221</a> 		<strong class="jxr_keyword">var</strong> c = client();
 <a class="jxr_linenumber" name="L222" href="#L222">222</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L223" href="#L223">223</a> 		c.request(<span class="jxr_string">"DELETE"</span>, <span class="jxr_string">"/console/orders/"</span> + id, <strong class="jxr_keyword">true</strong>).contentType(<span class="jxr_string">"application/json"</span>).content(<span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;reason\&quot;:\&quot;Out of stock\&quot;,\&quot;notify\&quot;:true}}"</span>).run().assertStatus(200);
-<a class="jxr_linenumber" name="L224" href="#L224">224</a> 		<strong class="jxr_keyword">var</strong> q = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:50,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;detail\&quot;,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;$contains(Out of stock)\&quot;}}]}"</span>;
-<a class="jxr_linenumber" name="L225" href="#L225">225</a> 		client().post(<span class="jxr_string">"/console/ops/audit/query"</span>, q).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"Out of stock"</span>);
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> 		c.post(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">""</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"APPROVED"</span>);
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 		c.post(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/deliver"</span>, <span class="jxr_string">""</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"DELIVERED"</span>);
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 		c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertContent().isContains(<span class="jxr_string">"DELIVERED"</span>);
 <a class="jxr_linenumber" name="L226" href="#L226">226</a> 	}
 <a class="jxr_linenumber" name="L227" href="#L227">227</a> 
-<a class="jxr_linenumber" name="L228" href="#L228">228</a> 	@Test <strong class="jxr_keyword">void</strong> b05b_plainApiReasonBody() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 	@Test <strong class="jxr_keyword">void</strong> b02_illegalTransition409() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L229" href="#L229">229</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L230" href="#L230">230</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L231" href="#L231">231</a> 		c.request(<span class="jxr_string">"DELETE"</span>, <span class="jxr_string">"/console/orders/"</span> + id, <strong class="jxr_keyword">true</strong>).contentType(<span class="jxr_string">"application/json"</span>).content(<span class="jxr_string">"{\&quot;reason\&quot;:\&quot;Duplicate order\&quot;}"</span>).run().assertStatus(200);
-<a class="jxr_linenumber" name="L232" href="#L232">232</a> 		<strong class="jxr_keyword">var</strong> q = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:50,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;detail\&quot;,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;$contains(Duplicate order)\&quot;}}]}"</span>;
-<a class="jxr_linenumber" name="L233" href="#L233">233</a> 		client().post(<span class="jxr_string">"/console/ops/audit/query"</span>, q).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"cancelled: Duplicate order"</span>);
-<a class="jxr_linenumber" name="L234" href="#L234">234</a> 	}
-<a class="jxr_linenumber" name="L235" href="#L235">235</a> 
-<a class="jxr_linenumber" name="L236" href="#L236">236</a> 	@Test <strong class="jxr_keyword">void</strong> b05c_malformedBody400() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L237" href="#L237">237</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L238" href="#L238">238</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L239" href="#L239">239</a> 		c.request(<span class="jxr_string">"DELETE"</span>, <span class="jxr_string">"/console/orders/"</span> + id, <strong class="jxr_keyword">true</strong>).contentType(<span class="jxr_string">"application/json"</span>).content(<span class="jxr_string">"{not json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Invalid cancel body"</span>);
-<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertStatus(200);
-<a class="jxr_linenumber" name="L241" href="#L241">241</a> 	}
-<a class="jxr_linenumber" name="L242" href="#L242">242</a> 
-<a class="jxr_linenumber" name="L243" href="#L243">243</a> 	@Test <strong class="jxr_keyword">void</strong> b06_cancelForm() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L244" href="#L244">244</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L245" href="#L245">245</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L246" href="#L246">246</a> 		c.get(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/cancel-form"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"Cancel order '"</span> + id + <span class="jxr_string">"'"</span>, <span class="jxr_string">"reason"</span>, <span class="jxr_string">"notify"</span>);
-<a class="jxr_linenumber" name="L247" href="#L247">247</a> 		c.get(<span class="jxr_string">"/console/orders/99999/cancel-form"</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown order '99999'"</span>);
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"DELIVERED"</span>);
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> 		c.post(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">""</span>).run()
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 			.assertStatus(409).assertContent().isContains(<span class="jxr_string">"Order '"</span> + id + <span class="jxr_string">"' is 'DELIVERED'; cannot 'approve'"</span>);
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 	}
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 	@Test <strong class="jxr_keyword">void</strong> b03_unknown404() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 		client().post(<span class="jxr_string">"/console/orders/99999/approve"</span>, <span class="jxr_string">""</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown order '99999'"</span>);
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 	}
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 	@Test <strong class="jxr_keyword">void</strong> b03a_petRowsNamesTheMissingThing() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 		c.get(<span class="jxr_string">"/console/orders/pet/rows"</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Missing order id"</span>);
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		c.get(<span class="jxr_string">"/console/orders/pet/rows?orderId=99999"</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown order '99999'"</span>);
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 		<strong class="jxr_keyword">var</strong> pet = newPet(c, false);
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 		<strong class="jxr_keyword">var</strong> order = <strong class="jxr_keyword">new</strong> JsonMap(c.post(<span class="jxr_string">"/petstore/orders"</span>, <span class="jxr_string">"{\&quot;petId\&quot;:"</span> + pet + <span class="jxr_string">",\&quot;status\&quot;:\&quot;PLACED\&quot;}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString()).getLong(<span class="jxr_string">"id"</span>);
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 		dropPet(c, pet);
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 		c.get(<span class="jxr_string">"/console/orders/pet/rows?orderId="</span> + order).run().assertStatus(404)
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 			.assertContent().isContains(<span class="jxr_string">"Unknown pet '"</span> + pet + <span class="jxr_string">"' for order '"</span> + order + <span class="jxr_string">"'"</span>);
 <a class="jxr_linenumber" name="L248" href="#L248">248</a> 	}
 <a class="jxr_linenumber" name="L249" href="#L249">249</a> 
-<a class="jxr_linenumber" name="L250" href="#L250">250</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L251" href="#L251">251</a> 	<em class="jxr_comment">// The single-step new-order dialog: pick a pet and a ship date, on the compact chrome.</em>
-<a class="jxr_linenumber" name="L252" href="#L252">252</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L253" href="#L253">253</a> 
-<a class="jxr_linenumber" name="L254" href="#L254">254</a> 	@Test <strong class="jxr_keyword">void</strong> c01_newFormIsASingleStepWithADateField() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> JsonMap(client().get(<span class="jxr_string">"/console/orders/new-form"</span>).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L256" href="#L256">256</a> 		assertBean(m, <span class="jxr_string">"chrome,title"</span>, <span class="jxr_string">"compact,New order: choose a pet"</span>);
-<a class="jxr_linenumber" name="L257" href="#L257">257</a> 		assertBean(m.getMap(<span class="jxr_string">"form"</span>), <span class="jxr_string">"fields{#{name,type}}"</span>, <span class="jxr_string">"{[{petId,select},{shipDate,date}]}"</span>);
-<a class="jxr_linenumber" name="L258" href="#L258">258</a> 		org.junit.jupiter.api.Assertions.assertFalse(m.containsKey(<span class="jxr_string">"childActions"</span>));
-<a class="jxr_linenumber" name="L259" href="#L259">259</a> 	}
-<a class="jxr_linenumber" name="L260" href="#L260">260</a> 
-<a class="jxr_linenumber" name="L261" href="#L261">261</a> 	@Test <strong class="jxr_keyword">void</strong> c02_stepOneOffersOnlyPetsThatAreForSale() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> JsonMap(client().get(<span class="jxr_string">"/console/orders/new-form"</span>).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L263" href="#L263">263</a> 		<strong class="jxr_keyword">var</strong> options = m.getMap(<span class="jxr_string">"form"</span>).getList(<span class="jxr_string">"fields"</span>).getMap(0).getList(<span class="jxr_string">"options"</span>);
-<a class="jxr_linenumber" name="L264" href="#L264">264</a> 		assertNotEmpty(options);
-<a class="jxr_linenumber" name="L265" href="#L265">265</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L266" href="#L266">266</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> o : options.elements(JsonMap.<strong class="jxr_keyword">class</strong>))
-<a class="jxr_linenumber" name="L267" href="#L267">267</a> 			c.get(<span class="jxr_string">"/petstore/pets/"</span> + o.getString(<span class="jxr_string">"value"</span>)).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"AVAILABLE"</span>);
-<a class="jxr_linenumber" name="L268" href="#L268">268</a> 	}
-<a class="jxr_linenumber" name="L269" href="#L269">269</a> 
-<a class="jxr_linenumber" name="L270" href="#L270">270</a> 	<em class="jxr_javadoccomment">/** Creates a pet of our own through the console API (sold when asked); the caller removes it with {@link #dropPet}. */</em>
-<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> newPet(MockRestClient c, <strong class="jxr_keyword">boolean</strong> sold) <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<strong class="jxr_keyword">var</strong> created = <strong class="jxr_keyword">new</strong> JsonMap(c.post(<span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"{\&quot;name\&quot;:\&quot;Wizpet\&quot;,\&quot;price\&quot;:3}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L273" href="#L273">273</a> 		<strong class="jxr_keyword">var</strong> id = created.getMap(<span class="jxr_string">"row"</span>).getLong(<span class="jxr_string">"id"</span>);
-<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		<strong class="jxr_keyword">if</strong> (sold)
-<a class="jxr_linenumber" name="L275" href="#L275">275</a> 			c.post(<span class="jxr_string">"/console/pets/"</span> + id + <span class="jxr_string">"/sell"</span>, <span class="jxr_string">""</span>).run().assertStatus(200);
-<a class="jxr_linenumber" name="L276" href="#L276">276</a> 		<strong class="jxr_keyword">return</strong> id;
-<a class="jxr_linenumber" name="L277" href="#L277">277</a> 	}
-<a class="jxr_linenumber" name="L278" href="#L278">278</a> 
-<a class="jxr_linenumber" name="L279" href="#L279">279</a> 	<em class="jxr_javadoccomment">/** Removes a pet made by {@link #newPet}, so count-based tests are not skewed. */</em>
-<a class="jxr_linenumber" name="L280" href="#L280">280</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> dropPet(MockRestClient c, <strong class="jxr_keyword">long</strong> id) <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		c.delete(<span class="jxr_string">"/console/pets/"</span> + id).run().assertStatus(200);
-<a class="jxr_linenumber" name="L282" href="#L282">282</a> 	}
-<a class="jxr_linenumber" name="L283" href="#L283">283</a> 
-<a class="jxr_linenumber" name="L284" href="#L284">284</a> 	@Test <strong class="jxr_keyword">void</strong> c05_placeOrderFromTheDialogEnvelope() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L286" href="#L286">286</a> 		<strong class="jxr_keyword">var</strong> pet = newPet(c, false);
-<a class="jxr_linenumber" name="L287" href="#L287">287</a> 		<strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L288" href="#L288">288</a> 			<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> JsonMap(c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;action\&quot;:\&quot;new-order\&quot;,\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;"</span> + pet + <span class="jxr_string">"\&quot;,\&quot;shipDate\&quot;:\&quot;2031-02-03\&quot;}}"</span>)
-<a class="jxr_linenumber" name="L289" href="#L289">289</a> 				.contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L290" href="#L290">290</a> 			<strong class="jxr_keyword">var</strong> id = r.getMap(<span class="jxr_string">"row"</span>).getLong(<span class="jxr_string">"id"</span>);
-<a class="jxr_linenumber" name="L291" href="#L291">291</a> 			assertBean(r.getMap(<span class="jxr_string">"row"</span>), <span class="jxr_string">"petId,status,shipDate"</span>, pet + <span class="jxr_string">",PLACED,2031-02-03"</span>);
-<a class="jxr_linenumber" name="L292" href="#L292">292</a> 			c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"PLACED"</span>);
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		} <strong class="jxr_keyword">finally</strong> {
-<a class="jxr_linenumber" name="L294" href="#L294">294</a> 			dropPet(c, pet);
-<a class="jxr_linenumber" name="L295" href="#L295">295</a> 		}
-<a class="jxr_linenumber" name="L296" href="#L296">296</a> 	}
-<a class="jxr_linenumber" name="L297" href="#L297">297</a> 
-<a class="jxr_linenumber" name="L298" href="#L298">298</a> 	@Test <strong class="jxr_keyword">void</strong> c06_placeOrderRefusesBadInput() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> pet = newPet(c, false);
-<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		<strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;99999\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown pet '99999'"</span>);
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;"</span> + pet + <span class="jxr_string">"\&quot;,\&quot;shipDate\&quot;:\&quot;soon\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Invalid ship date 'soon'"</span>);
-<a class="jxr_linenumber" name="L304" href="#L304">304</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Missing pet"</span>);
-<a class="jxr_linenumber" name="L305" href="#L305">305</a> 		} <strong class="jxr_keyword">finally</strong> {
-<a class="jxr_linenumber" name="L306" href="#L306">306</a> 			dropPet(c, pet);
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> 		}
-<a class="jxr_linenumber" name="L308" href="#L308">308</a> 	}
-<a class="jxr_linenumber" name="L309" href="#L309">309</a> 
-<a class="jxr_linenumber" name="L310" href="#L310">310</a> 	@Test <strong class="jxr_keyword">void</strong> c07_aPetThatIsNotForSaleIs409() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L311" href="#L311">311</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		<strong class="jxr_keyword">var</strong> id = newPet(c, <strong class="jxr_keyword">true</strong>);
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 			<strong class="jxr_keyword">var</strong> msg = <span class="jxr_string">"Pet '"</span> + id + <span class="jxr_string">"' is 'SOLD'; only an available pet can be ordered"</span>;
-<a class="jxr_linenumber" name="L315" href="#L315">315</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;"</span> + id + <span class="jxr_string">"\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409).assertContent().isContains(msg);
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		} <strong class="jxr_keyword">finally</strong> {
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> 			dropPet(c, id);
-<a class="jxr_linenumber" name="L318" href="#L318">318</a> 		}
-<a class="jxr_linenumber" name="L319" href="#L319">319</a> 	}
-<a class="jxr_linenumber" name="L320" href="#L320">320</a> 
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> 	@Test <strong class="jxr_keyword">void</strong> c08_aMalformedBodyIs400() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L322" href="#L322">322</a> 		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"null"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Missing order body"</span>);
-<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:\&quot;x\&quot;}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Invalid order fields"</span>);
-<a class="jxr_linenumber" name="L325" href="#L325">325</a> 	}
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> }
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 	@Test <strong class="jxr_keyword">void</strong> b04_deleteIsShared() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		c.delete(<span class="jxr_string">"/console/orders/"</span> + id).run().assertStatus(200);
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertStatus(404);
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 	}
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 	@Test <strong class="jxr_keyword">void</strong> b05_cancelRecordsTheReason() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		c.request(<span class="jxr_string">"DELETE"</span>, <span class="jxr_string">"/console/orders/"</span> + id, <strong class="jxr_keyword">true</strong>).contentType(<span class="jxr_string">"application/json"</span>).content(<span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;reason\&quot;:\&quot;Out of stock\&quot;}}"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		<strong class="jxr_keyword">var</strong> q = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:50,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;detail\&quot;,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;$contains(Out of stock)\&quot;}}]}"</span>;
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		client().post(<span class="jxr_string">"/console/ops/audit/query"</span>, q).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"Out of stock"</span>);
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 	}
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 	@Test <strong class="jxr_keyword">void</strong> b05b_plainApiReasonBody() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		c.request(<span class="jxr_string">"DELETE"</span>, <span class="jxr_string">"/console/orders/"</span> + id, <strong class="jxr_keyword">true</strong>).contentType(<span class="jxr_string">"application/json"</span>).content(<span class="jxr_string">"{\&quot;reason\&quot;:\&quot;Duplicate order\&quot;}"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 		<strong class="jxr_keyword">var</strong> q = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:50,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;detail\&quot;,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;$contains(Duplicate order)\&quot;}}]}"</span>;
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		client().post(<span class="jxr_string">"/console/ops/audit/query"</span>, q).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"cancelled: Duplicate order"</span>);
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	}
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 	@Test <strong class="jxr_keyword">void</strong> b05c_malformedBody400() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 		c.request(<span class="jxr_string">"DELETE"</span>, <span class="jxr_string">"/console/orders/"</span> + id, <strong class="jxr_keyword">true</strong>).contentType(<span class="jxr_string">"application/json"</span>).content(<span class="jxr_string">"{not json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Invalid cancel body"</span>);
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 		c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertStatus(200);
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 	}
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 	@Test <strong class="jxr_keyword">void</strong> b06_cancelForm() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 		<strong class="jxr_keyword">var</strong> id = newOrder(c, <span class="jxr_string">"PLACED"</span>);
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 		c.get(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/cancel-form"</span>).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"Cancel order '"</span> + id + <span class="jxr_string">"'"</span>, <span class="jxr_string">"reason"</span>);
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 		c.get(<span class="jxr_string">"/console/orders/"</span> + id + <span class="jxr_string">"/cancel-form"</span>).run().assertContent().isNotContains(<span class="jxr_string">"notify"</span>);
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		c.get(<span class="jxr_string">"/console/orders/99999/cancel-form"</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown order '99999'"</span>);
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 	}
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 	<em class="jxr_comment">// The single-step new-order dialog: pick a pet and a ship date, on the compact chrome.</em>
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> 
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 	@Test <strong class="jxr_keyword">void</strong> c01_newFormIsASingleStepWithADateField() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> JsonMap(client().get(<span class="jxr_string">"/console/orders/new-form"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 		assertBean(m, <span class="jxr_string">"chrome,title"</span>, <span class="jxr_string">"compact,New order: choose a pet"</span>);
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 		assertBean(m.getMap(<span class="jxr_string">"form"</span>), <span class="jxr_string">"fields{#{name,type}}"</span>, <span class="jxr_string">"{[{petId,select},{shipDate,date}]}"</span>);
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 		org.junit.jupiter.api.Assertions.assertFalse(m.containsKey(<span class="jxr_string">"childActions"</span>));
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 	}
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 	@Test <strong class="jxr_keyword">void</strong> c02_stepOneOffersOnlyPetsThatAreForSale() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> JsonMap(client().get(<span class="jxr_string">"/console/orders/new-form"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		<strong class="jxr_keyword">var</strong> options = m.getMap(<span class="jxr_string">"form"</span>).getList(<span class="jxr_string">"fields"</span>).getMap(0).getList(<span class="jxr_string">"options"</span>);
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		assertNotEmpty(options);
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> o : options.elements(JsonMap.<strong class="jxr_keyword">class</strong>))
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 			c.get(<span class="jxr_string">"/petstore/pets/"</span> + o.getString(<span class="jxr_string">"value"</span>)).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"AVAILABLE"</span>);
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 	}
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 	<em class="jxr_javadoccomment">/** Creates a pet of our own through the console API (sold when asked); the caller removes it with {@link #dropPet}. */</em>
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> newPet(MockRestClient c, <strong class="jxr_keyword">boolean</strong> sold) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		<strong class="jxr_keyword">var</strong> created = <strong class="jxr_keyword">new</strong> JsonMap(c.post(<span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"{\&quot;name\&quot;:\&quot;Wizpet\&quot;,\&quot;price\&quot;:3}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 		<strong class="jxr_keyword">var</strong> id = created.getMap(<span class="jxr_string">"row"</span>).getLong(<span class="jxr_string">"id"</span>);
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		<strong class="jxr_keyword">if</strong> (sold)
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 			c.post(<span class="jxr_string">"/console/pets/"</span> + id + <span class="jxr_string">"/sell"</span>, <span class="jxr_string">""</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">return</strong> id;
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 	}
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 	<em class="jxr_javadoccomment">/** Removes a pet made by {@link #newPet}, so count-based tests are not skewed. */</em>
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> dropPet(MockRestClient c, <strong class="jxr_keyword">long</strong> id) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> 		c.delete(<span class="jxr_string">"/console/pets/"</span> + id).run().assertStatus(200);
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> 	}
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> 	@Test <strong class="jxr_keyword">void</strong> c05_placeOrderFromTheDialogEnvelope() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		<strong class="jxr_keyword">var</strong> pet = newPet(c, false);
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 			<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> JsonMap(c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;action\&quot;:\&quot;new-order\&quot;,\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;"</span> + pet + <span class="jxr_string">"\&quot;,\&quot;shipDate\&quot;:\&quot;2031-02-03\&quot;}}"</span>)
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> 				.contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> 			<strong class="jxr_keyword">var</strong> id = r.getMap(<span class="jxr_string">"row"</span>).getLong(<span class="jxr_string">"id"</span>);
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> 			assertBean(r.getMap(<span class="jxr_string">"row"</span>), <span class="jxr_string">"petId,status,shipDate"</span>, pet + <span class="jxr_string">",PLACED,2031-02-03"</span>);
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> 			c.get(<span class="jxr_string">"/petstore/orders/"</span> + id).run().assertStatus(200).assertContent().isContains(<span class="jxr_string">"PLACED"</span>);
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> 		} <strong class="jxr_keyword">finally</strong> {
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> 			dropPet(c, pet);
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		}
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 	}
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 	@Test <strong class="jxr_keyword">void</strong> c06_placeOrderRefusesBadInput() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		<strong class="jxr_keyword">var</strong> pet = newPet(c, false);
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;99999\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown pet '99999'"</span>);
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;"</span> + pet + <span class="jxr_string">"\&quot;,\&quot;shipDate\&quot;:\&quot;soon\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Invalid ship date 'soon'"</span>);
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Missing pet"</span>);
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> 		} <strong class="jxr_keyword">finally</strong> {
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> 			dropPet(c, pet);
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> 		}
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> 	}
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> 
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> 	@Test <strong class="jxr_keyword">void</strong> c07_aPetThatIsNotForSaleIs409() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 		<strong class="jxr_keyword">var</strong> id = newPet(c, <strong class="jxr_keyword">true</strong>);
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 			<strong class="jxr_keyword">var</strong> msg = <span class="jxr_string">"Pet '"</span> + id + <span class="jxr_string">"' is 'SOLD'; only an available pet can be ordered"</span>;
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> 			c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;"</span> + id + <span class="jxr_string">"\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409).assertContent().isContains(msg);
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> 		} <strong class="jxr_keyword">finally</strong> {
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> 			dropPet(c, id);
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> 		}
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> 	}
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 	@Test <strong class="jxr_keyword">void</strong> c08_aMalformedBodyIs400() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"null"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Missing order body"</span>);
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		c.post(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:\&quot;x\&quot;}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400).assertContent().isContains(<span class="jxr_string">"Invalid order fields"</span>);
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 	}
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

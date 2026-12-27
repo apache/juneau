@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-44">StatusTone</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-42">StatusTone</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&gt;</span></div>
 <div class="block">The one closed status-tone palette shared by every surface that paints a semantic status colour:
  <code>info</code> / <code>success</code> / <code>warning</code> / <code>error</code> / <code>neutral</code>.
@@ -104,10 +104,6 @@ loadScripts(document, 'script');</script>
    <jk>boolean</jk> <jv>ok</jv> = StatusTone.<jsm>isValid</jsm>(<js>"warning"</js>);  <jc>// true</jc>
    String <jv>token</jv> = StatusTone.<jsf>WARNING</jsf>.wire();  <jc>// "warning"</jc>
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -223,35 +219,35 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="INFO">
 <h3>INFO</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-47">INFO</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-45">INFO</a></span></div>
 <div class="block">Informational (neither good nor bad); maps to <code>is-info</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="SUCCESS">
 <h3>SUCCESS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-50">SUCCESS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-48">SUCCESS</a></span></div>
 <div class="block">Healthy / completed; maps to <code>is-success</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="WARNING">
 <h3>WARNING</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-53">WARNING</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-51">WARNING</a></span></div>
 <div class="block">Approaching a limit or needing attention; maps to <code>is-warning</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="ERROR">
 <h3>ERROR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-56">ERROR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-54">ERROR</a></span></div>
 <div class="block">Failed / over a hard limit; maps to <code>is-error</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="NEUTRAL">
 <h3>NEUTRAL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-59">NEUTRAL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-57">NEUTRAL</a></span></div>
 <div class="block">No semantic colour; inherits the surrounding text colour and emits no tone class.</div>
 </section>
 </li>
@@ -266,7 +262,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="WIRE_TOKENS">
 <h3>WIRE_TOKENS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-68">WIRE_TOKENS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-66">WIRE_TOKENS</a></span></div>
 <div class="block">The five legal wire tokens, in declaration order.
 
  <p>
@@ -285,7 +281,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-44">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-42">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -297,7 +293,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-44">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-42">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -316,7 +312,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-83">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-81">wire</a></span>()</div>
 <div class="block">Returns the lowercase wire token for this tone.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -327,7 +323,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="isValid(java.lang.String)">
 <h3>isValid</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-94">isValid</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/StatusTone.html#line-92">isValid</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</span></div>
 <div class="block">Returns <jk>true</jk> if the specified token is one of the five legal tones.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

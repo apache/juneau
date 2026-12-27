@@ -75,7 +75,12 @@
 <a class="jxr_linenumber" name="L67" href="#L67">67</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> StringRange of(String val) {
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> StringRange(val);
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  }
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  	@Test <strong class="jxr_keyword">void</strong> a99_malformedQValue() {
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> q : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"abc"</span>, <span class="jxr_string">""</span>, <span class="jxr_string">"NaN"</span>, <span class="jxr_string">"Infinity"</span>, <span class="jxr_string">"1e999x"</span>})
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  			assertEquals(1f, of(<span class="jxr_string">"foo;q="</span> + q).getQValue(), 0.0001f, q);
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	}
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

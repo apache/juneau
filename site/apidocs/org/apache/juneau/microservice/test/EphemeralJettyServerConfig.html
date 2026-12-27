@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/inject/Configuration.html" title="annotation interface in org.apache.juneau.commons.inject">@Configuration</a>
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-43">EphemeralJettyServerConfig</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-41">EphemeralJettyServerConfig</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A <code>@Configuration</code> that supplies a Jetty <code>Server</code> bound to an OS-assigned ephemeral port
  (port <code>0</code>) for use by <a href="MicroserviceExtension.html" title="class in org.apache.juneau.microservice.test"><code>@MicroserviceTest</code></a>-driven integration tests.
@@ -94,10 +94,6 @@ loadScripts(document, 'script');</script>
  a user-supplied <code>@Bean Server</code> (if any) still wins (the bean store returns the first registered match).
  Tests supply their <code>@Bean Servlet</code> definitions, which <code>JettyServerComponent</code> auto-mounts at the
  resource's <code>@Rest(path=...)</code>.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -156,7 +152,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>EphemeralJettyServerConfig</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-44">EphemeralJettyServerConfig</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-42">EphemeralJettyServerConfig</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -170,7 +166,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="jettyServer()">
 <h3>jettyServer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.eclipse.jetty.server.Server</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-52">jettyServer</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.eclipse.jetty.server.Server</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-50">jettyServer</a></span>()</div>
 <div class="block">Provides the bean-supplied Jetty <code>Server</code> that <code>JettyServerComponent</code> consumes during
  <code>onStart()</code>.</div>
 <dl class="notes">
@@ -182,7 +178,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="jettySettings()">
 <h3>jettySettings</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../jetty/JettySettings.html" title="class in org.apache.juneau.microservice.jetty">JettySettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-79">jettySettings</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../jetty/JettySettings.html" title="class in org.apache.juneau.microservice.jetty">JettySettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/test/EphemeralJettyServerConfig.html#line-77">jettySettings</a></span>()</div>
 <div class="block">Disables the 30s graceful-shutdown drain wait for integration tests.
 
  <p>

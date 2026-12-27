@@ -217,401 +217,413 @@
 <span class="source-line-no">204</span><span id="line-204">            var part = next.startsWith(".") ? next.substring(1) : next;</span>
 <span class="source-line-no">205</span><span id="line-205">            if (!part.isEmpty())</span>
 <span class="source-line-no">206</span><span id="line-206">               path.add(part);</span>
-<span class="source-line-no">207</span><span id="line-207">            t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">208</span><span id="line-208">         }</span>
-<span class="source-line-no">209</span><span id="line-209">      }</span>
-<span class="source-line-no">210</span><span id="line-210">      return path.toArray(String[]::new);</span>
-<span class="source-line-no">211</span><span id="line-211">   }</span>
-<span class="source-line-no">212</span><span id="line-212"></span>
-<span class="source-line-no">213</span><span id="line-213">   /**</span>
-<span class="source-line-no">214</span><span id="line-214">    * Parses a value, supporting HOCON concatenation: adjacent values on the same line</span>
-<span class="source-line-no">215</span><span id="line-215">    * are concatenated (strings) or merged (objects/arrays).</span>
-<span class="source-line-no">216</span><span id="line-216">    */</span>
-<span class="source-line-no">217</span><span id="line-217">   private HoconValue readValueOrConcat(HoconTokenizer t) throws IOException, ParseException {</span>
-<span class="source-line-no">218</span><span id="line-218">      var values = new ArrayList&lt;HoconValue&gt;();</span>
-<span class="source-line-no">219</span><span id="line-219">      values.add(readValue(t));</span>
-<span class="source-line-no">220</span><span id="line-220">      while (true) {</span>
-<span class="source-line-no">221</span><span id="line-221">         t.skipWhitespaceAndCommentsExceptNewlines();</span>
-<span class="source-line-no">222</span><span id="line-222">         var peek = t.peekNoSkip();</span>
-<span class="source-line-no">223</span><span id="line-223">         if (peek.type() == HoconTokenizer.TokenType.NEWLINE</span>
-<span class="source-line-no">224</span><span id="line-224">               || peek.type() == HoconTokenizer.TokenType.COMMA</span>
-<span class="source-line-no">225</span><span id="line-225">               || peek.type() == HoconTokenizer.TokenType.RBRACE</span>
-<span class="source-line-no">226</span><span id="line-226">               || peek.type() == HoconTokenizer.TokenType.RBRACKET</span>
-<span class="source-line-no">227</span><span id="line-227">               || peek.type() == HoconTokenizer.TokenType.EQUALS</span>
-<span class="source-line-no">228</span><span id="line-228">               || peek.type() == HoconTokenizer.TokenType.PLUS_EQUALS</span>
-<span class="source-line-no">229</span><span id="line-229">               || peek.type() == HoconTokenizer.TokenType.EOF)</span>
-<span class="source-line-no">230</span><span id="line-230">            break;</span>
-<span class="source-line-no">231</span><span id="line-231">         // HOCON: newline ends concatenation; unquoted string after array/object is next key, not concat</span>
-<span class="source-line-no">232</span><span id="line-232">         var last = values.isEmpty() ? null : values.get(values.size() - 1);</span>
-<span class="source-line-no">233</span><span id="line-233">         if (peek.type() == HoconTokenizer.TokenType.UNQUOTED_STRING</span>
-<span class="source-line-no">234</span><span id="line-234">               &amp;&amp; (last instanceof HoconValue.HoconArray || last instanceof HoconValue.HoconObject))</span>
-<span class="source-line-no">235</span><span id="line-235">            break;</span>
-<span class="source-line-no">236</span><span id="line-236">         values.add(readValue(t));</span>
-<span class="source-line-no">237</span><span id="line-237">      }</span>
-<span class="source-line-no">238</span><span id="line-238">      if (values.size() == 1)</span>
-<span class="source-line-no">239</span><span id="line-239">         return values.get(0);</span>
-<span class="source-line-no">240</span><span id="line-240">      return combineConcat(values);</span>
-<span class="source-line-no">241</span><span id="line-241">   }</span>
-<span class="source-line-no">242</span><span id="line-242"></span>
-<span class="source-line-no">243</span><span id="line-243">   private static HoconValue combineConcat(List&lt;HoconValue&gt; values) {</span>
-<span class="source-line-no">244</span><span id="line-244">      if (values.size() == 1)</span>
-<span class="source-line-no">245</span><span id="line-245">         return values.get(0);</span>
-<span class="source-line-no">246</span><span id="line-246">      var allArrays = values.stream().allMatch(v -&gt; v instanceof HoconValue.HoconArray);</span>
-<span class="source-line-no">247</span><span id="line-247">      var allObjects = values.stream().allMatch(v -&gt; v instanceof HoconValue.HoconObject);</span>
-<span class="source-line-no">248</span><span id="line-248">      if (allArrays) {</span>
-<span class="source-line-no">249</span><span id="line-249">         var first = (HoconValue.HoconArray) values.get(0);</span>
-<span class="source-line-no">250</span><span id="line-250">         for (var i = 1; i &lt; values.size(); i++)</span>
-<span class="source-line-no">251</span><span id="line-251">            first.concat((HoconValue.HoconArray) values.get(i));</span>
-<span class="source-line-no">252</span><span id="line-252">         return first;</span>
-<span class="source-line-no">253</span><span id="line-253">      }</span>
-<span class="source-line-no">254</span><span id="line-254">      if (allObjects) {</span>
-<span class="source-line-no">255</span><span id="line-255">         var first = (HoconValue.HoconObject) values.get(0);</span>
-<span class="source-line-no">256</span><span id="line-256">         for (var i = 1; i &lt; values.size(); i++)</span>
-<span class="source-line-no">257</span><span id="line-257">            first.merge((HoconValue.HoconObject) values.get(i));</span>
-<span class="source-line-no">258</span><span id="line-258">         return first;</span>
-<span class="source-line-no">259</span><span id="line-259">      }</span>
-<span class="source-line-no">260</span><span id="line-260">      var concat = new HoconValue.HoconConcat();</span>
-<span class="source-line-no">261</span><span id="line-261">      for (var v : values)</span>
-<span class="source-line-no">262</span><span id="line-262">         concat.add(v);</span>
-<span class="source-line-no">263</span><span id="line-263">      return concat;</span>
-<span class="source-line-no">264</span><span id="line-264">   }</span>
-<span class="source-line-no">265</span><span id="line-265"></span>
-<span class="source-line-no">266</span><span id="line-266">   private static String[] concatenatePaths(String[] prefix, String[] path) {</span>
-<span class="source-line-no">267</span><span id="line-267">      var result = new String[prefix.length + path.length];</span>
-<span class="source-line-no">268</span><span id="line-268">      System.arraycopy(prefix, 0, result, 0, prefix.length);</span>
-<span class="source-line-no">269</span><span id="line-269">      System.arraycopy(path, 0, result, prefix.length, path.length);</span>
-<span class="source-line-no">270</span><span id="line-270">      return result;</span>
+<span class="source-line-no">207</span><span id="line-207">            checkPathLength(path.size());</span>
+<span class="source-line-no">208</span><span id="line-208">            t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">209</span><span id="line-209">         }</span>
+<span class="source-line-no">210</span><span id="line-210">      }</span>
+<span class="source-line-no">211</span><span id="line-211">      checkPathLength(path.size());</span>
+<span class="source-line-no">212</span><span id="line-212">      return path.toArray(String[]::new);</span>
+<span class="source-line-no">213</span><span id="line-213">   }</span>
+<span class="source-line-no">214</span><span id="line-214"></span>
+<span class="source-line-no">215</span><span id="line-215">   private void checkPathLength(int length) throws ParseException {</span>
+<span class="source-line-no">216</span><span id="line-216">      if (length &gt; getMaxParseDepth())</span>
+<span class="source-line-no">217</span><span id="line-217">         throw new ParseException(this, "Maximum parse depth exceeded for key path (%s).", getMaxParseDepth());</span>
+<span class="source-line-no">218</span><span id="line-218">   }</span>
+<span class="source-line-no">219</span><span id="line-219"></span>
+<span class="source-line-no">220</span><span id="line-220">   /**</span>
+<span class="source-line-no">221</span><span id="line-221">    * Parses a value, supporting HOCON concatenation: adjacent values on the same line</span>
+<span class="source-line-no">222</span><span id="line-222">    * are concatenated (strings) or merged (objects/arrays).</span>
+<span class="source-line-no">223</span><span id="line-223">    */</span>
+<span class="source-line-no">224</span><span id="line-224">   private HoconValue readValueOrConcat(HoconTokenizer t) throws IOException, ParseException {</span>
+<span class="source-line-no">225</span><span id="line-225">      var values = new ArrayList&lt;HoconValue&gt;();</span>
+<span class="source-line-no">226</span><span id="line-226">      values.add(readValue(t));</span>
+<span class="source-line-no">227</span><span id="line-227">      while (true) {</span>
+<span class="source-line-no">228</span><span id="line-228">         t.skipWhitespaceAndCommentsExceptNewlines();</span>
+<span class="source-line-no">229</span><span id="line-229">         var peek = t.peekNoSkip();</span>
+<span class="source-line-no">230</span><span id="line-230">         if (peek.type() == HoconTokenizer.TokenType.NEWLINE</span>
+<span class="source-line-no">231</span><span id="line-231">               || peek.type() == HoconTokenizer.TokenType.COMMA</span>
+<span class="source-line-no">232</span><span id="line-232">               || peek.type() == HoconTokenizer.TokenType.RBRACE</span>
+<span class="source-line-no">233</span><span id="line-233">               || peek.type() == HoconTokenizer.TokenType.RBRACKET</span>
+<span class="source-line-no">234</span><span id="line-234">               || peek.type() == HoconTokenizer.TokenType.EQUALS</span>
+<span class="source-line-no">235</span><span id="line-235">               || peek.type() == HoconTokenizer.TokenType.PLUS_EQUALS</span>
+<span class="source-line-no">236</span><span id="line-236">               || peek.type() == HoconTokenizer.TokenType.EOF)</span>
+<span class="source-line-no">237</span><span id="line-237">            break;</span>
+<span class="source-line-no">238</span><span id="line-238">         // HOCON: newline ends concatenation; unquoted string after array/object is next key, not concat</span>
+<span class="source-line-no">239</span><span id="line-239">         var last = values.isEmpty() ? null : values.get(values.size() - 1);</span>
+<span class="source-line-no">240</span><span id="line-240">         if (peek.type() == HoconTokenizer.TokenType.UNQUOTED_STRING</span>
+<span class="source-line-no">241</span><span id="line-241">               &amp;&amp; (last instanceof HoconValue.HoconArray || last instanceof HoconValue.HoconObject))</span>
+<span class="source-line-no">242</span><span id="line-242">            break;</span>
+<span class="source-line-no">243</span><span id="line-243">         values.add(readValue(t));</span>
+<span class="source-line-no">244</span><span id="line-244">      }</span>
+<span class="source-line-no">245</span><span id="line-245">      if (values.size() == 1)</span>
+<span class="source-line-no">246</span><span id="line-246">         return values.get(0);</span>
+<span class="source-line-no">247</span><span id="line-247">      return combineConcat(values);</span>
+<span class="source-line-no">248</span><span id="line-248">   }</span>
+<span class="source-line-no">249</span><span id="line-249"></span>
+<span class="source-line-no">250</span><span id="line-250">   private static HoconValue combineConcat(List&lt;HoconValue&gt; values) {</span>
+<span class="source-line-no">251</span><span id="line-251">      if (values.size() == 1)</span>
+<span class="source-line-no">252</span><span id="line-252">         return values.get(0);</span>
+<span class="source-line-no">253</span><span id="line-253">      var allArrays = values.stream().allMatch(v -&gt; v instanceof HoconValue.HoconArray);</span>
+<span class="source-line-no">254</span><span id="line-254">      var allObjects = values.stream().allMatch(v -&gt; v instanceof HoconValue.HoconObject);</span>
+<span class="source-line-no">255</span><span id="line-255">      if (allArrays) {</span>
+<span class="source-line-no">256</span><span id="line-256">         var first = (HoconValue.HoconArray) values.get(0);</span>
+<span class="source-line-no">257</span><span id="line-257">         for (var i = 1; i &lt; values.size(); i++)</span>
+<span class="source-line-no">258</span><span id="line-258">            first.concat((HoconValue.HoconArray) values.get(i));</span>
+<span class="source-line-no">259</span><span id="line-259">         return first;</span>
+<span class="source-line-no">260</span><span id="line-260">      }</span>
+<span class="source-line-no">261</span><span id="line-261">      if (allObjects) {</span>
+<span class="source-line-no">262</span><span id="line-262">         var first = (HoconValue.HoconObject) values.get(0);</span>
+<span class="source-line-no">263</span><span id="line-263">         for (var i = 1; i &lt; values.size(); i++)</span>
+<span class="source-line-no">264</span><span id="line-264">            first.merge((HoconValue.HoconObject) values.get(i));</span>
+<span class="source-line-no">265</span><span id="line-265">         return first;</span>
+<span class="source-line-no">266</span><span id="line-266">      }</span>
+<span class="source-line-no">267</span><span id="line-267">      var concat = new HoconValue.HoconConcat();</span>
+<span class="source-line-no">268</span><span id="line-268">      for (var v : values)</span>
+<span class="source-line-no">269</span><span id="line-269">         concat.add(v);</span>
+<span class="source-line-no">270</span><span id="line-270">      return concat;</span>
 <span class="source-line-no">271</span><span id="line-271">   }</span>
 <span class="source-line-no">272</span><span id="line-272"></span>
-<span class="source-line-no">273</span><span id="line-273">   private static HoconValue resolveSelfRefConcatIfNeeded(HoconValue value, String[] fullPath,</span>
-<span class="source-line-no">274</span><span id="line-274">         HoconValue.HoconObject root) throws ParseException {</span>
-<span class="source-line-no">275</span><span id="line-275">      if (!(value instanceof HoconValue.HoconConcat concat))</span>
-<span class="source-line-no">276</span><span id="line-276">         return value;</span>
-<span class="source-line-no">277</span><span id="line-277">      var pathStr = String.join(".", fullPath);</span>
-<span class="source-line-no">278</span><span id="line-278">      if (!concat.referencesPath(pathStr))</span>
-<span class="source-line-no">279</span><span id="line-279">         return value;</span>
-<span class="source-line-no">280</span><span id="line-280">      var existing = root.getPath(fullPath);</span>
-<span class="source-line-no">281</span><span id="line-281">      if (existing == null)</span>
-<span class="source-line-no">282</span><span id="line-282">         return value;</span>
-<span class="source-line-no">283</span><span id="line-283">      var resolver = new HoconResolver(root);</span>
-<span class="source-line-no">284</span><span id="line-284">      Function&lt;String,HoconValue&gt; lookup = p -&gt; eq(p, pathStr) ? existing : resolver.lookup(p);</span>
-<span class="source-line-no">285</span><span id="line-285">      return resolver.resolveConcatWithLookup(concat, lookup);</span>
-<span class="source-line-no">286</span><span id="line-286">   }</span>
-<span class="source-line-no">287</span><span id="line-287"></span>
-<span class="source-line-no">288</span><span id="line-288">   private HoconValue readValue(HoconTokenizer t) throws IOException, ParseException {</span>
-<span class="source-line-no">289</span><span id="line-289">      var tok = t.peek();</span>
-<span class="source-line-no">290</span><span id="line-290">      return switch (tok.type()) {</span>
-<span class="source-line-no">291</span><span id="line-291">         case UNQUOTED_STRING, QUOTED_STRING, TRIPLE_QUOTED -&gt; {</span>
-<span class="source-line-no">292</span><span id="line-292">            t.read();</span>
-<span class="source-line-no">293</span><span id="line-293">            var s = isTrimStrings() ? tok.stringValue().trim() : tok.stringValue();</span>
-<span class="source-line-no">294</span><span id="line-294">            yield new HoconValue.HoconString(s);</span>
-<span class="source-line-no">295</span><span id="line-295">         }</span>
-<span class="source-line-no">296</span><span id="line-296">         case NUMBER -&gt; {</span>
-<span class="source-line-no">297</span><span id="line-297">            t.read();</span>
-<span class="source-line-no">298</span><span id="line-298">            yield new HoconValue.HoconNumber(tok.numberValue());</span>
-<span class="source-line-no">299</span><span id="line-299">         }</span>
-<span class="source-line-no">300</span><span id="line-300">         case TRUE -&gt; {</span>
-<span class="source-line-no">301</span><span id="line-301">            t.read();</span>
-<span class="source-line-no">302</span><span id="line-302">            yield new HoconValue.HoconBoolean(true);</span>
+<span class="source-line-no">273</span><span id="line-273">   private String[] concatenatePaths(String[] prefix, String[] path) throws ParseException {</span>
+<span class="source-line-no">274</span><span id="line-274">      checkPathLength(prefix.length + path.length);</span>
+<span class="source-line-no">275</span><span id="line-275">      var result = new String[prefix.length + path.length];</span>
+<span class="source-line-no">276</span><span id="line-276">      System.arraycopy(prefix, 0, result, 0, prefix.length);</span>
+<span class="source-line-no">277</span><span id="line-277">      System.arraycopy(path, 0, result, prefix.length, path.length);</span>
+<span class="source-line-no">278</span><span id="line-278">      return result;</span>
+<span class="source-line-no">279</span><span id="line-279">   }</span>
+<span class="source-line-no">280</span><span id="line-280"></span>
+<span class="source-line-no">281</span><span id="line-281">   private HoconValue resolveSelfRefConcatIfNeeded(HoconValue value, String[] fullPath,</span>
+<span class="source-line-no">282</span><span id="line-282">         HoconValue.HoconObject root) throws ParseException {</span>
+<span class="source-line-no">283</span><span id="line-283">      if (! hoconParser.resolveSubstitutions || !(value instanceof HoconValue.HoconConcat concat))</span>
+<span class="source-line-no">284</span><span id="line-284">         return value;</span>
+<span class="source-line-no">285</span><span id="line-285">      var pathStr = String.join(".", fullPath);</span>
+<span class="source-line-no">286</span><span id="line-286">      if (!concat.referencesPath(pathStr))</span>
+<span class="source-line-no">287</span><span id="line-287">         return value;</span>
+<span class="source-line-no">288</span><span id="line-288">      var existing = root.getPath(fullPath);</span>
+<span class="source-line-no">289</span><span id="line-289">      if (existing == null)</span>
+<span class="source-line-no">290</span><span id="line-290">         return value;</span>
+<span class="source-line-no">291</span><span id="line-291">      var resolver = new HoconResolver(root);</span>
+<span class="source-line-no">292</span><span id="line-292">      Function&lt;String,HoconValue&gt; lookup = p -&gt; eq(p, pathStr) ? existing : resolver.lookup(p);</span>
+<span class="source-line-no">293</span><span id="line-293">      return resolver.resolveConcatWithLookup(concat, lookup);</span>
+<span class="source-line-no">294</span><span id="line-294">   }</span>
+<span class="source-line-no">295</span><span id="line-295"></span>
+<span class="source-line-no">296</span><span id="line-296">   private HoconValue readValue(HoconTokenizer t) throws IOException, ParseException {</span>
+<span class="source-line-no">297</span><span id="line-297">      var tok = t.peek();</span>
+<span class="source-line-no">298</span><span id="line-298">      return switch (tok.type()) {</span>
+<span class="source-line-no">299</span><span id="line-299">         case UNQUOTED_STRING, QUOTED_STRING, TRIPLE_QUOTED -&gt; {</span>
+<span class="source-line-no">300</span><span id="line-300">            t.read();</span>
+<span class="source-line-no">301</span><span id="line-301">            var s = isTrimStrings() ? tok.stringValue().trim() : tok.stringValue();</span>
+<span class="source-line-no">302</span><span id="line-302">            yield new HoconValue.HoconString(s);</span>
 <span class="source-line-no">303</span><span id="line-303">         }</span>
-<span class="source-line-no">304</span><span id="line-304">         case FALSE -&gt; {</span>
+<span class="source-line-no">304</span><span id="line-304">         case NUMBER -&gt; {</span>
 <span class="source-line-no">305</span><span id="line-305">            t.read();</span>
-<span class="source-line-no">306</span><span id="line-306">            yield new HoconValue.HoconBoolean(false);</span>
+<span class="source-line-no">306</span><span id="line-306">            yield new HoconValue.HoconNumber(tok.numberValue());</span>
 <span class="source-line-no">307</span><span id="line-307">         }</span>
-<span class="source-line-no">308</span><span id="line-308">         case NULL -&gt; {</span>
+<span class="source-line-no">308</span><span id="line-308">         case TRUE -&gt; {</span>
 <span class="source-line-no">309</span><span id="line-309">            t.read();</span>
-<span class="source-line-no">310</span><span id="line-310">            yield new HoconValue.HoconNull();</span>
+<span class="source-line-no">310</span><span id="line-310">            yield new HoconValue.HoconBoolean(true);</span>
 <span class="source-line-no">311</span><span id="line-311">         }</span>
-<span class="source-line-no">312</span><span id="line-312">         case LBRACE -&gt; {</span>
+<span class="source-line-no">312</span><span id="line-312">         case FALSE -&gt; {</span>
 <span class="source-line-no">313</span><span id="line-313">            t.read();</span>
-<span class="source-line-no">314</span><span id="line-314">            yield readObject(t, null, new String[0]);</span>
+<span class="source-line-no">314</span><span id="line-314">            yield new HoconValue.HoconBoolean(false);</span>
 <span class="source-line-no">315</span><span id="line-315">         }</span>
-<span class="source-line-no">316</span><span id="line-316">         case LBRACKET -&gt; {</span>
+<span class="source-line-no">316</span><span id="line-316">         case NULL -&gt; {</span>
 <span class="source-line-no">317</span><span id="line-317">            t.read();</span>
-<span class="source-line-no">318</span><span id="line-318">            yield readArray(t);</span>
+<span class="source-line-no">318</span><span id="line-318">            yield new HoconValue.HoconNull();</span>
 <span class="source-line-no">319</span><span id="line-319">         }</span>
-<span class="source-line-no">320</span><span id="line-320">         case SUBSTITUTION, OPT_SUBSTITUTION -&gt; {</span>
-<span class="source-line-no">321</span><span id="line-321">            var st = t.read();</span>
-<span class="source-line-no">322</span><span id="line-322">            yield new HoconValue.HoconSubstitution(st.stringValue(), tok.type() == HoconTokenizer.TokenType.OPT_SUBSTITUTION);</span>
+<span class="source-line-no">320</span><span id="line-320">         case LBRACE -&gt; {</span>
+<span class="source-line-no">321</span><span id="line-321">            t.read();</span>
+<span class="source-line-no">322</span><span id="line-322">            yield readObject(t, null, new String[0]);</span>
 <span class="source-line-no">323</span><span id="line-323">         }</span>
-<span class="source-line-no">324</span><span id="line-324">         case EOF -&gt; null;</span>
-<span class="source-line-no">325</span><span id="line-325">         default -&gt; throw new ParseException(this, "Unexpected token %s at line %s", tok.type(), t.getLine());</span>
-<span class="source-line-no">326</span><span id="line-326">      };</span>
-<span class="source-line-no">327</span><span id="line-327">   }</span>
-<span class="source-line-no">328</span><span id="line-328"></span>
-<span class="source-line-no">329</span><span id="line-329">   private HoconValue.HoconObject readObject(HoconTokenizer t, HoconValue.HoconObject root, String[] pathPrefix)</span>
-<span class="source-line-no">330</span><span id="line-330">         throws IOException, ParseException {</span>
-<span class="source-line-no">331</span><span id="line-331">      enterParseDepth();</span>
-<span class="source-line-no">332</span><span id="line-332">      try {</span>
-<span class="source-line-no">333</span><span id="line-333">         return readObjectImpl(t, root, pathPrefix);</span>
-<span class="source-line-no">334</span><span id="line-334">      } finally {</span>
-<span class="source-line-no">335</span><span id="line-335">         exitParseDepth();</span>
-<span class="source-line-no">336</span><span id="line-336">      }</span>
-<span class="source-line-no">337</span><span id="line-337">   }</span>
-<span class="source-line-no">338</span><span id="line-338"></span>
-<span class="source-line-no">339</span><span id="line-339">   private HoconValue.HoconObject readObjectImpl(HoconTokenizer t, HoconValue.HoconObject root, String[] pathPrefix)</span>
-<span class="source-line-no">340</span><span id="line-340">         throws IOException, ParseException {</span>
-<span class="source-line-no">341</span><span id="line-341">      var obj = new HoconValue.HoconObject();</span>
-<span class="source-line-no">342</span><span id="line-342">      var effectiveRoot = or(root, obj);</span>
-<span class="source-line-no">343</span><span id="line-343">      t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">344</span><span id="line-344">      while (t.peek().type() != HoconTokenizer.TokenType.RBRACE &amp;&amp; t.peek().type() != HoconTokenizer.TokenType.EOF) {</span>
-<span class="source-line-no">345</span><span id="line-345">         var path = readPath(t);</span>
-<span class="source-line-no">346</span><span id="line-346">         if (path == null || path.length == 0)</span>
-<span class="source-line-no">347</span><span id="line-347">            break;</span>
-<span class="source-line-no">348</span><span id="line-348">         t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">349</span><span id="line-349">         var next = t.peek();</span>
-<span class="source-line-no">350</span><span id="line-350">         if (next.type() == HoconTokenizer.TokenType.LBRACE) {</span>
-<span class="source-line-no">351</span><span id="line-351">            t.read();</span>
-<span class="source-line-no">352</span><span id="line-352">            var nested = readObject(t, effectiveRoot, concatenatePaths(pathPrefix, path));</span>
-<span class="source-line-no">353</span><span id="line-353">            var existing = obj.getPath(path);</span>
-<span class="source-line-no">354</span><span id="line-354">            if (existing instanceof HoconValue.HoconObject existingObj)</span>
-<span class="source-line-no">355</span><span id="line-355">               existingObj.merge(nested);</span>
-<span class="source-line-no">356</span><span id="line-356">            else</span>
-<span class="source-line-no">357</span><span id="line-357">               obj.setPath(path, nested);</span>
-<span class="source-line-no">358</span><span id="line-358">         } else if (next.type() == HoconTokenizer.TokenType.PLUS_EQUALS) {</span>
+<span class="source-line-no">324</span><span id="line-324">         case LBRACKET -&gt; {</span>
+<span class="source-line-no">325</span><span id="line-325">            t.read();</span>
+<span class="source-line-no">326</span><span id="line-326">            yield readArray(t);</span>
+<span class="source-line-no">327</span><span id="line-327">         }</span>
+<span class="source-line-no">328</span><span id="line-328">         case SUBSTITUTION, OPT_SUBSTITUTION -&gt; {</span>
+<span class="source-line-no">329</span><span id="line-329">            var st = t.read();</span>
+<span class="source-line-no">330</span><span id="line-330">            yield new HoconValue.HoconSubstitution(st.stringValue(), tok.type() == HoconTokenizer.TokenType.OPT_SUBSTITUTION);</span>
+<span class="source-line-no">331</span><span id="line-331">         }</span>
+<span class="source-line-no">332</span><span id="line-332">         case EOF -&gt; null;</span>
+<span class="source-line-no">333</span><span id="line-333">         default -&gt; throw new ParseException(this, "Unexpected token %s at line %s", tok.type(), t.getLine());</span>
+<span class="source-line-no">334</span><span id="line-334">      };</span>
+<span class="source-line-no">335</span><span id="line-335">   }</span>
+<span class="source-line-no">336</span><span id="line-336"></span>
+<span class="source-line-no">337</span><span id="line-337">   private HoconValue.HoconObject readObject(HoconTokenizer t, HoconValue.HoconObject root, String[] pathPrefix)</span>
+<span class="source-line-no">338</span><span id="line-338">         throws IOException, ParseException {</span>
+<span class="source-line-no">339</span><span id="line-339">      enterParseDepth();</span>
+<span class="source-line-no">340</span><span id="line-340">      try {</span>
+<span class="source-line-no">341</span><span id="line-341">         return readObjectImpl(t, root, pathPrefix);</span>
+<span class="source-line-no">342</span><span id="line-342">      } finally {</span>
+<span class="source-line-no">343</span><span id="line-343">         exitParseDepth();</span>
+<span class="source-line-no">344</span><span id="line-344">      }</span>
+<span class="source-line-no">345</span><span id="line-345">   }</span>
+<span class="source-line-no">346</span><span id="line-346"></span>
+<span class="source-line-no">347</span><span id="line-347">   private HoconValue.HoconObject readObjectImpl(HoconTokenizer t, HoconValue.HoconObject root, String[] pathPrefix)</span>
+<span class="source-line-no">348</span><span id="line-348">         throws IOException, ParseException {</span>
+<span class="source-line-no">349</span><span id="line-349">      var obj = new HoconValue.HoconObject();</span>
+<span class="source-line-no">350</span><span id="line-350">      var effectiveRoot = or(root, obj);</span>
+<span class="source-line-no">351</span><span id="line-351">      t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">352</span><span id="line-352">      while (t.peek().type() != HoconTokenizer.TokenType.RBRACE &amp;&amp; t.peek().type() != HoconTokenizer.TokenType.EOF) {</span>
+<span class="source-line-no">353</span><span id="line-353">         var path = readPath(t);</span>
+<span class="source-line-no">354</span><span id="line-354">         if (path == null || path.length == 0)</span>
+<span class="source-line-no">355</span><span id="line-355">            break;</span>
+<span class="source-line-no">356</span><span id="line-356">         t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">357</span><span id="line-357">         var next = t.peek();</span>
+<span class="source-line-no">358</span><span id="line-358">         if (next.type() == HoconTokenizer.TokenType.LBRACE) {</span>
 <span class="source-line-no">359</span><span id="line-359">            t.read();</span>
-<span class="source-line-no">360</span><span id="line-360">            t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">361</span><span id="line-361">            var value = readValueOrConcat(t);</span>
-<span class="source-line-no">362</span><span id="line-362">            var existing = obj.getPath(path);</span>
-<span class="source-line-no">363</span><span id="line-363">            if (existing instanceof HoconValue.HoconArray arr)</span>
-<span class="source-line-no">364</span><span id="line-364">               arr.add(value);</span>
-<span class="source-line-no">365</span><span id="line-365">            else {</span>
-<span class="source-line-no">366</span><span id="line-366">               var newArr = new HoconValue.HoconArray();</span>
-<span class="source-line-no">367</span><span id="line-367">               if (existing != null)</span>
-<span class="source-line-no">368</span><span id="line-368">                  newArr.add(existing);</span>
-<span class="source-line-no">369</span><span id="line-369">               newArr.add(value);</span>
-<span class="source-line-no">370</span><span id="line-370">               obj.setPath(path, newArr);</span>
-<span class="source-line-no">371</span><span id="line-371">            }</span>
-<span class="source-line-no">372</span><span id="line-372">         } else if (next.type() == HoconTokenizer.TokenType.EQUALS || next.type() == HoconTokenizer.TokenType.COLON) {</span>
-<span class="source-line-no">373</span><span id="line-373">            t.read();</span>
-<span class="source-line-no">374</span><span id="line-374">            t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">375</span><span id="line-375">            var value = readValueOrConcat(t);</span>
-<span class="source-line-no">376</span><span id="line-376">            var fullPath = concatenatePaths(pathPrefix, path);</span>
-<span class="source-line-no">377</span><span id="line-377">            value = resolveSelfRefConcatIfNeeded(value, fullPath, effectiveRoot);</span>
-<span class="source-line-no">378</span><span id="line-378">            obj.setPath(path, value);</span>
-<span class="source-line-no">379</span><span id="line-379">         } else {</span>
-<span class="source-line-no">380</span><span id="line-380">            throw new ParseException(this, "Expected =, : or brace at line %s", t.getLine());</span>
-<span class="source-line-no">381</span><span id="line-381">         }</span>
-<span class="source-line-no">382</span><span id="line-382">         // skipWhitespaceAndComments is a no-op while a token is cached (see HoconTokenizer), so a</span>
-<span class="source-line-no">383</span><span id="line-383">         // closing `}` already peeked by readArrayOrConcat's concat loop is preserved here and the</span>
-<span class="source-line-no">384</span><span id="line-384">         // loop terminates naturally via the while-condition above rather than chewing through a</span>
-<span class="source-line-no">385</span><span id="line-385">         // newline that belongs to an enclosing scope.</span>
-<span class="source-line-no">386</span><span id="line-386">         t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">387</span><span id="line-387">         if (t.peek().type() == HoconTokenizer.TokenType.COMMA || t.peek().type() == HoconTokenizer.TokenType.NEWLINE)</span>
-<span class="source-line-no">388</span><span id="line-388">            t.read();</span>
-<span class="source-line-no">389</span><span id="line-389">         t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">390</span><span id="line-390">      }</span>
-<span class="source-line-no">391</span><span id="line-391">      if (t.peek().type() == HoconTokenizer.TokenType.RBRACE)</span>
-<span class="source-line-no">392</span><span id="line-392">         t.read();</span>
-<span class="source-line-no">393</span><span id="line-393">      return obj;</span>
-<span class="source-line-no">394</span><span id="line-394">   }</span>
-<span class="source-line-no">395</span><span id="line-395"></span>
-<span class="source-line-no">396</span><span id="line-396">   private HoconValue.HoconArray readArray(HoconTokenizer t) throws IOException, ParseException {</span>
-<span class="source-line-no">397</span><span id="line-397">      enterParseDepth();</span>
-<span class="source-line-no">398</span><span id="line-398">      try {</span>
-<span class="source-line-no">399</span><span id="line-399">         return readArrayImpl(t);</span>
-<span class="source-line-no">400</span><span id="line-400">      } finally {</span>
-<span class="source-line-no">401</span><span id="line-401">         exitParseDepth();</span>
-<span class="source-line-no">402</span><span id="line-402">      }</span>
-<span class="source-line-no">403</span><span id="line-403">   }</span>
-<span class="source-line-no">404</span><span id="line-404"></span>
-<span class="source-line-no">405</span><span id="line-405">   private HoconValue.HoconArray readArrayImpl(HoconTokenizer t) throws IOException, ParseException {</span>
-<span class="source-line-no">406</span><span id="line-406">      var arr = new HoconValue.HoconArray();</span>
-<span class="source-line-no">407</span><span id="line-407">      t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">408</span><span id="line-408">      while (t.peek().type() != HoconTokenizer.TokenType.RBRACKET &amp;&amp; t.peek().type() != HoconTokenizer.TokenType.EOF) {</span>
-<span class="source-line-no">409</span><span id="line-409">         // Elements inside [ ... ] are separated by COMMA or NEWLINE (handled below), so each</span>
-<span class="source-line-no">410</span><span id="line-410">         // readArrayOrConcat call returns a single element.  HOCON array-concatenation</span>
-<span class="source-line-no">411</span><span id="line-411">         // (`[a,b] [c,d]` ≡ `[a,b,c,d]`) is performed inside readArrayOrConcat when adjacent</span>
-<span class="source-line-no">412</span><span id="line-412">         // arrays appear without a separator; the result is already a flattened HoconArray at</span>
-<span class="source-line-no">413</span><span id="line-413">         // that point.  Here we must add the element as-is so nested arrays like</span>
-<span class="source-line-no">414</span><span id="line-414">         // `[[1,2,3], [4,5,6]]` (with separators) stay nested rather than flattening.</span>
-<span class="source-line-no">415</span><span id="line-415">         arr.add(readValueOrConcat(t));</span>
-<span class="source-line-no">416</span><span id="line-416">         // readArrayOrConcat's internal concat loop calls peekNoSkip(), which eagerly consumes the</span>
-<span class="source-line-no">417</span><span id="line-417">         // closing-bracket char from the underlying reader and stashes it as peeked=RBRACKET.</span>
-<span class="source-line-no">418</span><span id="line-418">         // skipWhitespaceAndComments is a no-op while a token is cached (see HoconTokenizer), so it</span>
-<span class="source-line-no">419</span><span id="line-419">         // will NOT read past the cached `]` and eat a following newline — a newline that is either</span>
-<span class="source-line-no">420</span><span id="line-420">         // the in-array separator for the NEXT element of an enclosing array or a meaningful boundary</span>
-<span class="source-line-no">421</span><span id="line-421">         // for an outer scope.  This prevents adjacent newline-separated inner arrays like</span>
-<span class="source-line-no">422</span><span id="line-422">         // `[[1,2]\n[3,4]]` from being silently re-merged via HOCON array-concatenation above us.</span>
-<span class="source-line-no">423</span><span id="line-423">         // The loop terminates on the cached `]` via the while-condition above.</span>
-<span class="source-line-no">424</span><span id="line-424">         t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">425</span><span id="line-425">         if (t.peek().type() == HoconTokenizer.TokenType.COMMA || t.peek().type() == HoconTokenizer.TokenType.NEWLINE)</span>
-<span class="source-line-no">426</span><span id="line-426">            t.read();</span>
-<span class="source-line-no">427</span><span id="line-427">         t.skipWhitespaceAndComments();</span>
-<span class="source-line-no">428</span><span id="line-428">      }</span>
-<span class="source-line-no">429</span><span id="line-429">      if (t.peek().type() == HoconTokenizer.TokenType.RBRACKET)</span>
-<span class="source-line-no">430</span><span id="line-430">         t.read();</span>
-<span class="source-line-no">431</span><span id="line-431">      return arr;</span>
-<span class="source-line-no">432</span><span id="line-432">   }</span>
-<span class="source-line-no">433</span><span id="line-433"></span>
-<span class="source-line-no">434</span><span id="line-434">   private Object hoconToMap(HoconValue val, ClassMeta&lt;?&gt; type) throws ParseException {</span>
-<span class="source-line-no">435</span><span id="line-435">      enterParseDepth();</span>
-<span class="source-line-no">436</span><span id="line-436">      try {</span>
-<span class="source-line-no">437</span><span id="line-437">         return hoconToMapImpl(val, type);</span>
-<span class="source-line-no">438</span><span id="line-438">      } finally {</span>
-<span class="source-line-no">439</span><span id="line-439">         exitParseDepth();</span>
-<span class="source-line-no">440</span><span id="line-440">      }</span>
-<span class="source-line-no">441</span><span id="line-441">   }</span>
-<span class="source-line-no">442</span><span id="line-442"></span>
-<span class="source-line-no">443</span><span id="line-443">   private Object hoconToMapImpl(HoconValue val, ClassMeta&lt;?&gt; type) throws ParseException {</span>
-<span class="source-line-no">444</span><span id="line-444">      if (val == null)</span>
-<span class="source-line-no">445</span><span id="line-445">         return null;</span>
-<span class="source-line-no">446</span><span id="line-446">      // STRING values targeting byte[] consult the configured BinaryFormat's variant BinarySwap</span>
-<span class="source-line-no">447</span><span id="line-447">      // before falling back to the default String → byte[] UTF-8 coercion that the bean binder</span>
-<span class="source-line-no">448</span><span id="line-448">      // would otherwise apply at the collection-element / top-level dispatch site.  The</span>
-<span class="source-line-no">449</span><span id="line-449">      // bean-property path is unaffected because the per-property MPP install hides the type-level</span>
-<span class="source-line-no">450</span><span id="line-450">      // default swap behind the per-property swap on the BeanPropertyMeta.</span>
-<span class="source-line-no">451</span><span id="line-451">      //</span>
-<span class="source-line-no">452</span><span id="line-452">      // At BinaryFormat.NOT_SET BinarySwap.match returns 0 and no swap fires, but</span>
-<span class="source-line-no">453</span><span id="line-453">      // HoconSerializerSession emits byte[] at NOT_SET as a base64 string (to sidestep HOCON's</span>
-<span class="source-line-no">454</span><span id="line-454">      // array-concatenation flattening for nested int-array wire forms).  Decode that here as the</span>
-<span class="source-line-no">455</span><span id="line-455">      // symmetric fallback so List&lt;byte[]&gt; and top-level byte[] round-trip at NOT_SET.</span>
-<span class="source-line-no">456</span><span id="line-456">      if (val.getType() == HoconValue.Type.STRING &amp;&amp; type != null &amp;&amp; type.inner() == byte[].class) {</span>
-<span class="source-line-no">457</span><span id="line-457">         var s = ((HoconValue.HoconString) val).getValue();</span>
-<span class="source-line-no">458</span><span id="line-458">         var swap = type.getSwap(this);</span>
-<span class="source-line-no">459</span><span id="line-459">         if (swap != null)</span>
-<span class="source-line-no">460</span><span id="line-460">            return unswap(swap, s, type);</span>
-<span class="source-line-no">461</span><span id="line-461">         return Base64.getDecoder().decode(s);</span>
-<span class="source-line-no">462</span><span id="line-462">      }</span>
-<span class="source-line-no">463</span><span id="line-463">      // Look up bean property metas so nested typed-map properties (Map&lt;K,V&gt; with non-String K) can have</span>
-<span class="source-line-no">464</span><span id="line-464">      // their keys coerced via the converter's Map→Map path before the bean binds them.  Collection/Array</span>
-<span class="source-line-no">465</span><span id="line-465">      // property types are also surfaced here so the ARRAY branch can thread the parent's element type</span>
-<span class="source-line-no">466</span><span id="line-466">      // into recursion and the byte[] swap dispatch above can fire at the right depth.  Other property</span>
-<span class="source-line-no">467</span><span id="line-467">      // shapes (Optional, primitive, bean) still pass through as object() so the lazy-typed conversion</span>
-<span class="source-line-no">468</span><span id="line-468">      // path stays in place.</span>
-<span class="source-line-no">469</span><span id="line-469">      var beanMeta = (type != null &amp;&amp; type.isBean()) ? type.getBeanMeta() : null;</span>
-<span class="source-line-no">470</span><span id="line-470">      var result = switch (val.getType()) {</span>
-<span class="source-line-no">471</span><span id="line-471">         case STRING -&gt; ((HoconValue.HoconString) val).getValue();</span>
-<span class="source-line-no">472</span><span id="line-472">         case NUMBER -&gt; ((HoconValue.HoconNumber) val).getValue();</span>
-<span class="source-line-no">473</span><span id="line-473">         case BOOLEAN -&gt; ((HoconValue.HoconBoolean) val).getValue();</span>
-<span class="source-line-no">474</span><span id="line-474">         case NULL -&gt; null;</span>
-<span class="source-line-no">475</span><span id="line-475">         case OBJECT -&gt; {</span>
-<span class="source-line-no">476</span><span id="line-476">            var obj = (HoconValue.HoconObject) val;</span>
-<span class="source-line-no">477</span><span id="line-477">            var map = newGenericMap();</span>
-<span class="source-line-no">478</span><span id="line-478">            for (var e : obj.getMembers().entrySet()) {</span>
-<span class="source-line-no">479</span><span id="line-479">               var key = e.getKey();</span>
-<span class="source-line-no">480</span><span id="line-480">               ClassMeta&lt;?&gt; childType = object();</span>
-<span class="source-line-no">481</span><span id="line-481">               if (beanMeta != null &amp;&amp; key != null &amp;&amp; neq(key, getBeanTypePropertyName(type))) {</span>
-<span class="source-line-no">482</span><span id="line-482">                  var pMeta = beanMeta.getPropertyMeta(key);</span>
-<span class="source-line-no">483</span><span id="line-483">                  if (pMeta != null) {</span>
-<span class="source-line-no">484</span><span id="line-484">                     var cm = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">485</span><span id="line-485">                     if (cm != null &amp;&amp; (cm.isMap() || cm.isCollectionOrArray()))</span>
-<span class="source-line-no">486</span><span id="line-486">                        childType = cm;</span>
-<span class="source-line-no">487</span><span id="line-487">                  }</span>
-<span class="source-line-no">488</span><span id="line-488">               }</span>
-<span class="source-line-no">489</span><span id="line-489">               map.put(key, hoconToMap(e.getValue(), childType));</span>
-<span class="source-line-no">490</span><span id="line-490">            }</span>
-<span class="source-line-no">491</span><span id="line-491">            yield map;</span>
-<span class="source-line-no">492</span><span id="line-492">         }</span>
-<span class="source-line-no">493</span><span id="line-493">         case ARRAY -&gt; {</span>
-<span class="source-line-no">494</span><span id="line-494">            var arr = (HoconValue.HoconArray) val;</span>
-<span class="source-line-no">495</span><span id="line-495">            var list = newGenericList();</span>
-<span class="source-line-no">496</span><span id="line-496">            var elType = (type != null &amp;&amp; type.isCollectionOrArray()) ? coalesce(type.getElementType(), object()) : object();</span>
-<span class="source-line-no">497</span><span id="line-497">            for (var el : arr.getElements()) {</span>
-<span class="source-line-no">498</span><span id="line-498">               list.add(hoconToMap(el, elType));</span>
-<span class="source-line-no">499</span><span id="line-499">            }</span>
-<span class="source-line-no">500</span><span id="line-500">            yield list;</span>
-<span class="source-line-no">501</span><span id="line-501">         }</span>
-<span class="source-line-no">502</span><span id="line-502">         default -&gt; null;</span>
-<span class="source-line-no">503</span><span id="line-503">      };</span>
-<span class="source-line-no">504</span><span id="line-504">      // If the enclosing target is a typed Map (e.g. Map&lt;TestEnum,String&gt;), coerce keys / values</span>
-<span class="source-line-no">505</span><span id="line-505">      // via the converter's findMapConversion so the bean property binder gets a properly-keyed map.</span>
-<span class="source-line-no">506</span><span id="line-506">      if (result instanceof Map&lt;?,?&gt; result2 &amp;&amp; type != null &amp;&amp; type.isMap()</span>
-<span class="source-line-no">507</span><span id="line-507">            &amp;&amp; type.getKeyType() != null &amp;&amp; !type.getKeyType().isObject())</span>
-<span class="source-line-no">508</span><span id="line-508">         return convertToMemberType(null, result2, type);</span>
-<span class="source-line-no">509</span><span id="line-509">      return result;</span>
-<span class="source-line-no">510</span><span id="line-510">   }</span>
-<span class="source-line-no">511</span><span id="line-511"></span>
-<span class="source-line-no">512</span><span id="line-512">   private Object convertToBean(Object map, ClassMeta&lt;?&gt; type) throws ExecutableException, ParseException {</span>
-<span class="source-line-no">513</span><span id="line-513">      if (map == null)</span>
-<span class="source-line-no">514</span><span id="line-514">         return null;</span>
-<span class="source-line-no">515</span><span id="line-515">      if (type == null)</span>
-<span class="source-line-no">516</span><span id="line-516">         type = object();</span>
-<span class="source-line-no">517</span><span id="line-517">      var casted = cast((MarshalledMap) map, null, type);</span>
-<span class="source-line-no">518</span><span id="line-518">      if (casted != map)</span>
-<span class="source-line-no">519</span><span id="line-519">         return casted;</span>
-<span class="source-line-no">520</span><span id="line-520">      if (!type.isObject()) {</span>
-<span class="source-line-no">521</span><span id="line-521">         var swap = type.getSwap(this);</span>
-<span class="source-line-no">522</span><span id="line-522">         if (nn(swap)) {</span>
-<span class="source-line-no">523</span><span id="line-523">            var sType = swap.getSwapClassMeta(this);</span>
-<span class="source-line-no">524</span><span id="line-524">            var swapped = convertToMemberType(null, map, sType);</span>
-<span class="source-line-no">525</span><span id="line-525">            return unswap(swap, swapped, type);</span>
-<span class="source-line-no">526</span><span id="line-526">         }</span>
-<span class="source-line-no">527</span><span id="line-527">         var result = convertToMemberType(null, map, type);</span>
-<span class="source-line-no">528</span><span id="line-528">         if (type.isBean() &amp;&amp; result != null)</span>
-<span class="source-line-no">529</span><span id="line-529">            injectAnnotations((MarshalledMap) map, result);</span>
-<span class="source-line-no">530</span><span id="line-530">         return result;</span>
-<span class="source-line-no">531</span><span id="line-531">      }</span>
-<span class="source-line-no">532</span><span id="line-532">      return map;</span>
-<span class="source-line-no">533</span><span id="line-533">   }</span>
-<span class="source-line-no">534</span><span id="line-534"></span>
-<span class="source-line-no">535</span><span id="line-535">   private void injectAnnotations(MarshalledMap map, Object bean) throws ExecutableException {</span>
-<span class="source-line-no">536</span><span id="line-536">      var bm = toBeanMap(bean);</span>
-<span class="source-line-no">537</span><span id="line-537">      for (var entry : map.entrySet()) {</span>
-<span class="source-line-no">538</span><span id="line-538">         var key = entry.getKey();</span>
-<span class="source-line-no">539</span><span id="line-539">         var pm = bm.getPropertyMeta(key);</span>
-<span class="source-line-no">540</span><span id="line-540">         var val = pm == null ? null : getBeanValueSafely(bm, key);</span>
-<span class="source-line-no">541</span><span id="line-541">         if (pm == null || val == null)</span>
-<span class="source-line-no">542</span><span id="line-542">            continue;</span>
-<span class="source-line-no">543</span><span id="line-543">         var cm = (ClassMeta&lt;?&gt;) pm.getBeanInfo();</span>
-<span class="source-line-no">544</span><span id="line-544">         if (cm.getNameProperty() != null)</span>
-<span class="source-line-no">545</span><span id="line-545">            setName(cm, val, key);</span>
-<span class="source-line-no">546</span><span id="line-546">         injectParentAnnotations(cm, val, entry.getValue(), bean);</span>
-<span class="source-line-no">547</span><span id="line-547">      }</span>
-<span class="source-line-no">548</span><span id="line-548">   }</span>
-<span class="source-line-no">549</span><span id="line-549"></span>
-<span class="source-line-no">550</span><span id="line-550">   /*</span>
-<span class="source-line-no">551</span><span id="line-551">    * Recursively injects @ParentProperty (and @NameProperty on map values / nested beans) into val.</span>
-<span class="source-line-no">552</span><span id="line-552">    * Intermediate collections and maps are transparent: a collection/map element's parent is</span>
-<span class="source-line-no">553</span><span id="line-553">    * parentBean (the nearest enclosing bean), skipping all intermediate containers.  This keeps HOCON</span>
-<span class="source-line-no">554</span><span id="line-554">    * consistent with the streaming parsers.</span>
-<span class="source-line-no">555</span><span id="line-555">    */</span>
-<span class="source-line-no">556</span><span id="line-556">   private void injectParentAnnotations(ClassMeta&lt;?&gt; cm, Object val, Object node, Object parentBean) throws ExecutableException {</span>
-<span class="source-line-no">557</span><span id="line-557">      if (val == null || cm == null)</span>
-<span class="source-line-no">558</span><span id="line-558">         return;</span>
-<span class="source-line-no">559</span><span id="line-559">      if (cm.getParentProperty() != null)</span>
-<span class="source-line-no">560</span><span id="line-560">         setParent(cm, val, parentBean);</span>
-<span class="source-line-no">561</span><span id="line-561">      if (cm.isCollectionOrArray()) {</span>
-<span class="source-line-no">562</span><span id="line-562">         var et = cm.getElementType();</span>
-<span class="source-line-no">563</span><span id="line-563">         if (et == null || et.isObject())</span>
-<span class="source-line-no">564</span><span id="line-564">            return;</span>
-<span class="source-line-no">565</span><span id="line-565">         var nodeList = node instanceof List&lt;?&gt; nl ? nl : null;</span>
-<span class="source-line-no">566</span><span id="line-566">         var i = 0;</span>
-<span class="source-line-no">567</span><span id="line-567">         for (var element : toIterable(val)) {</span>
-<span class="source-line-no">568</span><span id="line-568">            injectParentAnnotations(et, element, nodeList != null &amp;&amp; i &lt; nodeList.size() ? nodeList.get(i) : null, parentBean);</span>
-<span class="source-line-no">569</span><span id="line-569">            i++;</span>
-<span class="source-line-no">570</span><span id="line-570">         }</span>
-<span class="source-line-no">571</span><span id="line-571">      } else if (cm.isMap() &amp;&amp; val instanceof Map&lt;?,?&gt; valMap) {</span>
-<span class="source-line-no">572</span><span id="line-572">         var vt = cm.getValueType();</span>
-<span class="source-line-no">573</span><span id="line-573">         if (vt == null || vt.isObject())</span>
-<span class="source-line-no">574</span><span id="line-574">            return;</span>
-<span class="source-line-no">575</span><span id="line-575">         var nodeMap = node instanceof Map&lt;?,?&gt; nm ? nm : null;</span>
-<span class="source-line-no">576</span><span id="line-576">         for (Map.Entry&lt;?,?&gt; e : valMap.entrySet()) {</span>
-<span class="source-line-no">577</span><span id="line-577">            if (vt.getNameProperty() != null)</span>
-<span class="source-line-no">578</span><span id="line-578">               setName(vt, e.getValue(), e.getKey());</span>
-<span class="source-line-no">579</span><span id="line-579">            injectParentAnnotations(vt, e.getValue(), nodeMap != null ? nodeMap.get(e.getKey()) : null, parentBean);</span>
-<span class="source-line-no">580</span><span id="line-580">         }</span>
-<span class="source-line-no">581</span><span id="line-581">      } else if (cm.isBean() &amp;&amp; !(val instanceof Map) &amp;&amp; node instanceof MarshalledMap nodeMap) {</span>
-<span class="source-line-no">582</span><span id="line-582">         injectAnnotations(nodeMap, val);</span>
-<span class="source-line-no">583</span><span id="line-583">      }</span>
-<span class="source-line-no">584</span><span id="line-584">   }</span>
-<span class="source-line-no">585</span><span id="line-585"></span>
-<span class="source-line-no">586</span><span id="line-586">   private static Iterable&lt;?&gt; toIterable(Object val) {</span>
-<span class="source-line-no">587</span><span id="line-587">      if (val instanceof Collection&lt;?&gt; c)</span>
-<span class="source-line-no">588</span><span id="line-588">         return c;</span>
-<span class="source-line-no">589</span><span id="line-589">      if (val instanceof Object[] a)</span>
-<span class="source-line-no">590</span><span id="line-590">         return Arrays.asList(a);</span>
-<span class="source-line-no">591</span><span id="line-591">      return List.of();</span>
-<span class="source-line-no">592</span><span id="line-592">   }</span>
-<span class="source-line-no">593</span><span id="line-593"></span>
-<span class="source-line-no">594</span><span id="line-594">   private static Object getBeanValueSafely(BeanMap&lt;?&gt; bm, String key) {</span>
-<span class="source-line-no">595</span><span id="line-595">      try {</span>
-<span class="source-line-no">596</span><span id="line-596">         return bm.get(key);</span>
-<span class="source-line-no">597</span><span id="line-597">      } catch (@SuppressWarnings("unused") Exception e) {</span>
-<span class="source-line-no">598</span><span id="line-598">         return null;</span>
-<span class="source-line-no">599</span><span id="line-599">      }</span>
-<span class="source-line-no">600</span><span id="line-600">   }</span>
-<span class="source-line-no">601</span><span id="line-601">}</span>
+<span class="source-line-no">360</span><span id="line-360">            var nested = readObject(t, effectiveRoot, concatenatePaths(pathPrefix, path));</span>
+<span class="source-line-no">361</span><span id="line-361">            var existing = obj.getPath(path);</span>
+<span class="source-line-no">362</span><span id="line-362">            if (existing instanceof HoconValue.HoconObject existingObj)</span>
+<span class="source-line-no">363</span><span id="line-363">               existingObj.merge(nested);</span>
+<span class="source-line-no">364</span><span id="line-364">            else</span>
+<span class="source-line-no">365</span><span id="line-365">               obj.setPath(path, nested);</span>
+<span class="source-line-no">366</span><span id="line-366">         } else if (next.type() == HoconTokenizer.TokenType.PLUS_EQUALS) {</span>
+<span class="source-line-no">367</span><span id="line-367">            t.read();</span>
+<span class="source-line-no">368</span><span id="line-368">            t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">369</span><span id="line-369">            var value = readValueOrConcat(t);</span>
+<span class="source-line-no">370</span><span id="line-370">            var existing = obj.getPath(path);</span>
+<span class="source-line-no">371</span><span id="line-371">            if (existing instanceof HoconValue.HoconArray arr)</span>
+<span class="source-line-no">372</span><span id="line-372">               arr.add(value);</span>
+<span class="source-line-no">373</span><span id="line-373">            else {</span>
+<span class="source-line-no">374</span><span id="line-374">               var newArr = new HoconValue.HoconArray();</span>
+<span class="source-line-no">375</span><span id="line-375">               if (existing != null)</span>
+<span class="source-line-no">376</span><span id="line-376">                  newArr.add(existing);</span>
+<span class="source-line-no">377</span><span id="line-377">               newArr.add(value);</span>
+<span class="source-line-no">378</span><span id="line-378">               obj.setPath(path, newArr);</span>
+<span class="source-line-no">379</span><span id="line-379">            }</span>
+<span class="source-line-no">380</span><span id="line-380">         } else if (next.type() == HoconTokenizer.TokenType.EQUALS || next.type() == HoconTokenizer.TokenType.COLON) {</span>
+<span class="source-line-no">381</span><span id="line-381">            t.read();</span>
+<span class="source-line-no">382</span><span id="line-382">            t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">383</span><span id="line-383">            var value = readValueOrConcat(t);</span>
+<span class="source-line-no">384</span><span id="line-384">            var fullPath = concatenatePaths(pathPrefix, path);</span>
+<span class="source-line-no">385</span><span id="line-385">            value = resolveSelfRefConcatIfNeeded(value, fullPath, effectiveRoot);</span>
+<span class="source-line-no">386</span><span id="line-386">            obj.setPath(path, value);</span>
+<span class="source-line-no">387</span><span id="line-387">         } else {</span>
+<span class="source-line-no">388</span><span id="line-388">            throw new ParseException(this, "Expected =, : or brace at line %s", t.getLine());</span>
+<span class="source-line-no">389</span><span id="line-389">         }</span>
+<span class="source-line-no">390</span><span id="line-390">         // skipWhitespaceAndComments is a no-op while a token is cached (see HoconTokenizer), so a</span>
+<span class="source-line-no">391</span><span id="line-391">         // closing `}` already peeked by readArrayOrConcat's concat loop is preserved here and the</span>
+<span class="source-line-no">392</span><span id="line-392">         // loop terminates naturally via the while-condition above rather than chewing through a</span>
+<span class="source-line-no">393</span><span id="line-393">         // newline that belongs to an enclosing scope.</span>
+<span class="source-line-no">394</span><span id="line-394">         t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">395</span><span id="line-395">         if (t.peek().type() == HoconTokenizer.TokenType.COMMA || t.peek().type() == HoconTokenizer.TokenType.NEWLINE)</span>
+<span class="source-line-no">396</span><span id="line-396">            t.read();</span>
+<span class="source-line-no">397</span><span id="line-397">         t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">398</span><span id="line-398">      }</span>
+<span class="source-line-no">399</span><span id="line-399">      if (t.peek().type() == HoconTokenizer.TokenType.RBRACE)</span>
+<span class="source-line-no">400</span><span id="line-400">         t.read();</span>
+<span class="source-line-no">401</span><span id="line-401">      return obj;</span>
+<span class="source-line-no">402</span><span id="line-402">   }</span>
+<span class="source-line-no">403</span><span id="line-403"></span>
+<span class="source-line-no">404</span><span id="line-404">   private HoconValue.HoconArray readArray(HoconTokenizer t) throws IOException, ParseException {</span>
+<span class="source-line-no">405</span><span id="line-405">      enterParseDepth();</span>
+<span class="source-line-no">406</span><span id="line-406">      try {</span>
+<span class="source-line-no">407</span><span id="line-407">         return readArrayImpl(t);</span>
+<span class="source-line-no">408</span><span id="line-408">      } finally {</span>
+<span class="source-line-no">409</span><span id="line-409">         exitParseDepth();</span>
+<span class="source-line-no">410</span><span id="line-410">      }</span>
+<span class="source-line-no">411</span><span id="line-411">   }</span>
+<span class="source-line-no">412</span><span id="line-412"></span>
+<span class="source-line-no">413</span><span id="line-413">   private HoconValue.HoconArray readArrayImpl(HoconTokenizer t) throws IOException, ParseException {</span>
+<span class="source-line-no">414</span><span id="line-414">      var arr = new HoconValue.HoconArray();</span>
+<span class="source-line-no">415</span><span id="line-415">      t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">416</span><span id="line-416">      while (t.peek().type() != HoconTokenizer.TokenType.RBRACKET &amp;&amp; t.peek().type() != HoconTokenizer.TokenType.EOF) {</span>
+<span class="source-line-no">417</span><span id="line-417">         // Elements inside [ ... ] are separated by COMMA or NEWLINE (handled below), so each</span>
+<span class="source-line-no">418</span><span id="line-418">         // readArrayOrConcat call returns a single element.  HOCON array-concatenation</span>
+<span class="source-line-no">419</span><span id="line-419">         // (`[a,b] [c,d]` ≡ `[a,b,c,d]`) is performed inside readArrayOrConcat when adjacent</span>
+<span class="source-line-no">420</span><span id="line-420">         // arrays appear without a separator; the result is already a flattened HoconArray at</span>
+<span class="source-line-no">421</span><span id="line-421">         // that point.  Here we must add the element as-is so nested arrays like</span>
+<span class="source-line-no">422</span><span id="line-422">         // `[[1,2,3], [4,5,6]]` (with separators) stay nested rather than flattening.</span>
+<span class="source-line-no">423</span><span id="line-423">         arr.add(readValueOrConcat(t));</span>
+<span class="source-line-no">424</span><span id="line-424">         // readArrayOrConcat's internal concat loop calls peekNoSkip(), which eagerly consumes the</span>
+<span class="source-line-no">425</span><span id="line-425">         // closing-bracket char from the underlying reader and stashes it as peeked=RBRACKET.</span>
+<span class="source-line-no">426</span><span id="line-426">         // skipWhitespaceAndComments is a no-op while a token is cached (see HoconTokenizer), so it</span>
+<span class="source-line-no">427</span><span id="line-427">         // will NOT read past the cached `]` and eat a following newline — a newline that is either</span>
+<span class="source-line-no">428</span><span id="line-428">         // the in-array separator for the NEXT element of an enclosing array or a meaningful boundary</span>
+<span class="source-line-no">429</span><span id="line-429">         // for an outer scope.  This prevents adjacent newline-separated inner arrays like</span>
+<span class="source-line-no">430</span><span id="line-430">         // `[[1,2]\n[3,4]]` from being silently re-merged via HOCON array-concatenation above us.</span>
+<span class="source-line-no">431</span><span id="line-431">         // The loop terminates on the cached `]` via the while-condition above.</span>
+<span class="source-line-no">432</span><span id="line-432">         t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">433</span><span id="line-433">         if (t.peek().type() == HoconTokenizer.TokenType.COMMA || t.peek().type() == HoconTokenizer.TokenType.NEWLINE)</span>
+<span class="source-line-no">434</span><span id="line-434">            t.read();</span>
+<span class="source-line-no">435</span><span id="line-435">         t.skipWhitespaceAndComments();</span>
+<span class="source-line-no">436</span><span id="line-436">      }</span>
+<span class="source-line-no">437</span><span id="line-437">      if (t.peek().type() == HoconTokenizer.TokenType.RBRACKET)</span>
+<span class="source-line-no">438</span><span id="line-438">         t.read();</span>
+<span class="source-line-no">439</span><span id="line-439">      return arr;</span>
+<span class="source-line-no">440</span><span id="line-440">   }</span>
+<span class="source-line-no">441</span><span id="line-441"></span>
+<span class="source-line-no">442</span><span id="line-442">   private Object hoconToMap(HoconValue val, ClassMeta&lt;?&gt; type) throws ParseException {</span>
+<span class="source-line-no">443</span><span id="line-443">      enterParseDepth();</span>
+<span class="source-line-no">444</span><span id="line-444">      try {</span>
+<span class="source-line-no">445</span><span id="line-445">         return hoconToMapImpl(val, type);</span>
+<span class="source-line-no">446</span><span id="line-446">      } finally {</span>
+<span class="source-line-no">447</span><span id="line-447">         exitParseDepth();</span>
+<span class="source-line-no">448</span><span id="line-448">      }</span>
+<span class="source-line-no">449</span><span id="line-449">   }</span>
+<span class="source-line-no">450</span><span id="line-450"></span>
+<span class="source-line-no">451</span><span id="line-451">   private Object hoconToMapImpl(HoconValue val, ClassMeta&lt;?&gt; type) throws ParseException {</span>
+<span class="source-line-no">452</span><span id="line-452">      if (val == null)</span>
+<span class="source-line-no">453</span><span id="line-453">         return null;</span>
+<span class="source-line-no">454</span><span id="line-454">      // STRING values targeting byte[] consult the configured BinaryFormat's variant BinarySwap</span>
+<span class="source-line-no">455</span><span id="line-455">      // before falling back to the default String → byte[] UTF-8 coercion that the bean binder</span>
+<span class="source-line-no">456</span><span id="line-456">      // would otherwise apply at the collection-element / top-level dispatch site.  The</span>
+<span class="source-line-no">457</span><span id="line-457">      // bean-property path is unaffected because the per-property MPP install hides the type-level</span>
+<span class="source-line-no">458</span><span id="line-458">      // default swap behind the per-property swap on the BeanPropertyMeta.</span>
+<span class="source-line-no">459</span><span id="line-459">      //</span>
+<span class="source-line-no">460</span><span id="line-460">      // At BinaryFormat.NOT_SET BinarySwap.match returns 0 and no swap fires, but</span>
+<span class="source-line-no">461</span><span id="line-461">      // HoconSerializerSession emits byte[] at NOT_SET as a base64 string (to sidestep HOCON's</span>
+<span class="source-line-no">462</span><span id="line-462">      // array-concatenation flattening for nested int-array wire forms).  Decode that here as the</span>
+<span class="source-line-no">463</span><span id="line-463">      // symmetric fallback so List&lt;byte[]&gt; and top-level byte[] round-trip at NOT_SET.</span>
+<span class="source-line-no">464</span><span id="line-464">      if (val.getType() == HoconValue.Type.STRING &amp;&amp; type != null &amp;&amp; type.inner() == byte[].class) {</span>
+<span class="source-line-no">465</span><span id="line-465">         var s = ((HoconValue.HoconString) val).getValue();</span>
+<span class="source-line-no">466</span><span id="line-466">         var swap = type.getSwap(this);</span>
+<span class="source-line-no">467</span><span id="line-467">         if (swap != null)</span>
+<span class="source-line-no">468</span><span id="line-468">            return unswap(swap, s, type);</span>
+<span class="source-line-no">469</span><span id="line-469">         try {</span>
+<span class="source-line-no">470</span><span id="line-470">            return Base64.getDecoder().decode(s);</span>
+<span class="source-line-no">471</span><span id="line-471">         } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">472</span><span id="line-472">            throw new ParseException(this, e, "Invalid base64 value.");</span>
+<span class="source-line-no">473</span><span id="line-473">         }</span>
+<span class="source-line-no">474</span><span id="line-474">      }</span>
+<span class="source-line-no">475</span><span id="line-475">      // Look up bean property metas so nested typed-map properties (Map&lt;K,V&gt; with non-String K) can have</span>
+<span class="source-line-no">476</span><span id="line-476">      // their keys coerced via the converter's Map→Map path before the bean binds them.  Collection/Array</span>
+<span class="source-line-no">477</span><span id="line-477">      // property types are also surfaced here so the ARRAY branch can thread the parent's element type</span>
+<span class="source-line-no">478</span><span id="line-478">      // into recursion and the byte[] swap dispatch above can fire at the right depth.  Other property</span>
+<span class="source-line-no">479</span><span id="line-479">      // shapes (Optional, primitive, bean) still pass through as object() so the lazy-typed conversion</span>
+<span class="source-line-no">480</span><span id="line-480">      // path stays in place.</span>
+<span class="source-line-no">481</span><span id="line-481">      var beanMeta = (type != null &amp;&amp; type.isBean()) ? type.getBeanMeta() : null;</span>
+<span class="source-line-no">482</span><span id="line-482">      var result = switch (val.getType()) {</span>
+<span class="source-line-no">483</span><span id="line-483">         case STRING -&gt; ((HoconValue.HoconString) val).getValue();</span>
+<span class="source-line-no">484</span><span id="line-484">         case NUMBER -&gt; ((HoconValue.HoconNumber) val).getValue();</span>
+<span class="source-line-no">485</span><span id="line-485">         case BOOLEAN -&gt; ((HoconValue.HoconBoolean) val).getValue();</span>
+<span class="source-line-no">486</span><span id="line-486">         case NULL -&gt; null;</span>
+<span class="source-line-no">487</span><span id="line-487">         case OBJECT -&gt; {</span>
+<span class="source-line-no">488</span><span id="line-488">            var obj = (HoconValue.HoconObject) val;</span>
+<span class="source-line-no">489</span><span id="line-489">            var map = newGenericMap();</span>
+<span class="source-line-no">490</span><span id="line-490">            for (var e : obj.getMembers().entrySet()) {</span>
+<span class="source-line-no">491</span><span id="line-491">               var key = e.getKey();</span>
+<span class="source-line-no">492</span><span id="line-492">               ClassMeta&lt;?&gt; childType = object();</span>
+<span class="source-line-no">493</span><span id="line-493">               if (beanMeta != null &amp;&amp; key != null &amp;&amp; neq(key, getBeanTypePropertyName(type))) {</span>
+<span class="source-line-no">494</span><span id="line-494">                  var pMeta = beanMeta.getPropertyMeta(key);</span>
+<span class="source-line-no">495</span><span id="line-495">                  if (pMeta != null) {</span>
+<span class="source-line-no">496</span><span id="line-496">                     var cm = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
+<span class="source-line-no">497</span><span id="line-497">                     if (cm != null &amp;&amp; (cm.isMap() || cm.isCollectionOrArray()))</span>
+<span class="source-line-no">498</span><span id="line-498">                        childType = cm;</span>
+<span class="source-line-no">499</span><span id="line-499">                  }</span>
+<span class="source-line-no">500</span><span id="line-500">               }</span>
+<span class="source-line-no">501</span><span id="line-501">               map.put(key, hoconToMap(e.getValue(), childType));</span>
+<span class="source-line-no">502</span><span id="line-502">            }</span>
+<span class="source-line-no">503</span><span id="line-503">            yield map;</span>
+<span class="source-line-no">504</span><span id="line-504">         }</span>
+<span class="source-line-no">505</span><span id="line-505">         case ARRAY -&gt; {</span>
+<span class="source-line-no">506</span><span id="line-506">            var arr = (HoconValue.HoconArray) val;</span>
+<span class="source-line-no">507</span><span id="line-507">            var list = newGenericList();</span>
+<span class="source-line-no">508</span><span id="line-508">            var elType = (type != null &amp;&amp; type.isCollectionOrArray()) ? coalesce(type.getElementType(), object()) : object();</span>
+<span class="source-line-no">509</span><span id="line-509">            for (var el : arr.getElements()) {</span>
+<span class="source-line-no">510</span><span id="line-510">               list.add(hoconToMap(el, elType));</span>
+<span class="source-line-no">511</span><span id="line-511">            }</span>
+<span class="source-line-no">512</span><span id="line-512">            yield list;</span>
+<span class="source-line-no">513</span><span id="line-513">         }</span>
+<span class="source-line-no">514</span><span id="line-514">         default -&gt; null;</span>
+<span class="source-line-no">515</span><span id="line-515">      };</span>
+<span class="source-line-no">516</span><span id="line-516">      // If the enclosing target is a typed Map (e.g. Map&lt;TestEnum,String&gt;), coerce keys / values</span>
+<span class="source-line-no">517</span><span id="line-517">      // via the converter's findMapConversion so the bean property binder gets a properly-keyed map.</span>
+<span class="source-line-no">518</span><span id="line-518">      if (result instanceof Map&lt;?,?&gt; result2 &amp;&amp; type != null &amp;&amp; type.isMap()</span>
+<span class="source-line-no">519</span><span id="line-519">            &amp;&amp; type.getKeyType() != null &amp;&amp; !type.getKeyType().isObject())</span>
+<span class="source-line-no">520</span><span id="line-520">         return convertToMemberType(null, result2, type);</span>
+<span class="source-line-no">521</span><span id="line-521">      return result;</span>
+<span class="source-line-no">522</span><span id="line-522">   }</span>
+<span class="source-line-no">523</span><span id="line-523"></span>
+<span class="source-line-no">524</span><span id="line-524">   private Object convertToBean(Object map, ClassMeta&lt;?&gt; type) throws ExecutableException, ParseException {</span>
+<span class="source-line-no">525</span><span id="line-525">      if (map == null)</span>
+<span class="source-line-no">526</span><span id="line-526">         return null;</span>
+<span class="source-line-no">527</span><span id="line-527">      if (type == null)</span>
+<span class="source-line-no">528</span><span id="line-528">         type = object();</span>
+<span class="source-line-no">529</span><span id="line-529">      var casted = cast((MarshalledMap) map, null, type);</span>
+<span class="source-line-no">530</span><span id="line-530">      if (casted != map)</span>
+<span class="source-line-no">531</span><span id="line-531">         return casted;</span>
+<span class="source-line-no">532</span><span id="line-532">      if (!type.isObject()) {</span>
+<span class="source-line-no">533</span><span id="line-533">         var swap = type.getSwap(this);</span>
+<span class="source-line-no">534</span><span id="line-534">         if (nn(swap)) {</span>
+<span class="source-line-no">535</span><span id="line-535">            var sType = swap.getSwapClassMeta(this);</span>
+<span class="source-line-no">536</span><span id="line-536">            var swapped = convertToMemberType(null, map, sType);</span>
+<span class="source-line-no">537</span><span id="line-537">            return unswap(swap, swapped, type);</span>
+<span class="source-line-no">538</span><span id="line-538">         }</span>
+<span class="source-line-no">539</span><span id="line-539">         var result = convertToMemberType(null, map, type);</span>
+<span class="source-line-no">540</span><span id="line-540">         if (type.isBean() &amp;&amp; result != null)</span>
+<span class="source-line-no">541</span><span id="line-541">            injectAnnotations((MarshalledMap) map, result);</span>
+<span class="source-line-no">542</span><span id="line-542">         return result;</span>
+<span class="source-line-no">543</span><span id="line-543">      }</span>
+<span class="source-line-no">544</span><span id="line-544">      return map;</span>
+<span class="source-line-no">545</span><span id="line-545">   }</span>
+<span class="source-line-no">546</span><span id="line-546"></span>
+<span class="source-line-no">547</span><span id="line-547">   private void injectAnnotations(MarshalledMap map, Object bean) throws ExecutableException {</span>
+<span class="source-line-no">548</span><span id="line-548">      var bm = toBeanMap(bean);</span>
+<span class="source-line-no">549</span><span id="line-549">      for (var entry : map.entrySet()) {</span>
+<span class="source-line-no">550</span><span id="line-550">         var key = entry.getKey();</span>
+<span class="source-line-no">551</span><span id="line-551">         var pm = bm.getPropertyMeta(key);</span>
+<span class="source-line-no">552</span><span id="line-552">         var val = pm == null ? null : getBeanValueSafely(bm, key);</span>
+<span class="source-line-no">553</span><span id="line-553">         if (pm == null || val == null)</span>
+<span class="source-line-no">554</span><span id="line-554">            continue;</span>
+<span class="source-line-no">555</span><span id="line-555">         var cm = (ClassMeta&lt;?&gt;) pm.getBeanInfo();</span>
+<span class="source-line-no">556</span><span id="line-556">         if (cm.getNameProperty() != null)</span>
+<span class="source-line-no">557</span><span id="line-557">            setName(cm, val, key);</span>
+<span class="source-line-no">558</span><span id="line-558">         injectParentAnnotations(cm, val, entry.getValue(), bean);</span>
+<span class="source-line-no">559</span><span id="line-559">      }</span>
+<span class="source-line-no">560</span><span id="line-560">   }</span>
+<span class="source-line-no">561</span><span id="line-561"></span>
+<span class="source-line-no">562</span><span id="line-562">   /*</span>
+<span class="source-line-no">563</span><span id="line-563">    * Recursively injects @ParentProperty (and @NameProperty on map values / nested beans) into val.</span>
+<span class="source-line-no">564</span><span id="line-564">    * Intermediate collections and maps are transparent: a collection/map element's parent is</span>
+<span class="source-line-no">565</span><span id="line-565">    * parentBean (the nearest enclosing bean), skipping all intermediate containers.  This keeps HOCON</span>
+<span class="source-line-no">566</span><span id="line-566">    * consistent with the streaming parsers.</span>
+<span class="source-line-no">567</span><span id="line-567">    */</span>
+<span class="source-line-no">568</span><span id="line-568">   private void injectParentAnnotations(ClassMeta&lt;?&gt; cm, Object val, Object node, Object parentBean) throws ExecutableException {</span>
+<span class="source-line-no">569</span><span id="line-569">      if (val == null || cm == null)</span>
+<span class="source-line-no">570</span><span id="line-570">         return;</span>
+<span class="source-line-no">571</span><span id="line-571">      if (cm.getParentProperty() != null)</span>
+<span class="source-line-no">572</span><span id="line-572">         setParent(cm, val, parentBean);</span>
+<span class="source-line-no">573</span><span id="line-573">      if (cm.isCollectionOrArray()) {</span>
+<span class="source-line-no">574</span><span id="line-574">         var et = cm.getElementType();</span>
+<span class="source-line-no">575</span><span id="line-575">         if (et == null || et.isObject())</span>
+<span class="source-line-no">576</span><span id="line-576">            return;</span>
+<span class="source-line-no">577</span><span id="line-577">         var nodeList = node instanceof List&lt;?&gt; nl ? nl : null;</span>
+<span class="source-line-no">578</span><span id="line-578">         var i = 0;</span>
+<span class="source-line-no">579</span><span id="line-579">         for (var element : toIterable(val)) {</span>
+<span class="source-line-no">580</span><span id="line-580">            injectParentAnnotations(et, element, nodeList != null &amp;&amp; i &lt; nodeList.size() ? nodeList.get(i) : null, parentBean);</span>
+<span class="source-line-no">581</span><span id="line-581">            i++;</span>
+<span class="source-line-no">582</span><span id="line-582">         }</span>
+<span class="source-line-no">583</span><span id="line-583">      } else if (cm.isMap() &amp;&amp; val instanceof Map&lt;?,?&gt; valMap) {</span>
+<span class="source-line-no">584</span><span id="line-584">         var vt = cm.getValueType();</span>
+<span class="source-line-no">585</span><span id="line-585">         if (vt == null || vt.isObject())</span>
+<span class="source-line-no">586</span><span id="line-586">            return;</span>
+<span class="source-line-no">587</span><span id="line-587">         var nodeMap = node instanceof Map&lt;?,?&gt; nm ? nm : null;</span>
+<span class="source-line-no">588</span><span id="line-588">         for (Map.Entry&lt;?,?&gt; e : valMap.entrySet()) {</span>
+<span class="source-line-no">589</span><span id="line-589">            if (vt.getNameProperty() != null)</span>
+<span class="source-line-no">590</span><span id="line-590">               setName(vt, e.getValue(), e.getKey());</span>
+<span class="source-line-no">591</span><span id="line-591">            injectParentAnnotations(vt, e.getValue(), nodeMap != null ? nodeMap.get(e.getKey()) : null, parentBean);</span>
+<span class="source-line-no">592</span><span id="line-592">         }</span>
+<span class="source-line-no">593</span><span id="line-593">      } else if (cm.isBean() &amp;&amp; !(val instanceof Map) &amp;&amp; node instanceof MarshalledMap nodeMap) {</span>
+<span class="source-line-no">594</span><span id="line-594">         injectAnnotations(nodeMap, val);</span>
+<span class="source-line-no">595</span><span id="line-595">      }</span>
+<span class="source-line-no">596</span><span id="line-596">   }</span>
+<span class="source-line-no">597</span><span id="line-597"></span>
+<span class="source-line-no">598</span><span id="line-598">   private static Iterable&lt;?&gt; toIterable(Object val) {</span>
+<span class="source-line-no">599</span><span id="line-599">      if (val instanceof Collection&lt;?&gt; c)</span>
+<span class="source-line-no">600</span><span id="line-600">         return c;</span>
+<span class="source-line-no">601</span><span id="line-601">      if (val instanceof Object[] a)</span>
+<span class="source-line-no">602</span><span id="line-602">         return Arrays.asList(a);</span>
+<span class="source-line-no">603</span><span id="line-603">      return List.of();</span>
+<span class="source-line-no">604</span><span id="line-604">   }</span>
+<span class="source-line-no">605</span><span id="line-605"></span>
+<span class="source-line-no">606</span><span id="line-606">   private static Object getBeanValueSafely(BeanMap&lt;?&gt; bm, String key) {</span>
+<span class="source-line-no">607</span><span id="line-607">      try {</span>
+<span class="source-line-no">608</span><span id="line-608">         return bm.get(key);</span>
+<span class="source-line-no">609</span><span id="line-609">      } catch (@SuppressWarnings("unused") Exception e) {</span>
+<span class="source-line-no">610</span><span id="line-610">         return null;</span>
+<span class="source-line-no">611</span><span id="line-611">      }</span>
+<span class="source-line-no">612</span><span id="line-612">   }</span>
+<span class="source-line-no">613</span><span id="line-613">}</span>
 
 
 

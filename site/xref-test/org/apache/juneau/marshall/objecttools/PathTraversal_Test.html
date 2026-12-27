@@ -916,7 +916,7 @@
 <a class="jxr_linenumber" name="L908" href="#L908">908</a> 		<strong class="jxr_keyword">var</strong> root = <strong class="jxr_keyword">new</strong> Json5List();
 <a class="jxr_linenumber" name="L909" href="#L909">909</a> 		root.add(<strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"a"</span>,<span class="jxr_string">"b"</span>});
 <a class="jxr_linenumber" name="L910" href="#L910">910</a> 		<strong class="jxr_keyword">var</strong> model = PathTraversal.create(root);
-<a class="jxr_linenumber" name="L911" href="#L911">911</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform PUT on '0/1' with parent node type"</span>, ()-&gt;model.put(<span class="jxr_string">"0/1"</span>, <span class="jxr_string">"B"</span>));
+<a class="jxr_linenumber" name="L911" href="#L911">911</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform PUT on '0/1' with this parent node"</span>, ()-&gt;model.put(<span class="jxr_string">"0/1"</span>, <span class="jxr_string">"B"</span>));
 <a class="jxr_linenumber" name="L912" href="#L912">912</a> 	}
 <a class="jxr_linenumber" name="L913" href="#L913">913</a> 
 <a class="jxr_linenumber" name="L914" href="#L914">914</a> 	<em class="jxr_comment">//====================================================================================================</em>
@@ -1004,7 +1004,7 @@
 <a class="jxr_linenumber" name="L996" href="#L996">996</a> 		<strong class="jxr_keyword">var</strong> root = <strong class="jxr_keyword">new</strong> Json5List();
 <a class="jxr_linenumber" name="L997" href="#L997">997</a> 		root.add(<strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"a"</span>,<span class="jxr_string">"b"</span>});
 <a class="jxr_linenumber" name="L998" href="#L998">998</a> 		<strong class="jxr_keyword">var</strong> model = PathTraversal.create(root);
-<a class="jxr_linenumber" name="L999" href="#L999">999</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform POST on '0' with parent node type"</span>, ()-&gt;model.post(<span class="jxr_string">"0"</span>, <span class="jxr_string">"c"</span>));
+<a class="jxr_linenumber" name="L999" href="#L999">999</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform POST on '0' with this parent node"</span>, ()-&gt;model.post(<span class="jxr_string">"0"</span>, <span class="jxr_string">"c"</span>));
 <a class="jxr_linenumber" name="L1000" href="#L1000">1000</a> 	}
 <a class="jxr_linenumber" name="L1001" href="#L1001">1001</a> 
 <a class="jxr_linenumber" name="L1002" href="#L1002">1002</a> 	@Test <strong class="jxr_keyword">void</strong> i10_post_nodeNotFound_404() {
@@ -1091,7 +1091,7 @@
 <a class="jxr_linenumber" name="L1083" href="#L1083">1083</a> 	@Test <strong class="jxr_keyword">void</strong> j09_delete_unsupportedLeafTypeThrows() {
 <a class="jxr_linenumber" name="L1084" href="#L1084">1084</a> 		<em class="jxr_comment">// DELETE on a leaf node whose parent type isn't map/list/array/bean</em>
 <a class="jxr_linenumber" name="L1085" href="#L1085">1085</a> 		<strong class="jxr_keyword">var</strong> model = PathTraversal.create(Json5Map.ofString(<span class="jxr_string">"{name:'foo'}"</span>));
-<a class="jxr_linenumber" name="L1086" href="#L1086">1086</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform PUT on"</span>, ()-&gt;model.delete(<span class="jxr_string">"name/x"</span>));
+<a class="jxr_linenumber" name="L1086" href="#L1086">1086</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform DELETE on"</span>, ()-&gt;model.delete(<span class="jxr_string">"name/x"</span>));
 <a class="jxr_linenumber" name="L1087" href="#L1087">1087</a> 	}
 <a class="jxr_linenumber" name="L1088" href="#L1088">1088</a> 
 <a class="jxr_linenumber" name="L1089" href="#L1089">1089</a> 	@Test <strong class="jxr_keyword">void</strong> j10_delete_fromArray_parentNotMapOrBean_<strong class="jxr_keyword">throws</strong>() {
@@ -1099,7 +1099,7 @@
 <a class="jxr_linenumber" name="L1091" href="#L1091">1091</a> 		<strong class="jxr_keyword">var</strong> root = <strong class="jxr_keyword">new</strong> Json5List();
 <a class="jxr_linenumber" name="L1092" href="#L1092">1092</a> 		root.add(<strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"a"</span>,<span class="jxr_string">"b"</span>});
 <a class="jxr_linenumber" name="L1093" href="#L1093">1093</a> 		<strong class="jxr_keyword">var</strong> model = PathTraversal.create(root);
-<a class="jxr_linenumber" name="L1094" href="#L1094">1094</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform POST on '0/1' with parent node type"</span>, ()-&gt;model.delete(<span class="jxr_string">"0/1"</span>));
+<a class="jxr_linenumber" name="L1094" href="#L1094">1094</a> 		assertThrowsWithMessage(PathTraversalException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Cannot perform DELETE on '0/1' with this parent node"</span>, ()-&gt;model.delete(<span class="jxr_string">"0/1"</span>));
 <a class="jxr_linenumber" name="L1095" href="#L1095">1095</a> 	}
 <a class="jxr_linenumber" name="L1096" href="#L1096">1096</a> 
 <a class="jxr_linenumber" name="L1097" href="#L1097">1097</a> 	@Test <strong class="jxr_keyword">void</strong> j11_delete_parentMissing_404() {
@@ -1264,7 +1264,37 @@
 <a class="jxr_linenumber" name="L1256" href="#L1256">1256</a> 		assertSame(x, y);
 <a class="jxr_linenumber" name="L1257" href="#L1257">1257</a> 		assertEquals(<span class="jxr_string">"new msg"</span>, x.getMessage());
 <a class="jxr_linenumber" name="L1258" href="#L1258">1258</a> 	}
-<a class="jxr_linenumber" name="L1259" href="#L1259">1259</a> }
+<a class="jxr_linenumber" name="L1259" href="#L1259">1259</a> 
+<a class="jxr_linenumber" name="L1260" href="#L1260">1260</a> 	@Test <strong class="jxr_keyword">void</strong> q01_negativeArrayIndex_rejected() {
+<a class="jxr_linenumber" name="L1261" href="#L1261">1261</a> 		<strong class="jxr_keyword">var</strong> m = PathTraversal.create(Json5Map.of(<span class="jxr_string">"a"</span>, <strong class="jxr_keyword">new</strong> Object[]{1,2,3}));
+<a class="jxr_linenumber" name="L1262" href="#L1262">1262</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(PathTraversalException.<strong class="jxr_keyword">class</strong>, () -&gt; m.put(<span class="jxr_string">"a/-1"</span>, <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L1263" href="#L1263">1263</a> 		assertEquals(400, e.getStatus());
+<a class="jxr_linenumber" name="L1264" href="#L1264">1264</a> 		assertThrows(PathTraversalException.<strong class="jxr_keyword">class</strong>, () -&gt; m.delete(<span class="jxr_string">"a/-1"</span>));
+<a class="jxr_linenumber" name="L1265" href="#L1265">1265</a> 	}
+<a class="jxr_linenumber" name="L1266" href="#L1266">1266</a> 
+<a class="jxr_linenumber" name="L1267" href="#L1267">1267</a> 	@Test <strong class="jxr_keyword">void</strong> q02_messages_doNotNameTypes() {
+<a class="jxr_linenumber" name="L1268" href="#L1268">1268</a> 		<strong class="jxr_keyword">var</strong> m = PathTraversal.create(Json5Map.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"text"</span>));
+<a class="jxr_linenumber" name="L1269" href="#L1269">1269</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(PathTraversalException.<strong class="jxr_keyword">class</strong>, () -&gt; m.put(<span class="jxr_string">"a/b"</span>, <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L1270" href="#L1270">1270</a> 		assertFalse(e.getMessage().contains(<span class="jxr_string">"java."</span>), e.getMessage());
+<a class="jxr_linenumber" name="L1271" href="#L1271">1271</a> 	}
+<a class="jxr_linenumber" name="L1272" href="#L1272">1272</a> 
+<a class="jxr_linenumber" name="L1273" href="#L1273">1273</a> 	@Test <strong class="jxr_keyword">void</strong> z01_rootArray_putAndDeleteSingleSegment() {
+<a class="jxr_linenumber" name="L1274" href="#L1274">1274</a> 		<strong class="jxr_keyword">var</strong> model = <strong class="jxr_keyword">new</strong> PathTraversal(<strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>, <span class="jxr_string">"c"</span>});
+<a class="jxr_linenumber" name="L1275" href="#L1275">1275</a> 		model.put(<span class="jxr_string">"1"</span>, <span class="jxr_string">"x"</span>);
+<a class="jxr_linenumber" name="L1276" href="#L1276">1276</a> 		assertEquals(<span class="jxr_string">"x"</span>, model.get(<span class="jxr_string">"1"</span>));
+<a class="jxr_linenumber" name="L1277" href="#L1277">1277</a> 		model.delete(<span class="jxr_string">"0"</span>);
+<a class="jxr_linenumber" name="L1278" href="#L1278">1278</a> 		assertEquals(<span class="jxr_string">"x"</span>, model.get(<span class="jxr_string">"0"</span>));
+<a class="jxr_linenumber" name="L1279" href="#L1279">1279</a> 		assertEquals(<span class="jxr_string">"c"</span>, model.get(<span class="jxr_string">"1"</span>));
+<a class="jxr_linenumber" name="L1280" href="#L1280">1280</a> 	}
+<a class="jxr_linenumber" name="L1281" href="#L1281">1281</a> 
+<a class="jxr_linenumber" name="L1282" href="#L1282">1282</a> 	@Test <strong class="jxr_keyword">void</strong> z02_listIndexOutOfRange_reportedAsNotFound() {
+<a class="jxr_linenumber" name="L1283" href="#L1283">1283</a> 		<strong class="jxr_keyword">var</strong> model = <strong class="jxr_keyword">new</strong> PathTraversal(<strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;(List.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>)));
+<a class="jxr_linenumber" name="L1284" href="#L1284">1284</a> 		<strong class="jxr_keyword">var</strong> e1 = assertThrows(PathTraversalException.<strong class="jxr_keyword">class</strong>, () -&gt; model.put(<span class="jxr_string">"5"</span>, <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L1285" href="#L1285">1285</a> 		assertEquals(404, e1.getStatus());
+<a class="jxr_linenumber" name="L1286" href="#L1286">1286</a> 		<strong class="jxr_keyword">var</strong> e2 = assertThrows(PathTraversalException.<strong class="jxr_keyword">class</strong>, () -&gt; model.delete(<span class="jxr_string">"5"</span>));
+<a class="jxr_linenumber" name="L1287" href="#L1287">1287</a> 		assertEquals(404, e2.getStatus());
+<a class="jxr_linenumber" name="L1288" href="#L1288">1288</a> 	}
+<a class="jxr_linenumber" name="L1289" href="#L1289">1289</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -80,23 +80,21 @@
 <span class="source-line-no">067</span><span id="line-67"> * &lt;/ul&gt;</span>
 <span class="source-line-no">068</span><span id="line-68"> *</span>
 <span class="source-line-no">069</span><span id="line-69"> * @param &lt;B&gt; The implementing builder's self type.</span>
-<span class="source-line-no">070</span><span id="line-70"> * @since 10.0.0</span>
-<span class="source-line-no">071</span><span id="line-71"> */</span>
-<span class="source-line-no">072</span><span id="line-72">public interface BeanStoreOverridable&lt;B extends BeanStoreOverridable&lt;B&gt;&gt; {</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   /**</span>
-<span class="source-line-no">075</span><span id="line-75">    * Installs the supplied {@link BeanStore} as the {@code overridingParent} of the underlying bean store</span>
-<span class="source-line-no">076</span><span id="line-76">    * used by this builder during construction-time reflective injection.</span>
-<span class="source-line-no">077</span><span id="line-77">    *</span>
-<span class="source-line-no">078</span><span id="line-78">    * &lt;p&gt;</span>
-<span class="source-line-no">079</span><span id="line-79">    * Passing {@code null} clears any previously-installed overlay.</span>
-<span class="source-line-no">080</span><span id="line-80">    *</span>
-<span class="source-line-no">081</span><span id="line-81">    * @param store The override layer.  Can be &lt;jk&gt;null&lt;/jk&gt; to clear a previously-set value.</span>
-<span class="source-line-no">082</span><span id="line-82">    * @return This object.</span>
-<span class="source-line-no">083</span><span id="line-83">    * @since 10.0.0</span>
-<span class="source-line-no">084</span><span id="line-84">    */</span>
-<span class="source-line-no">085</span><span id="line-85">   B overridingBeanStore(BeanStore store);</span>
-<span class="source-line-no">086</span><span id="line-86">}</span>
+<span class="source-line-no">070</span><span id="line-70"> */</span>
+<span class="source-line-no">071</span><span id="line-71">public interface BeanStoreOverridable&lt;B extends BeanStoreOverridable&lt;B&gt;&gt; {</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">   /**</span>
+<span class="source-line-no">074</span><span id="line-74">    * Installs the supplied {@link BeanStore} as the {@code overridingParent} of the underlying bean store</span>
+<span class="source-line-no">075</span><span id="line-75">    * used by this builder during construction-time reflective injection.</span>
+<span class="source-line-no">076</span><span id="line-76">    *</span>
+<span class="source-line-no">077</span><span id="line-77">    * &lt;p&gt;</span>
+<span class="source-line-no">078</span><span id="line-78">    * Passing {@code null} clears any previously-installed overlay.</span>
+<span class="source-line-no">079</span><span id="line-79">    *</span>
+<span class="source-line-no">080</span><span id="line-80">    * @param store The override layer.  Can be &lt;jk&gt;null&lt;/jk&gt; to clear a previously-set value.</span>
+<span class="source-line-no">081</span><span id="line-81">    * @return This object.</span>
+<span class="source-line-no">082</span><span id="line-82">    */</span>
+<span class="source-line-no">083</span><span id="line-83">   B overridingBeanStore(BeanStore store);</span>
+<span class="source-line-no">084</span><span id="line-84">}</span>
 
 
 

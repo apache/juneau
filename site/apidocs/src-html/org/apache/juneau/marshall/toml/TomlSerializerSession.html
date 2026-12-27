@@ -205,7 +205,7 @@
 <span class="source-line-no">192</span><span id="line-192">         Object value = e.getValue();</span>
 <span class="source-line-no">193</span><span id="line-193">         BeanPropertyMeta pMeta = e.getKey();</span>
 <span class="source-line-no">194</span><span id="line-194">         ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">195</span><span id="line-195">         String newPath = tablePath.isEmpty() ? key : tablePath + "." + key;</span>
+<span class="source-line-no">195</span><span id="line-195">         String newPath = tablePath.isEmpty() ? w.pathSegment(key) : tablePath + "." + w.pathSegment(key);</span>
 <span class="source-line-no">196</span><span id="line-196"></span>
 <span class="source-line-no">197</span><span id="line-197">         if (nn(value)) {</span>
 <span class="source-line-no">198</span><span id="line-198">            w.blankLine();</span>
@@ -443,7 +443,7 @@
 <span class="source-line-no">430</span><span id="line-430">         Object v = e.getValue();</span>
 <span class="source-line-no">431</span><span id="line-431">         if (!checkNull.test(v))</span>
 <span class="source-line-no">432</span><span id="line-432">            return;</span>
-<span class="source-line-no">433</span><span id="line-433">         writeMapEntry(w, path.isEmpty() ? k : path + "." + k, k, v, type);</span>
+<span class="source-line-no">433</span><span id="line-433">         writeMapEntry(w, path.isEmpty() ? w.pathSegment(k) : path + "." + w.pathSegment(k), k, v, type);</span>
 <span class="source-line-no">434</span><span id="line-434">      });</span>
 <span class="source-line-no">435</span><span id="line-435">   }</span>
 <span class="source-line-no">436</span><span id="line-436"></span>

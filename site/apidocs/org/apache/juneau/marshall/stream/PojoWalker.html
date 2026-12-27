@@ -47,13 +47,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-56">PojoWalker</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-58">PojoWalker</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Format-neutral POJO walker that re-emits an arbitrary object graph through a <a href="TokenWriter.html" title="interface in org.apache.juneau.marshall.stream"><code>TokenWriter</code></a>.
 
@@ -100,6 +100,7 @@ loadScripts(document, 'script');</script>
       <a href="PojoWalker.Options.html#context()"><code>PojoWalker.Options.context()</code></a>) so swaps / bean-filters / locale / timezone honor the same
       per-invocation configuration as <code>serialize(...)</code>; it falls back to
       <a href="../MarshallingContext.html#DEFAULT"><code>MarshallingContext.DEFAULT</code></a> only when no context is supplied.
+   <li>Nesting deeper than <a href="#MAX_WALK_DEPTH"><code>MAX_WALK_DEPTH</code></a> throws <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a> instead of exhausting the stack.
    <li>Self-referencing graphs are guarded by an identity-based ancestor check: re-entering an
       object already on the current walk path throws <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a> rather than
       recursing until the stack overflows.  (Shared but acyclic references &mdash; the same node
@@ -121,6 +122,23 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="PojoWalker.Options.html" class="type-name-link" title="class in org.apache.juneau.marshall.stream">PojoWalker.Options</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Databind-level settings honored by <a href="PojoWalker.html" title="class in org.apache.juneau.marshall.stream"><code>PojoWalker</code></a>.</div>
+</div>
+</div>
+</section>
+</li>
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_WALK_DEPTH" class="member-name-link">MAX_WALK_DEPTH</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Maximum nesting depth of containers and beans walked before the walk fails.</div>
 </div>
 </div>
 </section>
@@ -163,6 +181,32 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="MAX_WALK_DEPTH">
+<h3>MAX_WALK_DEPTH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-70">MAX_WALK_DEPTH</a></span></div>
+<div class="block">Maximum nesting depth of containers and beans walked before the walk fails.
+
+ <p>
+ Matches the default parse depth of <a href="../parser/ParserSession.html" title="class in org.apache.juneau.marshall.parser"><code>ParserSession</code></a>.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.marshall.stream.PojoWalker.MAX_WALK_DEPTH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -171,7 +215,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="walk(org.apache.juneau.marshall.stream.TokenWriter,java.lang.Object)">
 <h3>walk</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-121">walk</a></span><wbr><span class="parameters">(<a href="TokenWriter.html" title="interface in org.apache.juneau.marshall.stream">TokenWriter</a>&nbsp;w,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-131">walk</a></span><wbr><span class="parameters">(<a href="TokenWriter.html" title="interface in org.apache.juneau.marshall.stream">TokenWriter</a>&nbsp;w,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span>
                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Walks the given value and emits its structure through the given writer using
@@ -188,7 +232,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="walk(org.apache.juneau.marshall.stream.TokenWriter,java.lang.Object,org.apache.juneau.marshall.stream.PojoWalker.Options)">
 <h3>walk</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-134">walk</a></span><wbr><span class="parameters">(<a href="TokenWriter.html" title="interface in org.apache.juneau.marshall.stream">TokenWriter</a>&nbsp;w,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/stream/PojoWalker.html#line-144">walk</a></span><wbr><span class="parameters">(<a href="TokenWriter.html" title="interface in org.apache.juneau.marshall.stream">TokenWriter</a>&nbsp;w,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="PojoWalker.Options.html" title="class in org.apache.juneau.marshall.stream">PojoWalker.Options</a>&nbsp;options)</span>
                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>

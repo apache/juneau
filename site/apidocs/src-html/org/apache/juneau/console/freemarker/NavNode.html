@@ -46,110 +46,108 @@
 <span class="source-line-no">033</span><span id="line-33"> *    &lt;jv&gt;home&lt;/jv&gt;.add(&lt;js&gt;"about"&lt;/js&gt;, &lt;js&gt;"About"&lt;/js&gt;, &lt;js&gt;"/home/about"&lt;/js&gt;);</span>
 <span class="source-line-no">034</span><span id="line-34"> *    &lt;jv&gt;root&lt;/jv&gt;.find(List.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"home"&lt;/js&gt;, &lt;js&gt;"about"&lt;/js&gt;)).map(NavNode::label);  &lt;jc&gt;// Optional[About]&lt;/jc&gt;</span>
 <span class="source-line-no">035</span><span id="line-35"> * &lt;/p&gt;</span>
-<span class="source-line-no">036</span><span id="line-36"> *</span>
-<span class="source-line-no">037</span><span id="line-37"> * @since 10.0.0</span>
-<span class="source-line-no">038</span><span id="line-38"> */</span>
-<span class="source-line-no">039</span><span id="line-39">public final class NavNode {</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">   private final NavNode parent;</span>
-<span class="source-line-no">042</span><span id="line-42">   private final String id;</span>
-<span class="source-line-no">043</span><span id="line-43">   private final String label;</span>
-<span class="source-line-no">044</span><span id="line-44">   private final String href;</span>
-<span class="source-line-no">045</span><span id="line-45">   private final List&lt;NavNode&gt; children = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   private NavNode(NavNode parent, String id, String label, String href) {</span>
-<span class="source-line-no">048</span><span id="line-48">      this.parent = parent;</span>
-<span class="source-line-no">049</span><span id="line-49">      this.id = id;</span>
-<span class="source-line-no">050</span><span id="line-50">      this.label = label;</span>
-<span class="source-line-no">051</span><span id="line-51">      this.href = href;</span>
-<span class="source-line-no">052</span><span id="line-52">   }</span>
-<span class="source-line-no">053</span><span id="line-53"></span>
-<span class="source-line-no">054</span><span id="line-54">   static NavNode root() {</span>
-<span class="source-line-no">055</span><span id="line-55">      return new NavNode(null, null, null, null);</span>
-<span class="source-line-no">056</span><span id="line-56">   }</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">   /**</span>
-<span class="source-line-no">059</span><span id="line-59">    * Appends a child node.</span>
-<span class="source-line-no">060</span><span id="line-60">    *</span>
-<span class="source-line-no">061</span><span id="line-61">    * @param nodeId The node id, unique among its siblings.</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param label The visible label.</span>
-<span class="source-line-no">063</span><span id="line-63">    * @param hrefOrNull The link target, or &lt;jk&gt;null&lt;/jk&gt; for a parent-only node.</span>
-<span class="source-line-no">064</span><span id="line-64">    * @return The new child.</span>
-<span class="source-line-no">065</span><span id="line-65">    * @throws TemplateModelException If a sibling already has this id (E-3).</span>
-<span class="source-line-no">066</span><span id="line-66">    */</span>
-<span class="source-line-no">067</span><span id="line-67">   public NavNode add(String nodeId, String label, String hrefOrNull) throws TemplateModelException {</span>
-<span class="source-line-no">068</span><span id="line-68">      for (var c : children)</span>
-<span class="source-line-no">069</span><span id="line-69">         if (c.id.equals(nodeId))</span>
-<span class="source-line-no">070</span><span id="line-70">            throw FtlAttrLists.reject(f("&lt;@node id='%s'&gt; duplicates a sibling id under '%s'.", nodeId,</span>
-<span class="source-line-no">071</span><span id="line-71">               n(this.id) ? "(root)" : String.join("/", idPath())));</span>
-<span class="source-line-no">072</span><span id="line-72">      var n = new NavNode(this, nodeId, label, hrefOrNull);</span>
-<span class="source-line-no">073</span><span id="line-73">      children.add(n);</span>
-<span class="source-line-no">074</span><span id="line-74">      return n;</span>
-<span class="source-line-no">075</span><span id="line-75">   }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">   /**</span>
-<span class="source-line-no">078</span><span id="line-78">    * Walks a root-first id path from this node.</span>
-<span class="source-line-no">079</span><span id="line-79">    *</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param idPath The ids, root first.</span>
-<span class="source-line-no">081</span><span id="line-81">    * @return The node at the end of the path, or empty.</span>
-<span class="source-line-no">082</span><span id="line-82">    */</span>
-<span class="source-line-no">083</span><span id="line-83">   public Optional&lt;NavNode&gt; find(List&lt;String&gt; idPath) {</span>
-<span class="source-line-no">084</span><span id="line-84">      var n = this;</span>
-<span class="source-line-no">085</span><span id="line-85">      for (var step : idPath) {</span>
-<span class="source-line-no">086</span><span id="line-86">         NavNode next = null;</span>
-<span class="source-line-no">087</span><span id="line-87">         for (var c : n.children)</span>
-<span class="source-line-no">088</span><span id="line-88">            if (c.id.equals(step))</span>
-<span class="source-line-no">089</span><span id="line-89">               next = c;</span>
-<span class="source-line-no">090</span><span id="line-90">         if (n(next))</span>
-<span class="source-line-no">091</span><span id="line-91">            return Optional.empty();</span>
-<span class="source-line-no">092</span><span id="line-92">         n = next;</span>
-<span class="source-line-no">093</span><span id="line-93">      }</span>
-<span class="source-line-no">094</span><span id="line-94">      return Optional.of(n);</span>
-<span class="source-line-no">095</span><span id="line-95">   }</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">   /** @return The id, or &lt;jk&gt;null&lt;/jk&gt; for the synthetic root. */</span>
-<span class="source-line-no">098</span><span id="line-98">   public String id() { return id; }</span>
-<span class="source-line-no">099</span><span id="line-99"></span>
-<span class="source-line-no">100</span><span id="line-100">   /** @return The label. */</span>
-<span class="source-line-no">101</span><span id="line-101">   public String label() { return label; }</span>
-<span class="source-line-no">102</span><span id="line-102"></span>
-<span class="source-line-no">103</span><span id="line-103">   /** @return The href, or &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">104</span><span id="line-104">   public String href() { return href; }</span>
-<span class="source-line-no">105</span><span id="line-105"></span>
-<span class="source-line-no">106</span><span id="line-106">   /** @return The children, unmodifiable. */</span>
-<span class="source-line-no">107</span><span id="line-107">   public List&lt;NavNode&gt; children() { return u(children); }</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">   List&lt;String&gt; idPath() {</span>
-<span class="source-line-no">110</span><span id="line-110">      var out = new LinkedList&lt;String&gt;();</span>
-<span class="source-line-no">111</span><span id="line-111">      for (var n = this; nn(n) &amp;&amp; nn(n.id); n = n.parent)</span>
-<span class="source-line-no">112</span><span id="line-112">         out.addFirst(n.id);</span>
-<span class="source-line-no">113</span><span id="line-113">      return out;</span>
-<span class="source-line-no">114</span><span id="line-114">   }</span>
-<span class="source-line-no">115</span><span id="line-115"></span>
-<span class="source-line-no">116</span><span id="line-116">   List&lt;String&gt; paths() {</span>
-<span class="source-line-no">117</span><span id="line-117">      var out = new ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">118</span><span id="line-118">      for (var c : children) {</span>
-<span class="source-line-no">119</span><span id="line-119">         out.add(String.join("/", c.idPath()));</span>
-<span class="source-line-no">120</span><span id="line-120">         out.addAll(c.paths());</span>
-<span class="source-line-no">121</span><span id="line-121">      }</span>
-<span class="source-line-no">122</span><span id="line-122">      return out;</span>
-<span class="source-line-no">123</span><span id="line-123">   }</span>
-<span class="source-line-no">124</span><span id="line-124"></span>
-<span class="source-line-no">125</span><span id="line-125">   List&lt;Map&lt;String,Object&gt;&gt; toList() {</span>
-<span class="source-line-no">126</span><span id="line-126">      var out = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
-<span class="source-line-no">127</span><span id="line-127">      for (var c : children) {</span>
-<span class="source-line-no">128</span><span id="line-128">         var m = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">129</span><span id="line-129">         m.put("id", c.id);</span>
-<span class="source-line-no">130</span><span id="line-130">         m.put("label", c.label);</span>
-<span class="source-line-no">131</span><span id="line-131">         if (nn(c.href))</span>
-<span class="source-line-no">132</span><span id="line-132">            m.put("href", c.href);</span>
-<span class="source-line-no">133</span><span id="line-133">         if (! c.children.isEmpty())</span>
-<span class="source-line-no">134</span><span id="line-134">            m.put("children", c.toList());</span>
-<span class="source-line-no">135</span><span id="line-135">         out.add(m);</span>
-<span class="source-line-no">136</span><span id="line-136">      }</span>
-<span class="source-line-no">137</span><span id="line-137">      return out;</span>
-<span class="source-line-no">138</span><span id="line-138">   }</span>
-<span class="source-line-no">139</span><span id="line-139">}</span>
+<span class="source-line-no">036</span><span id="line-36"> */</span>
+<span class="source-line-no">037</span><span id="line-37">public final class NavNode {</span>
+<span class="source-line-no">038</span><span id="line-38"></span>
+<span class="source-line-no">039</span><span id="line-39">   private final NavNode parent;</span>
+<span class="source-line-no">040</span><span id="line-40">   private final String id;</span>
+<span class="source-line-no">041</span><span id="line-41">   private final String label;</span>
+<span class="source-line-no">042</span><span id="line-42">   private final String href;</span>
+<span class="source-line-no">043</span><span id="line-43">   private final List&lt;NavNode&gt; children = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   private NavNode(NavNode parent, String id, String label, String href) {</span>
+<span class="source-line-no">046</span><span id="line-46">      this.parent = parent;</span>
+<span class="source-line-no">047</span><span id="line-47">      this.id = id;</span>
+<span class="source-line-no">048</span><span id="line-48">      this.label = label;</span>
+<span class="source-line-no">049</span><span id="line-49">      this.href = href;</span>
+<span class="source-line-no">050</span><span id="line-50">   }</span>
+<span class="source-line-no">051</span><span id="line-51"></span>
+<span class="source-line-no">052</span><span id="line-52">   static NavNode root() {</span>
+<span class="source-line-no">053</span><span id="line-53">      return new NavNode(null, null, null, null);</span>
+<span class="source-line-no">054</span><span id="line-54">   }</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">   /**</span>
+<span class="source-line-no">057</span><span id="line-57">    * Appends a child node.</span>
+<span class="source-line-no">058</span><span id="line-58">    *</span>
+<span class="source-line-no">059</span><span id="line-59">    * @param nodeId The node id, unique among its siblings.</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param label The visible label.</span>
+<span class="source-line-no">061</span><span id="line-61">    * @param hrefOrNull The link target, or &lt;jk&gt;null&lt;/jk&gt; for a parent-only node.</span>
+<span class="source-line-no">062</span><span id="line-62">    * @return The new child.</span>
+<span class="source-line-no">063</span><span id="line-63">    * @throws TemplateModelException If a sibling already has this id (E-3).</span>
+<span class="source-line-no">064</span><span id="line-64">    */</span>
+<span class="source-line-no">065</span><span id="line-65">   public NavNode add(String nodeId, String label, String hrefOrNull) throws TemplateModelException {</span>
+<span class="source-line-no">066</span><span id="line-66">      for (var c : children)</span>
+<span class="source-line-no">067</span><span id="line-67">         if (c.id.equals(nodeId))</span>
+<span class="source-line-no">068</span><span id="line-68">            throw FtlAttrLists.reject(f("&lt;@node id='%s'&gt; duplicates a sibling id under '%s'.", nodeId,</span>
+<span class="source-line-no">069</span><span id="line-69">               n(this.id) ? "(root)" : String.join("/", idPath())));</span>
+<span class="source-line-no">070</span><span id="line-70">      var n = new NavNode(this, nodeId, label, hrefOrNull);</span>
+<span class="source-line-no">071</span><span id="line-71">      children.add(n);</span>
+<span class="source-line-no">072</span><span id="line-72">      return n;</span>
+<span class="source-line-no">073</span><span id="line-73">   }</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">   /**</span>
+<span class="source-line-no">076</span><span id="line-76">    * Walks a root-first id path from this node.</span>
+<span class="source-line-no">077</span><span id="line-77">    *</span>
+<span class="source-line-no">078</span><span id="line-78">    * @param idPath The ids, root first.</span>
+<span class="source-line-no">079</span><span id="line-79">    * @return The node at the end of the path, or empty.</span>
+<span class="source-line-no">080</span><span id="line-80">    */</span>
+<span class="source-line-no">081</span><span id="line-81">   public Optional&lt;NavNode&gt; find(List&lt;String&gt; idPath) {</span>
+<span class="source-line-no">082</span><span id="line-82">      var n = this;</span>
+<span class="source-line-no">083</span><span id="line-83">      for (var step : idPath) {</span>
+<span class="source-line-no">084</span><span id="line-84">         NavNode next = null;</span>
+<span class="source-line-no">085</span><span id="line-85">         for (var c : n.children)</span>
+<span class="source-line-no">086</span><span id="line-86">            if (c.id.equals(step))</span>
+<span class="source-line-no">087</span><span id="line-87">               next = c;</span>
+<span class="source-line-no">088</span><span id="line-88">         if (n(next))</span>
+<span class="source-line-no">089</span><span id="line-89">            return Optional.empty();</span>
+<span class="source-line-no">090</span><span id="line-90">         n = next;</span>
+<span class="source-line-no">091</span><span id="line-91">      }</span>
+<span class="source-line-no">092</span><span id="line-92">      return Optional.of(n);</span>
+<span class="source-line-no">093</span><span id="line-93">   }</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">   /** @return The id, or &lt;jk&gt;null&lt;/jk&gt; for the synthetic root. */</span>
+<span class="source-line-no">096</span><span id="line-96">   public String id() { return id; }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">   /** @return The label. */</span>
+<span class="source-line-no">099</span><span id="line-99">   public String label() { return label; }</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">   /** @return The href, or &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">102</span><span id="line-102">   public String href() { return href; }</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">   /** @return The children, unmodifiable. */</span>
+<span class="source-line-no">105</span><span id="line-105">   public List&lt;NavNode&gt; children() { return u(children); }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">   List&lt;String&gt; idPath() {</span>
+<span class="source-line-no">108</span><span id="line-108">      var out = new LinkedList&lt;String&gt;();</span>
+<span class="source-line-no">109</span><span id="line-109">      for (var n = this; nn(n) &amp;&amp; nn(n.id); n = n.parent)</span>
+<span class="source-line-no">110</span><span id="line-110">         out.addFirst(n.id);</span>
+<span class="source-line-no">111</span><span id="line-111">      return out;</span>
+<span class="source-line-no">112</span><span id="line-112">   }</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">   List&lt;String&gt; paths() {</span>
+<span class="source-line-no">115</span><span id="line-115">      var out = new ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">116</span><span id="line-116">      for (var c : children) {</span>
+<span class="source-line-no">117</span><span id="line-117">         out.add(String.join("/", c.idPath()));</span>
+<span class="source-line-no">118</span><span id="line-118">         out.addAll(c.paths());</span>
+<span class="source-line-no">119</span><span id="line-119">      }</span>
+<span class="source-line-no">120</span><span id="line-120">      return out;</span>
+<span class="source-line-no">121</span><span id="line-121">   }</span>
+<span class="source-line-no">122</span><span id="line-122"></span>
+<span class="source-line-no">123</span><span id="line-123">   List&lt;Map&lt;String,Object&gt;&gt; toList() {</span>
+<span class="source-line-no">124</span><span id="line-124">      var out = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
+<span class="source-line-no">125</span><span id="line-125">      for (var c : children) {</span>
+<span class="source-line-no">126</span><span id="line-126">         var m = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">127</span><span id="line-127">         m.put("id", c.id);</span>
+<span class="source-line-no">128</span><span id="line-128">         m.put("label", c.label);</span>
+<span class="source-line-no">129</span><span id="line-129">         if (nn(c.href))</span>
+<span class="source-line-no">130</span><span id="line-130">            m.put("href", c.href);</span>
+<span class="source-line-no">131</span><span id="line-131">         if (! c.children.isEmpty())</span>
+<span class="source-line-no">132</span><span id="line-132">            m.put("children", c.toList());</span>
+<span class="source-line-no">133</span><span id="line-133">         out.add(m);</span>
+<span class="source-line-no">134</span><span id="line-134">      }</span>
+<span class="source-line-no">135</span><span id="line-135">      return out;</span>
+<span class="source-line-no">136</span><span id="line-136">   }</span>
+<span class="source-line-no">137</span><span id="line-137">}</span>
 
 
 

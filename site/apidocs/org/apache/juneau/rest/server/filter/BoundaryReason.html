@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-40">BoundaryReason</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-38">BoundaryReason</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a>&gt;</span></div>
 <div class="block">Why a <a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter"><code>RequestBoundary</code></a> refused a request.
 
@@ -103,10 +103,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter"><code>BoundaryResult</code></a>
    <li class='jc'><a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter"><code>RequestBoundary</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -259,7 +255,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="HOST_MISMATCH">
 <h3>HOST_MISMATCH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-49">HOST_MISMATCH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-47">HOST_MISMATCH</a></span></div>
 <div class="block">The <code>Host</code> header was absent or was not the configured authority.
 
  <p>
@@ -270,35 +266,35 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="HOST_MISSING">
 <h3>HOST_MISSING</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-52">HOST_MISSING</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-50">HOST_MISSING</a></span></div>
 <div class="block">The <code>Host</code> header was absent.  Answered with 400 Bad Request.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="HOST_MALFORMED">
 <h3>HOST_MALFORMED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-55">HOST_MALFORMED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-53">HOST_MALFORMED</a></span></div>
 <div class="block">The <code>Host</code> header could not be parsed as a host and optional port.  Answered with 400 Bad Request.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="HOST_NOT_ALLOWED">
 <h3>HOST_NOT_ALLOWED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-58">HOST_NOT_ALLOWED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-56">HOST_NOT_ALLOWED</a></span></div>
 <div class="block">The <code>Host</code> header parsed, but is not one of the configured allowed hosts.  Answered with 421 Misdirected Request.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="ORIGIN_MISSING">
 <h3>ORIGIN_MISSING</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-61">ORIGIN_MISSING</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-59">ORIGIN_MISSING</a></span></div>
 <div class="block">A state-changing request carried no <code>Origin</code> header.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="ORIGIN_NULL">
 <h3>ORIGIN_NULL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-67">ORIGIN_NULL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-65">ORIGIN_NULL</a></span></div>
 <div class="block">A state-changing request carried the literal <code>Origin</code> value <code>null</code>, which browsers send for opaque
  origins such as a sandboxed frame.  Answered with 403 Forbidden.</div>
 </section>
@@ -306,14 +302,14 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="ORIGIN_MISMATCH">
 <h3>ORIGIN_MISMATCH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-70">ORIGIN_MISMATCH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-68">ORIGIN_MISMATCH</a></span></div>
 <div class="block">A state-changing request's <code>Origin</code> was not this server's origin.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FETCH_SITE_NOT_SAME_ORIGIN">
 <h3>FETCH_SITE_NOT_SAME_ORIGIN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-76">FETCH_SITE_NOT_SAME_ORIGIN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-74">FETCH_SITE_NOT_SAME_ORIGIN</a></span></div>
 <div class="block">A state-changing request's <code>Sec-Fetch-Site</code> was present and was not <code>same-origin</code>.  Answered with
  403 Forbidden.</div>
 </section>
@@ -321,7 +317,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="SIMPLE_REQUEST_WITHOUT_ORIGIN">
 <h3>SIMPLE_REQUEST_WITHOUT_ORIGIN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-82">SIMPLE_REQUEST_WITHOUT_ORIGIN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-80">SIMPLE_REQUEST_WITHOUT_ORIGIN</a></span></div>
 <div class="block">A state-changing request with no <code>Origin</code> and no fetch metadata was one a cross-origin page could send
  without a preflight.  Answered with 403 Forbidden.</div>
 </section>
@@ -329,28 +325,28 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="CONTENT_TYPE_NOT_JSON">
 <h3>CONTENT_TYPE_NOT_JSON</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-85">CONTENT_TYPE_NOT_JSON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-83">CONTENT_TYPE_NOT_JSON</a></span></div>
 <div class="block">A state-changing request's content type was not <code>application/json</code>.  Answered with 415 Unsupported Media Type.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CSRF_TOKEN_MISSING">
 <h3>CSRF_TOKEN_MISSING</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-88">CSRF_TOKEN_MISSING</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-86">CSRF_TOKEN_MISSING</a></span></div>
 <div class="block">A state-changing request carried no CSRF token header.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CSRF_TOKEN_MISMATCH">
 <h3>CSRF_TOKEN_MISMATCH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-91">CSRF_TOKEN_MISMATCH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-89">CSRF_TOKEN_MISMATCH</a></span></div>
 <div class="block">A state-changing request's CSRF token was not the expected token.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FORWARDED_HOST_MISSING">
 <h3>FORWARDED_HOST_MISSING</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-97">FORWARDED_HOST_MISSING</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-95">FORWARDED_HOST_MISSING</a></span></div>
 <div class="block"><a href="CsrfBoundary.Builder.html#trustedForwarding(org.apache.juneau.rest.server.filter.CsrfBoundary.ForwardedSource)"><code>Trusted forwarding</code></a> is on and the
  request carried no forwarded host (or, for <code>Forwarded</code>, no usable element).  Answered with 403 Forbidden.</div>
 </section>
@@ -358,14 +354,14 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="FORWARDED_PROTO_MISSING">
 <h3>FORWARDED_PROTO_MISSING</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-100">FORWARDED_PROTO_MISSING</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-98">FORWARDED_PROTO_MISSING</a></span></div>
 <div class="block">Trusted forwarding is on and the request carried a forwarded host but no forwarded proto.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FORWARDED_HOST_MALFORMED">
 <h3>FORWARDED_HOST_MALFORMED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-107">FORWARDED_HOST_MALFORMED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-105">FORWARDED_HOST_MALFORMED</a></span></div>
 <div class="block">Trusted forwarding is on and the forwarded host, or the <code>Forwarded</code> header, was malformed.  Answered with
  403 Forbidden.  Also used when the order of the header's lines cannot be established (a handshake map that holds
  the name under more than one spelling, or a container that will not enumerate the lines).</div>
@@ -374,7 +370,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="FORWARDED_PROTO_MALFORMED">
 <h3>FORWARDED_PROTO_MALFORMED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-114">FORWARDED_PROTO_MALFORMED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-112">FORWARDED_PROTO_MALFORMED</a></span></div>
 <div class="block">Trusted forwarding is on and the forwarded proto was not <code>http</code> or <code>https</code>.  Answered with 403
  Forbidden.  Also used when the order of the proto header's lines cannot be established (see
  <a href="#FORWARDED_HOST_MALFORMED"><code>FORWARDED_HOST_MALFORMED</code></a>).</div>
@@ -383,21 +379,21 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="FORWARDED_HOPS_INSUFFICIENT">
 <h3>FORWARDED_HOPS_INSUFFICIENT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-117">FORWARDED_HOPS_INSUFFICIENT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-115">FORWARDED_HOPS_INSUFFICIENT</a></span></div>
 <div class="block">Trusted forwarding is on and the forwarded header held fewer entries than the trusted hop count.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FORWARDED_HOPS_MISMATCH">
 <h3>FORWARDED_HOPS_MISMATCH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-120">FORWARDED_HOPS_MISMATCH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-118">FORWARDED_HOPS_MISMATCH</a></span></div>
 <div class="block">Trusted forwarding is on and the forwarded host and proto held different numbers of entries.  Answered with 403 Forbidden.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FORWARDED_CONTAINER_MISMATCH">
 <h3>FORWARDED_CONTAINER_MISMATCH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-126">FORWARDED_CONTAINER_MISMATCH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-124">FORWARDED_CONTAINER_MISMATCH</a></span></div>
 <div class="block">Trusted forwarding is on and the container's own view of the request disagrees with the forwarded origin.
  Answered with 403 Forbidden.</div>
 </section>
@@ -405,7 +401,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="FORWARDED_PEER_NOT_TRUSTED">
 <h3>FORWARDED_PEER_NOT_TRUSTED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-133">FORWARDED_PEER_NOT_TRUSTED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-131">FORWARDED_PEER_NOT_TRUSTED</a></span></div>
 <div class="block">Trusted forwarding is on with a <a href="CsrfBoundary.Builder.html#trustedProxies(java.lang.String...)"><code>peer allow-list</code></a>, and a
  forwarded host arrived from a peer that is not on it (or whose address the container did not report).
  Answered with 403 Forbidden.</div>
@@ -422,7 +418,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-40">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-38">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -434,7 +430,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-40">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter">BoundaryReason</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/BoundaryReason.html#line-38">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 

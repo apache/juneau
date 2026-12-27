@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-52">RequestIdFilter</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-50">RequestIdFilter</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Thin configuration façade over the always-on request-id correlation resolver.
 
@@ -99,10 +99,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../RequestIdSettings.html" title="class in org.apache.juneau.rest.server"><code>RequestIdSettings</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerLoggingAndDebugging">Logging / Debugging</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -207,7 +203,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="HEADER_REQUEST_ID">
 <h3>HEADER_REQUEST_ID</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-58">HEADER_REQUEST_ID</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-56">HEADER_REQUEST_ID</a></span></div>
 <div class="block">Standard request and response header name for the request id.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -224,7 +220,7 @@ loadScripts(document, 'script');</script>
 <h3>DEFAULT_VALIDATOR_PATTERN</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="10.0.0",
             <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=false)
-</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-66">DEFAULT_VALIDATOR_PATTERN</a></span></div>
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-64">DEFAULT_VALIDATOR_PATTERN</a></span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">The resolver now defaults to sanitize-and-accept (see <a href="../RequestIdSettings.html" title="class in org.apache.juneau.rest.server"><code>RequestIdSettings</code></a>); this pattern is no
    longer applied.</div>
@@ -251,7 +247,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.filter.RequestIdFilter.Builder)">
 <h3>RequestIdFilter</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-77">RequestIdFilter</a></span><wbr><span class="parameters">(<a href="RequestIdFilter.Builder.html" title="class in org.apache.juneau.rest.server.filter">RequestIdFilter.Builder</a>&nbsp;b)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-75">RequestIdFilter</a></span><wbr><span class="parameters">(<a href="RequestIdFilter.Builder.html" title="class in org.apache.juneau.rest.server.filter">RequestIdFilter.Builder</a>&nbsp;b)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -270,7 +266,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RequestIdFilter.Builder.html" title="class in org.apache.juneau.rest.server.filter">RequestIdFilter.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-86">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RequestIdFilter.Builder.html" title="class in org.apache.juneau.rest.server.filter">RequestIdFilter.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-84">create</a></span>()</div>
 <div class="block">Creates a new builder.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -281,7 +277,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="apply(jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse)">
 <h3>apply</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-102">apply</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestIdFilter.html#line-100">apply</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req,
  jakarta.servlet.http.HttpServletResponse&nbsp;res)</span></div>
 <div class="block">Re-echoes the correlation id already resolved by the always-on <a href="../RestSession.html" title="class in org.apache.juneau.rest.server"><code>RestSession</code></a> resolver.
 

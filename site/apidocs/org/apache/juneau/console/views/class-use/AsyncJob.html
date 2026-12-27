@@ -114,6 +114,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Returns the job registered under the specified idempotency key, or atomically creates and registers one.</div>
 </div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AsyncJobRegistry.</span><code><a href="../AsyncJobRegistry.html#tryCreateOwnedBy(java.lang.String)" class="member-name-link">tryCreateOwnedBy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;owner)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Attempts to create and register a new job that is already bound to the specified owner.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">AsyncJobRegistry.</span><code><a href="../AsyncJobRegistry.html#tryCreateOwnedBy(java.lang.String,java.time.Duration)" class="member-name-link">tryCreateOwnedBy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;owner,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;jobTimeout)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Attempts to create and register a new owned job with its own hard timeout.</div>
+</div>
 </div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">org.apache.juneau.console.views</a> with parameters of type <a href="../AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a></span></div>
 <div class="summary-table three-column-summary">
@@ -125,6 +136,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Builds a reference to the given job using <code>servlet:</code>-relative URLs against the <a href="../AsyncJobsMixin.html" title="interface in org.apache.juneau.console.views"><code>AsyncJobsMixin</code></a>
  mount &mdash; the same <code>servlet:</code> convention <code>ViewsMixin</code> uses for its asset URLs.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../ExportJobRef.html" title="class in org.apache.juneau.console.views">ExportJobRef</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ExportJobRef.</span><code><a href="../ExportJobRef.html#of(org.apache.juneau.console.views.AsyncJob,long)" class="member-name-link">of</a><wbr>(<a href="../AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&nbsp;job,
+ long&nbsp;rowsExpected)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Builds a reference to the given job using <code>servlet:</code>-relative URLs.</div>
 </div>
 </div>
 </section>

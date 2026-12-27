@@ -343,7 +343,7 @@
 <a class="jxr_linenumber" name="L335" href="#L335">335</a> 		assertEquals(List.of(<span class="jxr_string">"1"</span>, <span class="jxr_string">"2"</span>, <span class="jxr_string">"3"</span>), bulk.get(<span class="jxr_string">"requestBody_ids"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L336" href="#L336">336</a> 		assertNotNull(bulk.get(<span class="jxr_string">"requestBody_idempotencyKey"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L337" href="#L337">337</a> 		assertEquals(List.of(<span class="jxr_string">"idempotencyKey"</span>, <span class="jxr_string">"ids"</span>), bulk.get(<span class="jxr_string">"requestBodyKeys"</span>), () -&gt; report.toString());
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		assertEquals(Boolean.TRUE, bulk.get(<span class="jxr_string">"requestHadCsrfHeader"</span>), () -&gt; report.toString());
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		assertEquals(Boolean.TRUE, bulk.get(<span class="jxr_string">"requestHadRequestTokenHeader"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L339" href="#L339">339</a> 	}
 <a class="jxr_linenumber" name="L340" href="#L340">340</a> 
 <a class="jxr_linenumber" name="L341" href="#L341">341</a> 	@Test <strong class="jxr_keyword">void</strong> i02_aggregateMode_appliesTheReturnedBulkResult() {

@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="id,meta,popover")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-51">Render</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-49">Render</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A named cell-renderer reference in the <code>VIEW_META</code> wire contract.
 
@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
  <code>juneau-renders.js</code> registry looks up <a href="#id"><code>id</code></a> and invokes the matching renderer, passing the
  <a href="#meta"><code>meta</code></a> map through as per-column context (and painting <a href="#popover"><code>popover</code></a>, when present, from row data
  already on the client).  Typed factories exist for the renderers that take structured metadata:
- <a href="#progress(int)"><code>progress(int)</code></a> and <a href="#pill(java.lang.String)"><code>pill(String)</code></a>.  Timestamp renderers (<code>ts-zulu</code>, <code>datetime</code>)
+ <a href="#progress(int)"><code>progress(int)</code></a>, <a href="#pill(java.lang.String)"><code>pill(String)</code></a> and <a href="#spark()"><code>spark()</code></a>.  Timestamp renderers (<code>ts-zulu</code>, <code>datetime</code>)
  honor <code>meta.popup</code>: <code>off</code> disables the local/California hover popup; <code>ts-zulu</code> defaults
  the popup on, <code>datetime</code> defaults it off.
 
@@ -102,10 +102,6 @@ loadScripts(document, 'script');</script>
  <ul>
    <li class='jc'><a href="ViewTable.html" title="class in org.apache.juneau.console.views"><code>ViewTable</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -172,10 +168,50 @@ loadScripts(document, 'script');</script>
 <div class="block">Pins one cell value of a <code>pill</code> column to a categorical palette slot.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#meta(java.lang.String,java.lang.Object)" class="member-name-link">meta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dots(boolean)" class="member-name-link">dots</a><wbr>(boolean&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Marks the minimum and maximum points of a <code>spark</code> renderer with a dot.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height(int)" class="member-name-link">height</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the height of a <code>spark</code> renderer.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#kind(java.lang.String)" class="member-name-link">kind</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the sparkline shape of a <code>spark</code> renderer.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label(java.lang.String)" class="member-name-link">label</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the accessible name that starts the summary of a <code>spark</code> renderer (the default is <code>Trend</code>).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lastDot(boolean)" class="member-name-link">lastDot</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Draws a dot on the last point of a <code>spark</code> renderer and shows the last value beside it.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#max(double)" class="member-name-link">max</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Pins the upper bound of the value axis of a <code>spark</code> renderer (the default is the series maximum).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxPoints(int)" class="member-name-link">maxPoints</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Caps the number of points a <code>spark</code> renderer draws; the client draws no more than that.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#meta(java.lang.String,java.lang.Object)" class="member-name-link">meta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a metadata key/value pair to this renderer reference.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#min(double)" class="member-name-link">min</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Pins the lower bound of the value axis of a <code>spark</code> renderer (the default is the series minimum).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.String)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
@@ -219,11 +255,21 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a <code>progress</code> renderer with maximum and optional warn/exceeds thresholds.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tone(java.lang.String,org.apache.juneau.console.widgets.StatusTone)" class="member-name-link">tone</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#spark()" class="member-name-link">spark</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a <code>spark</code> renderer: a sparkline drawn from a series cell.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tone(java.lang.String,org.apache.juneau.console.widgets.StatusTone)" class="member-name-link">tone</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;tone)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Maps one cell value to a status tone on a <code>pill</code> renderer.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#width(int)" class="member-name-link">width</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the width of a <code>spark</code> renderer.</div>
 </div>
 </div>
 </div>
@@ -245,21 +291,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-58">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-56">id</a></span></div>
 <div class="block">The renderer id (registry key in <code>juneau-renders.js</code>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="meta">
 <h3>meta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-61">meta</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-59">meta</a></span></div>
 <div class="block">Optional per-column renderer metadata.  Omitted from the wire when absent.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="popover">
 <h3>popover</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-211">popover</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-206">popover</a></span></div>
 <div class="block">Optional per-cell popover, omitted from the wire when unset.
 
  <p>
@@ -278,7 +324,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>Render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-55">Render</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-53">Render</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -292,7 +338,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-69">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-67">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Creates a renderer reference with the specified id and no metadata.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -305,7 +351,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parse(java.lang.String)">
 <h3>parse</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-85">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-83">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</span></div>
 <div class="block">Parses a render-id string into a <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>, applying the <c>"id:field"</c> string sugar.
 
  <p>
@@ -322,7 +368,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="meta(java.lang.String,java.lang.Object)">
 <h3>meta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-102">meta</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-100">meta</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Adds a metadata key/value pair to this renderer reference.</div>
 <dl class="notes">
@@ -338,7 +384,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tone(java.lang.String,org.apache.juneau.console.widgets.StatusTone)">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-141">tone</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-138">tone</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;tone)</span></div>
 <div class="block">Maps one cell value to a status tone on a <code>pill</code> renderer.
 
@@ -372,15 +418,13 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>pill</code> renderer.</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>value</code> is <jk>null</jk> or blank, or <code>tone</code> is <jk>null</jk>.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="categorical()">
 <h3>categorical</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-163">categorical</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-159">categorical</a></span>()</div>
 <div class="block">Colours every distinct value of a <code>pill</code> column from the categorical palette.
 
  <p>
@@ -394,15 +438,13 @@ loadScripts(document, 'script');</script>
 <dd>This object.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>pill</code> renderer.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="category(java.lang.String,int)">
 <h3>category</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-184">category</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-179">category</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  int&nbsp;slot)</span></div>
 <div class="block">Pins one cell value of a <code>pill</code> column to a categorical palette slot.
 
@@ -419,15 +461,13 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>pill</code> renderer.</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>value</code> is <jk>null</jk> or blank, or <code>slot</code> is out of range.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="popover(org.apache.juneau.console.views.CellPopover)">
 <h3>popover</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-219">popover</a></span><wbr><span class="parameters">(<a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-214">popover</a></span><wbr><span class="parameters">(<a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a>&nbsp;value)</span></div>
 <div class="block">Sets the optional per-cell popover.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -440,7 +480,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="progress(int)">
 <h3>progress</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-234">progress</a></span><wbr><span class="parameters">(int&nbsp;max)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-229">progress</a></span><wbr><span class="parameters">(int&nbsp;max)</span></div>
 <div class="block">Creates a <code>progress</code> renderer with the given maximum (denominator).
 
  <p>
@@ -457,7 +497,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="progress(int,java.lang.Integer,java.lang.Integer)">
 <h3>progress</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-250">progress</a></span><wbr><span class="parameters">(int&nbsp;max,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-245">progress</a></span><wbr><span class="parameters">(int&nbsp;max,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;warn,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;exceeds)</span></div>
 <div class="block">Creates a <code>progress</code> renderer with maximum and optional warn/exceeds thresholds.
@@ -478,7 +518,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="pill()">
 <h3>pill</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-273">pill</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-268">pill</a></span>()</div>
 <div class="block">Creates a <code>pill</code> renderer with the leading dot on and the tone inherited from the chip theme.
 
  <p>
@@ -498,7 +538,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="pill(java.lang.String)">
 <h3>pill</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-296">pill</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tone)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-291">pill</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tone)</span></div>
 <div class="block">Creates a <code>pill</code> renderer with an explicit dot tone.
 
  <p>
@@ -524,7 +564,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="pill(org.apache.juneau.console.widgets.StatusTone)">
 <h3>pill</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-319">pill</a></span><wbr><span class="parameters">(<a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;tone)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-314">pill</a></span><wbr><span class="parameters">(<a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;tone)</span></div>
 <div class="block">Creates a <code>pill</code> renderer with an explicit dot tone taken from the <a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets"><code>StatusTone</code></a> palette.
 
  <p>
@@ -541,6 +581,175 @@ loadScripts(document, 'script');</script>
 <dd><code>tone</code> - The explicit dot tone.  Can be <jk>null</jk> to inherit.</dd>
 <dt>Returns:</dt>
 <dd>A new <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="spark()">
+<h3>spark</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-339">spark</a></span>()</div>
+<div class="block">Creates a <code>spark</code> renderer: a sparkline drawn from a series cell.
+
+ <p>
+ The cell value is an array of numbers, a comma- or space-separated string of numbers, or an array of
+ <c>{t,v}</c> points.  Chain <a href="#kind(java.lang.String)"><code>kind(String)</code></a>, <a href="#dots(boolean)"><code>dots(boolean)</code></a>, <a href="#lastDot(boolean)"><code>lastDot(boolean)</code></a>,
+ <a href="#width(int)"><code>width(int)</code></a>, <a href="#height(int)"><code>height(int)</code></a>, <a href="#label(java.lang.String)"><code>label(String)</code></a>, <a href="#min(double)"><code>min(double)</code></a>, <a href="#max(double)"><code>max(double)</code></a>
+ and <a href="#maxPoints(int)"><code>maxPoints(int)</code></a> to shape it; every one is omitted from the wire until set.
+
+ <p>
+ A spark column sorts and filters by the series' last value on a client-side table.  The server cannot sort or
+ search a series, so the client turns both off on a server-side table.
+
+ <h4>Example:</h4>
+ <p class='bjava'>
+   <jc>// Renders as {id:"spark",meta:{kind:"area",lastDot:true}}.</jc>
+   Render <jv>r</jv> = Render.<jsm>spark</jsm>().kind(<js>"area"</js>).lastDot(<jk>true</jk>);
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>A new <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="kind(java.lang.String)">
+<h3>kind</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-351">kind</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Sets the sparkline shape of a <code>spark</code> renderer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - One of <code>line</code> (default), <code>area</code> or <code>bar</code>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is not one of the three kinds.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="dots(boolean)">
+<h3>dots</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-365">dots</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block">Marks the minimum and maximum points of a <code>spark</code> renderer with a dot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Whether to draw the dots.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="lastDot(boolean)">
+<h3>lastDot</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-377">lastDot</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block">Draws a dot on the last point of a <code>spark</code> renderer and shows the last value beside it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Whether to draw the last-value dot.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="width(int)">
+<h3>width</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-390">width</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="block">Sets the width of a <code>spark</code> renderer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The width in pixels, from 16 to 400 (the client default is 80).</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is outside 16 to 400.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="height(int)">
+<h3>height</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-405">height</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="block">Sets the height of a <code>spark</code> renderer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The height in pixels, from 8 to 80 (the client default is 20).</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is outside 8 to 80.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="label(java.lang.String)">
+<h3>label</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-420">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Sets the accessible name that starts the summary of a <code>spark</code> renderer (the default is <code>Trend</code>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The label.  Must not be <jk>null</jk> or blank.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the label is blank.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="min(double)">
+<h3>min</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-435">min</a></span><wbr><span class="parameters">(double&nbsp;value)</span></div>
+<div class="block">Pins the lower bound of the value axis of a <code>spark</code> renderer (the default is the series minimum).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The lower bound.  Must be finite, and below <a href="#max(double)"><code>max(double)</code></a> when both are set.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is not finite, or is not below an already-set maximum.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="max(double)">
+<h3>max</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-451">max</a></span><wbr><span class="parameters">(double&nbsp;value)</span></div>
+<div class="block">Pins the upper bound of the value axis of a <code>spark</code> renderer (the default is the series maximum).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The upper bound.  Must be finite, and above <a href="#min(double)"><code>min(double)</code></a> when both are set.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is not finite, or is not above an already-set minimum.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="maxPoints(int)">
+<h3>maxPoints</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-467">maxPoints</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="block">Caps the number of points a <code>spark</code> renderer draws; the client draws no more than that.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The cap, from 2 to 500 (the client default is 200).</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is outside 2 to 500.</dd>
 </dl>
 </section>
 </li>

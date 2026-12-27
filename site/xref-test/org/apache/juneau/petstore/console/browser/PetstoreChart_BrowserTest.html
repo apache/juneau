@@ -171,7 +171,7 @@
 <a class="jxr_linenumber" name="L163" href="#L163">163</a> 		<strong class="jxr_keyword">var</strong> g = (Map&lt;String,Object&gt;)query(assertClean(report, <span class="jxr_string">"store"</span>), <span class="jxr_string">"gaps"</span>);
 <a class="jxr_linenumber" name="L164" href="#L164">164</a> 		<strong class="jxr_keyword">var</strong> want = ((Number)g.get(<span class="jxr_string">"want"</span>)).doubleValue();
 <a class="jxr_linenumber" name="L165" href="#L165">165</a> 		<strong class="jxr_keyword">var</strong> got = (List&lt;Object&gt;)g.get(<span class="jxr_string">"got"</span>);
-<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		assertEquals(1, got.size(), <span class="jxr_string">"welcome and the switcher card"</span>);
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		assertEquals(2, got.size(), <span class="jxr_string">"welcome, the revenue stat card and the switcher card"</span>);
 <a class="jxr_linenumber" name="L167" href="#L167">167</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> d : got)
 <a class="jxr_linenumber" name="L168" href="#L168">168</a> 			assertEquals(want, ((Number)d).doubleValue(), 1.0);
 <a class="jxr_linenumber" name="L169" href="#L169">169</a> 	}

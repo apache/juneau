@@ -74,108 +74,106 @@
 <span class="source-line-no">061</span><span id="line-61"> *    &lt;li class='jc'&gt;{@link MetricsRecorder}</span>
 <span class="source-line-no">062</span><span id="line-62"> *    &lt;li class='jc'&gt;{@link TracerHook}</span>
 <span class="source-line-no">063</span><span id="line-63"> * &lt;/ul&gt;</span>
-<span class="source-line-no">064</span><span id="line-64"> *</span>
-<span class="source-line-no">065</span><span id="line-65"> * @since 10.0.0</span>
-<span class="source-line-no">066</span><span id="line-66"> */</span>
-<span class="source-line-no">067</span><span id="line-67">@SuppressWarnings({</span>
-<span class="source-line-no">068</span><span id="line-68">   "java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
-<span class="source-line-no">069</span><span id="line-69">   "resource" // start(...) returns the Observation for the caller's try-with-resources; ActiveObservation holds the tracer Scope it closes in its own close().</span>
-<span class="source-line-no">070</span><span id="line-70">})</span>
-<span class="source-line-no">071</span><span id="line-71">public final class Observer {</span>
-<span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">   /**</span>
-<span class="source-line-no">074</span><span id="line-74">    * Observer backed by the no-op metrics recorder and tracer &amp;mdash; produces only</span>
-<span class="source-line-no">075</span><span id="line-75">    * {@link Observation#NOOP}.</span>
-<span class="source-line-no">076</span><span id="line-76">    */</span>
-<span class="source-line-no">077</span><span id="line-77">   public static final Observer NOOP = new Observer(NoOpMetricsRecorder.INSTANCE, NoOpTracerHook.INSTANCE);</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   private final MetricsRecorder recorder;</span>
-<span class="source-line-no">080</span><span id="line-80">   private final TracerHook tracer;</span>
-<span class="source-line-no">081</span><span id="line-81">   private final boolean active;</span>
-<span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">   /**</span>
-<span class="source-line-no">084</span><span id="line-84">    * Constructor.</span>
-<span class="source-line-no">085</span><span id="line-85">    *</span>
-<span class="source-line-no">086</span><span id="line-86">    * @param recorder The metrics recorder to time observations against. Must not be &lt;jk&gt;null&lt;/jk&gt;;</span>
-<span class="source-line-no">087</span><span id="line-87">    *    use {@link NoOpMetricsRecorder#INSTANCE} to disable metrics.</span>
-<span class="source-line-no">088</span><span id="line-88">    * @param tracer The tracer to open spans against. Must not be &lt;jk&gt;null&lt;/jk&gt;; use</span>
-<span class="source-line-no">089</span><span id="line-89">    *    {@link NoOpTracerHook#INSTANCE} to disable tracing.</span>
-<span class="source-line-no">090</span><span id="line-90">    */</span>
-<span class="source-line-no">091</span><span id="line-91">   public Observer(MetricsRecorder recorder, TracerHook tracer) {</span>
-<span class="source-line-no">092</span><span id="line-92">      this.recorder = reqnn("recorder", recorder);</span>
-<span class="source-line-no">093</span><span id="line-93">      this.tracer = reqnn("tracer", tracer);</span>
-<span class="source-line-no">094</span><span id="line-94">      this.active = recorder != NoOpMetricsRecorder.INSTANCE || tracer != NoOpTracerHook.INSTANCE;</span>
-<span class="source-line-no">095</span><span id="line-95">   }</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">   /**</span>
-<span class="source-line-no">098</span><span id="line-98">    * Starts a new observation.</span>
-<span class="source-line-no">099</span><span id="line-99">    *</span>
-<span class="source-line-no">100</span><span id="line-100">    * &lt;p&gt;</span>
-<span class="source-line-no">101</span><span id="line-101">    * When both backends are the no-op singletons this returns {@link Observation#NOOP} without taking a</span>
-<span class="source-line-no">102</span><span id="line-102">    * timestamp or opening a span. Otherwise it opens a span via {@link TracerHook#startSpan(String)} and</span>
-<span class="source-line-no">103</span><span id="line-103">    * captures a start timestamp; the paired timer sample is recorded on {@link Observation#close()}.</span>
-<span class="source-line-no">104</span><span id="line-104">    *</span>
-<span class="source-line-no">105</span><span id="line-105">    * @param name The observation name &amp;mdash; used as both the span name and the metric timer name.</span>
-<span class="source-line-no">106</span><span id="line-106">    *    Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">107</span><span id="line-107">    * @param tags Additional metric tags as comma-separated {@code key=value} pairs (e.g.</span>
-<span class="source-line-no">108</span><span id="line-108">    *    {@code "team=payments,region=us-east"}), or &lt;jk&gt;null&lt;/jk&gt; / empty for none.</span>
-<span class="source-line-no">109</span><span id="line-109">    * @return The started {@link Observation}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">110</span><span id="line-110">    */</span>
-<span class="source-line-no">111</span><span id="line-111">   public Observation start(String name, String tags) {</span>
-<span class="source-line-no">112</span><span id="line-112">      reqnb("name", name);</span>
-<span class="source-line-no">113</span><span id="line-113">      if (! active)</span>
-<span class="source-line-no">114</span><span id="line-114">         return Observation.NOOP;</span>
-<span class="source-line-no">115</span><span id="line-115">      var scope = tracer.startSpan(name);</span>
-<span class="source-line-no">116</span><span id="line-116">      return new ActiveObservation(recorder, scope, name, tags == null ? "" : tags);</span>
-<span class="source-line-no">117</span><span id="line-117">   }</span>
-<span class="source-line-no">118</span><span id="line-118"></span>
-<span class="source-line-no">119</span><span id="line-119">   /**</span>
-<span class="source-line-no">120</span><span id="line-120">    * Returns whether this observer has at least one live backend (metrics or tracing).</span>
-<span class="source-line-no">121</span><span id="line-121">    *</span>
-<span class="source-line-no">122</span><span id="line-122">    * @return &lt;jk&gt;true&lt;/jk&gt; if either the metrics recorder or the tracer is non-no-op.</span>
-<span class="source-line-no">123</span><span id="line-123">    */</span>
-<span class="source-line-no">124</span><span id="line-124">   public boolean isActive() {</span>
-<span class="source-line-no">125</span><span id="line-125">      return active;</span>
-<span class="source-line-no">126</span><span id="line-126">   }</span>
+<span class="source-line-no">064</span><span id="line-64"> */</span>
+<span class="source-line-no">065</span><span id="line-65">@SuppressWarnings({</span>
+<span class="source-line-no">066</span><span id="line-66">   "java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
+<span class="source-line-no">067</span><span id="line-67">   "resource" // start(...) returns the Observation for the caller's try-with-resources; ActiveObservation holds the tracer Scope it closes in its own close().</span>
+<span class="source-line-no">068</span><span id="line-68">})</span>
+<span class="source-line-no">069</span><span id="line-69">public final class Observer {</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">   /**</span>
+<span class="source-line-no">072</span><span id="line-72">    * Observer backed by the no-op metrics recorder and tracer &amp;mdash; produces only</span>
+<span class="source-line-no">073</span><span id="line-73">    * {@link Observation#NOOP}.</span>
+<span class="source-line-no">074</span><span id="line-74">    */</span>
+<span class="source-line-no">075</span><span id="line-75">   public static final Observer NOOP = new Observer(NoOpMetricsRecorder.INSTANCE, NoOpTracerHook.INSTANCE);</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">   private final MetricsRecorder recorder;</span>
+<span class="source-line-no">078</span><span id="line-78">   private final TracerHook tracer;</span>
+<span class="source-line-no">079</span><span id="line-79">   private final boolean active;</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">   /**</span>
+<span class="source-line-no">082</span><span id="line-82">    * Constructor.</span>
+<span class="source-line-no">083</span><span id="line-83">    *</span>
+<span class="source-line-no">084</span><span id="line-84">    * @param recorder The metrics recorder to time observations against. Must not be &lt;jk&gt;null&lt;/jk&gt;;</span>
+<span class="source-line-no">085</span><span id="line-85">    *    use {@link NoOpMetricsRecorder#INSTANCE} to disable metrics.</span>
+<span class="source-line-no">086</span><span id="line-86">    * @param tracer The tracer to open spans against. Must not be &lt;jk&gt;null&lt;/jk&gt;; use</span>
+<span class="source-line-no">087</span><span id="line-87">    *    {@link NoOpTracerHook#INSTANCE} to disable tracing.</span>
+<span class="source-line-no">088</span><span id="line-88">    */</span>
+<span class="source-line-no">089</span><span id="line-89">   public Observer(MetricsRecorder recorder, TracerHook tracer) {</span>
+<span class="source-line-no">090</span><span id="line-90">      this.recorder = reqnn("recorder", recorder);</span>
+<span class="source-line-no">091</span><span id="line-91">      this.tracer = reqnn("tracer", tracer);</span>
+<span class="source-line-no">092</span><span id="line-92">      this.active = recorder != NoOpMetricsRecorder.INSTANCE || tracer != NoOpTracerHook.INSTANCE;</span>
+<span class="source-line-no">093</span><span id="line-93">   }</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">   /**</span>
+<span class="source-line-no">096</span><span id="line-96">    * Starts a new observation.</span>
+<span class="source-line-no">097</span><span id="line-97">    *</span>
+<span class="source-line-no">098</span><span id="line-98">    * &lt;p&gt;</span>
+<span class="source-line-no">099</span><span id="line-99">    * When both backends are the no-op singletons this returns {@link Observation#NOOP} without taking a</span>
+<span class="source-line-no">100</span><span id="line-100">    * timestamp or opening a span. Otherwise it opens a span via {@link TracerHook#startSpan(String)} and</span>
+<span class="source-line-no">101</span><span id="line-101">    * captures a start timestamp; the paired timer sample is recorded on {@link Observation#close()}.</span>
+<span class="source-line-no">102</span><span id="line-102">    *</span>
+<span class="source-line-no">103</span><span id="line-103">    * @param name The observation name &amp;mdash; used as both the span name and the metric timer name.</span>
+<span class="source-line-no">104</span><span id="line-104">    *    Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">105</span><span id="line-105">    * @param tags Additional metric tags as comma-separated {@code key=value} pairs (e.g.</span>
+<span class="source-line-no">106</span><span id="line-106">    *    {@code "team=payments,region=us-east"}), or &lt;jk&gt;null&lt;/jk&gt; / empty for none.</span>
+<span class="source-line-no">107</span><span id="line-107">    * @return The started {@link Observation}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">108</span><span id="line-108">    */</span>
+<span class="source-line-no">109</span><span id="line-109">   public Observation start(String name, String tags) {</span>
+<span class="source-line-no">110</span><span id="line-110">      reqnb("name", name);</span>
+<span class="source-line-no">111</span><span id="line-111">      if (! active)</span>
+<span class="source-line-no">112</span><span id="line-112">         return Observation.NOOP;</span>
+<span class="source-line-no">113</span><span id="line-113">      var scope = tracer.startSpan(name);</span>
+<span class="source-line-no">114</span><span id="line-114">      return new ActiveObservation(recorder, scope, name, tags == null ? "" : tags);</span>
+<span class="source-line-no">115</span><span id="line-115">   }</span>
+<span class="source-line-no">116</span><span id="line-116"></span>
+<span class="source-line-no">117</span><span id="line-117">   /**</span>
+<span class="source-line-no">118</span><span id="line-118">    * Returns whether this observer has at least one live backend (metrics or tracing).</span>
+<span class="source-line-no">119</span><span id="line-119">    *</span>
+<span class="source-line-no">120</span><span id="line-120">    * @return &lt;jk&gt;true&lt;/jk&gt; if either the metrics recorder or the tracer is non-no-op.</span>
+<span class="source-line-no">121</span><span id="line-121">    */</span>
+<span class="source-line-no">122</span><span id="line-122">   public boolean isActive() {</span>
+<span class="source-line-no">123</span><span id="line-123">      return active;</span>
+<span class="source-line-no">124</span><span id="line-124">   }</span>
+<span class="source-line-no">125</span><span id="line-125"></span>
+<span class="source-line-no">126</span><span id="line-126">   private static final class ActiveObservation implements Observation {</span>
 <span class="source-line-no">127</span><span id="line-127"></span>
-<span class="source-line-no">128</span><span id="line-128">   private static final class ActiveObservation implements Observation {</span>
-<span class="source-line-no">129</span><span id="line-129"></span>
-<span class="source-line-no">130</span><span id="line-130">      private final MetricsRecorder recorder;</span>
-<span class="source-line-no">131</span><span id="line-131">      private final Scope scope;</span>
-<span class="source-line-no">132</span><span id="line-132">      private final String name;</span>
-<span class="source-line-no">133</span><span id="line-133">      private final String tags;</span>
-<span class="source-line-no">134</span><span id="line-134">      private final long startNanos;</span>
-<span class="source-line-no">135</span><span id="line-135">      private Throwable error;</span>
-<span class="source-line-no">136</span><span id="line-136"></span>
-<span class="source-line-no">137</span><span id="line-137">      ActiveObservation(MetricsRecorder recorder, Scope scope, String name, String tags) {</span>
-<span class="source-line-no">138</span><span id="line-138">         this.recorder = recorder;</span>
-<span class="source-line-no">139</span><span id="line-139">         this.scope = scope;</span>
-<span class="source-line-no">140</span><span id="line-140">         this.name = name;</span>
-<span class="source-line-no">141</span><span id="line-141">         this.tags = tags;</span>
-<span class="source-line-no">142</span><span id="line-142">         this.startNanos = System.nanoTime();</span>
-<span class="source-line-no">143</span><span id="line-143">      }</span>
-<span class="source-line-no">144</span><span id="line-144"></span>
-<span class="source-line-no">145</span><span id="line-145">      @Override /* Observation */</span>
-<span class="source-line-no">146</span><span id="line-146">      public void setError(Throwable error) {</span>
-<span class="source-line-no">147</span><span id="line-147">         this.error = error;</span>
-<span class="source-line-no">148</span><span id="line-148">      }</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">      @Override /* Observation */</span>
-<span class="source-line-no">151</span><span id="line-151">      public void close() {</span>
-<span class="source-line-no">152</span><span id="line-152">         var elapsed = Duration.ofNanos(System.nanoTime() - startNanos);</span>
-<span class="source-line-no">153</span><span id="line-153">         try {</span>
-<span class="source-line-no">154</span><span id="line-154">            if (nn(error))</span>
-<span class="source-line-no">155</span><span id="line-155">               scope.setError(error);</span>
-<span class="source-line-no">156</span><span id="line-156">         } finally {</span>
-<span class="source-line-no">157</span><span id="line-157">            try {</span>
-<span class="source-line-no">158</span><span id="line-158">               scope.close();</span>
-<span class="source-line-no">159</span><span id="line-159">            } finally {</span>
-<span class="source-line-no">160</span><span id="line-160">               recorder.record(name, tags, elapsed, error);</span>
-<span class="source-line-no">161</span><span id="line-161">            }</span>
-<span class="source-line-no">162</span><span id="line-162">         }</span>
-<span class="source-line-no">163</span><span id="line-163">      }</span>
-<span class="source-line-no">164</span><span id="line-164">   }</span>
-<span class="source-line-no">165</span><span id="line-165">}</span>
+<span class="source-line-no">128</span><span id="line-128">      private final MetricsRecorder recorder;</span>
+<span class="source-line-no">129</span><span id="line-129">      private final Scope scope;</span>
+<span class="source-line-no">130</span><span id="line-130">      private final String name;</span>
+<span class="source-line-no">131</span><span id="line-131">      private final String tags;</span>
+<span class="source-line-no">132</span><span id="line-132">      private final long startNanos;</span>
+<span class="source-line-no">133</span><span id="line-133">      private Throwable error;</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">      ActiveObservation(MetricsRecorder recorder, Scope scope, String name, String tags) {</span>
+<span class="source-line-no">136</span><span id="line-136">         this.recorder = recorder;</span>
+<span class="source-line-no">137</span><span id="line-137">         this.scope = scope;</span>
+<span class="source-line-no">138</span><span id="line-138">         this.name = name;</span>
+<span class="source-line-no">139</span><span id="line-139">         this.tags = tags;</span>
+<span class="source-line-no">140</span><span id="line-140">         this.startNanos = System.nanoTime();</span>
+<span class="source-line-no">141</span><span id="line-141">      }</span>
+<span class="source-line-no">142</span><span id="line-142"></span>
+<span class="source-line-no">143</span><span id="line-143">      @Override /* Observation */</span>
+<span class="source-line-no">144</span><span id="line-144">      public void setError(Throwable error) {</span>
+<span class="source-line-no">145</span><span id="line-145">         this.error = error;</span>
+<span class="source-line-no">146</span><span id="line-146">      }</span>
+<span class="source-line-no">147</span><span id="line-147"></span>
+<span class="source-line-no">148</span><span id="line-148">      @Override /* Observation */</span>
+<span class="source-line-no">149</span><span id="line-149">      public void close() {</span>
+<span class="source-line-no">150</span><span id="line-150">         var elapsed = Duration.ofNanos(System.nanoTime() - startNanos);</span>
+<span class="source-line-no">151</span><span id="line-151">         try {</span>
+<span class="source-line-no">152</span><span id="line-152">            if (nn(error))</span>
+<span class="source-line-no">153</span><span id="line-153">               scope.setError(error);</span>
+<span class="source-line-no">154</span><span id="line-154">         } finally {</span>
+<span class="source-line-no">155</span><span id="line-155">            try {</span>
+<span class="source-line-no">156</span><span id="line-156">               scope.close();</span>
+<span class="source-line-no">157</span><span id="line-157">            } finally {</span>
+<span class="source-line-no">158</span><span id="line-158">               recorder.record(name, tags, elapsed, error);</span>
+<span class="source-line-no">159</span><span id="line-159">            }</span>
+<span class="source-line-no">160</span><span id="line-160">         }</span>
+<span class="source-line-no">161</span><span id="line-161">      }</span>
+<span class="source-line-no">162</span><span id="line-162">   }</span>
+<span class="source-line-no">163</span><span id="line-163">}</span>
 
 
 

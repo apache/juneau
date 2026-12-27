@@ -29,363 +29,394 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.console.freemarker;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.utils.Shorts.*;</span>
-<span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">import java.io.*;</span>
-<span class="source-line-no">022</span><span id="line-22">import java.util.*;</span>
-<span class="source-line-no">023</span><span id="line-23">import java.util.logging.*;</span>
-<span class="source-line-no">024</span><span id="line-24">import java.util.regex.*;</span>
-<span class="source-line-no">025</span><span id="line-25"></span>
-<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.rest.server.*;</span>
-<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.console.*;</span>
-<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.views.*;</span>
-<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.rest.server.filter.*;</span>
-<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.rest.server.view.freemarker.*;</span>
-<span class="source-line-no">031</span><span id="line-31"></span>
-<span class="source-line-no">032</span><span id="line-32">import freemarker.core.*;</span>
-<span class="source-line-no">033</span><span id="line-33">import freemarker.template.*;</span>
-<span class="source-line-no">034</span><span id="line-34"></span>
-<span class="source-line-no">035</span><span id="line-35">/**</span>
-<span class="source-line-no">036</span><span id="line-36"> * The {@code &lt;@console&gt;} document-shell FreeMarker directive.</span>
-<span class="source-line-no">037</span><span id="line-37"> *</span>
-<span class="source-line-no">038</span><span id="line-38"> * &lt;p&gt;</span>
-<span class="source-line-no">039</span><span id="line-39"> * Renders its body into the per-render {@link PageCapture} (theme, navigation, header/footer slots, the banner region</span>
-<span class="source-line-no">040</span><span id="line-40"> * before {@code &lt;@main/&gt;}), then writes the document: the server-rendered {@code &lt;head&gt;}, the {@code &lt;body&gt;} tag, the</span>
-<span class="source-line-no">041</span><span id="line-41"> * {@code #juneau-page} contract island, one {@code &lt;template&gt;} per markup body, the {@code juneau-console.js} shell,</span>
-<span class="source-line-no">042</span><span id="line-42"> * and the server-emitted scripts. The shell renders the header, nav, cards and footer from the contract.</span>
-<span class="source-line-no">043</span><span id="line-43"> *</span>
-<span class="source-line-no">044</span><span id="line-44"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">045</span><span id="line-45"> * &lt;p class='bcode'&gt;</span>
-<span class="source-line-no">046</span><span id="line-46"> *    &amp;lt;@console brand="Release Manager" icon="/app/logo.svg" title="Releases"&amp;gt;</span>
-<span class="source-line-no">047</span><span id="line-47"> *      &amp;lt;@navigation&amp;gt;</span>
-<span class="source-line-no">048</span><span id="line-48"> *        &amp;lt;@node id="home" label="Home" href="/home"/&amp;gt;</span>
-<span class="source-line-no">049</span><span id="line-49"> *      &amp;lt;/@navigation&amp;gt;</span>
-<span class="source-line-no">050</span><span id="line-50"> *      &amp;lt;@main/&amp;gt;</span>
-<span class="source-line-no">051</span><span id="line-51"> *      &amp;lt;@footer text="ACME"/&amp;gt;</span>
-<span class="source-line-no">052</span><span id="line-52"> *    &amp;lt;/@console&amp;gt;</span>
-<span class="source-line-no">053</span><span id="line-53"> * &lt;/p&gt;</span>
-<span class="source-line-no">054</span><span id="line-54"> *</span>
-<span class="source-line-no">055</span><span id="line-55"> * @since 10.0.0</span>
-<span class="source-line-no">056</span><span id="line-56"> */</span>
-<span class="source-line-no">057</span><span id="line-57">@SuppressWarnings({</span>
-<span class="source-line-no">058</span><span id="line-58">   "java:S1192" // Duplicated literals read more clearly inline than as constants</span>
-<span class="source-line-no">059</span><span id="line-59">})</span>
-<span class="source-line-no">060</span><span id="line-60">public final class ConsoleDirectiveModel implements TemplateDirectiveModel {</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">   /** The shared-variable name this directive registers under. */</span>
-<span class="source-line-no">063</span><span id="line-63">   public static final String NAME = "console";</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   private static final Logger LOG = Logger.getLogger(ConsoleDirectiveModel.class.getName());</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   static final Set&lt;String&gt; ATTRS = Set.of("theme", "icon", "favicon", "brand", "title", "chrome", "facts", "scheme", "schemeToggle", "themeSelector");</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">   private final boolean devMode;</span>
-<span class="source-line-no">070</span><span id="line-70">   private final CardTypeRegistry cardTypes;</span>
-<span class="source-line-no">071</span><span id="line-71">   private final ToolkitPackRegistry packs;</span>
-<span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">   ConsoleDirectiveModel(boolean devMode, CardTypeRegistry cardTypes, ToolkitPackRegistry packs) {</span>
-<span class="source-line-no">074</span><span id="line-74">      this.devMode = devMode;</span>
-<span class="source-line-no">075</span><span id="line-75">      this.cardTypes = cardTypes;</span>
-<span class="source-line-no">076</span><span id="line-76">      this.packs = packs;</span>
-<span class="source-line-no">077</span><span id="line-77">   }</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   @Override</span>
-<span class="source-line-no">080</span><span id="line-80">   @SuppressWarnings({</span>
-<span class="source-line-no">081</span><span id="line-81">      "java:S3776", // Attribute validation and document emission read best as one straight-line method.</span>
-<span class="source-line-no">082</span><span id="line-82">      "resource", // FreeMarker owns env.getOut(); closing it would close the HTTP response.</span>
-<span class="source-line-no">083</span><span id="line-83">      "unchecked" // FreeMarker's raw params Map is String-keyed by contract.</span>
-<span class="source-line-no">084</span><span id="line-84">   })</span>
-<span class="source-line-no">085</span><span id="line-85">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
-<span class="source-line-no">086</span><span id="line-86">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
-<span class="source-line-no">087</span><span id="line-87">      Map&lt;String, TemplateModel&gt; p = params;</span>
-<span class="source-line-no">088</span><span id="line-88">      if (p.containsKey("format"))</span>
-<span class="source-line-no">089</span><span id="line-89">         throw FtlAttrLists.reject("&lt;@console&gt; has no format= attribute.");</span>
-<span class="source-line-no">090</span><span id="line-90">      FtlAttrLists.rejectUnknown(p, NAME, ATTRS);</span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">      var req = FreemarkerRenderScope.request();</span>
-<span class="source-line-no">093</span><span id="line-93">      if (n(req))</span>
-<span class="source-line-no">094</span><span id="line-94">         throw FtlAttrLists.reject("&lt;@console&gt; needs FreemarkerRenderScope.request() (renderer wrap).");</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">      var cap = PageCapture.of(env);</span>
-<span class="source-line-no">097</span><span id="line-97">      if (cap.consoleOpen || cap.consoleDone)</span>
-<span class="source-line-no">098</span><span id="line-98">         throw FtlAttrLists.reject("&lt;@console&gt; cannot be nested inside another &lt;@console&gt;.");</span>
-<span class="source-line-no">099</span><span id="line-99"></span>
-<span class="source-line-no">100</span><span id="line-100">      // Fail-closed validate an explicit theme= attribute up front; a nested &lt;@theme&gt; (or, absent both, a theme seeded</span>
-<span class="source-line-no">101</span><span id="line-101">      // by a page spec) decides the final name below.</span>
-<span class="source-line-no">102</span><span id="line-102">      var themeAttr = FtlAttrLists.scalar(p, "theme");</span>
-<span class="source-line-no">103</span><span id="line-103">      if (! themeAttr.isEmpty() &amp;&amp; ! ConsoleChromeMixin.BUILTIN_THEME_NAMES.contains(themeAttr))</span>
-<span class="source-line-no">104</span><span id="line-104">         throw FtlAttrLists.reject("&lt;@console&gt; unknown theme name '" + themeAttr + "'.  Built-in themes: "</span>
-<span class="source-line-no">105</span><span id="line-105">            + String.join(", ", ConsoleChromeMixin.BUILTIN_THEME_NAMES) + ".");</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">      // Colour scheme: an explicit attribute wins over a page-spec value, which wins over the default.</span>
-<span class="source-line-no">108</span><span id="line-108">      var schemeAttr = FtlAttrLists.scalar(p, "scheme");</span>
-<span class="source-line-no">109</span><span id="line-109">      if (! schemeAttr.isEmpty() &amp;&amp; ! ConsoleChromeMixin.SCHEMES.contains(schemeAttr))</span>
-<span class="source-line-no">110</span><span id="line-110">         throw FtlAttrLists.reject("&lt;@console&gt; unknown scheme '" + schemeAttr + "'.  Schemes: "</span>
-<span class="source-line-no">111</span><span id="line-111">            + String.join(", ", ConsoleChromeMixin.SCHEMES) + ".");</span>
-<span class="source-line-no">112</span><span id="line-112">      var capScheme = nn(cap.scheme()) ? cap.scheme() : ConsoleChromeMixin.SCHEMES.get(0);</span>
-<span class="source-line-no">113</span><span id="line-113">      var scheme = schemeAttr.isEmpty() ? capScheme : schemeAttr;</span>
-<span class="source-line-no">114</span><span id="line-114">      var schemeToggle = FtlAttrLists.strictBoolean(p, NAME, "schemeToggle", cap.schemeToggle());</span>
-<span class="source-line-no">115</span><span id="line-115">      var themeSelector = FtlAttrLists.strictBoolean(p, NAME, "themeSelector", cap.themeSelector());</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">      var icon = FtlAttrLists.scalar(p, "icon");</span>
-<span class="source-line-no">118</span><span id="line-118">      var favicon = FtlAttrLists.scalar(p, "favicon");</span>
-<span class="source-line-no">119</span><span id="line-119">      var iconSymbol = symbolName("icon", icon);</span>
-<span class="source-line-no">120</span><span id="line-120">      var faviconSymbol = symbolName("favicon", favicon);</span>
-<span class="source-line-no">121</span><span id="line-121">      if (nn(faviconSymbol))</span>
-<span class="source-line-no">122</span><span id="line-122">         favicon = req.getUriResolver().resolve("servlet:" + ViewsMixin.SYMBOL_SVG_PATH.replace("{file}", faviconSymbol + ".svg"));</span>
-<span class="source-line-no">123</span><span id="line-123">      var faviconHref = favicon;</span>
-<span class="source-line-no">124</span><span id="line-124">      var brand = FtlAttrLists.scalar(p, "brand");</span>
-<span class="source-line-no">125</span><span id="line-125">      var titleAttr = FtlAttrLists.scalar(p, "title");</span>
-<span class="source-line-no">126</span><span id="line-126">      var chrome = FtlAttrLists.strictBoolean(p, NAME, "chrome", false);</span>
-<span class="source-line-no">127</span><span id="line-127">      var factsAttr = FtlAttrLists.map(p, NAME, "facts");</span>
-<span class="source-line-no">128</span><span id="line-128"></span>
-<span class="source-line-no">129</span><span id="line-129">      // Document &lt;title&gt;: a title seeded by a page spec wins; else the title= attribute, else brand=; omitted when none.</span>
-<span class="source-line-no">130</span><span id="line-130">      var docTitle = titleAttr.isEmpty() ? brand : titleAttr;</span>
-<span class="source-line-no">131</span><span id="line-131">      cap.titleDefault(docTitle);</span>
-<span class="source-line-no">132</span><span id="line-132">      cap.header(h -&gt; {</span>
-<span class="source-line-no">133</span><span id="line-133">         if (! brand.isEmpty())</span>
-<span class="source-line-no">134</span><span id="line-134">            h.title(brand);</span>
-<span class="source-line-no">135</span><span id="line-135">         if (nn(iconSymbol))</span>
-<span class="source-line-no">136</span><span id="line-136">            h.logoSymbol(iconSymbol, req.getUriResolver().resolve("context:/"), brand.isEmpty() ? null : brand);</span>
-<span class="source-line-no">137</span><span id="line-137">         else if (! icon.isEmpty())</span>
-<span class="source-line-no">138</span><span id="line-138">            h.logo(icon, req.getUriResolver().resolve("context:/"), brand.isEmpty() ? null : brand);</span>
-<span class="source-line-no">139</span><span id="line-139">         h.chrome(chrome);</span>
-<span class="source-line-no">140</span><span id="line-140">      });</span>
-<span class="source-line-no">141</span><span id="line-141"></span>
-<span class="source-line-no">142</span><span id="line-142">      // Chrome-side facts: last-wins against &lt;@facts&gt;; the one strict check against PageSpec.facts runs at &lt;/@console&gt;.</span>
-<span class="source-line-no">143</span><span id="line-143">      if (! factsAttr.isEmpty())</span>
-<span class="source-line-no">144</span><span id="line-144">         cap.mergeChromeFacts(factsAttr);</span>
-<span class="source-line-no">145</span><span id="line-145"></span>
-<span class="source-line-no">146</span><span id="line-146">      cap.consoleTheme = themeAttr.isEmpty() ? null : themeAttr;</span>
-<span class="source-line-no">147</span><span id="line-147">      cap.consoleOpen = true;</span>
-<span class="source-line-no">148</span><span id="line-148">      try {</span>
-<span class="source-line-no">149</span><span id="line-149">         if (nn(body))</span>
-<span class="source-line-no">150</span><span id="line-150">            body.render(cap.consoleBuffer());</span>
-<span class="source-line-no">151</span><span id="line-151">      } finally {</span>
-<span class="source-line-no">152</span><span id="line-152">         cap.consoleOpen = false;</span>
-<span class="source-line-no">153</span><span id="line-153">      }</span>
-<span class="source-line-no">154</span><span id="line-154">      cap.checkConsoleClose();</span>
-<span class="source-line-no">155</span><span id="line-155">      try {</span>
-<span class="source-line-no">156</span><span id="line-156">         cap.checkWiring(cardTypes);</span>
-<span class="source-line-no">157</span><span id="line-157">      } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">158</span><span id="line-158">         throw FtlAttrLists.reject(e.getMessage());</span>
-<span class="source-line-no">159</span><span id="line-159">      }</span>
-<span class="source-line-no">160</span><span id="line-160">      cap.resolveActiveNav();</span>
-<span class="source-line-no">161</span><span id="line-161"></span>
-<span class="source-line-no">162</span><span id="line-162">      // A page that never reached &lt;@page&gt; (a PageSpec rendered straight through the chrome) has not had its seeded</span>
-<span class="source-line-no">163</span><span id="line-163">      // toolkits and card-required packs resolved yet; &lt;@page&gt; does it itself, so never twice.</span>
-<span class="source-line-no">164</span><span id="line-164">      // The guard is a pure optimisation: toolkitAssets overwrites, and nothing after &lt;@page&gt; can change its inputs</span>
-<span class="source-line-no">165</span><span id="line-165">      // (&lt;@card&gt; is only legal inside &lt;@page&gt;), so a second resolve would be identical and no test can observe it.</span>
-<span class="source-line-no">166</span><span id="line-166">      if (! cap.assetsResolved())</span>
-<span class="source-line-no">167</span><span id="line-167">         PageDirectiveModel.resolveAssets(env, cap, packs);</span>
-<span class="source-line-no">168</span><span id="line-168"></span>
-<span class="source-line-no">169</span><span id="line-169">      if (n(cap.themeCssUrl)) {</span>
-<span class="source-line-no">170</span><span id="line-170">         // No &lt;@theme&gt; ran: an explicit theme= wins, else a theme seeded by a page spec is inherited, else the default.</span>
-<span class="source-line-no">171</span><span id="line-171">         var themeName = themeAttr.isEmpty() ? cap.themeOrNull() : themeAttr;</span>
-<span class="source-line-no">172</span><span id="line-172">         if (themeName == null)</span>
-<span class="source-line-no">173</span><span id="line-173">            themeName = ConsoleChromeMixin.BUILTIN_THEME_NAMES.get(0);</span>
-<span class="source-line-no">174</span><span id="line-174">         cap.themeCssUrl = ConsoleChromeMixin.themeAssetUrl(req, themeName);</span>
-<span class="source-line-no">175</span><span id="line-175">         cap.theme(themeName);</span>
-<span class="source-line-no">176</span><span id="line-176">      }</span>
-<span class="source-line-no">177</span><span id="line-177"></span>
-<span class="source-line-no">178</span><span id="line-178">      // Each embed asks for its own value, so a masking boundary never repeats the same masked token in one page.</span>
-<span class="source-line-no">179</span><span id="line-179">      var metaToken = csrfToken(req);</span>
-<span class="source-line-no">180</span><span id="line-180">      var bodyToken = csrfToken(req);</span>
-<span class="source-line-no">181</span><span id="line-181">      var csrfHeader = req.getAttribute(RequestBoundaryFilter.HEADER_ATTRIBUTE).asString().orElse(null);</span>
-<span class="source-line-no">182</span><span id="line-182">      var hasCsrf = inb(metaToken) &amp;&amp; inb(bodyToken);</span>
-<span class="source-line-no">183</span><span id="line-183"></span>
-<span class="source-line-no">184</span><span id="line-184">      // A page that carries a token must not be cached, and the header has to be set before any of the body is</span>
-<span class="source-line-no">185</span><span id="line-185">      // written.  A response that is already committed can no longer be marked, so it never carries the token: both</span>
-<span class="source-line-no">186</span><span id="line-186">      // automatic embeds and any spec- or &lt;@body&gt;-authored csrf attributes are dropped, and the page's own writes then</span>
-<span class="source-line-no">187</span><span id="line-187">      // fail visibly instead of leaking the secret.</span>
-<span class="source-line-no">188</span><span id="line-188">      var bodyAttrs = cap.bodyAttrs;</span>
-<span class="source-line-no">189</span><span id="line-189">      if (req.getResponse().getHttpServletResponse().isCommitted()) {</span>
-<span class="source-line-no">190</span><span id="line-190">         var omitted = hasCsrf;</span>
-<span class="source-line-no">191</span><span id="line-191">         hasCsrf = false;</span>
-<span class="source-line-no">192</span><span id="line-192">         bodyAttrs = cap.bodyAttrsWithout("data-juneau-csrf", "data-juneau-csrf-header");</span>
-<span class="source-line-no">193</span><span id="line-193">         if (bodyAttrs != null &amp;&amp; ! bodyAttrs.equals(cap.bodyAttrs.strip()))</span>
-<span class="source-line-no">194</span><span id="line-194">            omitted = true;</span>
-<span class="source-line-no">195</span><span id="line-195">         if (omitted)</span>
-<span class="source-line-no">196</span><span id="line-196">            LOG.fine("Response already committed; the CSRF token is not embedded in the page.");</span>
-<span class="source-line-no">197</span><span id="line-197">      } else if (hasCsrf || cap.hasBodyAttr("data-juneau-csrf")) {</span>
-<span class="source-line-no">198</span><span id="line-198">         RequestBoundaryFilter.markTokenBearing(req.getResponse().getHttpServletResponse());</span>
-<span class="source-line-no">199</span><span id="line-199">      }</span>
-<span class="source-line-no">200</span><span id="line-200"></span>
-<span class="source-line-no">201</span><span id="line-201">      if (devMode) {</span>
-<span class="source-line-no">202</span><span id="line-202">         var findings = PageContractSchema.get().validate(cap.toContractJson(), cap.templates().keySet());</span>
-<span class="source-line-no">203</span><span id="line-203">         if (! findings.isEmpty())</span>
-<span class="source-line-no">204</span><span id="line-204">            throw FtlAttrLists.reject(f("Page contract failed schema validation: '%s'.", String.join("; ", findings)));</span>
-<span class="source-line-no">205</span><span id="line-205">      }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">      if (cap.allowInlineHandlers())</span>
-<span class="source-line-no">208</span><span id="line-208">         checkInlineCsp(req);</span>
-<span class="source-line-no">209</span><span id="line-209">      addFrameAncestors(req);</span>
-<span class="source-line-no">210</span><span id="line-210"></span>
-<span class="source-line-no">211</span><span id="line-211">      var out = env.getOut();</span>
-<span class="source-line-no">212</span><span id="line-212">      var nonce = req.getAttribute(RestRequest.CSP_NONCE_ATTR).as(String.class).orElse(null);</span>
-<span class="source-line-no">213</span><span id="line-213">      var htmlAttrs = ConsoleChromeMixin.schemeHtmlAttributes(scheme, schemeToggle);</span>
-<span class="source-line-no">214</span><span id="line-214">      if (themeSelector)</span>
-<span class="source-line-no">215</span><span id="line-215">         htmlAttrs += (htmlAttrs.isEmpty() ? "" : " ") + ConsoleChromeMixin.themeSelectorHtmlAttributes();</span>
-<span class="source-line-no">216</span><span id="line-216">      out.write("&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"" + (htmlAttrs.isEmpty() ? "" : " " + htmlAttrs) + "&gt;\n&lt;head&gt;\n");</span>
-<span class="source-line-no">217</span><span id="line-217">      // The pre-paint scheme script runs before any stylesheet so the first paint already has the right scheme.</span>
-<span class="source-line-no">218</span><span id="line-218">      out.write(ConsoleChromeMixin.schemeScriptElement(nonce) + "\n");</span>
-<span class="source-line-no">219</span><span id="line-219">      out.write("&lt;meta charset=\"utf-8\"&gt;\n");</span>
-<span class="source-line-no">220</span><span id="line-220">      out.write("&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;\n");</span>
-<span class="source-line-no">221</span><span id="line-221">      if (! cap.title().isEmpty())</span>
-<span class="source-line-no">222</span><span id="line-222">         out.write("&lt;title&gt;" + attrEscape(cap.title()) + "&lt;/title&gt;\n");</span>
-<span class="source-line-no">223</span><span id="line-223">      if (! cap.tab().isEmpty())</span>
-<span class="source-line-no">224</span><span id="line-224">         out.write("&lt;meta name=\"page-tab\" content=\"" + attrEscape(cap.tab()) + "\"&gt;\n");</span>
-<span class="source-line-no">225</span><span id="line-225">      if (hasCsrf)</span>
-<span class="source-line-no">226</span><span id="line-226">         out.write("&lt;meta name=\"csrf-token\" content=\"" + attrEscape(metaToken) + "\"&gt;\n");</span>
-<span class="source-line-no">227</span><span id="line-227">      if (! faviconHref.isEmpty())</span>
-<span class="source-line-no">228</span><span id="line-228">         out.write("&lt;link rel=\"icon\" href=\"" + attrEscape(faviconHref) + "\"&gt;\n");</span>
-<span class="source-line-no">229</span><span id="line-229">      out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(ConsoleChromeMixin.chromeCssUrl(req)) + "\"&gt;\n");</span>
-<span class="source-line-no">230</span><span id="line-230">      out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(ConsoleChromeMixin.themeAssetUrl(req, "dark")) + "\"&gt;\n");</span>
-<span class="source-line-no">231</span><span id="line-231">      out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(cap.themeCssUrl) + "\"" + (themeSelector ? " data-jc-theme-link" : "") + "&gt;\n");</span>
-<span class="source-line-no">232</span><span id="line-232">      if (nn(cap.themeOverrideBlock))</span>
-<span class="source-line-no">233</span><span id="line-233">         out.write("&lt;style" + ConsoleChromeMixin.nonceAttr(nonce) + "&gt;" + cap.themeOverrideBlock + "&lt;/style&gt;\n");</span>
-<span class="source-line-no">234</span><span id="line-234">      // App CSS that must lose to page-local css=: emitted BEFORE the page css so a page rule still wins.</span>
-<span class="source-line-no">235</span><span id="line-235">      if (nn(cap.headBeforePageCss))</span>
-<span class="source-line-no">236</span><span id="line-236">         out.write(cap.headBeforePageCss);</span>
-<span class="source-line-no">237</span><span id="line-237">      for (var href : cap.vendorCss())</span>
-<span class="source-line-no">238</span><span id="line-238">         out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(href) + "\" data-toolkit-css&gt;\n");</span>
-<span class="source-line-no">239</span><span id="line-239">      for (var href : cap.cssHrefs())</span>
-<span class="source-line-no">240</span><span id="line-240">         out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(resolveAsset(req, href)) + "\"&gt;\n");</span>
-<span class="source-line-no">241</span><span id="line-241">      for (var href : cap.runtimeCss())</span>
+<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.utils.CollectionUtils.*;</span>
+<span class="source-line-no">020</span><span id="line-20">import static org.apache.juneau.commons.utils.Shorts.*;</span>
+<span class="source-line-no">021</span><span id="line-21"></span>
+<span class="source-line-no">022</span><span id="line-22">import java.io.*;</span>
+<span class="source-line-no">023</span><span id="line-23">import java.util.*;</span>
+<span class="source-line-no">024</span><span id="line-24">import java.util.logging.*;</span>
+<span class="source-line-no">025</span><span id="line-25">import java.util.regex.*;</span>
+<span class="source-line-no">026</span><span id="line-26"></span>
+<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.rest.server.*;</span>
+<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.*;</span>
+<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.console.views.*;</span>
+<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.rest.server.filter.*;</span>
+<span class="source-line-no">031</span><span id="line-31">import org.apache.juneau.rest.server.view.freemarker.*;</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">import freemarker.core.*;</span>
+<span class="source-line-no">034</span><span id="line-34">import freemarker.template.*;</span>
+<span class="source-line-no">035</span><span id="line-35"></span>
+<span class="source-line-no">036</span><span id="line-36">/**</span>
+<span class="source-line-no">037</span><span id="line-37"> * The {@code &lt;@console&gt;} document-shell FreeMarker directive.</span>
+<span class="source-line-no">038</span><span id="line-38"> *</span>
+<span class="source-line-no">039</span><span id="line-39"> * &lt;p&gt;</span>
+<span class="source-line-no">040</span><span id="line-40"> * Renders its body into the per-render {@link PageCapture} (theme, navigation, header/footer slots, the banner region</span>
+<span class="source-line-no">041</span><span id="line-41"> * before {@code &lt;@main/&gt;}), then writes the document: the server-rendered {@code &lt;head&gt;}, the {@code &lt;body&gt;} tag, the</span>
+<span class="source-line-no">042</span><span id="line-42"> * {@code #juneau-page} contract island, one {@code &lt;template&gt;} per markup body, the {@code juneau-console.js} shell,</span>
+<span class="source-line-no">043</span><span id="line-43"> * and the server-emitted scripts. The shell renders the header, nav, cards and footer from the contract.</span>
+<span class="source-line-no">044</span><span id="line-44"> *</span>
+<span class="source-line-no">045</span><span id="line-45"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">046</span><span id="line-46"> * &lt;p class='bcode'&gt;</span>
+<span class="source-line-no">047</span><span id="line-47"> *    &amp;lt;@console brand="Release Manager" icon="/app/logo.svg" title="Releases"&amp;gt;</span>
+<span class="source-line-no">048</span><span id="line-48"> *      &amp;lt;@navigation&amp;gt;</span>
+<span class="source-line-no">049</span><span id="line-49"> *        &amp;lt;@node id="home" label="Home" href="/home"/&amp;gt;</span>
+<span class="source-line-no">050</span><span id="line-50"> *      &amp;lt;/@navigation&amp;gt;</span>
+<span class="source-line-no">051</span><span id="line-51"> *      &amp;lt;@main/&amp;gt;</span>
+<span class="source-line-no">052</span><span id="line-52"> *      &amp;lt;@footer text="ACME"/&amp;gt;</span>
+<span class="source-line-no">053</span><span id="line-53"> *    &amp;lt;/@console&amp;gt;</span>
+<span class="source-line-no">054</span><span id="line-54"> * &lt;/p&gt;</span>
+<span class="source-line-no">055</span><span id="line-55"> */</span>
+<span class="source-line-no">056</span><span id="line-56">@SuppressWarnings({</span>
+<span class="source-line-no">057</span><span id="line-57">   "java:S1192" // Duplicated literals read more clearly inline than as constants</span>
+<span class="source-line-no">058</span><span id="line-58">})</span>
+<span class="source-line-no">059</span><span id="line-59">public final class ConsoleDirectiveModel implements TemplateDirectiveModel {</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">   /** The shared-variable name this directive registers under. */</span>
+<span class="source-line-no">062</span><span id="line-62">   public static final String NAME = "console";</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">   private static final Logger LOG = Logger.getLogger(ConsoleDirectiveModel.class.getName());</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">   static final Set&lt;String&gt; ATTRS = Set.of("theme", "icon", "favicon", "brand", "title", "chrome", "facts", "scheme", "schemeToggle", "themeSelector");</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   private final boolean devMode;</span>
+<span class="source-line-no">069</span><span id="line-69">   private final CardTypeRegistry cardTypes;</span>
+<span class="source-line-no">070</span><span id="line-70">   private final ToolkitPackRegistry packs;</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">   ConsoleDirectiveModel(boolean devMode, CardTypeRegistry cardTypes, ToolkitPackRegistry packs) {</span>
+<span class="source-line-no">073</span><span id="line-73">      this.devMode = devMode;</span>
+<span class="source-line-no">074</span><span id="line-74">      this.cardTypes = cardTypes;</span>
+<span class="source-line-no">075</span><span id="line-75">      this.packs = packs;</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   @Override</span>
+<span class="source-line-no">079</span><span id="line-79">   @SuppressWarnings({</span>
+<span class="source-line-no">080</span><span id="line-80">      "java:S3776", // Attribute validation and document emission read best as one straight-line method.</span>
+<span class="source-line-no">081</span><span id="line-81">      "resource", // FreeMarker owns env.getOut(); closing it would close the HTTP response.</span>
+<span class="source-line-no">082</span><span id="line-82">      "unchecked" // FreeMarker's raw params Map is String-keyed by contract.</span>
+<span class="source-line-no">083</span><span id="line-83">   })</span>
+<span class="source-line-no">084</span><span id="line-84">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
+<span class="source-line-no">085</span><span id="line-85">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
+<span class="source-line-no">086</span><span id="line-86">      Map&lt;String, TemplateModel&gt; p = params;</span>
+<span class="source-line-no">087</span><span id="line-87">      if (p.containsKey("format"))</span>
+<span class="source-line-no">088</span><span id="line-88">         throw FtlAttrLists.reject("&lt;@console&gt; has no format= attribute.");</span>
+<span class="source-line-no">089</span><span id="line-89">      FtlAttrLists.rejectUnknown(p, NAME, ATTRS);</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">      var req = FreemarkerRenderScope.request();</span>
+<span class="source-line-no">092</span><span id="line-92">      if (n(req))</span>
+<span class="source-line-no">093</span><span id="line-93">         throw FtlAttrLists.reject("&lt;@console&gt; needs FreemarkerRenderScope.request() (renderer wrap).");</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">      var cap = PageCapture.of(env);</span>
+<span class="source-line-no">096</span><span id="line-96">      if (cap.consoleOpen || cap.consoleDone)</span>
+<span class="source-line-no">097</span><span id="line-97">         throw FtlAttrLists.reject("&lt;@console&gt; cannot be nested inside another &lt;@console&gt;.");</span>
+<span class="source-line-no">098</span><span id="line-98"></span>
+<span class="source-line-no">099</span><span id="line-99">      // Fail-closed validate an explicit theme= attribute up front; a nested &lt;@theme&gt; (or, absent both, a theme seeded</span>
+<span class="source-line-no">100</span><span id="line-100">      // by a page spec) decides the final name below.</span>
+<span class="source-line-no">101</span><span id="line-101">      var themeAttr = FtlAttrLists.scalar(p, "theme");</span>
+<span class="source-line-no">102</span><span id="line-102">      if (! themeAttr.isEmpty() &amp;&amp; ! ConsoleChromeMixin.BUILTIN_THEME_NAMES.contains(themeAttr))</span>
+<span class="source-line-no">103</span><span id="line-103">         throw FtlAttrLists.reject("&lt;@console&gt; unknown theme name '" + themeAttr + "'.  Built-in themes: "</span>
+<span class="source-line-no">104</span><span id="line-104">            + String.join(", ", ConsoleChromeMixin.BUILTIN_THEME_NAMES) + ".");</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">      // Colour scheme: an explicit attribute wins over a page-spec value, which wins over the default.</span>
+<span class="source-line-no">107</span><span id="line-107">      var schemeAttr = FtlAttrLists.scalar(p, "scheme");</span>
+<span class="source-line-no">108</span><span id="line-108">      if (! schemeAttr.isEmpty() &amp;&amp; ! ConsoleChromeMixin.SCHEMES.contains(schemeAttr))</span>
+<span class="source-line-no">109</span><span id="line-109">         throw FtlAttrLists.reject("&lt;@console&gt; unknown scheme '" + schemeAttr + "'.  Schemes: "</span>
+<span class="source-line-no">110</span><span id="line-110">            + String.join(", ", ConsoleChromeMixin.SCHEMES) + ".");</span>
+<span class="source-line-no">111</span><span id="line-111">      var capScheme = nn(cap.scheme()) ? cap.scheme() : ConsoleChromeMixin.SCHEMES.get(0);</span>
+<span class="source-line-no">112</span><span id="line-112">      var scheme = schemeAttr.isEmpty() ? capScheme : schemeAttr;</span>
+<span class="source-line-no">113</span><span id="line-113">      var schemeToggle = FtlAttrLists.strictBoolean(p, NAME, "schemeToggle", cap.schemeToggle());</span>
+<span class="source-line-no">114</span><span id="line-114">      var themeSelector = FtlAttrLists.strictBoolean(p, NAME, "themeSelector", cap.themeSelector());</span>
+<span class="source-line-no">115</span><span id="line-115"></span>
+<span class="source-line-no">116</span><span id="line-116">      var icon = FtlAttrLists.scalar(p, "icon");</span>
+<span class="source-line-no">117</span><span id="line-117">      var favicon = FtlAttrLists.scalar(p, "favicon");</span>
+<span class="source-line-no">118</span><span id="line-118">      var iconSymbol = symbolName("icon", icon);</span>
+<span class="source-line-no">119</span><span id="line-119">      var faviconSymbol = symbolName("favicon", favicon);</span>
+<span class="source-line-no">120</span><span id="line-120">      if (nn(faviconSymbol))</span>
+<span class="source-line-no">121</span><span id="line-121">         favicon = req.getUriResolver().resolve("servlet:" + ViewsMixin.SYMBOL_SVG_PATH.replace("{file}", faviconSymbol + ".svg"));</span>
+<span class="source-line-no">122</span><span id="line-122">      var faviconHref = favicon;</span>
+<span class="source-line-no">123</span><span id="line-123">      var brand = FtlAttrLists.scalar(p, "brand");</span>
+<span class="source-line-no">124</span><span id="line-124">      var titleAttr = FtlAttrLists.scalar(p, "title");</span>
+<span class="source-line-no">125</span><span id="line-125">      var chrome = FtlAttrLists.strictBoolean(p, NAME, "chrome", false);</span>
+<span class="source-line-no">126</span><span id="line-126">      var factsAttr = FtlAttrLists.map(p, NAME, "facts");</span>
+<span class="source-line-no">127</span><span id="line-127"></span>
+<span class="source-line-no">128</span><span id="line-128">      // Document &lt;title&gt;: a title seeded by a page spec wins; else the title= attribute, else brand=; omitted when none.</span>
+<span class="source-line-no">129</span><span id="line-129">      var docTitle = titleAttr.isEmpty() ? brand : titleAttr;</span>
+<span class="source-line-no">130</span><span id="line-130">      cap.titleDefault(docTitle);</span>
+<span class="source-line-no">131</span><span id="line-131">      cap.header(h -&gt; {</span>
+<span class="source-line-no">132</span><span id="line-132">         if (! brand.isEmpty())</span>
+<span class="source-line-no">133</span><span id="line-133">            h.title(brand);</span>
+<span class="source-line-no">134</span><span id="line-134">         if (nn(iconSymbol))</span>
+<span class="source-line-no">135</span><span id="line-135">            h.logoSymbol(iconSymbol, req.getUriResolver().resolve("context:/"), brand.isEmpty() ? null : brand);</span>
+<span class="source-line-no">136</span><span id="line-136">         else if (! icon.isEmpty())</span>
+<span class="source-line-no">137</span><span id="line-137">            h.logo(icon, req.getUriResolver().resolve("context:/"), brand.isEmpty() ? null : brand);</span>
+<span class="source-line-no">138</span><span id="line-138">         h.chrome(chrome);</span>
+<span class="source-line-no">139</span><span id="line-139">      });</span>
+<span class="source-line-no">140</span><span id="line-140"></span>
+<span class="source-line-no">141</span><span id="line-141">      // Chrome-side facts: last-wins against &lt;@facts&gt;; the one strict check against PageSpec.facts runs at &lt;/@console&gt;.</span>
+<span class="source-line-no">142</span><span id="line-142">      if (! factsAttr.isEmpty())</span>
+<span class="source-line-no">143</span><span id="line-143">         cap.mergeChromeFacts(factsAttr);</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">      cap.consoleTheme = themeAttr.isEmpty() ? null : themeAttr;</span>
+<span class="source-line-no">146</span><span id="line-146">      cap.consoleOpen = true;</span>
+<span class="source-line-no">147</span><span id="line-147">      try {</span>
+<span class="source-line-no">148</span><span id="line-148">         if (nn(body))</span>
+<span class="source-line-no">149</span><span id="line-149">            body.render(cap.consoleBuffer());</span>
+<span class="source-line-no">150</span><span id="line-150">      } finally {</span>
+<span class="source-line-no">151</span><span id="line-151">         cap.consoleOpen = false;</span>
+<span class="source-line-no">152</span><span id="line-152">      }</span>
+<span class="source-line-no">153</span><span id="line-153">      cap.checkConsoleClose();</span>
+<span class="source-line-no">154</span><span id="line-154">      try {</span>
+<span class="source-line-no">155</span><span id="line-155">         cap.checkWiring(cardTypes);</span>
+<span class="source-line-no">156</span><span id="line-156">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">157</span><span id="line-157">         throw FtlAttrLists.reject(e.getMessage());</span>
+<span class="source-line-no">158</span><span id="line-158">      }</span>
+<span class="source-line-no">159</span><span id="line-159">      cap.resolveActiveNav();</span>
+<span class="source-line-no">160</span><span id="line-160"></span>
+<span class="source-line-no">161</span><span id="line-161">      // A page that never reached &lt;@page&gt; (a PageSpec rendered straight through the chrome) has not had its seeded</span>
+<span class="source-line-no">162</span><span id="line-162">      // toolkits and card-required packs resolved yet; &lt;@page&gt; does it itself, so never twice.</span>
+<span class="source-line-no">163</span><span id="line-163">      // The guard is a pure optimisation: toolkitAssets overwrites, and nothing after &lt;@page&gt; can change its inputs</span>
+<span class="source-line-no">164</span><span id="line-164">      // (&lt;@card&gt; is only legal inside &lt;@page&gt;), so a second resolve would be identical and no test can observe it.</span>
+<span class="source-line-no">165</span><span id="line-165">      if (! cap.assetsResolved())</span>
+<span class="source-line-no">166</span><span id="line-166">         PageDirectiveModel.resolveAssets(env, cap, packs);</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">      if (n(cap.themeCssUrl)) {</span>
+<span class="source-line-no">169</span><span id="line-169">         // No &lt;@theme&gt; ran: an explicit theme= wins, else a theme seeded by a page spec is inherited, else the default.</span>
+<span class="source-line-no">170</span><span id="line-170">         var themeName = themeAttr.isEmpty() ? cap.themeOrNull() : themeAttr;</span>
+<span class="source-line-no">171</span><span id="line-171">         if (themeName == null)</span>
+<span class="source-line-no">172</span><span id="line-172">            themeName = ConsoleChromeMixin.BUILTIN_THEME_NAMES.get(0);</span>
+<span class="source-line-no">173</span><span id="line-173">         cap.themeCssUrl = ConsoleChromeMixin.themeAssetUrl(req, themeName);</span>
+<span class="source-line-no">174</span><span id="line-174">         cap.theme(themeName);</span>
+<span class="source-line-no">175</span><span id="line-175">      }</span>
+<span class="source-line-no">176</span><span id="line-176"></span>
+<span class="source-line-no">177</span><span id="line-177">      // Each embed asks for its own value, so a masking boundary never repeats the same masked token in one page.</span>
+<span class="source-line-no">178</span><span id="line-178">      var metaToken = csrfToken(req);</span>
+<span class="source-line-no">179</span><span id="line-179">      var bodyToken = csrfToken(req);</span>
+<span class="source-line-no">180</span><span id="line-180">      var csrfHeader = req.getAttribute(RequestBoundaryFilter.HEADER_ATTRIBUTE).asString().orElse(null);</span>
+<span class="source-line-no">181</span><span id="line-181">      var hasCsrf = inb(metaToken) &amp;&amp; inb(bodyToken);</span>
+<span class="source-line-no">182</span><span id="line-182"></span>
+<span class="source-line-no">183</span><span id="line-183">      // A page that carries a token must not be cached, and the header has to be set before any of the body is</span>
+<span class="source-line-no">184</span><span id="line-184">      // written.  A response that is already committed can no longer be marked, so it never carries the token: both</span>
+<span class="source-line-no">185</span><span id="line-185">      // automatic embeds and any spec- or &lt;@body&gt;-authored csrf attributes are dropped, and the page's own writes then</span>
+<span class="source-line-no">186</span><span id="line-186">      // fail visibly instead of leaking the secret.</span>
+<span class="source-line-no">187</span><span id="line-187">      var bodyAttrs = cap.bodyAttrs;</span>
+<span class="source-line-no">188</span><span id="line-188">      if (req.getResponse().getHttpServletResponse().isCommitted()) {</span>
+<span class="source-line-no">189</span><span id="line-189">         var omitted = hasCsrf;</span>
+<span class="source-line-no">190</span><span id="line-190">         hasCsrf = false;</span>
+<span class="source-line-no">191</span><span id="line-191">         bodyAttrs = cap.bodyAttrsWithout("data-juneau-csrf", "data-juneau-csrf-header");</span>
+<span class="source-line-no">192</span><span id="line-192">         if (bodyAttrs != null &amp;&amp; ! bodyAttrs.equals(cap.bodyAttrs.strip()))</span>
+<span class="source-line-no">193</span><span id="line-193">            omitted = true;</span>
+<span class="source-line-no">194</span><span id="line-194">         if (omitted)</span>
+<span class="source-line-no">195</span><span id="line-195">            LOG.fine("Response already committed; the CSRF token is not embedded in the page.");</span>
+<span class="source-line-no">196</span><span id="line-196">      } else if (hasCsrf || cap.hasBodyAttr("data-juneau-csrf")) {</span>
+<span class="source-line-no">197</span><span id="line-197">         RequestBoundaryFilter.markTokenBearing(req.getResponse().getHttpServletResponse());</span>
+<span class="source-line-no">198</span><span id="line-198">      }</span>
+<span class="source-line-no">199</span><span id="line-199"></span>
+<span class="source-line-no">200</span><span id="line-200">      var localeTag = ConsoleLocale.resolve(req);</span>
+<span class="source-line-no">201</span><span id="line-201">      cap.locale(localeTag);</span>
+<span class="source-line-no">202</span><span id="line-202">      cap.strings(ConsoleStringCatalog.delta(localeTag, cap.packs(), cap.hasBadges(), cap.stringPrefixes(), req.getContext().getMessages()));</span>
+<span class="source-line-no">203</span><span id="line-203"></span>
+<span class="source-line-no">204</span><span id="line-204">      if (devMode) {</span>
+<span class="source-line-no">205</span><span id="line-205">         var findings = PageContractSchema.get().validate(cap.toContractJson(), cap.templates().keySet());</span>
+<span class="source-line-no">206</span><span id="line-206">         if (! findings.isEmpty())</span>
+<span class="source-line-no">207</span><span id="line-207">            throw FtlAttrLists.reject(f("Page contract failed schema validation: '%s'.", String.join("; ", findings)));</span>
+<span class="source-line-no">208</span><span id="line-208">      }</span>
+<span class="source-line-no">209</span><span id="line-209"></span>
+<span class="source-line-no">210</span><span id="line-210">      if (cap.allowInlineHandlers())</span>
+<span class="source-line-no">211</span><span id="line-211">         checkInlineCsp(req);</span>
+<span class="source-line-no">212</span><span id="line-212">      addFrameAncestors(req);</span>
+<span class="source-line-no">213</span><span id="line-213">      addVaryAcceptLanguage(req);</span>
+<span class="source-line-no">214</span><span id="line-214"></span>
+<span class="source-line-no">215</span><span id="line-215">      var out = env.getOut();</span>
+<span class="source-line-no">216</span><span id="line-216">      var nonce = req.getAttribute(RestRequest.CSP_NONCE_ATTR).as(String.class).orElse(null);</span>
+<span class="source-line-no">217</span><span id="line-217">      var htmlAttrs = ConsoleChromeMixin.schemeHtmlAttributes(scheme, schemeToggle);</span>
+<span class="source-line-no">218</span><span id="line-218">      if (themeSelector)</span>
+<span class="source-line-no">219</span><span id="line-219">         htmlAttrs += (htmlAttrs.isEmpty() ? "" : " ") + ConsoleChromeMixin.themeSelectorHtmlAttributes();</span>
+<span class="source-line-no">220</span><span id="line-220">      out.write("&lt;!DOCTYPE html&gt;\n&lt;html lang=\"" + localeTag + "\"" + (ConsoleLocale.isRtl(localeTag) ? " dir=\"rtl\"" : "") + (htmlAttrs.isEmpty() ? "" : " " + htmlAttrs) + "&gt;\n&lt;head&gt;\n");</span>
+<span class="source-line-no">221</span><span id="line-221">      // The pre-paint scheme script runs before any stylesheet so the first paint already has the right scheme.</span>
+<span class="source-line-no">222</span><span id="line-222">      out.write(ConsoleChromeMixin.schemeScriptElement(nonce) + "\n");</span>
+<span class="source-line-no">223</span><span id="line-223">      out.write("&lt;meta charset=\"utf-8\"&gt;\n");</span>
+<span class="source-line-no">224</span><span id="line-224">      out.write("&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;\n");</span>
+<span class="source-line-no">225</span><span id="line-225">      if (! cap.title().isEmpty())</span>
+<span class="source-line-no">226</span><span id="line-226">         out.write("&lt;title&gt;" + attrEscape(cap.title()) + "&lt;/title&gt;\n");</span>
+<span class="source-line-no">227</span><span id="line-227">      if (! cap.tab().isEmpty())</span>
+<span class="source-line-no">228</span><span id="line-228">         out.write("&lt;meta name=\"page-tab\" content=\"" + attrEscape(cap.tab()) + "\"&gt;\n");</span>
+<span class="source-line-no">229</span><span id="line-229">      if (hasCsrf)</span>
+<span class="source-line-no">230</span><span id="line-230">         out.write("&lt;meta name=\"csrf-token\" content=\"" + attrEscape(metaToken) + "\"&gt;\n");</span>
+<span class="source-line-no">231</span><span id="line-231">      if (! faviconHref.isEmpty())</span>
+<span class="source-line-no">232</span><span id="line-232">         out.write("&lt;link rel=\"icon\" href=\"" + attrEscape(faviconHref) + "\"&gt;\n");</span>
+<span class="source-line-no">233</span><span id="line-233">      out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(ConsoleChromeMixin.chromeCssUrl(req)) + "\"&gt;\n");</span>
+<span class="source-line-no">234</span><span id="line-234">      out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(ConsoleChromeMixin.themeAssetUrl(req, "dark")) + "\"&gt;\n");</span>
+<span class="source-line-no">235</span><span id="line-235">      out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(cap.themeCssUrl) + "\"" + (themeSelector ? " data-jc-theme-link" : "") + "&gt;\n");</span>
+<span class="source-line-no">236</span><span id="line-236">      if (nn(cap.themeOverrideBlock))</span>
+<span class="source-line-no">237</span><span id="line-237">         out.write("&lt;style" + ConsoleChromeMixin.nonceAttr(nonce) + "&gt;" + cap.themeOverrideBlock + "&lt;/style&gt;\n");</span>
+<span class="source-line-no">238</span><span id="line-238">      // App CSS that must lose to page-local css=: emitted BEFORE the page css so a page rule still wins.</span>
+<span class="source-line-no">239</span><span id="line-239">      if (nn(cap.headBeforePageCss))</span>
+<span class="source-line-no">240</span><span id="line-240">         out.write(cap.headBeforePageCss);</span>
+<span class="source-line-no">241</span><span id="line-241">      for (var href : cap.vendorCss())</span>
 <span class="source-line-no">242</span><span id="line-242">         out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(href) + "\" data-toolkit-css&gt;\n");</span>
-<span class="source-line-no">243</span><span id="line-243">      if (nn(cap.head))</span>
-<span class="source-line-no">244</span><span id="line-244">         out.write(cap.head);</span>
-<span class="source-line-no">245</span><span id="line-245">      out.write("\n&lt;/head&gt;\n");</span>
-<span class="source-line-no">246</span><span id="line-246"></span>
-<span class="source-line-no">247</span><span id="line-247">      out.write("&lt;body");</span>
-<span class="source-line-no">248</span><span id="line-248">      // A spec- or &lt;@body&gt;-authored csrf attribute (merged by checkConsoleClose above) wins over the auto-detection.</span>
-<span class="source-line-no">249</span><span id="line-249">      // Either name suppresses both auto attributes, so a token and its header never come from different sources.</span>
-<span class="source-line-no">250</span><span id="line-250">      if (hasCsrf &amp;&amp; ! cap.hasBodyAttr("data-juneau-csrf") &amp;&amp; ! cap.hasBodyAttr("data-juneau-csrf-header")) {</span>
-<span class="source-line-no">251</span><span id="line-251">         out.write(" data-juneau-csrf=\"" + attrEscape(bodyToken) + "\"");</span>
-<span class="source-line-no">252</span><span id="line-252">         if (inb(csrfHeader))</span>
-<span class="source-line-no">253</span><span id="line-253">            out.write(" data-juneau-csrf-header=\"" + attrEscape(csrfHeader) + "\"");</span>
-<span class="source-line-no">254</span><span id="line-254">      }</span>
-<span class="source-line-no">255</span><span id="line-255">      if (inb(bodyAttrs))</span>
-<span class="source-line-no">256</span><span id="line-256">         out.write(" " + bodyAttrs.trim());</span>
-<span class="source-line-no">257</span><span id="line-257">      out.write("&gt;\n");</span>
-<span class="source-line-no">258</span><span id="line-258"></span>
-<span class="source-line-no">259</span><span id="line-259">      cap.shellUrl(ConsoleChromeMixin.consoleJsUrl(req));</span>
-<span class="source-line-no">260</span><span id="line-260">      cap.writeBody(out);</span>
-<span class="source-line-no">261</span><span id="line-261">      out.write("\n");</span>
+<span class="source-line-no">243</span><span id="line-243">      for (var href : cap.cssHrefs())</span>
+<span class="source-line-no">244</span><span id="line-244">         out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(resolveAsset(req, href)) + "\"&gt;\n");</span>
+<span class="source-line-no">245</span><span id="line-245">      for (var href : cap.runtimeCss())</span>
+<span class="source-line-no">246</span><span id="line-246">         out.write("&lt;link rel=\"stylesheet\" href=\"" + attrEscape(href) + "\" data-toolkit-css&gt;\n");</span>
+<span class="source-line-no">247</span><span id="line-247">      if (nn(cap.head))</span>
+<span class="source-line-no">248</span><span id="line-248">         out.write(cap.head);</span>
+<span class="source-line-no">249</span><span id="line-249">      out.write("\n&lt;/head&gt;\n");</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">      out.write("&lt;body");</span>
+<span class="source-line-no">252</span><span id="line-252">      // A spec- or &lt;@body&gt;-authored csrf attribute (merged by checkConsoleClose above) wins over the auto-detection.</span>
+<span class="source-line-no">253</span><span id="line-253">      // Either name suppresses both auto attributes, so a token and its header never come from different sources.</span>
+<span class="source-line-no">254</span><span id="line-254">      if (hasCsrf &amp;&amp; ! cap.hasBodyAttr("data-juneau-csrf") &amp;&amp; ! cap.hasBodyAttr("data-juneau-csrf-header")) {</span>
+<span class="source-line-no">255</span><span id="line-255">         out.write(" data-juneau-csrf=\"" + attrEscape(bodyToken) + "\"");</span>
+<span class="source-line-no">256</span><span id="line-256">         if (inb(csrfHeader))</span>
+<span class="source-line-no">257</span><span id="line-257">            out.write(" data-juneau-csrf-header=\"" + attrEscape(csrfHeader) + "\"");</span>
+<span class="source-line-no">258</span><span id="line-258">      }</span>
+<span class="source-line-no">259</span><span id="line-259">      if (inb(bodyAttrs))</span>
+<span class="source-line-no">260</span><span id="line-260">         out.write(" " + bodyAttrs.trim());</span>
+<span class="source-line-no">261</span><span id="line-261">      out.write("&gt;\n");</span>
 <span class="source-line-no">262</span><span id="line-262"></span>
-<span class="source-line-no">263</span><span id="line-263">      for (var src : cap.vendorJs())</span>
-<span class="source-line-no">264</span><span id="line-264">         out.write("&lt;script src=\"" + attrEscape(src) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
-<span class="source-line-no">265</span><span id="line-265">      for (var src : cap.runtimeJs())</span>
-<span class="source-line-no">266</span><span id="line-266">         out.write("&lt;script src=\"" + attrEscape(src) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
-<span class="source-line-no">267</span><span id="line-267">      // The inline-handler compiler is the one script that compiles strings; it is not in any pack and is emitted</span>
-<span class="source-line-no">268</span><span id="line-268">      // only for a page that opted in, after the runtime pack (which holds the model it plugs into).</span>
-<span class="source-line-no">269</span><span id="line-269">      if (cap.allowInlineHandlers())</span>
-<span class="source-line-no">270</span><span id="line-270">         out.write("&lt;script" + ConsoleChromeMixin.nonceAttr(nonce) + " src=\"" + attrEscape(ViewsMixin.viewAssetUrl(req, ViewsMixin.MODEL_INLINE_JS_PATH)) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
-<span class="source-line-no">271</span><span id="line-271">      // The badge runtime mounts header.badges from the contract on load.  Not a toolkit pack: a chrome-template</span>
-<span class="source-line-no">272</span><span id="line-272">      // &lt;@badge&gt; is only known here, after the page's packs were resolved.</span>
-<span class="source-line-no">273</span><span id="line-273">      if (cap.hasBadges())</span>
-<span class="source-line-no">274</span><span id="line-274">         out.write("&lt;script src=\"" + attrEscape(ConsoleChromeMixin.badgesJsUrl(req)) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
-<span class="source-line-no">275</span><span id="line-275">      // App scripts that must run after the toolkit pack but before the page-local init= scripts.</span>
-<span class="source-line-no">276</span><span id="line-276">      if (nn(cap.scriptsAfterToolkit))</span>
-<span class="source-line-no">277</span><span id="line-277">         out.write(cap.scriptsAfterToolkit);</span>
-<span class="source-line-no">278</span><span id="line-278">      for (var src : cap.initScripts())</span>
-<span class="source-line-no">279</span><span id="line-279">         out.write("&lt;script src=\"" + attrEscape(resolveAsset(req, src)) + "\"&gt;&lt;/script&gt;\n");</span>
-<span class="source-line-no">280</span><span id="line-280">      if (nn(cap.scripts))</span>
-<span class="source-line-no">281</span><span id="line-281">         out.write(cap.scripts);</span>
-<span class="source-line-no">282</span><span id="line-282">      out.write("\n&lt;/body&gt;\n&lt;/html&gt;\n");</span>
-<span class="source-line-no">283</span><span id="line-283">      cap.consoleDone = true;</span>
-<span class="source-line-no">284</span><span id="line-284">   }</span>
-<span class="source-line-no">285</span><span id="line-285"></span>
-<span class="source-line-no">286</span><span id="line-286">   /**</span>
-<span class="source-line-no">287</span><span id="line-287">    * One CSRF token value for one embed, or &lt;jk&gt;null&lt;/jk&gt; when the request carries none.</span>
-<span class="source-line-no">288</span><span id="line-288">    *</span>
-<span class="source-line-no">289</span><span id="line-289">    * &lt;p&gt;</span>
-<span class="source-line-no">290</span><span id="line-290">    * Prefers the filter's token supplier, read straight from the servlet request: converting it through the REST</span>
-<span class="source-line-no">291</span><span id="line-291">    * attribute view would stringify the supplier itself.  Only the filter's own {@link RequestBoundaryFilter.TokenSupplier}</span>
-<span class="source-line-no">292</span><span id="line-292">    * is trusted; a value of any other type under that name was set by request code, so no token is embedded.  Falls</span>
-<span class="source-line-no">293</span><span id="line-293">    * back to the single string value for a filter that publishes only that.</span>
-<span class="source-line-no">294</span><span id="line-294">    */</span>
-<span class="source-line-no">295</span><span id="line-295">   private static final Pattern SYMBOL_NAME = Pattern.compile("[a-z0-9_]{1,64}");</span>
-<span class="source-line-no">296</span><span id="line-296"></span>
-<span class="source-line-no">297</span><span id="line-297">   // Returns the symbol name when value is "symbol:&lt;name&gt;", null when it is not a symbol reference; rejects a bad name.</span>
-<span class="source-line-no">298</span><span id="line-298">   private static String symbolName(String attr, String value) throws TemplateModelException {</span>
-<span class="source-line-no">299</span><span id="line-299">      if (! value.startsWith("symbol:"))</span>
-<span class="source-line-no">300</span><span id="line-300">         return null;</span>
-<span class="source-line-no">301</span><span id="line-301">      var name = value.substring("symbol:".length());</span>
-<span class="source-line-no">302</span><span id="line-302">      if (! SYMBOL_NAME.matcher(name).matches())</span>
-<span class="source-line-no">303</span><span id="line-303">         throw FtlAttrLists.reject(f("&lt;@console&gt; %s='%s' needs a symbol name matching [a-z0-9_]{1,64}.", attr, value));</span>
-<span class="source-line-no">304</span><span id="line-304">      return name;</span>
-<span class="source-line-no">305</span><span id="line-305">   }</span>
-<span class="source-line-no">306</span><span id="line-306"></span>
-<span class="source-line-no">307</span><span id="line-307">   // A context: / servlet: page asset resolves against the request; an absolute path passes through.</span>
-<span class="source-line-no">308</span><span id="line-308">   private static String resolveAsset(RestRequest req, String url) {</span>
-<span class="source-line-no">309</span><span id="line-309">      return url.startsWith("context:") || url.startsWith("servlet:") ? req.getUriResolver().resolve(url) : url;</span>
+<span class="source-line-no">263</span><span id="line-263">      cap.stringsUrl(ConsoleChromeMixin.consoleStringsUrl(req));</span>
+<span class="source-line-no">264</span><span id="line-264">      cap.shellUrl(ConsoleChromeMixin.consoleJsUrl(req));</span>
+<span class="source-line-no">265</span><span id="line-265">      cap.writeBody(out);</span>
+<span class="source-line-no">266</span><span id="line-266">      out.write("\n");</span>
+<span class="source-line-no">267</span><span id="line-267"></span>
+<span class="source-line-no">268</span><span id="line-268">      for (var src : cap.vendorJs())</span>
+<span class="source-line-no">269</span><span id="line-269">         out.write("&lt;script src=\"" + attrEscape(src) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
+<span class="source-line-no">270</span><span id="line-270">      for (var src : cap.runtimeJs())</span>
+<span class="source-line-no">271</span><span id="line-271">         out.write("&lt;script src=\"" + attrEscape(src) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
+<span class="source-line-no">272</span><span id="line-272">      // The inline-handler compiler is the one script that compiles strings; it is not in any pack and is emitted</span>
+<span class="source-line-no">273</span><span id="line-273">      // only for a page that opted in, after the runtime pack (which holds the model it plugs into).</span>
+<span class="source-line-no">274</span><span id="line-274">      if (cap.allowInlineHandlers())</span>
+<span class="source-line-no">275</span><span id="line-275">         out.write("&lt;script" + ConsoleChromeMixin.nonceAttr(nonce) + " src=\"" + attrEscape(ViewsMixin.viewAssetUrl(req, ViewsMixin.MODEL_INLINE_JS_PATH)) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
+<span class="source-line-no">276</span><span id="line-276">      // The badge runtime mounts header.badges from the contract on load.  Not a toolkit pack: a chrome-template</span>
+<span class="source-line-no">277</span><span id="line-277">      // &lt;@badge&gt; is only known here, after the page's packs were resolved.</span>
+<span class="source-line-no">278</span><span id="line-278">      if (cap.hasBadges())</span>
+<span class="source-line-no">279</span><span id="line-279">         out.write("&lt;script src=\"" + attrEscape(ConsoleChromeMixin.badgesJsUrl(req)) + "\" data-toolkit-js&gt;&lt;/script&gt;\n");</span>
+<span class="source-line-no">280</span><span id="line-280">      // App scripts that must run after the toolkit pack but before the page-local init= scripts.</span>
+<span class="source-line-no">281</span><span id="line-281">      if (nn(cap.scriptsAfterToolkit))</span>
+<span class="source-line-no">282</span><span id="line-282">         out.write(cap.scriptsAfterToolkit);</span>
+<span class="source-line-no">283</span><span id="line-283">      for (var src : cap.initScripts())</span>
+<span class="source-line-no">284</span><span id="line-284">         out.write("&lt;script src=\"" + attrEscape(resolveAsset(req, src)) + "\"&gt;&lt;/script&gt;\n");</span>
+<span class="source-line-no">285</span><span id="line-285">      if (nn(cap.scripts))</span>
+<span class="source-line-no">286</span><span id="line-286">         out.write(cap.scripts);</span>
+<span class="source-line-no">287</span><span id="line-287">      out.write("\n&lt;/body&gt;\n&lt;/html&gt;\n");</span>
+<span class="source-line-no">288</span><span id="line-288">      cap.consoleDone = true;</span>
+<span class="source-line-no">289</span><span id="line-289">   }</span>
+<span class="source-line-no">290</span><span id="line-290"></span>
+<span class="source-line-no">291</span><span id="line-291">   /**</span>
+<span class="source-line-no">292</span><span id="line-292">    * One CSRF token value for one embed, or &lt;jk&gt;null&lt;/jk&gt; when the request carries none.</span>
+<span class="source-line-no">293</span><span id="line-293">    *</span>
+<span class="source-line-no">294</span><span id="line-294">    * &lt;p&gt;</span>
+<span class="source-line-no">295</span><span id="line-295">    * Prefers the filter's token supplier, read straight from the servlet request: converting it through the REST</span>
+<span class="source-line-no">296</span><span id="line-296">    * attribute view would stringify the supplier itself.  Only the filter's own {@link RequestBoundaryFilter.TokenSupplier}</span>
+<span class="source-line-no">297</span><span id="line-297">    * is trusted; a value of any other type under that name was set by request code, so no token is embedded.  Falls</span>
+<span class="source-line-no">298</span><span id="line-298">    * back to the single string value for a filter that publishes only that.</span>
+<span class="source-line-no">299</span><span id="line-299">    */</span>
+<span class="source-line-no">300</span><span id="line-300">   private static final Pattern SYMBOL_NAME = Pattern.compile("[a-z0-9_]{1,64}");</span>
+<span class="source-line-no">301</span><span id="line-301"></span>
+<span class="source-line-no">302</span><span id="line-302">   // Returns the symbol name when value is "symbol:&lt;name&gt;", null when it is not a symbol reference; rejects a bad name.</span>
+<span class="source-line-no">303</span><span id="line-303">   private static String symbolName(String attr, String value) throws TemplateModelException {</span>
+<span class="source-line-no">304</span><span id="line-304">      if (! value.startsWith("symbol:"))</span>
+<span class="source-line-no">305</span><span id="line-305">         return null;</span>
+<span class="source-line-no">306</span><span id="line-306">      var name = value.substring("symbol:".length());</span>
+<span class="source-line-no">307</span><span id="line-307">      if (! SYMBOL_NAME.matcher(name).matches())</span>
+<span class="source-line-no">308</span><span id="line-308">         throw FtlAttrLists.reject(f("&lt;@console&gt; %s='%s' needs a symbol name matching [a-z0-9_]{1,64}.", attr, value));</span>
+<span class="source-line-no">309</span><span id="line-309">      return name;</span>
 <span class="source-line-no">310</span><span id="line-310">   }</span>
 <span class="source-line-no">311</span><span id="line-311"></span>
-<span class="source-line-no">312</span><span id="line-312">   private static String csrfToken(RestRequest req) {</span>
-<span class="source-line-no">313</span><span id="line-313">      var supplier = req.getHttpServletRequest().getAttribute(RequestBoundaryFilter.TOKEN_SUPPLIER_ATTRIBUTE);</span>
-<span class="source-line-no">314</span><span id="line-314">      if (supplier instanceof RequestBoundaryFilter.TokenSupplier s)</span>
-<span class="source-line-no">315</span><span id="line-315">         return s.get();</span>
-<span class="source-line-no">316</span><span id="line-316">      if (supplier != null)</span>
-<span class="source-line-no">317</span><span id="line-317">         return null;</span>
-<span class="source-line-no">318</span><span id="line-318">      return req.getAttribute(RequestBoundaryFilter.TOKEN_ATTRIBUTE).asString().orElse(null);</span>
-<span class="source-line-no">319</span><span id="line-319">   }</span>
-<span class="source-line-no">320</span><span id="line-320"></span>
-<span class="source-line-no">321</span><span id="line-321">   /** Minimal HTML-attribute escape for an author-/request-supplied value placed in a double-quoted attribute. */</span>
-<span class="source-line-no">322</span><span id="line-322">   private static String attrEscape(String s) {</span>
-<span class="source-line-no">323</span><span id="line-323">      return s.replace("&amp;", "&amp;amp;").replace("&lt;", "&amp;lt;").replace("&gt;", "&amp;gt;").replace("\"", "&amp;quot;");</span>
+<span class="source-line-no">312</span><span id="line-312">   // A context: / servlet: page asset resolves against the request; an absolute path passes through.</span>
+<span class="source-line-no">313</span><span id="line-313">   private static String resolveAsset(RestRequest req, String url) {</span>
+<span class="source-line-no">314</span><span id="line-314">      return url.startsWith("context:") || url.startsWith("servlet:") ? req.getUriResolver().resolve(url) : url;</span>
+<span class="source-line-no">315</span><span id="line-315">   }</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">   private static String csrfToken(RestRequest req) {</span>
+<span class="source-line-no">318</span><span id="line-318">      var supplier = req.getHttpServletRequest().getAttribute(RequestBoundaryFilter.TOKEN_SUPPLIER_ATTRIBUTE);</span>
+<span class="source-line-no">319</span><span id="line-319">      if (supplier instanceof RequestBoundaryFilter.TokenSupplier s)</span>
+<span class="source-line-no">320</span><span id="line-320">         return s.get();</span>
+<span class="source-line-no">321</span><span id="line-321">      if (supplier != null)</span>
+<span class="source-line-no">322</span><span id="line-322">         return null;</span>
+<span class="source-line-no">323</span><span id="line-323">      return req.getAttribute(RequestBoundaryFilter.TOKEN_ATTRIBUTE).asString().orElse(null);</span>
 <span class="source-line-no">324</span><span id="line-324">   }</span>
 <span class="source-line-no">325</span><span id="line-325"></span>
-<span class="source-line-no">326</span><span id="line-326">   /**</span>
-<span class="source-line-no">327</span><span id="line-327">    * Fails fast when a page opts in to inline handlers under a CSP that would block them.  Every</span>
-<span class="source-line-no">328</span><span id="line-328">    * {@code Content-Security-Policy} value already on the response is checked: its effective script directive</span>
-<span class="source-line-no">329</span><span id="line-329">    * ({@code script-src}, else {@code default-src}) must list {@code 'unsafe-eval'}.  A header added after this point</span>
-<span class="source-line-no">330</span><span id="line-330">    * is not seen here; the client reports it as a loud failure instead.</span>
-<span class="source-line-no">331</span><span id="line-331">    */</span>
-<span class="source-line-no">332</span><span id="line-332">   private static void checkInlineCsp(RestRequest req) {</span>
-<span class="source-line-no">333</span><span id="line-333">      var values = req.getResponse().getHttpServletResponse().getHeaders("Content-Security-Policy");</span>
-<span class="source-line-no">334</span><span id="line-334">      if (values == null || values.isEmpty())</span>
-<span class="source-line-no">335</span><span id="line-335">         return;</span>
-<span class="source-line-no">336</span><span id="line-336">      for (var v : values)</span>
-<span class="source-line-no">337</span><span id="line-337">         if (! allowsEval(v))</span>
-<span class="source-line-no">338</span><span id="line-338">            throw new IllegalStateException("allowInlineHandlers(true) needs 'unsafe-eval' in script-src; the response CSP is: " + String.join(", ", values));</span>
-<span class="source-line-no">339</span><span id="line-339">   }</span>
-<span class="source-line-no">340</span><span id="line-340"></span>
-<span class="source-line-no">341</span><span id="line-341">   /**</span>
-<span class="source-line-no">342</span><span id="line-342">    * Restricts framing of the page to its own origin unless the application already set a framing policy.</span>
-<span class="source-line-no">343</span><span id="line-343">    *</span>
-<span class="source-line-no">344</span><span id="line-344">    * &lt;p&gt;</span>
-<span class="source-line-no">345</span><span id="line-345">    * Adds {@code Content-Security-Policy: frame-ancestors 'self'} when the response carries neither an</span>
-<span class="source-line-no">346</span><span id="line-346">    * {@code X-Frame-Options} header nor a {@code Content-Security-Policy} value with a {@code frame-ancestors}</span>
-<span class="source-line-no">347</span><span id="line-347">    * directive, so an application keeps full control by setting its own.</span>
-<span class="source-line-no">348</span><span id="line-348">    */</span>
-<span class="source-line-no">349</span><span id="line-349">   private static void addFrameAncestors(RestRequest req) {</span>
-<span class="source-line-no">350</span><span id="line-350">      var res = req.getResponse().getHttpServletResponse();</span>
-<span class="source-line-no">351</span><span id="line-351">      if (res.isCommitted() || res.containsHeader("X-Frame-Options"))</span>
-<span class="source-line-no">352</span><span id="line-352">         return;</span>
-<span class="source-line-no">353</span><span id="line-353">      var values = res.getHeaders("Content-Security-Policy");</span>
-<span class="source-line-no">354</span><span id="line-354">      if (values != null)</span>
-<span class="source-line-no">355</span><span id="line-355">         for (var v : values)</span>
-<span class="source-line-no">356</span><span id="line-356">            if (v.toLowerCase(Locale.ROOT).contains("frame-ancestors"))</span>
-<span class="source-line-no">357</span><span id="line-357">               return;</span>
-<span class="source-line-no">358</span><span id="line-358">      res.addHeader("Content-Security-Policy", "frame-ancestors 'self'");</span>
-<span class="source-line-no">359</span><span id="line-359">   }</span>
-<span class="source-line-no">360</span><span id="line-360"></span>
-<span class="source-line-no">361</span><span id="line-361">   private static boolean allowsEval(String policy) {</span>
-<span class="source-line-no">362</span><span id="line-362">      String script = null;</span>
-<span class="source-line-no">363</span><span id="line-363">      String dflt = null;</span>
-<span class="source-line-no">364</span><span id="line-364">      for (var d : policy.split(";")) {</span>
-<span class="source-line-no">365</span><span id="line-365">         var t = d.trim();</span>
-<span class="source-line-no">366</span><span id="line-366">         var lower = t.toLowerCase(java.util.Locale.ROOT);</span>
-<span class="source-line-no">367</span><span id="line-367">         if (lower.equals("script-src") || lower.startsWith("script-src "))</span>
-<span class="source-line-no">368</span><span id="line-368">            script = t;</span>
-<span class="source-line-no">369</span><span id="line-369">         else if (lower.equals("default-src") || lower.startsWith("default-src "))</span>
-<span class="source-line-no">370</span><span id="line-370">            dflt = t;</span>
-<span class="source-line-no">371</span><span id="line-371">      }</span>
-<span class="source-line-no">372</span><span id="line-372">      var effective = script != null ? script : dflt;</span>
-<span class="source-line-no">373</span><span id="line-373">      return effective == null || effective.toLowerCase(java.util.Locale.ROOT).contains(org.apache.juneau.http.header.ContentSecurityPolicy.Builder.UNSAFE_EVAL);</span>
-<span class="source-line-no">374</span><span id="line-374">   }</span>
-<span class="source-line-no">375</span><span id="line-375">}</span>
+<span class="source-line-no">326</span><span id="line-326">   /** Minimal HTML-attribute escape for an author-/request-supplied value placed in a double-quoted attribute. */</span>
+<span class="source-line-no">327</span><span id="line-327">   private static String attrEscape(String s) {</span>
+<span class="source-line-no">328</span><span id="line-328">      return s.replace("&amp;", "&amp;amp;").replace("&lt;", "&amp;lt;").replace("&gt;", "&amp;gt;").replace("\"", "&amp;quot;");</span>
+<span class="source-line-no">329</span><span id="line-329">   }</span>
+<span class="source-line-no">330</span><span id="line-330"></span>
+<span class="source-line-no">331</span><span id="line-331">   /**</span>
+<span class="source-line-no">332</span><span id="line-332">    * Fails fast when a page opts in to inline handlers under a CSP that would block them.  Every</span>
+<span class="source-line-no">333</span><span id="line-333">    * {@code Content-Security-Policy} value already on the response is checked: its effective script directive</span>
+<span class="source-line-no">334</span><span id="line-334">    * ({@code script-src}, else {@code default-src}) must list {@code 'unsafe-eval'}.  A header added after this point</span>
+<span class="source-line-no">335</span><span id="line-335">    * is not seen here; the client reports it as a loud failure instead.</span>
+<span class="source-line-no">336</span><span id="line-336">    */</span>
+<span class="source-line-no">337</span><span id="line-337">   private static void checkInlineCsp(RestRequest req) {</span>
+<span class="source-line-no">338</span><span id="line-338">      var values = req.getResponse().getHttpServletResponse().getHeaders("Content-Security-Policy");</span>
+<span class="source-line-no">339</span><span id="line-339">      if (isEmpty(values))</span>
+<span class="source-line-no">340</span><span id="line-340">         return;</span>
+<span class="source-line-no">341</span><span id="line-341">      for (var v : values)</span>
+<span class="source-line-no">342</span><span id="line-342">         if (! allowsEval(v))</span>
+<span class="source-line-no">343</span><span id="line-343">            throw new IllegalStateException("allowInlineHandlers(true) needs 'unsafe-eval' in script-src; the response CSP is: " + String.join(", ", values));</span>
+<span class="source-line-no">344</span><span id="line-344">   }</span>
+<span class="source-line-no">345</span><span id="line-345"></span>
+<span class="source-line-no">346</span><span id="line-346">   /**</span>
+<span class="source-line-no">347</span><span id="line-347">    * Restricts framing of the page to its own origin unless the application already set a framing policy.</span>
+<span class="source-line-no">348</span><span id="line-348">    *</span>
+<span class="source-line-no">349</span><span id="line-349">    * &lt;p&gt;</span>
+<span class="source-line-no">350</span><span id="line-350">    * Adds {@code Content-Security-Policy: frame-ancestors 'self'} when the response carries neither an</span>
+<span class="source-line-no">351</span><span id="line-351">    * {@code X-Frame-Options} header nor a {@code Content-Security-Policy} value with a {@code frame-ancestors}</span>
+<span class="source-line-no">352</span><span id="line-352">    * directive, so an application keeps full control by setting its own.</span>
+<span class="source-line-no">353</span><span id="line-353">    */</span>
+<span class="source-line-no">354</span><span id="line-354">   private static void addFrameAncestors(RestRequest req) {</span>
+<span class="source-line-no">355</span><span id="line-355">      var res = req.getResponse().getHttpServletResponse();</span>
+<span class="source-line-no">356</span><span id="line-356">      if (res.isCommitted() || res.containsHeader("X-Frame-Options"))</span>
+<span class="source-line-no">357</span><span id="line-357">         return;</span>
+<span class="source-line-no">358</span><span id="line-358">      var values = res.getHeaders("Content-Security-Policy");</span>
+<span class="source-line-no">359</span><span id="line-359">      if (values != null)</span>
+<span class="source-line-no">360</span><span id="line-360">         for (var v : values)</span>
+<span class="source-line-no">361</span><span id="line-361">            if (v.toLowerCase(Locale.ROOT).contains("frame-ancestors"))</span>
+<span class="source-line-no">362</span><span id="line-362">               return;</span>
+<span class="source-line-no">363</span><span id="line-363">      res.addHeader("Content-Security-Policy", "frame-ancestors 'self'");</span>
+<span class="source-line-no">364</span><span id="line-364">   }</span>
+<span class="source-line-no">365</span><span id="line-365"></span>
+<span class="source-line-no">366</span><span id="line-366">   /**</span>
+<span class="source-line-no">367</span><span id="line-367">    * Marks the response as varying on {@code Accept-Language}, as one combined {@code Vary} field.</span>
+<span class="source-line-no">368</span><span id="line-368">    *</span>
+<span class="source-line-no">369</span><span id="line-369">    * &lt;p&gt;</span>
+<span class="source-line-no">370</span><span id="line-370">    * An existing {@code Vary: *} is left alone, and the token is not added twice.</span>
+<span class="source-line-no">371</span><span id="line-371">    */</span>
+<span class="source-line-no">372</span><span id="line-372">   private static void addVaryAcceptLanguage(RestRequest req) {</span>
+<span class="source-line-no">373</span><span id="line-373">      var res = req.getResponse().getHttpServletResponse();</span>
+<span class="source-line-no">374</span><span id="line-374">      if (res.isCommitted())</span>
+<span class="source-line-no">375</span><span id="line-375">         return;</span>
+<span class="source-line-no">376</span><span id="line-376">      var tokens = new ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">377</span><span id="line-377">      var values = res.getHeaders("Vary");</span>
+<span class="source-line-no">378</span><span id="line-378">      if (values != null)</span>
+<span class="source-line-no">379</span><span id="line-379">         for (var v : values)</span>
+<span class="source-line-no">380</span><span id="line-380">            for (var t : v.split(",")) {</span>
+<span class="source-line-no">381</span><span id="line-381">               var tt = t.trim();</span>
+<span class="source-line-no">382</span><span id="line-382">               if (! tt.isEmpty())</span>
+<span class="source-line-no">383</span><span id="line-383">                  tokens.add(tt);</span>
+<span class="source-line-no">384</span><span id="line-384">            }</span>
+<span class="source-line-no">385</span><span id="line-385">      for (var t : tokens)</span>
+<span class="source-line-no">386</span><span id="line-386">         if (eq("*", t) || eqic("Accept-Language", t))</span>
+<span class="source-line-no">387</span><span id="line-387">            return;</span>
+<span class="source-line-no">388</span><span id="line-388">      tokens.add("Accept-Language");</span>
+<span class="source-line-no">389</span><span id="line-389">      res.setHeader("Vary", String.join(", ", tokens));</span>
+<span class="source-line-no">390</span><span id="line-390">   }</span>
+<span class="source-line-no">391</span><span id="line-391"></span>
+<span class="source-line-no">392</span><span id="line-392">   private static boolean allowsEval(String policy) {</span>
+<span class="source-line-no">393</span><span id="line-393">      String script = null;</span>
+<span class="source-line-no">394</span><span id="line-394">      String dflt = null;</span>
+<span class="source-line-no">395</span><span id="line-395">      for (var d : policy.split(";")) {</span>
+<span class="source-line-no">396</span><span id="line-396">         var t = d.trim();</span>
+<span class="source-line-no">397</span><span id="line-397">         var lower = t.toLowerCase(java.util.Locale.ROOT);</span>
+<span class="source-line-no">398</span><span id="line-398">         if (lower.equals("script-src") || lower.startsWith("script-src "))</span>
+<span class="source-line-no">399</span><span id="line-399">            script = t;</span>
+<span class="source-line-no">400</span><span id="line-400">         else if (lower.equals("default-src") || lower.startsWith("default-src "))</span>
+<span class="source-line-no">401</span><span id="line-401">            dflt = t;</span>
+<span class="source-line-no">402</span><span id="line-402">      }</span>
+<span class="source-line-no">403</span><span id="line-403">      var effective = script != null ? script : dflt;</span>
+<span class="source-line-no">404</span><span id="line-404">      return effective == null || effective.toLowerCase(java.util.Locale.ROOT).contains(org.apache.juneau.http.header.ContentSecurityPolicy.Builder.UNSAFE_EVAL);</span>
+<span class="source-line-no">405</span><span id="line-405">   }</span>
+<span class="source-line-no">406</span><span id="line-406">}</span>
 
 
 

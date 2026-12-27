@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="InMemoryReplayCache.html" title="class in org.apache.juneau.commons.concurrent">InMemoryReplayCache</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-65">ReplayCache</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-63">ReplayCache</a></span></div>
 <div class="block">SPI for detecting reuse ("replay") of a one-time-use identifier.
 
  <p>
@@ -118,10 +118,6 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='jc'><a href="InMemoryReplayCache.html" title="class in org.apache.juneau.commons.concurrent"><code>InMemoryReplayCache</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -192,7 +188,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="checkAndRecord(java.lang.String,long)">
 <h3>checkAndRecord</h3>
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-98">checkAndRecord</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-94">checkAndRecord</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  long&nbsp;expiresAtMs)</span></div>
 <div class="block">Atomically checks whether the specified identifier has been observed before and records it as seen if not.
 
@@ -216,7 +212,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="checkAndRecord(java.lang.String,long,org.apache.juneau.commons.concurrent.ReplayCache.FailMode)">
 <h3>checkAndRecord</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-113">checkAndRecord</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-109">checkAndRecord</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  long&nbsp;expiresAtMs,
  <a href="ReplayCache.FailMode.html" title="enum class in org.apache.juneau.commons.concurrent">ReplayCache.FailMode</a>&nbsp;failMode)</span></div>
 <div class="block">Invokes <a href="#checkAndRecord(java.lang.String,long)"><code>checkAndRecord(String, long)</code></a> applying the specified fail-mode policy on a thrown failure.
@@ -238,7 +234,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="checkAndRecord(java.lang.String,long,org.apache.juneau.commons.concurrent.ReplayCache.FailMode,java.util.function.Consumer)">
 <h3>checkAndRecord</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-133">checkAndRecord</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/concurrent/ReplayCache.html#line-129">checkAndRecord</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  long&nbsp;expiresAtMs,
  <a href="ReplayCache.FailMode.html" title="enum class in org.apache.juneau.commons.concurrent">ReplayCache.FailMode</a>&nbsp;failMode,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a>&gt;&nbsp;onFailure)</span></div>

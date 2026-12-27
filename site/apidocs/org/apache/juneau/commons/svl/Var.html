@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="SimpleVar.html" title="class in org.apache.juneau.commons.svl">SimpleVar</a></code>, <code><a href="StreamedVar.html" title="class in org.apache.juneau.commons.svl">StreamedVar</a></code>, <code><a href="../../XVar.html" title="class in org.apache.juneau">XVar</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-53">Var</a></span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-54">Var</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Abstract superclass of all Simple Var Language variables.
 
@@ -216,7 +216,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,boolean)">
 <h3>Var</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-72">Var</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-73">Var</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  boolean&nbsp;streamed)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
@@ -239,7 +239,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolve(org.apache.juneau.commons.svl.VarResolverSession,java.lang.String)">
 <h3>resolve</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-93">resolve</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
+<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-94">resolve</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
 <div class="block">The interface that needs to be implemented for subclasses of <a href="SimpleVar.html" title="class in org.apache.juneau.commons.svl"><code>SimpleVar</code></a>.</div>
@@ -257,7 +257,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolveTo(org.apache.juneau.commons.svl.VarResolverSession,java.io.Writer,java.lang.String)">
 <h3>resolveTo</h3>
-<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-103">resolveTo</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
+<div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-104">resolveTo</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link">Writer</a>&nbsp;w,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
@@ -275,7 +275,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowNested()">
 <h3>allowNested</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-118">allowNested</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-119">allowNested</a></span>()</div>
 <div class="block">Returns whether nested variables are supported by this variable.
 
  <p>
@@ -294,7 +294,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowRecurse()">
 <h3>allowRecurse</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-140">allowRecurse</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-152">allowRecurse</a></span>()</div>
 <div class="block">Returns whether variables in the resolved contents of this variable should also be resolved.
 
  <p>
@@ -308,7 +308,18 @@ loadScripts(document, 'script');</script>
  <div class='warn'>
  As a general rule, variables that resolve user-entered data should not be recursively resolved as this may
  cause a security hole.
- </div></div>
+ </div>
+
+ <p>
+ When this method returns <jk>false</jk>, the resolved value is treated as literal text wherever it ends up:
+ <ul>
+   <li>If it is passed as an argument to another variable (e.g. <js>"${X:${Y:xxx}}"</js>), the value returned by
+      the outer variable is not recursively resolved either when the literal text contains <js>'$'</js>.
+   <li>Commas and backslashes in the literal text are not treated as argument separators or escapes by
+      <a href="MultipartVar.html" title="class in org.apache.juneau.commons.svl"><code>MultipartVar</code></a>, <a href="MultipartResolvingVar.html" title="class in org.apache.juneau.commons.svl"><code>MultipartResolvingVar</code></a>, and <a href="DefaultingVar.html" title="class in org.apache.juneau.commons.svl"><code>DefaultingVar</code></a> variables.
+ </ul>
+ <p>
+ The output of <c>#{...}</c> expressions is treated the same way.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><jk>true</jk> if resolved variables should be recursively resolved.</dd>
@@ -318,7 +329,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="canResolve(org.apache.juneau.commons.svl.VarResolverSession)">
 <h3>canResolve</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-153">canResolve</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-165">canResolve</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session)</span></div>
 <div class="block">Returns <jk>true</jk> if this variable can be resolved in the specified session.
 
  <p>
@@ -334,7 +345,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isStable()">
 <h3>isStable</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-201">isStable</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-213">isStable</a></span>()</div>
 <div class="block">Returns <code>true</code> if this variable's resolved value is stable for the lifetime of the
  resolver — same body produces the same output regardless of when (or in what session) it
  is resolved.
@@ -384,7 +395,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolveValue(org.apache.juneau.commons.svl.VarResolverSession,java.lang.String)">
 <h3>resolveValue</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-218">resolveValue</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-230">resolveValue</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg)</span>
                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
 <div class="block">Resolves this var to a typed value for use inside <c>#{...}</c> expressions.
@@ -407,7 +418,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="doResolve(org.apache.juneau.commons.svl.VarResolverSession,java.lang.String)">
 <h3>doResolve</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-250">doResolve</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-312">doResolve</a></span><wbr><span class="parameters">(<a href="VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>&nbsp;session,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg)</span>
                     throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
 <div class="block">The method called from <a href="VarResolver.html" title="class in org.apache.juneau.commons.svl"><code>VarResolver</code></a>.
@@ -429,7 +440,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getName()">
 <h3>getName</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-263">getName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/svl/Var.html#line-325">getName</a></span>()</div>
 <div class="block">Return the name of this variable.
 
  <p>

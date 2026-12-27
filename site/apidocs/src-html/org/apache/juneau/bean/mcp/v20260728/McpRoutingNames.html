@@ -33,37 +33,35 @@
 <span class="source-line-no">020</span><span id="line-20"></span>
 <span class="source-line-no">021</span><span id="line-21">/**</span>
 <span class="source-line-no">022</span><span id="line-22"> * Shared SEP-2243 routing-name helper used by both the {@code 2026-07-28} server adapter and client adapter.</span>
-<span class="source-line-no">023</span><span id="line-23"> *</span>
-<span class="source-line-no">024</span><span id="line-24"> * @since 10.0.0</span>
-<span class="source-line-no">025</span><span id="line-25"> */</span>
-<span class="source-line-no">026</span><span id="line-26">public final class McpRoutingNames {</span>
+<span class="source-line-no">023</span><span id="line-23"> */</span>
+<span class="source-line-no">024</span><span id="line-24">public final class McpRoutingNames {</span>
+<span class="source-line-no">025</span><span id="line-25"></span>
+<span class="source-line-no">026</span><span id="line-26">   private McpRoutingNames() {}</span>
 <span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">   private McpRoutingNames() {}</span>
-<span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">   /**</span>
-<span class="source-line-no">031</span><span id="line-31">    * Returns the routing name for {@code Mcp-Name} agreement checks and client header stamping.</span>
-<span class="source-line-no">032</span><span id="line-32">    *</span>
-<span class="source-line-no">033</span><span id="line-33">    * @param method The JSON-RPC method name.</span>
-<span class="source-line-no">034</span><span id="line-34">    * @param params The request params object.</span>
-<span class="source-line-no">035</span><span id="line-35">    * @return The routing name, or empty string.</span>
-<span class="source-line-no">036</span><span id="line-36">    */</span>
-<span class="source-line-no">037</span><span id="line-37">   public static String routingName(String method, Object params) {</span>
-<span class="source-line-no">038</span><span id="line-38">      var name = switch (method) {</span>
-<span class="source-line-no">039</span><span id="line-39">         case McpMethods.TOOLS_CALL, McpMethods.PROMPTS_GET -&gt; paramValue(params, "name");</span>
-<span class="source-line-no">040</span><span id="line-40">         case McpMethods.RESOURCES_READ -&gt; paramValue(params, "uri");</span>
-<span class="source-line-no">041</span><span id="line-41">         default -&gt; "";</span>
-<span class="source-line-no">042</span><span id="line-42">      };</span>
-<span class="source-line-no">043</span><span id="line-43">      return name == null ? "" : name;</span>
-<span class="source-line-no">044</span><span id="line-44">   }</span>
-<span class="source-line-no">045</span><span id="line-45"></span>
-<span class="source-line-no">046</span><span id="line-46">   private static String paramValue(Object params, String key) {</span>
-<span class="source-line-no">047</span><span id="line-47">      if (params instanceof Map&lt;?,?&gt; m) {</span>
-<span class="source-line-no">048</span><span id="line-48">         var v = m.get(key);</span>
-<span class="source-line-no">049</span><span id="line-49">         return v == null ? null : v.toString();</span>
-<span class="source-line-no">050</span><span id="line-50">      }</span>
-<span class="source-line-no">051</span><span id="line-51">      return null;</span>
-<span class="source-line-no">052</span><span id="line-52">   }</span>
-<span class="source-line-no">053</span><span id="line-53">}</span>
+<span class="source-line-no">028</span><span id="line-28">   /**</span>
+<span class="source-line-no">029</span><span id="line-29">    * Returns the routing name for {@code Mcp-Name} agreement checks and client header stamping.</span>
+<span class="source-line-no">030</span><span id="line-30">    *</span>
+<span class="source-line-no">031</span><span id="line-31">    * @param method The JSON-RPC method name.</span>
+<span class="source-line-no">032</span><span id="line-32">    * @param params The request params object.</span>
+<span class="source-line-no">033</span><span id="line-33">    * @return The routing name, or empty string.</span>
+<span class="source-line-no">034</span><span id="line-34">    */</span>
+<span class="source-line-no">035</span><span id="line-35">   public static String routingName(String method, Object params) {</span>
+<span class="source-line-no">036</span><span id="line-36">      var name = switch (method) {</span>
+<span class="source-line-no">037</span><span id="line-37">         case McpMethods.TOOLS_CALL, McpMethods.PROMPTS_GET -&gt; paramValue(params, "name");</span>
+<span class="source-line-no">038</span><span id="line-38">         case McpMethods.RESOURCES_READ -&gt; paramValue(params, "uri");</span>
+<span class="source-line-no">039</span><span id="line-39">         default -&gt; "";</span>
+<span class="source-line-no">040</span><span id="line-40">      };</span>
+<span class="source-line-no">041</span><span id="line-41">      return name == null ? "" : name;</span>
+<span class="source-line-no">042</span><span id="line-42">   }</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">   private static String paramValue(Object params, String key) {</span>
+<span class="source-line-no">045</span><span id="line-45">      if (params instanceof Map&lt;?,?&gt; m) {</span>
+<span class="source-line-no">046</span><span id="line-46">         var v = m.get(key);</span>
+<span class="source-line-no">047</span><span id="line-47">         return v == null ? null : v.toString();</span>
+<span class="source-line-no">048</span><span id="line-48">      }</span>
+<span class="source-line-no">049</span><span id="line-49">      return null;</span>
+<span class="source-line-no">050</span><span id="line-50">   }</span>
+<span class="source-line-no">051</span><span id="line-51">}</span>
 
 
 

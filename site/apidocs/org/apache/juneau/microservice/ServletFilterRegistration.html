@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-87">ServletFilterRegistration</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-85">ServletFilterRegistration</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A servlet filter, with the URL patterns, dispatcher types and order it is mounted at, that the server components
  (<code>JettyServerComponent</code>, <code>TomcatServerComponent</code>) mount before the server starts.
@@ -134,10 +134,6 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauMicroserviceJetty">juneau-microservice-jetty</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -261,7 +257,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="HIGHEST_PRECEDENCE">
 <h3>HIGHEST_PRECEDENCE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-90">HIGHEST_PRECEDENCE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-88">HIGHEST_PRECEDENCE</a></span></div>
 <div class="block">Runs before everything else, including the automatically mounted <a href="../rest/server/auth/AuthFilterChain.html" title="class in org.apache.juneau.rest.server.auth"><code>AuthFilterChain</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -276,7 +272,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="AUTH_ORDER">
 <h3>AUTH_ORDER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-93">AUTH_ORDER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-91">AUTH_ORDER</a></span></div>
 <div class="block">The order at which a bean-supplied <a href="../rest/server/auth/AuthFilterChain.html" title="class in org.apache.juneau.rest.server.auth"><code>AuthFilterChain</code></a> is mounted automatically.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -291,7 +287,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_ORDER">
 <h3>DEFAULT_ORDER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-96">DEFAULT_ORDER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-94">DEFAULT_ORDER</a></span></div>
 <div class="block">The default order: after authentication.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -306,7 +302,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="LOWEST_PRECEDENCE">
 <h3>LOWEST_PRECEDENCE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-99">LOWEST_PRECEDENCE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-97">LOWEST_PRECEDENCE</a></span></div>
 <div class="block">Runs after everything else.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -329,7 +325,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(jakarta.servlet.Filter)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ServletFilterRegistration.Builder.html" title="class in org.apache.juneau.microservice">ServletFilterRegistration.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-260">create</a></span><wbr><span class="parameters">(jakarta.servlet.Filter&nbsp;filter)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ServletFilterRegistration.Builder.html" title="class in org.apache.juneau.microservice">ServletFilterRegistration.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-258">create</a></span><wbr><span class="parameters">(jakarta.servlet.Filter&nbsp;filter)</span></div>
 <div class="block">Creates a builder for a registration of a filter.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -344,7 +340,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="collect(org.apache.juneau.commons.inject.BeanStore)">
 <h3>collect</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ServletFilterRegistration.html" title="class in org.apache.juneau.microservice">ServletFilterRegistration</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-282">collect</a></span><wbr><span class="parameters">(<a href="../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ServletFilterRegistration.html" title="class in org.apache.juneau.microservice">ServletFilterRegistration</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-280">collect</a></span><wbr><span class="parameters">(<a href="../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
 <div class="block">Collects the registrations a server component mounts, outermost first.
 
  <p>
@@ -368,7 +364,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getFilter()">
 <h3>getFilter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.Filter</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-347">getFilter</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.Filter</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-345">getFilter</a></span>()</div>
 <div class="block">Returns the filter.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -379,7 +375,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getUrlPatterns()">
 <h3>getUrlPatterns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-356">getUrlPatterns</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-354">getUrlPatterns</a></span>()</div>
 <div class="block">Returns the URL patterns the filter is mapped to.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -390,7 +386,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getDispatcherTypes()">
 <h3>getDispatcherTypes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;jakarta.servlet.DispatcherType&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-365">getDispatcherTypes</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;jakarta.servlet.DispatcherType&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-363">getDispatcherTypes</a></span>()</div>
 <div class="block">Returns the dispatcher types the filter is mapped to.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -401,7 +397,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getOrder()">
 <h3>getOrder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-374">getOrder</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-372">getOrder</a></span>()</div>
 <div class="block">Returns the order: lower values run first.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -412,7 +408,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isAsyncSupported()">
 <h3>isAsyncSupported</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-383">isAsyncSupported</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-381">isAsyncSupported</a></span>()</div>
 <div class="block">Returns whether the filter supports asynchronous request processing.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -423,7 +419,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getName()">
 <h3>getName</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-392">getName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/ServletFilterRegistration.html#line-390">getName</a></span>()</div>
 <div class="block">Returns the explicit container filter name.</div>
 <dl class="notes">
 <dt>Returns:</dt>

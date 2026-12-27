@@ -34,48 +34,43 @@
 <a class="jxr_linenumber" name="L26" href="#L26">26</a>  
 <a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment">/**</em>
 <a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment"> * Tests {@link RestChildren#destroy()} when a child's resource is no longer available from its supplier.</em>
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  @SuppressWarnings({
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  	<span class="jxr_string">"resource"</span> <em class="jxr_comment">// RestContext instances are owned and destroyed by the test via RestChildren.destroy().</em>
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  })
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <strong class="jxr_keyword">class</strong> RestChildren_Destroy_Test <strong class="jxr_keyword">extends</strong> org.apache.juneau.TestBase {
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> AtomicInteger DESTROYED = <strong class="jxr_keyword">new</strong> AtomicInteger();
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">class</strong> <a name="RestChildren_Destroy_Test" href="../../../../../org/apache/juneau/rest/server/RestChildren_Destroy_Test.html#RestChildren_Destroy_Test">RestChildren_Destroy_Test</a> <strong class="jxr_keyword">extends</strong> org.apache.juneau.TestBase {
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> AtomicInteger DESTROYED = <strong class="jxr_keyword">new</strong> AtomicInteger();
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  	@Rest(path=<span class="jxr_string">"/gone"</span>)
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Gone {
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  		@RestDestroy <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> destroy() { DESTROYED.addAndGet(100); }
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  	}
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  	@Rest(path=<span class="jxr_string">"/gone"</span>)
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Gone {
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		@RestDestroy <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> destroy() { DESTROYED.addAndGet(100); }
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  	@Rest(path=<span class="jxr_string">"/alive"</span>)
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Alive {
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		@RestDestroy <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> destroy() { DESTROYED.incrementAndGet(); }
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  	}
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	@Rest(path=<span class="jxr_string">"/alive"</span>)
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Alive {
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		@RestDestroy <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> destroy() { DESTROYED.incrementAndGet(); }
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  	}
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> RestContext ctx(Class&lt;?&gt; type, Supplier&lt;?&gt; supplier) <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> RestContext(<strong class="jxr_keyword">new</strong> RestContext.Args(type, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, supplier, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>));
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  	}
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	<em class="jxr_comment">// A child whose bean was removed by its container (e.g. a closed Spring context) must be skipped, not abort the parent's destroy.</em>
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	@Test <strong class="jxr_keyword">void</strong> a01_destroy_childResourceGone_otherChildrenStillDestroyed() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		DESTROYED.set(0);
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">var</strong> present = <strong class="jxr_keyword">new</strong> AtomicBoolean(<strong class="jxr_keyword">true</strong>);
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">var</strong> gone = ctx(Gone.<strong class="jxr_keyword">class</strong>, () -&gt; {
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  			<strong class="jxr_keyword">if</strong> (! present.get())
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  				<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> NoSuchElementException(<span class="jxr_string">"bean removed"</span>);
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Gone();
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		});
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		<strong class="jxr_keyword">var</strong> alive = ctx(Alive.<strong class="jxr_keyword">class</strong>, Alive::<strong class="jxr_keyword">new</strong>);
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		<strong class="jxr_keyword">var</strong> children = RestChildren.create(<strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>).add(gone).add(alive).build();
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		present.set(false);
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertDoesNotThrow(children::destroy);
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		assertEquals(1, DESTROYED.get());
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  }
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> RestContext ctx(Class&lt;?&gt; type, Supplier&lt;?&gt; supplier) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> RestContext(<strong class="jxr_keyword">new</strong> RestContext.Args(type, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, supplier, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  	}
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	<em class="jxr_comment">// A child whose bean was removed by its container (e.g. a closed Spring context) must be skipped, not abort the parent's destroy.</em>
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  	@Test <strong class="jxr_keyword">void</strong> a01_destroy_childResourceGone_otherChildrenStillDestroyed() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  		DESTROYED.set(0);
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		<strong class="jxr_keyword">var</strong> present = <strong class="jxr_keyword">new</strong> AtomicBoolean(<strong class="jxr_keyword">true</strong>);
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		<strong class="jxr_keyword">var</strong> gone = ctx(Gone.<strong class="jxr_keyword">class</strong>, () -&gt; {
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  			<strong class="jxr_keyword">if</strong> (! present.get())
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  				<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> NoSuchElementException(<span class="jxr_string">"bean removed"</span>);
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Gone();
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		});
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">var</strong> alive = ctx(Alive.<strong class="jxr_keyword">class</strong>, Alive::<strong class="jxr_keyword">new</strong>);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> children = RestChildren.create(<strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>).add(gone).add(alive).build();
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		present.set(false);
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		assertDoesNotThrow(children::destroy);
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		assertEquals(1, DESTROYED.get());
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  	}
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="KeyProvider.html" title="interface in org.apache.juneau.rest.server.mcp.v20260728">KeyProvider</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-51">StaticKeyProvider</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-49">StaticKeyProvider</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest.server.mcp.v20260728">KeyProvider</a></span></div>
 <div class="block">Built-in, immutable, static-at-startup <a href="KeyProvider.html" title="interface in org.apache.juneau.rest.server.mcp.v20260728"><code>KeyProvider</code></a>: an operator-supplied keyring of one or more AES
@@ -102,10 +102,6 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
    <jc>// Or, for the common single-shared-key case:</jc>
    KeyProvider <jv>kp2</jv> = StaticKeyProvider.<jsm>of</jsm>(<js>"2026-08-a"</js>, <jv>k1</jv>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -188,7 +184,7 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StaticKeyProvider.Builder.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">StaticKeyProvider.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-69">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StaticKeyProvider.Builder.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">StaticKeyProvider.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-67">create</a></span>()</div>
 <div class="block">Creates a new <a href="StaticKeyProvider.Builder.html" title="class in org.apache.juneau.rest.server.mcp.v20260728"><code>StaticKeyProvider.Builder</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -199,7 +195,7 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
 <li>
 <section class="detail" id="of(java.lang.String,javax.crypto.SecretKey)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StaticKeyProvider.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">StaticKeyProvider</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-81">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;keyId,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StaticKeyProvider.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">StaticKeyProvider</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-79">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;keyId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a>&nbsp;key)</span></div>
 <div class="block">One-liner for the common single-shared-key case: a provider with exactly one key, designated current.</div>
 <dl class="notes">
@@ -216,7 +212,7 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
 <li>
 <section class="detail" id="aesKey(byte[])">
 <h3>aesKey</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-91">aesKey</a></span><wbr><span class="parameters">(byte[]&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-89">aesKey</a></span><wbr><span class="parameters">(byte[]&nbsp;value)</span></div>
 <div class="block">Builds an AES <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link"><code>SecretKey</code></a> from raw key bytes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -229,7 +225,7 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
 <li>
 <section class="detail" id="aesKey(java.lang.String)">
 <h3>aesKey</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-102">aesKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;base64)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-100">aesKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;base64)</span></div>
 <div class="block">Builds an AES <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link"><code>SecretKey</code></a> from base64-encoded key bytes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -242,7 +238,7 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
 <li>
 <section class="detail" id="currentKey()">
 <h3>currentKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="KeyedSecret.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">KeyedSecret</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-107">currentKey</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="KeyedSecret.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">KeyedSecret</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-105">currentKey</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="KeyProvider.html#currentKey()">KeyProvider</a></code></span></div>
 <div class="block">The key to seal new tokens with, together with its identifier.
 
@@ -261,7 +257,7 @@ implements <a href="KeyProvider.html" title="interface in org.apache.juneau.rest
 <li>
 <section class="detail" id="resolveKey(java.lang.String)">
 <h3>resolveKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-112">resolveKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;keyId)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.html#line-110">resolveKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;keyId)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="KeyProvider.html#resolveKey(java.lang.String)">KeyProvider</a></code></span></div>
 <div class="block">Resolves a <code>keyId</code> seen on an incoming token to the key that sealed it.</div>
 <dl class="notes">

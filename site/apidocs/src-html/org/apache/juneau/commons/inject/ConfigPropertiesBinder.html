@@ -97,265 +97,264 @@
 <span class="source-line-no">084</span><span id="line-84"> * &lt;/ul&gt;</span>
 <span class="source-line-no">085</span><span id="line-85"> *</span>
 <span class="source-line-no">086</span><span id="line-86"> * @param &lt;T&gt; The target type.</span>
-<span class="source-line-no">087</span><span id="line-87"> * @since 10.0.0</span>
-<span class="source-line-no">088</span><span id="line-88"> */</span>
-<span class="source-line-no">089</span><span id="line-89">@SuppressWarnings({</span>
-<span class="source-line-no">090</span><span id="line-90">   "java:S107", // The private bind/bindField/bindNested/hasResolvableKey helpers thread the same binding context (target, prefix, settings, sources, flags, validator, path) through recursion</span>
-<span class="source-line-no">091</span><span id="line-91">   "java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
-<span class="source-line-no">092</span><span id="line-92">})</span>
-<span class="source-line-no">093</span><span id="line-93">public final class ConfigPropertiesBinder&lt;T&gt; {</span>
-<span class="source-line-no">094</span><span id="line-94"></span>
-<span class="source-line-no">095</span><span id="line-95">   /**</span>
-<span class="source-line-no">096</span><span id="line-96">    * Creates a new binder for {@code target}'s fields under {@code prefix}.</span>
-<span class="source-line-no">097</span><span id="line-97">    *</span>
-<span class="source-line-no">098</span><span id="line-98">    * &lt;p&gt;</span>
-<span class="source-line-no">099</span><span id="line-99">    * Defaults (overridable via the fluent setters before calling {@link #run()}): {@link Settings#get()} for the</span>
-<span class="source-line-no">100</span><span id="line-100">    * settings chain, &lt;jk&gt;true&lt;/jk&gt; for {@link #relaxed(boolean)}, and {@link ConfigPropertiesValidator#NO_OP} for</span>
-<span class="source-line-no">101</span><span id="line-101">    * {@link #validator(ConfigPropertiesValidator)}.</span>
-<span class="source-line-no">102</span><span id="line-102">    *</span>
-<span class="source-line-no">103</span><span id="line-103">    * @param &lt;T&gt; The target type.</span>
-<span class="source-line-no">104</span><span id="line-104">    * @param target The instance to populate. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">105</span><span id="line-105">    * @param prefix The property-key prefix (no trailing dot). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">106</span><span id="line-106">    * @return A new binder builder.</span>
-<span class="source-line-no">107</span><span id="line-107">    */</span>
-<span class="source-line-no">108</span><span id="line-108">   public static &lt;T&gt; ConfigPropertiesBinder&lt;T&gt; of(T target, String prefix) {</span>
-<span class="source-line-no">109</span><span id="line-109">      return new ConfigPropertiesBinder&lt;&gt;(target, prefix);</span>
-<span class="source-line-no">110</span><span id="line-110">   }</span>
-<span class="source-line-no">111</span><span id="line-111"></span>
-<span class="source-line-no">112</span><span id="line-112">   private final T target;</span>
-<span class="source-line-no">113</span><span id="line-113">   private final String prefix;</span>
-<span class="source-line-no">114</span><span id="line-114">   private Settings settings = Settings.get();</span>
-<span class="source-line-no">115</span><span id="line-115">   private boolean relaxed = true;</span>
-<span class="source-line-no">116</span><span id="line-116">   private ConfigPropertiesValidator validator = ConfigPropertiesValidator.NO_OP;</span>
-<span class="source-line-no">117</span><span id="line-117">   private BeanStore beanStore;</span>
-<span class="source-line-no">118</span><span id="line-118"></span>
-<span class="source-line-no">119</span><span id="line-119">   private ConfigPropertiesBinder(T target, String prefix) {</span>
-<span class="source-line-no">120</span><span id="line-120">      this.target = reqnn("target", target);</span>
-<span class="source-line-no">121</span><span id="line-121">      this.prefix = reqnn("prefix", prefix);</span>
-<span class="source-line-no">122</span><span id="line-122">   }</span>
-<span class="source-line-no">123</span><span id="line-123"></span>
-<span class="source-line-no">124</span><span id="line-124">   /**</span>
-<span class="source-line-no">125</span><span id="line-125">    * Sets the resolver chain to bind against (overridable for tests).</span>
-<span class="source-line-no">126</span><span id="line-126">    *</span>
-<span class="source-line-no">127</span><span id="line-127">    * @param value The settings chain. Must not be &lt;jk&gt;null&lt;/jk&gt; when {@link #run()} is called.</span>
-<span class="source-line-no">128</span><span id="line-128">    * @return This object.</span>
-<span class="source-line-no">129</span><span id="line-129">    */</span>
-<span class="source-line-no">130</span><span id="line-130">   public ConfigPropertiesBinder&lt;T&gt; settings(Settings value) {</span>
-<span class="source-line-no">131</span><span id="line-131">      settings = value;</span>
-<span class="source-line-no">132</span><span id="line-132">      return this;</span>
-<span class="source-line-no">133</span><span id="line-133">   }</span>
-<span class="source-line-no">134</span><span id="line-134"></span>
-<span class="source-line-no">135</span><span id="line-135">   /**</span>
-<span class="source-line-no">136</span><span id="line-136">    * Sets whether relaxed matching is enabled.</span>
-<span class="source-line-no">137</span><span id="line-137">    *</span>
-<span class="source-line-no">138</span><span id="line-138">    * @param value When &lt;jk&gt;true&lt;/jk&gt;, tries {@link RelaxedPropertySource#candidates(String)} variants on a verbatim miss. Defaults to &lt;jk&gt;true&lt;/jk&gt;.</span>
-<span class="source-line-no">139</span><span id="line-139">    * @return This object.</span>
-<span class="source-line-no">140</span><span id="line-140">    */</span>
-<span class="source-line-no">141</span><span id="line-141">   public ConfigPropertiesBinder&lt;T&gt; relaxed(boolean value) {</span>
-<span class="source-line-no">142</span><span id="line-142">      relaxed = value;</span>
-<span class="source-line-no">143</span><span id="line-143">      return this;</span>
-<span class="source-line-no">144</span><span id="line-144">   }</span>
-<span class="source-line-no">145</span><span id="line-145"></span>
-<span class="source-line-no">146</span><span id="line-146">   /**</span>
-<span class="source-line-no">147</span><span id="line-147">    * Sets the post-bind validation hook invoked once on each fully-bound target.</span>
-<span class="source-line-no">148</span><span id="line-148">    *</span>
-<span class="source-line-no">149</span><span id="line-149">    * @param value The post-bind hook. Must not be &lt;jk&gt;null&lt;/jk&gt; when {@link #run()} is called. Defaults to {@link ConfigPropertiesValidator#NO_OP}.</span>
-<span class="source-line-no">150</span><span id="line-150">    * @return This object.</span>
-<span class="source-line-no">151</span><span id="line-151">    */</span>
-<span class="source-line-no">152</span><span id="line-152">   public ConfigPropertiesBinder&lt;T&gt; validator(ConfigPropertiesValidator value) {</span>
-<span class="source-line-no">153</span><span id="line-153">      validator = value;</span>
-<span class="source-line-no">154</span><span id="line-154">      return this;</span>
-<span class="source-line-no">155</span><span id="line-155">   }</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">   /**</span>
-<span class="source-line-no">158</span><span id="line-158">    * Sets a caller-scoped {@link BeanStore} whose {@link PropertySource}-typed beans are consulted</span>
-<span class="source-line-no">159</span><span id="line-159">    * &lt;b&gt;ahead of&lt;/b&gt; the global {@link Settings} chain when resolving each candidate key.</span>
-<span class="source-line-no">160</span><span id="line-160">    *</span>
-<span class="source-line-no">161</span><span id="line-161">    * &lt;p&gt;</span>
-<span class="source-line-no">162</span><span id="line-162">    * This mirrors the way {@code @Value} resolution layers a store's {@code PropertySource} beans over the</span>
-<span class="source-line-no">163</span><span id="line-163">    * global chain: {@link BeanStore#getBeansOfType(Class) beanStore.getBeansOfType(PropertySource.class)} walks</span>
-<span class="source-line-no">164</span><span id="line-164">    * parent&amp;rarr;local, so a caller (e.g. a per-{@code RestContext} config bridge) can supply overriding or</span>
-<span class="source-line-no">165</span><span id="line-165">    * supplementary property sources without mutating the shared {@link Settings#get() singleton}. When the store</span>
-<span class="source-line-no">166</span><span id="line-166">    * has no {@code PropertySource} beans, behavior is identical to binding against {@link #settings(Settings)}</span>
-<span class="source-line-no">167</span><span id="line-167">    * alone (no allocation, no behavior change).</span>
-<span class="source-line-no">168</span><span id="line-168">    *</span>
-<span class="source-line-no">169</span><span id="line-169">    * @param value The caller-scoped bean store, or &lt;jk&gt;null&lt;/jk&gt; for none (the default).</span>
-<span class="source-line-no">170</span><span id="line-170">    * @return This object.</span>
-<span class="source-line-no">171</span><span id="line-171">    */</span>
-<span class="source-line-no">172</span><span id="line-172">   public ConfigPropertiesBinder&lt;T&gt; beanStore(BeanStore value) {</span>
-<span class="source-line-no">173</span><span id="line-173">      beanStore = value;</span>
-<span class="source-line-no">174</span><span id="line-174">      return this;</span>
-<span class="source-line-no">175</span><span id="line-175">   }</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">   /**</span>
-<span class="source-line-no">178</span><span id="line-178">    * Runs the bind against {@code target}.</span>
-<span class="source-line-no">179</span><span id="line-179">    *</span>
-<span class="source-line-no">180</span><span id="line-180">    * @return The same target instance (for method chaining).</span>
-<span class="source-line-no">181</span><span id="line-181">    * @throws IllegalArgumentException If {@link #settings(Settings)} or {@link #validator(ConfigPropertiesValidator)}</span>
-<span class="source-line-no">182</span><span id="line-182">    *    was set to &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">183</span><span id="line-183">    * @throws RuntimeException If circular {@code @ConfigProperties} nesting is detected, a property value could not</span>
-<span class="source-line-no">184</span><span id="line-184">    *    be converted to its field's type, or a nested {@code @ConfigProperties} type could not be instantiated.</span>
-<span class="source-line-no">185</span><span id="line-185">    */</span>
-<span class="source-line-no">186</span><span id="line-186">   public T run() {</span>
-<span class="source-line-no">187</span><span id="line-187">      reqnn("settings", settings);</span>
-<span class="source-line-no">188</span><span id="line-188">      reqnn("validator", validator);</span>
-<span class="source-line-no">189</span><span id="line-189">      var scopedSources = scopedSources(beanStore);</span>
-<span class="source-line-no">190</span><span id="line-190">      var path = new HashSet&lt;Class&lt;?&gt;&gt;();</span>
-<span class="source-line-no">191</span><span id="line-191">      path.add(target.getClass());</span>
-<span class="source-line-no">192</span><span id="line-192">      bind(target, prefix, settings, scopedSources, relaxed, validator, path);</span>
-<span class="source-line-no">193</span><span id="line-193">      return target;</span>
-<span class="source-line-no">194</span><span id="line-194">   }</span>
-<span class="source-line-no">195</span><span id="line-195"></span>
-<span class="source-line-no">196</span><span id="line-196">   private static void bind(Object target, String prefix, Settings settings, PropertySource[] scopedSources, boolean relaxed, ConfigPropertiesValidator validator, Set&lt;Class&lt;?&gt;&gt; path) {</span>
-<span class="source-line-no">197</span><span id="line-197">      var ci = ClassInfo.of(target);</span>
-<span class="source-line-no">198</span><span id="line-198">      for (var field : ci.getAllFields()) {</span>
-<span class="source-line-no">199</span><span id="line-199">         if (isBindable(field))</span>
-<span class="source-line-no">200</span><span id="line-200">            bindField(target, prefix, field, settings, scopedSources, relaxed, validator, path);</span>
-<span class="source-line-no">201</span><span id="line-201">      }</span>
-<span class="source-line-no">202</span><span id="line-202">      validator.validate(target);</span>
-<span class="source-line-no">203</span><span id="line-203">   }</span>
-<span class="source-line-no">204</span><span id="line-204"></span>
-<span class="source-line-no">205</span><span id="line-205">   private static void bindField(Object target, String prefix, FieldInfo field, Settings settings, PropertySource[] scopedSources, boolean relaxed, ConfigPropertiesValidator validator, Set&lt;Class&lt;?&gt;&gt; path) {</span>
-<span class="source-line-no">206</span><span id="line-206">      var key = prefix + "." + field.getName();</span>
-<span class="source-line-no">207</span><span id="line-207">      var fieldType = field.getFieldType();</span>
-<span class="source-line-no">208</span><span id="line-208">      if (fieldType.hasAnnotation(ConfigProperties.class)) {</span>
-<span class="source-line-no">209</span><span id="line-209">         bindNested(target, key, field, fieldType, settings, scopedSources, relaxed, validator, path);</span>
-<span class="source-line-no">210</span><span id="line-210">         return;</span>
-<span class="source-line-no">211</span><span id="line-211">      }</span>
-<span class="source-line-no">212</span><span id="line-212">      for (var candidate : candidateKeys(key, relaxed)) {</span>
-<span class="source-line-no">213</span><span id="line-213">         var value = resolve(candidate, settings, scopedSources);</span>
-<span class="source-line-no">214</span><span id="line-214">         if (value.isPresent()) {</span>
-<span class="source-line-no">215</span><span id="line-215">            try {</span>
-<span class="source-line-no">216</span><span id="line-216">               // Settings.toType only resolves wrapper types (e.g. Boolean, Integer) via reflection,</span>
-<span class="source-line-no">217</span><span id="line-217">               // not raw primitive Class objects, so primitive fields must be unwrapped first.</span>
-<span class="source-line-no">218</span><span id="line-218">               field.set(target, settings.toType(value.get(), fieldType.getWrapperIfPrimitive().inner()));</span>
-<span class="source-line-no">219</span><span id="line-219">            } catch (RuntimeException e) {</span>
-<span class="source-line-no">220</span><span id="line-220">               throw rex(e, "Could not bind property ''%s'' to field %s", candidate, field.getLabel());</span>
-<span class="source-line-no">221</span><span id="line-221">            }</span>
-<span class="source-line-no">222</span><span id="line-222">            return;</span>
-<span class="source-line-no">223</span><span id="line-223">         }</span>
-<span class="source-line-no">224</span><span id="line-224">      }</span>
-<span class="source-line-no">225</span><span id="line-225">      // Bind-only-present: no candidate resolved anywhere in the chain, field initializer default stands.</span>
-<span class="source-line-no">226</span><span id="line-226">   }</span>
-<span class="source-line-no">227</span><span id="line-227"></span>
-<span class="source-line-no">228</span><span id="line-228">   private static void bindNested(Object target, String key, FieldInfo field, ClassInfo fieldType, Settings settings, PropertySource[] scopedSources, boolean relaxed, ConfigPropertiesValidator validator, Set&lt;Class&lt;?&gt;&gt; path) {</span>
-<span class="source-line-no">229</span><span id="line-229">      if (! path.add(fieldType.inner()))</span>
-<span class="source-line-no">230</span><span id="line-230">         throw rex("Circular @ConfigProperties nesting detected at %s", field.getLabel());</span>
-<span class="source-line-no">231</span><span id="line-231">      try {</span>
-<span class="source-line-no">232</span><span id="line-232">         var nested = field.get(target);</span>
-<span class="source-line-no">233</span><span id="line-233">         if (nested == null) {</span>
-<span class="source-line-no">234</span><span id="line-234">            // No-materialize contract: only instantiate the nested type if binding it would actually set something.</span>
-<span class="source-line-no">235</span><span id="line-235">            if (! hasResolvableKey(fieldType, key, settings, scopedSources, relaxed, path))</span>
-<span class="source-line-no">236</span><span id="line-236">               return;</span>
-<span class="source-line-no">237</span><span id="line-237">            try {</span>
-<span class="source-line-no">238</span><span id="line-238">               nested = fieldType.newInstance();</span>
-<span class="source-line-no">239</span><span id="line-239">            } catch (RuntimeException e) {</span>
-<span class="source-line-no">240</span><span id="line-240">               throw rex(e, "Could not instantiate nested @ConfigProperties field %s", field.getLabel());</span>
-<span class="source-line-no">241</span><span id="line-241">            }</span>
-<span class="source-line-no">242</span><span id="line-242">            bind(nested, key, settings, scopedSources, relaxed, validator, path);</span>
-<span class="source-line-no">243</span><span id="line-243">            field.set(target, nested); // Materialize-if-absent: only assign when we created a new instance.</span>
-<span class="source-line-no">244</span><span id="line-244">         } else {</span>
-<span class="source-line-no">245</span><span id="line-245">            bind(nested, key, settings, scopedSources, relaxed, validator, path);</span>
-<span class="source-line-no">246</span><span id="line-246">         }</span>
-<span class="source-line-no">247</span><span id="line-247">      } finally {</span>
-<span class="source-line-no">248</span><span id="line-248">         path.remove(fieldType.inner());</span>
-<span class="source-line-no">249</span><span id="line-249">      }</span>
-<span class="source-line-no">250</span><span id="line-250">   }</span>
-<span class="source-line-no">251</span><span id="line-251"></span>
-<span class="source-line-no">252</span><span id="line-252">   /**</span>
-<span class="source-line-no">253</span><span id="line-253">    * Probes whether at least one bindable field under {@code type} — recursively through further nested</span>
-<span class="source-line-no">254</span><span id="line-254">    * {@code @ConfigProperties} fields — resolves to a present key under {@code prefix}, without binding</span>
-<span class="source-line-no">255</span><span id="line-255">    * anything. Used to decide whether a &lt;jk&gt;null&lt;/jk&gt; nested field should be materialized.</span>
-<span class="source-line-no">256</span><span id="line-256">    */</span>
-<span class="source-line-no">257</span><span id="line-257">   @SuppressWarnings({</span>
-<span class="source-line-no">258</span><span id="line-258">      "java:S3776" // Cognitive complexity from mirroring bind()'s recursive nested-field walk (without side effects) is inherent to the probe contract; standing project policy is to suppress rather than refactor for this metric alone.</span>
-<span class="source-line-no">259</span><span id="line-259">   })</span>
-<span class="source-line-no">260</span><span id="line-260">   private static boolean hasResolvableKey(ClassInfo type, String prefix, Settings settings, PropertySource[] scopedSources, boolean relaxed, Set&lt;Class&lt;?&gt;&gt; path) {</span>
-<span class="source-line-no">261</span><span id="line-261">      for (var field : type.getAllFields()) {</span>
-<span class="source-line-no">262</span><span id="line-262">         if (isBindable(field)) {</span>
-<span class="source-line-no">263</span><span id="line-263">            var key = prefix + "." + field.getName();</span>
-<span class="source-line-no">264</span><span id="line-264">            var fieldType = field.getFieldType();</span>
-<span class="source-line-no">265</span><span id="line-265">            if (fieldType.hasAnnotation(ConfigProperties.class)) {</span>
-<span class="source-line-no">266</span><span id="line-266">               if (! path.add(fieldType.inner()))</span>
-<span class="source-line-no">267</span><span id="line-267">                  continue; // Already on the active path; the real bind() pass raises the circular-nesting error if this branch is ever taken.</span>
-<span class="source-line-no">268</span><span id="line-268">               try {</span>
-<span class="source-line-no">269</span><span id="line-269">                  if (hasResolvableKey(fieldType, key, settings, scopedSources, relaxed, path))</span>
-<span class="source-line-no">270</span><span id="line-270">                     return true;</span>
-<span class="source-line-no">271</span><span id="line-271">               } finally {</span>
-<span class="source-line-no">272</span><span id="line-272">                  path.remove(fieldType.inner());</span>
-<span class="source-line-no">273</span><span id="line-273">               }</span>
-<span class="source-line-no">274</span><span id="line-274">            } else {</span>
-<span class="source-line-no">275</span><span id="line-275">               for (var candidate : candidateKeys(key, relaxed))</span>
-<span class="source-line-no">276</span><span id="line-276">                  if (resolve(candidate, settings, scopedSources).isPresent())</span>
-<span class="source-line-no">277</span><span id="line-277">                     return true;</span>
-<span class="source-line-no">278</span><span id="line-278">            }</span>
-<span class="source-line-no">279</span><span id="line-279">         }</span>
-<span class="source-line-no">280</span><span id="line-280">      }</span>
-<span class="source-line-no">281</span><span id="line-281">      return false;</span>
-<span class="source-line-no">282</span><span id="line-282">   }</span>
-<span class="source-line-no">283</span><span id="line-283"></span>
-<span class="source-line-no">284</span><span id="line-284">   /**</span>
-<span class="source-line-no">285</span><span id="line-285">    * A field is bindable if it's not static/final/synthetic and is not already owned by {@code @Value}/{@code @Inject}.</span>
-<span class="source-line-no">286</span><span id="line-286">    *</span>
-<span class="source-line-no">287</span><span id="line-287">    * &lt;p&gt;</span>
-<span class="source-line-no">288</span><span id="line-288">    * Skipping {@code @Value}/{@code @Inject} fields keeps whole-object config binding from silently overwriting a</span>
-<span class="source-line-no">289</span><span id="line-289">    * value already resolved by the injection engine (e.g. a {@code prefix.fieldName} key must not clobber a field</span>
-<span class="source-line-no">290</span><span id="line-290">    * that {@code @Value} owns).  {@code @Value}/{@code @Inject} field resolution is handled separately by</span>
-<span class="source-line-no">291</span><span id="line-291">    * {@link ClassInfo#inject(Object, BeanStore, Runnable)} before this binder runs.</span>
-<span class="source-line-no">292</span><span id="line-292">    */</span>
-<span class="source-line-no">293</span><span id="line-293">   private static boolean isBindable(FieldInfo field) {</span>
-<span class="source-line-no">294</span><span id="line-294">      return field.isNotFinal() &amp;&amp; field.isNotStatic() &amp;&amp; ! field.isSynthetic() &amp;&amp; ! isValueOrInjectField(field);</span>
-<span class="source-line-no">295</span><span id="line-295">   }</span>
-<span class="source-line-no">296</span><span id="line-296"></span>
-<span class="source-line-no">297</span><span id="line-297">   private static boolean isValueOrInjectField(FieldInfo field) {</span>
-<span class="source-line-no">298</span><span id="line-298">      return field.getAnnotations().stream().anyMatch(a -&gt; JsrSupport.isValueAnnotation(a) || JsrSupport.isInjectAnnotation(a));</span>
-<span class="source-line-no">299</span><span id="line-299">   }</span>
-<span class="source-line-no">300</span><span id="line-300"></span>
-<span class="source-line-no">301</span><span id="line-301">   /**</span>
-<span class="source-line-no">302</span><span id="line-302">    * Resolves a single candidate key. Honors a {@link Settings#isOverridden(String) local/global test override} on</span>
-<span class="source-line-no">303</span><span id="line-303">    * {@code settings} first — matching {@link org.apache.juneau.commons.svl.vars.PropertyVar}'s</span>
-<span class="source-line-no">304</span><span id="line-304">    * override-before-scoped-sources contract, a {@code Settings.setLocal}/{@code setGlobal} override always wins</span>
-<span class="source-line-no">305</span><span id="line-305">    * over a scoped source — then consults the caller-scoped {@link PropertySource}s (if any) ahead of the global</span>
-<span class="source-line-no">306</span><span id="line-306">    * {@link Settings} chain, the first scoped source that reports the key present wins. Falls through to</span>
-<span class="source-line-no">307</span><span id="line-307">    * {@link Settings#get(String)} when neither an override nor a scoped source carries the key.</span>
-<span class="source-line-no">308</span><span id="line-308">    */</span>
-<span class="source-line-no">309</span><span id="line-309">   private static Optional&lt;String&gt; resolve(String candidate, Settings settings, PropertySource[] scopedSources) {</span>
-<span class="source-line-no">310</span><span id="line-310">      if (settings.isOverridden(candidate))</span>
-<span class="source-line-no">311</span><span id="line-311">         return settings.getOverride(candidate);</span>
-<span class="source-line-no">312</span><span id="line-312">      if (scopedSources != null) {</span>
-<span class="source-line-no">313</span><span id="line-313">         for (var source : scopedSources) {</span>
-<span class="source-line-no">314</span><span id="line-314">            if (source == null)</span>
-<span class="source-line-no">315</span><span id="line-315">               continue; // getBeansOfType can yield a null element from a supplier returning null.</span>
-<span class="source-line-no">316</span><span id="line-316">            var r = source.get(candidate);</span>
-<span class="source-line-no">317</span><span id="line-317">            if (r.isPresent())</span>
-<span class="source-line-no">318</span><span id="line-318">               return r.value();</span>
-<span class="source-line-no">319</span><span id="line-319">         }</span>
-<span class="source-line-no">320</span><span id="line-320">      }</span>
-<span class="source-line-no">321</span><span id="line-321">      return settings.get(candidate).asOptional();</span>
-<span class="source-line-no">322</span><span id="line-322">   }</span>
-<span class="source-line-no">323</span><span id="line-323"></span>
-<span class="source-line-no">324</span><span id="line-324">   /**</span>
-<span class="source-line-no">325</span><span id="line-325">    * Returns the caller-scoped {@link PropertySource} array for the supplied {@link BeanStore}, or {@code null} if</span>
-<span class="source-line-no">326</span><span id="line-326">    * the store is &lt;jk&gt;null&lt;/jk&gt; or carries no {@code PropertySource}-typed beans (matching the "no behavior change</span>
-<span class="source-line-no">327</span><span id="line-327">    * when no scoped sources are present" contract).  Iteration order is that of</span>
-<span class="source-line-no">328</span><span id="line-328">    * {@link BeanStore#getBeansOfType(Class)} (highest-priority scoped source first).</span>
-<span class="source-line-no">329</span><span id="line-329">    */</span>
-<span class="source-line-no">330</span><span id="line-330">   @SuppressWarnings({</span>
-<span class="source-line-no">331</span><span id="line-331">      "java:S1168" // Null is a meaningful "no scoped sources" signal that resolve() branches on to preserve the no-allocation / no-behavior-change contract; an empty array would be equivalent but wasteful.</span>
-<span class="source-line-no">332</span><span id="line-332">   })</span>
-<span class="source-line-no">333</span><span id="line-333">   private static PropertySource[] scopedSources(BeanStore beanStore) {</span>
-<span class="source-line-no">334</span><span id="line-334">      if (beanStore == null)</span>
-<span class="source-line-no">335</span><span id="line-335">         return null;</span>
-<span class="source-line-no">336</span><span id="line-336">      var map = beanStore.getBeansOfType(PropertySource.class);</span>
-<span class="source-line-no">337</span><span id="line-337">      if (map.isEmpty())</span>
-<span class="source-line-no">338</span><span id="line-338">         return null;</span>
-<span class="source-line-no">339</span><span id="line-339">      return map.values().toArray(new PropertySource[0]);</span>
-<span class="source-line-no">340</span><span id="line-340">   }</span>
-<span class="source-line-no">341</span><span id="line-341"></span>
-<span class="source-line-no">342</span><span id="line-342">   private static List&lt;String&gt; candidateKeys(String key, boolean relaxed) {</span>
-<span class="source-line-no">343</span><span id="line-343">      return relaxed ? RelaxedPropertySource.candidates(key) : List.of(key);</span>
-<span class="source-line-no">344</span><span id="line-344">   }</span>
-<span class="source-line-no">345</span><span id="line-345">}</span>
+<span class="source-line-no">087</span><span id="line-87"> */</span>
+<span class="source-line-no">088</span><span id="line-88">@SuppressWarnings({</span>
+<span class="source-line-no">089</span><span id="line-89">   "java:S107", // The private bind/bindField/bindNested/hasResolvableKey helpers thread the same binding context (target, prefix, settings, sources, flags, validator, path) through recursion</span>
+<span class="source-line-no">090</span><span id="line-90">   "java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
+<span class="source-line-no">091</span><span id="line-91">})</span>
+<span class="source-line-no">092</span><span id="line-92">public final class ConfigPropertiesBinder&lt;T&gt; {</span>
+<span class="source-line-no">093</span><span id="line-93"></span>
+<span class="source-line-no">094</span><span id="line-94">   /**</span>
+<span class="source-line-no">095</span><span id="line-95">    * Creates a new binder for {@code target}'s fields under {@code prefix}.</span>
+<span class="source-line-no">096</span><span id="line-96">    *</span>
+<span class="source-line-no">097</span><span id="line-97">    * &lt;p&gt;</span>
+<span class="source-line-no">098</span><span id="line-98">    * Defaults (overridable via the fluent setters before calling {@link #run()}): {@link Settings#get()} for the</span>
+<span class="source-line-no">099</span><span id="line-99">    * settings chain, &lt;jk&gt;true&lt;/jk&gt; for {@link #relaxed(boolean)}, and {@link ConfigPropertiesValidator#NO_OP} for</span>
+<span class="source-line-no">100</span><span id="line-100">    * {@link #validator(ConfigPropertiesValidator)}.</span>
+<span class="source-line-no">101</span><span id="line-101">    *</span>
+<span class="source-line-no">102</span><span id="line-102">    * @param &lt;T&gt; The target type.</span>
+<span class="source-line-no">103</span><span id="line-103">    * @param target The instance to populate. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">104</span><span id="line-104">    * @param prefix The property-key prefix (no trailing dot). Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">105</span><span id="line-105">    * @return A new binder builder.</span>
+<span class="source-line-no">106</span><span id="line-106">    */</span>
+<span class="source-line-no">107</span><span id="line-107">   public static &lt;T&gt; ConfigPropertiesBinder&lt;T&gt; of(T target, String prefix) {</span>
+<span class="source-line-no">108</span><span id="line-108">      return new ConfigPropertiesBinder&lt;&gt;(target, prefix);</span>
+<span class="source-line-no">109</span><span id="line-109">   }</span>
+<span class="source-line-no">110</span><span id="line-110"></span>
+<span class="source-line-no">111</span><span id="line-111">   private final T target;</span>
+<span class="source-line-no">112</span><span id="line-112">   private final String prefix;</span>
+<span class="source-line-no">113</span><span id="line-113">   private Settings settings = Settings.get();</span>
+<span class="source-line-no">114</span><span id="line-114">   private boolean relaxed = true;</span>
+<span class="source-line-no">115</span><span id="line-115">   private ConfigPropertiesValidator validator = ConfigPropertiesValidator.NO_OP;</span>
+<span class="source-line-no">116</span><span id="line-116">   private BeanStore beanStore;</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">   private ConfigPropertiesBinder(T target, String prefix) {</span>
+<span class="source-line-no">119</span><span id="line-119">      this.target = reqnn("target", target);</span>
+<span class="source-line-no">120</span><span id="line-120">      this.prefix = reqnn("prefix", prefix);</span>
+<span class="source-line-no">121</span><span id="line-121">   }</span>
+<span class="source-line-no">122</span><span id="line-122"></span>
+<span class="source-line-no">123</span><span id="line-123">   /**</span>
+<span class="source-line-no">124</span><span id="line-124">    * Sets the resolver chain to bind against (overridable for tests).</span>
+<span class="source-line-no">125</span><span id="line-125">    *</span>
+<span class="source-line-no">126</span><span id="line-126">    * @param value The settings chain. Must not be &lt;jk&gt;null&lt;/jk&gt; when {@link #run()} is called.</span>
+<span class="source-line-no">127</span><span id="line-127">    * @return This object.</span>
+<span class="source-line-no">128</span><span id="line-128">    */</span>
+<span class="source-line-no">129</span><span id="line-129">   public ConfigPropertiesBinder&lt;T&gt; settings(Settings value) {</span>
+<span class="source-line-no">130</span><span id="line-130">      settings = value;</span>
+<span class="source-line-no">131</span><span id="line-131">      return this;</span>
+<span class="source-line-no">132</span><span id="line-132">   }</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">   /**</span>
+<span class="source-line-no">135</span><span id="line-135">    * Sets whether relaxed matching is enabled.</span>
+<span class="source-line-no">136</span><span id="line-136">    *</span>
+<span class="source-line-no">137</span><span id="line-137">    * @param value When &lt;jk&gt;true&lt;/jk&gt;, tries {@link RelaxedPropertySource#candidates(String)} variants on a verbatim miss. Defaults to &lt;jk&gt;true&lt;/jk&gt;.</span>
+<span class="source-line-no">138</span><span id="line-138">    * @return This object.</span>
+<span class="source-line-no">139</span><span id="line-139">    */</span>
+<span class="source-line-no">140</span><span id="line-140">   public ConfigPropertiesBinder&lt;T&gt; relaxed(boolean value) {</span>
+<span class="source-line-no">141</span><span id="line-141">      relaxed = value;</span>
+<span class="source-line-no">142</span><span id="line-142">      return this;</span>
+<span class="source-line-no">143</span><span id="line-143">   }</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">   /**</span>
+<span class="source-line-no">146</span><span id="line-146">    * Sets the post-bind validation hook invoked once on each fully-bound target.</span>
+<span class="source-line-no">147</span><span id="line-147">    *</span>
+<span class="source-line-no">148</span><span id="line-148">    * @param value The post-bind hook. Must not be &lt;jk&gt;null&lt;/jk&gt; when {@link #run()} is called. Defaults to {@link ConfigPropertiesValidator#NO_OP}.</span>
+<span class="source-line-no">149</span><span id="line-149">    * @return This object.</span>
+<span class="source-line-no">150</span><span id="line-150">    */</span>
+<span class="source-line-no">151</span><span id="line-151">   public ConfigPropertiesBinder&lt;T&gt; validator(ConfigPropertiesValidator value) {</span>
+<span class="source-line-no">152</span><span id="line-152">      validator = value;</span>
+<span class="source-line-no">153</span><span id="line-153">      return this;</span>
+<span class="source-line-no">154</span><span id="line-154">   }</span>
+<span class="source-line-no">155</span><span id="line-155"></span>
+<span class="source-line-no">156</span><span id="line-156">   /**</span>
+<span class="source-line-no">157</span><span id="line-157">    * Sets a caller-scoped {@link BeanStore} whose {@link PropertySource}-typed beans are consulted</span>
+<span class="source-line-no">158</span><span id="line-158">    * &lt;b&gt;ahead of&lt;/b&gt; the global {@link Settings} chain when resolving each candidate key.</span>
+<span class="source-line-no">159</span><span id="line-159">    *</span>
+<span class="source-line-no">160</span><span id="line-160">    * &lt;p&gt;</span>
+<span class="source-line-no">161</span><span id="line-161">    * This mirrors the way {@code @Value} resolution layers a store's {@code PropertySource} beans over the</span>
+<span class="source-line-no">162</span><span id="line-162">    * global chain: {@link BeanStore#getBeansOfType(Class) beanStore.getBeansOfType(PropertySource.class)} walks</span>
+<span class="source-line-no">163</span><span id="line-163">    * parent&amp;rarr;local, so a caller (e.g. a per-{@code RestContext} config bridge) can supply overriding or</span>
+<span class="source-line-no">164</span><span id="line-164">    * supplementary property sources without mutating the shared {@link Settings#get() singleton}. When the store</span>
+<span class="source-line-no">165</span><span id="line-165">    * has no {@code PropertySource} beans, behavior is identical to binding against {@link #settings(Settings)}</span>
+<span class="source-line-no">166</span><span id="line-166">    * alone (no allocation, no behavior change).</span>
+<span class="source-line-no">167</span><span id="line-167">    *</span>
+<span class="source-line-no">168</span><span id="line-168">    * @param value The caller-scoped bean store, or &lt;jk&gt;null&lt;/jk&gt; for none (the default).</span>
+<span class="source-line-no">169</span><span id="line-169">    * @return This object.</span>
+<span class="source-line-no">170</span><span id="line-170">    */</span>
+<span class="source-line-no">171</span><span id="line-171">   public ConfigPropertiesBinder&lt;T&gt; beanStore(BeanStore value) {</span>
+<span class="source-line-no">172</span><span id="line-172">      beanStore = value;</span>
+<span class="source-line-no">173</span><span id="line-173">      return this;</span>
+<span class="source-line-no">174</span><span id="line-174">   }</span>
+<span class="source-line-no">175</span><span id="line-175"></span>
+<span class="source-line-no">176</span><span id="line-176">   /**</span>
+<span class="source-line-no">177</span><span id="line-177">    * Runs the bind against {@code target}.</span>
+<span class="source-line-no">178</span><span id="line-178">    *</span>
+<span class="source-line-no">179</span><span id="line-179">    * @return The same target instance (for method chaining).</span>
+<span class="source-line-no">180</span><span id="line-180">    * @throws IllegalArgumentException If {@link #settings(Settings)} or {@link #validator(ConfigPropertiesValidator)}</span>
+<span class="source-line-no">181</span><span id="line-181">    *    was set to &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">182</span><span id="line-182">    * @throws RuntimeException If circular {@code @ConfigProperties} nesting is detected, a property value could not</span>
+<span class="source-line-no">183</span><span id="line-183">    *    be converted to its field's type, or a nested {@code @ConfigProperties} type could not be instantiated.</span>
+<span class="source-line-no">184</span><span id="line-184">    */</span>
+<span class="source-line-no">185</span><span id="line-185">   public T run() {</span>
+<span class="source-line-no">186</span><span id="line-186">      reqnn("settings", settings);</span>
+<span class="source-line-no">187</span><span id="line-187">      reqnn("validator", validator);</span>
+<span class="source-line-no">188</span><span id="line-188">      var scopedSources = scopedSources(beanStore);</span>
+<span class="source-line-no">189</span><span id="line-189">      var path = new HashSet&lt;Class&lt;?&gt;&gt;();</span>
+<span class="source-line-no">190</span><span id="line-190">      path.add(target.getClass());</span>
+<span class="source-line-no">191</span><span id="line-191">      bind(target, prefix, settings, scopedSources, relaxed, validator, path);</span>
+<span class="source-line-no">192</span><span id="line-192">      return target;</span>
+<span class="source-line-no">193</span><span id="line-193">   }</span>
+<span class="source-line-no">194</span><span id="line-194"></span>
+<span class="source-line-no">195</span><span id="line-195">   private static void bind(Object target, String prefix, Settings settings, PropertySource[] scopedSources, boolean relaxed, ConfigPropertiesValidator validator, Set&lt;Class&lt;?&gt;&gt; path) {</span>
+<span class="source-line-no">196</span><span id="line-196">      var ci = ClassInfo.of(target);</span>
+<span class="source-line-no">197</span><span id="line-197">      for (var field : ci.getAllFields()) {</span>
+<span class="source-line-no">198</span><span id="line-198">         if (isBindable(field))</span>
+<span class="source-line-no">199</span><span id="line-199">            bindField(target, prefix, field, settings, scopedSources, relaxed, validator, path);</span>
+<span class="source-line-no">200</span><span id="line-200">      }</span>
+<span class="source-line-no">201</span><span id="line-201">      validator.validate(target);</span>
+<span class="source-line-no">202</span><span id="line-202">   }</span>
+<span class="source-line-no">203</span><span id="line-203"></span>
+<span class="source-line-no">204</span><span id="line-204">   private static void bindField(Object target, String prefix, FieldInfo field, Settings settings, PropertySource[] scopedSources, boolean relaxed, ConfigPropertiesValidator validator, Set&lt;Class&lt;?&gt;&gt; path) {</span>
+<span class="source-line-no">205</span><span id="line-205">      var key = prefix + "." + field.getName();</span>
+<span class="source-line-no">206</span><span id="line-206">      var fieldType = field.getFieldType();</span>
+<span class="source-line-no">207</span><span id="line-207">      if (fieldType.hasAnnotation(ConfigProperties.class)) {</span>
+<span class="source-line-no">208</span><span id="line-208">         bindNested(target, key, field, fieldType, settings, scopedSources, relaxed, validator, path);</span>
+<span class="source-line-no">209</span><span id="line-209">         return;</span>
+<span class="source-line-no">210</span><span id="line-210">      }</span>
+<span class="source-line-no">211</span><span id="line-211">      for (var candidate : candidateKeys(key, relaxed)) {</span>
+<span class="source-line-no">212</span><span id="line-212">         var value = resolve(candidate, settings, scopedSources);</span>
+<span class="source-line-no">213</span><span id="line-213">         if (value.isPresent()) {</span>
+<span class="source-line-no">214</span><span id="line-214">            try {</span>
+<span class="source-line-no">215</span><span id="line-215">               // Settings.toType only resolves wrapper types (e.g. Boolean, Integer) via reflection,</span>
+<span class="source-line-no">216</span><span id="line-216">               // not raw primitive Class objects, so primitive fields must be unwrapped first.</span>
+<span class="source-line-no">217</span><span id="line-217">               field.set(target, settings.toType(value.get(), fieldType.getWrapperIfPrimitive().inner()));</span>
+<span class="source-line-no">218</span><span id="line-218">            } catch (RuntimeException e) {</span>
+<span class="source-line-no">219</span><span id="line-219">               throw rex(e, "Could not bind property ''%s'' to field %s", candidate, field.getLabel());</span>
+<span class="source-line-no">220</span><span id="line-220">            }</span>
+<span class="source-line-no">221</span><span id="line-221">            return;</span>
+<span class="source-line-no">222</span><span id="line-222">         }</span>
+<span class="source-line-no">223</span><span id="line-223">      }</span>
+<span class="source-line-no">224</span><span id="line-224">      // Bind-only-present: no candidate resolved anywhere in the chain, field initializer default stands.</span>
+<span class="source-line-no">225</span><span id="line-225">   }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">   private static void bindNested(Object target, String key, FieldInfo field, ClassInfo fieldType, Settings settings, PropertySource[] scopedSources, boolean relaxed, ConfigPropertiesValidator validator, Set&lt;Class&lt;?&gt;&gt; path) {</span>
+<span class="source-line-no">228</span><span id="line-228">      if (! path.add(fieldType.inner()))</span>
+<span class="source-line-no">229</span><span id="line-229">         throw rex("Circular @ConfigProperties nesting detected at %s", field.getLabel());</span>
+<span class="source-line-no">230</span><span id="line-230">      try {</span>
+<span class="source-line-no">231</span><span id="line-231">         var nested = field.get(target);</span>
+<span class="source-line-no">232</span><span id="line-232">         if (nested == null) {</span>
+<span class="source-line-no">233</span><span id="line-233">            // No-materialize contract: only instantiate the nested type if binding it would actually set something.</span>
+<span class="source-line-no">234</span><span id="line-234">            if (! hasResolvableKey(fieldType, key, settings, scopedSources, relaxed, path))</span>
+<span class="source-line-no">235</span><span id="line-235">               return;</span>
+<span class="source-line-no">236</span><span id="line-236">            try {</span>
+<span class="source-line-no">237</span><span id="line-237">               nested = fieldType.newInstance();</span>
+<span class="source-line-no">238</span><span id="line-238">            } catch (RuntimeException e) {</span>
+<span class="source-line-no">239</span><span id="line-239">               throw rex(e, "Could not instantiate nested @ConfigProperties field %s", field.getLabel());</span>
+<span class="source-line-no">240</span><span id="line-240">            }</span>
+<span class="source-line-no">241</span><span id="line-241">            bind(nested, key, settings, scopedSources, relaxed, validator, path);</span>
+<span class="source-line-no">242</span><span id="line-242">            field.set(target, nested); // Materialize-if-absent: only assign when we created a new instance.</span>
+<span class="source-line-no">243</span><span id="line-243">         } else {</span>
+<span class="source-line-no">244</span><span id="line-244">            bind(nested, key, settings, scopedSources, relaxed, validator, path);</span>
+<span class="source-line-no">245</span><span id="line-245">         }</span>
+<span class="source-line-no">246</span><span id="line-246">      } finally {</span>
+<span class="source-line-no">247</span><span id="line-247">         path.remove(fieldType.inner());</span>
+<span class="source-line-no">248</span><span id="line-248">      }</span>
+<span class="source-line-no">249</span><span id="line-249">   }</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">   /**</span>
+<span class="source-line-no">252</span><span id="line-252">    * Probes whether at least one bindable field under {@code type} — recursively through further nested</span>
+<span class="source-line-no">253</span><span id="line-253">    * {@code @ConfigProperties} fields — resolves to a present key under {@code prefix}, without binding</span>
+<span class="source-line-no">254</span><span id="line-254">    * anything. Used to decide whether a &lt;jk&gt;null&lt;/jk&gt; nested field should be materialized.</span>
+<span class="source-line-no">255</span><span id="line-255">    */</span>
+<span class="source-line-no">256</span><span id="line-256">   @SuppressWarnings({</span>
+<span class="source-line-no">257</span><span id="line-257">      "java:S3776" // Cognitive complexity from mirroring bind()'s recursive nested-field walk (without side effects) is inherent to the probe contract; standing project policy is to suppress rather than refactor for this metric alone.</span>
+<span class="source-line-no">258</span><span id="line-258">   })</span>
+<span class="source-line-no">259</span><span id="line-259">   private static boolean hasResolvableKey(ClassInfo type, String prefix, Settings settings, PropertySource[] scopedSources, boolean relaxed, Set&lt;Class&lt;?&gt;&gt; path) {</span>
+<span class="source-line-no">260</span><span id="line-260">      for (var field : type.getAllFields()) {</span>
+<span class="source-line-no">261</span><span id="line-261">         if (isBindable(field)) {</span>
+<span class="source-line-no">262</span><span id="line-262">            var key = prefix + "." + field.getName();</span>
+<span class="source-line-no">263</span><span id="line-263">            var fieldType = field.getFieldType();</span>
+<span class="source-line-no">264</span><span id="line-264">            if (fieldType.hasAnnotation(ConfigProperties.class)) {</span>
+<span class="source-line-no">265</span><span id="line-265">               if (! path.add(fieldType.inner()))</span>
+<span class="source-line-no">266</span><span id="line-266">                  continue; // Already on the active path; the real bind() pass raises the circular-nesting error if this branch is ever taken.</span>
+<span class="source-line-no">267</span><span id="line-267">               try {</span>
+<span class="source-line-no">268</span><span id="line-268">                  if (hasResolvableKey(fieldType, key, settings, scopedSources, relaxed, path))</span>
+<span class="source-line-no">269</span><span id="line-269">                     return true;</span>
+<span class="source-line-no">270</span><span id="line-270">               } finally {</span>
+<span class="source-line-no">271</span><span id="line-271">                  path.remove(fieldType.inner());</span>
+<span class="source-line-no">272</span><span id="line-272">               }</span>
+<span class="source-line-no">273</span><span id="line-273">            } else {</span>
+<span class="source-line-no">274</span><span id="line-274">               for (var candidate : candidateKeys(key, relaxed))</span>
+<span class="source-line-no">275</span><span id="line-275">                  if (resolve(candidate, settings, scopedSources).isPresent())</span>
+<span class="source-line-no">276</span><span id="line-276">                     return true;</span>
+<span class="source-line-no">277</span><span id="line-277">            }</span>
+<span class="source-line-no">278</span><span id="line-278">         }</span>
+<span class="source-line-no">279</span><span id="line-279">      }</span>
+<span class="source-line-no">280</span><span id="line-280">      return false;</span>
+<span class="source-line-no">281</span><span id="line-281">   }</span>
+<span class="source-line-no">282</span><span id="line-282"></span>
+<span class="source-line-no">283</span><span id="line-283">   /**</span>
+<span class="source-line-no">284</span><span id="line-284">    * A field is bindable if it's not static/final/synthetic and is not already owned by {@code @Value}/{@code @Inject}.</span>
+<span class="source-line-no">285</span><span id="line-285">    *</span>
+<span class="source-line-no">286</span><span id="line-286">    * &lt;p&gt;</span>
+<span class="source-line-no">287</span><span id="line-287">    * Skipping {@code @Value}/{@code @Inject} fields keeps whole-object config binding from silently overwriting a</span>
+<span class="source-line-no">288</span><span id="line-288">    * value already resolved by the injection engine (e.g. a {@code prefix.fieldName} key must not clobber a field</span>
+<span class="source-line-no">289</span><span id="line-289">    * that {@code @Value} owns).  {@code @Value}/{@code @Inject} field resolution is handled separately by</span>
+<span class="source-line-no">290</span><span id="line-290">    * {@link ClassInfo#inject(Object, BeanStore, Runnable)} before this binder runs.</span>
+<span class="source-line-no">291</span><span id="line-291">    */</span>
+<span class="source-line-no">292</span><span id="line-292">   private static boolean isBindable(FieldInfo field) {</span>
+<span class="source-line-no">293</span><span id="line-293">      return field.isNotFinal() &amp;&amp; field.isNotStatic() &amp;&amp; ! field.isSynthetic() &amp;&amp; ! isValueOrInjectField(field);</span>
+<span class="source-line-no">294</span><span id="line-294">   }</span>
+<span class="source-line-no">295</span><span id="line-295"></span>
+<span class="source-line-no">296</span><span id="line-296">   private static boolean isValueOrInjectField(FieldInfo field) {</span>
+<span class="source-line-no">297</span><span id="line-297">      return field.getAnnotations().stream().anyMatch(a -&gt; JsrSupport.isValueAnnotation(a) || JsrSupport.isInjectAnnotation(a));</span>
+<span class="source-line-no">298</span><span id="line-298">   }</span>
+<span class="source-line-no">299</span><span id="line-299"></span>
+<span class="source-line-no">300</span><span id="line-300">   /**</span>
+<span class="source-line-no">301</span><span id="line-301">    * Resolves a single candidate key. Honors a {@link Settings#isOverridden(String) local/global test override} on</span>
+<span class="source-line-no">302</span><span id="line-302">    * {@code settings} first — matching {@link org.apache.juneau.commons.svl.vars.PropertyVar}'s</span>
+<span class="source-line-no">303</span><span id="line-303">    * override-before-scoped-sources contract, a {@code Settings.setLocal}/{@code setGlobal} override always wins</span>
+<span class="source-line-no">304</span><span id="line-304">    * over a scoped source — then consults the caller-scoped {@link PropertySource}s (if any) ahead of the global</span>
+<span class="source-line-no">305</span><span id="line-305">    * {@link Settings} chain, the first scoped source that reports the key present wins. Falls through to</span>
+<span class="source-line-no">306</span><span id="line-306">    * {@link Settings#get(String)} when neither an override nor a scoped source carries the key.</span>
+<span class="source-line-no">307</span><span id="line-307">    */</span>
+<span class="source-line-no">308</span><span id="line-308">   private static Optional&lt;String&gt; resolve(String candidate, Settings settings, PropertySource[] scopedSources) {</span>
+<span class="source-line-no">309</span><span id="line-309">      if (settings.isOverridden(candidate))</span>
+<span class="source-line-no">310</span><span id="line-310">         return settings.getOverride(candidate);</span>
+<span class="source-line-no">311</span><span id="line-311">      if (scopedSources != null) {</span>
+<span class="source-line-no">312</span><span id="line-312">         for (var source : scopedSources) {</span>
+<span class="source-line-no">313</span><span id="line-313">            if (source == null)</span>
+<span class="source-line-no">314</span><span id="line-314">               continue; // getBeansOfType can yield a null element from a supplier returning null.</span>
+<span class="source-line-no">315</span><span id="line-315">            var r = source.get(candidate);</span>
+<span class="source-line-no">316</span><span id="line-316">            if (r.isPresent())</span>
+<span class="source-line-no">317</span><span id="line-317">               return r.value();</span>
+<span class="source-line-no">318</span><span id="line-318">         }</span>
+<span class="source-line-no">319</span><span id="line-319">      }</span>
+<span class="source-line-no">320</span><span id="line-320">      return settings.get(candidate).asOptional();</span>
+<span class="source-line-no">321</span><span id="line-321">   }</span>
+<span class="source-line-no">322</span><span id="line-322"></span>
+<span class="source-line-no">323</span><span id="line-323">   /**</span>
+<span class="source-line-no">324</span><span id="line-324">    * Returns the caller-scoped {@link PropertySource} array for the supplied {@link BeanStore}, or {@code null} if</span>
+<span class="source-line-no">325</span><span id="line-325">    * the store is &lt;jk&gt;null&lt;/jk&gt; or carries no {@code PropertySource}-typed beans (matching the "no behavior change</span>
+<span class="source-line-no">326</span><span id="line-326">    * when no scoped sources are present" contract).  Iteration order is that of</span>
+<span class="source-line-no">327</span><span id="line-327">    * {@link BeanStore#getBeansOfType(Class)} (highest-priority scoped source first).</span>
+<span class="source-line-no">328</span><span id="line-328">    */</span>
+<span class="source-line-no">329</span><span id="line-329">   @SuppressWarnings({</span>
+<span class="source-line-no">330</span><span id="line-330">      "java:S1168" // Null is a meaningful "no scoped sources" signal that resolve() branches on to preserve the no-allocation / no-behavior-change contract; an empty array would be equivalent but wasteful.</span>
+<span class="source-line-no">331</span><span id="line-331">   })</span>
+<span class="source-line-no">332</span><span id="line-332">   private static PropertySource[] scopedSources(BeanStore beanStore) {</span>
+<span class="source-line-no">333</span><span id="line-333">      if (beanStore == null)</span>
+<span class="source-line-no">334</span><span id="line-334">         return null;</span>
+<span class="source-line-no">335</span><span id="line-335">      var map = beanStore.getBeansOfType(PropertySource.class);</span>
+<span class="source-line-no">336</span><span id="line-336">      if (map.isEmpty())</span>
+<span class="source-line-no">337</span><span id="line-337">         return null;</span>
+<span class="source-line-no">338</span><span id="line-338">      return map.values().toArray(new PropertySource[0]);</span>
+<span class="source-line-no">339</span><span id="line-339">   }</span>
+<span class="source-line-no">340</span><span id="line-340"></span>
+<span class="source-line-no">341</span><span id="line-341">   private static List&lt;String&gt; candidateKeys(String key, boolean relaxed) {</span>
+<span class="source-line-no">342</span><span id="line-342">      return relaxed ? RelaxedPropertySource.candidates(key) : List.of(key);</span>
+<span class="source-line-no">343</span><span id="line-343">   }</span>
+<span class="source-line-no">344</span><span id="line-344">}</span>
 
 
 

@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-57">SearchOperatorSet</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-55">SearchOperatorSet</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">An immutable, ordered collection of <a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperator</code></a>s that governs which <code>$</code>-operators the parser
  recognizes.
@@ -109,10 +109,6 @@ loadScripts(document, 'script');</script>
    <jc>// $EQ resolves to the same operator as $eq.</jc>
    SearchOperator <jv>eq</jv> = <jv>restricted</jv>.get(<js>"$EQ"</js>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -189,7 +185,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="standard()">
 <h3>standard</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-101">standard</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-99">standard</a></span>()</div>
 <div class="block">The built-in operator set.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -200,7 +196,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.commons.beanquery.SearchOperator...)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-112">of</a></span><wbr><span class="parameters">(<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>...&nbsp;operators)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-110">of</a></span><wbr><span class="parameters">(<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>...&nbsp;operators)</span></div>
 <div class="block">Builds a set from exactly the specified operators (no built-ins are implied).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -214,7 +210,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="with(org.apache.juneau.commons.beanquery.SearchOperator)">
 <h3>with</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-127">with</a></span><wbr><span class="parameters">(<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&nbsp;op)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-125">with</a></span><wbr><span class="parameters">(<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&nbsp;op)</span></div>
 <div class="block">Returns a copy of this set with the specified operator added, replacing a same-name-ignoring-case operator if
  one is already present.</div>
 <dl class="notes">
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="without(java.lang.String)">
 <h3>without</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-140">without</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-138">without</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns a copy of this set without the named operator.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="get(java.lang.String)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-167">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-165">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Looks up an operator by name, ignoring case.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -255,7 +251,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contains(java.lang.String)">
 <h3>contains</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-177">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-175">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Whether this set contains an operator with the specified name, ignoring case.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -268,7 +264,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operators()">
 <h3>operators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-186">operators</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-184">operators</a></span>()</div>
 <div class="block">All operators in this set, in canonical order.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -279,7 +275,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="forType(org.apache.juneau.commons.beanquery.SearchType)">
 <h3>forType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-197">forType</a></span><wbr><span class="parameters">(<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;type)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperatorSet.html#line-195">forType</a></span><wbr><span class="parameters">(<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;type)</span></div>
 <div class="block">The operators in this set offered for the specified value type, including the combinators (which apply to every
  type).</div>
 <dl class="notes">

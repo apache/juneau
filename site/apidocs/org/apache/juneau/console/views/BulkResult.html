@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="contractVersion,succeeded,notFound,failed")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-55">BulkResult</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-53">BulkResult</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The response shape of an <code>aggregate</code>-mode bulk action (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
  one outcome per id submitted in the matching <a href="BulkRequest.html" title="class in org.apache.juneau.console.views"><code>BulkRequest</code></a>.
@@ -109,10 +109,6 @@ loadScripts(document, 'script');</script>
       <jk>return</jk> <jv>result</jv>.build();
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -231,7 +227,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-59">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-57">CONTRACT_VERSION</a></span></div>
 <div class="block">This type's own wire contract version.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -246,28 +242,28 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contractVersion">
 <h3>contractVersion</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-71">contractVersion</a></span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-68">contractVersion</a></span></div>
 <div class="block">The frozen contract-version discriminator (always <a href="#CONTRACT_VERSION">"1"</a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="succeeded">
 <h3>succeeded</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-74">succeeded</a></span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-71">succeeded</a></span></div>
 <div class="block">The ids that succeeded.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="notFound">
 <h3>notFound</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-77">notFound</a></span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-74">notFound</a></span></div>
 <div class="block">The ids that were submitted but no longer exist.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="failed">
 <h3>failed</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BulkResult.Failure.html" title="class in org.apache.juneau.console.views">BulkResult.Failure</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-80">failed</a></span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BulkResult.Failure.html" title="class in org.apache.juneau.console.views">BulkResult.Failure</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-77">failed</a></span></div>
 <div class="block">The ids that failed, with a reason each.</div>
 </section>
 </li>
@@ -282,7 +278,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BulkResult.Builder.html" title="class in org.apache.juneau.console.views">BulkResult.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-94">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BulkResult.Builder.html" title="class in org.apache.juneau.console.views">BulkResult.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-91">create</a></span>()</div>
 <div class="block">Starts a new <a href="BulkResult.Builder.html" title="class in org.apache.juneau.console.views"><code>BulkResult.Builder</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -293,7 +289,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contractVersion()">
 <h3>contractVersion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-103">contractVersion</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-100">contractVersion</a></span>()</div>
 <div class="block">This result's contract version.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -304,7 +300,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="succeeded()">
 <h3>succeeded</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-112">succeeded</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-109">succeeded</a></span>()</div>
 <div class="block">The ids that succeeded.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -315,7 +311,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="notFound()">
 <h3>notFound</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-121">notFound</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-118">notFound</a></span>()</div>
 <div class="block">The ids that were submitted but no longer exist (e.g. deleted between selection and submit).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -326,7 +322,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="failed()">
 <h3>failed</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BulkResult.Failure.html" title="class in org.apache.juneau.console.views">BulkResult.Failure</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-130">failed</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BulkResult.Failure.html" title="class in org.apache.juneau.console.views">BulkResult.Failure</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkResult.html#line-127">failed</a></span>()</div>
 <div class="block">The ids that failed, with a reason each.</div>
 <dl class="notes">
 <dt>Returns:</dt>

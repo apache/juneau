@@ -435,7 +435,13 @@
 <a class="jxr_linenumber" name="L427" href="#L427">427</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(Exception.<strong class="jxr_keyword">class</strong>, () -&gt; DS.write(HttpPartType.QUERY, ps, <strong class="jxr_keyword">new</strong> J_NoMutaterPojo()));
 <a class="jxr_linenumber" name="L428" href="#L428">428</a> 		assertTrue(e.getMessage().contains(<span class="jxr_string">"Input is not a valid array type"</span>), e.getMessage());
 <a class="jxr_linenumber" name="L429" href="#L429">429</a> 	}
-<a class="jxr_linenumber" name="L430" href="#L430">430</a> }
+<a class="jxr_linenumber" name="L430" href="#L430">430</a> 
+<a class="jxr_linenumber" name="L431" href="#L431">431</a> 	@Test
+<a class="jxr_linenumber" name="L432" href="#L432">432</a> 	<strong class="jxr_keyword">void</strong> i15_tsvTrailingBackslashEscaped() {
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> 		<strong class="jxr_keyword">var</strong> ps = tArrayTsv().build();
+<a class="jxr_linenumber" name="L434" href="#L434">434</a> 		assertEquals(<span class="jxr_string">"a&#92;&#92;&#92;&#92;\tb"</span>, w(ps, List.of(<span class="jxr_string">"a&#92;&#92;"</span>, <span class="jxr_string">"b"</span>)));
+<a class="jxr_linenumber" name="L435" href="#L435">435</a> 	}
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

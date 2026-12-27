@@ -55,40 +55,38 @@
 <span class="source-line-no">042</span><span id="line-42"> * logger (see {@link org.apache.juneau.rest.client.RestClient.Builder#debugLoggerName(String) RestClient.Builder#debugLoggerName(String)}) logs the full</span>
 <span class="source-line-no">043</span><span id="line-43"> * outgoing request including all headers, so enabling debug logging on a client using this interceptor will log</span>
 <span class="source-line-no">044</span><span id="line-44"> * the {@code Authorization} header (and therefore the bearer token) in plain text.</span>
-<span class="source-line-no">045</span><span id="line-45"> *</span>
-<span class="source-line-no">046</span><span id="line-46"> * @since 10.0.0</span>
-<span class="source-line-no">047</span><span id="line-47"> */</span>
-<span class="source-line-no">048</span><span id="line-48">public class McpAuthInterceptor implements RestCallInterceptor {</span>
+<span class="source-line-no">045</span><span id="line-45"> */</span>
+<span class="source-line-no">046</span><span id="line-46">public class McpAuthInterceptor implements RestCallInterceptor {</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   private final Supplier&lt;String&gt; tokenSupplier;</span>
 <span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   private final Supplier&lt;String&gt; tokenSupplier;</span>
-<span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">   /**</span>
-<span class="source-line-no">053</span><span id="line-53">    * Constructor.</span>
-<span class="source-line-no">054</span><span id="line-54">    *</span>
-<span class="source-line-no">055</span><span id="line-55">    * @param tokenSupplier Supplies the bearer token for each request. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">056</span><span id="line-56">    */</span>
-<span class="source-line-no">057</span><span id="line-57">   public McpAuthInterceptor(Supplier&lt;String&gt; tokenSupplier) {</span>
-<span class="source-line-no">058</span><span id="line-58">      this.tokenSupplier = reqnn("tokenSupplier", tokenSupplier);</span>
-<span class="source-line-no">059</span><span id="line-59">   }</span>
-<span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">   /**</span>
-<span class="source-line-no">062</span><span id="line-62">    * Creates an interceptor that always sends the same static bearer token.</span>
-<span class="source-line-no">063</span><span id="line-63">    *</span>
-<span class="source-line-no">064</span><span id="line-64">    * @param token The static bearer token. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">065</span><span id="line-65">    * @return A new interceptor. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">066</span><span id="line-66">    */</span>
-<span class="source-line-no">067</span><span id="line-67">   public static McpAuthInterceptor ofStaticBearer(String token) {</span>
-<span class="source-line-no">068</span><span id="line-68">      reqnn("token", token);</span>
-<span class="source-line-no">069</span><span id="line-69">      return new McpAuthInterceptor(() -&gt; token);</span>
-<span class="source-line-no">070</span><span id="line-70">   }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">   @Override /* Overridden from RestCallInterceptor */</span>
-<span class="source-line-no">073</span><span id="line-73">   public void onInit(RestRequest req) throws Exception {</span>
-<span class="source-line-no">074</span><span id="line-74">      var token = tokenSupplier.get();</span>
-<span class="source-line-no">075</span><span id="line-75">      if (inb(token))</span>
-<span class="source-line-no">076</span><span id="line-76">         req.header("Authorization", "Bearer " + token);</span>
-<span class="source-line-no">077</span><span id="line-77">   }</span>
-<span class="source-line-no">078</span><span id="line-78">}</span>
+<span class="source-line-no">050</span><span id="line-50">   /**</span>
+<span class="source-line-no">051</span><span id="line-51">    * Constructor.</span>
+<span class="source-line-no">052</span><span id="line-52">    *</span>
+<span class="source-line-no">053</span><span id="line-53">    * @param tokenSupplier Supplies the bearer token for each request. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">054</span><span id="line-54">    */</span>
+<span class="source-line-no">055</span><span id="line-55">   public McpAuthInterceptor(Supplier&lt;String&gt; tokenSupplier) {</span>
+<span class="source-line-no">056</span><span id="line-56">      this.tokenSupplier = reqnn("tokenSupplier", tokenSupplier);</span>
+<span class="source-line-no">057</span><span id="line-57">   }</span>
+<span class="source-line-no">058</span><span id="line-58"></span>
+<span class="source-line-no">059</span><span id="line-59">   /**</span>
+<span class="source-line-no">060</span><span id="line-60">    * Creates an interceptor that always sends the same static bearer token.</span>
+<span class="source-line-no">061</span><span id="line-61">    *</span>
+<span class="source-line-no">062</span><span id="line-62">    * @param token The static bearer token. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">063</span><span id="line-63">    * @return A new interceptor. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">064</span><span id="line-64">    */</span>
+<span class="source-line-no">065</span><span id="line-65">   public static McpAuthInterceptor ofStaticBearer(String token) {</span>
+<span class="source-line-no">066</span><span id="line-66">      reqnn("token", token);</span>
+<span class="source-line-no">067</span><span id="line-67">      return new McpAuthInterceptor(() -&gt; token);</span>
+<span class="source-line-no">068</span><span id="line-68">   }</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">   @Override /* Overridden from RestCallInterceptor */</span>
+<span class="source-line-no">071</span><span id="line-71">   public void onInit(RestRequest req) throws Exception {</span>
+<span class="source-line-no">072</span><span id="line-72">      var token = tokenSupplier.get();</span>
+<span class="source-line-no">073</span><span id="line-73">      if (inb(token))</span>
+<span class="source-line-no">074</span><span id="line-74">         req.header("Authorization", "Bearer " + token);</span>
+<span class="source-line-no">075</span><span id="line-75">   }</span>
+<span class="source-line-no">076</span><span id="line-76">}</span>
 
 
 

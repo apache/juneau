@@ -107,7 +107,15 @@
 <a class="jxr_linenumber" name="L99" href="#L99">99</a>  		<strong class="jxr_keyword">var</strong> a = <strong class="jxr_keyword">new</strong> LinkString();
 <a class="jxr_linenumber" name="L100" href="#L100">100</a> 		assertNull(a.toString());
 <a class="jxr_linenumber" name="L101" href="#L101">101</a> 	}
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> }
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 	@Test <strong class="jxr_keyword">void</strong> a12_compareTo_nullName() {
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		<strong class="jxr_keyword">var</strong> a = <strong class="jxr_keyword">new</strong> LinkString();
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> LinkString(<span class="jxr_string">"Banana"</span>, <span class="jxr_string">"http://b.org/"</span>);
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 		assertTrue(a.compareTo(b) &lt; 0);
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		assertTrue(b.compareTo(a) &gt; 0);
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertEquals(0, a.compareTo(<strong class="jxr_keyword">new</strong> LinkString()));
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	}
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

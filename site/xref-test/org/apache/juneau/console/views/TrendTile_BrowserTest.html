@@ -1,0 +1,150 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>TrendTile_BrowserTest xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../testapidocs/org/apache/juneau/console/views/TrendTile_BrowserTest.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.console.views;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.console.views.ConsoleBrowserFixture.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assertions.*;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.condition.*;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> * Trend quick-stat tiles painted in a real page: the group role and the full sentence, the glyph, the delta text and</em>
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> * tone classes, the sparkline, the success and error colours, and the forced-colors fallback.</em>
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  @EnabledIfSystemProperty(named=ConsoleBrowserFixture.GATE, matches=<span class="jxr_string">"true"</span>,
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  	disabledReason=<span class="jxr_string">"JS-execution harness is opt-in; run with `mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test`"</span>)
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <strong class="jxr_keyword">class</strong> <a name="TrendTile_BrowserTest" href="../../../../../org/apache/juneau/console/views/TrendTile_BrowserTest.html#TrendTile_BrowserTest">TrendTile_BrowserTest</a> <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String SVG_CSS = <span class="jxr_string">"/views/juneau-svg.css"</span>;
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String PAGE = <span class="jxr_string">""</span><span class="jxr_string">"
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  		{<span class="jxr_string">"contractVersion"</span>:<span class="jxr_string">"1"</span>,<span class="jxr_string">"title"</span>:<span class="jxr_string">"Trends"</span>,<span class="jxr_string">"cards"</span>:[
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  		 {<span class="jxr_string">"id"</span>:<span class="jxr_string">"qs"</span>,<span class="jxr_string">"type"</span>:<span class="jxr_string">"datatables"</span>,<span class="jxr_string">"table"</span>:{<span class="jxr_string">"rows"</span>:[{<span class="jxr_string">"id"</span>:1}],<span class="jxr_string">"columns"</span>:[{<span class="jxr_string">"key"</span>:<span class="jxr_string">"id"</span>,<span class="jxr_string">"label"</span>:<span class="jxr_string">"Id"</span>}],
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		  <span class="jxr_string">"quickStats"</span>:{<span class="jxr_string">"id"</span>:<span class="jxr_string">"s"</span>,<span class="jxr_string">"items"</span>:[
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  		   {<span class="jxr_string">"id"</span>:<span class="jxr_string">"up"</span>,<span class="jxr_string">"type"</span>:<span class="jxr_string">"trend"</span>,<span class="jxr_string">"label"</span>:<span class="jxr_string">"Orders"</span>,<span class="jxr_string">"series"</span>:[10,12,15,18],<span class="jxr_string">"polarity"</span>:<span class="jxr_string">"higher"</span>},
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  		   {<span class="jxr_string">"id"</span>:<span class="jxr_string">"bad"</span>,<span class="jxr_string">"type"</span>:<span class="jxr_string">"trend"</span>,<span class="jxr_string">"label"</span>:<span class="jxr_string">"Errors"</span>,<span class="jxr_string">"series"</span>:[10,12,15,18],<span class="jxr_string">"polarity"</span>:<span class="jxr_string">"lower"</span>},
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		   {<span class="jxr_string">"id"</span>:<span class="jxr_string">"nop"</span>,<span class="jxr_string">"type"</span>:<span class="jxr_string">"trend"</span>,<span class="jxr_string">"label"</span>:<span class="jxr_string">"Load"</span>,<span class="jxr_string">"value"</span>:5,<span class="jxr_string">"prior"</span>:<strong class="jxr_keyword">null</strong>},
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		   {<span class="jxr_string">"id"</span>:<span class="jxr_string">"zero"</span>,<span class="jxr_string">"type"</span>:<span class="jxr_string">"trend"</span>,<span class="jxr_string">"label"</span>:<span class="jxr_string">"Fresh"</span>,<span class="jxr_string">"value"</span>:4,<span class="jxr_string">"prior"</span>:0},
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		   {<span class="jxr_string">"id"</span>:<span class="jxr_string">"flat"</span>,<span class="jxr_string">"type"</span>:<span class="jxr_string">"trend"</span>,<span class="jxr_string">"label"</span>:<span class="jxr_string">"Steady"</span>,<span class="jxr_string">"series"</span>:[5,6,5],<span class="jxr_string">"polarity"</span>:<span class="jxr_string">"higher"</span>}
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		  ]}}}]}
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  		<span class="jxr_string">""</span><span class="jxr_string">";
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String PROBE = <span class="jxr_string">""</span><span class="jxr_string">"
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		(function () {
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		  <strong class="jxr_keyword">const</strong> cs = function (el) { <strong class="jxr_keyword">return</strong> getComputedStyle(el); };
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		  <strong class="jxr_keyword">const</strong> one = function (id) {
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		    <strong class="jxr_keyword">const</strong> t = document.querySelector('[data-juneau-stat=<span class="jxr_string">"' + id + '"</span>]');
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		    <strong class="jxr_keyword">const</strong> d = t.querySelector('.jc-stat-delta');
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		    <strong class="jxr_keyword">const</strong> g = d ? d.querySelector('svg') : <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		    <strong class="jxr_keyword">return</strong> {
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		      role: t.getAttribute('role'), label: t.getAttribute('aria-label'),
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		      hasDelta: !!d, deltaClass: d ? d.className : '', deltaText: d ? d.querySelector('.jc-stat-delta-text').textContent : '',
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		      deltaColor: d ? cs(d).color : '', glyphHidden: g ? g.getAttribute('aria-hidden') : '',
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		      spark: !!t.querySelector('.jc-stat-spark svg'), sparkHidden: t.querySelector('.jc-stat-spark') ? t.querySelector('.jc-stat-spark').getAttribute('aria-hidden') : ''
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		    };
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		  };
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		  <strong class="jxr_keyword">const</strong> canvasText = document.createElement('span');
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		  canvasText.style.color = 'CanvasText';
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		  document.body.appendChild(canvasText);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		  window.__probe = { up: one('up'), bad: one('bad'), nop: one('nop'), zero: one('zero'), flat: one('flat'), canvasText: cs(canvasText).color };
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		})()
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<span class="jxr_string">""</span><span class="jxr_string">";
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Map&lt;String,Object&gt;&gt; report;
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	@BeforeAll
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> run() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		<strong class="jxr_keyword">var</strong> svg = <span class="jxr_string">"&lt;script&gt;\n"</span> + resource(ViewsMixin.SVG_JS_RESOURCE) + <span class="jxr_string">"\n&lt;/script&gt;\n"</span>;
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		<strong class="jxr_keyword">var</strong> page = contractPage(PAGE, <span class="jxr_string">""</span>, svg + viewsPack(), <span class="jxr_string">""</span>)
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  			.replace(<span class="jxr_string">"&lt;/head&gt;"</span>, <span class="jxr_string">"&lt;link rel=\&quot;stylesheet\&quot; href=\&quot;"</span> + SVG_CSS + <span class="jxr_string">"\&quot;&gt;\n&lt;/head&gt;"</span>);
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">var</strong> ready = <span class="jxr_string">"[data-juneau-stat=\&quot;flat\&quot;]"</span>;
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		report = ConsoleBrowserFixture.create(<span class="jxr_string">"trendtile"</span>)
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			.asset(SVG_CSS, resource(ViewsMixin.SVG_CSS_RESOURCE), <span class="jxr_string">"text/css"</span>)
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  			.page(<span class="jxr_string">"light"</span>, ORIGIN + <span class="jxr_string">"/light"</span>, page).waitFor(ready).colorScheme(<span class="jxr_string">"light"</span>).eval(PROBE)
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  			.page(<span class="jxr_string">"forced"</span>, ORIGIN + <span class="jxr_string">"/forced"</span>, page).waitFor(ready).colorScheme(<span class="jxr_string">"light"</span>).forcedColors(<span class="jxr_string">"active"</span>).eval(PROBE)
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  			.run();
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  	}
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  	@SuppressWarnings({
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		<span class="jxr_string">"unchecked"</span> <em class="jxr_comment">// Casts a parsed JSON value to its known Map shape.</em>
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  	})
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; tile(String page, String id) {
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		<strong class="jxr_keyword">return</strong> (Map&lt;String,Object&gt;)probe(report.get(page)).get(id);
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  	}
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  	@Test <strong class="jxr_keyword">void</strong> a01_seriesUp_higherIsBetter() {
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		<strong class="jxr_keyword">var</strong> t = tile(<span class="jxr_string">"light"</span>, <span class="jxr_string">"up"</span>);
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  		assertEquals(<span class="jxr_string">"group"</span>, t.get(<span class="jxr_string">"role"</span>));
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		assertEquals(<span class="jxr_string">"Orders: 18, up 80.0 percent from 10, better"</span>, t.get(<span class="jxr_string">"label"</span>));
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  		assertEquals(<span class="jxr_string">"+80.0%"</span>, t.get(<span class="jxr_string">"deltaText"</span>), t::toString);
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		assertTrue(String.valueOf(t.get(<span class="jxr_string">"deltaClass"</span>)).contains(<span class="jxr_string">"is-success"</span>), t::toString);
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		assertEquals(<span class="jxr_string">"true"</span>, t.get(<span class="jxr_string">"glyphHidden"</span>));
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		assertEquals(Boolean.TRUE, t.get(<span class="jxr_string">"spark"</span>), t::toString);
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		assertEquals(<span class="jxr_string">"true"</span>, t.get(<span class="jxr_string">"sparkHidden"</span>));
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 	}
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 	@Test <strong class="jxr_keyword">void</strong> a02_seriesUp_lowerIsBetter_isError() {
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		<strong class="jxr_keyword">var</strong> t = tile(<span class="jxr_string">"light"</span>, <span class="jxr_string">"bad"</span>);
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 		assertTrue(String.valueOf(t.get(<span class="jxr_string">"deltaClass"</span>)).contains(<span class="jxr_string">"is-error"</span>), t::toString);
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		assertTrue(String.valueOf(t.get(<span class="jxr_string">"label"</span>)).endsWith(<span class="jxr_string">", worse"</span>), t::toString);
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertNotEquals(tile(<span class="jxr_string">"light"</span>, <span class="jxr_string">"up"</span>).get(<span class="jxr_string">"deltaColor"</span>), t.get(<span class="jxr_string">"deltaColor"</span>), <span class="jxr_string">"success and error must differ"</span>);
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	}
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 	@Test <strong class="jxr_keyword">void</strong> a03_noPrior_hasNoDelta() {
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		<strong class="jxr_keyword">var</strong> t = tile(<span class="jxr_string">"light"</span>, <span class="jxr_string">"nop"</span>);
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 		assertEquals(Boolean.FALSE, t.get(<span class="jxr_string">"hasDelta"</span>), t::toString);
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertEquals(<span class="jxr_string">"Load: 5"</span>, t.get(<span class="jxr_string">"label"</span>));
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertEquals(Boolean.FALSE, t.get(<span class="jxr_string">"spark"</span>), <span class="jxr_string">"no series means no sparkline"</span>);
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 	}
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 	@Test <strong class="jxr_keyword">void</strong> a04_priorZero_isAbsoluteOnly() {
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		<strong class="jxr_keyword">var</strong> t = tile(<span class="jxr_string">"light"</span>, <span class="jxr_string">"zero"</span>);
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 		assertEquals(<span class="jxr_string">"+4"</span>, t.get(<span class="jxr_string">"deltaText"</span>), t::toString);
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		assertFalse(String.valueOf(t.get(<span class="jxr_string">"deltaText"</span>)).contains(<span class="jxr_string">"%"</span>));
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 	}
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 	@Test <strong class="jxr_keyword">void</strong> a05_flat() {
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		<strong class="jxr_keyword">var</strong> t = tile(<span class="jxr_string">"light"</span>, <span class="jxr_string">"flat"</span>);
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 		assertEquals(<span class="jxr_string">"0%"</span>, t.get(<span class="jxr_string">"deltaText"</span>), t::toString);
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		assertFalse(String.valueOf(t.get(<span class="jxr_string">"deltaClass"</span>)).contains(<span class="jxr_string">"is-"</span>), t::toString);
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 	}
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 	@Test <strong class="jxr_keyword">void</strong> a06_forcedColors_deltaUsesSystemColour() {
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 		<strong class="jxr_keyword">var</strong> up = tile(<span class="jxr_string">"forced"</span>, <span class="jxr_string">"up"</span>);
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		<strong class="jxr_keyword">var</strong> bad = tile(<span class="jxr_string">"forced"</span>, <span class="jxr_string">"bad"</span>);
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		<strong class="jxr_keyword">var</strong> p = probe(report.get(<span class="jxr_string">"forced"</span>));
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 		assertEquals(p.get(<span class="jxr_string">"canvasText"</span>), up.get(<span class="jxr_string">"deltaColor"</span>), up::toString);
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 		assertEquals(p.get(<span class="jxr_string">"canvasText"</span>), bad.get(<span class="jxr_string">"deltaColor"</span>), bad::toString);
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 	}
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

@@ -79,17 +79,13 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="title,fields")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-34">CellPopover</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-32">CellPopover</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Author-declared per-cell popover attached to a <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.
 
  <p>
  Omitted from the <code>VIEW_META</code> wire when <jk>null</jk>.  The client opens it on click/Enter/Space and
  fills it from the DataTables row already on the client &mdash; no fetch, no <code>innerHTML</code>.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -179,14 +175,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-41">title</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-39">title</a></span></div>
 <div class="block">Optional dialog title.  Also used as the trigger's accessible name when non-blank.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="fields">
 <h3>fields</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-44">fields</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-42">fields</a></span></div>
 <div class="block">Ordered fields.  At least one is required.</div>
 </section>
 </li>
@@ -201,7 +197,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CellPopover</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-38">CellPopover</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-36">CellPopover</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.console.views.PopoverField...)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-52">of</a></span><wbr><span class="parameters">(<a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;fields)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-50">of</a></span><wbr><span class="parameters">(<a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;fields)</span></div>
 <div class="block">Creates a popover with the specified fields.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title(java.lang.String)">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-64">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-62">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the optional dialog title.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="fields(org.apache.juneau.console.views.PopoverField...)">
 <h3>fields</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-75">fields</a></span><wbr><span class="parameters">(<a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-73">fields</a></span><wbr><span class="parameters">(<a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;value)</span></div>
 <div class="block">Sets the ordered fields.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -254,7 +250,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-85">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CellPopover.html#line-83">validate</a></span>()</div>
 <div class="block">Fail-closed bean validation.</div>
 <dl class="notes">
 <dt>Throws:</dt>

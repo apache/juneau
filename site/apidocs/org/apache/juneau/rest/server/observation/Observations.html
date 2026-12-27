@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-66">Observations</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-64">Observations</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Static facade over an explicitly-installed default <a href="Observer.html" title="class in org.apache.juneau.rest.server.observation"><code>Observer</code></a> for ergonomic custom
  (non-request) observations.
@@ -119,10 +119,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="Observer.html" title="class in org.apache.juneau.rest.server.observation"><code>Observer</code></a>
    <li class='jc'><a href="Observation.html" title="interface in org.apache.juneau.rest.server.observation"><code>Observation</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -183,7 +179,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="install(org.apache.juneau.rest.server.observation.Observer)">
 <h3>install</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-85">install</a></span><wbr><span class="parameters">(<a href="Observer.html" title="class in org.apache.juneau.rest.server.observation">Observer</a>&nbsp;observer)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-83">install</a></span><wbr><span class="parameters">(<a href="Observer.html" title="class in org.apache.juneau.rest.server.observation">Observer</a>&nbsp;observer)</span></div>
 <div class="block">Installs the process-wide default <a href="Observer.html" title="class in org.apache.juneau.rest.server.observation"><code>Observer</code></a> used by <a href="#observe(java.lang.String,java.lang.String)"><code>observe(String, String)</code></a>.
 
  <p>
@@ -198,14 +194,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="reset()">
 <h3>reset</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-92">reset</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-90">reset</a></span>()</div>
 <div class="block">Resets the process-wide default observer back to <a href="Observer.html#NOOP"><code>Observer.NOOP</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="observer()">
 <h3>observer</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Observer.html" title="class in org.apache.juneau.rest.server.observation">Observer</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-101">observer</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Observer.html" title="class in org.apache.juneau.rest.server.observation">Observer</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-99">observer</a></span>()</div>
 <div class="block">Returns the currently-installed default <a href="Observer.html" title="class in org.apache.juneau.rest.server.observation"><code>Observer</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -216,7 +212,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="observe(java.lang.String,java.lang.String)">
 <h3>observe</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Observation.html" title="interface in org.apache.juneau.rest.server.observation">Observation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-114">observe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Observation.html" title="interface in org.apache.juneau.rest.server.observation">Observation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-112">observe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tags)</span></div>
 <div class="block">Starts a custom observation against the installed default <a href="Observer.html" title="class in org.apache.juneau.rest.server.observation"><code>Observer</code></a>.</div>
 <dl class="notes">
@@ -233,7 +229,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="observe(java.lang.String)">
 <h3>observe</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Observation.html" title="interface in org.apache.juneau.rest.server.observation">Observation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-124">observe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Observation.html" title="interface in org.apache.juneau.rest.server.observation">Observation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/observation/Observations.html#line-122">observe</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Starts a custom observation with no additional tags.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

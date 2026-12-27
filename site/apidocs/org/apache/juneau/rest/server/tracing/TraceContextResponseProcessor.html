@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../processor/ResponseProcessor.html" title="interface in org.apache.juneau.rest.server.processor">ResponseProcessor</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-77">TraceContextResponseProcessor</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-75">TraceContextResponseProcessor</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../processor/ResponseProcessor.html" title="interface in org.apache.juneau.rest.server.processor">ResponseProcessor</a></span></div>
 <div class="block">Writes the W3C Trace Context response headers (<code>traceparent</code> and, when present,
@@ -130,10 +130,6 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
    <li class='link'><a class="doclink" href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -225,7 +221,7 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
 <li>
 <section class="detail" id="ATTR_TRACEPARENT">
 <h3>ATTR_TRACEPARENT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-84">ATTR_TRACEPARENT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-82">ATTR_TRACEPARENT</a></span></div>
 <div class="block">Request-attribute key under which a <a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing"><code>TracerHook</code></a> bridge stashes the rendered W3C
  <code>traceparent</code> value (e.g. <code>00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01</code>)
  for this processor to emit as a response header.</div>
@@ -242,7 +238,7 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
 <li>
 <section class="detail" id="ATTR_TRACESTATE">
 <h3>ATTR_TRACESTATE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-91">ATTR_TRACESTATE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-89">ATTR_TRACESTATE</a></span></div>
 <div class="block">Request-attribute key under which a <a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing"><code>TracerHook</code></a> bridge stashes the rendered W3C
  <code>tracestate</code> value (a comma-separated <code>key=value</code> list). Only set when the active
  trace state is non-empty.</div>
@@ -259,7 +255,7 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
 <li>
 <section class="detail" id="ATTR_BAGGAGE">
 <h3>ATTR_BAGGAGE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-106">ATTR_BAGGAGE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-102">ATTR_BAGGAGE</a></span></div>
 <div class="block">Request-attribute key under which a <a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing"><code>TracerHook</code></a> bridge stashes the rendered, non-empty W3C
  <code>baggage</code> value.
 
@@ -270,8 +266,6 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
  a later task). Ordinary HTTP response-header behavior for <code>traceparent</code> / <code>tracestate</code> is
  unaffected by this constant's existence.</div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -284,7 +278,7 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
 <li>
 <section class="detail" id="ATTR_SCOPE">
 <h3>ATTR_SCOPE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-124">ATTR_SCOPE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-118">ATTR_SCOPE</a></span></div>
 <div class="block">Request-attribute key under which <a href="../RestOpInvoker.html" title="class in org.apache.juneau.rest.server"><code>RestOpInvoker</code></a> stashes the active <a href="Scope.html" title="interface in org.apache.juneau.rest.server.tracing"><code>Scope</code></a> for the
  duration of one <code>@RestOp</code> handler invocation.
 
@@ -298,8 +292,6 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
  otherwise reaches <a href="Scope.html#setStatusCode(int)"><code>Scope.setStatusCode(int)</code></a> with anything but the adapter's uniform success
  status.</div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -320,7 +312,7 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>TraceContextResponseProcessor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-77">TraceContextResponseProcessor</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-75">TraceContextResponseProcessor</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -334,7 +326,7 @@ implements <a href="../processor/ResponseProcessor.html" title="interface in org
 <li>
 <section class="detail" id="process(org.apache.juneau.rest.server.RestOpSession)">
 <h3>process</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-131">process</a></span><wbr><span class="parameters">(<a href="../RestOpSession.html" title="class in org.apache.juneau.rest.server">RestOpSession</a>&nbsp;opSession)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextResponseProcessor.html#line-125">process</a></span><wbr><span class="parameters">(<a href="../RestOpSession.html" title="class in org.apache.juneau.rest.server">RestOpSession</a>&nbsp;opSession)</span>
             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../../../http/response/BasicHttpException.html" title="class in org.apache.juneau.http.response">BasicHttpException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../processor/ResponseProcessor.html#process(org.apache.juneau.rest.server.RestOpSession)">ResponseProcessor</a></code></span></div>

@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContexts.html#line-53">TraceContexts</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContexts.html#line-51">TraceContexts</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Neutral, dependency-free helper for stamping a caller's current trace context into an arbitrary
  <a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing"><code>TraceContextCarrier</code></a>.
@@ -106,10 +106,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -150,7 +146,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="inject(org.apache.juneau.rest.server.tracing.TracerHook,org.apache.juneau.http.tracing.TraceContextCarrier)">
 <h3>inject</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContexts.html#line-64">inject</a></span><wbr><span class="parameters">(<a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing">TracerHook</a>&nbsp;tracer,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContexts.html#line-62">inject</a></span><wbr><span class="parameters">(<a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing">TracerHook</a>&nbsp;tracer,
  <a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing">TraceContextCarrier</a>&nbsp;carrier)</span></div>
 <div class="block">Injects the caller's current trace context (as understood by <c>tracer</c>) into <c>carrier</c>.</div>
 <dl class="notes">

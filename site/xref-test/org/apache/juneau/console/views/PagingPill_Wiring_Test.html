@@ -113,10 +113,10 @@
 <a class="jxr_linenumber" name="L105" href="#L105">105</a> 	@Test <strong class="jxr_keyword">void</strong> b06_buildPagingPill_navButtonsReferenceTheFourPagingSymbols() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 		<strong class="jxr_keyword">var</strong> body = cWithMixin.get(ViewsMixin.VIEWS_JS_PATH).run().assertStatus(200).getContent().asString();
 <a class="jxr_linenumber" name="L107" href="#L107">107</a> 		<strong class="jxr_keyword">var</strong> fnBody = functionBody(body, <span class="jxr_string">"function buildPagingPill("</span>);
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(\&quot;First page\&quot;, \&quot;first_page_thin\&quot;,"</span>), fnBody);
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(\&quot;Previous page\&quot;, \&quot;chevron_left_thin\&quot;,"</span>), fnBody);
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(\&quot;Next page\&quot;, \&quot;chevron_right_thin\&quot;,"</span>), fnBody);
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(\&quot;Last page\&quot;, \&quot;last_page_thin\&quot;,"</span>), fnBody);
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(t(\&quot;juneau.views.firstPage\&quot;, \&quot;First page\&quot;), \&quot;first_page_thin\&quot;,"</span>), fnBody);
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(t(\&quot;juneau.views.previousPage\&quot;, \&quot;Previous page\&quot;), \&quot;chevron_left_thin\&quot;,"</span>), fnBody);
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(t(\&quot;juneau.views.nextPage\&quot;, \&quot;Next page\&quot;), \&quot;chevron_right_thin\&quot;,"</span>), fnBody);
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"pagingPillButton(t(\&quot;juneau.views.lastPage\&quot;, \&quot;Last page\&quot;), \&quot;last_page_thin\&quot;,"</span>), fnBody);
 <a class="jxr_linenumber" name="L112" href="#L112">112</a> 	}
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 
 <a class="jxr_linenumber" name="L114" href="#L114">114</a> 	<em class="jxr_javadoccomment">/** The page-size caret is the thin chevron too, so it matches the stroke weight of the four nav buttons. */</em>
@@ -152,7 +152,7 @@
 <a class="jxr_linenumber" name="L144" href="#L144">144</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"\&quot;Escape\&quot;"</span>), fnBody);
 <a class="jxr_linenumber" name="L145" href="#L145">145</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"ctx.dataTable.page.len("</span>), fnBody);
 <a class="jxr_linenumber" name="L146" href="#L146">146</a> 		assertTrue(fnBody.contains(<span class="jxr_string">".focus()"</span>), fnBody);
-<a class="jxr_linenumber" name="L147" href="#L147">147</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"stampChromeTip(btn, \&quot;Rows per page\&quot;)"</span>), fnBody);
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 		assertTrue(fnBody.contains(<span class="jxr_string">"stampChromeTip(btn, t(\&quot;juneau.views.rowsPerPage\&quot;, \&quot;Rows per page\&quot;))"</span>), fnBody);
 <a class="jxr_linenumber" name="L148" href="#L148">148</a> 		assertFalse(fnBody.contains(<span class="jxr_string">"btn.title"</span>), fnBody);
 <a class="jxr_linenumber" name="L149" href="#L149">149</a> 	}
 <a class="jxr_linenumber" name="L150" href="#L150">150</a> 
@@ -281,7 +281,7 @@
 <a class="jxr_linenumber" name="L273" href="#L273">273</a> <em class="jxr_javadoccomment">	 * Regression: no inner vertical</em>
 <a class="jxr_linenumber" name="L274" href="#L274">274</a> <em class="jxr_javadoccomment">	 * border between the four nav buttons (First/Prev/Next/Last) - the ribbon group dropped this same inner-border pattern</em>
 <a class="jxr_linenumber" name="L275" href="#L275">275</a> <em class="jxr_javadoccomment">	 * but never reached the paging pill's own nav buttons, which kept a per-button</em>
-<a class="jxr_linenumber" name="L276" href="#L276">276</a> <em class="jxr_javadoccomment">	 * "border-right" segment divider.</em>
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> <em class="jxr_javadoccomment">	 * "border-inline-end" segment divider.</em>
 <a class="jxr_linenumber" name="L277" href="#L277">277</a> <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L278" href="#L278">278</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;The menu-button segment ({@code .juneau-view-pagingpill-menuwrap}) USED to keep its own divider on the</em>
 <a class="jxr_linenumber" name="L279" href="#L279">279</a> <em class="jxr_javadoccomment">	 * theory that a different widget riding the same pill warranted a visible seam - but the reference center range</em>
@@ -299,7 +299,7 @@
 <a class="jxr_linenumber" name="L291" href="#L291">291</a> 		<strong class="jxr_keyword">var</strong> region = body.substring(start, end);
 <a class="jxr_linenumber" name="L292" href="#L292">292</a> 		assertFalse(region.contains(<span class="jxr_string">"border: none"</span>), region);
 <a class="jxr_linenumber" name="L293" href="#L293">293</a> 		assertTrue(region.contains(<span class="jxr_string">"border-top-width"</span>), region);
-<a class="jxr_linenumber" name="L294" href="#L294">294</a> 		assertTrue(region.contains(<span class="jxr_string">"border-right-width: 0"</span>), region);
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 		assertTrue(region.contains(<span class="jxr_string">"border-inline-end-width: 0"</span>), region);
 <a class="jxr_linenumber" name="L295" href="#L295">295</a> 		assertFalse(body.contains(<span class="jxr_string">".juneau-view-pagingpill-btn:last-child"</span>), body);
 <a class="jxr_linenumber" name="L296" href="#L296">296</a> 		<em class="jxr_comment">// The menu-button segment's own former divider is gone too - the whole</em>
 <a class="jxr_linenumber" name="L297" href="#L297">297</a> 		<em class="jxr_comment">// pill is now seamless, matching the borderless center range segment.</em>
@@ -307,8 +307,8 @@
 <a class="jxr_linenumber" name="L299" href="#L299">299</a> 		<strong class="jxr_keyword">var</strong> wrapStart = body.indexOf(<span class="jxr_string">".juneau-view-pagingpill-menuwrap {"</span>);
 <a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> wrapEnd = body.indexOf(<span class="jxr_string">"}"</span>, wrapStart);
 <a class="jxr_linenumber" name="L301" href="#L301">301</a> 		<strong class="jxr_keyword">var</strong> wrapRegion = body.substring(wrapStart, wrapEnd);
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		assertFalse(wrapRegion.contains(<span class="jxr_string">"border-right"</span>), wrapRegion);
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		assertFalse(wrapRegion.contains(<span class="jxr_string">"border-left"</span>), wrapRegion);
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		assertFalse(wrapRegion.contains(<span class="jxr_string">"border-inline-end"</span>), wrapRegion);
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		assertFalse(wrapRegion.contains(<span class="jxr_string">"border-inline-start"</span>), wrapRegion);
 <a class="jxr_linenumber" name="L304" href="#L304">304</a> 	}
 <a class="jxr_linenumber" name="L305" href="#L305">305</a> 
 <a class="jxr_linenumber" name="L306" href="#L306">306</a> 	<em class="jxr_javadoccomment">/** Skip-glyph correction: the doubled chevron pulls its second host left to close the gap. */</em>
@@ -317,7 +317,7 @@
 <a class="jxr_linenumber" name="L309" href="#L309">309</a> 		assertTrue(body.contains(<span class="jxr_string">".juneau-view-paging-double svg + svg {"</span>), body);
 <a class="jxr_linenumber" name="L310" href="#L310">310</a> 		<strong class="jxr_keyword">var</strong> start = body.indexOf(<span class="jxr_string">".juneau-view-paging-double svg + svg {"</span>);
 <a class="jxr_linenumber" name="L311" href="#L311">311</a> 		<strong class="jxr_keyword">var</strong> end = body.indexOf(<span class="jxr_string">"}"</span>, start);
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		assertTrue(body.substring(start, end).contains(<span class="jxr_string">"margin-left: -"</span>), body);
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		assertTrue(body.substring(start, end).contains(<span class="jxr_string">"margin-inline-start: -"</span>), body);
 <a class="jxr_linenumber" name="L313" href="#L313">313</a> 	}
 <a class="jxr_linenumber" name="L314" href="#L314">314</a> 
 <a class="jxr_linenumber" name="L315" href="#L315">315</a> 	<em class="jxr_javadoccomment">/**</em>

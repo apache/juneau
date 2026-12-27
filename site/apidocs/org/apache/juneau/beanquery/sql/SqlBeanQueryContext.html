@@ -88,7 +88,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="ColumnResolver.html" title="interface in org.apache.juneau.beanquery.sql">ColumnResolver</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-93">SqlBeanQueryContext</a>&lt;T&gt;</span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-92">SqlBeanQueryContext</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="../../commons/beanquery/BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext</a>&lt;T&gt;
 implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.beanquery.sql">ColumnResolver</a></span></div>
 <div class="block">The shared JDBC <a href="../../commons/beanquery/BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQueryContext</code></a>: renders validated queries into SQL for a <a href="SqlDialect.html" title="interface in org.apache.juneau.beanquery.sql"><code>SqlDialect</code></a> and runs
@@ -147,10 +147,6 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
       <jc>// ...dialect, table, columns, connection source...</jc>
       .build();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -246,7 +242,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="create(java.lang.Class)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SqlBeanQueryContext.Builder.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-316">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SqlBeanQueryContext.Builder.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-315">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
 <div class="block">Returns a new builder.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -262,7 +258,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="getType()">
 <h3>getType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-352">getType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-351">getType</a></span>()</div>
 <div class="block">Returns the row type passed to <a href="#create(java.lang.Class)"><code>create(Class)</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -273,7 +269,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlBeanQueryContext.Builder.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQueryContext.Builder</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-356">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlBeanQueryContext.Builder.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQueryContext.Builder</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-355">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../../commons/beanquery/BeanQueryContext.html#copy()">BeanQueryContext</a></code></span></div>
 <div class="block">Returns a builder initialized from this context.  Building it leaves this context unchanged.</div>
 <dl class="notes">
@@ -287,7 +283,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlBeanQuerySession.Builder.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQuerySession.Builder</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-361">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlBeanQuerySession.Builder.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQuerySession.Builder</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-360">createSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../../commons/beanquery/BeanQueryContext.html#createSession()">BeanQueryContext</a></code></span></div>
 <div class="block">Returns a builder for a session over this context.</div>
 <dl class="notes">
@@ -301,7 +297,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="getSession()">
 <h3>getSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlBeanQuerySession.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQuerySession</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-372">getSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlBeanQuerySession.html" title="class in org.apache.juneau.beanquery.sql">SqlBeanQuerySession</a>&lt;<a href="SqlBeanQueryContext.html" title="type parameter in SqlBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-371">getSession</a></span>()</div>
 <div class="block">Opens a session on a connection from the configured source, with this context's settings as-is.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -314,7 +310,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="columnSql(java.lang.String)">
 <h3>columnSql</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-376">columnSql</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-375">columnSql</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="ColumnResolver.html#columnSql(java.lang.String)">ColumnResolver</a></code></span></div>
 <div class="block">Returns the dialect-quoted SQL reference for a column (for example <code>"age"</code> for column <code>age</code>).</div>
 <dl class="notes">
@@ -330,7 +326,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="renderRows(org.apache.juneau.commons.beanquery.ResolvedQuery)">
 <h3>renderRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatement.html" title="class in org.apache.juneau.beanquery.sql">SqlStatement</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-391">renderRows</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a>&nbsp;query)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatement.html" title="class in org.apache.juneau.beanquery.sql">SqlStatement</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-390">renderRows</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a>&nbsp;query)</span></div>
 <div class="block">Renders the row-selection statement for a validated query.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -343,7 +339,7 @@ implements <a href="ColumnResolver.html" title="interface in org.apache.juneau.b
 <li>
 <section class="detail" id="renderCount(org.apache.juneau.commons.beanquery.ResolvedQuery,boolean)">
 <h3>renderCount</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatement.html" title="class in org.apache.juneau.beanquery.sql">SqlStatement</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-419">renderCount</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a>&nbsp;query,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatement.html" title="class in org.apache.juneau.beanquery.sql">SqlStatement</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.html#line-418">renderCount</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/ResolvedQuery.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery</a>&nbsp;query,
  boolean&nbsp;applySearch)</span></div>
 <div class="block">Renders a count statement for a validated query.</div>
 <dl class="notes">

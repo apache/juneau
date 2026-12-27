@@ -56,18 +56,39 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.console.views">org.apache.juneau.console.views</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.freemarker">org.apache.juneau.console.freemarker</a></div>
 <div class="col-last even-row-color">
+<div class="block">FreeMarker-only delivery of the admin-console chrome: the reserved-classpath <code>base.ftlh</code> template, the
+ <code>&lt;@tag&gt;</code> macro, and <a href="../../freemarker/ConsoleFreemarkerMixin.html" title="class in org.apache.juneau.console.freemarker"><code>ConsoleFreemarkerMixin</code></a>
+ (registers a reserved-path <code>ClassTemplateLoader</code> on top of the host's own <code>FreemarkerMixin</code>
+ configuration).</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.views">org.apache.juneau.console.views</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
  contract consumed by the first-party client runtime.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.widgets">org.apache.juneau.console.widgets</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.widgets">org.apache.juneau.console.widgets</a></div>
+<div class="col-last even-row-color">
 <div class="block">Reusable widget primitives for the Juneau REST server toolkit.</div>
 </div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.console.freemarker">
+<h2>Uses of <a href="../StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a> in <a href="../../freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></h2>
+<div class="caption"><span>Methods in <a href="../../freemarker/package-summary.html">org.apache.juneau.console.freemarker</a> with parameters of type <a href="../StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../freemarker/StatDef.html" title="class in org.apache.juneau.console.freemarker">StatDef</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">StatDef.</span><code><a href="../../freemarker/StatDef.html#statusTone(org.apache.juneau.console.widgets.StatusTone)" class="member-name-link">statusTone</a><wbr>(<a href="../StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;v)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.console.views">
 <h2>Uses of <a href="../StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a> in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a></h2>

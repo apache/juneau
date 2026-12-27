@@ -49,7 +49,7 @@
 <span class="source-line-no">036</span><span id="line-36"> * result set is {@code columns.get(i - 1)} and a mapper can skip columns the query did not select.</span>
 <span class="source-line-no">037</span><span id="line-37"> *</span>
 <span class="source-line-no">038</span><span id="line-38"> * &lt;p&gt;</span>
-<span class="source-line-no">039</span><span id="line-39"> * Two built-in mappers need no dependency beyond this module:</span>
+<span class="source-line-no">039</span><span id="line-39"> * Three built-in mappers need no dependency beyond this module:</span>
 <span class="source-line-no">040</span><span id="line-40"> * &lt;ul&gt;</span>
 <span class="source-line-no">041</span><span id="line-41"> *    &lt;li&gt;{@link #map()} &amp;mdash; each row as a {@link LinkedHashMap} keyed by column name in view order.</span>
 <span class="source-line-no">042</span><span id="line-42"> *    &lt;li&gt;{@link #bean(Class)} &amp;mdash; each row as a {@code record} (canonical constructor) or as a class with a public</span>
@@ -63,8 +63,8 @@
 <span class="source-line-no">050</span><span id="line-50"> * &lt;p&gt;</span>
 <span class="source-line-no">051</span><span id="line-51"> * When no mapper is set on the {@link SqlBeanQueryContext.Builder}, one is chosen from the row type: a {@code Map}</span>
 <span class="source-line-no">052</span><span id="line-52"> * type gets {@link #map()}, and any other type that {@link #bean(Class)} can plan gets {@link #bean(Class)}.</span>
-<span class="source-line-no">053</span><span id="line-53"> * {@code Object}, {@code Map} types a {@link LinkedHashMap} is not assignable to (such as {@code TreeMap}) and types</span>
-<span class="source-line-no">054</span><span id="line-54"> * that cannot be planned get none, and {@code find}/{@code stream} then throw {@link IllegalStateException}.</span>
+<span class="source-line-no">053</span><span id="line-53"> * {@code Object}, a {@code Map} type that a {@link LinkedHashMap} is not assignable to (such as {@code TreeMap}) and a type</span>
+<span class="source-line-no">054</span><span id="line-54"> * that cannot be planned get no mapper, and {@code find}/{@code stream} then throw {@link IllegalStateException}.</span>
 <span class="source-line-no">055</span><span id="line-55"> *</span>
 <span class="source-line-no">056</span><span id="line-56"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
 <span class="source-line-no">057</span><span id="line-57"> * &lt;p class='bjava'&gt;</span>
@@ -84,99 +84,95 @@
 <span class="source-line-no">071</span><span id="line-71"> * &lt;/p&gt;</span>
 <span class="source-line-no">072</span><span id="line-72"> *</span>
 <span class="source-line-no">073</span><span id="line-73"> * @param &lt;T&gt; The row (bean) type.</span>
-<span class="source-line-no">074</span><span id="line-74"> * @since 10.0.0</span>
-<span class="source-line-no">075</span><span id="line-75"> */</span>
-<span class="source-line-no">076</span><span id="line-76">@FunctionalInterface</span>
-<span class="source-line-no">077</span><span id="line-77">public interface SqlRowMapper&lt;T&gt; {</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   /**</span>
-<span class="source-line-no">080</span><span id="line-80">    * Maps the current result-set row to a bean.</span>
-<span class="source-line-no">081</span><span id="line-81">    *</span>
-<span class="source-line-no">082</span><span id="line-82">    * @param rs The result set, positioned on the row to map.  Must not be advanced.</span>
-<span class="source-line-no">083</span><span id="line-83">    * @param columns The selected column names in {@code SELECT} order.</span>
-<span class="source-line-no">084</span><span id="line-84">    * @return The mapped bean.</span>
-<span class="source-line-no">085</span><span id="line-85">    * @throws SQLException If a column read fails.</span>
-<span class="source-line-no">086</span><span id="line-86">    */</span>
-<span class="source-line-no">087</span><span id="line-87">   T map(ResultSet rs, List&lt;String&gt; columns) throws SQLException;</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">   /**</span>
-<span class="source-line-no">090</span><span id="line-90">    * A built-in row mapper that maps each row to a new {@link LinkedHashMap}, keyed by the logical column name in</span>
-<span class="source-line-no">091</span><span id="line-91">    * {@code SELECT} order, with each value read via {@link ResultSet#getObject(int)} (the driver's natural type;</span>
-<span class="source-line-no">092</span><span id="line-92">    * &lt;jk&gt;null&lt;/jk&gt; for SQL {@code NULL}).</span>
-<span class="source-line-no">093</span><span id="line-93">    *</span>
-<span class="source-line-no">094</span><span id="line-94">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">095</span><span id="line-95">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">096</span><span id="line-96">    *    SqlRowMapper&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt; &lt;jv&gt;mapper&lt;/jv&gt; = SqlRowMapper.&lt;jsm&gt;map&lt;/jsm&gt;();</span>
-<span class="source-line-no">097</span><span id="line-97">    * &lt;/p&gt;</span>
-<span class="source-line-no">098</span><span id="line-98">    *</span>
-<span class="source-line-no">099</span><span id="line-99">    * @return A shared, stateless row mapper.  Always the same instance.</span>
-<span class="source-line-no">100</span><span id="line-100">    * @since 10.0.0</span>
-<span class="source-line-no">101</span><span id="line-101">    */</span>
-<span class="source-line-no">102</span><span id="line-102">   static SqlRowMapper&lt;Map&lt;String,Object&gt;&gt; map() {</span>
-<span class="source-line-no">103</span><span id="line-103">      return SqlRowMappers.MAP;</span>
-<span class="source-line-no">104</span><span id="line-104">   }</span>
-<span class="source-line-no">105</span><span id="line-105"></span>
-<span class="source-line-no">106</span><span id="line-106">   /**</span>
-<span class="source-line-no">107</span><span id="line-107">    * A built-in row mapper that maps each row to a new instance of {@code type}: a {@code record} (via its</span>
-<span class="source-line-no">108</span><span id="line-108">    * canonical constructor) or a concrete class with a public no-arg constructor and public setters</span>
-<span class="source-line-no">109</span><span id="line-109">    * ({@code setX}/{@code withX} returning {@code void} or the bean type, so fluent setters work) or public non-final</span>
-<span class="source-line-no">110</span><span id="line-110">    * fields.</span>
-<span class="source-line-no">111</span><span id="line-111">    *</span>
-<span class="source-line-no">112</span><span id="line-112">    * &lt;p&gt;</span>
-<span class="source-line-no">113</span><span id="line-113">    * Planning happens here, once; mapping never re-inspects {@code type}.  Columns match Juneau bean property names</span>
-<span class="source-line-no">114</span><span id="line-114">    * exactly (setters, public fields and record components, with {@code @BeanIgnore}, {@code @BeanProp} and the</span>
-<span class="source-line-no">115</span><span id="line-115">    * default property namer applied; see {@link QueryModel}).  A column with no</span>
-<span class="source-line-no">116</span><span id="line-116">    * property is ignored; a record component with no column, or a SQL {@code NULL} for a primitive, gets the type's</span>
-<span class="source-line-no">117</span><span id="line-117">    * default.  Values are read with {@code ResultSet.getObject(i, type)}, except {@link Instant} (via</span>
-<span class="source-line-no">118</span><span id="line-118">    * {@link OffsetDateTime}), {@link java.util.Date} (via {@code getTimestamp}) and enums (by constant name).</span>
-<span class="source-line-no">119</span><span id="line-119">    * A failure reading or setting a column throws a {@link BeanQueryExecutionException} naming the column.  The</span>
-<span class="source-line-no">120</span><span id="line-120">    * returned mapper is thread-safe.</span>
-<span class="source-line-no">121</span><span id="line-121">    *</span>
-<span class="source-line-no">122</span><span id="line-122">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">123</span><span id="line-123">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">124</span><span id="line-124">    *    &lt;jk&gt;record&lt;/jk&gt; Task(String name, &lt;jk&gt;int&lt;/jk&gt; age) {}</span>
-<span class="source-line-no">125</span><span id="line-125">    *    SqlRowMapper&amp;lt;Task&amp;gt; &lt;jv&gt;mapper&lt;/jv&gt; = SqlRowMapper.&lt;jsm&gt;bean&lt;/jsm&gt;(Task.&lt;jk&gt;class&lt;/jk&gt;);</span>
-<span class="source-line-no">126</span><span id="line-126">    * &lt;/p&gt;</span>
-<span class="source-line-no">127</span><span id="line-127">    *</span>
-<span class="source-line-no">128</span><span id="line-128">    * @param &lt;T&gt; The bean type.</span>
-<span class="source-line-no">129</span><span id="line-129">    * @param type The bean type.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">130</span><span id="line-130">    * @return A row mapper for {@code type}.</span>
-<span class="source-line-no">131</span><span id="line-131">    * @throws IllegalArgumentException If {@code type} cannot be planned: an interface, abstract class, enum, array or</span>
-<span class="source-line-no">132</span><span id="line-132">    *    primitive type, a class with no public no-arg constructor, or a setter bean with an ambiguous (overloaded) setter.</span>
-<span class="source-line-no">133</span><span id="line-133">    * @since 10.0.0</span>
-<span class="source-line-no">134</span><span id="line-134">    */</span>
-<span class="source-line-no">135</span><span id="line-135">   static &lt;T&gt; SqlRowMapper&lt;T&gt; bean(Class&lt;T&gt; type) {</span>
-<span class="source-line-no">136</span><span id="line-136">      reqnn("type", type);</span>
-<span class="source-line-no">137</span><span id="line-137">      var plan = SqlRowMappers.tryBean(type);</span>
-<span class="source-line-no">138</span><span id="line-138">      if (plan.reason() != null)</span>
-<span class="source-line-no">139</span><span id="line-139">         throw new IllegalArgumentException(format("Cannot map rows to '%s': %s.", type.getSimpleName(), plan.reason()));</span>
-<span class="source-line-no">140</span><span id="line-140">      return plan.mapper();</span>
-<span class="source-line-no">141</span><span id="line-141">   }</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">   /**</span>
-<span class="source-line-no">144</span><span id="line-144">    * Same as {@link #bean(Class)}, but follows the bean rules of existing bean metadata, for example the metadata of</span>
-<span class="source-line-no">145</span><span id="line-145">    * the serializer that renders the rows, so column names match the property names it emits.</span>
-<span class="source-line-no">146</span><span id="line-146">    *</span>
-<span class="source-line-no">147</span><span id="line-147">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">148</span><span id="line-148">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">149</span><span id="line-149">    *    BeanConfigContext &lt;jv&gt;config&lt;/jv&gt; = BeanConfigContext.&lt;jsm&gt;create&lt;/jsm&gt;().propertyNamer(PropertyNamerDLC.&lt;jsf&gt;INSTANCE&lt;/jsf&gt;).build();</span>
-<span class="source-line-no">150</span><span id="line-150">    *    SqlRowMapper&amp;lt;Task&amp;gt; &lt;jv&gt;mapper&lt;/jv&gt; = SqlRowMapper.&lt;jsm&gt;bean&lt;/jsm&gt;(BeanMeta.&lt;jsm&gt;of&lt;/jsm&gt;(Task.&lt;jk&gt;class&lt;/jk&gt;, &lt;jv&gt;config&lt;/jv&gt;));</span>
-<span class="source-line-no">151</span><span id="line-151">    * &lt;/p&gt;</span>
-<span class="source-line-no">152</span><span id="line-152">    *</span>
-<span class="source-line-no">153</span><span id="line-153">    * @param &lt;T&gt; The bean type.</span>
-<span class="source-line-no">154</span><span id="line-154">    * @param beanMeta The bean metadata.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">155</span><span id="line-155">    * @return A row mapper for the bean type.</span>
-<span class="source-line-no">156</span><span id="line-156">    * @throws IllegalArgumentException For the same reasons as {@link #bean(Class)}.</span>
-<span class="source-line-no">157</span><span id="line-157">    * @since 10.0.0</span>
-<span class="source-line-no">158</span><span id="line-158">    */</span>
-<span class="source-line-no">159</span><span id="line-159">   static &lt;T&gt; SqlRowMapper&lt;T&gt; bean(BeanMeta&lt;T&gt; beanMeta) {</span>
-<span class="source-line-no">160</span><span id="line-160">      reqnn("beanMeta", beanMeta);</span>
-<span class="source-line-no">161</span><span id="line-161">      var plan = SqlRowMappers.tryBean(beanMeta);</span>
-<span class="source-line-no">162</span><span id="line-162">      if (plan.reason() != null)</span>
-<span class="source-line-no">163</span><span id="line-163">         throw new IllegalArgumentException(format("Cannot map rows to '%s': %s.", beanMeta.getClassInfo().inner().getSimpleName(), plan.reason()));</span>
-<span class="source-line-no">164</span><span id="line-164">      return plan.mapper();</span>
-<span class="source-line-no">165</span><span id="line-165">   }</span>
-<span class="source-line-no">166</span><span id="line-166">}</span>
+<span class="source-line-no">074</span><span id="line-74"> */</span>
+<span class="source-line-no">075</span><span id="line-75">@FunctionalInterface</span>
+<span class="source-line-no">076</span><span id="line-76">public interface SqlRowMapper&lt;T&gt; {</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   /**</span>
+<span class="source-line-no">079</span><span id="line-79">    * Maps the current result-set row to a bean.</span>
+<span class="source-line-no">080</span><span id="line-80">    *</span>
+<span class="source-line-no">081</span><span id="line-81">    * @param rs The result set, positioned on the row to map.  Must not be advanced.</span>
+<span class="source-line-no">082</span><span id="line-82">    * @param columns The selected column names in {@code SELECT} order.</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return The mapped bean.</span>
+<span class="source-line-no">084</span><span id="line-84">    * @throws SQLException If a column read fails.</span>
+<span class="source-line-no">085</span><span id="line-85">    */</span>
+<span class="source-line-no">086</span><span id="line-86">   T map(ResultSet rs, List&lt;String&gt; columns) throws SQLException;</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">   /**</span>
+<span class="source-line-no">089</span><span id="line-89">    * A built-in row mapper that maps each row to a new {@link LinkedHashMap}, keyed by the logical column name in</span>
+<span class="source-line-no">090</span><span id="line-90">    * {@code SELECT} order, with each value read via {@link ResultSet#getObject(int)} (the driver's natural type;</span>
+<span class="source-line-no">091</span><span id="line-91">    * &lt;jk&gt;null&lt;/jk&gt; for SQL {@code NULL}).</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">094</span><span id="line-94">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">095</span><span id="line-95">    *    SqlRowMapper&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt; &lt;jv&gt;mapper&lt;/jv&gt; = SqlRowMapper.&lt;jsm&gt;map&lt;/jsm&gt;();</span>
+<span class="source-line-no">096</span><span id="line-96">    * &lt;/p&gt;</span>
+<span class="source-line-no">097</span><span id="line-97">    *</span>
+<span class="source-line-no">098</span><span id="line-98">    * @return A shared, stateless row mapper.  Always the same instance.</span>
+<span class="source-line-no">099</span><span id="line-99">    */</span>
+<span class="source-line-no">100</span><span id="line-100">   static SqlRowMapper&lt;Map&lt;String,Object&gt;&gt; map() {</span>
+<span class="source-line-no">101</span><span id="line-101">      return SqlRowMappers.MAP;</span>
+<span class="source-line-no">102</span><span id="line-102">   }</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">   /**</span>
+<span class="source-line-no">105</span><span id="line-105">    * A built-in row mapper that maps each row to a new instance of {@code type}: a {@code record} (via its</span>
+<span class="source-line-no">106</span><span id="line-106">    * canonical constructor) or a concrete class with a public no-arg constructor and public setters</span>
+<span class="source-line-no">107</span><span id="line-107">    * ({@code setX}/{@code withX} returning {@code void} or the bean type, so fluent setters work) or public non-final</span>
+<span class="source-line-no">108</span><span id="line-108">    * fields.</span>
+<span class="source-line-no">109</span><span id="line-109">    *</span>
+<span class="source-line-no">110</span><span id="line-110">    * &lt;p&gt;</span>
+<span class="source-line-no">111</span><span id="line-111">    * Planning happens here, once; mapping never re-inspects {@code type}.  Columns match Juneau bean property names</span>
+<span class="source-line-no">112</span><span id="line-112">    * exactly (setters, public fields and record components, with {@code @BeanIgnore}, {@code @BeanProp} and the</span>
+<span class="source-line-no">113</span><span id="line-113">    * default property namer applied; see {@link QueryModel}).  A column with no</span>
+<span class="source-line-no">114</span><span id="line-114">    * property is ignored; a record component with no column, or a SQL {@code NULL} for a primitive, gets the type's</span>
+<span class="source-line-no">115</span><span id="line-115">    * default.  Values are read with {@code ResultSet.getObject(i, type)}, except {@link Instant} (via</span>
+<span class="source-line-no">116</span><span id="line-116">    * {@link OffsetDateTime}), {@link java.util.Date} (via {@code getTimestamp}) and enums (by constant name).</span>
+<span class="source-line-no">117</span><span id="line-117">    * A failure reading or setting a column throws a {@link BeanQueryExecutionException} naming the column.  The</span>
+<span class="source-line-no">118</span><span id="line-118">    * returned mapper is thread-safe.</span>
+<span class="source-line-no">119</span><span id="line-119">    *</span>
+<span class="source-line-no">120</span><span id="line-120">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">121</span><span id="line-121">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">122</span><span id="line-122">    *    &lt;jk&gt;record&lt;/jk&gt; Task(String name, &lt;jk&gt;int&lt;/jk&gt; age) {}</span>
+<span class="source-line-no">123</span><span id="line-123">    *    SqlRowMapper&amp;lt;Task&amp;gt; &lt;jv&gt;mapper&lt;/jv&gt; = SqlRowMapper.&lt;jsm&gt;bean&lt;/jsm&gt;(Task.&lt;jk&gt;class&lt;/jk&gt;);</span>
+<span class="source-line-no">124</span><span id="line-124">    * &lt;/p&gt;</span>
+<span class="source-line-no">125</span><span id="line-125">    *</span>
+<span class="source-line-no">126</span><span id="line-126">    * @param &lt;T&gt; The bean type.</span>
+<span class="source-line-no">127</span><span id="line-127">    * @param type The bean type.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">128</span><span id="line-128">    * @return A row mapper for {@code type}.</span>
+<span class="source-line-no">129</span><span id="line-129">    * @throws IllegalArgumentException If {@code type} cannot be planned: an interface, abstract class, enum, array or</span>
+<span class="source-line-no">130</span><span id="line-130">    *    primitive type, a class with no public no-arg constructor, or a setter bean with an ambiguous (overloaded) setter.</span>
+<span class="source-line-no">131</span><span id="line-131">    */</span>
+<span class="source-line-no">132</span><span id="line-132">   static &lt;T&gt; SqlRowMapper&lt;T&gt; bean(Class&lt;T&gt; type) {</span>
+<span class="source-line-no">133</span><span id="line-133">      reqnn("type", type);</span>
+<span class="source-line-no">134</span><span id="line-134">      var plan = SqlRowMappers.tryBean(type);</span>
+<span class="source-line-no">135</span><span id="line-135">      if (plan.reason() != null)</span>
+<span class="source-line-no">136</span><span id="line-136">         throw new IllegalArgumentException(format("Cannot map rows to '%s': %s.", type.getSimpleName(), plan.reason()));</span>
+<span class="source-line-no">137</span><span id="line-137">      return plan.mapper();</span>
+<span class="source-line-no">138</span><span id="line-138">   }</span>
+<span class="source-line-no">139</span><span id="line-139"></span>
+<span class="source-line-no">140</span><span id="line-140">   /**</span>
+<span class="source-line-no">141</span><span id="line-141">    * Same as {@link #bean(Class)}, but follows the bean rules of existing bean metadata, for example the metadata of</span>
+<span class="source-line-no">142</span><span id="line-142">    * the serializer that renders the rows, so column names match the property names it emits.</span>
+<span class="source-line-no">143</span><span id="line-143">    *</span>
+<span class="source-line-no">144</span><span id="line-144">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">145</span><span id="line-145">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">146</span><span id="line-146">    *    BeanConfigContext &lt;jv&gt;config&lt;/jv&gt; = BeanConfigContext.&lt;jsm&gt;create&lt;/jsm&gt;().propertyNamer(PropertyNamerDLC.&lt;jsf&gt;INSTANCE&lt;/jsf&gt;).build();</span>
+<span class="source-line-no">147</span><span id="line-147">    *    SqlRowMapper&amp;lt;Task&amp;gt; &lt;jv&gt;mapper&lt;/jv&gt; = SqlRowMapper.&lt;jsm&gt;bean&lt;/jsm&gt;(BeanMeta.&lt;jsm&gt;of&lt;/jsm&gt;(Task.&lt;jk&gt;class&lt;/jk&gt;, &lt;jv&gt;config&lt;/jv&gt;));</span>
+<span class="source-line-no">148</span><span id="line-148">    * &lt;/p&gt;</span>
+<span class="source-line-no">149</span><span id="line-149">    *</span>
+<span class="source-line-no">150</span><span id="line-150">    * @param &lt;T&gt; The bean type.</span>
+<span class="source-line-no">151</span><span id="line-151">    * @param beanMeta The bean metadata.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">152</span><span id="line-152">    * @return A row mapper for the bean type.</span>
+<span class="source-line-no">153</span><span id="line-153">    * @throws IllegalArgumentException For the same reasons as {@link #bean(Class)}.</span>
+<span class="source-line-no">154</span><span id="line-154">    */</span>
+<span class="source-line-no">155</span><span id="line-155">   static &lt;T&gt; SqlRowMapper&lt;T&gt; bean(BeanMeta&lt;T&gt; beanMeta) {</span>
+<span class="source-line-no">156</span><span id="line-156">      reqnn("beanMeta", beanMeta);</span>
+<span class="source-line-no">157</span><span id="line-157">      var plan = SqlRowMappers.tryBean(beanMeta);</span>
+<span class="source-line-no">158</span><span id="line-158">      if (plan.reason() != null)</span>
+<span class="source-line-no">159</span><span id="line-159">         throw new IllegalArgumentException(format("Cannot map rows to '%s': %s.", beanMeta.getClassInfo().inner().getSimpleName(), plan.reason()));</span>
+<span class="source-line-no">160</span><span id="line-160">      return plan.mapper();</span>
+<span class="source-line-no">161</span><span id="line-161">   }</span>
+<span class="source-line-no">162</span><span id="line-162">}</span>
 
 
 

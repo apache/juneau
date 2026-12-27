@@ -190,13 +190,13 @@
 <a class="jxr_linenumber" name="L182" href="#L182">182</a> 	<em class="jxr_comment">// d) Cancel issues a fail-closed CSRF POST; the SERVER-authoritative terminal outcome arrives over SSE</em>
 <a class="jxr_linenumber" name="L183" href="#L183">183</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
 <a class="jxr_linenumber" name="L184" href="#L184">184</a> 
-<a class="jxr_linenumber" name="L185" href="#L185">185</a> 	@Test <strong class="jxr_keyword">void</strong> d01_cancelIssuesFailClosedCsrfPost() {
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 	@Test <strong class="jxr_keyword">void</strong> d01_cancelIssuesFailClosedRequestTokenPost() {
 <a class="jxr_linenumber" name="L186" href="#L186">186</a> 		<strong class="jxr_keyword">var</strong> cancel = sub(<span class="jxr_string">"cancel"</span>);
 <a class="jxr_linenumber" name="L187" href="#L187">187</a> 		assertEquals(Boolean.TRUE, cancel.get(<span class="jxr_string">"cancelBtnVisible"</span>), () -&gt; <span class="jxr_string">"cancel button not visible: "</span> + report);
 <a class="jxr_linenumber" name="L188" href="#L188">188</a> 		assertEquals(Boolean.TRUE, cancel.get(<span class="jxr_string">"postIssued"</span>), () -&gt; <span class="jxr_string">"cancel did not issue a POST: "</span> + report);
 <a class="jxr_linenumber" name="L189" href="#L189">189</a> 		assertEquals(<span class="jxr_string">"/juneau-jobs/cap/cancel"</span>, cancel.get(<span class="jxr_string">"url"</span>), () -&gt; <span class="jxr_string">"cancel POST hit the wrong URL: "</span> + report);
 <a class="jxr_linenumber" name="L190" href="#L190">190</a> 		assertEquals(<span class="jxr_string">"POST"</span>, cancel.get(<span class="jxr_string">"method"</span>), () -&gt; <span class="jxr_string">"cancel must be a non-safe POST: "</span> + report);
-<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		assertEquals(<span class="jxr_string">"tok-xyz"</span>, cancel.get(<span class="jxr_string">"csrfHeader"</span>), () -&gt; <span class="jxr_string">"cancel POST did not carry the CSRF token: "</span> + report);
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		assertEquals(<span class="jxr_string">"tok-xyz"</span>, cancel.get(<span class="jxr_string">"requestTokenHeader"</span>), () -&gt; <span class="jxr_string">"cancel POST did not carry the CSRF token: "</span> + report);
 <a class="jxr_linenumber" name="L192" href="#L192">192</a> 	}
 <a class="jxr_linenumber" name="L193" href="#L193">193</a> 
 <a class="jxr_linenumber" name="L194" href="#L194">194</a> 	@Test <strong class="jxr_keyword">void</strong> d02_cancelledOutcomeArrivesOverStream() {

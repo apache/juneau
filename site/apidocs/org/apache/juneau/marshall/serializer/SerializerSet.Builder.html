@@ -302,7 +302,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="overridingBeanStore(org.apache.juneau.commons.inject.BeanStore)">
 <h3>overridingBeanStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-169">overridingBeanStore</a></span><wbr><span class="parameters">(<a href="../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-168">overridingBeanStore</a></span><wbr><span class="parameters">(<a href="../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
 <div class="block">Installs the supplied <a href="../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>BeanStore</code></a> as the <code>overridingParent</code> of this builder's bean store.
 
  <p>
@@ -316,15 +316,13 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <dd><code>store</code> - The override layer.  Can be <jk>null</jk> (no-op).</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="add(java.lang.Class...)">
 <h3>add</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-203">add</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-202">add</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;values)</span></div>
 <div class="block">Adds the specified serializers to this group.
 
  <p>
@@ -356,7 +354,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="add(org.apache.juneau.marshall.serializer.Serializer...)">
 <h3>add</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-226">add</a></span><wbr><span class="parameters">(<a href="Serializer.html" title="class in org.apache.juneau.marshall.serializer">Serializer</a>...&nbsp;s)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-225">add</a></span><wbr><span class="parameters">(<a href="Serializer.html" title="class in org.apache.juneau.marshall.serializer">Serializer</a>...&nbsp;s)</span></div>
 <div class="block">Registers the specified serializers with this group.
 
  <p>
@@ -373,7 +371,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="apply(org.apache.juneau.marshall.AnnotationWorkList)">
 <h3>apply</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-237">apply</a></span><wbr><span class="parameters">(<a href="../AnnotationWorkList.html" title="class in org.apache.juneau.marshall">AnnotationWorkList</a>&nbsp;work)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-236">apply</a></span><wbr><span class="parameters">(<a href="../AnnotationWorkList.html" title="class in org.apache.juneau.marshall">AnnotationWorkList</a>&nbsp;work)</span></div>
 <div class="block">Applies the specified annotations to all applicable serializer builders in this group.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -386,7 +384,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="marshallingContext(org.apache.juneau.marshall.MarshallingContext.Builder)">
 <h3>marshallingContext</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-248">marshallingContext</a></span><wbr><span class="parameters">(<a href="../MarshallingContext.Builder.html" title="class in org.apache.juneau.marshall">MarshallingContext.Builder</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-247">marshallingContext</a></span><wbr><span class="parameters">(<a href="../MarshallingContext.Builder.html" title="class in org.apache.juneau.marshall">MarshallingContext.Builder</a>&nbsp;value)</span></div>
 <div class="block">Associates an existing bean context builder with all serializer builders in this group.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -400,7 +398,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="marshallingContext(java.util.function.Consumer)">
 <h3>marshallingContext</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-260">marshallingContext</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../MarshallingContext.Builder.html" title="class in org.apache.juneau.marshall">MarshallingContext.Builder</a>&gt;&nbsp;operation)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-259">marshallingContext</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../MarshallingContext.Builder.html" title="class in org.apache.juneau.marshall">MarshallingContext.Builder</a>&gt;&nbsp;operation)</span></div>
 <div class="block">Applies an operation to the bean context builder.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -413,7 +411,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="canApply(org.apache.juneau.marshall.AnnotationWorkList)">
 <h3>canApply</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-272">canApply</a></span><wbr><span class="parameters">(<a href="../AnnotationWorkList.html" title="class in org.apache.juneau.marshall">AnnotationWorkList</a>&nbsp;work)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-271">canApply</a></span><wbr><span class="parameters">(<a href="../AnnotationWorkList.html" title="class in org.apache.juneau.marshall">AnnotationWorkList</a>&nbsp;work)</span></div>
 <div class="block">Returns <jk>true</jk> if at least one of the specified annotations can be applied to at least one serializer builder in this group.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -426,7 +424,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="clear()">
 <h3>clear</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-284">clear</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-283">clear</a></span>()</div>
 <div class="block">Clears out any existing serializers in this group.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -437,7 +435,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-294">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-293">copy</a></span>()</div>
 <div class="block">Makes a copy of this builder.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -449,7 +447,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <section class="detail" id="forEach(java.lang.Class,java.util.function.Consumer)">
 <h3>forEach</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="Serializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">Serializer.Builder</a>&lt;?&gt;&gt;</span>
-<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-306">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
+<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-305">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;T&gt;&nbsp;action)</span></div>
 <div class="block">Performs an action on all serializer builders of the specified type in this group.</div>
 <dl class="notes">
@@ -466,7 +464,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="forEach(java.util.function.Consumer)">
 <h3>forEach</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-317">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="Serializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">Serializer.Builder</a>&lt;?&gt;&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-316">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="Serializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">Serializer.Builder</a>&lt;?&gt;&gt;&nbsp;action)</span></div>
 <div class="block">Performs an action on all serializer builders in this group.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -479,7 +477,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="forEachOSS(java.util.function.Consumer)">
 <h3>forEachOSS</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-328">forEachOSS</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="OutputStreamSerializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer.Builder</a>&lt;?&gt;&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-327">forEachOSS</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="OutputStreamSerializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer.Builder</a>&lt;?&gt;&gt;&nbsp;action)</span></div>
 <div class="block">Performs an action on all output stream serializer builders in this group.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -492,7 +490,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="forEachWS(java.util.function.Consumer)">
 <h3>forEachWS</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-338">forEachWS</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="WriterSerializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">WriterSerializer.Builder</a>&lt;?&gt;&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-337">forEachWS</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="WriterSerializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">WriterSerializer.Builder</a>&lt;?&gt;&gt;&nbsp;action)</span></div>
 <div class="block">Performs an action on all writer serializer builders in this group.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -505,7 +503,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="impl(java.lang.Object)">
 <h3>impl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-349">impl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-348">impl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Overrides the bean returned by the <a href="#build()"><code>build()</code></a> method with a pre-built instance.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -519,7 +517,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="inner()">
 <h3>inner</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-366">inner</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-365">inner</a></span>()</div>
 <div class="block">Returns direct access to the <a href="Serializer.html" title="class in org.apache.juneau.marshall.serializer"><code>Serializer</code></a> and <a href="Serializer.Builder.html" title="class in org.apache.juneau.marshall.serializer"><code>Serializer.Builder</code></a>objects in this builder.
 
  <p>
@@ -537,7 +535,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="set(java.lang.Class...)">
 <h3>set</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-394">set</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-393">set</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;values)</span></div>
 <div class="block">Sets the specified serializers for this group.
 
  <p>
@@ -569,7 +567,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-409">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-408">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>
@@ -579,7 +577,7 @@ implements <a href="../../commons/inject/BeanStoreOverridable.html" title="inter
 <li>
 <section class="detail" id="build()">
 <h3>build</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-462">build</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SerializerSet.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/serializer/SerializerSet.Builder.html#line-461">build</a></span>()</div>
 <div class="block">Builds the serializer set.</div>
 <dl class="notes">
 <dt>Returns:</dt>

@@ -232,14 +232,24 @@ loadScripts(document, 'script');</script>
 <div class="block">[GET /juneau-console/chrome.css] &mdash; serve the admin-console chrome stylesheet.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getConsoleJs()" class="member-name-link">getConsoleJs</a>()</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getConnectionJs()" class="member-name-link">getConnectionJs</a>()</code></div>
 <div class="col-last odd-row-color">
-<div class="block">[GET /juneau-console/juneau-console.js] &mdash; serve the console shell.</div>
+<div class="block">[GET /juneau-console/juneau-connection.js] &mdash; serve the connection-status runtime.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getDashboardJs()" class="member-name-link">getDashboardJs</a>()</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getConsoleJs()" class="member-name-link">getConsoleJs</a>()</code></div>
 <div class="col-last even-row-color">
+<div class="block">[GET /juneau-console/juneau-console.js] &mdash; serve the console shell.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getDashboardJs()" class="member-name-link">getDashboardJs</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">[GET /juneau-console/juneau-dashboard.js] &mdash; serve the dashboard chrome runtime.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getDashboardLayoutJs()" class="member-name-link">getDashboardLayoutJs</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">[GET /juneau-console/juneau-dashboard-layout.js] &mdash; serve the dashboard layout editing runtime.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getJobLogJs()" class="member-name-link">getJobLogJs</a>()</code></div>
@@ -250,6 +260,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getPageSchema()" class="member-name-link">getPageSchema</a>()</code></div>
 <div class="col-last even-row-color">
 <div class="block">[GET /juneau-console/juneau-page.schema.json] &mdash; serve the page-contract schema.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getStatJs()" class="member-name-link">getStatJs</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">[GET /juneau-console/juneau-stat.js] &mdash; serve the stat card runtime.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getStringsJs()" class="member-name-link">getStringsJs</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">[GET /juneau-console/juneau-strings.js] &mdash; serve the client string runtime.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">ConsoleChromeMixin.</span><code><a href="../../../console/ConsoleChromeMixin.html#getSwitcherJs()" class="member-name-link">getSwitcherJs</a>()</code></div>
@@ -306,24 +326,36 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getBusScript()" class="member-name-link">getBusScript</a>()</code></div>
+<div class="col-first even-row-color"><code>default void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AsyncJobsMixin.</span><code><a href="../../../console/views/AsyncJobsMixin.html#downloadJob(java.lang.String,org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">downloadJob</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jobId,
+ <a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</code></div>
 <div class="col-last even-row-color">
-<div class="block">[GET /juneau-bus.js] &mdash; serve the in-page message bus.</div>
+<div class="block">[GET /juneau-jobs/{jobId}/download] &mdash; download the file a finished export job wrote.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getCalendarScript()" class="member-name-link">getCalendarScript</a>()</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getBusScript()" class="member-name-link">getBusScript</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">[GET /juneau-bus.js] &mdash; serve the in-page message bus.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getCalendarScript()" class="member-name-link">getCalendarScript</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">Compose <a href="../../../console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.</div>
+</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getCalendarStylesheet()" class="member-name-link">getCalendarStylesheet</a>()</code></div>
 <div class="col-last odd-row-color">
 <div class="block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">Compose <a href="../../../console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.</div>
 </div>
 </div>
 <div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getCalendarStylesheet()" class="member-name-link">getCalendarStylesheet</a>()</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getColayoutScript()" class="member-name-link">getColayoutScript</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Compose <a href="../../../console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.</div>
-</div>
+<div class="block">[GET /juneau-colayout.js] &mdash; serve the table column-layout logic.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getConfigScript()" class="member-name-link">getConfigScript</a>()</code></div>
@@ -346,49 +378,69 @@ loadScripts(document, 'script');</script>
 <div class="block">[GET /juneau-data.js] &mdash; serve the DataRegistry runtime.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getHelpersScript()" class="member-name-link">getHelpersScript</a>()</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getGridScript()" class="member-name-link">getGridScript</a>()</code></div>
 <div class="col-last odd-row-color">
+<div class="block">[GET /juneau-grid.js] &mdash; serve the table keyboard-grid logic.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getHelpersScript()" class="member-name-link">getHelpersScript</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">[GET /juneau-helpers.js] &mdash; serve the opt-in region-populate paint library.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getIconsScript()" class="member-name-link">getIconsScript</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getIconsScript()" class="member-name-link">getIconsScript</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">[GET /juneau-icons.js] &mdash; serve the icon registry.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getModelInlineScript()" class="member-name-link">getModelInlineScript</a>()</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getModelInlineScript()" class="member-name-link">getModelInlineScript</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">[GET /juneau-model-inline.js] &mdash; serve the opt-in inline-handler compiler.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getModelScript()" class="member-name-link">getModelScript</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getModelScript()" class="member-name-link">getModelScript</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">[GET /juneau-model.js] &mdash; serve the client object model.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getPageStateScript()" class="member-name-link">getPageStateScript</a>()</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getPageStateScript()" class="member-name-link">getPageStateScript</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">[GET /juneau-pagestate.js] &mdash; serve the general page-state store.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRegionsScript()" class="member-name-link">getRegionsScript</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRegionsScript()" class="member-name-link">getRegionsScript</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">[GET /juneau-regions.js] &mdash; serve the opt-in region-populate runtime.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRendersScript()" class="member-name-link">getRendersScript</a>()</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRendersScript()" class="member-name-link">getRendersScript</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">[GET /juneau-renders.js] &mdash; serve the renderer registry.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRibbonScript()" class="member-name-link">getRibbonScript</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRibbonScript()" class="member-name-link">getRibbonScript</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">[GET /juneau-ribbon.js] &mdash; serve the ribbon/toolbar runtime.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getRowCacheScript()" class="member-name-link">getRowCacheScript</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">[GET /juneau-rowcache.js] &mdash; serve the cached-table row store and query engine.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getSearchScript()" class="member-name-link">getSearchScript</a>()</code></div>
 <div class="col-last odd-row-color">
 <div class="block">[GET /juneau-search.js] &mdash; serve the column-search engine.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getSvgScript()" class="member-name-link">getSvgScript</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">[GET /juneau-svg.js] &mdash; serve the SVG drawing kit.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getSvgStylesheet()" class="member-name-link">getSvgStylesheet</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">[GET /juneau-svg.css] &mdash; serve the SVG drawing kit stylesheet.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">ViewsMixin.</span><code><a href="../../../console/views/ViewsMixin.html#getSymbol(java.lang.String)" class="member-name-link">getSymbol</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;file)</code></div>
@@ -934,7 +986,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code><a href="../../../console/widgets/ModalDef.html" title="class in org.apache.juneau.console.widgets">ModalDef</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#cancelForm(long)" class="member-name-link">cancelForm</a><wbr>(long&nbsp;id)</code></div>
 <div class="col-last even-row-color">
-<div class="block">The cancel dialog form: a reason and whether to notify the customer.</div>
+<div class="block">The cancel dialog form: a reason.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../../console/widgets/ModalDef.html" title="class in org.apache.juneau.console.widgets">ModalDef</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#newForm()" class="member-name-link">newForm</a>()</code></div>

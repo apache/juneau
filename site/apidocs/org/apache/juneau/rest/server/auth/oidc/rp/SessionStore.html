@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="InMemorySessionStore.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">InMemorySessionStore</a></code>, <code><a href="SignedCookieSessionStore.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">SignedCookieSessionStore</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-54">SessionStore</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-52">SessionStore</a></span></div>
 <div class="block">SPI for persisting <a href="OidcSession.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp"><code>OidcSession</code></a> instances and resolving them back from a session-cookie value.
 
  <p>
@@ -109,10 +109,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="SignedCookieSessionStore.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp"><code>SignedCookieSessionStore</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/OidcRelyingParty">OIDC Relying Party Login (juneau-rest-server-auth-oidc-rp)</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -175,7 +171,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="createSessionCookieValue(org.apache.juneau.rest.server.auth.oidc.rp.OidcSession)">
 <h3>createSessionCookieValue</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-66">createSessionCookieValue</a></span><wbr><span class="parameters">(<a href="OidcSession.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">OidcSession</a>&nbsp;session)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-64">createSessionCookieValue</a></span><wbr><span class="parameters">(<a href="OidcSession.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">OidcSession</a>&nbsp;session)</span></div>
 <div class="block">Persists the supplied session and returns the opaque value to set as the session cookie.
 
  <p>
@@ -192,7 +188,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="lookup(java.lang.String)">
 <h3>lookup</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="OidcSession.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">OidcSession</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-76">lookup</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieValue)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="OidcSession.html" title="class in org.apache.juneau.rest.server.auth.oidc.rp">OidcSession</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-74">lookup</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieValue)</span></div>
 <div class="block">Resolves a session from a cookie value.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -207,7 +203,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="invalidate(java.lang.String)">
 <h3>invalidate</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-83">invalidate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieValue)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-81">invalidate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieValue)</span></div>
 <div class="block">Invalidates the session identified by the supplied cookie value.  No-op if absent.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -218,7 +214,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="supportsServerSideRevocation()">
 <h3>supportsServerSideRevocation</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-96">supportsServerSideRevocation</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-94">supportsServerSideRevocation</a></span>()</div>
 <div class="block">Returns whether this store can revoke sessions server-side (a prerequisite for back-channel
  logout).
 
@@ -235,7 +231,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="invalidateBySubject(java.lang.String)">
 <h3>invalidateBySubject</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-111">invalidateBySubject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-109">invalidateBySubject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subject)</span></div>
 <div class="block">Invalidates every session belonging to the supplied subject (<code>sub</code>).
 
  <p>
@@ -254,7 +250,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="invalidateBySessionId(java.lang.String)">
 <h3>invalidateBySessionId</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-126">invalidateBySessionId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sid)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/SessionStore.html#line-124">invalidateBySessionId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sid)</span></div>
 <div class="block">Invalidates the session(s) bound to the supplied IdP session id (<code>sid</code>).
 
  <p>

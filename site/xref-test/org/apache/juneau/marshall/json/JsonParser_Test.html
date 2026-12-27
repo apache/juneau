@@ -298,7 +298,27 @@
 <a class="jxr_linenumber" name="L290" href="#L290">290</a> 		assertTrue(x.getV().isEmpty());
 <a class="jxr_linenumber" name="L291" href="#L291">291</a> 		assertInstanceOf(LinkedHashMap.<strong class="jxr_keyword">class</strong>, x.getV());
 <a class="jxr_linenumber" name="L292" href="#L292">292</a> 	}
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> }
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Z01_Bean {
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">int</strong> x;
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 	}
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 	@Test <strong class="jxr_keyword">void</strong> z01_typePropertyValue_isConsumedAsAWhole() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		<strong class="jxr_keyword">var</strong> b = p.read(<span class="jxr_string">"{\&quot;_type\&quot;:\&quot;a,b}c\&quot;,\&quot;x\&quot;:1}"</span>, Z01_Bean.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		assertEquals(1, b.x);
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 	}
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 	@Test <strong class="jxr_keyword">void</strong> z02_missingColonAfterBeanAttribute_rejected() {
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 		assertThrows(ParseException.<strong class="jxr_keyword">class</strong>, () -&gt; p.read(<span class="jxr_string">"{\&quot;x\&quot; junk 1}"</span>, Z01_Bean.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 		assertEquals(1, assertDoesNotThrow(() -&gt; p.read(<span class="jxr_string">"{\&quot;x\&quot; \n : 1}"</span>, Z01_Bean.<strong class="jxr_keyword">class</strong>)).x);
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 	}
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 	@Test <strong class="jxr_keyword">void</strong> z03_unicodeEscape_requiresFourHexDigits() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 		assertEquals(<span class="jxr_string">"A"</span>, p.read(<span class="jxr_string">"\&quot;&#92;&#92;u0041\&quot;"</span>, String.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		assertThrows(ParseException.<strong class="jxr_keyword">class</strong>, () -&gt; p.read(<span class="jxr_string">"\&quot;&#92;&#92;u+041\&quot;"</span>, String.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 		assertThrows(ParseException.<strong class="jxr_keyword">class</strong>, () -&gt; p.read(<span class="jxr_string">"\&quot;&#92;&#92;u-041\&quot;"</span>, String.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 	}
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

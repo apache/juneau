@@ -259,7 +259,25 @@
 <a class="jxr_linenumber" name="L251" href="#L251">251</a> 		assertJson(<span class="jxr_string">"0"</span>, r.get(<span class="jxr_string">"closes"</span>));
 <a class="jxr_linenumber" name="L252" href="#L252">252</a> 		assertJson(<span class="jxr_string">"[\&quot;E-JS-52\&quot;]"</span>, r.get(<span class="jxr_string">"codes"</span>));
 <a class="jxr_linenumber" name="L253" href="#L253">253</a> 	}
-<a class="jxr_linenumber" name="L254" href="#L254">254</a> }
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 	@Test <strong class="jxr_keyword">void</strong> b08_retryBridgeRetriesOnlyUsableBridgesAndIsRateLimited() {
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 		<strong class="jxr_keyword">var</strong> r = section(<span class="jxr_string">"retryBridge"</span>);
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 		assertEquals(false, r.get(<span class="jxr_string">"unknown"</span>));
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 		assertEquals(false, r.get(<span class="jxr_string">"connecting"</span>));
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		assertEquals(false, r.get(<span class="jxr_string">"open"</span>));
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		assertJson(<span class="jxr_string">"{\&quot;state\&quot;:\&quot;reconnecting\&quot;,\&quot;attempt\&quot;:1}"</span>, r.get(<span class="jxr_string">"reconnectingBefore"</span>));
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"reconnecting"</span>));
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		assertJson(<span class="jxr_string">"{\&quot;state\&quot;:\&quot;connecting\&quot;,\&quot;attempt\&quot;:0,\&quot;error\&quot;:true,\&quot;connects\&quot;:2}"</span>, r.get(<span class="jxr_string">"afterRetry"</span>));
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 		assertEquals(false, r.get(<span class="jxr_string">"rateLimited"</span>));
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"afterTwoSeconds"</span>));
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 		assertEquals(<span class="jxr_string">"failed"</span>, r.get(<span class="jxr_string">"failedState"</span>));
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"failed"</span>));
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		assertEquals(<span class="jxr_string">"connecting"</span>, r.get(<span class="jxr_string">"failedAfter"</span>));
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		assertEquals(false, r.get(<span class="jxr_string">"detached"</span>));
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 		assertEquals(false, r.get(<span class="jxr_string">"badSource"</span>));
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"noDoubleConnect"</span>));
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	}
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

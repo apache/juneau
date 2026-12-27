@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-38">TopicDecl</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-36">TopicDecl</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A custom topic declaration, for a card's <code>publishes</code> or the page's top-level <code>topics</code>.
 
@@ -91,10 +91,6 @@ loadScripts(document, 'script');</script>
    PageSpec.<jsm>create</jsm>().topic(TopicDecl.<jsm>of</jsm>(<js>"app.region-picked"</js>).retain(<jk>true</jk>)
      .publisher(TopicDecl.Publisher.<jsf>SCRIPT</jsf>));
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -164,7 +160,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-65">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-63">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>topic</code> - A custom topic or <code>ns.name:*</code>; or <code>job:*</code>, which is only valid page-level with <a href="TopicDecl.Publisher.html#SERVER"><code>TopicDecl.Publisher.SERVER</code></a>.</dd>
@@ -178,7 +174,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="retain(boolean)">
 <h3>retain</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-81">retain</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-79">retain</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - Whether the bus keeps the last value for late subscribers. Required. @return This object.</dd>
@@ -188,7 +184,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="publisher(org.apache.juneau.console.TopicDecl.Publisher)">
 <h3>publisher</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-87">publisher</a></span><wbr><span class="parameters">(<a href="TopicDecl.Publisher.html" title="enum class in org.apache.juneau.console">TopicDecl.Publisher</a>&nbsp;p)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-85">publisher</a></span><wbr><span class="parameters">(<a href="TopicDecl.Publisher.html" title="enum class in org.apache.juneau.console">TopicDecl.Publisher</a>&nbsp;p)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>p</code> - Who publishes the topic. Page-level only. @return This object.</dd>
@@ -198,7 +194,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="topic()">
 <h3>topic</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-93">topic</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-91">topic</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The topic.</dd>
@@ -208,7 +204,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toMap()">
 <h3>toMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-98">toMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-96">toMap</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The page-level <code>$defs/topicDecl</code> entry.</dd>
@@ -218,7 +214,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toPublicationMap()">
 <h3>toPublicationMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-114">toPublicationMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/TopicDecl.html#line-112">toPublicationMap</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The card-level <code>$defs/publication</code> entry, for <code>CardSpec.publishes</code>.</dd>

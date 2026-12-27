@@ -56,26 +56,77 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.microservice.management">org.apache.juneau.microservice.management</a></div>
 <div class="col-last even-row-color">
+<div class="block">Actuator-style management-surface endpoints (microservice-module flavors).</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Petstore console Developer pages: custom cards, themes, rendering flavors and the secure API demo.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
+<div class="col-last even-row-color">
+<div class="block">REST Server API</div>
 </div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.auth">org.apache.juneau.rest.server.auth</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Authentication (AuthN) guards, servlet-layer filters, SPIs, and request-time helpers for
  <code>juneau-rest-server</code>.</div>
 </div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server.convention">org.apache.juneau.rest.server.convention</a></div>
+<div class="col-last even-row-color">
+<div class="block">Convention-endpoints mixin pack — composable <code>@Rest(mixins=...)</code> resources that ship the
+ "internet conventions" surface (favicon, robots, sitemap, version, well-known) every public-facing
+ service eventually grows.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.docs">org.apache.juneau.rest.server.docs</a></div>
+<div class="col-last odd-row-color">
+<div class="block">API-docs mixin pack — composable <code>@Rest(mixins=...)</code> resources that publish Swagger v2
+ and OpenAPI 3.1 spec endpoints with Swagger-UI and Redoc HTML mounts.</div>
+</div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server.guard">org.apache.juneau.rest.server.guard</a></div>
 <div class="col-last even-row-color">
 <div class="block">REST Guards</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.server.config.rest">org.apache.juneau.server.config.rest</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.management">org.apache.juneau.rest.server.management</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Actuator-style management-surface endpoints (server-module flavors).</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server.metrics.micrometer">org.apache.juneau.rest.server.metrics.micrometer</a></div>
+<div class="col-last even-row-color">
+<div class="block">Micrometer bridge for the <code>juneau-rest-server</code>
+ <a href="../metrics/MetricsRecorder.html" title="interface in org.apache.juneau.rest.server.metrics"><code>MetricsRecorder</code></a> SPI.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.ops">org.apache.juneau.rest.server.ops</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Ops / introspection mixin pack — composable <code>@Rest(mixins=...)</code> resources that ship the
+ operational surface (request echo, JVM admin, route index) every long-running Juneau service
+ eventually grows.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.server.config.rest">org.apache.juneau.server.config.rest</a></div>
+<div class="col-last even-row-color">
 <div class="block">Server Configuration REST</div>
 </div>
 </div>
 <section class="package-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.microservice.management">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../../../microservice/management/package-summary.html">org.apache.juneau.microservice.management</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.microservice.management">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ReadOnlyManagementEndpoint.html#org.apache.juneau.microservice.management">ReadOnlyManagementEndpoint</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Marks a <a href="ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a> whose operations only read information.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.petstore.console.dev">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../../../petstore/console/dev/package-summary.html">org.apache.juneau.petstore.console.dev</a></span></div>
@@ -85,6 +136,19 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><a href="class-use/RestGuardList.html#org.apache.juneau.petstore.console.dev">RestGuardList</a></div>
 <div class="col-last even-row-color">
 <div class="block">A list of <a href="RestGuard.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuard</code></a> objects.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.rest.server">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../package-summary.html">org.apache.juneau.rest.server</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementLevel.html#org.apache.juneau.rest.server">ManagementLevel</a></div>
+<div class="col-last even-row-color">
+<div class="block">The access level applied to the management endpoints of a REST resource.</div>
 </div>
 </div>
 </section>
@@ -103,11 +167,49 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="org.apache.juneau.rest.server.convention">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../convention/package-summary.html">org.apache.juneau.rest.server.convention</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.rest.server.convention">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ReadOnlyManagementEndpoint.html#org.apache.juneau.rest.server.convention">ReadOnlyManagementEndpoint</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Marks a <a href="ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a> whose operations only read information.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.rest.server.docs">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../docs/package-summary.html">org.apache.juneau.rest.server.docs</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.rest.server.docs">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.rest.server.guard">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="package-summary.html">org.apache.juneau.rest.server.guard</a></span></div>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.rest.server.guard">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ManagementLevel.html#org.apache.juneau.rest.server.guard">ManagementLevel</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The access level applied to the management endpoints of a REST resource.</div>
+</div>
 <div class="col-first even-row-color"><a href="class-use/RateLimitGuard.html#org.apache.juneau.rest.server.guard">RateLimitGuard</a></div>
 <div class="col-last even-row-color">
 <div class="block">Token-bucket <a href="RestGuard.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuard</code></a> that throttles requests on a configurable per-request key.</div>
@@ -144,6 +246,53 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><a href="class-use/RestGuardList.Builder.html#org.apache.juneau.rest.server.guard">RestGuardList.Builder</a></div>
 <div class="col-last even-row-color">
 <div class="block">Builder class.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.rest.server.management">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../management/package-summary.html">org.apache.juneau.rest.server.management</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.rest.server.management">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.rest.server.metrics.micrometer">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../metrics/micrometer/package-summary.html">org.apache.juneau.rest.server.metrics.micrometer</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.rest.server.metrics.micrometer">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ReadOnlyManagementEndpoint.html#org.apache.juneau.rest.server.metrics.micrometer">ReadOnlyManagementEndpoint</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Marks a <a href="ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a> whose operations only read information.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.rest.server.ops">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.rest.server.guard</a> used by <a href="../ops/package-summary.html">org.apache.juneau.rest.server.ops</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ManagementEndpoint.html#org.apache.juneau.rest.server.ops">ManagementEndpoint</a></div>
+<div class="col-last even-row-color">
+<div class="block">Marker for classes whose REST operations are management operations.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ReadOnlyManagementEndpoint.html#org.apache.juneau.rest.server.ops">ReadOnlyManagementEndpoint</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Marks a <a href="ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a> whose operations only read information.</div>
 </div>
 </div>
 </section>

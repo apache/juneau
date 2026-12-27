@@ -72,7 +72,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Documented.html" title="class or interface in java.lang.annotation" class="external-link">@Documented</a>
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Retention.html" title="class or interface in java.lang.annotation" class="external-link">@Retention</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME" title="class or interface in java.lang.annotation" class="external-link">RUNTIME</a>)
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Target.html" title="class or interface in java.lang.annotation" class="external-link">@Target</a>({<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/ElementType.html#FIELD" title="class or interface in java.lang.annotation" class="external-link">FIELD</a>,<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/ElementType.html#METHOD" title="class or interface in java.lang.annotation" class="external-link">METHOD</a>})
-</span><span class="modifiers">public @interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-82">TestBean</a></span></div>
+</span><span class="modifiers">public @interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-80">TestBean</a></span></div>
 <div class="block">Marks a field or method on a JUnit 5 test class as a test-time bean override.
 
  <p>
@@ -127,10 +127,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit"><code>TestBeanStore</code></a> - The overlay builder the extension populates.
    <li class='je'><a href="Scope.html" title="enum class in org.apache.juneau.bct.junit"><code>Scope</code></a> - Per-method vs per-class lifecycle selector.
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -178,7 +174,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="name()">
 <h3>name</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-102">name</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-99">name</a></span></div>
 <div class="block">Qualifier name for the override.
 
  <p>
@@ -192,8 +188,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The qualifier name.  Empty string means "unnamed".</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 <dl class="notes">
 <dt>Default:</dt>
@@ -204,7 +198,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="type()">
 <h3>type</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-120">type</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-116">type</a></span></div>
 <div class="block">Explicit override target type.
 
  <p>
@@ -219,8 +213,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The override target type.  <code>Object.class</code> means "use the member's declared type".</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 <dl class="notes">
 <dt>Default:</dt>
@@ -231,7 +223,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="scope()">
 <h3>scope</h3>
-<div class="member-signature"><span class="return-type"><a href="Scope.html" title="enum class in org.apache.juneau.bct.junit">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-136">scope</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="Scope.html" title="enum class in org.apache.juneau.bct.junit">Scope</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-131">scope</a></span></div>
 <div class="block">Lifecycle scope of the override.
 
  <p>
@@ -244,8 +236,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The lifecycle scope.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 <dl class="notes">
 <dt>Default:</dt>
@@ -256,7 +246,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mode()">
 <h3>mode</h3>
-<div class="member-signature"><span class="return-type"><a href="Mode.html" title="enum class in org.apache.juneau.bct.junit">Mode</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-155">mode</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="Mode.html" title="enum class in org.apache.juneau.bct.junit">Mode</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBean.html#line-149">mode</a></span></div>
 <div class="block">Wiring mode for the override.
 
  <p>
@@ -272,8 +262,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The wiring mode.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 <dl class="notes">
 <dt>Default:</dt>

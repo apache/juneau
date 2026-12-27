@@ -297,389 +297,395 @@
 <a class="jxr_linenumber" name="L289" href="#L289">289</a> 		assertTrue(ini.contains(<span class="jxr_string">"'"</span> + value + <span class="jxr_string">"'"</span>), ini);
 <a class="jxr_linenumber" name="L290" href="#L290">290</a> 	}
 <a class="jxr_linenumber" name="L291" href="#L291">291</a> 
-<a class="jxr_linenumber" name="L292" href="#L292">292</a> 	<strong class="jxr_keyword">static</strong> Stream&lt;Arguments&gt; i01_needsQuotingProvider() {
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		<strong class="jxr_keyword">return</strong> Stream.of(
-<a class="jxr_linenumber" name="L294" href="#L294">294</a> 			Arguments.of(<span class="jxr_string">"  padded  "</span>),    <em class="jxr_comment">// i01: leading/trailing whitespace</em>
-<a class="jxr_linenumber" name="L295" href="#L295">295</a> 			Arguments.of(<span class="jxr_string">"a=b"</span>),           <em class="jxr_comment">// i02: structural characters</em>
-<a class="jxr_linenumber" name="L296" href="#L296">296</a> 			Arguments.of(<span class="jxr_string">"a[b]"</span>),          <em class="jxr_comment">// i03: bracket characters</em>
-<a class="jxr_linenumber" name="L297" href="#L297">297</a> 			<em class="jxr_comment">// i03b: "]" without a preceding "[" -- the "[" check short-circuits false, so this is the only way to</em>
-<a class="jxr_linenumber" name="L298" href="#L298">298</a> 			<em class="jxr_comment">// exercise the "]" contains() check's true branch on its own.</em>
-<a class="jxr_linenumber" name="L299" href="#L299">299</a> 			Arguments.of(<span class="jxr_string">"a]b"</span>),
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> 			Arguments.of(<span class="jxr_string">"a#b"</span>),           <em class="jxr_comment">// i04: hash character</em>
-<a class="jxr_linenumber" name="L301" href="#L301">301</a> 			Arguments.of(<span class="jxr_string">""</span>),              <em class="jxr_comment">// i05: empty string</em>
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> 			Arguments.of(<span class="jxr_string">"line1\nline2"</span>),  <em class="jxr_comment">// i07: embedded newline</em>
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> 			Arguments.of(<span class="jxr_string">"12345"</span>)          <em class="jxr_comment">// l11: purely numeric (hits the matchNumberPrefix branch directly)</em>
-<a class="jxr_linenumber" name="L304" href="#L304">304</a> 		);
-<a class="jxr_linenumber" name="L305" href="#L305">305</a> 	}
-<a class="jxr_linenumber" name="L306" href="#L306">306</a> 
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> 	@Test <strong class="jxr_keyword">void</strong> i06_needsQuoting_literalNullTrueFalseStrings() {
-<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		Map&lt;String,Object&gt; m = map(<span class="jxr_string">"a"</span>, <span class="jxr_string">"null"</span>, <span class="jxr_string">"b"</span>, <span class="jxr_string">"true"</span>, <span class="jxr_string">"c"</span>, <span class="jxr_string">"FALSE"</span>);
-<a class="jxr_linenumber" name="L309" href="#L309">309</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(m);
-<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		assertTrue(ini.contains(<span class="jxr_string">"'null'"</span>), ini);
-<a class="jxr_linenumber" name="L311" href="#L311">311</a> 		assertTrue(ini.contains(<span class="jxr_string">"'true'"</span>), ini);
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		assertTrue(ini.contains(<span class="jxr_string">"'FALSE'"</span>), ini);
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 	}
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 
-<a class="jxr_linenumber" name="L315" href="#L315">315</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> 	<em class="jxr_comment">// j0x - isSimpleMap: non-CharSequence key, and a bean/map/collection-typed value, both force the "mixed" (not a</em>
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> 	<em class="jxr_comment">// [section]) inline-fallback path.</em>
-<a class="jxr_linenumber" name="L318" href="#L318">318</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L319" href="#L319">319</a> 
-<a class="jxr_linenumber" name="L320" href="#L320">320</a> 	@Test <strong class="jxr_keyword">void</strong> j01_nonCharSequenceKey_forcesInlineFallback() {
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;Object,Object&gt;();
-<a class="jxr_linenumber" name="L322" href="#L322">322</a> 		m.put(1, <span class="jxr_string">"one"</span>);
-<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"nums"</span>, m);
-<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		assertFalse(ini.contains(<span class="jxr_string">"[nums]"</span>), ini);
-<a class="jxr_linenumber" name="L327" href="#L327">327</a> 		assertTrue(ini.contains(<span class="jxr_string">"nums"</span>), ini);
-<a class="jxr_linenumber" name="L328" href="#L328">328</a> 	}
-<a class="jxr_linenumber" name="L329" href="#L329">329</a> 
-<a class="jxr_linenumber" name="L330" href="#L330">330</a> 	@Test <strong class="jxr_keyword">void</strong> j02_beanValuedMapEntry_forcesInlineFallback() {
-<a class="jxr_linenumber" name="L331" href="#L331">331</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L332" href="#L332">332</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"bean"</span>, <strong class="jxr_keyword">new</strong> C01_Inner());
-<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L334" href="#L334">334</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"wrap"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L335" href="#L335">335</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L336" href="#L336">336</a> 		assertFalse(ini.contains(<span class="jxr_string">"[wrap]"</span>), ini);
-<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		assertTrue(ini.contains(<span class="jxr_string">"wrap"</span>), ini);
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 	}
-<a class="jxr_linenumber" name="L339" href="#L339">339</a> 
-<a class="jxr_linenumber" name="L340" href="#L340">340</a> 	@Test <strong class="jxr_keyword">void</strong> j03_collectionValuedMapEntry_forcesInlineFallback() {
-<a class="jxr_linenumber" name="L341" href="#L341">341</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"list"</span>, List.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>));
-<a class="jxr_linenumber" name="L343" href="#L343">343</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"wrap"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L345" href="#L345">345</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L346" href="#L346">346</a> 		assertFalse(ini.contains(<span class="jxr_string">"[wrap]"</span>), ini);
-<a class="jxr_linenumber" name="L347" href="#L347">347</a> 		assertTrue(ini.contains(<span class="jxr_string">"wrap"</span>), ini);
-<a class="jxr_linenumber" name="L348" href="#L348">348</a> 	}
-<a class="jxr_linenumber" name="L349" href="#L349">349</a> 
-<a class="jxr_linenumber" name="L350" href="#L350">350</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> J04_Bean {
-<a class="jxr_linenumber" name="L351" href="#L351">351</a> 		<strong class="jxr_keyword">public</strong> Map&lt;Integer,String&gt; byId;
-<a class="jxr_linenumber" name="L352" href="#L352">352</a> 	}
-<a class="jxr_linenumber" name="L353" href="#L353">353</a> 
-<a class="jxr_linenumber" name="L354" href="#L354">354</a> 	@Test <strong class="jxr_keyword">void</strong> j04_typedNonCharSequenceKeyType_forcesInlineFallback() {
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> J04_Bean();
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;Integer,String&gt;();
-<a class="jxr_linenumber" name="L357" href="#L357">357</a> 		m.put(1, <span class="jxr_string">"one"</span>);
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> 		b.byId = m;
-<a class="jxr_linenumber" name="L359" href="#L359">359</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(b);
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		assertFalse(ini.contains(<span class="jxr_string">"[byId]"</span>), ini);
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		assertTrue(ini.contains(<span class="jxr_string">"byId"</span>), ini);
-<a class="jxr_linenumber" name="L362" href="#L362">362</a> 	}
-<a class="jxr_linenumber" name="L363" href="#L363">363</a> 
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> 	<em class="jxr_comment">// k0x - writeMapAtRoot: root-level bean value (own [section]) and simple nested-map value, both with</em>
-<a class="jxr_linenumber" name="L366" href="#L366">366</a> 	<em class="jxr_comment">// useWhitespace() to exercise the pre-section blank-line branches.</em>
-<a class="jxr_linenumber" name="L367" href="#L367">367</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> 
-<a class="jxr_linenumber" name="L369" href="#L369">369</a> 	@Test <strong class="jxr_keyword">void</strong> k01_rootMapWithBeanValue_whitespace() {
-<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">new</strong> C01_Inner());
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
-<a class="jxr_linenumber" name="L373" href="#L373">373</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
-<a class="jxr_linenumber" name="L375" href="#L375">375</a> 	}
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> 
-<a class="jxr_linenumber" name="L377" href="#L377">377</a> 	@Test <strong class="jxr_keyword">void</strong> k02_rootMapWithSimpleNestedMap_whitespace() {
-<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
-<a class="jxr_linenumber" name="L380" href="#L380">380</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L382" href="#L382">382</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
-<a class="jxr_linenumber" name="L383" href="#L383">383</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
-<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		assertTrue(ini.contains(<span class="jxr_string">"host"</span>), ini);
-<a class="jxr_linenumber" name="L386" href="#L386">386</a> 	}
-<a class="jxr_linenumber" name="L387" href="#L387">387</a> 
-<a class="jxr_linenumber" name="L388" href="#L388">388</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L389" href="#L389">389</a> 	<em class="jxr_comment">// l0x - writeBean's "sections" pass: a non-null, non-bean/map/collection-or-array section-typed property value</em>
-<a class="jxr_linenumber" name="L390" href="#L390">390</a> 	<em class="jxr_comment">// (e.g. a streamable Reader/InputStream) used to fall through every isBean()/isMap()/isCollection()-or-isArray()</em>
-<a class="jxr_linenumber" name="L391" href="#L391">391</a> 	<em class="jxr_comment">// arm with no else, silently dropping it -- FIXED by adding a fallback else arm that writes it as an inline</em>
-<a class="jxr_linenumber" name="L392" href="#L392">392</a> 	<em class="jxr_comment">// key-value, same as the (unreachable) collection/array arm already did.</em>
-<a class="jxr_linenumber" name="L393" href="#L393">393</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L394" href="#L394">394</a> 
-<a class="jxr_linenumber" name="L395" href="#L395">395</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L01_Bean {
-<a class="jxr_linenumber" name="L396" href="#L396">396</a> 		<strong class="jxr_keyword">public</strong> String name;
-<a class="jxr_linenumber" name="L397" href="#L397">397</a> 		<strong class="jxr_keyword">public</strong> java.util.stream.Stream&lt;String&gt; notes;
-<a class="jxr_linenumber" name="L398" href="#L398">398</a> 	}
-<a class="jxr_linenumber" name="L399" href="#L399">399</a> 
-<a class="jxr_linenumber" name="L400" href="#L400">400</a> 	@Test <strong class="jxr_keyword">void</strong> l01_streamableSectionProperty_writtenAsInlineKeyValue() {
-<a class="jxr_linenumber" name="L401" href="#L401">401</a> 		<em class="jxr_comment">// A Stream property is neither bean, map, nor collection/array, so it's classified into "sections"</em>
-<a class="jxr_linenumber" name="L402" href="#L402">402</a> 		<em class="jxr_comment">// (not "simple", since isSimpleOrJson5Inline() returns false for isStreamable() types) but now hits the</em>
-<a class="jxr_linenumber" name="L403" href="#L403">403</a> 		<em class="jxr_comment">// new fallback else arm in the sections pass, which writes it out as an inline JSON5-encoded key-value</em>
-<a class="jxr_linenumber" name="L404" href="#L404">404</a> 		<em class="jxr_comment">// rather than silently dropping it.</em>
-<a class="jxr_linenumber" name="L405" href="#L405">405</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L01_Bean();
-<a class="jxr_linenumber" name="L406" href="#L406">406</a> 		b.name = <span class="jxr_string">"x"</span>;
-<a class="jxr_linenumber" name="L407" href="#L407">407</a> 		b.notes = java.util.stream.Stream.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>);
-<a class="jxr_linenumber" name="L408" href="#L408">408</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(b);
-<a class="jxr_linenumber" name="L409" href="#L409">409</a> 		assertTrue(ini.contains(<span class="jxr_string">"name"</span>), ini);
-<a class="jxr_linenumber" name="L410" href="#L410">410</a> 		assertTrue(ini.contains(<span class="jxr_string">"notes"</span>), ini);
-<a class="jxr_linenumber" name="L411" href="#L411">411</a> 		assertTrue(ini.contains(<span class="jxr_string">"'a'"</span>) &amp;&amp; ini.contains(<span class="jxr_string">"'b'"</span>), ini);
-<a class="jxr_linenumber" name="L412" href="#L412">412</a> 	}
-<a class="jxr_linenumber" name="L413" href="#L413">413</a> 
-<a class="jxr_linenumber" name="L414" href="#L414">414</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L415" href="#L415">415</a> 	<em class="jxr_comment">// l1x - writeBean's mixed-map "else" arm with a comment annotation AND useComments() both true.</em>
-<a class="jxr_linenumber" name="L416" href="#L416">416</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L417" href="#L417">417</a> 
-<a class="jxr_linenumber" name="L418" href="#L418">418</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L02_Outer {
-<a class="jxr_linenumber" name="L419" href="#L419">419</a> 		@Ini(comment=<span class="jxr_string">"Mixed settings."</span>)
-<a class="jxr_linenumber" name="L420" href="#L420">420</a> 		<strong class="jxr_keyword">public</strong> Map&lt;String,Object&gt; settings;
-<a class="jxr_linenumber" name="L421" href="#L421">421</a> 	}
-<a class="jxr_linenumber" name="L422" href="#L422">422</a> 
-<a class="jxr_linenumber" name="L423" href="#L423">423</a> 	@Test <strong class="jxr_keyword">void</strong> l02_mixedMapSectionProperty_commentAndUseCommentsBothTrue() {
-<a class="jxr_linenumber" name="L424" href="#L424">424</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
-<a class="jxr_linenumber" name="L426" href="#L426">426</a> 		<strong class="jxr_keyword">var</strong> mixed = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L427" href="#L427">427</a> 		mixed.put(<span class="jxr_string">"nested"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L428" href="#L428">428</a> 		<strong class="jxr_keyword">var</strong> o = <strong class="jxr_keyword">new</strong> L02_Outer();
-<a class="jxr_linenumber" name="L429" href="#L429">429</a> 		o.settings = mixed;
-<a class="jxr_linenumber" name="L430" href="#L430">430</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useComments().build();
-<a class="jxr_linenumber" name="L431" href="#L431">431</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(o);
-<a class="jxr_linenumber" name="L432" href="#L432">432</a> 		assertTrue(ini.contains(<span class="jxr_string">"# Mixed settings."</span>), ini);
-<a class="jxr_linenumber" name="L433" href="#L433">433</a> 	}
-<a class="jxr_linenumber" name="L434" href="#L434">434</a> 
-<a class="jxr_linenumber" name="L435" href="#L435">435</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L436" href="#L436">436</a> 	<em class="jxr_comment">// l2x - writeBean's null-section-property-with-keepNullProperties useComments/comment combinations not covered</em>
-<a class="jxr_linenumber" name="L437" href="#L437">437</a> 	<em class="jxr_comment">// by e02 (which has both useComments() and a comment set).</em>
-<a class="jxr_linenumber" name="L438" href="#L438">438</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L439" href="#L439">439</a> 
-<a class="jxr_linenumber" name="L440" href="#L440">440</a> 	@Test <strong class="jxr_keyword">void</strong> l03_nullSectionProperty_keptWithoutUseComments() {
-<a class="jxr_linenumber" name="L441" href="#L441">441</a> 		<strong class="jxr_keyword">var</strong> o = <strong class="jxr_keyword">new</strong> E01_Outer();
-<a class="jxr_linenumber" name="L442" href="#L442">442</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().build();
-<a class="jxr_linenumber" name="L443" href="#L443">443</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(o);
-<a class="jxr_linenumber" name="L444" href="#L444">444</a> 		assertTrue(ini.contains(<span class="jxr_string">"db"</span>), ini);
-<a class="jxr_linenumber" name="L445" href="#L445">445</a> 		assertFalse(ini.contains(<span class="jxr_string">"#"</span>), ini);
-<a class="jxr_linenumber" name="L446" href="#L446">446</a> 	}
-<a class="jxr_linenumber" name="L447" href="#L447">447</a> 
-<a class="jxr_linenumber" name="L448" href="#L448">448</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L04_Outer {
-<a class="jxr_linenumber" name="L449" href="#L449">449</a> 		<strong class="jxr_keyword">public</strong> E01_Inner db;
-<a class="jxr_linenumber" name="L450" href="#L450">450</a> 	}
-<a class="jxr_linenumber" name="L451" href="#L451">451</a> 
-<a class="jxr_linenumber" name="L452" href="#L452">452</a> 	@Test <strong class="jxr_keyword">void</strong> l04_nullSectionProperty_useCommentsButNoCommentAnnotation() {
-<a class="jxr_linenumber" name="L453" href="#L453">453</a> 		<strong class="jxr_keyword">var</strong> o = <strong class="jxr_keyword">new</strong> L04_Outer();
-<a class="jxr_linenumber" name="L454" href="#L454">454</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().useComments().build();
-<a class="jxr_linenumber" name="L455" href="#L455">455</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(o);
-<a class="jxr_linenumber" name="L456" href="#L456">456</a> 		assertTrue(ini.contains(<span class="jxr_string">"db"</span>), ini);
-<a class="jxr_linenumber" name="L457" href="#L457">457</a> 		assertFalse(ini.contains(<span class="jxr_string">"#"</span>), ini);
-<a class="jxr_linenumber" name="L458" href="#L458">458</a> 	}
-<a class="jxr_linenumber" name="L459" href="#L459">459</a> 
-<a class="jxr_linenumber" name="L460" href="#L460">460</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L461" href="#L461">461</a> 	<em class="jxr_comment">// l3x - writeMapAtRoot: null-valued root map entries, dropped by default and kept with keepNullProperties().</em>
-<a class="jxr_linenumber" name="L462" href="#L462">462</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L463" href="#L463">463</a> 
-<a class="jxr_linenumber" name="L464" href="#L464">464</a> 	@Test <strong class="jxr_keyword">void</strong> l05_rootMapNullValue_droppedByDefault() {
-<a class="jxr_linenumber" name="L465" href="#L465">465</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L466" href="#L466">466</a> 		m.put(<span class="jxr_string">"a"</span>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L467" href="#L467">467</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(m);
-<a class="jxr_linenumber" name="L468" href="#L468">468</a> 		assertFalse(ini.contains(<span class="jxr_string">"a"</span>), ini);
-<a class="jxr_linenumber" name="L469" href="#L469">469</a> 	}
-<a class="jxr_linenumber" name="L470" href="#L470">470</a> 
-<a class="jxr_linenumber" name="L471" href="#L471">471</a> 	@Test <strong class="jxr_keyword">void</strong> l06_rootMapNullValue_keptWithKeepNullProperties() {
-<a class="jxr_linenumber" name="L472" href="#L472">472</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L473" href="#L473">473</a> 		m.put(<span class="jxr_string">"a"</span>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L474" href="#L474">474</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().build();
-<a class="jxr_linenumber" name="L475" href="#L475">475</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
-<a class="jxr_linenumber" name="L476" href="#L476">476</a> 		assertTrue(ini.contains(<span class="jxr_string">"a"</span>), ini);
-<a class="jxr_linenumber" name="L477" href="#L477">477</a> 	}
-<a class="jxr_linenumber" name="L478" href="#L478">478</a> 
-<a class="jxr_linenumber" name="L479" href="#L479">479</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L480" href="#L480">480</a> 	<em class="jxr_comment">// l4x - writeMapAtRoot: root-level bean value WITHOUT useWhitespace() (no blank line branch).</em>
-<a class="jxr_linenumber" name="L481" href="#L481">481</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L482" href="#L482">482</a> 
-<a class="jxr_linenumber" name="L483" href="#L483">483</a> 	@Test <strong class="jxr_keyword">void</strong> l07_rootMapWithBeanValue_noWhitespace() {
-<a class="jxr_linenumber" name="L484" href="#L484">484</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L485" href="#L485">485</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">new</strong> C01_Inner());
-<a class="jxr_linenumber" name="L486" href="#L486">486</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L487" href="#L487">487</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
-<a class="jxr_linenumber" name="L488" href="#L488">488</a> 	}
-<a class="jxr_linenumber" name="L489" href="#L489">489</a> 
-<a class="jxr_linenumber" name="L490" href="#L490">490</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L491" href="#L491">491</a> 	<em class="jxr_comment">// l5x - writeMapSection: null-valued nested-section-map entries, dropped by default and kept with</em>
-<a class="jxr_linenumber" name="L492" href="#L492">492</a> 	<em class="jxr_comment">// keepNullProperties().</em>
-<a class="jxr_linenumber" name="L493" href="#L493">493</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L494" href="#L494">494</a> 
-<a class="jxr_linenumber" name="L495" href="#L495">495</a> 	@Test <strong class="jxr_keyword">void</strong> l08_nestedSectionMapNullValue_droppedByDefault() {
-<a class="jxr_linenumber" name="L496" href="#L496">496</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L497" href="#L497">497</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
-<a class="jxr_linenumber" name="L498" href="#L498">498</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"port"</span>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L499" href="#L499">499</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L500" href="#L500">500</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L501" href="#L501">501</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L502" href="#L502">502</a> 		assertTrue(ini.contains(<span class="jxr_string">"host"</span>), ini);
-<a class="jxr_linenumber" name="L503" href="#L503">503</a> 		assertFalse(ini.contains(<span class="jxr_string">"port"</span>), ini);
-<a class="jxr_linenumber" name="L504" href="#L504">504</a> 	}
-<a class="jxr_linenumber" name="L505" href="#L505">505</a> 
-<a class="jxr_linenumber" name="L506" href="#L506">506</a> 	@Test <strong class="jxr_keyword">void</strong> l09_nestedSectionMapNullValue_keptWithKeepNullProperties() {
-<a class="jxr_linenumber" name="L507" href="#L507">507</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L508" href="#L508">508</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
-<a class="jxr_linenumber" name="L509" href="#L509">509</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"port"</span>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L510" href="#L510">510</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L511" href="#L511">511</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L512" href="#L512">512</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().build();
-<a class="jxr_linenumber" name="L513" href="#L513">513</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L514" href="#L514">514</a> 		assertTrue(ini.contains(<span class="jxr_string">"port"</span>), ini);
-<a class="jxr_linenumber" name="L515" href="#L515">515</a> 	}
-<a class="jxr_linenumber" name="L516" href="#L516">516</a> 
-<a class="jxr_linenumber" name="L517" href="#L517">517</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L518" href="#L518">518</a> 	<em class="jxr_comment">// l6x - writeKeyValue: registered ObjectSwap whose swap-class-meta resolves to Object -&gt; re-resolved via</em>
-<a class="jxr_linenumber" name="L519" href="#L519">519</a> 	<em class="jxr_comment">// getClassMetaForObject(value).</em>
-<a class="jxr_linenumber" name="L520" href="#L520">520</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L521" href="#L521">521</a> 
-<a class="jxr_linenumber" name="L522" href="#L522">522</a> 	<em class="jxr_comment">// UUID is not bean-shaped (isBean() == false, handled via toString() fallback by default), so a swap</em>
-<a class="jxr_linenumber" name="L523" href="#L523">523</a> 	<em class="jxr_comment">// registered against it is actually consulted by writeKeyValue -- unlike a swap on a bean-shaped class,</em>
-<a class="jxr_linenumber" name="L524" href="#L524">524</a> 	<em class="jxr_comment">// where isBean() intercepts before the swap is ever considered (see writeMapAtRoot/writeBean's isBean()</em>
-<a class="jxr_linenumber" name="L525" href="#L525">525</a> 	<em class="jxr_comment">// checks, which run ahead of any swap logic).</em>
-<a class="jxr_linenumber" name="L526" href="#L526">526</a> 
-<a class="jxr_linenumber" name="L527" href="#L527">527</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L10_Swap <strong class="jxr_keyword">extends</strong> org.apache.juneau.marshall.swap.spi.ObjectSwap&lt;UUID,Object&gt; {
-<a class="jxr_linenumber" name="L528" href="#L528">528</a> 		@Override
-<a class="jxr_linenumber" name="L529" href="#L529">529</a> 		<strong class="jxr_keyword">public</strong> Object swap(MarshallingSession session, UUID o) {
-<a class="jxr_linenumber" name="L530" href="#L530">530</a> 			<strong class="jxr_keyword">return</strong> o == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : o.toString();
-<a class="jxr_linenumber" name="L531" href="#L531">531</a> 		}
-<a class="jxr_linenumber" name="L532" href="#L532">532</a> 	}
-<a class="jxr_linenumber" name="L533" href="#L533">533</a> 
-<a class="jxr_linenumber" name="L534" href="#L534">534</a> 	@Test <strong class="jxr_keyword">void</strong> l10_swapToObjectClassMeta_reResolvedFromRuntimeValue() {
-<a class="jxr_linenumber" name="L535" href="#L535">535</a> 		<em class="jxr_comment">// Swap-class-meta is Object -&gt; isObject() true -&gt; re-resolved from the runtime (String) value.</em>
-<a class="jxr_linenumber" name="L536" href="#L536">536</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L537" href="#L537">537</a> 		m.put(<span class="jxr_string">"k"</span>, UUID.fromString(<span class="jxr_string">"00000000-0000-0000-0000-000000000001"</span>));
-<a class="jxr_linenumber" name="L538" href="#L538">538</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().swaps(L10_Swap.<strong class="jxr_keyword">class</strong>).build();
-<a class="jxr_linenumber" name="L539" href="#L539">539</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
-<a class="jxr_linenumber" name="L540" href="#L540">540</a> 		assertTrue(ini.contains(<span class="jxr_string">"00000000-0000-0000-0000-000000000001"</span>), ini);
-<a class="jxr_linenumber" name="L541" href="#L541">541</a> 	}
-<a class="jxr_linenumber" name="L542" href="#L542">542</a> 
-<a class="jxr_linenumber" name="L543" href="#L543">543</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L10b_Swap <strong class="jxr_keyword">extends</strong> org.apache.juneau.marshall.swap.spi.ObjectSwap&lt;UUID,String&gt; {
-<a class="jxr_linenumber" name="L544" href="#L544">544</a> 		@Override
-<a class="jxr_linenumber" name="L545" href="#L545">545</a> 		<strong class="jxr_keyword">public</strong> String swap(MarshallingSession session, UUID o) {
-<a class="jxr_linenumber" name="L546" href="#L546">546</a> 			<strong class="jxr_keyword">return</strong> o == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : o.toString();
-<a class="jxr_linenumber" name="L547" href="#L547">547</a> 		}
-<a class="jxr_linenumber" name="L548" href="#L548">548</a> 	}
-<a class="jxr_linenumber" name="L549" href="#L549">549</a> 
-<a class="jxr_linenumber" name="L550" href="#L550">550</a> 	@Test <strong class="jxr_keyword">void</strong> l10b_swapToConcreteNonObjectType_noReResolve() {
-<a class="jxr_linenumber" name="L551" href="#L551">551</a> 		<em class="jxr_comment">// Swap-class-meta is String (concrete), not Object -&gt; isObject() false, skipping the re-resolve branch.</em>
-<a class="jxr_linenumber" name="L552" href="#L552">552</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L553" href="#L553">553</a> 		m.put(<span class="jxr_string">"k"</span>, UUID.fromString(<span class="jxr_string">"00000000-0000-0000-0000-000000000002"</span>));
-<a class="jxr_linenumber" name="L554" href="#L554">554</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().swaps(L10b_Swap.<strong class="jxr_keyword">class</strong>).build();
-<a class="jxr_linenumber" name="L555" href="#L555">555</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
-<a class="jxr_linenumber" name="L556" href="#L556">556</a> 		assertTrue(ini.contains(<span class="jxr_string">"00000000-0000-0000-0000-000000000002"</span>), ini);
-<a class="jxr_linenumber" name="L557" href="#L557">557</a> 	}
-<a class="jxr_linenumber" name="L558" href="#L558">558</a> 
-<a class="jxr_linenumber" name="L559" href="#L559">559</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L10c_Swap <strong class="jxr_keyword">extends</strong> org.apache.juneau.marshall.swap.spi.ObjectSwap&lt;UUID,String&gt; {
-<a class="jxr_linenumber" name="L560" href="#L560">560</a> 		@Override
-<a class="jxr_linenumber" name="L561" href="#L561">561</a> 		<strong class="jxr_keyword">public</strong> String swap(MarshallingSession session, UUID o) {
-<a class="jxr_linenumber" name="L562" href="#L562">562</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
-<a class="jxr_linenumber" name="L563" href="#L563">563</a> 		}
-<a class="jxr_linenumber" name="L564" href="#L564">564</a> 	}
-<a class="jxr_linenumber" name="L565" href="#L565">565</a> 
-<a class="jxr_linenumber" name="L566" href="#L566">566</a> 	@Test <strong class="jxr_keyword">void</strong> l10c_swapReturningNull_droppedWithoutKeepNullProperties() {
-<a class="jxr_linenumber" name="L567" href="#L567">567</a> 		<em class="jxr_comment">// Swap converts a non-null input to null; downstream `value == null &amp;&amp; !isKeepNullProperties()`</em>
-<a class="jxr_linenumber" name="L568" href="#L568">568</a> 		<em class="jxr_comment">// short-circuits the property entirely (default settings, no keepNullProperties()).</em>
-<a class="jxr_linenumber" name="L569" href="#L569">569</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L570" href="#L570">570</a> 		m.put(<span class="jxr_string">"k"</span>, UUID.fromString(<span class="jxr_string">"00000000-0000-0000-0000-000000000003"</span>));
-<a class="jxr_linenumber" name="L571" href="#L571">571</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().swaps(L10c_Swap.<strong class="jxr_keyword">class</strong>).build();
-<a class="jxr_linenumber" name="L572" href="#L572">572</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
-<a class="jxr_linenumber" name="L573" href="#L573">573</a> 		assertFalse(ini.contains(<span class="jxr_string">"k"</span>), ini);
-<a class="jxr_linenumber" name="L574" href="#L574">574</a> 	}
-<a class="jxr_linenumber" name="L575" href="#L575">575</a> 
-<a class="jxr_linenumber" name="L576" href="#L576">576</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L577" href="#L577">577</a> 	<em class="jxr_comment">// l8x - isSimpleMap: a null value within an otherwise-simple map is tolerated (still "simple").</em>
-<a class="jxr_linenumber" name="L578" href="#L578">578</a> 	<em class="jxr_comment">// Note: a literal null *key* is NOT exercised here -- isSimpleMap() itself tolerates it (line 352's</em>
-<a class="jxr_linenumber" name="L579" href="#L579">579</a> 	<em class="jxr_comment">// `k != null &amp;&amp; ...` guard), but writeKeyValue()/IniWriter.keyValue() downstream do not handle a null key</em>
-<a class="jxr_linenumber" name="L580" href="#L580">580</a> 	<em class="jxr_comment">// (NoCloseWriter.write() rejects a null string), so map.put(null, ...) at this level throws. Flagging as a</em>
-<a class="jxr_linenumber" name="L581" href="#L581">581</a> 	<em class="jxr_comment">// separate latent bug rather than fixing it here.</em>
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 	@Test <strong class="jxr_keyword">void</strong> i01b_embeddedNewlineEscapedInDoubleQuotes() {
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 		m.put(<span class="jxr_string">"k"</span>, <span class="jxr_string">"line1\nline2"</span>);
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(m);
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 		assertTrue(ini.contains(<span class="jxr_string">"\&quot;line1&#92;&#92;nline2\&quot;"</span>), ini);
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 	}
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 	<strong class="jxr_keyword">static</strong> Stream&lt;Arguments&gt; i01_needsQuotingProvider() {
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">return</strong> Stream.of(
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 			Arguments.of(<span class="jxr_string">"  padded  "</span>),    <em class="jxr_comment">// i01: leading/trailing whitespace</em>
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 			Arguments.of(<span class="jxr_string">"a=b"</span>),           <em class="jxr_comment">// i02: structural characters</em>
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 			Arguments.of(<span class="jxr_string">"a[b]"</span>),          <em class="jxr_comment">// i03: bracket characters</em>
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 			<em class="jxr_comment">// i03b: "]" without a preceding "[" -- the "[" check short-circuits false, so this is the only way to</em>
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 			<em class="jxr_comment">// exercise the "]" contains() check's true branch on its own.</em>
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 			Arguments.of(<span class="jxr_string">"a]b"</span>),
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 			Arguments.of(<span class="jxr_string">"a#b"</span>),           <em class="jxr_comment">// i04: hash character</em>
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 			Arguments.of(<span class="jxr_string">""</span>),              <em class="jxr_comment">// i05: empty string</em>
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 			Arguments.of(<span class="jxr_string">"12345"</span>)          <em class="jxr_comment">// l11: purely numeric (hits the matchNumberPrefix branch directly)</em>
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		);
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 	}
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 	@Test <strong class="jxr_keyword">void</strong> i06_needsQuoting_literalNullTrueFalseStrings() {
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		Map&lt;String,Object&gt; m = map(<span class="jxr_string">"a"</span>, <span class="jxr_string">"null"</span>, <span class="jxr_string">"b"</span>, <span class="jxr_string">"true"</span>, <span class="jxr_string">"c"</span>, <span class="jxr_string">"FALSE"</span>);
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(m);
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		assertTrue(ini.contains(<span class="jxr_string">"'null'"</span>), ini);
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		assertTrue(ini.contains(<span class="jxr_string">"'true'"</span>), ini);
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> 		assertTrue(ini.contains(<span class="jxr_string">"'FALSE'"</span>), ini);
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> 	}
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> 
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> 	<em class="jxr_comment">// j0x - isSimpleMap: non-CharSequence key, and a bean/map/collection-typed value, both force the "mixed" (not a</em>
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 	<em class="jxr_comment">// [section]) inline-fallback path.</em>
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 	@Test <strong class="jxr_keyword">void</strong> j01_nonCharSequenceKey_forcesInlineFallback() {
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;Object,Object&gt;();
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> 		m.put(1, <span class="jxr_string">"one"</span>);
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"nums"</span>, m);
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> 		assertFalse(ini.contains(<span class="jxr_string">"[nums]"</span>), ini);
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		assertTrue(ini.contains(<span class="jxr_string">"nums"</span>), ini);
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 	}
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 	@Test <strong class="jxr_keyword">void</strong> j02_beanValuedMapEntry_forcesInlineFallback() {
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"bean"</span>, <strong class="jxr_keyword">new</strong> C01_Inner());
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"wrap"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		assertFalse(ini.contains(<span class="jxr_string">"[wrap]"</span>), ini);
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> 		assertTrue(ini.contains(<span class="jxr_string">"wrap"</span>), ini);
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> 	}
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> 
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> 	@Test <strong class="jxr_keyword">void</strong> j03_collectionValuedMapEntry_forcesInlineFallback() {
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"list"</span>, List.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>));
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"wrap"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 		assertFalse(ini.contains(<span class="jxr_string">"[wrap]"</span>), ini);
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> 		assertTrue(ini.contains(<span class="jxr_string">"wrap"</span>), ini);
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> 	}
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> 
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> J04_Bean {
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> 		<strong class="jxr_keyword">public</strong> Map&lt;Integer,String&gt; byId;
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 	}
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 	@Test <strong class="jxr_keyword">void</strong> j04_typedNonCharSequenceKeyType_forcesInlineFallback() {
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> J04_Bean();
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;Integer,String&gt;();
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 		m.put(1, <span class="jxr_string">"one"</span>);
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 		b.byId = m;
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(b);
+<a class="jxr_linenumber" name="L366" href="#L366">366</a> 		assertFalse(ini.contains(<span class="jxr_string">"[byId]"</span>), ini);
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> 		assertTrue(ini.contains(<span class="jxr_string">"byId"</span>), ini);
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> 	}
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> 
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 	<em class="jxr_comment">// k0x - writeMapAtRoot: root-level bean value (own [section]) and simple nested-map value, both with</em>
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 	<em class="jxr_comment">// useWhitespace() to exercise the pre-section blank-line branches.</em>
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 	@Test <strong class="jxr_keyword">void</strong> k01_rootMapWithBeanValue_whitespace() {
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">new</strong> C01_Inner());
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 	}
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> 	@Test <strong class="jxr_keyword">void</strong> k02_rootMapWithSimpleNestedMap_whitespace() {
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		assertTrue(ini.contains(<span class="jxr_string">"host"</span>), ini);
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> 	}
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 	<em class="jxr_comment">// l0x - writeBean's "sections" pass: a non-null, non-bean/map/collection-or-array section-typed property value</em>
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 	<em class="jxr_comment">// (e.g. a streamable Reader/InputStream) used to fall through every isBean()/isMap()/isCollection()-or-isArray()</em>
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> 	<em class="jxr_comment">// arm with no else, silently dropping it -- FIXED by adding a fallback else arm that writes it as an inline</em>
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 	<em class="jxr_comment">// key-value, same as the (unreachable) collection/array arm already did.</em>
+<a class="jxr_linenumber" name="L399" href="#L399">399</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L400" href="#L400">400</a> 
+<a class="jxr_linenumber" name="L401" href="#L401">401</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L01_Bean {
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> 		<strong class="jxr_keyword">public</strong> String name;
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 		<strong class="jxr_keyword">public</strong> java.util.stream.Stream&lt;String&gt; notes;
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 	}
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 	@Test <strong class="jxr_keyword">void</strong> l01_streamableSectionProperty_writtenAsInlineKeyValue() {
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 		<em class="jxr_comment">// A Stream property is neither bean, map, nor collection/array, so it's classified into "sections"</em>
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 		<em class="jxr_comment">// (not "simple", since isSimpleOrJson5Inline() returns false for isStreamable() types) but now hits the</em>
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 		<em class="jxr_comment">// new fallback else arm in the sections pass, which writes it out as an inline JSON5-encoded key-value</em>
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 		<em class="jxr_comment">// rather than silently dropping it.</em>
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L01_Bean();
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 		b.name = <span class="jxr_string">"x"</span>;
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 		b.notes = java.util.stream.Stream.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>);
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(b);
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 		assertTrue(ini.contains(<span class="jxr_string">"name"</span>), ini);
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 		assertTrue(ini.contains(<span class="jxr_string">"notes"</span>), ini);
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 		assertTrue(ini.contains(<span class="jxr_string">"'a'"</span>) &amp;&amp; ini.contains(<span class="jxr_string">"'b'"</span>), ini);
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 	}
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> 
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 	<em class="jxr_comment">// l1x - writeBean's mixed-map "else" arm with a comment annotation AND useComments() both true.</em>
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L02_Outer {
+<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		@Ini(comment=<span class="jxr_string">"Mixed settings."</span>)
+<a class="jxr_linenumber" name="L426" href="#L426">426</a> 		<strong class="jxr_keyword">public</strong> Map&lt;String,Object&gt; settings;
+<a class="jxr_linenumber" name="L427" href="#L427">427</a> 	}
+<a class="jxr_linenumber" name="L428" href="#L428">428</a> 
+<a class="jxr_linenumber" name="L429" href="#L429">429</a> 	@Test <strong class="jxr_keyword">void</strong> l02_mixedMapSectionProperty_commentAndUseCommentsBothTrue() {
+<a class="jxr_linenumber" name="L430" href="#L430">430</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L431" href="#L431">431</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
+<a class="jxr_linenumber" name="L432" href="#L432">432</a> 		<strong class="jxr_keyword">var</strong> mixed = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> 		mixed.put(<span class="jxr_string">"nested"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L434" href="#L434">434</a> 		<strong class="jxr_keyword">var</strong> o = <strong class="jxr_keyword">new</strong> L02_Outer();
+<a class="jxr_linenumber" name="L435" href="#L435">435</a> 		o.settings = mixed;
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useComments().build();
+<a class="jxr_linenumber" name="L437" href="#L437">437</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(o);
+<a class="jxr_linenumber" name="L438" href="#L438">438</a> 		assertTrue(ini.contains(<span class="jxr_string">"# Mixed settings."</span>), ini);
+<a class="jxr_linenumber" name="L439" href="#L439">439</a> 	}
+<a class="jxr_linenumber" name="L440" href="#L440">440</a> 
+<a class="jxr_linenumber" name="L441" href="#L441">441</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L442" href="#L442">442</a> 	<em class="jxr_comment">// l2x - writeBean's null-section-property-with-keepNullProperties useComments/comment combinations not covered</em>
+<a class="jxr_linenumber" name="L443" href="#L443">443</a> 	<em class="jxr_comment">// by e02 (which has both useComments() and a comment set).</em>
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L445" href="#L445">445</a> 
+<a class="jxr_linenumber" name="L446" href="#L446">446</a> 	@Test <strong class="jxr_keyword">void</strong> l03_nullSectionProperty_keptWithoutUseComments() {
+<a class="jxr_linenumber" name="L447" href="#L447">447</a> 		<strong class="jxr_keyword">var</strong> o = <strong class="jxr_keyword">new</strong> E01_Outer();
+<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().build();
+<a class="jxr_linenumber" name="L449" href="#L449">449</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(o);
+<a class="jxr_linenumber" name="L450" href="#L450">450</a> 		assertTrue(ini.contains(<span class="jxr_string">"db"</span>), ini);
+<a class="jxr_linenumber" name="L451" href="#L451">451</a> 		assertFalse(ini.contains(<span class="jxr_string">"#"</span>), ini);
+<a class="jxr_linenumber" name="L452" href="#L452">452</a> 	}
+<a class="jxr_linenumber" name="L453" href="#L453">453</a> 
+<a class="jxr_linenumber" name="L454" href="#L454">454</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L04_Outer {
+<a class="jxr_linenumber" name="L455" href="#L455">455</a> 		<strong class="jxr_keyword">public</strong> E01_Inner db;
+<a class="jxr_linenumber" name="L456" href="#L456">456</a> 	}
+<a class="jxr_linenumber" name="L457" href="#L457">457</a> 
+<a class="jxr_linenumber" name="L458" href="#L458">458</a> 	@Test <strong class="jxr_keyword">void</strong> l04_nullSectionProperty_useCommentsButNoCommentAnnotation() {
+<a class="jxr_linenumber" name="L459" href="#L459">459</a> 		<strong class="jxr_keyword">var</strong> o = <strong class="jxr_keyword">new</strong> L04_Outer();
+<a class="jxr_linenumber" name="L460" href="#L460">460</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().useComments().build();
+<a class="jxr_linenumber" name="L461" href="#L461">461</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(o);
+<a class="jxr_linenumber" name="L462" href="#L462">462</a> 		assertTrue(ini.contains(<span class="jxr_string">"db"</span>), ini);
+<a class="jxr_linenumber" name="L463" href="#L463">463</a> 		assertFalse(ini.contains(<span class="jxr_string">"#"</span>), ini);
+<a class="jxr_linenumber" name="L464" href="#L464">464</a> 	}
+<a class="jxr_linenumber" name="L465" href="#L465">465</a> 
+<a class="jxr_linenumber" name="L466" href="#L466">466</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L467" href="#L467">467</a> 	<em class="jxr_comment">// l3x - writeMapAtRoot: null-valued root map entries, dropped by default and kept with keepNullProperties().</em>
+<a class="jxr_linenumber" name="L468" href="#L468">468</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L469" href="#L469">469</a> 
+<a class="jxr_linenumber" name="L470" href="#L470">470</a> 	@Test <strong class="jxr_keyword">void</strong> l05_rootMapNullValue_droppedByDefault() {
+<a class="jxr_linenumber" name="L471" href="#L471">471</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L472" href="#L472">472</a> 		m.put(<span class="jxr_string">"a"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L473" href="#L473">473</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(m);
+<a class="jxr_linenumber" name="L474" href="#L474">474</a> 		assertFalse(ini.contains(<span class="jxr_string">"a"</span>), ini);
+<a class="jxr_linenumber" name="L475" href="#L475">475</a> 	}
+<a class="jxr_linenumber" name="L476" href="#L476">476</a> 
+<a class="jxr_linenumber" name="L477" href="#L477">477</a> 	@Test <strong class="jxr_keyword">void</strong> l06_rootMapNullValue_keptWithKeepNullProperties() {
+<a class="jxr_linenumber" name="L478" href="#L478">478</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L479" href="#L479">479</a> 		m.put(<span class="jxr_string">"a"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L480" href="#L480">480</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().build();
+<a class="jxr_linenumber" name="L481" href="#L481">481</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
+<a class="jxr_linenumber" name="L482" href="#L482">482</a> 		assertTrue(ini.contains(<span class="jxr_string">"a"</span>), ini);
+<a class="jxr_linenumber" name="L483" href="#L483">483</a> 	}
+<a class="jxr_linenumber" name="L484" href="#L484">484</a> 
+<a class="jxr_linenumber" name="L485" href="#L485">485</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L486" href="#L486">486</a> 	<em class="jxr_comment">// l4x - writeMapAtRoot: root-level bean value WITHOUT useWhitespace() (no blank line branch).</em>
+<a class="jxr_linenumber" name="L487" href="#L487">487</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L488" href="#L488">488</a> 
+<a class="jxr_linenumber" name="L489" href="#L489">489</a> 	@Test <strong class="jxr_keyword">void</strong> l07_rootMapWithBeanValue_noWhitespace() {
+<a class="jxr_linenumber" name="L490" href="#L490">490</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L491" href="#L491">491</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">new</strong> C01_Inner());
+<a class="jxr_linenumber" name="L492" href="#L492">492</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L493" href="#L493">493</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
+<a class="jxr_linenumber" name="L494" href="#L494">494</a> 	}
+<a class="jxr_linenumber" name="L495" href="#L495">495</a> 
+<a class="jxr_linenumber" name="L496" href="#L496">496</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L497" href="#L497">497</a> 	<em class="jxr_comment">// l5x - writeMapSection: null-valued nested-section-map entries, dropped by default and kept with</em>
+<a class="jxr_linenumber" name="L498" href="#L498">498</a> 	<em class="jxr_comment">// keepNullProperties().</em>
+<a class="jxr_linenumber" name="L499" href="#L499">499</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L500" href="#L500">500</a> 
+<a class="jxr_linenumber" name="L501" href="#L501">501</a> 	@Test <strong class="jxr_keyword">void</strong> l08_nestedSectionMapNullValue_droppedByDefault() {
+<a class="jxr_linenumber" name="L502" href="#L502">502</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L503" href="#L503">503</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
+<a class="jxr_linenumber" name="L504" href="#L504">504</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"port"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L505" href="#L505">505</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L506" href="#L506">506</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L507" href="#L507">507</a> 		<strong class="jxr_keyword">var</strong> ini = IniSerializer.DEFAULT.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L508" href="#L508">508</a> 		assertTrue(ini.contains(<span class="jxr_string">"host"</span>), ini);
+<a class="jxr_linenumber" name="L509" href="#L509">509</a> 		assertFalse(ini.contains(<span class="jxr_string">"port"</span>), ini);
+<a class="jxr_linenumber" name="L510" href="#L510">510</a> 	}
+<a class="jxr_linenumber" name="L511" href="#L511">511</a> 
+<a class="jxr_linenumber" name="L512" href="#L512">512</a> 	@Test <strong class="jxr_keyword">void</strong> l09_nestedSectionMapNullValue_keptWithKeepNullProperties() {
+<a class="jxr_linenumber" name="L513" href="#L513">513</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L514" href="#L514">514</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"host"</span>, <span class="jxr_string">"localhost"</span>);
+<a class="jxr_linenumber" name="L515" href="#L515">515</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"port"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L516" href="#L516">516</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L517" href="#L517">517</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L518" href="#L518">518</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().keepNullProperties().build();
+<a class="jxr_linenumber" name="L519" href="#L519">519</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L520" href="#L520">520</a> 		assertTrue(ini.contains(<span class="jxr_string">"port"</span>), ini);
+<a class="jxr_linenumber" name="L521" href="#L521">521</a> 	}
+<a class="jxr_linenumber" name="L522" href="#L522">522</a> 
+<a class="jxr_linenumber" name="L523" href="#L523">523</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L524" href="#L524">524</a> 	<em class="jxr_comment">// l6x - writeKeyValue: registered ObjectSwap whose swap-class-meta resolves to Object -&gt; re-resolved via</em>
+<a class="jxr_linenumber" name="L525" href="#L525">525</a> 	<em class="jxr_comment">// getClassMetaForObject(value).</em>
+<a class="jxr_linenumber" name="L526" href="#L526">526</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L527" href="#L527">527</a> 
+<a class="jxr_linenumber" name="L528" href="#L528">528</a> 	<em class="jxr_comment">// UUID is not bean-shaped (isBean() == false, handled via toString() fallback by default), so a swap</em>
+<a class="jxr_linenumber" name="L529" href="#L529">529</a> 	<em class="jxr_comment">// registered against it is actually consulted by writeKeyValue -- unlike a swap on a bean-shaped class,</em>
+<a class="jxr_linenumber" name="L530" href="#L530">530</a> 	<em class="jxr_comment">// where isBean() intercepts before the swap is ever considered (see writeMapAtRoot/writeBean's isBean()</em>
+<a class="jxr_linenumber" name="L531" href="#L531">531</a> 	<em class="jxr_comment">// checks, which run ahead of any swap logic).</em>
+<a class="jxr_linenumber" name="L532" href="#L532">532</a> 
+<a class="jxr_linenumber" name="L533" href="#L533">533</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L10_Swap <strong class="jxr_keyword">extends</strong> org.apache.juneau.marshall.swap.spi.ObjectSwap&lt;UUID,Object&gt; {
+<a class="jxr_linenumber" name="L534" href="#L534">534</a> 		@Override
+<a class="jxr_linenumber" name="L535" href="#L535">535</a> 		<strong class="jxr_keyword">public</strong> Object swap(MarshallingSession session, UUID o) {
+<a class="jxr_linenumber" name="L536" href="#L536">536</a> 			<strong class="jxr_keyword">return</strong> o == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : o.toString();
+<a class="jxr_linenumber" name="L537" href="#L537">537</a> 		}
+<a class="jxr_linenumber" name="L538" href="#L538">538</a> 	}
+<a class="jxr_linenumber" name="L539" href="#L539">539</a> 
+<a class="jxr_linenumber" name="L540" href="#L540">540</a> 	@Test <strong class="jxr_keyword">void</strong> l10_swapToObjectClassMeta_reResolvedFromRuntimeValue() {
+<a class="jxr_linenumber" name="L541" href="#L541">541</a> 		<em class="jxr_comment">// Swap-class-meta is Object -&gt; isObject() true -&gt; re-resolved from the runtime (String) value.</em>
+<a class="jxr_linenumber" name="L542" href="#L542">542</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L543" href="#L543">543</a> 		m.put(<span class="jxr_string">"k"</span>, UUID.fromString(<span class="jxr_string">"00000000-0000-0000-0000-000000000001"</span>));
+<a class="jxr_linenumber" name="L544" href="#L544">544</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().swaps(L10_Swap.<strong class="jxr_keyword">class</strong>).build();
+<a class="jxr_linenumber" name="L545" href="#L545">545</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
+<a class="jxr_linenumber" name="L546" href="#L546">546</a> 		assertTrue(ini.contains(<span class="jxr_string">"00000000-0000-0000-0000-000000000001"</span>), ini);
+<a class="jxr_linenumber" name="L547" href="#L547">547</a> 	}
+<a class="jxr_linenumber" name="L548" href="#L548">548</a> 
+<a class="jxr_linenumber" name="L549" href="#L549">549</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L10b_Swap <strong class="jxr_keyword">extends</strong> org.apache.juneau.marshall.swap.spi.ObjectSwap&lt;UUID,String&gt; {
+<a class="jxr_linenumber" name="L550" href="#L550">550</a> 		@Override
+<a class="jxr_linenumber" name="L551" href="#L551">551</a> 		<strong class="jxr_keyword">public</strong> String swap(MarshallingSession session, UUID o) {
+<a class="jxr_linenumber" name="L552" href="#L552">552</a> 			<strong class="jxr_keyword">return</strong> o == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : o.toString();
+<a class="jxr_linenumber" name="L553" href="#L553">553</a> 		}
+<a class="jxr_linenumber" name="L554" href="#L554">554</a> 	}
+<a class="jxr_linenumber" name="L555" href="#L555">555</a> 
+<a class="jxr_linenumber" name="L556" href="#L556">556</a> 	@Test <strong class="jxr_keyword">void</strong> l10b_swapToConcreteNonObjectType_noReResolve() {
+<a class="jxr_linenumber" name="L557" href="#L557">557</a> 		<em class="jxr_comment">// Swap-class-meta is String (concrete), not Object -&gt; isObject() false, skipping the re-resolve branch.</em>
+<a class="jxr_linenumber" name="L558" href="#L558">558</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L559" href="#L559">559</a> 		m.put(<span class="jxr_string">"k"</span>, UUID.fromString(<span class="jxr_string">"00000000-0000-0000-0000-000000000002"</span>));
+<a class="jxr_linenumber" name="L560" href="#L560">560</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().swaps(L10b_Swap.<strong class="jxr_keyword">class</strong>).build();
+<a class="jxr_linenumber" name="L561" href="#L561">561</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
+<a class="jxr_linenumber" name="L562" href="#L562">562</a> 		assertTrue(ini.contains(<span class="jxr_string">"00000000-0000-0000-0000-000000000002"</span>), ini);
+<a class="jxr_linenumber" name="L563" href="#L563">563</a> 	}
+<a class="jxr_linenumber" name="L564" href="#L564">564</a> 
+<a class="jxr_linenumber" name="L565" href="#L565">565</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L10c_Swap <strong class="jxr_keyword">extends</strong> org.apache.juneau.marshall.swap.spi.ObjectSwap&lt;UUID,String&gt; {
+<a class="jxr_linenumber" name="L566" href="#L566">566</a> 		@Override
+<a class="jxr_linenumber" name="L567" href="#L567">567</a> 		<strong class="jxr_keyword">public</strong> String swap(MarshallingSession session, UUID o) {
+<a class="jxr_linenumber" name="L568" href="#L568">568</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L569" href="#L569">569</a> 		}
+<a class="jxr_linenumber" name="L570" href="#L570">570</a> 	}
+<a class="jxr_linenumber" name="L571" href="#L571">571</a> 
+<a class="jxr_linenumber" name="L572" href="#L572">572</a> 	@Test <strong class="jxr_keyword">void</strong> l10c_swapReturningNull_droppedWithoutKeepNullProperties() {
+<a class="jxr_linenumber" name="L573" href="#L573">573</a> 		<em class="jxr_comment">// Swap converts a non-null input to null; downstream `value == null &amp;&amp; !isKeepNullProperties()`</em>
+<a class="jxr_linenumber" name="L574" href="#L574">574</a> 		<em class="jxr_comment">// short-circuits the property entirely (default settings, no keepNullProperties()).</em>
+<a class="jxr_linenumber" name="L575" href="#L575">575</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L576" href="#L576">576</a> 		m.put(<span class="jxr_string">"k"</span>, UUID.fromString(<span class="jxr_string">"00000000-0000-0000-0000-000000000003"</span>));
+<a class="jxr_linenumber" name="L577" href="#L577">577</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().swaps(L10c_Swap.<strong class="jxr_keyword">class</strong>).build();
+<a class="jxr_linenumber" name="L578" href="#L578">578</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(m);
+<a class="jxr_linenumber" name="L579" href="#L579">579</a> 		assertFalse(ini.contains(<span class="jxr_string">"k"</span>), ini);
+<a class="jxr_linenumber" name="L580" href="#L580">580</a> 	}
+<a class="jxr_linenumber" name="L581" href="#L581">581</a> 
 <a class="jxr_linenumber" name="L582" href="#L582">582</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L583" href="#L583">583</a> 
-<a class="jxr_linenumber" name="L584" href="#L584">584</a> 	@Test <strong class="jxr_keyword">void</strong> l12_simpleMapWithNullValue_stillSimple() {
-<a class="jxr_linenumber" name="L585" href="#L585">585</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L586" href="#L586">586</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"k1"</span>, <span class="jxr_string">"v1"</span>);
-<a class="jxr_linenumber" name="L587" href="#L587">587</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"k2"</span>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L588" href="#L588">588</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L589" href="#L589">589</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
-<a class="jxr_linenumber" name="L590" href="#L590">590</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
-<a class="jxr_linenumber" name="L591" href="#L591">591</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
-<a class="jxr_linenumber" name="L592" href="#L592">592</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
-<a class="jxr_linenumber" name="L593" href="#L593">593</a> 	}
-<a class="jxr_linenumber" name="L594" href="#L594">594</a> 
-<a class="jxr_linenumber" name="L595" href="#L595">595</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L596" href="#L596">596</a> 	<em class="jxr_comment">// l9x - isSimpleMap: raw (untyped) map key type and an explicitly Object-typed key -- both take the</em>
-<a class="jxr_linenumber" name="L597" href="#L597">597</a> 	<em class="jxr_comment">// runtime-key-check path instead of the CharSequence-key-type short-circuit.</em>
-<a class="jxr_linenumber" name="L598" href="#L598">598</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L599" href="#L599">599</a> 
-<a class="jxr_linenumber" name="L600" href="#L600">600</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L13_Bean {
-<a class="jxr_linenumber" name="L601" href="#L601">601</a> 		<strong class="jxr_keyword">public</strong> Map&lt;Object,String&gt; byObj;
-<a class="jxr_linenumber" name="L602" href="#L602">602</a> 	}
-<a class="jxr_linenumber" name="L603" href="#L603">603</a> 
-<a class="jxr_linenumber" name="L604" href="#L604">604</a> 	@Test <strong class="jxr_keyword">void</strong> l13_objectTypedMapKey_simpleMapRuntimeCheck() {
-<a class="jxr_linenumber" name="L605" href="#L605">605</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L13_Bean();
-<a class="jxr_linenumber" name="L606" href="#L606">606</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;Object,String&gt;();
-<a class="jxr_linenumber" name="L607" href="#L607">607</a> 		m.put(<span class="jxr_string">"k"</span>, <span class="jxr_string">"v"</span>);
-<a class="jxr_linenumber" name="L608" href="#L608">608</a> 		b.byObj = m;
-<a class="jxr_linenumber" name="L609" href="#L609">609</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
-<a class="jxr_linenumber" name="L610" href="#L610">610</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(b);
-<a class="jxr_linenumber" name="L611" href="#L611">611</a> 		assertTrue(ini.contains(<span class="jxr_string">"[byObj]"</span>), ini);
-<a class="jxr_linenumber" name="L612" href="#L612">612</a> 	}
-<a class="jxr_linenumber" name="L613" href="#L613">613</a> 
-<a class="jxr_linenumber" name="L614" href="#L614">614</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L16_Bean {
-<a class="jxr_linenumber" name="L615" href="#L615">615</a> 		<strong class="jxr_keyword">public</strong> Map&lt;String,String&gt; byStr;
-<a class="jxr_linenumber" name="L616" href="#L616">616</a> 	}
-<a class="jxr_linenumber" name="L617" href="#L617">617</a> 
-<a class="jxr_linenumber" name="L618" href="#L618">618</a> 	@Test <strong class="jxr_keyword">void</strong> l16_charSequenceTypedMapKey_shortCircuitsKeyTypeCheck() {
-<a class="jxr_linenumber" name="L619" href="#L619">619</a> 		<em class="jxr_comment">// keyType.isCharSequence() true -&gt; the isSimpleMap() key-type guard short-circuits to false</em>
-<a class="jxr_linenumber" name="L620" href="#L620">620</a> 		<em class="jxr_comment">// (proceeds to the runtime per-key check) instead of returning false immediately.</em>
-<a class="jxr_linenumber" name="L621" href="#L621">621</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L16_Bean();
-<a class="jxr_linenumber" name="L622" href="#L622">622</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,String&gt;();
-<a class="jxr_linenumber" name="L623" href="#L623">623</a> 		m.put(<span class="jxr_string">"k"</span>, <span class="jxr_string">"v"</span>);
-<a class="jxr_linenumber" name="L624" href="#L624">624</a> 		b.byStr = m;
-<a class="jxr_linenumber" name="L625" href="#L625">625</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
-<a class="jxr_linenumber" name="L626" href="#L626">626</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(b);
-<a class="jxr_linenumber" name="L627" href="#L627">627</a> 		assertTrue(ini.contains(<span class="jxr_string">"[byStr]"</span>), ini);
-<a class="jxr_linenumber" name="L628" href="#L628">628</a> 	}
-<a class="jxr_linenumber" name="L629" href="#L629">629</a> 
-<a class="jxr_linenumber" name="L630" href="#L630">630</a> 	<em class="jxr_comment">// getClassMetaForObject(value, cMeta) resolves purely from value.getClass() (ignoring the</em>
-<a class="jxr_linenumber" name="L631" href="#L631">631</a> 	<em class="jxr_comment">// declared field's generics), so isSimpleMap()'s mapType.getKeyType() only ever reflects a</em>
-<a class="jxr_linenumber" name="L632" href="#L632">632</a> 	<em class="jxr_comment">// non-Object/non-CharSequence type when the *runtime* map class itself bakes in a concrete key</em>
-<a class="jxr_linenumber" name="L633" href="#L633">633</a> 	<em class="jxr_comment">// type via its class declaration (e.g. `class Foo extends LinkedHashMap&lt;Integer,String&gt;`).</em>
-<a class="jxr_linenumber" name="L634" href="#L634">634</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> IntKeyMap <strong class="jxr_keyword">extends</strong> LinkedHashMap&lt;Integer,String&gt; {
-<a class="jxr_linenumber" name="L635" href="#L635">635</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
-<a class="jxr_linenumber" name="L636" href="#L636">636</a> 	}
-<a class="jxr_linenumber" name="L637" href="#L637">637</a> 
-<a class="jxr_linenumber" name="L638" href="#L638">638</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L18_Bean {
-<a class="jxr_linenumber" name="L639" href="#L639">639</a> 		<strong class="jxr_keyword">public</strong> Map&lt;Integer,String&gt; byInt;
-<a class="jxr_linenumber" name="L640" href="#L640">640</a> 	}
-<a class="jxr_linenumber" name="L641" href="#L641">641</a> 
-<a class="jxr_linenumber" name="L642" href="#L642">642</a> 	@Test <strong class="jxr_keyword">void</strong> l18_nonCharSequenceNonObjectTypedMapKey_notSimple() {
-<a class="jxr_linenumber" name="L643" href="#L643">643</a> 		<em class="jxr_comment">// Runtime map class (IntKeyMap) bakes in Integer as its key type via its own class</em>
-<a class="jxr_linenumber" name="L644" href="#L644">644</a> 		<em class="jxr_comment">// declaration -&gt; keyType is non-null, not CharSequence, not Object -&gt; isSimpleMap() returns</em>
-<a class="jxr_linenumber" name="L645" href="#L645">645</a> 		<em class="jxr_comment">// false immediately without inspecting individual keys/values.</em>
-<a class="jxr_linenumber" name="L646" href="#L646">646</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L18_Bean();
-<a class="jxr_linenumber" name="L647" href="#L647">647</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> IntKeyMap();
-<a class="jxr_linenumber" name="L648" href="#L648">648</a> 		m.put(1, <span class="jxr_string">"v"</span>);
-<a class="jxr_linenumber" name="L649" href="#L649">649</a> 		b.byInt = m;
-<a class="jxr_linenumber" name="L650" href="#L650">650</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
-<a class="jxr_linenumber" name="L651" href="#L651">651</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(b);
-<a class="jxr_linenumber" name="L652" href="#L652">652</a> 		assertFalse(ini.contains(<span class="jxr_string">"[byInt]"</span>), ini);
-<a class="jxr_linenumber" name="L653" href="#L653">653</a> 		assertTrue(ini.contains(<span class="jxr_string">"byInt"</span>), ini);
-<a class="jxr_linenumber" name="L654" href="#L654">654</a> 	}
-<a class="jxr_linenumber" name="L655" href="#L655">655</a> 
-<a class="jxr_linenumber" name="L656" href="#L656">656</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L657" href="#L657">657</a> 	<em class="jxr_comment">// l10x - writeBean's onBeanGetterException call (a throwing getter surfaces as a SerializeException), and</em>
-<a class="jxr_linenumber" name="L658" href="#L658">658</a> 	<em class="jxr_comment">// writeMapAtRoot's try/catch re-wrap of that same SerializeException when the bean is a root-map value.</em>
-<a class="jxr_linenumber" name="L659" href="#L659">659</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L660" href="#L660">660</a> 
-<a class="jxr_linenumber" name="L661" href="#L661">661</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L14_Bean {
-<a class="jxr_linenumber" name="L662" href="#L662">662</a> 		<strong class="jxr_keyword">public</strong> String getX() { <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(<span class="jxr_string">"boom"</span>); }
-<a class="jxr_linenumber" name="L663" href="#L663">663</a> 	}
-<a class="jxr_linenumber" name="L664" href="#L664">664</a> 
-<a class="jxr_linenumber" name="L665" href="#L665">665</a> 	@Test <strong class="jxr_keyword">void</strong> l14_beanGetterException_atSectionRoot() {
-<a class="jxr_linenumber" name="L666" href="#L666">666</a> 		assertThrowsWithMessage(SerializeException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"boom"</span>, () -&gt; IniSerializer.DEFAULT.write(<strong class="jxr_keyword">new</strong> L14_Bean()));
-<a class="jxr_linenumber" name="L667" href="#L667">667</a> 	}
-<a class="jxr_linenumber" name="L668" href="#L668">668</a> 
-<a class="jxr_linenumber" name="L669" href="#L669">669</a> 	@Test <strong class="jxr_keyword">void</strong> l15_beanGetterException_asRootMapValue_rewrappedByCatch() {
-<a class="jxr_linenumber" name="L670" href="#L670">670</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
-<a class="jxr_linenumber" name="L671" href="#L671">671</a> 		m.put(<span class="jxr_string">"k"</span>, <strong class="jxr_keyword">new</strong> L14_Bean());
-<a class="jxr_linenumber" name="L672" href="#L672">672</a> 		assertThrowsWithMessage(SerializeException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"boom"</span>, () -&gt; IniSerializer.DEFAULT.write(m));
+<a class="jxr_linenumber" name="L583" href="#L583">583</a> 	<em class="jxr_comment">// l8x - isSimpleMap: a null value within an otherwise-simple map is tolerated (still "simple").</em>
+<a class="jxr_linenumber" name="L584" href="#L584">584</a> 	<em class="jxr_comment">// Note: a literal null *key* is NOT exercised here -- isSimpleMap() itself tolerates it (line 352's</em>
+<a class="jxr_linenumber" name="L585" href="#L585">585</a> 	<em class="jxr_comment">// `k != null &amp;&amp; ...` guard), but writeKeyValue()/IniWriter.keyValue() downstream do not handle a null key</em>
+<a class="jxr_linenumber" name="L586" href="#L586">586</a> 	<em class="jxr_comment">// (NoCloseWriter.write() rejects a null string), so map.put(null, ...) at this level throws. Flagging as a</em>
+<a class="jxr_linenumber" name="L587" href="#L587">587</a> 	<em class="jxr_comment">// separate latent bug rather than fixing it here.</em>
+<a class="jxr_linenumber" name="L588" href="#L588">588</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L589" href="#L589">589</a> 
+<a class="jxr_linenumber" name="L590" href="#L590">590</a> 	@Test <strong class="jxr_keyword">void</strong> l12_simpleMapWithNullValue_stillSimple() {
+<a class="jxr_linenumber" name="L591" href="#L591">591</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">inner</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L592" href="#L592">592</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"k1"</span>, <span class="jxr_string">"v1"</span>);
+<a class="jxr_linenumber" name="L593" href="#L593">593</a> 		<strong class="jxr_keyword">inner</strong>.put(<span class="jxr_string">"k2"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L594" href="#L594">594</a> 		<strong class="jxr_keyword">var</strong> <strong class="jxr_keyword">outer</strong> = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L595" href="#L595">595</a> 		<strong class="jxr_keyword">outer</strong>.put(<span class="jxr_string">"db"</span>, <strong class="jxr_keyword">inner</strong>);
+<a class="jxr_linenumber" name="L596" href="#L596">596</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
+<a class="jxr_linenumber" name="L597" href="#L597">597</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(<strong class="jxr_keyword">outer</strong>);
+<a class="jxr_linenumber" name="L598" href="#L598">598</a> 		assertTrue(ini.contains(<span class="jxr_string">"[db]"</span>), ini);
+<a class="jxr_linenumber" name="L599" href="#L599">599</a> 	}
+<a class="jxr_linenumber" name="L600" href="#L600">600</a> 
+<a class="jxr_linenumber" name="L601" href="#L601">601</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L602" href="#L602">602</a> 	<em class="jxr_comment">// l9x - isSimpleMap: raw (untyped) map key type and an explicitly Object-typed key -- both take the</em>
+<a class="jxr_linenumber" name="L603" href="#L603">603</a> 	<em class="jxr_comment">// runtime-key-check path instead of the CharSequence-key-type short-circuit.</em>
+<a class="jxr_linenumber" name="L604" href="#L604">604</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L605" href="#L605">605</a> 
+<a class="jxr_linenumber" name="L606" href="#L606">606</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L13_Bean {
+<a class="jxr_linenumber" name="L607" href="#L607">607</a> 		<strong class="jxr_keyword">public</strong> Map&lt;Object,String&gt; byObj;
+<a class="jxr_linenumber" name="L608" href="#L608">608</a> 	}
+<a class="jxr_linenumber" name="L609" href="#L609">609</a> 
+<a class="jxr_linenumber" name="L610" href="#L610">610</a> 	@Test <strong class="jxr_keyword">void</strong> l13_objectTypedMapKey_simpleMapRuntimeCheck() {
+<a class="jxr_linenumber" name="L611" href="#L611">611</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L13_Bean();
+<a class="jxr_linenumber" name="L612" href="#L612">612</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;Object,String&gt;();
+<a class="jxr_linenumber" name="L613" href="#L613">613</a> 		m.put(<span class="jxr_string">"k"</span>, <span class="jxr_string">"v"</span>);
+<a class="jxr_linenumber" name="L614" href="#L614">614</a> 		b.byObj = m;
+<a class="jxr_linenumber" name="L615" href="#L615">615</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
+<a class="jxr_linenumber" name="L616" href="#L616">616</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(b);
+<a class="jxr_linenumber" name="L617" href="#L617">617</a> 		assertTrue(ini.contains(<span class="jxr_string">"[byObj]"</span>), ini);
+<a class="jxr_linenumber" name="L618" href="#L618">618</a> 	}
+<a class="jxr_linenumber" name="L619" href="#L619">619</a> 
+<a class="jxr_linenumber" name="L620" href="#L620">620</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L16_Bean {
+<a class="jxr_linenumber" name="L621" href="#L621">621</a> 		<strong class="jxr_keyword">public</strong> Map&lt;String,String&gt; byStr;
+<a class="jxr_linenumber" name="L622" href="#L622">622</a> 	}
+<a class="jxr_linenumber" name="L623" href="#L623">623</a> 
+<a class="jxr_linenumber" name="L624" href="#L624">624</a> 	@Test <strong class="jxr_keyword">void</strong> l16_charSequenceTypedMapKey_shortCircuitsKeyTypeCheck() {
+<a class="jxr_linenumber" name="L625" href="#L625">625</a> 		<em class="jxr_comment">// keyType.isCharSequence() true -&gt; the isSimpleMap() key-type guard short-circuits to false</em>
+<a class="jxr_linenumber" name="L626" href="#L626">626</a> 		<em class="jxr_comment">// (proceeds to the runtime per-key check) instead of returning false immediately.</em>
+<a class="jxr_linenumber" name="L627" href="#L627">627</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L16_Bean();
+<a class="jxr_linenumber" name="L628" href="#L628">628</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,String&gt;();
+<a class="jxr_linenumber" name="L629" href="#L629">629</a> 		m.put(<span class="jxr_string">"k"</span>, <span class="jxr_string">"v"</span>);
+<a class="jxr_linenumber" name="L630" href="#L630">630</a> 		b.byStr = m;
+<a class="jxr_linenumber" name="L631" href="#L631">631</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
+<a class="jxr_linenumber" name="L632" href="#L632">632</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(b);
+<a class="jxr_linenumber" name="L633" href="#L633">633</a> 		assertTrue(ini.contains(<span class="jxr_string">"[byStr]"</span>), ini);
+<a class="jxr_linenumber" name="L634" href="#L634">634</a> 	}
+<a class="jxr_linenumber" name="L635" href="#L635">635</a> 
+<a class="jxr_linenumber" name="L636" href="#L636">636</a> 	<em class="jxr_comment">// getClassMetaForObject(value, cMeta) resolves purely from value.getClass() (ignoring the</em>
+<a class="jxr_linenumber" name="L637" href="#L637">637</a> 	<em class="jxr_comment">// declared field's generics), so isSimpleMap()'s mapType.getKeyType() only ever reflects a</em>
+<a class="jxr_linenumber" name="L638" href="#L638">638</a> 	<em class="jxr_comment">// non-Object/non-CharSequence type when the *runtime* map class itself bakes in a concrete key</em>
+<a class="jxr_linenumber" name="L639" href="#L639">639</a> 	<em class="jxr_comment">// type via its class declaration (e.g. `class Foo extends LinkedHashMap&lt;Integer,String&gt;`).</em>
+<a class="jxr_linenumber" name="L640" href="#L640">640</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> IntKeyMap <strong class="jxr_keyword">extends</strong> LinkedHashMap&lt;Integer,String&gt; {
+<a class="jxr_linenumber" name="L641" href="#L641">641</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
+<a class="jxr_linenumber" name="L642" href="#L642">642</a> 	}
+<a class="jxr_linenumber" name="L643" href="#L643">643</a> 
+<a class="jxr_linenumber" name="L644" href="#L644">644</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L18_Bean {
+<a class="jxr_linenumber" name="L645" href="#L645">645</a> 		<strong class="jxr_keyword">public</strong> Map&lt;Integer,String&gt; byInt;
+<a class="jxr_linenumber" name="L646" href="#L646">646</a> 	}
+<a class="jxr_linenumber" name="L647" href="#L647">647</a> 
+<a class="jxr_linenumber" name="L648" href="#L648">648</a> 	@Test <strong class="jxr_keyword">void</strong> l18_nonCharSequenceNonObjectTypedMapKey_notSimple() {
+<a class="jxr_linenumber" name="L649" href="#L649">649</a> 		<em class="jxr_comment">// Runtime map class (IntKeyMap) bakes in Integer as its key type via its own class</em>
+<a class="jxr_linenumber" name="L650" href="#L650">650</a> 		<em class="jxr_comment">// declaration -&gt; keyType is non-null, not CharSequence, not Object -&gt; isSimpleMap() returns</em>
+<a class="jxr_linenumber" name="L651" href="#L651">651</a> 		<em class="jxr_comment">// false immediately without inspecting individual keys/values.</em>
+<a class="jxr_linenumber" name="L652" href="#L652">652</a> 		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> L18_Bean();
+<a class="jxr_linenumber" name="L653" href="#L653">653</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> IntKeyMap();
+<a class="jxr_linenumber" name="L654" href="#L654">654</a> 		m.put(1, <span class="jxr_string">"v"</span>);
+<a class="jxr_linenumber" name="L655" href="#L655">655</a> 		b.byInt = m;
+<a class="jxr_linenumber" name="L656" href="#L656">656</a> 		<strong class="jxr_keyword">var</strong> s = IniSerializer.create().useWhitespace().build();
+<a class="jxr_linenumber" name="L657" href="#L657">657</a> 		<strong class="jxr_keyword">var</strong> ini = s.write(b);
+<a class="jxr_linenumber" name="L658" href="#L658">658</a> 		assertFalse(ini.contains(<span class="jxr_string">"[byInt]"</span>), ini);
+<a class="jxr_linenumber" name="L659" href="#L659">659</a> 		assertTrue(ini.contains(<span class="jxr_string">"byInt"</span>), ini);
+<a class="jxr_linenumber" name="L660" href="#L660">660</a> 	}
+<a class="jxr_linenumber" name="L661" href="#L661">661</a> 
+<a class="jxr_linenumber" name="L662" href="#L662">662</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L663" href="#L663">663</a> 	<em class="jxr_comment">// l10x - writeBean's onBeanGetterException call (a throwing getter surfaces as a SerializeException), and</em>
+<a class="jxr_linenumber" name="L664" href="#L664">664</a> 	<em class="jxr_comment">// writeMapAtRoot's try/catch re-wrap of that same SerializeException when the bean is a root-map value.</em>
+<a class="jxr_linenumber" name="L665" href="#L665">665</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L666" href="#L666">666</a> 
+<a class="jxr_linenumber" name="L667" href="#L667">667</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> L14_Bean {
+<a class="jxr_linenumber" name="L668" href="#L668">668</a> 		<strong class="jxr_keyword">public</strong> String getX() { <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> RuntimeException(<span class="jxr_string">"boom"</span>); }
+<a class="jxr_linenumber" name="L669" href="#L669">669</a> 	}
+<a class="jxr_linenumber" name="L670" href="#L670">670</a> 
+<a class="jxr_linenumber" name="L671" href="#L671">671</a> 	@Test <strong class="jxr_keyword">void</strong> l14_beanGetterException_atSectionRoot() {
+<a class="jxr_linenumber" name="L672" href="#L672">672</a> 		assertThrowsWithMessage(SerializeException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"boom"</span>, () -&gt; IniSerializer.DEFAULT.write(<strong class="jxr_keyword">new</strong> L14_Bean()));
 <a class="jxr_linenumber" name="L673" href="#L673">673</a> 	}
-<a class="jxr_linenumber" name="L674" href="#L674">674</a> }
+<a class="jxr_linenumber" name="L674" href="#L674">674</a> 
+<a class="jxr_linenumber" name="L675" href="#L675">675</a> 	@Test <strong class="jxr_keyword">void</strong> l15_beanGetterException_asRootMapValue_rewrappedByCatch() {
+<a class="jxr_linenumber" name="L676" href="#L676">676</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L677" href="#L677">677</a> 		m.put(<span class="jxr_string">"k"</span>, <strong class="jxr_keyword">new</strong> L14_Bean());
+<a class="jxr_linenumber" name="L678" href="#L678">678</a> 		assertThrowsWithMessage(SerializeException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"boom"</span>, () -&gt; IniSerializer.DEFAULT.write(m));
+<a class="jxr_linenumber" name="L679" href="#L679">679</a> 	}
+<a class="jxr_linenumber" name="L680" href="#L680">680</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

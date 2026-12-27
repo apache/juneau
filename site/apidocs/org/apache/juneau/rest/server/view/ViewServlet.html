@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="freemarker/FreemarkerServlet.html" title="class in org.apache.juneau.rest.server.view.freemarker">FreemarkerServlet</a></code>, <code><a href="jsp/JspServlet.html" title="class in org.apache.juneau.rest.server.view.jsp">JspServlet</a></code>, <code><a href="mustache/MustacheServlet.html" title="class in org.apache.juneau.rest.server.view.mustache">MustacheServlet</a></code>, <code><a href="thymeleaf/ThymeleafServlet.html" title="class in org.apache.juneau.rest.server.view.thymeleaf">ThymeleafServlet</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-64">ViewServlet</a></span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-63">ViewServlet</a></span>
 <span class="extends-implements">extends <a href="../servlet/RestServlet.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet</a></span></div>
 <div class="block">Abstract base for the standalone view-servlet companions of the view mixin resources.
 
@@ -128,10 +128,6 @@ loadScripts(document, 'script');</script>
    <li class='jic'><a href="RawTemplateDispatcher.html" title="interface in org.apache.juneau.rest.server.view"><code>RawTemplateDispatcher</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -220,7 +216,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ViewServlet</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-65">ViewServlet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-64">ViewServlet</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -234,7 +230,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="dispatcher()">
 <h3>dispatcher</h3>
-<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type"><a href="RawTemplateDispatcher.html" title="interface in org.apache.juneau.rest.server.view">RawTemplateDispatcher</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-79">dispatcher</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type"><a href="RawTemplateDispatcher.html" title="interface in org.apache.juneau.rest.server.view">RawTemplateDispatcher</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-78">dispatcher</a></span>()</div>
 <div class="block">Returns the per-engine <a href="RawTemplateDispatcher.html" title="interface in org.apache.juneau.rest.server.view"><code>RawTemplateDispatcher</code></a> this servlet delegates raw template
  dispatch to.
 
@@ -250,7 +246,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(java.lang.String,org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-96">render</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("/*")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/view/ViewServlet.html#line-95">render</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("/*")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
  <a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>

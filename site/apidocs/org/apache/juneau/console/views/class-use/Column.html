@@ -73,6 +73,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#aggregate(org.apache.juneau.console.views.Aggregate)" class="member-name-link">aggregate</a><wbr>(<a href="../Aggregate.html" title="enum class in org.apache.juneau.console.views">Aggregate</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Sets the footer total this column shows.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#aggregateFormat(java.lang.String)" class="member-name-link">aggregateFormat</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Sets the display format of this column's footer total, when it differs from the cells above it.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#className(java.lang.String)" class="member-name-link">className</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;css)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Sets a CSS class applied to this column's cells.</div>
@@ -94,9 +104,19 @@ loadScripts(document, 'script');</script>
  selected.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ViewDef.</span><code><a href="../ViewDef.html#findColumn(java.lang.String)" class="member-name-link">findColumn</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#exportFormat(org.apache.juneau.console.views.ExportFormat)" class="member-name-link">exportFormat</a><wbr>(<a href="../ExportFormat.html" title="class in org.apache.juneau.console.views">ExportFormat</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Sets how this column's value is written by a server export.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ViewDef.</span><code><a href="../ViewDef.html#findColumn(java.lang.String)" class="member-name-link">findColumn</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Looks up a column by name.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#groupable(boolean)" class="member-name-link">groupable</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Sets whether viewers can group the table's rows by this column.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#href(java.lang.String)" class="member-name-link">href</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template)</code></div>
@@ -114,25 +134,50 @@ loadScripts(document, 'script');</script>
 <div class="block">Sets the human-readable column label.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#maxWidth(java.lang.Integer)" class="member-name-link">maxWidth</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Sets the widest width, in pixels, a user can resize this column to.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#minWidth(java.lang.Integer)" class="member-name-link">minWidth</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Sets the narrowest width, in pixels, a user can resize this column to.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#operators(org.apache.juneau.commons.beanquery.SearchOperatorSet)" class="member-name-link">operators</a><wbr>(<a href="../../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Sets this column's own <a href="../../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a> &mdash; it entirely replaces the table-level
  set for this column.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#render(java.lang.String)" class="member-name-link">render</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spec)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#priority(java.lang.Integer)" class="member-name-link">priority</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Sets this column's cell renderer from the compact <code>"id:field"</code> string sugar.</div>
+<div class="block">Sets the responsive priority of this column.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#render(org.apache.juneau.console.views.Render)" class="member-name-link">render</a><wbr>(<a href="../Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#render(java.lang.String)" class="member-name-link">render</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spec)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Sets this column's cell renderer from the compact <code>"id:field"</code> string sugar.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#render(org.apache.juneau.console.views.Render)" class="member-name-link">render</a><wbr>(<a href="../Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets this column's cell renderer.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#resizable(boolean)" class="member-name-link">resizable</a><wbr>(boolean&nbsp;v)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Sets whether a user can resize this column.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#searchType(org.apache.juneau.commons.beanquery.SearchType)" class="member-name-link">searchType</a><wbr>(<a href="../../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Sets the column's value type, which governs both leaf semantics and the offerable built-in operators.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../Column.html#width(java.lang.Integer)" class="member-name-link">width</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Sets the initial width of this column, in pixels.</div>
 </div>
 </div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">org.apache.juneau.console.views</a> that return types with arguments of type <a href="../Column.html" title="class in org.apache.juneau.console.views">Column</a></span></div>

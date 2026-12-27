@@ -81,7 +81,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="Request.html" title="annotation interface in org.apache.juneau.http">@Request</a>
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-103">BeanQueryRequest</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-101">BeanQueryRequest</a></span>
 <span class="extends-implements">extends <a href="../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></span></div>
 <div class="block">The HTTP-binding <a href="Request.html" title="annotation interface in org.apache.juneau.http"><code>@Request</code></a> bean for <a href="../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a>-style list queries.
 
@@ -160,10 +160,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/Request">@Request</a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauCommonsBeanQuery">BeanQuery Package</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -272,7 +268,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ERROR_HEADER">
 <h3>ERROR_HEADER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-111">ERROR_HEADER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-109">ERROR_HEADER</a></span></div>
 <div class="block">The response header <code>RestContext.convertThrowable</code> sets to a <a href="../commons/beanquery/BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuerySyntaxException</code></a>'s
  <a href="../commons/beanquery/BeanQuerySyntaxException.html#code()"><code>code()</code></a> name on every 400 it produces from that exception (with or without
  problem details).</div>
@@ -297,7 +293,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BeanQueryRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-104">BeanQueryRequest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-102">BeanQueryRequest</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -312,7 +308,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getSearch()">
 <h3>getSearch</h3>
 <div class="member-signature"><span class="annotations"><a href="Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>(<a href="Query.html#schema()">schema</a>=<a href="../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../commons/Schema.html#d()">d</a>="Search expression: comma-separated column=expression clauses, e.g. name=$contains(smith),age=$gte(18). See the BeanQuery search language docs: https://juneau.apache.org/docs/topics/JuneauCommonsBeanQuery"))
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-113">getSearch</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-111">getSearch</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../commons/beanquery/BeanQuery.html#getSearch()">BeanQuery</a></code></span></div>
 <div class="block">The one search string.</div>
 <dl class="notes">
@@ -327,7 +323,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getView()">
 <h3>getView</h3>
 <div class="member-signature"><span class="annotations"><a href="Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>(<a href="Query.html#schema()">schema</a>=<a href="../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../commons/Schema.html#d()">d</a>="Comma-separated columns to return, in order."))
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-121">getView</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-119">getView</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../commons/beanquery/BeanQuery.html#getView()">BeanQuery</a></code></span></div>
 <div class="block">The raw view (column-selection) directive.</div>
 <dl class="notes">
@@ -342,7 +338,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getSort()">
 <h3>getSort</h3>
 <div class="member-signature"><span class="annotations"><a href="Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>(<a href="Query.html#schema()">schema</a>=<a href="../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../commons/Schema.html#d()">d</a>="Comma-separated sort columns; append \":desc\" (or \"-\") for descending."))
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-127">getSort</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-125">getSort</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../commons/beanquery/BeanQuery.html#getSort()">BeanQuery</a></code></span></div>
 <div class="block">The raw sort directive.</div>
 <dl class="notes">
@@ -357,7 +353,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getPosition()">
 <h3>getPosition</h3>
 <div class="member-signature"><span class="annotations"><a href="Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>(<a href="Query.html#schema()">schema</a>=<a href="../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../commons/Schema.html#d()">d</a>="0-based index of the first row.",<a href="../commons/Schema.html#minimum()">minimum</a>="0"))
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-133">getPosition</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-131">getPosition</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../commons/beanquery/BeanQuery.html#getPosition()">BeanQuery</a></code></span></div>
 <div class="block">The 0-based first row of the page.</div>
 <dl class="notes">
@@ -372,7 +368,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getLimit()">
 <h3>getLimit</h3>
 <div class="member-signature"><span class="annotations"><a href="Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>(<a href="Query.html#schema()">schema</a>=<a href="../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../commons/Schema.html#d()">d</a>="Maximum rows to return. Defaults and caps are set by the server."))
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-139">getLimit</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-137">getLimit</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../commons/beanquery/BeanQuery.html#getLimit()">BeanQuery</a></code></span></div>
 <div class="block">The page size.</div>
 <dl class="notes">
@@ -387,7 +383,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getOpts()">
 <h3>getOpts</h3>
 <div class="member-signature"><span class="annotations"><a href="Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>(<a href="Query.html#schema()">schema</a>=<a href="../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../commons/Schema.html#d()">d</a>="Options as key=value clauses, e.g. counts=true."))
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-145">getOpts</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/http/BeanQueryRequest.html#line-143">getOpts</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../commons/beanquery/BeanQuery.html#getOpts()">BeanQuery</a></code></span></div>
 <div class="block">The one opts string (an open bag of <code>key=value</code> clauses).</div>
 <dl class="notes">

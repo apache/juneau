@@ -45,87 +45,129 @@
 <span class="source-line-no">032</span><span id="line-32">   private long petId;</span>
 <span class="source-line-no">033</span><span id="line-33">   private String shipDate;</span>
 <span class="source-line-no">034</span><span id="line-34">   private OrderStatus status;</span>
-<span class="source-line-no">035</span><span id="line-35"></span>
-<span class="source-line-no">036</span><span id="line-36">   /**</span>
-<span class="source-line-no">037</span><span id="line-37">    * Returns the order ID.</span>
-<span class="source-line-no">038</span><span id="line-38">    *</span>
-<span class="source-line-no">039</span><span id="line-39">    * @return The order ID.</span>
-<span class="source-line-no">040</span><span id="line-40">    */</span>
-<span class="source-line-no">041</span><span id="line-41">   public long getId() {</span>
-<span class="source-line-no">042</span><span id="line-42">      return id;</span>
-<span class="source-line-no">043</span><span id="line-43">   }</span>
-<span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   /**</span>
-<span class="source-line-no">046</span><span id="line-46">    * Sets the order ID.</span>
-<span class="source-line-no">047</span><span id="line-47">    *</span>
-<span class="source-line-no">048</span><span id="line-48">    * @param value The new value.</span>
-<span class="source-line-no">049</span><span id="line-49">    * @return This object.</span>
-<span class="source-line-no">050</span><span id="line-50">    */</span>
-<span class="source-line-no">051</span><span id="line-51">   public Order setId(long value) {</span>
-<span class="source-line-no">052</span><span id="line-52">      id = value;</span>
-<span class="source-line-no">053</span><span id="line-53">      return this;</span>
-<span class="source-line-no">054</span><span id="line-54">   }</span>
-<span class="source-line-no">055</span><span id="line-55"></span>
-<span class="source-line-no">056</span><span id="line-56">   /**</span>
-<span class="source-line-no">057</span><span id="line-57">    * Returns the ID of the pet being ordered.</span>
-<span class="source-line-no">058</span><span id="line-58">    *</span>
-<span class="source-line-no">059</span><span id="line-59">    * @return The ID of the pet being ordered.</span>
-<span class="source-line-no">060</span><span id="line-60">    */</span>
-<span class="source-line-no">061</span><span id="line-61">   public long getPetId() {</span>
-<span class="source-line-no">062</span><span id="line-62">      return petId;</span>
-<span class="source-line-no">063</span><span id="line-63">   }</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   /**</span>
-<span class="source-line-no">066</span><span id="line-66">    * Sets the ID of the pet being ordered.</span>
-<span class="source-line-no">067</span><span id="line-67">    *</span>
-<span class="source-line-no">068</span><span id="line-68">    * @param value The new value.</span>
-<span class="source-line-no">069</span><span id="line-69">    * @return This object.</span>
-<span class="source-line-no">070</span><span id="line-70">    */</span>
-<span class="source-line-no">071</span><span id="line-71">   public Order setPetId(long value) {</span>
-<span class="source-line-no">072</span><span id="line-72">      petId = value;</span>
-<span class="source-line-no">073</span><span id="line-73">      return this;</span>
-<span class="source-line-no">074</span><span id="line-74">   }</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">   /**</span>
-<span class="source-line-no">077</span><span id="line-77">    * Returns the shipping date as an ISO 8601 string.</span>
-<span class="source-line-no">078</span><span id="line-78">    *</span>
-<span class="source-line-no">079</span><span id="line-79">    * @return The shipping date as an ISO 8601 string.  Can be &lt;jk&gt;null&lt;/jk&gt; if the order has not yet shipped.</span>
-<span class="source-line-no">080</span><span id="line-80">    */</span>
-<span class="source-line-no">081</span><span id="line-81">   public String getShipDate() {</span>
-<span class="source-line-no">082</span><span id="line-82">      return shipDate;</span>
-<span class="source-line-no">083</span><span id="line-83">   }</span>
-<span class="source-line-no">084</span><span id="line-84"></span>
-<span class="source-line-no">085</span><span id="line-85">   /**</span>
-<span class="source-line-no">086</span><span id="line-86">    * Sets the shipping date.</span>
-<span class="source-line-no">087</span><span id="line-87">    *</span>
-<span class="source-line-no">088</span><span id="line-88">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to indicate the order has not shipped.</span>
-<span class="source-line-no">089</span><span id="line-89">    * @return This object.</span>
-<span class="source-line-no">090</span><span id="line-90">    */</span>
-<span class="source-line-no">091</span><span id="line-91">   public Order setShipDate(String value) {</span>
-<span class="source-line-no">092</span><span id="line-92">      shipDate = value;</span>
-<span class="source-line-no">093</span><span id="line-93">      return this;</span>
-<span class="source-line-no">094</span><span id="line-94">   }</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">   /**</span>
-<span class="source-line-no">097</span><span id="line-97">    * Returns the lifecycle status of the order.</span>
-<span class="source-line-no">098</span><span id="line-98">    *</span>
-<span class="source-line-no">099</span><span id="line-99">    * @return The lifecycle status of the order.</span>
-<span class="source-line-no">100</span><span id="line-100">    */</span>
-<span class="source-line-no">101</span><span id="line-101">   public OrderStatus getStatus() {</span>
-<span class="source-line-no">102</span><span id="line-102">      return status;</span>
-<span class="source-line-no">103</span><span id="line-103">   }</span>
-<span class="source-line-no">104</span><span id="line-104"></span>
-<span class="source-line-no">105</span><span id="line-105">   /**</span>
-<span class="source-line-no">106</span><span id="line-106">    * Sets the lifecycle status of the order.</span>
-<span class="source-line-no">107</span><span id="line-107">    *</span>
-<span class="source-line-no">108</span><span id="line-108">    * @param value The new value.</span>
-<span class="source-line-no">109</span><span id="line-109">    * @return This object.</span>
-<span class="source-line-no">110</span><span id="line-110">    */</span>
-<span class="source-line-no">111</span><span id="line-111">   public Order setStatus(OrderStatus value) {</span>
-<span class="source-line-no">112</span><span id="line-112">      status = value;</span>
-<span class="source-line-no">113</span><span id="line-113">      return this;</span>
-<span class="source-line-no">114</span><span id="line-114">   }</span>
-<span class="source-line-no">115</span><span id="line-115">}</span>
+<span class="source-line-no">035</span><span id="line-35">   private double total;</span>
+<span class="source-line-no">036</span><span id="line-36">   private boolean expedited;</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">   /**</span>
+<span class="source-line-no">039</span><span id="line-39">    * Returns the order ID.</span>
+<span class="source-line-no">040</span><span id="line-40">    *</span>
+<span class="source-line-no">041</span><span id="line-41">    * @return The order ID.</span>
+<span class="source-line-no">042</span><span id="line-42">    */</span>
+<span class="source-line-no">043</span><span id="line-43">   public long getId() {</span>
+<span class="source-line-no">044</span><span id="line-44">      return id;</span>
+<span class="source-line-no">045</span><span id="line-45">   }</span>
+<span class="source-line-no">046</span><span id="line-46"></span>
+<span class="source-line-no">047</span><span id="line-47">   /**</span>
+<span class="source-line-no">048</span><span id="line-48">    * Sets the order ID.</span>
+<span class="source-line-no">049</span><span id="line-49">    *</span>
+<span class="source-line-no">050</span><span id="line-50">    * @param value The new value.</span>
+<span class="source-line-no">051</span><span id="line-51">    * @return This object.</span>
+<span class="source-line-no">052</span><span id="line-52">    */</span>
+<span class="source-line-no">053</span><span id="line-53">   public Order setId(long value) {</span>
+<span class="source-line-no">054</span><span id="line-54">      id = value;</span>
+<span class="source-line-no">055</span><span id="line-55">      return this;</span>
+<span class="source-line-no">056</span><span id="line-56">   }</span>
+<span class="source-line-no">057</span><span id="line-57"></span>
+<span class="source-line-no">058</span><span id="line-58">   /**</span>
+<span class="source-line-no">059</span><span id="line-59">    * Returns the ID of the pet being ordered.</span>
+<span class="source-line-no">060</span><span id="line-60">    *</span>
+<span class="source-line-no">061</span><span id="line-61">    * @return The ID of the pet being ordered.</span>
+<span class="source-line-no">062</span><span id="line-62">    */</span>
+<span class="source-line-no">063</span><span id="line-63">   public long getPetId() {</span>
+<span class="source-line-no">064</span><span id="line-64">      return petId;</span>
+<span class="source-line-no">065</span><span id="line-65">   }</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   /**</span>
+<span class="source-line-no">068</span><span id="line-68">    * Sets the ID of the pet being ordered.</span>
+<span class="source-line-no">069</span><span id="line-69">    *</span>
+<span class="source-line-no">070</span><span id="line-70">    * @param value The new value.</span>
+<span class="source-line-no">071</span><span id="line-71">    * @return This object.</span>
+<span class="source-line-no">072</span><span id="line-72">    */</span>
+<span class="source-line-no">073</span><span id="line-73">   public Order setPetId(long value) {</span>
+<span class="source-line-no">074</span><span id="line-74">      petId = value;</span>
+<span class="source-line-no">075</span><span id="line-75">      return this;</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   /**</span>
+<span class="source-line-no">079</span><span id="line-79">    * Returns the shipping date as an ISO 8601 string.</span>
+<span class="source-line-no">080</span><span id="line-80">    *</span>
+<span class="source-line-no">081</span><span id="line-81">    * @return The shipping date as an ISO 8601 string.  Can be &lt;jk&gt;null&lt;/jk&gt; if the order has not yet shipped.</span>
+<span class="source-line-no">082</span><span id="line-82">    */</span>
+<span class="source-line-no">083</span><span id="line-83">   public String getShipDate() {</span>
+<span class="source-line-no">084</span><span id="line-84">      return shipDate;</span>
+<span class="source-line-no">085</span><span id="line-85">   }</span>
+<span class="source-line-no">086</span><span id="line-86"></span>
+<span class="source-line-no">087</span><span id="line-87">   /**</span>
+<span class="source-line-no">088</span><span id="line-88">    * Sets the shipping date.</span>
+<span class="source-line-no">089</span><span id="line-89">    *</span>
+<span class="source-line-no">090</span><span id="line-90">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to indicate the order has not shipped.</span>
+<span class="source-line-no">091</span><span id="line-91">    * @return This object.</span>
+<span class="source-line-no">092</span><span id="line-92">    */</span>
+<span class="source-line-no">093</span><span id="line-93">   public Order setShipDate(String value) {</span>
+<span class="source-line-no">094</span><span id="line-94">      shipDate = value;</span>
+<span class="source-line-no">095</span><span id="line-95">      return this;</span>
+<span class="source-line-no">096</span><span id="line-96">   }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">   /**</span>
+<span class="source-line-no">099</span><span id="line-99">    * Returns the lifecycle status of the order.</span>
+<span class="source-line-no">100</span><span id="line-100">    *</span>
+<span class="source-line-no">101</span><span id="line-101">    * @return The lifecycle status of the order.</span>
+<span class="source-line-no">102</span><span id="line-102">    */</span>
+<span class="source-line-no">103</span><span id="line-103">   public OrderStatus getStatus() {</span>
+<span class="source-line-no">104</span><span id="line-104">      return status;</span>
+<span class="source-line-no">105</span><span id="line-105">   }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">   /**</span>
+<span class="source-line-no">108</span><span id="line-108">    * Sets the lifecycle status of the order.</span>
+<span class="source-line-no">109</span><span id="line-109">    *</span>
+<span class="source-line-no">110</span><span id="line-110">    * @param value The new value.</span>
+<span class="source-line-no">111</span><span id="line-111">    * @return This object.</span>
+<span class="source-line-no">112</span><span id="line-112">    */</span>
+<span class="source-line-no">113</span><span id="line-113">   public Order setStatus(OrderStatus value) {</span>
+<span class="source-line-no">114</span><span id="line-114">      status = value;</span>
+<span class="source-line-no">115</span><span id="line-115">      return this;</span>
+<span class="source-line-no">116</span><span id="line-116">   }</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">   /**</span>
+<span class="source-line-no">119</span><span id="line-119">    * Returns the order total in US dollars.</span>
+<span class="source-line-no">120</span><span id="line-120">    *</span>
+<span class="source-line-no">121</span><span id="line-121">    * @return The order total in US dollars.</span>
+<span class="source-line-no">122</span><span id="line-122">    */</span>
+<span class="source-line-no">123</span><span id="line-123">   public double getTotal() {</span>
+<span class="source-line-no">124</span><span id="line-124">      return total;</span>
+<span class="source-line-no">125</span><span id="line-125">   }</span>
+<span class="source-line-no">126</span><span id="line-126"></span>
+<span class="source-line-no">127</span><span id="line-127">   /**</span>
+<span class="source-line-no">128</span><span id="line-128">    * Sets the order total in US dollars.</span>
+<span class="source-line-no">129</span><span id="line-129">    *</span>
+<span class="source-line-no">130</span><span id="line-130">    * @param value The new value.</span>
+<span class="source-line-no">131</span><span id="line-131">    * @return This object.</span>
+<span class="source-line-no">132</span><span id="line-132">    */</span>
+<span class="source-line-no">133</span><span id="line-133">   public Order setTotal(double value) {</span>
+<span class="source-line-no">134</span><span id="line-134">      total = value;</span>
+<span class="source-line-no">135</span><span id="line-135">      return this;</span>
+<span class="source-line-no">136</span><span id="line-136">   }</span>
+<span class="source-line-no">137</span><span id="line-137"></span>
+<span class="source-line-no">138</span><span id="line-138">   /**</span>
+<span class="source-line-no">139</span><span id="line-139">    * Returns whether the order ships with priority handling.</span>
+<span class="source-line-no">140</span><span id="line-140">    *</span>
+<span class="source-line-no">141</span><span id="line-141">    * @return &lt;jk&gt;true&lt;/jk&gt; if the order is expedited.</span>
+<span class="source-line-no">142</span><span id="line-142">    */</span>
+<span class="source-line-no">143</span><span id="line-143">   public boolean isExpedited() {</span>
+<span class="source-line-no">144</span><span id="line-144">      return expedited;</span>
+<span class="source-line-no">145</span><span id="line-145">   }</span>
+<span class="source-line-no">146</span><span id="line-146"></span>
+<span class="source-line-no">147</span><span id="line-147">   /**</span>
+<span class="source-line-no">148</span><span id="line-148">    * Sets whether the order ships with priority handling.</span>
+<span class="source-line-no">149</span><span id="line-149">    *</span>
+<span class="source-line-no">150</span><span id="line-150">    * @param value The new value.</span>
+<span class="source-line-no">151</span><span id="line-151">    * @return This object.</span>
+<span class="source-line-no">152</span><span id="line-152">    */</span>
+<span class="source-line-no">153</span><span id="line-153">   public Order setExpedited(boolean value) {</span>
+<span class="source-line-no">154</span><span id="line-154">      expedited = value;</span>
+<span class="source-line-no">155</span><span id="line-155">      return this;</span>
+<span class="source-line-no">156</span><span id="line-156">   }</span>
+<span class="source-line-no">157</span><span id="line-157">}</span>
 
 
 

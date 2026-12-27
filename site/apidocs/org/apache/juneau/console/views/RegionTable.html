@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-57">RegionTable</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-55">RegionTable</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builds the server-rendered delivery tree for a <a href="RegionDef.html" title="class in org.apache.juneau.console.views"><code>RegionDef</code></a> &mdash; an <b>empty</b>
  <code>data-juneau-region</code> container plus <b>one sidecar per host</b> carrying every region descriptor that host
@@ -105,10 +105,6 @@ loadScripts(document, 'script');</script>
  expanded row</b> &mdash; a stamped <code>id</code> would collide across every open panel. This is exactly the split
  <a href="../widgets/BarSlot.html" title="class in org.apache.juneau.console.widgets"><code>BarSlot</code></a> already makes, for the same
  reason.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -231,7 +227,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_ATTR">
 <h3>REGION_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-60">REGION_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-58">REGION_ATTR</a></span></div>
 <div class="block">Marker attribute carrying a region's own id: <code>data-juneau-region</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -246,7 +242,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_TYPE_ATTR">
 <h3>REGION_TYPE_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-63">REGION_TYPE_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-61">REGION_TYPE_ATTR</a></span></div>
 <div class="block">Attribute carrying the region's type (<a href="RegionDef.html#TYPE_ROW_DETAIL"><code>RegionDef.TYPE_ROW_DETAIL</code></a> and friends).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -261,7 +257,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_POPULATE_ATTR">
 <h3>REGION_POPULATE_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-82">REGION_POPULATE_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-80">REGION_POPULATE_ATTR</a></span></div>
 <div class="block">Attribute carrying the region's <a href="RegionDef.html#populate">populator name</a>:
  <code>data-juneau-region-populate</code>.
 
@@ -290,7 +286,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_CONTRACT_ATTR">
 <h3>REGION_CONTRACT_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-85">REGION_CONTRACT_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-83">REGION_CONTRACT_ATTR</a></span></div>
 <div class="block">Attribute carrying <a href="RegionDef.html#CONTRACT_VERSION"><code>RegionDef.CONTRACT_VERSION</code></a> on the region container (the per-host handshake stamp).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -305,7 +301,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_CSRF_ATTR">
 <h3>REGION_CSRF_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-109">REGION_CSRF_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-107">REGION_CSRF_ATTR</a></span></div>
 <div class="block">Attribute carrying the enclosing response's CSRF token on a region host that is <b>not</b> a <code>&lt;table&gt;</code>
  &mdash; deliberately <a href="ViewTable.html#CSRF_ATTR"><code>ViewTable.CSRF_ATTR</code></a>, the <b>same</b> attribute the view table already
  stamps, not a region-specific second name.
@@ -339,7 +335,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_DECLARED_ATTR">
 <h3>REGION_DECLARED_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-119">REGION_DECLARED_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-117">REGION_DECLARED_ATTR</a></span></div>
 <div class="block">Attribute carrying the region's own contract descriptor (its <code>params</code> included) as JSON, for a region
  placed outside a sidecar-bearing host.
 
@@ -359,7 +355,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_META_ATTR">
 <h3>REGION_META_ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-122">REGION_META_ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-120">REGION_META_ATTR</a></span></div>
 <div class="block">Attribute the <code>id</code>-less <a href="#detailSidecar(java.util.List)"><code>detailSidecar(List)</code></a> form is found by.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -374,7 +370,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SIDECAR_ID_PREFIX">
 <h3>SIDECAR_ID_PREFIX</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-125">SIDECAR_ID_PREFIX</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-123">SIDECAR_ID_PREFIX</a></span></div>
 <div class="block">HTML <code>id</code> prefix for the <a href="#sidecar(java.lang.String,java.util.List)"><code>sidecar(String, List)</code></a> form.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -389,7 +385,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REGION_CLASS">
 <h3>REGION_CLASS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-128">REGION_CLASS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-126">REGION_CLASS</a></span></div>
 <div class="block">The <code>class</code> on every region container.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -412,7 +408,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.console.views.RegionDef)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-143">of</a></span><wbr><span class="parameters">(<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-141">of</a></span><wbr><span class="parameters">(<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</span></div>
 <div class="block">Emits one empty region container.
 
  <p>
@@ -430,7 +426,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.console.views.RegionDef,java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-161">of</a></span><wbr><span class="parameters">(<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-159">of</a></span><wbr><span class="parameters">(<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;csrfToken)</span></div>
 <div class="block">Emits one empty region container, optionally carrying the non-table host's CSRF stamp.
 
@@ -452,7 +448,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sidecar(java.lang.String,java.util.List)">
 <h3>sidecar</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Script.html" title="class in org.apache.juneau.bean.html5">Script</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-198">sidecar</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hostId,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Script.html" title="class in org.apache.juneau.bean.html5">Script</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-196">sidecar</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hostId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&gt;&nbsp;regions)</span></div>
 <div class="block">Emits the per-host sidecar with a document-unique HTML <code>id</code>.
 
@@ -473,7 +469,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="detailSidecar(java.util.List)">
 <h3>detailSidecar</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Script.html" title="class in org.apache.juneau.bean.html5">Script</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-220">detailSidecar</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&gt;&nbsp;regions)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../bean/html5/Script.html" title="class in org.apache.juneau.bean.html5">Script</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-218">detailSidecar</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&gt;&nbsp;regions)</span></div>
 <div class="block">Emits the <code>id</code>-less, attribute-found sidecar for a host whose subtree is cloned per row.
 
  <p>
@@ -494,7 +490,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="buildMeta(java.util.List)">
 <h3>buildMeta</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-239">buildMeta</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&gt;&nbsp;regions)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RegionTable.html#line-237">buildMeta</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&gt;&nbsp;regions)</span></div>
 <div class="block">Builds the sidecar envelope: the contract version once, then one descriptor per region in emit order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

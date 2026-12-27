@@ -225,72 +225,87 @@
 <span class="source-line-no">212</span><span id="line-212">      if (looksLikeNumber(s))</span>
 <span class="source-line-no">213</span><span id="line-213">         return true;</span>
 <span class="source-line-no">214</span><span id="line-214"></span>
-<span class="source-line-no">215</span><span id="line-215">      for (var i = 0; i &lt; s.length(); i++) {</span>
-<span class="source-line-no">216</span><span id="line-216">         var c = s.charAt(i);</span>
-<span class="source-line-no">217</span><span id="line-217">         if (c == '\n' || c == '\r')</span>
-<span class="source-line-no">218</span><span id="line-218">            return true;</span>
-<span class="source-line-no">219</span><span id="line-219">         if (specialChars.contains(c))</span>
-<span class="source-line-no">220</span><span id="line-220">            return true;</span>
-<span class="source-line-no">221</span><span id="line-221">         if (escapedChars.contains(c))</span>
-<span class="source-line-no">222</span><span id="line-222">            return true;</span>
-<span class="source-line-no">223</span><span id="line-223">      }</span>
-<span class="source-line-no">224</span><span id="line-224"></span>
-<span class="source-line-no">225</span><span id="line-225">      return false;</span>
-<span class="source-line-no">226</span><span id="line-226">   }</span>
-<span class="source-line-no">227</span><span id="line-227"></span>
-<span class="source-line-no">228</span><span id="line-228">   /**</span>
-<span class="source-line-no">229</span><span id="line-229">    * Returns &lt;jk&gt;true&lt;/jk&gt; if the string looks like a YAML number (integer, float, hex, or octal).</span>
-<span class="source-line-no">230</span><span id="line-230">    */</span>
-<span class="source-line-no">231</span><span id="line-231">   private static boolean looksLikeNumber(String s) {</span>
-<span class="source-line-no">232</span><span id="line-232">      if (s.isEmpty())</span>
-<span class="source-line-no">233</span><span id="line-233">         return false;</span>
-<span class="source-line-no">234</span><span id="line-234">      var c0 = s.charAt(0);</span>
-<span class="source-line-no">235</span><span id="line-235">      if (c0 == '+' || c0 == '-')</span>
-<span class="source-line-no">236</span><span id="line-236">         return s.length() &gt; 1 &amp;&amp; isDigitOrDot(s.charAt(1));</span>
-<span class="source-line-no">237</span><span id="line-237">      if (c0 == '.')</span>
-<span class="source-line-no">238</span><span id="line-238">         return s.length() &gt; 1 &amp;&amp; Character.isDigit(s.charAt(1));</span>
-<span class="source-line-no">239</span><span id="line-239">      if (c0 == '0' &amp;&amp; s.length() &gt; 1) {</span>
-<span class="source-line-no">240</span><span id="line-240">         var c1 = s.charAt(1);</span>
-<span class="source-line-no">241</span><span id="line-241">         if (c1 == 'x' || c1 == 'X' || c1 == 'o' || c1 == 'O')</span>
-<span class="source-line-no">242</span><span id="line-242">            return true;</span>
-<span class="source-line-no">243</span><span id="line-243">      }</span>
-<span class="source-line-no">244</span><span id="line-244">      return Character.isDigit(c0);</span>
-<span class="source-line-no">245</span><span id="line-245">   }</span>
-<span class="source-line-no">246</span><span id="line-246"></span>
-<span class="source-line-no">247</span><span id="line-247">   private static boolean isDigitOrDot(char c) {</span>
-<span class="source-line-no">248</span><span id="line-248">      return Character.isDigit(c) || c == '.';</span>
-<span class="source-line-no">249</span><span id="line-249">   }</span>
-<span class="source-line-no">250</span><span id="line-250"></span>
-<span class="source-line-no">251</span><span id="line-251">   /**</span>
-<span class="source-line-no">252</span><span id="line-252">    * Writes a double-quoted YAML string with proper escaping.</span>
-<span class="source-line-no">253</span><span id="line-253">    */</span>
-<span class="source-line-no">254</span><span id="line-254">   private void writeQuoted(String s) {</span>
-<span class="source-line-no">255</span><span id="line-255">      w('"');</span>
-<span class="source-line-no">256</span><span id="line-256">      if (s != null) {</span>
-<span class="source-line-no">257</span><span id="line-257">         for (var i = 0; i &lt; s.length(); i++) {</span>
-<span class="source-line-no">258</span><span id="line-258">            var c = s.charAt(i);</span>
-<span class="source-line-no">259</span><span id="line-259">            if (escapedChars.contains(c)) {</span>
-<span class="source-line-no">260</span><span id="line-260">               switch (c) {</span>
-<span class="source-line-no">261</span><span id="line-261">                  case '\\': w('\\').w('\\'); break;</span>
-<span class="source-line-no">262</span><span id="line-262">                  case '"':  w('\\').w('"'); break;</span>
-<span class="source-line-no">263</span><span id="line-263">                  case '\n': w('\\').w('n'); break;</span>
-<span class="source-line-no">264</span><span id="line-264">                  case '\t': w('\\').w('t'); break;</span>
-<span class="source-line-no">265</span><span id="line-265">                  case '\r': w('\\').w('r'); break;</span>
-<span class="source-line-no">266</span><span id="line-266">                  case '\0': w('\\').w('0'); break;</span>
-<span class="source-line-no">267</span><span id="line-267">                  case '\u0007': w('\\').w('a'); break;</span>
-<span class="source-line-no">268</span><span id="line-268">                  case '\b': w('\\').w('b'); break;</span>
-<span class="source-line-no">269</span><span id="line-269">                  case '\f': w('\\').w('f'); break;</span>
-<span class="source-line-no">270</span><span id="line-270">                  case '\u001b': w('\\').w('e'); break;</span>
-<span class="source-line-no">271</span><span id="line-271">                  default: w(c);</span>
-<span class="source-line-no">272</span><span id="line-272">               }</span>
-<span class="source-line-no">273</span><span id="line-273">            } else {</span>
-<span class="source-line-no">274</span><span id="line-274">               w(c);</span>
-<span class="source-line-no">275</span><span id="line-275">            }</span>
-<span class="source-line-no">276</span><span id="line-276">         }</span>
-<span class="source-line-no">277</span><span id="line-277">      }</span>
-<span class="source-line-no">278</span><span id="line-278">      w('"');</span>
-<span class="source-line-no">279</span><span id="line-279">   }</span>
-<span class="source-line-no">280</span><span id="line-280">}</span>
+<span class="source-line-no">215</span><span id="line-215">      // Block indicators and document markers at the start of a plain scalar.</span>
+<span class="source-line-no">216</span><span id="line-216">      var first = s.charAt(0);</span>
+<span class="source-line-no">217</span><span id="line-217">      if ((first == '-' || first == '?') &amp;&amp; (s.length() == 1 || s.charAt(1) == ' ' || s.charAt(1) == '\t'))</span>
+<span class="source-line-no">218</span><span id="line-218">         return true;</span>
+<span class="source-line-no">219</span><span id="line-219">      if (s.startsWith("---") || s.startsWith("..."))</span>
+<span class="source-line-no">220</span><span id="line-220">         return true;</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">      for (var i = 0; i &lt; s.length(); i++) {</span>
+<span class="source-line-no">223</span><span id="line-223">         var c = s.charAt(i);</span>
+<span class="source-line-no">224</span><span id="line-224">         if (c == '\n' || c == '\r')</span>
+<span class="source-line-no">225</span><span id="line-225">            return true;</span>
+<span class="source-line-no">226</span><span id="line-226">         if (specialChars.contains(c))</span>
+<span class="source-line-no">227</span><span id="line-227">            return true;</span>
+<span class="source-line-no">228</span><span id="line-228">         if (escapedChars.contains(c))</span>
+<span class="source-line-no">229</span><span id="line-229">            return true;</span>
+<span class="source-line-no">230</span><span id="line-230">         if (isControl(c))</span>
+<span class="source-line-no">231</span><span id="line-231">            return true;</span>
+<span class="source-line-no">232</span><span id="line-232">      }</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">      return false;</span>
+<span class="source-line-no">235</span><span id="line-235">   }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">   private static boolean isControl(char c) {</span>
+<span class="source-line-no">238</span><span id="line-238">      return c &lt; 0x20 || c == 0x7f || c == 0x85 || c == 0x2028 || c == 0x2029;</span>
+<span class="source-line-no">239</span><span id="line-239">   }</span>
+<span class="source-line-no">240</span><span id="line-240"></span>
+<span class="source-line-no">241</span><span id="line-241">   /**</span>
+<span class="source-line-no">242</span><span id="line-242">    * Returns &lt;jk&gt;true&lt;/jk&gt; if the string looks like a YAML number (integer, float, hex, or octal).</span>
+<span class="source-line-no">243</span><span id="line-243">    */</span>
+<span class="source-line-no">244</span><span id="line-244">   private static boolean looksLikeNumber(String s) {</span>
+<span class="source-line-no">245</span><span id="line-245">      if (s.isEmpty())</span>
+<span class="source-line-no">246</span><span id="line-246">         return false;</span>
+<span class="source-line-no">247</span><span id="line-247">      var c0 = s.charAt(0);</span>
+<span class="source-line-no">248</span><span id="line-248">      if (c0 == '+' || c0 == '-')</span>
+<span class="source-line-no">249</span><span id="line-249">         return s.length() &gt; 1 &amp;&amp; isDigitOrDot(s.charAt(1));</span>
+<span class="source-line-no">250</span><span id="line-250">      if (c0 == '.')</span>
+<span class="source-line-no">251</span><span id="line-251">         return s.length() &gt; 1 &amp;&amp; Character.isDigit(s.charAt(1));</span>
+<span class="source-line-no">252</span><span id="line-252">      if (c0 == '0' &amp;&amp; s.length() &gt; 1) {</span>
+<span class="source-line-no">253</span><span id="line-253">         var c1 = s.charAt(1);</span>
+<span class="source-line-no">254</span><span id="line-254">         if (c1 == 'x' || c1 == 'X' || c1 == 'o' || c1 == 'O')</span>
+<span class="source-line-no">255</span><span id="line-255">            return true;</span>
+<span class="source-line-no">256</span><span id="line-256">      }</span>
+<span class="source-line-no">257</span><span id="line-257">      return Character.isDigit(c0);</span>
+<span class="source-line-no">258</span><span id="line-258">   }</span>
+<span class="source-line-no">259</span><span id="line-259"></span>
+<span class="source-line-no">260</span><span id="line-260">   private static boolean isDigitOrDot(char c) {</span>
+<span class="source-line-no">261</span><span id="line-261">      return Character.isDigit(c) || c == '.';</span>
+<span class="source-line-no">262</span><span id="line-262">   }</span>
+<span class="source-line-no">263</span><span id="line-263"></span>
+<span class="source-line-no">264</span><span id="line-264">   /**</span>
+<span class="source-line-no">265</span><span id="line-265">    * Writes a double-quoted YAML string with proper escaping.</span>
+<span class="source-line-no">266</span><span id="line-266">    */</span>
+<span class="source-line-no">267</span><span id="line-267">   private void writeQuoted(String s) {</span>
+<span class="source-line-no">268</span><span id="line-268">      w('"');</span>
+<span class="source-line-no">269</span><span id="line-269">      if (s != null) {</span>
+<span class="source-line-no">270</span><span id="line-270">         for (var i = 0; i &lt; s.length(); i++) {</span>
+<span class="source-line-no">271</span><span id="line-271">            var c = s.charAt(i);</span>
+<span class="source-line-no">272</span><span id="line-272">            if (escapedChars.contains(c)) {</span>
+<span class="source-line-no">273</span><span id="line-273">               switch (c) {</span>
+<span class="source-line-no">274</span><span id="line-274">                  case '\\': w('\\').w('\\'); break;</span>
+<span class="source-line-no">275</span><span id="line-275">                  case '"':  w('\\').w('"'); break;</span>
+<span class="source-line-no">276</span><span id="line-276">                  case '\n': w('\\').w('n'); break;</span>
+<span class="source-line-no">277</span><span id="line-277">                  case '\t': w('\\').w('t'); break;</span>
+<span class="source-line-no">278</span><span id="line-278">                  case '\r': w('\\').w('r'); break;</span>
+<span class="source-line-no">279</span><span id="line-279">                  case '\0': w('\\').w('0'); break;</span>
+<span class="source-line-no">280</span><span id="line-280">                  case '\u0007': w('\\').w('a'); break;</span>
+<span class="source-line-no">281</span><span id="line-281">                  case '\b': w('\\').w('b'); break;</span>
+<span class="source-line-no">282</span><span id="line-282">                  case '\f': w('\\').w('f'); break;</span>
+<span class="source-line-no">283</span><span id="line-283">                  case '\u001b': w('\\').w('e'); break;</span>
+<span class="source-line-no">284</span><span id="line-284">                  default: w(c);</span>
+<span class="source-line-no">285</span><span id="line-285">               }</span>
+<span class="source-line-no">286</span><span id="line-286">            } else if (isControl(c)) {</span>
+<span class="source-line-no">287</span><span id="line-287">               w("\\u").w(String.format("%04x", (int)c));</span>
+<span class="source-line-no">288</span><span id="line-288">            } else {</span>
+<span class="source-line-no">289</span><span id="line-289">               w(c);</span>
+<span class="source-line-no">290</span><span id="line-290">            }</span>
+<span class="source-line-no">291</span><span id="line-291">         }</span>
+<span class="source-line-no">292</span><span id="line-292">      }</span>
+<span class="source-line-no">293</span><span id="line-293">      w('"');</span>
+<span class="source-line-no">294</span><span id="line-294">   }</span>
+<span class="source-line-no">295</span><span id="line-295">}</span>
 
 
 

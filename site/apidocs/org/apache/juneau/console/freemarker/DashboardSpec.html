@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-45">DashboardSpec</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-44">DashboardSpec</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A dashboard: a rail of filter sections beside a grid of card panels, with a status header and optional persistence.
 
@@ -95,13 +95,10 @@ loadScripts(document, 'script');</script>
          RangeSection.<jsm>quick</jsm>(<js>"7d"</js>, <js>"30d"</js>).publishes(Topics.<jsm>filter</jsm>(<js>"range"</js>))))
       .grid(2)
       .panel(<jv>daily</jv>).panel(<jv>byReason</jv>).panel(<js>"notes"</js>, 2)
+      .editableLayout()
       .status(Topics.<jsm>data</jsm>(<js>"orders"</js>))
       .persist(PersistSpec.<jsm>page</jsm>(<js>"app.orders"</js>).topics(Topics.<jsm>filter</jsm>(<js>"range"</js>)).shareLink()));
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -122,6 +119,16 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a dashboard.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#editableLayout()" class="member-name-link">editableLayout</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Lets each viewer reorder, resize and hide panels and reorder rail sections, saving the choice in the browser.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#editableLayout(int)" class="member-name-link">editableLayout</a><wbr>(int&nbsp;version)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Lets each viewer reorder, resize and hide panels and reorder rail sections, saving the choice in the browser.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#grid(int)" class="member-name-link">grid</a><wbr>(int&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the number of grid columns.</div>
@@ -139,15 +146,29 @@ loadScripts(document, 'script');</script>
 <div class="block">Appends a panel for a card already added to the page.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.CardSpec)" class="member-name-link">panel</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(java.lang.String,int,boolean)" class="member-name-link">panel</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+ int&nbsp;span,
+ boolean&nbsp;required)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Appends a card panel spanning one column.</div>
+<div class="block">Appends a panel for a card already added to the page that viewers cannot hide when the layout is editable.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.CardSpec,int)" class="member-name-link">panel</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
- int&nbsp;span)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.CardSpec)" class="member-name-link">panel</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Appends a card panel spanning one column.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.CardSpec,int)" class="member-name-link">panel</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
+ int&nbsp;span)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Appends a card panel.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.CardSpec,int,boolean)" class="member-name-link">panel</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
+ int&nbsp;span,
+ boolean&nbsp;required)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Appends a card panel that viewers cannot hide when the layout is editable.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.ChartDef)" class="member-name-link">panel</a><wbr>(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart)</code></div>
@@ -161,28 +182,35 @@ loadScripts(document, 'script');</script>
 <div class="block">Appends a chart panel.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#persist(org.apache.juneau.console.freemarker.PersistSpec)" class="member-name-link">persist</a><wbr>(<a href="PersistSpec.html" title="class in org.apache.juneau.console.freemarker">PersistSpec</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#panel(org.apache.juneau.console.freemarker.ChartDef,int,boolean)" class="member-name-link">panel</a><wbr>(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart,
+ int&nbsp;span,
+ boolean&nbsp;required)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Appends a chart panel that viewers cannot hide when the layout is editable.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#persist(org.apache.juneau.console.freemarker.PersistSpec)" class="member-name-link">persist</a><wbr>(<a href="PersistSpec.html" title="class in org.apache.juneau.console.freemarker">PersistSpec</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Saves and restores state topics.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rail(org.apache.juneau.console.freemarker.Rail)" class="member-name-link">rail</a><wbr>(<a href="Rail.html" title="class in org.apache.juneau.console.freemarker">Rail</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rail(org.apache.juneau.console.freemarker.Rail)" class="member-name-link">rail</a><wbr>(<a href="Rail.html" title="class in org.apache.juneau.console.freemarker">Rail</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the rail.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#status(java.lang.String...)" class="member-name-link">status</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topics)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#status(java.lang.String...)" class="member-name-link">status</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topics)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Binds the status header to data sources.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the heading.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJson()" class="member-name-link">toJson</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJson()" class="member-name-link">toJson</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks this dashboard against no page cards and returns its JSON.</div>
 </div>
 </div>
@@ -205,7 +233,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-76">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-78">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Creates a dashboard.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -219,7 +247,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title(java.lang.String)">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-86">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-88">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the heading.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -232,7 +260,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rail(org.apache.juneau.console.freemarker.Rail)">
 <h3>rail</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-97">rail</a></span><wbr><span class="parameters">(<a href="Rail.html" title="class in org.apache.juneau.console.freemarker">Rail</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-99">rail</a></span><wbr><span class="parameters">(<a href="Rail.html" title="class in org.apache.juneau.console.freemarker">Rail</a>&nbsp;value)</span></div>
 <div class="block">Sets the rail.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -245,7 +273,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="grid(int)">
 <h3>grid</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-108">grid</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-110">grid</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Sets the number of grid columns.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -258,7 +286,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="panel(org.apache.juneau.console.freemarker.ChartDef)">
 <h3>panel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-123">panel</a></span><wbr><span class="parameters">(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-125">panel</a></span><wbr><span class="parameters">(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart)</span></div>
 <div class="block">Appends a chart panel spanning one column.
 
  <p>
@@ -275,7 +303,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="panel(org.apache.juneau.console.freemarker.ChartDef,int)">
 <h3>panel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-138">panel</a></span><wbr><span class="parameters">(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-140">panel</a></span><wbr><span class="parameters">(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart,
  int&nbsp;span)</span></div>
 <div class="block">Appends a chart panel.
 
@@ -294,7 +322,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="panel(org.apache.juneau.console.freemarker.CardSpec)">
 <h3>panel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-149">panel</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-151">panel</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</span></div>
 <div class="block">Appends a card panel spanning one column.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -307,7 +335,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="panel(org.apache.juneau.console.freemarker.CardSpec,int)">
 <h3>panel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-160">panel</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-162">panel</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
  int&nbsp;span)</span></div>
 <div class="block">Appends a card panel.</div>
 <dl class="notes">
@@ -322,7 +350,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="panel(java.lang.String)">
 <h3>panel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-172">panel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-174">panel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId)</span></div>
 <div class="block">Appends a panel for a card already added to the page (for example with <code>PageSpec.html(...)</code>), spanning one
  column.</div>
 <dl class="notes">
@@ -336,7 +364,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="panel(java.lang.String,int)">
 <h3>panel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-183">panel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-185">panel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
  int&nbsp;span)</span></div>
 <div class="block">Appends a panel for a card already added to the page.</div>
 <dl class="notes">
@@ -349,9 +377,60 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="panel(org.apache.juneau.console.freemarker.ChartDef,int,boolean)">
+<h3>panel</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-198">panel</a></span><wbr><span class="parameters">(<a href="ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a>&nbsp;chart,
+ int&nbsp;span,
+ boolean&nbsp;required)</span></div>
+<div class="block">Appends a chart panel that viewers cannot hide when the layout is editable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>chart</code> - The chart.</dd>
+<dd><code>span</code> - The columns it spans, 1 to <a href="#grid(int)"><code>grid(int)</code></a>.</dd>
+<dd><code>required</code> - <jk>true</jk> if the viewer may not hide this panel.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="panel(org.apache.juneau.console.freemarker.CardSpec,int,boolean)">
+<h3>panel</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-211">panel</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
+ int&nbsp;span,
+ boolean&nbsp;required)</span></div>
+<div class="block">Appends a card panel that viewers cannot hide when the layout is editable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>card</code> - The card.</dd>
+<dd><code>span</code> - The columns it spans, 1 to <a href="#grid(int)"><code>grid(int)</code></a>.</dd>
+<dd><code>required</code> - <jk>true</jk> if the viewer may not hide this panel.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="panel(java.lang.String,int,boolean)">
+<h3>panel</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-224">panel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+ int&nbsp;span,
+ boolean&nbsp;required)</span></div>
+<div class="block">Appends a panel for a card already added to the page that viewers cannot hide when the layout is editable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>cardId</code> - The card id.</dd>
+<dd><code>span</code> - The columns it spans, 1 to <a href="#grid(int)"><code>grid(int)</code></a>.</dd>
+<dd><code>required</code> - <jk>true</jk> if the viewer may not hide this panel.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="status(java.lang.String...)">
 <h3>status</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-194">status</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topics)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-235">status</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topics)</span></div>
 <div class="block">Binds the status header to data sources.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -364,7 +443,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="persist(org.apache.juneau.console.freemarker.PersistSpec)">
 <h3>persist</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-205">persist</a></span><wbr><span class="parameters">(<a href="PersistSpec.html" title="class in org.apache.juneau.console.freemarker">PersistSpec</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-246">persist</a></span><wbr><span class="parameters">(<a href="PersistSpec.html" title="class in org.apache.juneau.console.freemarker">PersistSpec</a>&nbsp;value)</span></div>
 <div class="block">Saves and restores state topics.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -375,9 +454,37 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="editableLayout()">
+<h3>editableLayout</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-260">editableLayout</a></span>()</div>
+<div class="block">Lets each viewer reorder, resize and hide panels and reorder rail sections, saving the choice in the browser.
+
+ <p>
+ The layout version is 1; see <a href="#editableLayout(int)"><code>editableLayout(int)</code></a> to discard saved layouts after a redesign.
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="editableLayout(int)">
+<h3>editableLayout</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-270">editableLayout</a></span><wbr><span class="parameters">(int&nbsp;version)</span></div>
+<div class="block">Lets each viewer reorder, resize and hide panels and reorder rail sections, saving the choice in the browser.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>version</code> - The layout version, at least 1.  Bump it when the authored panels change shape so saved layouts are discarded.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="toJson()">
 <h3>toJson</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-231">toJson</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DashboardSpec.html#line-297">toJson</a></span>()</div>
 <div class="block">Checks this dashboard against no page cards and returns its JSON.  <code>PageSpec.dashboard</code> calls
  <code>toJson(Map)</code> instead, so by-id panels resolve.</div>
 <dl class="notes">

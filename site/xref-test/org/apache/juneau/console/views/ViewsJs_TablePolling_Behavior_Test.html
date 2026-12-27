@@ -377,11 +377,17 @@
 <a class="jxr_linenumber" name="L369" href="#L369">369</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"autoRefresh_coexistsWithDeclaredPoll"</span>));
 <a class="jxr_linenumber" name="L370" href="#L370">370</a> 	}
 <a class="jxr_linenumber" name="L371" href="#L371">371</a> 
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 	@Test <strong class="jxr_keyword">void</strong> g03_autoRefresh_offTearsDownAnyPriorTimer() {
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 	@Test <strong class="jxr_keyword">void</strong> h01_cachedTable_runsNoSeparatePollTimer() {
 <a class="jxr_linenumber" name="L373" href="#L373">373</a> 		<strong class="jxr_keyword">var</strong> r = report();
-<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"autoRefresh_offTearsDownPriorTimer"</span>));
-<a class="jxr_linenumber" name="L375" href="#L375">375</a> 	}
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> }
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"cachedTable_registersNoPollTimer"</span>));
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"plainTable_stillRegistersPollTimer"</span>));
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 	}
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 	@Test <strong class="jxr_keyword">void</strong> g03_autoRefresh_offTearsDownAnyPriorTimer() {
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">var</strong> r = report();
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"autoRefresh_offTearsDownPriorTimer"</span>));
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 	}
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

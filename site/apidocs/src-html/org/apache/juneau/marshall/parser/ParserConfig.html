@@ -256,51 +256,50 @@
 <span class="source-line-no">243</span><span id="line-243">    * &lt;/ul&gt;</span>
 <span class="source-line-no">244</span><span id="line-244">    *</span>
 <span class="source-line-no">245</span><span id="line-245">    * @return The annotation value.</span>
-<span class="source-line-no">246</span><span id="line-246">    * @since 10.0.0</span>
-<span class="source-line-no">247</span><span id="line-247">    */</span>
-<span class="source-line-no">248</span><span id="line-248">   String nulls() default "";</span>
-<span class="source-line-no">249</span><span id="line-249"></span>
-<span class="source-line-no">250</span><span id="line-250">   /**</span>
-<span class="source-line-no">251</span><span id="line-251">    * Unbuffered.</span>
-<span class="source-line-no">252</span><span id="line-252">    *</span>
-<span class="source-line-no">253</span><span id="line-253">    * &lt;p&gt;</span>
-<span class="source-line-no">254</span><span id="line-254">    * If &lt;js&gt;"true"&lt;/js&gt;, don't use internal buffering during parsing.</span>
-<span class="source-line-no">255</span><span id="line-255">    *</span>
-<span class="source-line-no">256</span><span id="line-256">    * &lt;p&gt;</span>
-<span class="source-line-no">257</span><span id="line-257">    * This is useful in cases when you want to parse the same input stream or reader multiple times</span>
-<span class="source-line-no">258</span><span id="line-258">    * because it may contain multiple independent POJOs to parse.</span>
-<span class="source-line-no">259</span><span id="line-259">    * &lt;br&gt;Buffering would cause the parser to read past the current POJO in the stream.</span>
-<span class="source-line-no">260</span><span id="line-260">    *</span>
-<span class="source-line-no">261</span><span id="line-261">    * &lt;ul class='values'&gt;</span>
-<span class="source-line-no">262</span><span id="line-262">    *    &lt;li&gt;&lt;js&gt;"true"&lt;/js&gt;</span>
-<span class="source-line-no">263</span><span id="line-263">    *    &lt;li&gt;&lt;js&gt;"false"&lt;/js&gt; (default)</span>
-<span class="source-line-no">264</span><span id="line-264">    * &lt;/ul&gt;</span>
-<span class="source-line-no">265</span><span id="line-265">    *</span>
-<span class="source-line-no">266</span><span id="line-266">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">267</span><span id="line-267">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">268</span><span id="line-268">    *       This only allows for multi-input streams for the following parsers:</span>
-<span class="source-line-no">269</span><span id="line-269">    *       &lt;ul&gt;</span>
-<span class="source-line-no">270</span><span id="line-270">    *          &lt;li class='jc'&gt;{@link JsonParser}</span>
-<span class="source-line-no">271</span><span id="line-271">    *          &lt;li class='jc'&gt;{@link UonParser}</span>
-<span class="source-line-no">272</span><span id="line-272">    *       &lt;/ul&gt;</span>
-<span class="source-line-no">273</span><span id="line-273">    *       It has no effect on the following parsers:</span>
-<span class="source-line-no">274</span><span id="line-274">    *       &lt;ul&gt;</span>
-<span class="source-line-no">275</span><span id="line-275">    *          &lt;li class='jc'&gt;{@link MsgPackParser} - It already doesn't use buffering.</span>
-<span class="source-line-no">276</span><span id="line-276">    *          &lt;li class='jc'&gt;{@link XmlParser}, {@link HtmlParser} - These use StAX which doesn't allow for more than one root element anyway.</span>
-<span class="source-line-no">277</span><span id="line-277">    *          &lt;li&gt;RDF parsers - These read everything into an internal model before any parsing begins.</span>
-<span class="source-line-no">278</span><span id="line-278">    *       &lt;/ul&gt;</span>
-<span class="source-line-no">279</span><span id="line-279">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">280</span><span id="line-280">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver"&gt;VarResolver.DEFAULT&lt;/a&gt; (e.g. &lt;js&gt;"${C:myConfigVar}"&lt;/js&gt;).</span>
-<span class="source-line-no">281</span><span id="line-281">    * &lt;/ul&gt;</span>
-<span class="source-line-no">282</span><span id="line-282">    *</span>
-<span class="source-line-no">283</span><span id="line-283">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">284</span><span id="line-284">    *    &lt;li class='jm'&gt;{@link Parser.Builder#unbuffered()}</span>
-<span class="source-line-no">285</span><span id="line-285">    * &lt;/ul&gt;</span>
-<span class="source-line-no">286</span><span id="line-286">    *</span>
-<span class="source-line-no">287</span><span id="line-287">    * @return The annotation value.</span>
-<span class="source-line-no">288</span><span id="line-288">    */</span>
-<span class="source-line-no">289</span><span id="line-289">   String unbuffered() default "";</span>
-<span class="source-line-no">290</span><span id="line-290">}</span>
+<span class="source-line-no">246</span><span id="line-246">    */</span>
+<span class="source-line-no">247</span><span id="line-247">   String nulls() default "";</span>
+<span class="source-line-no">248</span><span id="line-248"></span>
+<span class="source-line-no">249</span><span id="line-249">   /**</span>
+<span class="source-line-no">250</span><span id="line-250">    * Unbuffered.</span>
+<span class="source-line-no">251</span><span id="line-251">    *</span>
+<span class="source-line-no">252</span><span id="line-252">    * &lt;p&gt;</span>
+<span class="source-line-no">253</span><span id="line-253">    * If &lt;js&gt;"true"&lt;/js&gt;, don't use internal buffering during parsing.</span>
+<span class="source-line-no">254</span><span id="line-254">    *</span>
+<span class="source-line-no">255</span><span id="line-255">    * &lt;p&gt;</span>
+<span class="source-line-no">256</span><span id="line-256">    * This is useful in cases when you want to parse the same input stream or reader multiple times</span>
+<span class="source-line-no">257</span><span id="line-257">    * because it may contain multiple independent POJOs to parse.</span>
+<span class="source-line-no">258</span><span id="line-258">    * &lt;br&gt;Buffering would cause the parser to read past the current POJO in the stream.</span>
+<span class="source-line-no">259</span><span id="line-259">    *</span>
+<span class="source-line-no">260</span><span id="line-260">    * &lt;ul class='values'&gt;</span>
+<span class="source-line-no">261</span><span id="line-261">    *    &lt;li&gt;&lt;js&gt;"true"&lt;/js&gt;</span>
+<span class="source-line-no">262</span><span id="line-262">    *    &lt;li&gt;&lt;js&gt;"false"&lt;/js&gt; (default)</span>
+<span class="source-line-no">263</span><span id="line-263">    * &lt;/ul&gt;</span>
+<span class="source-line-no">264</span><span id="line-264">    *</span>
+<span class="source-line-no">265</span><span id="line-265">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">266</span><span id="line-266">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">267</span><span id="line-267">    *       This only allows for multi-input streams for the following parsers:</span>
+<span class="source-line-no">268</span><span id="line-268">    *       &lt;ul&gt;</span>
+<span class="source-line-no">269</span><span id="line-269">    *          &lt;li class='jc'&gt;{@link JsonParser}</span>
+<span class="source-line-no">270</span><span id="line-270">    *          &lt;li class='jc'&gt;{@link UonParser}</span>
+<span class="source-line-no">271</span><span id="line-271">    *       &lt;/ul&gt;</span>
+<span class="source-line-no">272</span><span id="line-272">    *       It has no effect on the following parsers:</span>
+<span class="source-line-no">273</span><span id="line-273">    *       &lt;ul&gt;</span>
+<span class="source-line-no">274</span><span id="line-274">    *          &lt;li class='jc'&gt;{@link MsgPackParser} - It already doesn't use buffering.</span>
+<span class="source-line-no">275</span><span id="line-275">    *          &lt;li class='jc'&gt;{@link XmlParser}, {@link HtmlParser} - These use StAX which doesn't allow for more than one root element anyway.</span>
+<span class="source-line-no">276</span><span id="line-276">    *          &lt;li&gt;RDF parsers - These read everything into an internal model before any parsing begins.</span>
+<span class="source-line-no">277</span><span id="line-277">    *       &lt;/ul&gt;</span>
+<span class="source-line-no">278</span><span id="line-278">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">279</span><span id="line-279">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver"&gt;VarResolver.DEFAULT&lt;/a&gt; (e.g. &lt;js&gt;"${C:myConfigVar}"&lt;/js&gt;).</span>
+<span class="source-line-no">280</span><span id="line-280">    * &lt;/ul&gt;</span>
+<span class="source-line-no">281</span><span id="line-281">    *</span>
+<span class="source-line-no">282</span><span id="line-282">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">283</span><span id="line-283">    *    &lt;li class='jm'&gt;{@link Parser.Builder#unbuffered()}</span>
+<span class="source-line-no">284</span><span id="line-284">    * &lt;/ul&gt;</span>
+<span class="source-line-no">285</span><span id="line-285">    *</span>
+<span class="source-line-no">286</span><span id="line-286">    * @return The annotation value.</span>
+<span class="source-line-no">287</span><span id="line-287">    */</span>
+<span class="source-line-no">288</span><span id="line-288">   String unbuffered() default "";</span>
+<span class="source-line-no">289</span><span id="line-289">}</span>
 
 
 

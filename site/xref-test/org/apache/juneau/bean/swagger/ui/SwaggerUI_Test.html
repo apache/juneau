@@ -633,7 +633,16 @@
 <a class="jxr_linenumber" name="L625" href="#L625">625</a> 		assertTrue(html.contains(<span class="jxr_string">"function selectExample"</span>), () -&gt; <span class="jxr_string">"Script content missing"</span>);
 <a class="jxr_linenumber" name="L626" href="#L626">626</a> 		assertFalse(html.contains(<span class="jxr_string">"nil"</span>), () -&gt; <span class="jxr_string">"Unexpected nil attribute: "</span> + html);
 <a class="jxr_linenumber" name="L627" href="#L627">627</a> 	}
-<a class="jxr_linenumber" name="L628" href="#L628">628</a> }
+<a class="jxr_linenumber" name="L628" href="#L628">628</a> 
+<a class="jxr_linenumber" name="L629" href="#L629">629</a> 	<em class="jxr_comment">// Multi-line description without commas is rendered with line breaks.</em>
+<a class="jxr_linenumber" name="L630" href="#L630">630</a> 	@Test <strong class="jxr_keyword">void</strong> a99_swaggerWithNewlinesNoComma_rendersLineBreaks() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L631" href="#L631">631</a> 		<strong class="jxr_keyword">var</strong> swagger = swagger()
+<a class="jxr_linenumber" name="L632" href="#L632">632</a> 			.setInfo(info(<span class="jxr_string">"Test API"</span>, <span class="jxr_string">"1.0.0"</span>)
+<a class="jxr_linenumber" name="L633" href="#L633">633</a> 				.setDescription(<span class="jxr_string">"LineOne \nLineTwo"</span>));
+<a class="jxr_linenumber" name="L634" href="#L634">634</a> 		<strong class="jxr_keyword">var</strong> result = stripResources(<strong class="jxr_keyword">new</strong> SwaggerUI().swap(bs, swagger));
+<a class="jxr_linenumber" name="L635" href="#L635">635</a> 		assertTrue(result.matches(<span class="jxr_string">"(?s).*LineOne&lt;sp&gt; &lt;/sp&gt;&lt;br&#92;&#92;s*/&gt;LineTwo.*"</span>), result);
+<a class="jxr_linenumber" name="L636" href="#L636">636</a> 	}
+<a class="jxr_linenumber" name="L637" href="#L637">637</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -37,7 +37,7 @@
 <span class="source-line-no">024</span><span id="line-24"> * Builds the standard table ribbon.</span>
 <span class="source-line-no">025</span><span id="line-25"> *</span>
 <span class="source-line-no">026</span><span id="line-26"> * &lt;p&gt;</span>
-<span class="source-line-no">027</span><span id="line-27"> * {@code [search] [create] [filters] [export: copy/csv/link + extras] [view: collapse / columns / reset] [refresh]}</span>
+<span class="source-line-no">027</span><span id="line-27"> * {@code [search] [create] [filters] [export: server export / export buttons / link] [view: collapse / columns / reset] [refresh]}</span>
 <span class="source-line-no">028</span><span id="line-28"> *</span>
 <span class="source-line-no">029</span><span id="line-29"> * &lt;p&gt;</span>
 <span class="source-line-no">030</span><span id="line-30"> * Each slot has a canonical group, so the ribbon sorts the same way everywhere:</span>
@@ -48,7 +48,7 @@
 <span class="source-line-no">035</span><span id="line-35"> *    &lt;tr&gt;&lt;td&gt;search&lt;/td&gt;&lt;td&gt;{@code search}&lt;/td&gt;&lt;td&gt;{@code search}&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="source-line-no">036</span><span id="line-36"> *    &lt;tr&gt;&lt;td&gt;create&lt;/td&gt;&lt;td&gt;{@code entity}&lt;/td&gt;&lt;td&gt;your {@link Standard#create(RibbonItem...)} items&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="source-line-no">037</span><span id="line-37"> *    &lt;tr&gt;&lt;td&gt;filters&lt;/td&gt;&lt;td&gt;{@code filter}&lt;/td&gt;&lt;td&gt;your {@link Standard#filter(RibbonItem...)} items&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">038</span><span id="line-38"> *    &lt;tr&gt;&lt;td&gt;export&lt;/td&gt;&lt;td&gt;{@code export}&lt;/td&gt;&lt;td&gt;{@code export} (buttons {@code copy}, {@code csv} plus extras), {@code link}&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">038</span><span id="line-38"> *    &lt;tr&gt;&lt;td&gt;export&lt;/td&gt;&lt;td&gt;{@code export}&lt;/td&gt;&lt;td&gt;{@code export} (server export, opt-in), {@code export-buttons} (browser export, opt-in), {@code link}&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="source-line-no">039</span><span id="line-39"> *    &lt;tr&gt;&lt;td&gt;view&lt;/td&gt;&lt;td&gt;{@code viewing}&lt;/td&gt;&lt;td&gt;{@code collapse}, {@code columns}, {@code reset}&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="source-line-no">040</span><span id="line-40"> *    &lt;tr&gt;&lt;td&gt;refresh&lt;/td&gt;&lt;td&gt;{@code page}&lt;/td&gt;&lt;td&gt;{@code refresh}&lt;/td&gt;&lt;/tr&gt;</span>
 <span class="source-line-no">041</span><span id="line-41"> * &lt;/table&gt;</span>
@@ -59,165 +59,227 @@
 <span class="source-line-no">046</span><span id="line-46"> * replaces the group of every item you pass to {@code create} or {@code filter} with the slot's group.</span>
 <span class="source-line-no">047</span><span id="line-47"> *</span>
 <span class="source-line-no">048</span><span id="line-48"> * &lt;p&gt;</span>
-<span class="source-line-no">049</span><span id="line-49"> * The {@code copy} and {@code csv} buttons need the DataTables Buttons extension, so a page using the preset must</span>
-<span class="source-line-no">050</span><span id="line-50"> * list the {@code datatables-buttons} toolkit pack.  Without it the export cluster is omitted at runtime and the link</span>
-<span class="source-line-no">051</span><span id="line-51"> * button still renders.  The collapse button is hidden at runtime on a table with no row detail, and the columns and</span>
-<span class="source-line-no">052</span><span id="line-52"> * reset buttons on a table without {@code columnConfig}.</span>
-<span class="source-line-no">053</span><span id="line-53"> *</span>
-<span class="source-line-no">054</span><span id="line-54"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">055</span><span id="line-55"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">056</span><span id="line-56"> *    TableSpec.&lt;jsm&gt;create&lt;/jsm&gt;(&lt;js&gt;"pets"&lt;/js&gt;)</span>
-<span class="source-line-no">057</span><span id="line-57"> *       .ribbon(Ribbons.&lt;jsm&gt;standard&lt;/jsm&gt;()</span>
-<span class="source-line-no">058</span><span id="line-58"> *          .create(RibbonItem.&lt;jsm&gt;dialog&lt;/jsm&gt;(&lt;js&gt;"add-pet"&lt;/js&gt;).title(&lt;js&gt;"Add pet"&lt;/js&gt;))</span>
-<span class="source-line-no">059</span><span id="line-59"> *          .export(&lt;js&gt;"excel"&lt;/js&gt;, &lt;js&gt;"pdf"&lt;/js&gt;)</span>
-<span class="source-line-no">060</span><span id="line-60"> *          .build());</span>
-<span class="source-line-no">061</span><span id="line-61"> * &lt;/p&gt;</span>
-<span class="source-line-no">062</span><span id="line-62"> */</span>
-<span class="source-line-no">063</span><span id="line-63">@SuppressWarnings({</span>
-<span class="source-line-no">064</span><span id="line-64">   "java:S1192" // Ribbon item ids read more clearly inline than as constants.</span>
-<span class="source-line-no">065</span><span id="line-65">})</span>
-<span class="source-line-no">066</span><span id="line-66">public final class Ribbons {</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   private static final List&lt;String&gt; VALID_IDS = List.of(</span>
-<span class="source-line-no">069</span><span id="line-69">      "search", "export", "copy", "csv", "excel", "pdf", "link", "collapse", "columns", "reset", "refresh");</span>
+<span class="source-line-no">049</span><span id="line-49"> * The preset has no export item until you ask for one.  {@link Standard#export(String...)} adds the server export</span>
+<span class="source-line-no">050</span><span id="line-50"> * (needs {@link TableSpec#exportUrl(String)}, {@code dataMode} {@code server} and a row-id field).</span>
+<span class="source-line-no">051</span><span id="line-51"> * {@link Standard#exportButtons(String...)} adds the browser-side DataTables Buttons export, which needs the</span>
+<span class="source-line-no">052</span><span id="line-52"> * {@code datatables-buttons} toolkit pack on the page; without it that cluster is omitted at runtime and the link</span>
+<span class="source-line-no">053</span><span id="line-53"> * button still renders.  The collapse button is hidden at runtime on a table with no row detail, and the columns and</span>
+<span class="source-line-no">054</span><span id="line-54"> * reset buttons on a table without {@code columnConfig}.</span>
+<span class="source-line-no">055</span><span id="line-55"> *</span>
+<span class="source-line-no">056</span><span id="line-56"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">057</span><span id="line-57"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">058</span><span id="line-58"> *    TableSpec.&lt;jsm&gt;create&lt;/jsm&gt;(&lt;js&gt;"pets"&lt;/js&gt;)</span>
+<span class="source-line-no">059</span><span id="line-59"> *       .ribbon(Ribbons.&lt;jsm&gt;standard&lt;/jsm&gt;()</span>
+<span class="source-line-no">060</span><span id="line-60"> *          .create(RibbonItem.&lt;jsm&gt;dialog&lt;/jsm&gt;(&lt;js&gt;"add-pet"&lt;/js&gt;).title(&lt;js&gt;"Add pet"&lt;/js&gt;))</span>
+<span class="source-line-no">061</span><span id="line-61"> *          .export(&lt;js&gt;"csv"&lt;/js&gt;, &lt;js&gt;"json"&lt;/js&gt;)</span>
+<span class="source-line-no">062</span><span id="line-62"> *          .exportButtons(&lt;js&gt;"export-copy"&lt;/js&gt;, &lt;js&gt;"csv"&lt;/js&gt;).exportOptional(&lt;js&gt;"excel"&lt;/js&gt;, &lt;js&gt;"pdf"&lt;/js&gt;)</span>
+<span class="source-line-no">063</span><span id="line-63"> *          .build());</span>
+<span class="source-line-no">064</span><span id="line-64"> * &lt;/p&gt;</span>
+<span class="source-line-no">065</span><span id="line-65"> */</span>
+<span class="source-line-no">066</span><span id="line-66">@SuppressWarnings({</span>
+<span class="source-line-no">067</span><span id="line-67">   "java:S1192" // Ribbon item ids read more clearly inline than as constants.</span>
+<span class="source-line-no">068</span><span id="line-68">})</span>
+<span class="source-line-no">069</span><span id="line-69">public final class Ribbons {</span>
 <span class="source-line-no">070</span><span id="line-70"></span>
-<span class="source-line-no">071</span><span id="line-71">   private Ribbons() {}</span>
-<span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">   /**</span>
-<span class="source-line-no">074</span><span id="line-74">    * Starts the standard preset.</span>
-<span class="source-line-no">075</span><span id="line-75">    *</span>
-<span class="source-line-no">076</span><span id="line-76">    * @return A new builder.</span>
-<span class="source-line-no">077</span><span id="line-77">    */</span>
-<span class="source-line-no">078</span><span id="line-78">   public static Standard standard() {</span>
-<span class="source-line-no">079</span><span id="line-79">      return new Standard();</span>
-<span class="source-line-no">080</span><span id="line-80">   }</span>
-<span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">   /** Builder for the standard table ribbon. */</span>
-<span class="source-line-no">083</span><span id="line-83">   public static final class Standard {</span>
+<span class="source-line-no">071</span><span id="line-71">   private static final List&lt;String&gt; VALID_IDS = List.of(</span>
+<span class="source-line-no">072</span><span id="line-72">      "search", "export", "export-buttons", "copy", "export-copy", "copy-tsv", "copy-markdown", "copy-csv", "csv", "print", "excel", "pdf", "link", "collapse", "columns", "reset", "refresh");</span>
+<span class="source-line-no">073</span><span id="line-73"></span>
+<span class="source-line-no">074</span><span id="line-74">   private Ribbons() {}</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * Starts the standard preset.</span>
+<span class="source-line-no">078</span><span id="line-78">    *</span>
+<span class="source-line-no">079</span><span id="line-79">    * @return A new builder.</span>
+<span class="source-line-no">080</span><span id="line-80">    */</span>
+<span class="source-line-no">081</span><span id="line-81">   public static Standard standard() {</span>
+<span class="source-line-no">082</span><span id="line-82">      return new Standard();</span>
+<span class="source-line-no">083</span><span id="line-83">   }</span>
 <span class="source-line-no">084</span><span id="line-84"></span>
-<span class="source-line-no">085</span><span id="line-85">      private final List&lt;RibbonItem&gt; create = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">086</span><span id="line-86">      private final List&lt;RibbonItem&gt; filter = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">087</span><span id="line-87">      private final List&lt;String&gt; extras = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">088</span><span id="line-88">      private final Set&lt;String&gt; without = new LinkedHashSet&lt;&gt;();</span>
-<span class="source-line-no">089</span><span id="line-89">      private String refreshId = "refresh";</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">      private Standard() {}</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">      /**</span>
-<span class="source-line-no">094</span><span id="line-94">       * Adds items to the create slot (group {@code entity}); repeatable.</span>
-<span class="source-line-no">095</span><span id="line-95">       *</span>
-<span class="source-line-no">096</span><span id="line-96">       * &lt;p&gt;</span>
-<span class="source-line-no">097</span><span id="line-97">       * Ids of items added here are not checked for duplicates by the builder; build-time id validation applies</span>
-<span class="source-line-no">098</span><span id="line-98">       * to the stock items only, so keep the ids you pass unique among themselves and against the stock ids.</span>
-<span class="source-line-no">099</span><span id="line-99">       *</span>
-<span class="source-line-no">100</span><span id="line-100">       * @param items The items.</span>
-<span class="source-line-no">101</span><span id="line-101">       * @return This object.</span>
-<span class="source-line-no">102</span><span id="line-102">       */</span>
-<span class="source-line-no">103</span><span id="line-103">      public Standard create(RibbonItem...items) {</span>
-<span class="source-line-no">104</span><span id="line-104">         create.addAll(List.of(items));</span>
-<span class="source-line-no">105</span><span id="line-105">         return this;</span>
-<span class="source-line-no">106</span><span id="line-106">      }</span>
-<span class="source-line-no">107</span><span id="line-107"></span>
-<span class="source-line-no">108</span><span id="line-108">      /**</span>
-<span class="source-line-no">109</span><span id="line-109">       * Adds items to the filter slot (group {@code filter}); repeatable.</span>
-<span class="source-line-no">110</span><span id="line-110">       *</span>
-<span class="source-line-no">111</span><span id="line-111">       * @param items The items.</span>
-<span class="source-line-no">112</span><span id="line-112">       * @return This object.</span>
-<span class="source-line-no">113</span><span id="line-113">       */</span>
-<span class="source-line-no">114</span><span id="line-114">      public Standard filter(RibbonItem...items) {</span>
-<span class="source-line-no">115</span><span id="line-115">         filter.addAll(List.of(items));</span>
-<span class="source-line-no">116</span><span id="line-116">         return this;</span>
-<span class="source-line-no">117</span><span id="line-117">      }</span>
-<span class="source-line-no">118</span><span id="line-118"></span>
-<span class="source-line-no">119</span><span id="line-119">      /**</span>
-<span class="source-line-no">120</span><span id="line-120">       * Adds optional export buttons (for example {@code "excel"}, {@code "pdf"}) after copy and csv.</span>
-<span class="source-line-no">121</span><span id="line-121">       *</span>
-<span class="source-line-no">122</span><span id="line-122">       * &lt;p&gt;</span>
-<span class="source-line-no">123</span><span id="line-123">       * An optional button is omitted at runtime when its library is missing.</span>
-<span class="source-line-no">124</span><span id="line-124">       *</span>
-<span class="source-line-no">125</span><span id="line-125">       * @param buttons The buttons, each {@code excel} or {@code pdf}.</span>
-<span class="source-line-no">126</span><span id="line-126">       * @return This object.</span>
-<span class="source-line-no">127</span><span id="line-127">       */</span>
-<span class="source-line-no">128</span><span id="line-128">      public Standard export(String...buttons) {</span>
-<span class="source-line-no">129</span><span id="line-129">         extras.addAll(List.of(buttons));</span>
-<span class="source-line-no">130</span><span id="line-130">         return this;</span>
-<span class="source-line-no">131</span><span id="line-131">      }</span>
-<span class="source-line-no">132</span><span id="line-132"></span>
-<span class="source-line-no">133</span><span id="line-133">      /**</span>
-<span class="source-line-no">134</span><span id="line-134">       * Drops a preset item or export button by id.</span>
-<span class="source-line-no">135</span><span id="line-135">       *</span>
-<span class="source-line-no">136</span><span id="line-136">       * &lt;p&gt;</span>
-<span class="source-line-no">137</span><span id="line-137">       * Valid ids are {@code search}, {@code export}, {@code copy}, {@code csv}, {@code excel}, {@code pdf},</span>
-<span class="source-line-no">138</span><span id="line-138">       * {@code link}, {@code collapse}, {@code columns}, {@code reset}, {@code refresh}, and the id given to</span>
-<span class="source-line-no">139</span><span id="line-139">       * {@link #refreshId(String)}.  An unknown id is rejected by {@link #build()}.</span>
-<span class="source-line-no">140</span><span id="line-140">       *</span>
-<span class="source-line-no">141</span><span id="line-141">       * @param id The id.</span>
-<span class="source-line-no">142</span><span id="line-142">       * @return This object.</span>
-<span class="source-line-no">143</span><span id="line-143">       */</span>
-<span class="source-line-no">144</span><span id="line-144">      public Standard without(String id) {</span>
-<span class="source-line-no">145</span><span id="line-145">         without.add(id);</span>
-<span class="source-line-no">146</span><span id="line-146">         return this;</span>
-<span class="source-line-no">147</span><span id="line-147">      }</span>
-<span class="source-line-no">148</span><span id="line-148"></span>
-<span class="source-line-no">149</span><span id="line-149">      /**</span>
-<span class="source-line-no">150</span><span id="line-150">       * Renames the refresh item (default {@code "refresh"}).</span>
-<span class="source-line-no">151</span><span id="line-151">       *</span>
-<span class="source-line-no">152</span><span id="line-152">       * @param id The id.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">153</span><span id="line-153">       * @return This object.</span>
-<span class="source-line-no">154</span><span id="line-154">       */</span>
-<span class="source-line-no">155</span><span id="line-155">      public Standard refreshId(String id) {</span>
-<span class="source-line-no">156</span><span id="line-156">         if (ib(id))</span>
-<span class="source-line-no">157</span><span id="line-157">            throw new IllegalArgumentException("Ribbons refresh id must not be null or blank.");</span>
-<span class="source-line-no">158</span><span id="line-158">         refreshId = id;</span>
-<span class="source-line-no">159</span><span id="line-159">         return this;</span>
-<span class="source-line-no">160</span><span id="line-160">      }</span>
-<span class="source-line-no">161</span><span id="line-161"></span>
-<span class="source-line-no">162</span><span id="line-162">      /**</span>
-<span class="source-line-no">163</span><span id="line-163">       * Builds the items in slot order, each with its canonical group.</span>
-<span class="source-line-no">164</span><span id="line-164">       *</span>
-<span class="source-line-no">165</span><span id="line-165">       * @return An immutable list, for {@link TableSpec#ribbon(List)}.</span>
-<span class="source-line-no">166</span><span id="line-166">       * @throws IllegalArgumentException If {@link #without(String)} named an id that is not a preset id.</span>
-<span class="source-line-no">167</span><span id="line-167">       */</span>
-<span class="source-line-no">168</span><span id="line-168">      @SuppressWarnings({</span>
-<span class="source-line-no">169</span><span id="line-169">         "java:S3776" // Branching is inherent to build(), which assembles the ribbon from many optional items.</span>
-<span class="source-line-no">170</span><span id="line-170">      })</span>
-<span class="source-line-no">171</span><span id="line-171">      public List&lt;RibbonItem&gt; build() {</span>
-<span class="source-line-no">172</span><span id="line-172">         for (var w : without)</span>
-<span class="source-line-no">173</span><span id="line-173">            if (! VALID_IDS.contains(w) &amp;&amp; ! w.equals(refreshId))</span>
-<span class="source-line-no">174</span><span id="line-174">               throw new IllegalArgumentException("Unknown ribbon preset id '" + w + "'. Valid ids: " + VALID_IDS + " and the refresh id '" + refreshId + "'.");</span>
-<span class="source-line-no">175</span><span id="line-175">         var out = new ArrayList&lt;RibbonItem&gt;();</span>
-<span class="source-line-no">176</span><span id="line-176">         if (! without.contains("search"))</span>
-<span class="source-line-no">177</span><span id="line-177">            out.add(RibbonItem.search().id("search").group("search"));</span>
-<span class="source-line-no">178</span><span id="line-178">         create.forEach(i -&gt; out.add(i.group("entity")));</span>
-<span class="source-line-no">179</span><span id="line-179">         filter.forEach(i -&gt; out.add(i.group("filter")));</span>
-<span class="source-line-no">180</span><span id="line-180">         if (! without.contains("export")) {</span>
-<span class="source-line-no">181</span><span id="line-181">            var buttons = new ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">182</span><span id="line-182">            if (! without.contains("copy"))</span>
-<span class="source-line-no">183</span><span id="line-183">               buttons.add("copy");</span>
-<span class="source-line-no">184</span><span id="line-184">            if (! without.contains("csv"))</span>
-<span class="source-line-no">185</span><span id="line-185">               buttons.add("csv");</span>
-<span class="source-line-no">186</span><span id="line-186">            var optional = extras.stream().filter(x -&gt; ! without.contains(x)).toList();</span>
-<span class="source-line-no">187</span><span id="line-187">            if (! buttons.isEmpty() || ! optional.isEmpty()) {</span>
-<span class="source-line-no">188</span><span id="line-188">               var e = RibbonItem.export(buttons.toArray(String[]::new)).id("export").group("export");</span>
-<span class="source-line-no">189</span><span id="line-189">               if (! optional.isEmpty())</span>
-<span class="source-line-no">190</span><span id="line-190">                  e.optional(optional.toArray(String[]::new));</span>
-<span class="source-line-no">191</span><span id="line-191">               out.add(e);</span>
-<span class="source-line-no">192</span><span id="line-192">            }</span>
-<span class="source-line-no">193</span><span id="line-193">         }</span>
-<span class="source-line-no">194</span><span id="line-194">         if (! without.contains("link"))</span>
-<span class="source-line-no">195</span><span id="line-195">            out.add(RibbonItem.linkButton().id("link").group("export"));</span>
-<span class="source-line-no">196</span><span id="line-196">         if (! without.contains("collapse"))</span>
-<span class="source-line-no">197</span><span id="line-197">            out.add(RibbonItem.collapseAll().id("collapse").group("viewing"));</span>
-<span class="source-line-no">198</span><span id="line-198">         if (! without.contains("columns"))</span>
-<span class="source-line-no">199</span><span id="line-199">            out.add(RibbonItem.columnSettings().id("columns").group("viewing"));</span>
-<span class="source-line-no">200</span><span id="line-200">         if (! without.contains("reset"))</span>
-<span class="source-line-no">201</span><span id="line-201">            out.add(RibbonItem.resetDefaults().id("reset").group("viewing"));</span>
-<span class="source-line-no">202</span><span id="line-202">         if (! without.contains(refreshId))</span>
-<span class="source-line-no">203</span><span id="line-203">            out.add(RibbonItem.refresh().id(refreshId).group("page"));</span>
-<span class="source-line-no">204</span><span id="line-204">         return List.copyOf(out);</span>
-<span class="source-line-no">205</span><span id="line-205">      }</span>
-<span class="source-line-no">206</span><span id="line-206">   }</span>
-<span class="source-line-no">207</span><span id="line-207">}</span>
+<span class="source-line-no">085</span><span id="line-85">   /** Builder for the standard table ribbon. */</span>
+<span class="source-line-no">086</span><span id="line-86">   public static final class Standard {</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">      private final List&lt;RibbonItem&gt; create = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">089</span><span id="line-89">      private final List&lt;RibbonItem&gt; filter = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">090</span><span id="line-90">      private List&lt;String&gt; serverFormats;</span>
+<span class="source-line-no">091</span><span id="line-91">      private List&lt;String&gt; buttonIds;</span>
+<span class="source-line-no">092</span><span id="line-92">      private List&lt;String&gt; copyFormats;</span>
+<span class="source-line-no">093</span><span id="line-93">      private final List&lt;String&gt; extras = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">094</span><span id="line-94">      private final Set&lt;String&gt; without = new LinkedHashSet&lt;&gt;();</span>
+<span class="source-line-no">095</span><span id="line-95">      private String refreshId = "refresh";</span>
+<span class="source-line-no">096</span><span id="line-96"></span>
+<span class="source-line-no">097</span><span id="line-97">      private Standard() {}</span>
+<span class="source-line-no">098</span><span id="line-98"></span>
+<span class="source-line-no">099</span><span id="line-99">      /**</span>
+<span class="source-line-no">100</span><span id="line-100">       * Adds items to the create slot (group {@code entity}); repeatable.</span>
+<span class="source-line-no">101</span><span id="line-101">       *</span>
+<span class="source-line-no">102</span><span id="line-102">       * &lt;p&gt;</span>
+<span class="source-line-no">103</span><span id="line-103">       * Ids of items added here are not checked for duplicates by the builder; build-time id validation applies</span>
+<span class="source-line-no">104</span><span id="line-104">       * to the stock items only, so keep the ids you pass unique among themselves and against the stock ids.</span>
+<span class="source-line-no">105</span><span id="line-105">       *</span>
+<span class="source-line-no">106</span><span id="line-106">       * @param items The items.</span>
+<span class="source-line-no">107</span><span id="line-107">       * @return This object.</span>
+<span class="source-line-no">108</span><span id="line-108">       */</span>
+<span class="source-line-no">109</span><span id="line-109">      public Standard create(RibbonItem...items) {</span>
+<span class="source-line-no">110</span><span id="line-110">         create.addAll(List.of(items));</span>
+<span class="source-line-no">111</span><span id="line-111">         return this;</span>
+<span class="source-line-no">112</span><span id="line-112">      }</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">      /**</span>
+<span class="source-line-no">115</span><span id="line-115">       * Adds items to the filter slot (group {@code filter}); repeatable.</span>
+<span class="source-line-no">116</span><span id="line-116">       *</span>
+<span class="source-line-no">117</span><span id="line-117">       * @param items The items.</span>
+<span class="source-line-no">118</span><span id="line-118">       * @return This object.</span>
+<span class="source-line-no">119</span><span id="line-119">       */</span>
+<span class="source-line-no">120</span><span id="line-120">      public Standard filter(RibbonItem...items) {</span>
+<span class="source-line-no">121</span><span id="line-121">         filter.addAll(List.of(items));</span>
+<span class="source-line-no">122</span><span id="line-122">         return this;</span>
+<span class="source-line-no">123</span><span id="line-123">      }</span>
+<span class="source-line-no">124</span><span id="line-124"></span>
+<span class="source-line-no">125</span><span id="line-125">      /**</span>
+<span class="source-line-no">126</span><span id="line-126">       * Adds the server export cluster (item id {@code export}, group {@code export}).</span>
+<span class="source-line-no">127</span><span id="line-127">       *</span>
+<span class="source-line-no">128</span><span id="line-128">       * &lt;p&gt;</span>
+<span class="source-line-no">129</span><span id="line-129">       * The table needs {@link TableSpec#exportUrl(String)}, {@code dataMode} {@code server} and a row-id field;</span>
+<span class="source-line-no">130</span><span id="line-130">       * {@link TableSpec#validate()} checks them.</span>
+<span class="source-line-no">131</span><span id="line-131">       *</span>
+<span class="source-line-no">132</span><span id="line-132">       * @param formats Any of {@code csv}, {@code ndjson} or {@code json}.  No arguments means all three.</span>
+<span class="source-line-no">133</span><span id="line-133">       * @return This object.</span>
+<span class="source-line-no">134</span><span id="line-134">       * @throws IllegalArgumentException If a format is unknown or repeated.</span>
+<span class="source-line-no">135</span><span id="line-135">       */</span>
+<span class="source-line-no">136</span><span id="line-136">      public Standard export(String...formats) {</span>
+<span class="source-line-no">137</span><span id="line-137">         RibbonItem.export(formats);  // validates now rather than at build()</span>
+<span class="source-line-no">138</span><span id="line-138">         serverFormats = List.of(formats);</span>
+<span class="source-line-no">139</span><span id="line-139">         return this;</span>
+<span class="source-line-no">140</span><span id="line-140">      }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">      /**</span>
+<span class="source-line-no">143</span><span id="line-143">       * Adds the copy item (item id {@code copy}, group {@code export}): copy rows as TSV or Markdown, or download CSV, in the browser.</span>
+<span class="source-line-no">144</span><span id="line-144">       *</span>
+<span class="source-line-no">145</span><span id="line-145">       * @param formats Any of {@code tsv}, {@code markdown} or {@code csv}.  No arguments means all three.</span>
+<span class="source-line-no">146</span><span id="line-146">       * @return This object.</span>
+<span class="source-line-no">147</span><span id="line-147">       * @throws IllegalArgumentException If a format is unknown or repeated.</span>
+<span class="source-line-no">148</span><span id="line-148">       */</span>
+<span class="source-line-no">149</span><span id="line-149">      public Standard copy(String...formats) {</span>
+<span class="source-line-no">150</span><span id="line-150">         RibbonItem.copy(formats);  // validates now rather than at build()</span>
+<span class="source-line-no">151</span><span id="line-151">         copyFormats = formats.length == 0 ? List.of("tsv", "markdown", "csv") : List.of(formats);</span>
+<span class="source-line-no">152</span><span id="line-152">         return this;</span>
+<span class="source-line-no">153</span><span id="line-153">      }</span>
+<span class="source-line-no">154</span><span id="line-154"></span>
+<span class="source-line-no">155</span><span id="line-155">      /**</span>
+<span class="source-line-no">156</span><span id="line-156">       * Adds the browser-side DataTables Buttons export cluster (item id {@code export-buttons}, group {@code export}).</span>
+<span class="source-line-no">157</span><span id="line-157">       *</span>
+<span class="source-line-no">158</span><span id="line-158">       * &lt;p&gt;</span>
+<span class="source-line-no">159</span><span id="line-159">       * This is an explicit opt-in; the page must list the {@code datatables-buttons} toolkit pack.</span>
+<span class="source-line-no">160</span><span id="line-160">       *</span>
+<span class="source-line-no">161</span><span id="line-161">       * @param buttons Any of {@code export-copy}, {@code csv}, {@code print}, {@code excel} or {@code pdf}.  No arguments</span>
+<span class="source-line-no">162</span><span id="line-162">       *    means {@code export-copy} and {@code csv}.</span>
+<span class="source-line-no">163</span><span id="line-163">       * @return This object.</span>
+<span class="source-line-no">164</span><span id="line-164">       * @throws IllegalArgumentException If a button is unknown.</span>
+<span class="source-line-no">165</span><span id="line-165">       */</span>
+<span class="source-line-no">166</span><span id="line-166">      public Standard exportButtons(String...buttons) {</span>
+<span class="source-line-no">167</span><span id="line-167">         RibbonItem.exportButtons(buttons);  // validates now rather than at build()</span>
+<span class="source-line-no">168</span><span id="line-168">         buttonIds = buttons.length == 0 ? List.of("export-copy", "csv") : List.of(buttons);</span>
+<span class="source-line-no">169</span><span id="line-169">         return this;</span>
+<span class="source-line-no">170</span><span id="line-170">      }</span>
+<span class="source-line-no">171</span><span id="line-171"></span>
+<span class="source-line-no">172</span><span id="line-172">      /**</span>
+<span class="source-line-no">173</span><span id="line-173">       * Adds optional buttons (for example {@code "excel"}, {@code "pdf"}) to the {@link #exportButtons(String...)}</span>
+<span class="source-line-no">174</span><span id="line-174">       * cluster, which is added with its {@code export-copy} and {@code csv} buttons if it was not requested.</span>
+<span class="source-line-no">175</span><span id="line-175">       *</span>
+<span class="source-line-no">176</span><span id="line-176">       * &lt;p&gt;</span>
+<span class="source-line-no">177</span><span id="line-177">       * An optional button is omitted at runtime when its library is missing.</span>
+<span class="source-line-no">178</span><span id="line-178">       *</span>
+<span class="source-line-no">179</span><span id="line-179">       * @param buttons The buttons, each {@code excel} or {@code pdf}.</span>
+<span class="source-line-no">180</span><span id="line-180">       * @return This object.</span>
+<span class="source-line-no">181</span><span id="line-181">       */</span>
+<span class="source-line-no">182</span><span id="line-182">      public Standard exportOptional(String...buttons) {</span>
+<span class="source-line-no">183</span><span id="line-183">         extras.addAll(List.of(buttons));</span>
+<span class="source-line-no">184</span><span id="line-184">         if (buttonIds == null)</span>
+<span class="source-line-no">185</span><span id="line-185">            buttonIds = List.of("export-copy", "csv");</span>
+<span class="source-line-no">186</span><span id="line-186">         return this;</span>
+<span class="source-line-no">187</span><span id="line-187">      }</span>
+<span class="source-line-no">188</span><span id="line-188"></span>
+<span class="source-line-no">189</span><span id="line-189">      /**</span>
+<span class="source-line-no">190</span><span id="line-190">       * Drops a preset item or export button by id.</span>
+<span class="source-line-no">191</span><span id="line-191">       *</span>
+<span class="source-line-no">192</span><span id="line-192">       * &lt;p&gt;</span>
+<span class="source-line-no">193</span><span id="line-193">       * {@code export} drops the server export, {@code export-buttons} the whole Buttons cluster, and</span>
+<span class="source-line-no">194</span><span id="line-194">       * {@code export-copy}, {@code csv}, {@code print}, {@code excel} and {@code pdf} single buttons of that cluster.</span>
+<span class="source-line-no">195</span><span id="line-195">       * The id {@code copy} names the browser copy group, never the Buttons copy button.</span>
+<span class="source-line-no">196</span><span id="line-196">       * Valid ids are {@code search}, {@code export}, {@code export-buttons}, {@code copy}, {@code export-copy}, {@code csv},</span>
+<span class="source-line-no">197</span><span id="line-197">       * {@code print}, {@code excel}, {@code pdf}, {@code link}, {@code collapse}, {@code columns}, {@code reset}, {@code refresh}, and the id given to</span>
+<span class="source-line-no">198</span><span id="line-198">       * {@link #refreshId(String)}.  An unknown id is rejected by {@link #build()}.</span>
+<span class="source-line-no">199</span><span id="line-199">       *</span>
+<span class="source-line-no">200</span><span id="line-200">       * @param id The id.</span>
+<span class="source-line-no">201</span><span id="line-201">       * @return This object.</span>
+<span class="source-line-no">202</span><span id="line-202">       */</span>
+<span class="source-line-no">203</span><span id="line-203">      public Standard without(String id) {</span>
+<span class="source-line-no">204</span><span id="line-204">         without.add(id);</span>
+<span class="source-line-no">205</span><span id="line-205">         return this;</span>
+<span class="source-line-no">206</span><span id="line-206">      }</span>
+<span class="source-line-no">207</span><span id="line-207"></span>
+<span class="source-line-no">208</span><span id="line-208">      /**</span>
+<span class="source-line-no">209</span><span id="line-209">       * Renames the refresh item (default {@code "refresh"}).</span>
+<span class="source-line-no">210</span><span id="line-210">       *</span>
+<span class="source-line-no">211</span><span id="line-211">       * @param id The id.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">212</span><span id="line-212">       * @return This object.</span>
+<span class="source-line-no">213</span><span id="line-213">       */</span>
+<span class="source-line-no">214</span><span id="line-214">      public Standard refreshId(String id) {</span>
+<span class="source-line-no">215</span><span id="line-215">         if (ib(id))</span>
+<span class="source-line-no">216</span><span id="line-216">            throw new IllegalArgumentException("Ribbons refresh id must not be null or blank.");</span>
+<span class="source-line-no">217</span><span id="line-217">         refreshId = id;</span>
+<span class="source-line-no">218</span><span id="line-218">         return this;</span>
+<span class="source-line-no">219</span><span id="line-219">      }</span>
+<span class="source-line-no">220</span><span id="line-220"></span>
+<span class="source-line-no">221</span><span id="line-221">      /**</span>
+<span class="source-line-no">222</span><span id="line-222">       * Builds the items in slot order, each with its canonical group.</span>
+<span class="source-line-no">223</span><span id="line-223">       *</span>
+<span class="source-line-no">224</span><span id="line-224">       * @return An immutable list, for {@link TableSpec#ribbon(List)}.</span>
+<span class="source-line-no">225</span><span id="line-225">       * @throws IllegalArgumentException If {@link #without(String)} named an id that is not a preset id.</span>
+<span class="source-line-no">226</span><span id="line-226">       */</span>
+<span class="source-line-no">227</span><span id="line-227">      @SuppressWarnings({</span>
+<span class="source-line-no">228</span><span id="line-228">         "java:S3776" // Branching is inherent to build(), which assembles the ribbon from many optional items.</span>
+<span class="source-line-no">229</span><span id="line-229">      })</span>
+<span class="source-line-no">230</span><span id="line-230">      public List&lt;RibbonItem&gt; build() {</span>
+<span class="source-line-no">231</span><span id="line-231">         for (var w : without)</span>
+<span class="source-line-no">232</span><span id="line-232">            if (! VALID_IDS.contains(w) &amp;&amp; neq(w, refreshId))</span>
+<span class="source-line-no">233</span><span id="line-233">               throw new IllegalArgumentException("Unknown ribbon preset id '" + w + "'. Valid ids: " + VALID_IDS + " and the refresh id '" + refreshId + "'.");</span>
+<span class="source-line-no">234</span><span id="line-234">         var out = new ArrayList&lt;RibbonItem&gt;();</span>
+<span class="source-line-no">235</span><span id="line-235">         if (! without.contains("search"))</span>
+<span class="source-line-no">236</span><span id="line-236">            out.add(RibbonItem.search().id("search").group("search"));</span>
+<span class="source-line-no">237</span><span id="line-237">         create.forEach(i -&gt; out.add(i.group("entity")));</span>
+<span class="source-line-no">238</span><span id="line-238">         filter.forEach(i -&gt; out.add(i.group("filter")));</span>
+<span class="source-line-no">239</span><span id="line-239">         if (serverFormats != null &amp;&amp; ! without.contains("export"))</span>
+<span class="source-line-no">240</span><span id="line-240">            out.add(RibbonItem.export(serverFormats.toArray(String[]::new)).id("export").group("export"));</span>
+<span class="source-line-no">241</span><span id="line-241">         if (copyFormats != null &amp;&amp; ! without.contains("copy")) {</span>
+<span class="source-line-no">242</span><span id="line-242">            var formats = copyFormats.stream().filter(x -&gt; ! without.contains("copy-" + x)).toList();</span>
+<span class="source-line-no">243</span><span id="line-243">            if (! formats.isEmpty())</span>
+<span class="source-line-no">244</span><span id="line-244">               out.add(RibbonItem.copy(formats.toArray(String[]::new)).id("copy").group("export"));</span>
+<span class="source-line-no">245</span><span id="line-245">         }</span>
+<span class="source-line-no">246</span><span id="line-246">         if (buttonIds != null &amp;&amp; ! without.contains("export-buttons")) {</span>
+<span class="source-line-no">247</span><span id="line-247">            var buttons = buttonIds.stream().filter(x -&gt; ! without.contains(x)).toList();</span>
+<span class="source-line-no">248</span><span id="line-248">            var optional = extras.stream().filter(x -&gt; ! without.contains(x)).toList();</span>
+<span class="source-line-no">249</span><span id="line-249">            if (! buttons.isEmpty() || ! optional.isEmpty()) {</span>
+<span class="source-line-no">250</span><span id="line-250">               var e = RibbonItem.exportButtons(buttons.toArray(String[]::new)).id("export-buttons").group("export");</span>
+<span class="source-line-no">251</span><span id="line-251">               if (! optional.isEmpty())</span>
+<span class="source-line-no">252</span><span id="line-252">                  e.optional(optional.toArray(String[]::new));</span>
+<span class="source-line-no">253</span><span id="line-253">               out.add(e);</span>
+<span class="source-line-no">254</span><span id="line-254">            }</span>
+<span class="source-line-no">255</span><span id="line-255">         }</span>
+<span class="source-line-no">256</span><span id="line-256">         if (! without.contains("link"))</span>
+<span class="source-line-no">257</span><span id="line-257">            out.add(RibbonItem.linkButton().id("link").group("export"));</span>
+<span class="source-line-no">258</span><span id="line-258">         if (! without.contains("collapse"))</span>
+<span class="source-line-no">259</span><span id="line-259">            out.add(RibbonItem.collapseAll().id("collapse").group("viewing"));</span>
+<span class="source-line-no">260</span><span id="line-260">         if (! without.contains("columns"))</span>
+<span class="source-line-no">261</span><span id="line-261">            out.add(RibbonItem.columnSettings().id("columns").group("viewing"));</span>
+<span class="source-line-no">262</span><span id="line-262">         if (! without.contains("reset"))</span>
+<span class="source-line-no">263</span><span id="line-263">            out.add(RibbonItem.resetDefaults().id("reset").group("viewing"));</span>
+<span class="source-line-no">264</span><span id="line-264">         if (! without.contains(refreshId))</span>
+<span class="source-line-no">265</span><span id="line-265">            out.add(RibbonItem.refresh().id(refreshId).group("page"));</span>
+<span class="source-line-no">266</span><span id="line-266">         return List.copyOf(out);</span>
+<span class="source-line-no">267</span><span id="line-267">      }</span>
+<span class="source-line-no">268</span><span id="line-268">   }</span>
+<span class="source-line-no">269</span><span id="line-269">}</span>
 
 
 

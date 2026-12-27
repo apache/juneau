@@ -131,7 +131,7 @@
 <a class="jxr_linenumber" name="L123" href="#L123">123</a> 			.translate(<span class="jxr_string">"cq"</span>);
 <a class="jxr_linenumber" name="L124" href="#L124">124</a> 
 <a class="jxr_linenumber" name="L125" href="#L125">125</a> 		assertString(
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 			<span class="jxr_string">"&lt;input accept='a' alt='b' autocomplete='c' autofocus='d' checked='e' dirname='f' disabled='g' form='h' formaction='i' formenctype='j' formmethod='k' formnovalidate='l' formtarget='m' height='n' inputmode='o' list='p' max='q' maxlength='r' min='s' minlength='t' multiple='u' name='v' pattern='w' placeholder='x' readonly='y' value='af' required='aa' size='ab' src='ac' step='ad' type='ae' width='ag' class='ah' accesskey='ai' contenteditable='aj' dir='ak' hidden='al' id='am' lang='an' onabort='ao' onblur='ap' oncancel='aq' oncanplay='ar' oncanplaythrough='as' onchange='at' onclick='au' oncuechange='av' ondblclick='aw' ondurationchange='ax' onemptied='ay' onended='az' onerror='ba' onfocus='bb' oninput='bc' oninvalid='bd' onkeydown='be' onkeypress='bf' onkeyup='bg' onload='bh' onloadeddata='bi' onloadedmetadata='bj' onloadstart='bk' onmousedown='bl' onmouseenter='bm' onmouseleave='bn' onmousemove='bo' onmouseout='bp' onmouseover='bq' onmouseup='br' onmousewheel='bs' onpause='bt' onplay='bu' onplaying='bv' onprogress='bw' onratechange='bx' onreset='by' onresize='bz' onscroll='ca' onseeked='cb' onseeking='cc' onselect='cd' onshow='ce' onstalled='cf' onsubmit='cg' onsuspend='ch' ontimeupdate='ci' ontoggle='cj' onvolumechange='ck' onwaiting='cl' spellcheck='cm' style='cn' tabindex='co' title='cp' translate='cq'/&gt;"</span>,
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 			<span class="jxr_string">"&lt;input accept='a' alt='b' autocomplete='c' autofocus='d' checked='e' dirname='f' disabled='g' form='h' formaction='i' formenctype='j' formmethod='k' formnovalidate='l' formtarget='m' height='n' inputmode='o' list='p' max='q' maxlength='r' min='s' minlength='t' multiple='u' name='v' pattern='w' placeholder='x' readonly='readonly' required='aa' size='ab' src='ac' step='ad' type='ae' value='af' width='ag' class='ah' accesskey='ai' contenteditable='aj' dir='ak' hidden='al' id='am' lang='an' onabort='ao' onblur='ap' oncancel='aq' oncanplay='ar' oncanplaythrough='as' onchange='at' onclick='au' oncuechange='av' ondblclick='aw' ondurationchange='ax' onemptied='ay' onended='az' onerror='ba' onfocus='bb' oninput='bc' oninvalid='bd' onkeydown='be' onkeypress='bf' onkeyup='bg' onload='bh' onloadeddata='bi' onloadedmetadata='bj' onloadstart='bk' onmousedown='bl' onmouseenter='bm' onmouseleave='bn' onmousemove='bo' onmouseout='bp' onmouseover='bq' onmouseup='br' onmousewheel='bs' onpause='bt' onplay='bu' onplaying='bv' onprogress='bw' onratechange='bx' onreset='by' onresize='bz' onscroll='ca' onseeked='cb' onseeking='cc' onselect='cd' onshow='ce' onstalled='cf' onsubmit='cg' onsuspend='ch' ontimeupdate='ci' ontoggle='cj' onvolumechange='ck' onwaiting='cl' spellcheck='cm' style='cn' tabindex='co' title='cp' translate='cq'/&gt;"</span>,
 <a class="jxr_linenumber" name="L127" href="#L127">127</a> 			x
 <a class="jxr_linenumber" name="L128" href="#L128">128</a> 		);
 <a class="jxr_linenumber" name="L129" href="#L129">129</a> 	}
@@ -148,11 +148,17 @@
 <a class="jxr_linenumber" name="L140" href="#L140">140</a> 
 <a class="jxr_linenumber" name="L141" href="#L141">141</a> 	@Test <strong class="jxr_keyword">void</strong> a04_readonly_false() {
 <a class="jxr_linenumber" name="L142" href="#L142">142</a> 		<strong class="jxr_keyword">var</strong> x = input().readonly(<strong class="jxr_keyword">true</strong>);
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		assertString(<span class="jxr_string">"&lt;input value='value'/&gt;"</span>, x);
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		assertString(<span class="jxr_string">"&lt;input readonly='readonly'/&gt;"</span>, x);
 <a class="jxr_linenumber" name="L144" href="#L144">144</a> 		<strong class="jxr_keyword">var</strong> y = input().readonly(false);
 <a class="jxr_linenumber" name="L145" href="#L145">145</a> 		assertString(<span class="jxr_string">"&lt;input/&gt;"</span>, y);
 <a class="jxr_linenumber" name="L146" href="#L146">146</a> 	}
-<a class="jxr_linenumber" name="L147" href="#L147">147</a> }
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 	@Test <strong class="jxr_keyword">void</strong> a05_formactionSchemes() {
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 		assertString(<span class="jxr_string">"&lt;input formaction='https://example.com/a'/&gt;"</span>, input().formaction(<span class="jxr_string">"https://example.com/a"</span>));
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		assertString(<span class="jxr_string">"&lt;input formaction='a/b'/&gt;"</span>, input().formaction(<span class="jxr_string">"a/b"</span>));
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertString(<span class="jxr_string">"&lt;input/&gt;"</span>, input().formaction(<span class="jxr_string">"custom:abc"</span>));
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 	}
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

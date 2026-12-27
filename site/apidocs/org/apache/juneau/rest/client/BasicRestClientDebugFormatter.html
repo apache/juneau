@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="RestClientDebugFormatter.html" title="interface in org.apache.juneau.rest.client">RestClientDebugFormatter</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-39">BasicRestClientDebugFormatter</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-37">BasicRestClientDebugFormatter</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="RestClientDebugFormatter.html" title="interface in org.apache.juneau.rest.client">RestClientDebugFormatter</a></span></div>
 <div class="block">Default <a href="RestClientDebugFormatter.html" title="interface in org.apache.juneau.rest.client"><code>RestClientDebugFormatter</code></a> implementation &mdash; secure by default.
@@ -93,10 +93,6 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
  <code>org.apache.juneau.rest.server.logging.BasicRestDebugFormatter</code>'s server-side contract. See
  <a href="#bodyScrubber(org.apache.juneau.http.RestDebugBodyScrubber)"><code>bodyScrubber(RestDebugBodyScrubber)</code></a> and <a href="RestClientDebugFormatter.html#isBodyRenderable(java.lang.String)"><code>RestClientDebugFormatter.isBodyRenderable(String)</code></a> for the
  rest of the pipeline.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -234,7 +230,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="DEFAULT_BODY_CAP">
 <h3>DEFAULT_BODY_CAP</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-42">DEFAULT_BODY_CAP</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-40">DEFAULT_BODY_CAP</a></span></div>
 <div class="block">Default body capture cap, in bytes (8 KB).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -249,28 +245,28 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="redactedHeaders">
 <h3>redactedHeaders</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-70">redactedHeaders</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-68">redactedHeaders</a></span></div>
 <div class="block">The set of header names whose values are masked.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="redactedQueryParams">
 <h3>redactedQueryParams</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-73">redactedQueryParams</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-71">redactedQueryParams</a></span></div>
 <div class="block">The set of query parameter names whose values are masked in the logged URI.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="bodyScrubber">
 <h3>bodyScrubber</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../http/RestDebugBodyScrubber.html" title="interface in org.apache.juneau.http">RestDebugBodyScrubber</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-76">bodyScrubber</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../http/RestDebugBodyScrubber.html" title="interface in org.apache.juneau.http">RestDebugBodyScrubber</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-74">bodyScrubber</a></span></div>
 <div class="block">Optional body scrubber applied to body text when the master gate is set.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="bodyCap">
 <h3>bodyCap</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-79">bodyCap</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-77">bodyCap</a></span></div>
 <div class="block">The body capture cap in bytes.</div>
 </section>
 </li>
@@ -285,7 +281,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BasicRestClientDebugFormatter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-82">BasicRestClientDebugFormatter</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-80">BasicRestClientDebugFormatter</a></span>()</div>
 <div class="block">Constructor.</div>
 </section>
 </li>
@@ -300,7 +296,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="redactedHeaders(java.util.Collection)">
 <h3>redactedHeaders</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-92">redactedHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-90">redactedHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
 <div class="block">Overrides the redacted-header set.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -313,7 +309,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="redactedQueryParams(java.util.Collection)">
 <h3>redactedQueryParams</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-103">redactedQueryParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-101">redactedQueryParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
 <div class="block">Overrides the set of query parameter names whose values are masked in the logged URI.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -326,7 +322,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="addRedactedQueryParams(java.util.Collection)">
 <h3>addRedactedQueryParams</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-114">addRedactedQueryParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-112">addRedactedQueryParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
 <div class="block">Extends the set of masked query parameter names additively (keeps the built-in protections).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -339,7 +335,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="bodyScrubber(org.apache.juneau.http.RestDebugBodyScrubber)">
 <h3>bodyScrubber</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-131">bodyScrubber</a></span><wbr><span class="parameters">(<a href="../../http/RestDebugBodyScrubber.html" title="interface in org.apache.juneau.http">RestDebugBodyScrubber</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-129">bodyScrubber</a></span><wbr><span class="parameters">(<a href="../../http/RestDebugBodyScrubber.html" title="interface in org.apache.juneau.http">RestDebugBodyScrubber</a>&nbsp;value)</span></div>
 <div class="block">Sets the body scrubber applied to body text when the <code>JUNEAU_REST_DEBUG_ALLOW_DUMP_BODIES</code> gate is set.
 
  <p>
@@ -356,7 +352,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="bodyCap(int)">
 <h3>bodyCap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-142">bodyCap</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BasicRestClientDebugFormatter.html" title="class in org.apache.juneau.rest.client">BasicRestClientDebugFormatter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-140">bodyCap</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Overrides the body capture cap.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -369,7 +365,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="bodyCap()">
 <h3>bodyCap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-147">bodyCap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-145">bodyCap</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="RestClientDebugFormatter.html#bodyCap()">RestClientDebugFormatter</a></code></span></div>
 <div class="block">Maximum number of request/response body bytes to capture for <code>FINEST</code> rendering.</div>
 <dl class="notes">
@@ -383,7 +379,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="formatBasic(org.apache.juneau.rest.client.RestRequest,org.apache.juneau.rest.client.RestResponse)">
 <h3>formatBasic</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-152">formatBasic</a></span><wbr><span class="parameters">(<a href="RestRequest.html" title="class in org.apache.juneau.rest.client">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-150">formatBasic</a></span><wbr><span class="parameters">(<a href="RestRequest.html" title="class in org.apache.juneau.rest.client">RestRequest</a>&nbsp;req,
  <a href="RestResponse.html" title="class in org.apache.juneau.rest.client">RestResponse</a>&nbsp;res)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="RestClientDebugFormatter.html#formatBasic(org.apache.juneau.rest.client.RestRequest,org.apache.juneau.rest.client.RestResponse)">RestClientDebugFormatter</a></code></span></div>
 <div class="block">Renders the basic (<code>INFO</code>-tier) portion of a debug record.</div>
@@ -401,7 +397,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="formatHeaders(org.apache.juneau.rest.client.RestRequest,org.apache.juneau.rest.client.RestResponse)">
 <h3>formatHeaders</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-179">formatHeaders</a></span><wbr><span class="parameters">(<a href="RestRequest.html" title="class in org.apache.juneau.rest.client">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-177">formatHeaders</a></span><wbr><span class="parameters">(<a href="RestRequest.html" title="class in org.apache.juneau.rest.client">RestRequest</a>&nbsp;req,
  <a href="RestResponse.html" title="class in org.apache.juneau.rest.client">RestResponse</a>&nbsp;res)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="RestClientDebugFormatter.html#formatHeaders(org.apache.juneau.rest.client.RestRequest,org.apache.juneau.rest.client.RestResponse)">RestClientDebugFormatter</a></code></span></div>
 <div class="block">Renders the headers (<code>FINE</code>-tier) portion of a debug record.</div>
@@ -419,7 +415,7 @@ implements <a href="RestClientDebugFormatter.html" title="interface in org.apach
 <li>
 <section class="detail" id="formatBody(org.apache.juneau.rest.client.RestRequest,org.apache.juneau.rest.client.RestResponse)">
 <h3>formatBody</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-238">formatBody</a></span><wbr><span class="parameters">(<a href="RestRequest.html" title="class in org.apache.juneau.rest.client">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.html#line-236">formatBody</a></span><wbr><span class="parameters">(<a href="RestRequest.html" title="class in org.apache.juneau.rest.client">RestRequest</a>&nbsp;req,
  <a href="RestResponse.html" title="class in org.apache.juneau.rest.client">RestResponse</a>&nbsp;res)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="RestClientDebugFormatter.html#formatBody(org.apache.juneau.rest.client.RestRequest,org.apache.juneau.rest.client.RestResponse)">RestClientDebugFormatter</a></code></span></div>
 <div class="block">Renders the body (<code>FINEST</code>-tier) portion of a debug record.</div>

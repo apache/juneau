@@ -29,60 +29,89 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.commons.svl;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">/**</span>
-<span class="source-line-no">020</span><span id="line-20"> * Interface for the resolution of vars with a default value if the &lt;c&gt;resolve()&lt;/c&gt; method returns &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">021</span><span id="line-21"> *</span>
-<span class="source-line-no">022</span><span id="line-22"> * &lt;p&gt;</span>
-<span class="source-line-no">023</span><span id="line-23"> * For example, to resolve the system property &lt;js&gt;"myProperty"&lt;/js&gt; but resolve to &lt;js&gt;"not found"&lt;/js&gt; if the</span>
-<span class="source-line-no">024</span><span id="line-24"> * property doesn't exist: &lt;js&gt;"${S:myProperty:not found}"&lt;/js&gt;</span>
-<span class="source-line-no">025</span><span id="line-25"> *</span>
-<span class="source-line-no">026</span><span id="line-26"> * &lt;p&gt;</span>
-<span class="source-line-no">027</span><span id="line-27"> * Subclasses must implement the following method:</span>
-<span class="source-line-no">028</span><span id="line-28"> * &lt;ul class='javatree'&gt;</span>
-<span class="source-line-no">029</span><span id="line-29"> *    &lt;li class='jm'&gt;{@link #resolve(VarResolverSession, String)}</span>
-<span class="source-line-no">030</span><span id="line-30"> * &lt;/ul&gt;</span>
-<span class="source-line-no">031</span><span id="line-31"> *</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/MarshallSimpleVariableLanguage"&gt;Marshall Simple Variable Language&lt;/a&gt;</span>
-<span class="source-line-no">034</span><span id="line-34"> * &lt;/ul&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> */</span>
-<span class="source-line-no">036</span><span id="line-36">public abstract class DefaultingVar extends SimpleVar {</span>
-<span class="source-line-no">037</span><span id="line-37"></span>
-<span class="source-line-no">038</span><span id="line-38">   /**</span>
-<span class="source-line-no">039</span><span id="line-39">    * Constructor.</span>
-<span class="source-line-no">040</span><span id="line-40">    *</span>
-<span class="source-line-no">041</span><span id="line-41">    * @param name The name of this variable.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">042</span><span id="line-42">    */</span>
-<span class="source-line-no">043</span><span id="line-43">   protected DefaultingVar(String name) {</span>
-<span class="source-line-no">044</span><span id="line-44">      super(name);</span>
-<span class="source-line-no">045</span><span id="line-45">   }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   @Override /* Overridden from Var */</span>
-<span class="source-line-no">048</span><span id="line-48">   public String doResolve(VarResolverSession session, String s) throws Exception {</span>
-<span class="source-line-no">049</span><span id="line-49">      var i = s.indexOf(',');</span>
-<span class="source-line-no">050</span><span id="line-50">      if (i == -1)</span>
-<span class="source-line-no">051</span><span id="line-51">         return resolve(session, VarSplit.restoreCommas(s.trim()));</span>
-<span class="source-line-no">052</span><span id="line-52">      var s1 = VarSplit.restoreCommas(s.substring(0, i));</span>
-<span class="source-line-no">053</span><span id="line-53">      var s2 = s.length() == i ? null : VarSplit.restoreCommas(s.substring(i + 1));</span>
-<span class="source-line-no">054</span><span id="line-54">      var v = resolve(session, s1);</span>
-<span class="source-line-no">055</span><span id="line-55">      if (v == null)</span>
-<span class="source-line-no">056</span><span id="line-56">         v = s2;</span>
-<span class="source-line-no">057</span><span id="line-57">      return v;</span>
-<span class="source-line-no">058</span><span id="line-58">   }</span>
-<span class="source-line-no">059</span><span id="line-59"></span>
-<span class="source-line-no">060</span><span id="line-60">   @Override /* Overridden from Var */</span>
-<span class="source-line-no">061</span><span id="line-61">   Object doResolveValue(VarResolverSession session, String s) throws Exception {</span>
-<span class="source-line-no">062</span><span id="line-62">      var i = s.indexOf(',');</span>
-<span class="source-line-no">063</span><span id="line-63">      if (i == -1)</span>
-<span class="source-line-no">064</span><span id="line-64">         return resolveValue(session, VarSplit.restoreCommas(s.trim()));</span>
-<span class="source-line-no">065</span><span id="line-65">      var s1 = VarSplit.restoreCommas(s.substring(0, i));</span>
-<span class="source-line-no">066</span><span id="line-66">      var s2 = VarSplit.restoreCommas(s.substring(i + 1));</span>
-<span class="source-line-no">067</span><span id="line-67">      var v = resolveValue(session, s1);</span>
-<span class="source-line-no">068</span><span id="line-68">      if (v == null)</span>
-<span class="source-line-no">069</span><span id="line-69">         v = s2;</span>
-<span class="source-line-no">070</span><span id="line-70">      return v;</span>
-<span class="source-line-no">071</span><span id="line-71">   }</span>
-<span class="source-line-no">072</span><span id="line-72">}</span>
+<span class="source-line-no">019</span><span id="line-19">import java.util.*;</span>
+<span class="source-line-no">020</span><span id="line-20"></span>
+<span class="source-line-no">021</span><span id="line-21">/**</span>
+<span class="source-line-no">022</span><span id="line-22"> * Interface for the resolution of vars with a default value if the &lt;c&gt;resolve()&lt;/c&gt; method returns &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">023</span><span id="line-23"> *</span>
+<span class="source-line-no">024</span><span id="line-24"> * &lt;p&gt;</span>
+<span class="source-line-no">025</span><span id="line-25"> * For example, to resolve the system property &lt;js&gt;"myProperty"&lt;/js&gt; but resolve to &lt;js&gt;"not found"&lt;/js&gt; if the</span>
+<span class="source-line-no">026</span><span id="line-26"> * property doesn't exist: &lt;js&gt;"${S:myProperty:not found}"&lt;/js&gt;</span>
+<span class="source-line-no">027</span><span id="line-27"> *</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;p&gt;</span>
+<span class="source-line-no">029</span><span id="line-29"> * Subclasses must implement the following method:</span>
+<span class="source-line-no">030</span><span id="line-30"> * &lt;ul class='javatree'&gt;</span>
+<span class="source-line-no">031</span><span id="line-31"> *    &lt;li class='jm'&gt;{@link #resolve(VarResolverSession, String)}</span>
+<span class="source-line-no">032</span><span id="line-32"> * &lt;/ul&gt;</span>
+<span class="source-line-no">033</span><span id="line-33"> *</span>
+<span class="source-line-no">034</span><span id="line-34"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">035</span><span id="line-35"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/MarshallSimpleVariableLanguage"&gt;Marshall Simple Variable Language&lt;/a&gt;</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;/ul&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> */</span>
+<span class="source-line-no">038</span><span id="line-38">public abstract class DefaultingVar extends SimpleVar {</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">   /**</span>
+<span class="source-line-no">041</span><span id="line-41">    * Constructor.</span>
+<span class="source-line-no">042</span><span id="line-42">    *</span>
+<span class="source-line-no">043</span><span id="line-43">    * @param name The name of this variable.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">044</span><span id="line-44">    */</span>
+<span class="source-line-no">045</span><span id="line-45">   protected DefaultingVar(String name) {</span>
+<span class="source-line-no">046</span><span id="line-46">      super(name);</span>
+<span class="source-line-no">047</span><span id="line-47">   }</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">   // False if a subclass replaces the argument handling, in which case the literal-aware split is not used.</span>
+<span class="source-line-no">050</span><span id="line-50">   private final boolean literalAware = isDeclaredBy(getClass(), DefaultingVar.class, "doResolve");</span>
+<span class="source-line-no">051</span><span id="line-51"></span>
+<span class="source-line-no">052</span><span id="line-52">   @Override /* Overridden from Var */</span>
+<span class="source-line-no">053</span><span id="line-53">   public String doResolve(VarResolverSession session, String s) throws Exception {</span>
+<span class="source-line-no">054</span><span id="line-54">      var i = s.indexOf(',');</span>
+<span class="source-line-no">055</span><span id="line-55">      if (i == -1)</span>
+<span class="source-line-no">056</span><span id="line-56">         return resolve(session, VarSplit.restoreCommas(s.trim()));</span>
+<span class="source-line-no">057</span><span id="line-57">      var s1 = VarSplit.restoreCommas(s.substring(0, i));</span>
+<span class="source-line-no">058</span><span id="line-58">      var s2 = s.length() == i ? null : VarSplit.restoreCommas(s.substring(i + 1));</span>
+<span class="source-line-no">059</span><span id="line-59">      var v = resolve(session, s1);</span>
+<span class="source-line-no">060</span><span id="line-60">      if (v == null)</span>
+<span class="source-line-no">061</span><span id="line-61">         v = s2;</span>
+<span class="source-line-no">062</span><span id="line-62">      return v;</span>
+<span class="source-line-no">063</span><span id="line-63">   }</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">   @Override /* Overridden from Var */</span>
+<span class="source-line-no">066</span><span id="line-66">   Object doResolveValue(VarResolverSession session, String s) throws Exception {</span>
+<span class="source-line-no">067</span><span id="line-67">      var i = s.indexOf(',');</span>
+<span class="source-line-no">068</span><span id="line-68">      if (i == -1)</span>
+<span class="source-line-no">069</span><span id="line-69">         return resolveValue(session, VarSplit.restoreCommas(s.trim()));</span>
+<span class="source-line-no">070</span><span id="line-70">      var s1 = VarSplit.restoreCommas(s.substring(0, i));</span>
+<span class="source-line-no">071</span><span id="line-71">      var s2 = VarSplit.restoreCommas(s.substring(i + 1));</span>
+<span class="source-line-no">072</span><span id="line-72">      var v = resolveValue(session, s1);</span>
+<span class="source-line-no">073</span><span id="line-73">      if (v == null)</span>
+<span class="source-line-no">074</span><span id="line-74">         v = s2;</span>
+<span class="source-line-no">075</span><span id="line-75">      return v;</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   @Override /* Overridden from Var */</span>
+<span class="source-line-no">079</span><span id="line-79">   String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {</span>
+<span class="source-line-no">080</span><span id="line-80">      if (! literalAware)</span>
+<span class="source-line-no">081</span><span id="line-81">         return doResolve(session, s);</span>
+<span class="source-line-no">082</span><span id="line-82">      var i = VarSplit.firstSeparator(s, literal);</span>
+<span class="source-line-no">083</span><span id="line-83">      if (i == -1)</span>
+<span class="source-line-no">084</span><span id="line-84">         return resolve(session, VarSplit.restoreCommas(s, literal, 0, s.length()).trim());</span>
+<span class="source-line-no">085</span><span id="line-85">      var v = resolve(session, VarSplit.restoreCommas(s, literal, 0, i));</span>
+<span class="source-line-no">086</span><span id="line-86">      if (v == null)</span>
+<span class="source-line-no">087</span><span id="line-87">         v = VarSplit.restoreCommas(s, literal, i + 1, s.length());</span>
+<span class="source-line-no">088</span><span id="line-88">      return v;</span>
+<span class="source-line-no">089</span><span id="line-89">   }</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">   @Override /* Overridden from Var */</span>
+<span class="source-line-no">092</span><span id="line-92">   Object doResolveValue(VarResolverSession session, String s, BitSet literal) throws Exception {</span>
+<span class="source-line-no">093</span><span id="line-93">      var i = VarSplit.firstSeparator(s, literal);</span>
+<span class="source-line-no">094</span><span id="line-94">      if (i == -1)</span>
+<span class="source-line-no">095</span><span id="line-95">         return resolveValue(session, VarSplit.restoreCommas(s, literal, 0, s.length()).trim());</span>
+<span class="source-line-no">096</span><span id="line-96">      var v = resolveValue(session, VarSplit.restoreCommas(s, literal, 0, i));</span>
+<span class="source-line-no">097</span><span id="line-97">      if (v == null)</span>
+<span class="source-line-no">098</span><span id="line-98">         v = VarSplit.restoreCommas(s, literal, i + 1, s.length());</span>
+<span class="source-line-no">099</span><span id="line-99">      return v;</span>
+<span class="source-line-no">100</span><span id="line-100">   }</span>
+<span class="source-line-no">101</span><span id="line-101">}</span>
 
 
 

@@ -33,81 +33,122 @@
 <span class="source-line-no">020</span><span id="line-20">import static org.apache.juneau.commons.utils.StringUtils.*;</span>
 <span class="source-line-no">021</span><span id="line-21"></span>
 <span class="source-line-no">022</span><span id="line-22">import java.util.concurrent.*;</span>
-<span class="source-line-no">023</span><span id="line-23">import java.util.logging.*;</span>
-<span class="source-line-no">024</span><span id="line-24"></span>
-<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.marshall.sse.*;</span>
-<span class="source-line-no">026</span><span id="line-26"></span>
-<span class="source-line-no">027</span><span id="line-27">/**</span>
-<span class="source-line-no">028</span><span id="line-28"> * In-memory server-side SSE broadcaster.</span>
-<span class="source-line-no">029</span><span id="line-29"> */</span>
-<span class="source-line-no">030</span><span id="line-30">@SuppressWarnings({</span>
-<span class="source-line-no">031</span><span id="line-31">   "resource" // SseSubscription returned by subscribe() is owned by the caller; the broadcaster only closes replaced or removed ones in subscribe()</span>
-<span class="source-line-no">032</span><span id="line-32">})</span>
-<span class="source-line-no">033</span><span id="line-33">public class SseBroadcaster {</span>
-<span class="source-line-no">034</span><span id="line-34"></span>
-<span class="source-line-no">035</span><span id="line-35">   private static final Logger LOGGER = Logger.getLogger(SseBroadcaster.class.getName());</span>
-<span class="source-line-no">036</span><span id="line-36">   private static final int DEFAULT_QUEUE_SIZE = 1024;</span>
-<span class="source-line-no">037</span><span id="line-37"></span>
-<span class="source-line-no">038</span><span id="line-38">   /**</span>
-<span class="source-line-no">039</span><span id="line-39">    * Creates a broadcaster with the default queue size.</span>
-<span class="source-line-no">040</span><span id="line-40">    *</span>
-<span class="source-line-no">041</span><span id="line-41">    * @return A new broadcaster.</span>
-<span class="source-line-no">042</span><span id="line-42">    */</span>
-<span class="source-line-no">043</span><span id="line-43">   public static SseBroadcaster create() {</span>
-<span class="source-line-no">044</span><span id="line-44">      return new SseBroadcaster(DEFAULT_QUEUE_SIZE);</span>
-<span class="source-line-no">045</span><span id="line-45">   }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   private final int queueSize;</span>
-<span class="source-line-no">048</span><span id="line-48">   private final ConcurrentMap&lt;String,SseSubscription&gt; subscriptions;</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /**</span>
-<span class="source-line-no">051</span><span id="line-51">    * Constructor.</span>
-<span class="source-line-no">052</span><span id="line-52">    *</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param queueSize The per-subscriber queue size.</span>
-<span class="source-line-no">054</span><span id="line-54">    */</span>
-<span class="source-line-no">055</span><span id="line-55">   public SseBroadcaster(int queueSize) {</span>
-<span class="source-line-no">056</span><span id="line-56">      if (queueSize &lt;= 0)</span>
-<span class="source-line-no">057</span><span id="line-57">         throw iaex("queueSize must be greater than 0.");</span>
-<span class="source-line-no">058</span><span id="line-58">      this.queueSize = queueSize;</span>
-<span class="source-line-no">059</span><span id="line-59">      subscriptions = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="source-line-no">060</span><span id="line-60">   }</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">   /**</span>
-<span class="source-line-no">063</span><span id="line-63">    * Creates or replaces a subscriber.</span>
-<span class="source-line-no">064</span><span id="line-64">    *</span>
-<span class="source-line-no">065</span><span id="line-65">    * @param id The subscriber identifier. Must not be &lt;jk&gt;null&lt;/jk&gt; or empty.</span>
-<span class="source-line-no">066</span><span id="line-66">    * @return A new subscription.</span>
-<span class="source-line-no">067</span><span id="line-67">    */</span>
-<span class="source-line-no">068</span><span id="line-68">   public SseSubscription subscribe(String id) {</span>
-<span class="source-line-no">069</span><span id="line-69">      if (isEmpty(id))</span>
-<span class="source-line-no">070</span><span id="line-70">         throw iaex("id cannot be null or empty.");</span>
-<span class="source-line-no">071</span><span id="line-71">      var subscription = new SseSubscription(id, queueSize, this::removeSubscriber);</span>
-<span class="source-line-no">072</span><span id="line-72">      var previous = subscriptions.put(id, subscription);</span>
-<span class="source-line-no">073</span><span id="line-73">      if (previous != null)</span>
-<span class="source-line-no">074</span><span id="line-74">         previous.close();</span>
-<span class="source-line-no">075</span><span id="line-75">      return subscription;</span>
-<span class="source-line-no">076</span><span id="line-76">   }</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">   /**</span>
-<span class="source-line-no">079</span><span id="line-79">    * Publishes an event to all active subscribers.</span>
-<span class="source-line-no">080</span><span id="line-80">    *</span>
-<span class="source-line-no">081</span><span id="line-81">    * @param event The event to publish. Can be &lt;jk&gt;null&lt;/jk&gt; (ignored).</span>
-<span class="source-line-no">082</span><span id="line-82">    */</span>
-<span class="source-line-no">083</span><span id="line-83">   public void publish(SseEvent event) {</span>
-<span class="source-line-no">084</span><span id="line-84">      if (event == null)</span>
-<span class="source-line-no">085</span><span id="line-85">         return;</span>
-<span class="source-line-no">086</span><span id="line-86">      subscriptions.values().forEach(x -&gt; {</span>
-<span class="source-line-no">087</span><span id="line-87">         if (x.offer(event))</span>
-<span class="source-line-no">088</span><span id="line-88">            LOGGER.fine(() -&gt; "SSE queue overflow for subscriber " + x.getId() + ", dropped oldest event.");</span>
-<span class="source-line-no">089</span><span id="line-89">      });</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">   void removeSubscriber(String id) {</span>
-<span class="source-line-no">093</span><span id="line-93">      // Called back from SseSubscription.close().  Only remove the entry when it is the closed subscription: when</span>
-<span class="source-line-no">094</span><span id="line-94">      // subscribe(id) replaces a subscriber, the map already holds the new one, which must stay open.</span>
-<span class="source-line-no">095</span><span id="line-95">      subscriptions.computeIfPresent(id, (k, v) -&gt; v.isClosed() ? null : v);</span>
-<span class="source-line-no">096</span><span id="line-96">   }</span>
-<span class="source-line-no">097</span><span id="line-97">}</span>
+<span class="source-line-no">023</span><span id="line-23">import java.util.concurrent.atomic.*;</span>
+<span class="source-line-no">024</span><span id="line-24">import java.util.logging.*;</span>
+<span class="source-line-no">025</span><span id="line-25"></span>
+<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.marshall.sse.*;</span>
+<span class="source-line-no">027</span><span id="line-27"></span>
+<span class="source-line-no">028</span><span id="line-28">/**</span>
+<span class="source-line-no">029</span><span id="line-29"> * In-memory server-side SSE broadcaster.</span>
+<span class="source-line-no">030</span><span id="line-30"> */</span>
+<span class="source-line-no">031</span><span id="line-31">@SuppressWarnings({</span>
+<span class="source-line-no">032</span><span id="line-32">   "resource" // SseSubscription returned by subscribe() is owned by the caller; the broadcaster only closes replaced or removed ones in subscribe()</span>
+<span class="source-line-no">033</span><span id="line-33">})</span>
+<span class="source-line-no">034</span><span id="line-34">public class SseBroadcaster {</span>
+<span class="source-line-no">035</span><span id="line-35"></span>
+<span class="source-line-no">036</span><span id="line-36">   private static final Logger LOGGER = Logger.getLogger(SseBroadcaster.class.getName());</span>
+<span class="source-line-no">037</span><span id="line-37">   private static final int DEFAULT_QUEUE_SIZE = 1024;</span>
+<span class="source-line-no">038</span><span id="line-38"></span>
+<span class="source-line-no">039</span><span id="line-39">   /**</span>
+<span class="source-line-no">040</span><span id="line-40">    * Default maximum number of concurrent subscribers.</span>
+<span class="source-line-no">041</span><span id="line-41">    */</span>
+<span class="source-line-no">042</span><span id="line-42">   public static final int DEFAULT_MAX_SUBSCRIBERS = 10_000;</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">   /**</span>
+<span class="source-line-no">045</span><span id="line-45">    * Creates a broadcaster with the default queue size.</span>
+<span class="source-line-no">046</span><span id="line-46">    *</span>
+<span class="source-line-no">047</span><span id="line-47">    * @return A new broadcaster.</span>
+<span class="source-line-no">048</span><span id="line-48">    */</span>
+<span class="source-line-no">049</span><span id="line-49">   public static SseBroadcaster create() {</span>
+<span class="source-line-no">050</span><span id="line-50">      return new SseBroadcaster(DEFAULT_QUEUE_SIZE);</span>
+<span class="source-line-no">051</span><span id="line-51">   }</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   private final int queueSize;</span>
+<span class="source-line-no">054</span><span id="line-54">   private final int maxSubscribers;</span>
+<span class="source-line-no">055</span><span id="line-55">   private final ConcurrentMap&lt;String,SseSubscription&gt; subscriptions;</span>
+<span class="source-line-no">056</span><span id="line-56">   private final AtomicInteger occupancy = new AtomicInteger();</span>
+<span class="source-line-no">057</span><span id="line-57"></span>
+<span class="source-line-no">058</span><span id="line-58">   /**</span>
+<span class="source-line-no">059</span><span id="line-59">    * Constructor.</span>
+<span class="source-line-no">060</span><span id="line-60">    *</span>
+<span class="source-line-no">061</span><span id="line-61">    * @param queueSize The per-subscriber queue size.</span>
+<span class="source-line-no">062</span><span id="line-62">    */</span>
+<span class="source-line-no">063</span><span id="line-63">   public SseBroadcaster(int queueSize) {</span>
+<span class="source-line-no">064</span><span id="line-64">      this(queueSize, DEFAULT_MAX_SUBSCRIBERS);</span>
+<span class="source-line-no">065</span><span id="line-65">   }</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   /**</span>
+<span class="source-line-no">068</span><span id="line-68">    * Constructor.</span>
+<span class="source-line-no">069</span><span id="line-69">    *</span>
+<span class="source-line-no">070</span><span id="line-70">    * @param queueSize The per-subscriber queue size.</span>
+<span class="source-line-no">071</span><span id="line-71">    * @param maxSubscribers The maximum number of concurrent subscribers.  Subscribing with a new id once the limit is</span>
+<span class="source-line-no">072</span><span id="line-72">    *    reached fails; replacing an existing id is always allowed.</span>
+<span class="source-line-no">073</span><span id="line-73">    */</span>
+<span class="source-line-no">074</span><span id="line-74">   public SseBroadcaster(int queueSize, int maxSubscribers) {</span>
+<span class="source-line-no">075</span><span id="line-75">      if (queueSize &lt;= 0)</span>
+<span class="source-line-no">076</span><span id="line-76">         throw iaex("queueSize must be greater than 0.");</span>
+<span class="source-line-no">077</span><span id="line-77">      if (maxSubscribers &lt;= 0)</span>
+<span class="source-line-no">078</span><span id="line-78">         throw iaex("maxSubscribers must be greater than 0.");</span>
+<span class="source-line-no">079</span><span id="line-79">      this.queueSize = queueSize;</span>
+<span class="source-line-no">080</span><span id="line-80">      this.maxSubscribers = maxSubscribers;</span>
+<span class="source-line-no">081</span><span id="line-81">      subscriptions = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="source-line-no">082</span><span id="line-82">   }</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">   /**</span>
+<span class="source-line-no">085</span><span id="line-85">    * Creates or replaces a subscriber.</span>
+<span class="source-line-no">086</span><span id="line-86">    *</span>
+<span class="source-line-no">087</span><span id="line-87">    * &lt;p&gt;</span>
+<span class="source-line-no">088</span><span id="line-88">    * The identifier must not be derived from request input (for example a header or query value), because each distinct</span>
+<span class="source-line-no">089</span><span id="line-89">    * identifier holds a subscriber until it is closed.  Use a server-generated identifier, such as a random value tied</span>
+<span class="source-line-no">090</span><span id="line-90">    * to the authenticated session.</span>
+<span class="source-line-no">091</span><span id="line-91">    *</span>
+<span class="source-line-no">092</span><span id="line-92">    * @param id The subscriber identifier. Must not be &lt;jk&gt;null&lt;/jk&gt; or empty.</span>
+<span class="source-line-no">093</span><span id="line-93">    * @return A new subscription.</span>
+<span class="source-line-no">094</span><span id="line-94">    * @throws IllegalStateException If the subscriber limit has been reached and the identifier is not already subscribed.</span>
+<span class="source-line-no">095</span><span id="line-95">    */</span>
+<span class="source-line-no">096</span><span id="line-96">   public SseSubscription subscribe(String id) {</span>
+<span class="source-line-no">097</span><span id="line-97">      if (isEmpty(id))</span>
+<span class="source-line-no">098</span><span id="line-98">         throw iaex("id cannot be null or empty.");</span>
+<span class="source-line-no">099</span><span id="line-99">      var subscription = new SseSubscription(id, queueSize, this::removeSubscriber);</span>
+<span class="source-line-no">100</span><span id="line-100">      var replaced = new SseSubscription[1];</span>
+<span class="source-line-no">101</span><span id="line-101">      subscriptions.compute(id, (k, v) -&gt; {</span>
+<span class="source-line-no">102</span><span id="line-102">         if (v == null &amp;&amp; occupancy.incrementAndGet() &gt; maxSubscribers) {</span>
+<span class="source-line-no">103</span><span id="line-103">            occupancy.decrementAndGet();</span>
+<span class="source-line-no">104</span><span id="line-104">            throw isex("Maximum number of SSE subscribers reached (%s).", maxSubscribers);</span>
+<span class="source-line-no">105</span><span id="line-105">         }</span>
+<span class="source-line-no">106</span><span id="line-106">         replaced[0] = v;</span>
+<span class="source-line-no">107</span><span id="line-107">         return subscription;</span>
+<span class="source-line-no">108</span><span id="line-108">      });</span>
+<span class="source-line-no">109</span><span id="line-109">      if (replaced[0] != null)</span>
+<span class="source-line-no">110</span><span id="line-110">         replaced[0].close();</span>
+<span class="source-line-no">111</span><span id="line-111">      return subscription;</span>
+<span class="source-line-no">112</span><span id="line-112">   }</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">   /**</span>
+<span class="source-line-no">115</span><span id="line-115">    * Publishes an event to all active subscribers.</span>
+<span class="source-line-no">116</span><span id="line-116">    *</span>
+<span class="source-line-no">117</span><span id="line-117">    * @param event The event to publish. Can be &lt;jk&gt;null&lt;/jk&gt; (ignored).</span>
+<span class="source-line-no">118</span><span id="line-118">    */</span>
+<span class="source-line-no">119</span><span id="line-119">   public void publish(SseEvent event) {</span>
+<span class="source-line-no">120</span><span id="line-120">      if (event == null)</span>
+<span class="source-line-no">121</span><span id="line-121">         return;</span>
+<span class="source-line-no">122</span><span id="line-122">      subscriptions.values().forEach(x -&gt; {</span>
+<span class="source-line-no">123</span><span id="line-123">         if (x.offer(event))</span>
+<span class="source-line-no">124</span><span id="line-124">            LOGGER.fine(() -&gt; "SSE queue overflow for subscriber " + x.getId() + ", dropped oldest event.");</span>
+<span class="source-line-no">125</span><span id="line-125">      });</span>
+<span class="source-line-no">126</span><span id="line-126">   }</span>
+<span class="source-line-no">127</span><span id="line-127"></span>
+<span class="source-line-no">128</span><span id="line-128">   void removeSubscriber(String id) {</span>
+<span class="source-line-no">129</span><span id="line-129">      // Called back from SseSubscription.close().  Only remove the entry when it is the closed subscription: when</span>
+<span class="source-line-no">130</span><span id="line-130">      // subscribe(id) replaces a subscriber, the map already holds the new one, which must stay open.</span>
+<span class="source-line-no">131</span><span id="line-131">      subscriptions.computeIfPresent(id, (k, v) -&gt; {</span>
+<span class="source-line-no">132</span><span id="line-132">         if (! v.isClosed())</span>
+<span class="source-line-no">133</span><span id="line-133">            return v;</span>
+<span class="source-line-no">134</span><span id="line-134">         occupancy.decrementAndGet();</span>
+<span class="source-line-no">135</span><span id="line-135">         return null;</span>
+<span class="source-line-no">136</span><span id="line-136">      });</span>
+<span class="source-line-no">137</span><span id="line-137">   }</span>
+<span class="source-line-no">138</span><span id="line-138">}</span>
 
 
 

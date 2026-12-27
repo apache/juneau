@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="LoopbackBoundaryFilter.html" title="class in org.apache.juneau.rest.server.filter">LoopbackBoundaryFilter</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-139">RequestBoundaryFilter</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-137">RequestBoundaryFilter</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements jakarta.servlet.Filter</span></div>
 <div class="block">Applies a <a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter"><code>RequestBoundary</code></a> to every request reaching the servlet container, rejecting those that did not
@@ -194,10 +194,6 @@ implements jakarta.servlet.Filter</span></div>
    <li class='jic'><a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter"><code>RequestBoundary</code></a>
    <li class='jc'><a href="LoopbackBoundaryFilter.html" title="class in org.apache.juneau.rest.server.filter"><code>LoopbackBoundaryFilter</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -316,7 +312,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="TOKEN_ATTRIBUTE">
 <h3>TOKEN_ATTRIBUTE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-142">TOKEN_ATTRIBUTE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-140">TOKEN_ATTRIBUTE</a></span></div>
 <div class="block">Request attribute under which an allowed request carries the CSRF token value a page embeds.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -331,7 +327,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="HEADER_ATTRIBUTE">
 <h3>HEADER_ATTRIBUTE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-154">HEADER_ATTRIBUTE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-152">HEADER_ATTRIBUTE</a></span></div>
 <div class="block">Request attribute under which an allowed request carries the boundary's CSRF <b>header name</b>
  (<a href="RequestBoundary.html#csrfHeader()"><code>RequestBoundary.csrfHeader()</code></a>).
 
@@ -353,7 +349,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="TOKEN_SUPPLIER_ATTRIBUTE">
 <h3>TOKEN_SUPPLIER_ATTRIBUTE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-170">TOKEN_SUPPLIER_ATTRIBUTE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-168">TOKEN_SUPPLIER_ATTRIBUTE</a></span></div>
 <div class="block">Request attribute under which an allowed request carries a <code>Supplier&lt;String&gt;</code> of CSRF token values, one
  per <code>get()</code>.
 
@@ -379,7 +375,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="REJECTION_HEADER">
 <h3>REJECTION_HEADER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-197">REJECTION_HEADER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-195">REJECTION_HEADER</a></span></div>
 <div class="block">Response header naming the <a href="BoundaryReason.html" title="enum class in org.apache.juneau.rest.server.filter"><code>BoundaryReason</code></a> a request was rejected for.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -402,7 +398,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.filter.RequestBoundary)">
 <h3>RequestBoundaryFilter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-206">RequestBoundaryFilter</a></span><wbr><span class="parameters">(<a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter">RequestBoundary</a>&nbsp;boundary)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-204">RequestBoundaryFilter</a></span><wbr><span class="parameters">(<a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter">RequestBoundary</a>&nbsp;boundary)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -421,7 +417,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="boundary()">
 <h3>boundary</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter">RequestBoundary</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-215">boundary</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter">RequestBoundary</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-213">boundary</a></span>()</div>
 <div class="block">The boundary this filter applies.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -432,7 +428,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="markTokenBearing(jakarta.servlet.http.HttpServletResponse)">
 <h3>markTokenBearing</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-227">markTokenBearing</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletResponse&nbsp;res)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-225">markTokenBearing</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletResponse&nbsp;res)</span></div>
 <div class="block">Marks a response that embeds a CSRF token as one no cache may store.
 
  <p>
@@ -448,7 +444,7 @@ implements jakarta.servlet.Filter</span></div>
 <li>
 <section class="detail" id="doFilter(jakarta.servlet.ServletRequest,jakarta.servlet.ServletResponse,jakarta.servlet.FilterChain)">
 <h3>doFilter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-231">doFilter</a></span><wbr><span class="parameters">(jakarta.servlet.ServletRequest&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/RequestBoundaryFilter.html#line-229">doFilter</a></span><wbr><span class="parameters">(jakarta.servlet.ServletRequest&nbsp;req,
  jakarta.servlet.ServletResponse&nbsp;res,
  jakarta.servlet.FilterChain&nbsp;chain)</span>
               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,

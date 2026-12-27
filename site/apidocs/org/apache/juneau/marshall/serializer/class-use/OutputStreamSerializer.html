@@ -60,13 +60,21 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Serializer Examples</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.bson">org.apache.juneau.marshall.bson</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.avro">org.apache.juneau.marshall.avro</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Apache Avro marshalling support.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.bson">org.apache.juneau.marshall.bson</a></div>
+<div class="col-last even-row-color">
 <div class="block">BSON (Binary JSON) marshalling support.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.cbor">org.apache.juneau.marshall.cbor</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.cbor">org.apache.juneau.marshall.cbor</a></div>
+<div class="col-last odd-row-color">
 <div class="block">CBOR (Concise Binary Object Representation) marshalling support per RFC 8949.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.ion">org.apache.juneau.marshall.ion</a></div>
+<div class="col-last even-row-color">
+<div class="block">Amazon Ion marshalling support (text and binary).</div>
 </div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.jena">org.apache.juneau.marshall.jena</a></div>
 <div class="col-last odd-row-color">
@@ -88,8 +96,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Serializer API</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.marshall">org.apache.juneau.petstore.marshall</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.smile">org.apache.juneau.marshall.smile</a></div>
 <div class="col-last even-row-color">
+<div class="block">Smile binary JSON marshalling support.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.marshall">org.apache.juneau.petstore.marshall</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Petstore-local marshalling support.</div>
 </div>
 </div>
@@ -107,6 +119,32 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="../../../examples/serializer/ImageSerializer.html" class="type-name-link" title="class in org.apache.juneau.examples.serializer">ImageSerializer</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Example serializer that converts <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link"><code>BufferedImage</code></a> objects to byte streams.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.avro">
+<h2>Uses of <a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a> in <a href="../../avro/package-summary.html">org.apache.juneau.marshall.avro</a></h2>
+<div class="caption"><span>Subclasses of <a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a> in <a href="../../avro/package-summary.html">org.apache.juneau.marshall.avro</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../avro/AvroSerializer.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroSerializer</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Serializes POJO models to Apache Avro Object Container Files (embedded schema, version 1).</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../avro/AvroSerializer.Base64.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroSerializer.Base64</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default serializer, BASE64 string output.</div>
+</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../avro/AvroSerializer.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroSerializer.SpacedHex</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default serializer, spaced-hex string output.</div>
 </div>
 </div>
 </section>
@@ -157,6 +195,32 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color"><code>static class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="../../cbor/CborSerializer.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.cbor">CborSerializer.SpacedHex</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default serializer, spaced-hex string output.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.ion">
+<h2>Uses of <a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a> in <a href="../../ion/package-summary.html">org.apache.juneau.marshall.ion</a></h2>
+<div class="caption"><span>Subclasses of <a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a> in <a href="../../ion/package-summary.html">org.apache.juneau.marshall.ion</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../ion/IonBinarySerializer.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinarySerializer</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Serializes POJO models to Ion 1.0 binary.</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../ion/IonBinarySerializer.Base64.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinarySerializer.Base64</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default serializer, BASE64 string output.</div>
+</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../ion/IonBinarySerializer.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinarySerializer.SpacedHex</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Default serializer, spaced-hex string output.</div>
 </div>
@@ -301,6 +365,32 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color"><code><a href="../OutputStreamSerializerSession.Builder.html#%3Cinit%3E(org.apache.juneau.marshall.serializer.OutputStreamSerializer)" class="member-name-link">Builder</a><wbr>(<a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a>&nbsp;ctx)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Constructor</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.smile">
+<h2>Uses of <a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a> in <a href="../../smile/package-summary.html">org.apache.juneau.marshall.smile</a></h2>
+<div class="caption"><span>Subclasses of <a href="../OutputStreamSerializer.html" title="class in org.apache.juneau.marshall.serializer">OutputStreamSerializer</a> in <a href="../../smile/package-summary.html">org.apache.juneau.marshall.smile</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../smile/SmileSerializer.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileSerializer</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Serializes POJO models to Smile, the binary encoding of the JSON data model.</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../smile/SmileSerializer.Base64.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileSerializer.Base64</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default serializer, BASE64 string output.</div>
+</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../smile/SmileSerializer.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileSerializer.SpacedHex</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default serializer, spaced-hex string output.</div>
 </div>
 </div>
 </section>

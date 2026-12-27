@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-38">Bands</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-36">Bands</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></span></div>
 <div class="block">The built-in <code>bands</code> decorator: shaded x ranges from a list, a same-origin <code>src</code>, a <code>data:</code> topic,
@@ -93,10 +93,6 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
    Bands.<jsm>from</jsm>(<js>"/rest/outages"</js>).start(<js>"from"</js>).end(<js>"to"</js>).label(<js>"Outage"</js>);
    Bands.<jsm>gaps</jsm>().label(<js>"No data"</js>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -163,7 +159,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="from(java.lang.String)">
 <h3>from</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-45">from</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-43">from</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>path</code> - A same-origin path returning rows. @return A new decorator.</dd>
@@ -173,7 +169,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="values(java.util.List)">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-54">values</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&gt;&nbsp;rows)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-52">values</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&gt;&nbsp;rows)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>rows</code> - Inline rows <code>{start, end, label?}</code>. @return A new decorator.</dd>
@@ -183,7 +179,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="source(java.lang.String)">
 <h3>source</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-61">source</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dataTopic)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-59">source</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dataTopic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dataTopic</code> - A <code>data:</code> topic. @return A new decorator.</dd>
@@ -193,14 +189,14 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="gaps()">
 <h3>gaps</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-68">gaps</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-66">gaps</a></span>()</div>
 <div class="block">Shades the runs of empty buckets in the first series. @return A new decorator.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="start(java.lang.String)">
 <h3>start</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-75">start</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-73">start</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>field</code> - The row field holding the range start. @return This object.</dd>
@@ -210,7 +206,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="end(java.lang.String)">
 <h3>end</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-78">end</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-76">end</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>field</code> - The row field holding the range end. @return This object.</dd>
@@ -220,7 +216,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-81">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-79">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The band label. @return This object.</dd>
@@ -230,7 +226,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="minGap(int)">
 <h3>minGap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-84">minGap</a></span><wbr><span class="parameters">(int&nbsp;buckets)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-82">minGap</a></span><wbr><span class="parameters">(int&nbsp;buckets)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>buckets</code> - The shortest gap shaded by <a href="#gaps()"><code>gaps()</code></a>, at least 1. @return This object.</dd>
@@ -240,7 +236,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="onClick(java.lang.String)">
 <h3>onClick</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-92">onClick</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bands.html" title="class in org.apache.juneau.console.freemarker">Bands</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-90">onClick</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>topic</code> - A custom topic the card publishes a click on a band to. @return This object.</dd>
@@ -250,7 +246,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="toJson()">
 <h3>toJson</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-94">toJson</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Bands.html#line-92">toJson</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Decorator.html#toJson()">toJson</a></code>&nbsp;in interface&nbsp;<code><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></code></dd>

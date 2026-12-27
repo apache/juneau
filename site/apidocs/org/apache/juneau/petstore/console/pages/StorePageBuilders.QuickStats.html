@@ -47,13 +47,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-detail">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -88,13 +88,15 @@ loadScripts(document, 'script');</script>
 <dd><code><span id="param-ordersApproved">ordersApproved</span></code> - Approved orders.</dd>
 <dd><code><span id="param-ordersDelivered">ordersDelivered</span></code> - Delivered orders.</dd>
 <dd><code><span id="param-petTotal">petTotal</span></code> - All pets, the inventory meter's maximum.</dd>
+<dd><code><span id="param-deliveredTrend">deliveredTrend</span></code> - Delivered orders per day over the last <a href="#TREND_DAYS"><code>TREND_DAYS</code></a> days, oldest first; the trend tile's series.</dd>
+<dd><code><span id="param-revenueTrend">revenueTrend</span></code> - Revenue per day over the last <a href="#TREND_DAYS"><code>TREND_DAYS</code></a> days, oldest first; the stat card's series.</dd>
 </dl>
 <dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><a href="StorePageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.html#line-60">StorePageBuilders.QuickStats</a></span>(long&nbsp;available, long&nbsp;pending, long&nbsp;sold, long&nbsp;ordersPlaced, long&nbsp;ordersApproved, long&nbsp;ordersDelivered, long&nbsp;petTotal)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.html#line-63">StorePageBuilders.QuickStats</a></span>(long&nbsp;available, long&nbsp;pending, long&nbsp;sold, long&nbsp;ordersPlaced, long&nbsp;ordersApproved, long&nbsp;ordersDelivered, long&nbsp;petTotal, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;&nbsp;deliveredTrend, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;&nbsp;revenueTrend)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">The Store page's quick-stat tiles, shared by both render paths.
 
@@ -105,6 +107,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#TREND_DAYS" class="member-name-link">TREND_DAYS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The number of days the delivered-orders trend tile covers.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -113,13 +132,15 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,long,long,long,long,long,long)" class="member-name-link">QuickStats</a><wbr>(long&nbsp;available,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,long,long,long,long,long,long,java.util.List,java.util.List)" class="member-name-link">QuickStats</a><wbr>(long&nbsp;available,
  long&nbsp;pending,
  long&nbsp;sold,
  long&nbsp;ordersPlaced,
  long&nbsp;ordersApproved,
  long&nbsp;ordersDelivered,
- long&nbsp;petTotal)</code></div>
+ long&nbsp;petTotal,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;&nbsp;deliveredTrend,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;&nbsp;revenueTrend)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>QuickStats</code> record class.</div>
 </div>
@@ -141,6 +162,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#available()" class="member-name-link">available</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-available"><code>available</code></a> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deliveredRecently()" class="member-name-link">deliveredRecently</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The sum of <a href="#deliveredTrend()"><code>deliveredTrend()</code></a>: the trend tile's value.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deliveredTrend()" class="member-name-link">deliveredTrend</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-deliveredTrend"><code>deliveredTrend</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -182,6 +213,27 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-petTotal"><code>petTotal</code></a> record component.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#revenueLastWeek()" class="member-name-link">revenueLastWeek</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The stat card's prior: revenue over the seven days before those.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#revenuePerDay(org.apache.juneau.petstore.service.PetStore,int)" class="member-name-link">revenuePerDay</a><wbr>(<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&nbsp;store,
+ int&nbsp;days)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Revenue from delivered orders per day, oldest first, ending today.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#revenueThisWeek()" class="member-name-link">revenueThisWeek</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The stat card's value: revenue over the last seven days.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#revenueTrend()" class="member-name-link">revenueTrend</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-revenueTrend"><code>revenueTrend</code></a> record component.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sold()" class="member-name-link">sold</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -204,21 +256,46 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="TREND_DAYS">
+<h3>TREND_DAYS</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-67">TREND_DAYS</a></span></div>
+<div class="block">The number of days the delivered-orders trend tile covers.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../../constant-values.html#org.apache.juneau.petstore.console.pages.StorePageBuilders.QuickStats.TREND_DAYS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(long,long,long,long,long,long,long)">
+<section class="detail" id="&lt;init&gt;(long,long,long,long,long,long,long,java.util.List,java.util.List)">
 <h3>QuickStats</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">QuickStats</a></span><wbr><span class="parameters">(long&nbsp;available,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">QuickStats</a></span><wbr><span class="parameters">(long&nbsp;available,
  long&nbsp;pending,
  long&nbsp;sold,
  long&nbsp;ordersPlaced,
  long&nbsp;ordersApproved,
  long&nbsp;ordersDelivered,
- long&nbsp;petTotal)</span></div>
+ long&nbsp;petTotal,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;&nbsp;deliveredTrend,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;&nbsp;revenueTrend)</span></div>
 <div class="block">Creates an instance of a <code>QuickStats</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -229,6 +306,8 @@ loadScripts(document, 'script');</script>
 <dd><code>ordersApproved</code> - the value for the <a href="#param-ordersApproved"><code>ordersApproved</code></a> record component</dd>
 <dd><code>ordersDelivered</code> - the value for the <a href="#param-ordersDelivered"><code>ordersDelivered</code></a> record component</dd>
 <dd><code>petTotal</code> - the value for the <a href="#param-petTotal"><code>petTotal</code></a> record component</dd>
+<dd><code>deliveredTrend</code> - the value for the <a href="#param-deliveredTrend"><code>deliveredTrend</code></a> record component</dd>
+<dd><code>revenueTrend</code> - the value for the <a href="#param-revenueTrend"><code>revenueTrend</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -243,7 +322,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.petstore.service.PetStore)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-68">of</a></span><wbr><span class="parameters">(<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&nbsp;store)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-75">of</a></span><wbr><span class="parameters">(<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&nbsp;store)</span></div>
 <div class="block">Counts the tiles from the store.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -254,9 +333,45 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="deliveredRecently()">
+<h3>deliveredRecently</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-84">deliveredRecently</a></span>()</div>
+<div class="block">The sum of <a href="#deliveredTrend()"><code>deliveredTrend()</code></a>: the trend tile's value.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="revenueThisWeek()">
+<h3>revenueThisWeek</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-89">revenueThisWeek</a></span>()</div>
+<div class="block">The stat card's value: revenue over the last seven days.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="revenueLastWeek()">
+<h3>revenueLastWeek</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-94">revenueLastWeek</a></span>()</div>
+<div class="block">The stat card's prior: revenue over the seven days before those.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="revenuePerDay(org.apache.juneau.petstore.service.PetStore,int)">
+<h3>revenuePerDay</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-109">revenuePerDay</a></span><wbr><span class="parameters">(<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&nbsp;store,
+ int&nbsp;days)</span></div>
+<div class="block">Revenue from delivered orders per day, oldest first, ending today.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>store</code> - The store.</dd>
+<dd><code>days</code> - How many days to cover.</dd>
+<dt>Returns:</dt>
+<dd>Day (<code>yyyy-MM-dd</code>) to revenue, in order.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">toString</a></span>()</div>
 <div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -269,7 +384,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">hashCode</a></span>()</div>
 <div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -282,8 +397,8 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with '=='.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. Reference components are compared with <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>; primitive components are compared with '=='.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
@@ -297,7 +412,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="available()">
 <h3>available</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">available</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">available</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-available"><code>available</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -308,7 +423,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="pending()">
 <h3>pending</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">pending</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">pending</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-pending"><code>pending</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -319,7 +434,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sold()">
 <h3>sold</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">sold</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">sold</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-sold"><code>sold</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -330,7 +445,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ordersPlaced()">
 <h3>ordersPlaced</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">ordersPlaced</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">ordersPlaced</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-ordersPlaced"><code>ordersPlaced</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -341,7 +456,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ordersApproved()">
 <h3>ordersApproved</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">ordersApproved</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">ordersApproved</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-ordersApproved"><code>ordersApproved</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -352,7 +467,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ordersDelivered()">
 <h3>ordersDelivered</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">ordersDelivered</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">ordersDelivered</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-ordersDelivered"><code>ordersDelivered</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -363,11 +478,33 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="petTotal()">
 <h3>petTotal</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-60">petTotal</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">petTotal</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-petTotal"><code>petTotal</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <a href="#param-petTotal"><code>petTotal</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="deliveredTrend()">
+<h3>deliveredTrend</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">deliveredTrend</a></span>()</div>
+<div class="block">Returns the value of the <a href="#param-deliveredTrend"><code>deliveredTrend</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-deliveredTrend"><code>deliveredTrend</code></a> record component</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="revenueTrend()">
+<h3>revenueTrend</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#line-63">revenueTrend</a></span>()</div>
+<div class="block">Returns the value of the <a href="#param-revenueTrend"><code>revenueTrend</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-revenueTrend"><code>revenueTrend</code></a> record component</dd>
 </dl>
 </section>
 </li>

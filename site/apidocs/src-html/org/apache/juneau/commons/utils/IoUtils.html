@@ -804,7 +804,7 @@
 <span class="source-line-no">791</span><span id="line-791">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (returns an empty array).</span>
 <span class="source-line-no">792</span><span id="line-792">    *    &lt;br&gt;Stream is not automatically closed.</span>
 <span class="source-line-no">793</span><span id="line-793">    * @param maxBytes</span>
-<span class="source-line-no">794</span><span id="line-794">    *    The maximum number of bytes or &lt;c&gt;-1&lt;/c&gt; to read the entire stream.</span>
+<span class="source-line-no">794</span><span id="line-794">    *    The maximum number of bytes to read (reading stops once that many bytes have been read), or &lt;c&gt;-1&lt;/c&gt; to read the entire stream.</span>
 <span class="source-line-no">795</span><span id="line-795">    * @return A byte array containing the contents.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
 <span class="source-line-no">796</span><span id="line-796">    * @throws IOException Thrown by underlying stream.</span>
 <span class="source-line-no">797</span><span id="line-797">    */</span>
@@ -814,318 +814,320 @@
 <span class="source-line-no">801</span><span id="line-801">      var buff = new ByteArrayOutputStream(buffSize(maxBytes));</span>
 <span class="source-line-no">802</span><span id="line-802">      var nRead = 0;</span>
 <span class="source-line-no">803</span><span id="line-803">      var b = byteBuffer(maxBytes);</span>
-<span class="source-line-no">804</span><span id="line-804">      while ((nRead = in.read(b, 0, b.length)) != -1)</span>
-<span class="source-line-no">805</span><span id="line-805">         buff.write(b, 0, nRead);</span>
-<span class="source-line-no">806</span><span id="line-806">      buff.flush();</span>
-<span class="source-line-no">807</span><span id="line-807">      return buff.toByteArray();</span>
-<span class="source-line-no">808</span><span id="line-808">   }</span>
-<span class="source-line-no">809</span><span id="line-809"></span>
-<span class="source-line-no">810</span><span id="line-810">   /**</span>
-<span class="source-line-no">811</span><span id="line-811">    * Reads the specified input stream into the specified byte array.</span>
-<span class="source-line-no">812</span><span id="line-812">    *</span>
-<span class="source-line-no">813</span><span id="line-813">    * @param in</span>
-<span class="source-line-no">814</span><span id="line-814">    *    The input stream to read.</span>
-<span class="source-line-no">815</span><span id="line-815">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (returns an empty array).</span>
-<span class="source-line-no">816</span><span id="line-816">    *    &lt;br&gt;Stream is automatically closed.</span>
-<span class="source-line-no">817</span><span id="line-817">    * @return A byte array containing the contents.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">818</span><span id="line-818">    * @throws IOException Thrown by underlying stream.</span>
-<span class="source-line-no">819</span><span id="line-819">    */</span>
-<span class="source-line-no">820</span><span id="line-820">   public static byte[] readBytes(Reader in) throws IOException {</span>
-<span class="source-line-no">821</span><span id="line-821">      if (in == null)</span>
-<span class="source-line-no">822</span><span id="line-822">         return new byte[0];</span>
-<span class="source-line-no">823</span><span id="line-823">      try (var in2 = in) {</span>
-<span class="source-line-no">824</span><span id="line-824">         return read(in2, -1).getBytes();</span>
-<span class="source-line-no">825</span><span id="line-825">      }</span>
-<span class="source-line-no">826</span><span id="line-826">   }</span>
-<span class="source-line-no">827</span><span id="line-827"></span>
-<span class="source-line-no">828</span><span id="line-828">   /**</span>
-<span class="source-line-no">829</span><span id="line-829">    * Inflates (decompresses) the specified compressed bytes with a hard ceiling on the total output size and an</span>
-<span class="source-line-no">830</span><span id="line-830">    * effective output-to-input ratio guard.</span>
-<span class="source-line-no">831</span><span id="line-831">    *</span>
-<span class="source-line-no">832</span><span id="line-832">    * &lt;p&gt;</span>
-<span class="source-line-no">833</span><span id="line-833">    * Building on the bounded-copy family in this class (such as {@link #readBytes(InputStream,int)} and</span>
-<span class="source-line-no">834</span><span id="line-834">    * {@link #pipe(InputStream,OutputStream,long)}), this method decompresses untrusted input without letting a</span>
-<span class="source-line-no">835</span><span id="line-835">    * small compressed payload expand into an unbounded allocation.  Two independent limits are enforced</span>
-<span class="source-line-no">836</span><span id="line-836">    * &lt;i&gt;during&lt;/i&gt; inflation, so a violating stream is aborted before its full output is ever materialized:</span>
-<span class="source-line-no">837</span><span id="line-837">    * &lt;ul&gt;</span>
-<span class="source-line-no">838</span><span id="line-838">    *    &lt;li&gt;&lt;b&gt;Absolute cap.&lt;/b&gt; If the running output size would exceed &lt;jv&gt;maxOutputBytes&lt;/jv&gt;, an</span>
-<span class="source-line-no">839</span><span id="line-839">    *       {@link IOException} is thrown.</span>
-<span class="source-line-no">840</span><span id="line-840">    *    &lt;li&gt;&lt;b&gt;Ratio guard.&lt;/b&gt; If the running output size would exceed &lt;jv&gt;maxRatio&lt;/jv&gt; times the compressed</span>
-<span class="source-line-no">841</span><span id="line-841">    *       input length, an {@link IOException} is thrown &amp;mdash; this catches a highly-compressible payload even</span>
-<span class="source-line-no">842</span><span id="line-842">    *       when the absolute cap is generous.</span>
-<span class="source-line-no">843</span><span id="line-843">    * &lt;/ul&gt;</span>
-<span class="source-line-no">844</span><span id="line-844">    *</span>
-<span class="source-line-no">845</span><span id="line-845">    * @param compressed</span>
-<span class="source-line-no">846</span><span id="line-846">    *    The compressed input bytes.</span>
-<span class="source-line-no">847</span><span id="line-847">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (returns an empty array).</span>
-<span class="source-line-no">848</span><span id="line-848">    * @param nowrap</span>
-<span class="source-line-no">849</span><span id="line-849">    *    Pass &lt;jk&gt;true&lt;/jk&gt; for a raw (headerless) DEFLATE stream, or &lt;jk&gt;false&lt;/jk&gt; for a zlib-wrapped stream.</span>
-<span class="source-line-no">850</span><span id="line-850">    *    &lt;br&gt;Must match the format used to compress the input.</span>
-<span class="source-line-no">851</span><span id="line-851">    * @param maxOutputBytes</span>
-<span class="source-line-no">852</span><span id="line-852">    *    The maximum number of decompressed bytes to allow.</span>
-<span class="source-line-no">853</span><span id="line-853">    *    &lt;br&gt;Values &lt;c&gt;&amp;lt;= 0&lt;/c&gt; disable the absolute cap (mirroring the &lt;c&gt;maxLength&lt;/c&gt; convention used</span>
-<span class="source-line-no">854</span><span id="line-854">    *    elsewhere); the ratio guard, if enabled, still applies.</span>
-<span class="source-line-no">855</span><span id="line-855">    * @param maxRatio</span>
-<span class="source-line-no">856</span><span id="line-856">    *    The maximum allowed ratio of output size to compressed input size.</span>
-<span class="source-line-no">857</span><span id="line-857">    *    &lt;br&gt;Values &lt;c&gt;&amp;lt;= 0&lt;/c&gt; disable the ratio guard.</span>
-<span class="source-line-no">858</span><span id="line-858">    * @return The decompressed bytes.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">859</span><span id="line-859">    * @throws IOException</span>
-<span class="source-line-no">860</span><span id="line-860">    *    If the input is not valid for the selected format, or if either the absolute cap or the ratio guard is</span>
-<span class="source-line-no">861</span><span id="line-861">    *    exceeded.</span>
-<span class="source-line-no">862</span><span id="line-862">    * @since 10.0.0</span>
-<span class="source-line-no">863</span><span id="line-863">    */</span>
-<span class="source-line-no">864</span><span id="line-864">   public static byte[] inflate(byte[] compressed, boolean nowrap, long maxOutputBytes, int maxRatio) throws IOException {</span>
-<span class="source-line-no">865</span><span id="line-865">      if (compressed == null || compressed.length == 0)</span>
-<span class="source-line-no">866</span><span id="line-866">         return new byte[0];</span>
-<span class="source-line-no">867</span><span id="line-867">      var cap = maxOutputBytes &lt;= 0 ? Long.MAX_VALUE : maxOutputBytes;</span>
-<span class="source-line-no">868</span><span id="line-868">      var ratioLimit = maxRatio &lt;= 0 ? Long.MAX_VALUE : (long)compressed.length * maxRatio;</span>
-<span class="source-line-no">869</span><span id="line-869">      var inflater = new Inflater(nowrap);</span>
-<span class="source-line-no">870</span><span id="line-870">      // Inflater isn't AutoCloseable at this module's source/target level, so route end() through</span>
-<span class="source-line-no">871</span><span id="line-871">      // try-with-resources via a Closeable method reference (inflate() already declares throws IOException).</span>
-<span class="source-line-no">872</span><span id="line-872">      try (Closeable end = inflater::end) {</span>
-<span class="source-line-no">873</span><span id="line-873">         inflater.setInput(compressed);</span>
-<span class="source-line-no">874</span><span id="line-874">         return inflateAll(inflater, cap, ratioLimit, maxRatio);</span>
-<span class="source-line-no">875</span><span id="line-875">      }</span>
-<span class="source-line-no">876</span><span id="line-876">   }</span>
-<span class="source-line-no">877</span><span id="line-877"></span>
-<span class="source-line-no">878</span><span id="line-878">   private static byte[] inflateAll(Inflater inflater, long cap, long ratioLimit, int maxRatio) throws IOException {</span>
-<span class="source-line-no">879</span><span id="line-879">      var out = new ByteArrayOutputStream(BUFF_SIZE);</span>
-<span class="source-line-no">880</span><span id="line-880">      var buf = new byte[BUFF_SIZE];</span>
-<span class="source-line-no">881</span><span id="line-881">      var total = 0L;</span>
-<span class="source-line-no">882</span><span id="line-882">      while (true) {</span>
-<span class="source-line-no">883</span><span id="line-883">         var n = inflateChunk(inflater, buf);</span>
-<span class="source-line-no">884</span><span id="line-884">         if (n &gt; 0) {</span>
-<span class="source-line-no">885</span><span id="line-885">            total += n;</span>
-<span class="source-line-no">886</span><span id="line-886">            checkInflateLimits(total, cap, ratioLimit, maxRatio);</span>
-<span class="source-line-no">887</span><span id="line-887">            out.write(buf, 0, n);</span>
-<span class="source-line-no">888</span><span id="line-888">         } else if (inflater.finished() || inflater.needsDictionary() || inflater.needsInput()) {</span>
-<span class="source-line-no">889</span><span id="line-889">            break;</span>
-<span class="source-line-no">890</span><span id="line-890">         }</span>
-<span class="source-line-no">891</span><span id="line-891">      }</span>
-<span class="source-line-no">892</span><span id="line-892">      return out.toByteArray();</span>
-<span class="source-line-no">893</span><span id="line-893">   }</span>
-<span class="source-line-no">894</span><span id="line-894"></span>
-<span class="source-line-no">895</span><span id="line-895">   private static int inflateChunk(Inflater inflater, byte[] buf) throws IOException {</span>
-<span class="source-line-no">896</span><span id="line-896">      try {</span>
-<span class="source-line-no">897</span><span id="line-897">         return inflater.inflate(buf);</span>
-<span class="source-line-no">898</span><span id="line-898">      } catch (DataFormatException e) {</span>
-<span class="source-line-no">899</span><span id="line-899">         throw ioex(e, "Invalid compressed data");</span>
-<span class="source-line-no">900</span><span id="line-900">      }</span>
-<span class="source-line-no">901</span><span id="line-901">   }</span>
-<span class="source-line-no">902</span><span id="line-902"></span>
-<span class="source-line-no">903</span><span id="line-903">   private static void checkInflateLimits(long total, long cap, long ratioLimit, int maxRatio) throws IOException {</span>
-<span class="source-line-no">904</span><span id="line-904">      if (total &gt; cap)</span>
-<span class="source-line-no">905</span><span id="line-905">         throw ioex("Inflated output exceeds maximum allowed %s bytes", cap);</span>
-<span class="source-line-no">906</span><span id="line-906">      if (total &gt; ratioLimit)</span>
-<span class="source-line-no">907</span><span id="line-907">         throw ioex("Inflated output-to-input ratio exceeds maximum allowed %s", maxRatio);</span>
-<span class="source-line-no">908</span><span id="line-908">   }</span>
-<span class="source-line-no">909</span><span id="line-909"></span>
-<span class="source-line-no">910</span><span id="line-910">   /**</span>
-<span class="source-line-no">911</span><span id="line-911">    * Wraps the specified reader in a buffered reader.</span>
-<span class="source-line-no">912</span><span id="line-912">    *</span>
-<span class="source-line-no">913</span><span id="line-913">    * @param r The reader being wrapped.  Can be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;null&lt;/jk&gt;).</span>
-<span class="source-line-no">914</span><span id="line-914">    * @return</span>
-<span class="source-line-no">915</span><span id="line-915">    *    The reader wrapped in a {@link BufferedReader}, or the original {@link Reader} if it's already a buffered</span>
-<span class="source-line-no">916</span><span id="line-916">    *    reader, or &lt;jk&gt;null&lt;/jk&gt; if the argument was &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">917</span><span id="line-917">    */</span>
-<span class="source-line-no">918</span><span id="line-918">   public static Reader toBufferedReader(Reader r) {</span>
-<span class="source-line-no">919</span><span id="line-919">      if (r == null || r instanceof BufferedReader || r instanceof StringReader)</span>
-<span class="source-line-no">920</span><span id="line-920">         return r;</span>
-<span class="source-line-no">921</span><span id="line-921">      return new BufferedReader(r);</span>
-<span class="source-line-no">922</span><span id="line-922">   }</span>
-<span class="source-line-no">923</span><span id="line-923"></span>
-<span class="source-line-no">924</span><span id="line-924">   private static int buffSize(long max) {</span>
-<span class="source-line-no">925</span><span id="line-925">      return (max &gt; 0 &amp;&amp; max &lt; BUFF_SIZE) ? (int)max : BUFF_SIZE;</span>
-<span class="source-line-no">926</span><span id="line-926">   }</span>
-<span class="source-line-no">927</span><span id="line-927"></span>
-<span class="source-line-no">928</span><span id="line-928">   private static byte[] byteBuffer(int maxBytes) {</span>
-<span class="source-line-no">929</span><span id="line-929">      if (isNotNull(BYTE_BUFFER_CACHE)) {</span>
-<span class="source-line-no">930</span><span id="line-930">         var x = BYTE_BUFFER_CACHE.get();</span>
-<span class="source-line-no">931</span><span id="line-931">         if (x == null) {</span>
-<span class="source-line-no">932</span><span id="line-932">            x = new byte[BUFF_SIZE];</span>
-<span class="source-line-no">933</span><span id="line-933">            BYTE_BUFFER_CACHE.set(x);</span>
-<span class="source-line-no">934</span><span id="line-934">            BYTE_BUFFER_CACHE_MISSES.incrementAndGet();</span>
-<span class="source-line-no">935</span><span id="line-935">         } else {</span>
-<span class="source-line-no">936</span><span id="line-936">            BYTE_BUFFER_CACHE_HITS.incrementAndGet();</span>
-<span class="source-line-no">937</span><span id="line-937">         }</span>
-<span class="source-line-no">938</span><span id="line-938">         return x;</span>
-<span class="source-line-no">939</span><span id="line-939">      }</span>
-<span class="source-line-no">940</span><span id="line-940">      return new byte[buffSize(maxBytes)];</span>
-<span class="source-line-no">941</span><span id="line-941">   }</span>
-<span class="source-line-no">942</span><span id="line-942"></span>
-<span class="source-line-no">943</span><span id="line-943">   private static char[] charBuffer(int maxChars) {</span>
-<span class="source-line-no">944</span><span id="line-944">      if (isNotNull(CHAR_BUFFER_CACHE)) {</span>
-<span class="source-line-no">945</span><span id="line-945">         var x = CHAR_BUFFER_CACHE.get();</span>
-<span class="source-line-no">946</span><span id="line-946">         if (x == null) {</span>
-<span class="source-line-no">947</span><span id="line-947">            x = new char[BUFF_SIZE];</span>
-<span class="source-line-no">948</span><span id="line-948">            CHAR_BUFFER_CACHE.set(x);</span>
-<span class="source-line-no">949</span><span id="line-949">            CHAR_BUFFER_CACHE_MISSES.incrementAndGet();</span>
-<span class="source-line-no">950</span><span id="line-950">         } else {</span>
-<span class="source-line-no">951</span><span id="line-951">            CHAR_BUFFER_CACHE_HITS.incrementAndGet();</span>
-<span class="source-line-no">952</span><span id="line-952">         }</span>
-<span class="source-line-no">953</span><span id="line-953">         return x;</span>
-<span class="source-line-no">954</span><span id="line-954">      }</span>
-<span class="source-line-no">955</span><span id="line-955">      return new char[buffSize(maxChars)];</span>
-<span class="source-line-no">956</span><span id="line-956">   }</span>
-<span class="source-line-no">957</span><span id="line-957"></span>
-<span class="source-line-no">958</span><span id="line-958">   //-----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">959</span><span id="line-959">   // Canonical-named methods (pipe overloads delegate to these)</span>
+<span class="source-line-no">804</span><span id="line-804">      long remaining = maxBytes &gt; 0 ? maxBytes : Long.MAX_VALUE;</span>
+<span class="source-line-no">805</span><span id="line-805">      while (remaining &gt; 0 &amp;&amp; (nRead = in.read(b, 0, (int)Math.min(b.length, remaining))) != -1) {</span>
+<span class="source-line-no">806</span><span id="line-806">         buff.write(b, 0, nRead);</span>
+<span class="source-line-no">807</span><span id="line-807">         remaining -= nRead;</span>
+<span class="source-line-no">808</span><span id="line-808">      }</span>
+<span class="source-line-no">809</span><span id="line-809">      buff.flush();</span>
+<span class="source-line-no">810</span><span id="line-810">      return buff.toByteArray();</span>
+<span class="source-line-no">811</span><span id="line-811">   }</span>
+<span class="source-line-no">812</span><span id="line-812"></span>
+<span class="source-line-no">813</span><span id="line-813">   /**</span>
+<span class="source-line-no">814</span><span id="line-814">    * Reads the specified input stream into the specified byte array.</span>
+<span class="source-line-no">815</span><span id="line-815">    *</span>
+<span class="source-line-no">816</span><span id="line-816">    * @param in</span>
+<span class="source-line-no">817</span><span id="line-817">    *    The input stream to read.</span>
+<span class="source-line-no">818</span><span id="line-818">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (returns an empty array).</span>
+<span class="source-line-no">819</span><span id="line-819">    *    &lt;br&gt;Stream is automatically closed.</span>
+<span class="source-line-no">820</span><span id="line-820">    * @return A byte array containing the contents.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">821</span><span id="line-821">    * @throws IOException Thrown by underlying stream.</span>
+<span class="source-line-no">822</span><span id="line-822">    */</span>
+<span class="source-line-no">823</span><span id="line-823">   public static byte[] readBytes(Reader in) throws IOException {</span>
+<span class="source-line-no">824</span><span id="line-824">      if (in == null)</span>
+<span class="source-line-no">825</span><span id="line-825">         return new byte[0];</span>
+<span class="source-line-no">826</span><span id="line-826">      try (var in2 = in) {</span>
+<span class="source-line-no">827</span><span id="line-827">         return read(in2, -1).getBytes();</span>
+<span class="source-line-no">828</span><span id="line-828">      }</span>
+<span class="source-line-no">829</span><span id="line-829">   }</span>
+<span class="source-line-no">830</span><span id="line-830"></span>
+<span class="source-line-no">831</span><span id="line-831">   /**</span>
+<span class="source-line-no">832</span><span id="line-832">    * Inflates (decompresses) the specified compressed bytes with a hard ceiling on the total output size and an</span>
+<span class="source-line-no">833</span><span id="line-833">    * effective output-to-input ratio guard.</span>
+<span class="source-line-no">834</span><span id="line-834">    *</span>
+<span class="source-line-no">835</span><span id="line-835">    * &lt;p&gt;</span>
+<span class="source-line-no">836</span><span id="line-836">    * Building on the bounded-copy family in this class (such as {@link #readBytes(InputStream,int)} and</span>
+<span class="source-line-no">837</span><span id="line-837">    * {@link #pipe(InputStream,OutputStream,long)}), this method decompresses untrusted input without letting a</span>
+<span class="source-line-no">838</span><span id="line-838">    * small compressed payload expand into an unbounded allocation.  Two independent limits are enforced</span>
+<span class="source-line-no">839</span><span id="line-839">    * &lt;i&gt;during&lt;/i&gt; inflation, so a violating stream is aborted before its full output is ever materialized:</span>
+<span class="source-line-no">840</span><span id="line-840">    * &lt;ul&gt;</span>
+<span class="source-line-no">841</span><span id="line-841">    *    &lt;li&gt;&lt;b&gt;Absolute cap.&lt;/b&gt; If the running output size would exceed &lt;jv&gt;maxOutputBytes&lt;/jv&gt;, an</span>
+<span class="source-line-no">842</span><span id="line-842">    *       {@link IOException} is thrown.</span>
+<span class="source-line-no">843</span><span id="line-843">    *    &lt;li&gt;&lt;b&gt;Ratio guard.&lt;/b&gt; If the running output size would exceed &lt;jv&gt;maxRatio&lt;/jv&gt; times the compressed</span>
+<span class="source-line-no">844</span><span id="line-844">    *       input length, an {@link IOException} is thrown &amp;mdash; this catches a highly-compressible payload even</span>
+<span class="source-line-no">845</span><span id="line-845">    *       when the absolute cap is generous.</span>
+<span class="source-line-no">846</span><span id="line-846">    * &lt;/ul&gt;</span>
+<span class="source-line-no">847</span><span id="line-847">    *</span>
+<span class="source-line-no">848</span><span id="line-848">    * @param compressed</span>
+<span class="source-line-no">849</span><span id="line-849">    *    The compressed input bytes.</span>
+<span class="source-line-no">850</span><span id="line-850">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (returns an empty array).</span>
+<span class="source-line-no">851</span><span id="line-851">    * @param nowrap</span>
+<span class="source-line-no">852</span><span id="line-852">    *    Pass &lt;jk&gt;true&lt;/jk&gt; for a raw (headerless) DEFLATE stream, or &lt;jk&gt;false&lt;/jk&gt; for a zlib-wrapped stream.</span>
+<span class="source-line-no">853</span><span id="line-853">    *    &lt;br&gt;Must match the format used to compress the input.</span>
+<span class="source-line-no">854</span><span id="line-854">    * @param maxOutputBytes</span>
+<span class="source-line-no">855</span><span id="line-855">    *    The maximum number of decompressed bytes to allow.</span>
+<span class="source-line-no">856</span><span id="line-856">    *    &lt;br&gt;Values &lt;c&gt;&amp;lt;= 0&lt;/c&gt; disable the absolute cap (mirroring the &lt;c&gt;maxLength&lt;/c&gt; convention used</span>
+<span class="source-line-no">857</span><span id="line-857">    *    elsewhere); the ratio guard, if enabled, still applies.</span>
+<span class="source-line-no">858</span><span id="line-858">    * @param maxRatio</span>
+<span class="source-line-no">859</span><span id="line-859">    *    The maximum allowed ratio of output size to compressed input size.</span>
+<span class="source-line-no">860</span><span id="line-860">    *    &lt;br&gt;Values &lt;c&gt;&amp;lt;= 0&lt;/c&gt; disable the ratio guard.</span>
+<span class="source-line-no">861</span><span id="line-861">    * @return The decompressed bytes.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">862</span><span id="line-862">    * @throws IOException</span>
+<span class="source-line-no">863</span><span id="line-863">    *    If the input is not valid for the selected format, or if either the absolute cap or the ratio guard is</span>
+<span class="source-line-no">864</span><span id="line-864">    *    exceeded.</span>
+<span class="source-line-no">865</span><span id="line-865">    */</span>
+<span class="source-line-no">866</span><span id="line-866">   public static byte[] inflate(byte[] compressed, boolean nowrap, long maxOutputBytes, int maxRatio) throws IOException {</span>
+<span class="source-line-no">867</span><span id="line-867">      if (compressed == null || compressed.length == 0)</span>
+<span class="source-line-no">868</span><span id="line-868">         return new byte[0];</span>
+<span class="source-line-no">869</span><span id="line-869">      var cap = maxOutputBytes &lt;= 0 ? Long.MAX_VALUE : maxOutputBytes;</span>
+<span class="source-line-no">870</span><span id="line-870">      var ratioLimit = maxRatio &lt;= 0 ? Long.MAX_VALUE : (long)compressed.length * maxRatio;</span>
+<span class="source-line-no">871</span><span id="line-871">      var inflater = new Inflater(nowrap);</span>
+<span class="source-line-no">872</span><span id="line-872">      // Inflater isn't AutoCloseable at this module's source/target level, so route end() through</span>
+<span class="source-line-no">873</span><span id="line-873">      // try-with-resources via a Closeable method reference (inflate() already declares throws IOException).</span>
+<span class="source-line-no">874</span><span id="line-874">      try (Closeable end = inflater::end) {</span>
+<span class="source-line-no">875</span><span id="line-875">         inflater.setInput(compressed);</span>
+<span class="source-line-no">876</span><span id="line-876">         return inflateAll(inflater, cap, ratioLimit, maxRatio);</span>
+<span class="source-line-no">877</span><span id="line-877">      }</span>
+<span class="source-line-no">878</span><span id="line-878">   }</span>
+<span class="source-line-no">879</span><span id="line-879"></span>
+<span class="source-line-no">880</span><span id="line-880">   private static byte[] inflateAll(Inflater inflater, long cap, long ratioLimit, int maxRatio) throws IOException {</span>
+<span class="source-line-no">881</span><span id="line-881">      var out = new ByteArrayOutputStream(BUFF_SIZE);</span>
+<span class="source-line-no">882</span><span id="line-882">      var buf = new byte[BUFF_SIZE];</span>
+<span class="source-line-no">883</span><span id="line-883">      var total = 0L;</span>
+<span class="source-line-no">884</span><span id="line-884">      while (true) {</span>
+<span class="source-line-no">885</span><span id="line-885">         var n = inflateChunk(inflater, buf);</span>
+<span class="source-line-no">886</span><span id="line-886">         if (n &gt; 0) {</span>
+<span class="source-line-no">887</span><span id="line-887">            total += n;</span>
+<span class="source-line-no">888</span><span id="line-888">            checkInflateLimits(total, cap, ratioLimit, maxRatio);</span>
+<span class="source-line-no">889</span><span id="line-889">            out.write(buf, 0, n);</span>
+<span class="source-line-no">890</span><span id="line-890">         } else if (inflater.finished() || inflater.needsDictionary() || inflater.needsInput()) {</span>
+<span class="source-line-no">891</span><span id="line-891">            break;</span>
+<span class="source-line-no">892</span><span id="line-892">         }</span>
+<span class="source-line-no">893</span><span id="line-893">      }</span>
+<span class="source-line-no">894</span><span id="line-894">      return out.toByteArray();</span>
+<span class="source-line-no">895</span><span id="line-895">   }</span>
+<span class="source-line-no">896</span><span id="line-896"></span>
+<span class="source-line-no">897</span><span id="line-897">   private static int inflateChunk(Inflater inflater, byte[] buf) throws IOException {</span>
+<span class="source-line-no">898</span><span id="line-898">      try {</span>
+<span class="source-line-no">899</span><span id="line-899">         return inflater.inflate(buf);</span>
+<span class="source-line-no">900</span><span id="line-900">      } catch (DataFormatException e) {</span>
+<span class="source-line-no">901</span><span id="line-901">         throw ioex(e, "Invalid compressed data");</span>
+<span class="source-line-no">902</span><span id="line-902">      }</span>
+<span class="source-line-no">903</span><span id="line-903">   }</span>
+<span class="source-line-no">904</span><span id="line-904"></span>
+<span class="source-line-no">905</span><span id="line-905">   private static void checkInflateLimits(long total, long cap, long ratioLimit, int maxRatio) throws IOException {</span>
+<span class="source-line-no">906</span><span id="line-906">      if (total &gt; cap)</span>
+<span class="source-line-no">907</span><span id="line-907">         throw ioex("Inflated output exceeds maximum allowed %s bytes", cap);</span>
+<span class="source-line-no">908</span><span id="line-908">      if (total &gt; ratioLimit)</span>
+<span class="source-line-no">909</span><span id="line-909">         throw ioex("Inflated output-to-input ratio exceeds maximum allowed %s", maxRatio);</span>
+<span class="source-line-no">910</span><span id="line-910">   }</span>
+<span class="source-line-no">911</span><span id="line-911"></span>
+<span class="source-line-no">912</span><span id="line-912">   /**</span>
+<span class="source-line-no">913</span><span id="line-913">    * Wraps the specified reader in a buffered reader.</span>
+<span class="source-line-no">914</span><span id="line-914">    *</span>
+<span class="source-line-no">915</span><span id="line-915">    * @param r The reader being wrapped.  Can be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;null&lt;/jk&gt;).</span>
+<span class="source-line-no">916</span><span id="line-916">    * @return</span>
+<span class="source-line-no">917</span><span id="line-917">    *    The reader wrapped in a {@link BufferedReader}, or the original {@link Reader} if it's already a buffered</span>
+<span class="source-line-no">918</span><span id="line-918">    *    reader, or &lt;jk&gt;null&lt;/jk&gt; if the argument was &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">919</span><span id="line-919">    */</span>
+<span class="source-line-no">920</span><span id="line-920">   public static Reader toBufferedReader(Reader r) {</span>
+<span class="source-line-no">921</span><span id="line-921">      if (r == null || r instanceof BufferedReader || r instanceof StringReader)</span>
+<span class="source-line-no">922</span><span id="line-922">         return r;</span>
+<span class="source-line-no">923</span><span id="line-923">      return new BufferedReader(r);</span>
+<span class="source-line-no">924</span><span id="line-924">   }</span>
+<span class="source-line-no">925</span><span id="line-925"></span>
+<span class="source-line-no">926</span><span id="line-926">   private static int buffSize(long max) {</span>
+<span class="source-line-no">927</span><span id="line-927">      return (max &gt; 0 &amp;&amp; max &lt; BUFF_SIZE) ? (int)max : BUFF_SIZE;</span>
+<span class="source-line-no">928</span><span id="line-928">   }</span>
+<span class="source-line-no">929</span><span id="line-929"></span>
+<span class="source-line-no">930</span><span id="line-930">   private static byte[] byteBuffer(int maxBytes) {</span>
+<span class="source-line-no">931</span><span id="line-931">      if (isNotNull(BYTE_BUFFER_CACHE)) {</span>
+<span class="source-line-no">932</span><span id="line-932">         var x = BYTE_BUFFER_CACHE.get();</span>
+<span class="source-line-no">933</span><span id="line-933">         if (x == null) {</span>
+<span class="source-line-no">934</span><span id="line-934">            x = new byte[BUFF_SIZE];</span>
+<span class="source-line-no">935</span><span id="line-935">            BYTE_BUFFER_CACHE.set(x);</span>
+<span class="source-line-no">936</span><span id="line-936">            BYTE_BUFFER_CACHE_MISSES.incrementAndGet();</span>
+<span class="source-line-no">937</span><span id="line-937">         } else {</span>
+<span class="source-line-no">938</span><span id="line-938">            BYTE_BUFFER_CACHE_HITS.incrementAndGet();</span>
+<span class="source-line-no">939</span><span id="line-939">         }</span>
+<span class="source-line-no">940</span><span id="line-940">         return x;</span>
+<span class="source-line-no">941</span><span id="line-941">      }</span>
+<span class="source-line-no">942</span><span id="line-942">      return new byte[buffSize(maxBytes)];</span>
+<span class="source-line-no">943</span><span id="line-943">   }</span>
+<span class="source-line-no">944</span><span id="line-944"></span>
+<span class="source-line-no">945</span><span id="line-945">   private static char[] charBuffer(int maxChars) {</span>
+<span class="source-line-no">946</span><span id="line-946">      if (isNotNull(CHAR_BUFFER_CACHE)) {</span>
+<span class="source-line-no">947</span><span id="line-947">         var x = CHAR_BUFFER_CACHE.get();</span>
+<span class="source-line-no">948</span><span id="line-948">         if (x == null) {</span>
+<span class="source-line-no">949</span><span id="line-949">            x = new char[BUFF_SIZE];</span>
+<span class="source-line-no">950</span><span id="line-950">            CHAR_BUFFER_CACHE.set(x);</span>
+<span class="source-line-no">951</span><span id="line-951">            CHAR_BUFFER_CACHE_MISSES.incrementAndGet();</span>
+<span class="source-line-no">952</span><span id="line-952">         } else {</span>
+<span class="source-line-no">953</span><span id="line-953">            CHAR_BUFFER_CACHE_HITS.incrementAndGet();</span>
+<span class="source-line-no">954</span><span id="line-954">         }</span>
+<span class="source-line-no">955</span><span id="line-955">         return x;</span>
+<span class="source-line-no">956</span><span id="line-956">      }</span>
+<span class="source-line-no">957</span><span id="line-957">      return new char[buffSize(maxChars)];</span>
+<span class="source-line-no">958</span><span id="line-958">   }</span>
+<span class="source-line-no">959</span><span id="line-959"></span>
 <span class="source-line-no">960</span><span id="line-960">   //-----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">961</span><span id="line-961"></span>
-<span class="source-line-no">962</span><span id="line-962">   /** Pipes bytes to output stream.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">963</span><span id="line-963">   public static long pipe(byte[] in, OutputStream out, int maxBytes) throws IOException {</span>
-<span class="source-line-no">964</span><span id="line-964">      if (in == null || out == null)</span>
-<span class="source-line-no">965</span><span id="line-965">         return 0;</span>
-<span class="source-line-no">966</span><span id="line-966">      var length = (maxBytes &lt; 0 || maxBytes &gt; in.length) ? in.length : maxBytes;</span>
-<span class="source-line-no">967</span><span id="line-967">      out.write(in, 0, length);</span>
-<span class="source-line-no">968</span><span id="line-968">      return length;</span>
-<span class="source-line-no">969</span><span id="line-969">   }</span>
-<span class="source-line-no">970</span><span id="line-970"></span>
-<span class="source-line-no">971</span><span id="line-971">   /** Pipes input stream to output stream.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">972</span><span id="line-972">   public static long pipe(InputStream in, OutputStream out) throws IOException {</span>
-<span class="source-line-no">973</span><span id="line-973">      try (var in2 = in) {</span>
-<span class="source-line-no">974</span><span id="line-974">         return pipe(in, out, -1L);</span>
-<span class="source-line-no">975</span><span id="line-975">      }</span>
-<span class="source-line-no">976</span><span id="line-976">   }</span>
-<span class="source-line-no">977</span><span id="line-977"></span>
-<span class="source-line-no">978</span><span id="line-978">   /** Pipes input stream to output stream with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
-<span class="source-line-no">979</span><span id="line-979">   public static long pipe(InputStream in, OutputStream out, Consumer&lt;IOException&gt; onException) {</span>
-<span class="source-line-no">980</span><span id="line-980">      try {</span>
-<span class="source-line-no">981</span><span id="line-981">         try (var in2 = in) {</span>
-<span class="source-line-no">982</span><span id="line-982">            return pipe(in, out, -1L);</span>
-<span class="source-line-no">983</span><span id="line-983">         }</span>
-<span class="source-line-no">984</span><span id="line-984">      } catch (IOException e) {</span>
-<span class="source-line-no">985</span><span id="line-985">         onException.accept(e);</span>
-<span class="source-line-no">986</span><span id="line-986">         return -1;</span>
-<span class="source-line-no">987</span><span id="line-987">      }</span>
-<span class="source-line-no">988</span><span id="line-988">   }</span>
-<span class="source-line-no">989</span><span id="line-989"></span>
-<span class="source-line-no">990</span><span id="line-990">   /** Pipes input stream to output stream with max bytes.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">991</span><span id="line-991">   public static long pipe(InputStream in, OutputStream out, long maxBytes) throws IOException {</span>
-<span class="source-line-no">992</span><span id="line-992">      if (in == null || out == null)</span>
-<span class="source-line-no">993</span><span id="line-993">         return 0;</span>
-<span class="source-line-no">994</span><span id="line-994">      var buffer = byteBuffer((int)maxBytes);</span>
-<span class="source-line-no">995</span><span id="line-995">      int readLen;</span>
-<span class="source-line-no">996</span><span id="line-996">      var total = 0l;</span>
-<span class="source-line-no">997</span><span id="line-997">      if (maxBytes &lt; 0) {</span>
-<span class="source-line-no">998</span><span id="line-998">         while ((readLen = in.read(buffer)) != -1) {</span>
-<span class="source-line-no">999</span><span id="line-999">            out.write(buffer, 0, readLen);</span>
-<span class="source-line-no">1000</span><span id="line-1000">            total += readLen;</span>
-<span class="source-line-no">1001</span><span id="line-1001">         }</span>
-<span class="source-line-no">1002</span><span id="line-1002">      } else {</span>
-<span class="source-line-no">1003</span><span id="line-1003">         var remaining = maxBytes;</span>
-<span class="source-line-no">1004</span><span id="line-1004">         while (remaining &gt; 0) {</span>
-<span class="source-line-no">1005</span><span id="line-1005">            readLen = in.read(buffer, 0, buffSize(remaining));</span>
-<span class="source-line-no">1006</span><span id="line-1006">            if (readLen == -1)</span>
-<span class="source-line-no">1007</span><span id="line-1007">               break;</span>
-<span class="source-line-no">1008</span><span id="line-1008">            out.write(buffer, 0, readLen);</span>
-<span class="source-line-no">1009</span><span id="line-1009">            total += readLen;</span>
-<span class="source-line-no">1010</span><span id="line-1010">            remaining -= readLen;</span>
-<span class="source-line-no">1011</span><span id="line-1011">         }</span>
-<span class="source-line-no">1012</span><span id="line-1012">      }</span>
-<span class="source-line-no">1013</span><span id="line-1013">      out.flush();</span>
-<span class="source-line-no">1014</span><span id="line-1014">      return total;</span>
-<span class="source-line-no">1015</span><span id="line-1015">   }</span>
-<span class="source-line-no">1016</span><span id="line-1016"></span>
-<span class="source-line-no">1017</span><span id="line-1017">   /** Pipes input stream to writer.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">1018</span><span id="line-1018">   public static long pipe(InputStream in, Writer out) throws IOException {</span>
-<span class="source-line-no">1019</span><span id="line-1019">      if (in == null || out == null)</span>
-<span class="source-line-no">1020</span><span id="line-1020">         return 0;</span>
-<span class="source-line-no">1021</span><span id="line-1021">      return pipe(new InputStreamReader(in, UTF8), out);</span>
-<span class="source-line-no">1022</span><span id="line-1022">   }</span>
-<span class="source-line-no">1023</span><span id="line-1023"></span>
-<span class="source-line-no">1024</span><span id="line-1024">   /** Pipes input stream to writer with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
-<span class="source-line-no">1025</span><span id="line-1025">   public static long pipe(InputStream in, Writer out, Consumer&lt;IOException&gt; onException) {</span>
-<span class="source-line-no">1026</span><span id="line-1026">      try {</span>
-<span class="source-line-no">1027</span><span id="line-1027">         if (in == null || out == null)</span>
-<span class="source-line-no">1028</span><span id="line-1028">            return 0;</span>
-<span class="source-line-no">1029</span><span id="line-1029">         return pipe(new InputStreamReader(in, UTF8), out);</span>
-<span class="source-line-no">1030</span><span id="line-1030">      } catch (IOException e) {</span>
-<span class="source-line-no">1031</span><span id="line-1031">         onException.accept(e);</span>
-<span class="source-line-no">1032</span><span id="line-1032">         return -2;</span>
-<span class="source-line-no">1033</span><span id="line-1033">      }</span>
-<span class="source-line-no">1034</span><span id="line-1034">   }</span>
-<span class="source-line-no">1035</span><span id="line-1035"></span>
-<span class="source-line-no">1036</span><span id="line-1036">   /** Pipes reader to file.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">1037</span><span id="line-1037">   public static long pipe(Reader in, File out) throws IOException {</span>
-<span class="source-line-no">1038</span><span id="line-1038">      if (out == null || in == null)</span>
-<span class="source-line-no">1039</span><span id="line-1039">         return 0;</span>
-<span class="source-line-no">1040</span><span id="line-1040">      try (var w = FileWriterBuilder.create(out).buffered().build()) {</span>
-<span class="source-line-no">1041</span><span id="line-1041">         return pipe(in, w);</span>
-<span class="source-line-no">1042</span><span id="line-1042">      }</span>
-<span class="source-line-no">1043</span><span id="line-1043">   }</span>
-<span class="source-line-no">1044</span><span id="line-1044"></span>
-<span class="source-line-no">1045</span><span id="line-1045">   /** Pipes reader to output stream.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">1046</span><span id="line-1046">   public static long pipe(Reader in, OutputStream out) throws IOException {</span>
-<span class="source-line-no">1047</span><span id="line-1047">      if (in == null || out == null)</span>
-<span class="source-line-no">1048</span><span id="line-1048">         return 0;</span>
-<span class="source-line-no">1049</span><span id="line-1049">      var total = 0l;</span>
-<span class="source-line-no">1050</span><span id="line-1050">      try (var in2 = in) {</span>
-<span class="source-line-no">1051</span><span id="line-1051">         var osw = new OutputStreamWriter(out, UTF8);</span>
-<span class="source-line-no">1052</span><span id="line-1052">         var i = 0;</span>
-<span class="source-line-no">1053</span><span id="line-1053">         var b = charBuffer(-1);</span>
-<span class="source-line-no">1054</span><span id="line-1054">         while ((i = in.read(b)) &gt; 0) {</span>
-<span class="source-line-no">1055</span><span id="line-1055">            total += i;</span>
-<span class="source-line-no">1056</span><span id="line-1056">            osw.write(b, 0, i);</span>
-<span class="source-line-no">1057</span><span id="line-1057">         }</span>
-<span class="source-line-no">1058</span><span id="line-1058">         osw.flush();</span>
-<span class="source-line-no">1059</span><span id="line-1059">      }</span>
-<span class="source-line-no">1060</span><span id="line-1060">      return total;</span>
-<span class="source-line-no">1061</span><span id="line-1061">   }</span>
-<span class="source-line-no">1062</span><span id="line-1062"></span>
-<span class="source-line-no">1063</span><span id="line-1063">   /** Pipes reader to output stream with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
-<span class="source-line-no">1064</span><span id="line-1064">   public static long pipe(Reader in, OutputStream out, Consumer&lt;IOException&gt; onException) {</span>
-<span class="source-line-no">1065</span><span id="line-1065">      try {</span>
-<span class="source-line-no">1066</span><span id="line-1066">         return pipe(in, out);</span>
-<span class="source-line-no">1067</span><span id="line-1067">      } catch (IOException e) {</span>
-<span class="source-line-no">1068</span><span id="line-1068">         onException.accept(e);</span>
-<span class="source-line-no">1069</span><span id="line-1069">         return -1;</span>
-<span class="source-line-no">1070</span><span id="line-1070">      }</span>
-<span class="source-line-no">1071</span><span id="line-1071">   }</span>
-<span class="source-line-no">1072</span><span id="line-1072"></span>
-<span class="source-line-no">1073</span><span id="line-1073">   /** Pipes reader to writer.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
-<span class="source-line-no">1074</span><span id="line-1074">   public static long pipe(Reader in, Writer out) throws IOException {</span>
-<span class="source-line-no">1075</span><span id="line-1075">      if (out == null || in == null)</span>
-<span class="source-line-no">1076</span><span id="line-1076">         return 0;</span>
-<span class="source-line-no">1077</span><span id="line-1077">      var total = 0l;</span>
-<span class="source-line-no">1078</span><span id="line-1078">      try (var in2 = in) {</span>
-<span class="source-line-no">1079</span><span id="line-1079">         var buffer = charBuffer(-1);</span>
-<span class="source-line-no">1080</span><span id="line-1080">         int readLen;</span>
-<span class="source-line-no">1081</span><span id="line-1081">         while ((readLen = in.read(buffer)) != -1) {</span>
-<span class="source-line-no">1082</span><span id="line-1082">            out.write(buffer, 0, readLen);</span>
-<span class="source-line-no">1083</span><span id="line-1083">            total += readLen;</span>
-<span class="source-line-no">1084</span><span id="line-1084">         }</span>
-<span class="source-line-no">1085</span><span id="line-1085">      }</span>
-<span class="source-line-no">1086</span><span id="line-1086">      out.flush();</span>
-<span class="source-line-no">1087</span><span id="line-1087">      return total;</span>
-<span class="source-line-no">1088</span><span id="line-1088">   }</span>
-<span class="source-line-no">1089</span><span id="line-1089"></span>
-<span class="source-line-no">1090</span><span id="line-1090">   /** Pipes reader to writer with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
-<span class="source-line-no">1091</span><span id="line-1091">   public static long pipe(Reader in, Writer out, Consumer&lt;IOException&gt; onException) {</span>
-<span class="source-line-no">1092</span><span id="line-1092">      try {</span>
-<span class="source-line-no">1093</span><span id="line-1093">         return pipe(in, out);</span>
-<span class="source-line-no">1094</span><span id="line-1094">      } catch (IOException e) {</span>
-<span class="source-line-no">1095</span><span id="line-1095">         onException.accept(e);</span>
-<span class="source-line-no">1096</span><span id="line-1096">         return -1;</span>
-<span class="source-line-no">1097</span><span id="line-1097">      }</span>
-<span class="source-line-no">1098</span><span id="line-1098">   }</span>
-<span class="source-line-no">1099</span><span id="line-1099"></span>
-<span class="source-line-no">1100</span><span id="line-1100">   /**</span>
-<span class="source-line-no">1101</span><span id="line-1101">    * Prints all the specified lines to the log with line numbers.</span>
-<span class="source-line-no">1102</span><span id="line-1102">    *</span>
-<span class="source-line-no">1103</span><span id="line-1103">    * @param lines The lines to print.  Must not be &lt;jk&gt;null&lt;/jk&gt; (individual &lt;jk&gt;null&lt;/jk&gt; entries render as &lt;js&gt;"null"&lt;/js&gt;).</span>
-<span class="source-line-no">1104</span><span id="line-1104">    */</span>
-<span class="source-line-no">1105</span><span id="line-1105">   public static final void printLines(String[] lines) {</span>
-<span class="source-line-no">1106</span><span id="line-1106">      RichLogger log = RichLogger.getLogger(IoUtils.class);</span>
-<span class="source-line-no">1107</span><span id="line-1107">      for (var i = 0; i &lt; lines.length; i++)</span>
-<span class="source-line-no">1108</span><span id="line-1108">         log.info(f("%4s:%s", i + 1, lines[i]));</span>
-<span class="source-line-no">1109</span><span id="line-1109">   }</span>
-<span class="source-line-no">1110</span><span id="line-1110"></span>
-<span class="source-line-no">1111</span><span id="line-1111">   /**</span>
-<span class="source-line-no">1112</span><span id="line-1112">    * Constructor.</span>
-<span class="source-line-no">1113</span><span id="line-1113">    */</span>
-<span class="source-line-no">1114</span><span id="line-1114">   protected IoUtils() {}</span>
-<span class="source-line-no">1115</span><span id="line-1115">}</span>
+<span class="source-line-no">961</span><span id="line-961">   // Canonical-named methods (pipe overloads delegate to these)</span>
+<span class="source-line-no">962</span><span id="line-962">   //-----------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">963</span><span id="line-963"></span>
+<span class="source-line-no">964</span><span id="line-964">   /** Pipes bytes to output stream.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">965</span><span id="line-965">   public static long pipe(byte[] in, OutputStream out, int maxBytes) throws IOException {</span>
+<span class="source-line-no">966</span><span id="line-966">      if (in == null || out == null)</span>
+<span class="source-line-no">967</span><span id="line-967">         return 0;</span>
+<span class="source-line-no">968</span><span id="line-968">      var length = (maxBytes &lt; 0 || maxBytes &gt; in.length) ? in.length : maxBytes;</span>
+<span class="source-line-no">969</span><span id="line-969">      out.write(in, 0, length);</span>
+<span class="source-line-no">970</span><span id="line-970">      return length;</span>
+<span class="source-line-no">971</span><span id="line-971">   }</span>
+<span class="source-line-no">972</span><span id="line-972"></span>
+<span class="source-line-no">973</span><span id="line-973">   /** Pipes input stream to output stream.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">974</span><span id="line-974">   public static long pipe(InputStream in, OutputStream out) throws IOException {</span>
+<span class="source-line-no">975</span><span id="line-975">      try (var in2 = in) {</span>
+<span class="source-line-no">976</span><span id="line-976">         return pipe(in, out, -1L);</span>
+<span class="source-line-no">977</span><span id="line-977">      }</span>
+<span class="source-line-no">978</span><span id="line-978">   }</span>
+<span class="source-line-no">979</span><span id="line-979"></span>
+<span class="source-line-no">980</span><span id="line-980">   /** Pipes input stream to output stream with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
+<span class="source-line-no">981</span><span id="line-981">   public static long pipe(InputStream in, OutputStream out, Consumer&lt;IOException&gt; onException) {</span>
+<span class="source-line-no">982</span><span id="line-982">      try {</span>
+<span class="source-line-no">983</span><span id="line-983">         try (var in2 = in) {</span>
+<span class="source-line-no">984</span><span id="line-984">            return pipe(in, out, -1L);</span>
+<span class="source-line-no">985</span><span id="line-985">         }</span>
+<span class="source-line-no">986</span><span id="line-986">      } catch (IOException e) {</span>
+<span class="source-line-no">987</span><span id="line-987">         onException.accept(e);</span>
+<span class="source-line-no">988</span><span id="line-988">         return -1;</span>
+<span class="source-line-no">989</span><span id="line-989">      }</span>
+<span class="source-line-no">990</span><span id="line-990">   }</span>
+<span class="source-line-no">991</span><span id="line-991"></span>
+<span class="source-line-no">992</span><span id="line-992">   /** Pipes input stream to output stream with max bytes.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">993</span><span id="line-993">   public static long pipe(InputStream in, OutputStream out, long maxBytes) throws IOException {</span>
+<span class="source-line-no">994</span><span id="line-994">      if (in == null || out == null)</span>
+<span class="source-line-no">995</span><span id="line-995">         return 0;</span>
+<span class="source-line-no">996</span><span id="line-996">      var buffer = byteBuffer((int)maxBytes);</span>
+<span class="source-line-no">997</span><span id="line-997">      int readLen;</span>
+<span class="source-line-no">998</span><span id="line-998">      var total = 0l;</span>
+<span class="source-line-no">999</span><span id="line-999">      if (maxBytes &lt; 0) {</span>
+<span class="source-line-no">1000</span><span id="line-1000">         while ((readLen = in.read(buffer)) != -1) {</span>
+<span class="source-line-no">1001</span><span id="line-1001">            out.write(buffer, 0, readLen);</span>
+<span class="source-line-no">1002</span><span id="line-1002">            total += readLen;</span>
+<span class="source-line-no">1003</span><span id="line-1003">         }</span>
+<span class="source-line-no">1004</span><span id="line-1004">      } else {</span>
+<span class="source-line-no">1005</span><span id="line-1005">         var remaining = maxBytes;</span>
+<span class="source-line-no">1006</span><span id="line-1006">         while (remaining &gt; 0) {</span>
+<span class="source-line-no">1007</span><span id="line-1007">            readLen = in.read(buffer, 0, buffSize(remaining));</span>
+<span class="source-line-no">1008</span><span id="line-1008">            if (readLen == -1)</span>
+<span class="source-line-no">1009</span><span id="line-1009">               break;</span>
+<span class="source-line-no">1010</span><span id="line-1010">            out.write(buffer, 0, readLen);</span>
+<span class="source-line-no">1011</span><span id="line-1011">            total += readLen;</span>
+<span class="source-line-no">1012</span><span id="line-1012">            remaining -= readLen;</span>
+<span class="source-line-no">1013</span><span id="line-1013">         }</span>
+<span class="source-line-no">1014</span><span id="line-1014">      }</span>
+<span class="source-line-no">1015</span><span id="line-1015">      out.flush();</span>
+<span class="source-line-no">1016</span><span id="line-1016">      return total;</span>
+<span class="source-line-no">1017</span><span id="line-1017">   }</span>
+<span class="source-line-no">1018</span><span id="line-1018"></span>
+<span class="source-line-no">1019</span><span id="line-1019">   /** Pipes input stream to writer.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">1020</span><span id="line-1020">   public static long pipe(InputStream in, Writer out) throws IOException {</span>
+<span class="source-line-no">1021</span><span id="line-1021">      if (in == null || out == null)</span>
+<span class="source-line-no">1022</span><span id="line-1022">         return 0;</span>
+<span class="source-line-no">1023</span><span id="line-1023">      return pipe(new InputStreamReader(in, UTF8), out);</span>
+<span class="source-line-no">1024</span><span id="line-1024">   }</span>
+<span class="source-line-no">1025</span><span id="line-1025"></span>
+<span class="source-line-no">1026</span><span id="line-1026">   /** Pipes input stream to writer with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
+<span class="source-line-no">1027</span><span id="line-1027">   public static long pipe(InputStream in, Writer out, Consumer&lt;IOException&gt; onException) {</span>
+<span class="source-line-no">1028</span><span id="line-1028">      try {</span>
+<span class="source-line-no">1029</span><span id="line-1029">         if (in == null || out == null)</span>
+<span class="source-line-no">1030</span><span id="line-1030">            return 0;</span>
+<span class="source-line-no">1031</span><span id="line-1031">         return pipe(new InputStreamReader(in, UTF8), out);</span>
+<span class="source-line-no">1032</span><span id="line-1032">      } catch (IOException e) {</span>
+<span class="source-line-no">1033</span><span id="line-1033">         onException.accept(e);</span>
+<span class="source-line-no">1034</span><span id="line-1034">         return -2;</span>
+<span class="source-line-no">1035</span><span id="line-1035">      }</span>
+<span class="source-line-no">1036</span><span id="line-1036">   }</span>
+<span class="source-line-no">1037</span><span id="line-1037"></span>
+<span class="source-line-no">1038</span><span id="line-1038">   /** Pipes reader to file.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">1039</span><span id="line-1039">   public static long pipe(Reader in, File out) throws IOException {</span>
+<span class="source-line-no">1040</span><span id="line-1040">      if (out == null || in == null)</span>
+<span class="source-line-no">1041</span><span id="line-1041">         return 0;</span>
+<span class="source-line-no">1042</span><span id="line-1042">      try (var w = FileWriterBuilder.create(out).buffered().build()) {</span>
+<span class="source-line-no">1043</span><span id="line-1043">         return pipe(in, w);</span>
+<span class="source-line-no">1044</span><span id="line-1044">      }</span>
+<span class="source-line-no">1045</span><span id="line-1045">   }</span>
+<span class="source-line-no">1046</span><span id="line-1046"></span>
+<span class="source-line-no">1047</span><span id="line-1047">   /** Pipes reader to output stream.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">1048</span><span id="line-1048">   public static long pipe(Reader in, OutputStream out) throws IOException {</span>
+<span class="source-line-no">1049</span><span id="line-1049">      if (in == null || out == null)</span>
+<span class="source-line-no">1050</span><span id="line-1050">         return 0;</span>
+<span class="source-line-no">1051</span><span id="line-1051">      var total = 0l;</span>
+<span class="source-line-no">1052</span><span id="line-1052">      try (var in2 = in) {</span>
+<span class="source-line-no">1053</span><span id="line-1053">         var osw = new OutputStreamWriter(out, UTF8);</span>
+<span class="source-line-no">1054</span><span id="line-1054">         var i = 0;</span>
+<span class="source-line-no">1055</span><span id="line-1055">         var b = charBuffer(-1);</span>
+<span class="source-line-no">1056</span><span id="line-1056">         while ((i = in.read(b)) &gt; 0) {</span>
+<span class="source-line-no">1057</span><span id="line-1057">            total += i;</span>
+<span class="source-line-no">1058</span><span id="line-1058">            osw.write(b, 0, i);</span>
+<span class="source-line-no">1059</span><span id="line-1059">         }</span>
+<span class="source-line-no">1060</span><span id="line-1060">         osw.flush();</span>
+<span class="source-line-no">1061</span><span id="line-1061">      }</span>
+<span class="source-line-no">1062</span><span id="line-1062">      return total;</span>
+<span class="source-line-no">1063</span><span id="line-1063">   }</span>
+<span class="source-line-no">1064</span><span id="line-1064"></span>
+<span class="source-line-no">1065</span><span id="line-1065">   /** Pipes reader to output stream with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
+<span class="source-line-no">1066</span><span id="line-1066">   public static long pipe(Reader in, OutputStream out, Consumer&lt;IOException&gt; onException) {</span>
+<span class="source-line-no">1067</span><span id="line-1067">      try {</span>
+<span class="source-line-no">1068</span><span id="line-1068">         return pipe(in, out);</span>
+<span class="source-line-no">1069</span><span id="line-1069">      } catch (IOException e) {</span>
+<span class="source-line-no">1070</span><span id="line-1070">         onException.accept(e);</span>
+<span class="source-line-no">1071</span><span id="line-1071">         return -1;</span>
+<span class="source-line-no">1072</span><span id="line-1072">      }</span>
+<span class="source-line-no">1073</span><span id="line-1073">   }</span>
+<span class="source-line-no">1074</span><span id="line-1074"></span>
+<span class="source-line-no">1075</span><span id="line-1075">   /** Pipes reader to writer.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;. */</span>
+<span class="source-line-no">1076</span><span id="line-1076">   public static long pipe(Reader in, Writer out) throws IOException {</span>
+<span class="source-line-no">1077</span><span id="line-1077">      if (out == null || in == null)</span>
+<span class="source-line-no">1078</span><span id="line-1078">         return 0;</span>
+<span class="source-line-no">1079</span><span id="line-1079">      var total = 0l;</span>
+<span class="source-line-no">1080</span><span id="line-1080">      try (var in2 = in) {</span>
+<span class="source-line-no">1081</span><span id="line-1081">         var buffer = charBuffer(-1);</span>
+<span class="source-line-no">1082</span><span id="line-1082">         int readLen;</span>
+<span class="source-line-no">1083</span><span id="line-1083">         while ((readLen = in.read(buffer)) != -1) {</span>
+<span class="source-line-no">1084</span><span id="line-1084">            out.write(buffer, 0, readLen);</span>
+<span class="source-line-no">1085</span><span id="line-1085">            total += readLen;</span>
+<span class="source-line-no">1086</span><span id="line-1086">         }</span>
+<span class="source-line-no">1087</span><span id="line-1087">      }</span>
+<span class="source-line-no">1088</span><span id="line-1088">      out.flush();</span>
+<span class="source-line-no">1089</span><span id="line-1089">      return total;</span>
+<span class="source-line-no">1090</span><span id="line-1090">   }</span>
+<span class="source-line-no">1091</span><span id="line-1091"></span>
+<span class="source-line-no">1092</span><span id="line-1092">   /** Pipes reader to writer with exception handler.  &lt;br&gt;Returns &lt;c&gt;0&lt;/c&gt; if either &lt;jv&gt;in&lt;/jv&gt; or &lt;jv&gt;out&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.  &lt;br&gt;&lt;jv&gt;onException&lt;/jv&gt; must not be &lt;jk&gt;null&lt;/jk&gt; (invoked on I/O error). */</span>
+<span class="source-line-no">1093</span><span id="line-1093">   public static long pipe(Reader in, Writer out, Consumer&lt;IOException&gt; onException) {</span>
+<span class="source-line-no">1094</span><span id="line-1094">      try {</span>
+<span class="source-line-no">1095</span><span id="line-1095">         return pipe(in, out);</span>
+<span class="source-line-no">1096</span><span id="line-1096">      } catch (IOException e) {</span>
+<span class="source-line-no">1097</span><span id="line-1097">         onException.accept(e);</span>
+<span class="source-line-no">1098</span><span id="line-1098">         return -1;</span>
+<span class="source-line-no">1099</span><span id="line-1099">      }</span>
+<span class="source-line-no">1100</span><span id="line-1100">   }</span>
+<span class="source-line-no">1101</span><span id="line-1101"></span>
+<span class="source-line-no">1102</span><span id="line-1102">   /**</span>
+<span class="source-line-no">1103</span><span id="line-1103">    * Prints all the specified lines to the log with line numbers.</span>
+<span class="source-line-no">1104</span><span id="line-1104">    *</span>
+<span class="source-line-no">1105</span><span id="line-1105">    * @param lines The lines to print.  Must not be &lt;jk&gt;null&lt;/jk&gt; (individual &lt;jk&gt;null&lt;/jk&gt; entries render as &lt;js&gt;"null"&lt;/js&gt;).</span>
+<span class="source-line-no">1106</span><span id="line-1106">    */</span>
+<span class="source-line-no">1107</span><span id="line-1107">   public static final void printLines(String[] lines) {</span>
+<span class="source-line-no">1108</span><span id="line-1108">      RichLogger log = RichLogger.getLogger(IoUtils.class);</span>
+<span class="source-line-no">1109</span><span id="line-1109">      for (var i = 0; i &lt; lines.length; i++)</span>
+<span class="source-line-no">1110</span><span id="line-1110">         log.info(f("%4s:%s", i + 1, lines[i]));</span>
+<span class="source-line-no">1111</span><span id="line-1111">   }</span>
+<span class="source-line-no">1112</span><span id="line-1112"></span>
+<span class="source-line-no">1113</span><span id="line-1113">   /**</span>
+<span class="source-line-no">1114</span><span id="line-1114">    * Constructor.</span>
+<span class="source-line-no">1115</span><span id="line-1115">    */</span>
+<span class="source-line-no">1116</span><span id="line-1116">   protected IoUtils() {}</span>
+<span class="source-line-no">1117</span><span id="line-1117">}</span>
 
 
 

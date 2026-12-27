@@ -109,108 +109,106 @@
 <span class="source-line-no">096</span><span id="line-96"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability"&gt;Observability — Micrometer + OpenTelemetry&lt;/a&gt;</span>
 <span class="source-line-no">097</span><span id="line-97"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://micrometer.io/docs/concepts"&gt;Micrometer Concepts&lt;/a&gt;</span>
 <span class="source-line-no">098</span><span id="line-98"> * &lt;/ul&gt;</span>
-<span class="source-line-no">099</span><span id="line-99"> *</span>
-<span class="source-line-no">100</span><span id="line-100"> * @since 10.0.0</span>
-<span class="source-line-no">101</span><span id="line-101"> */</span>
-<span class="source-line-no">102</span><span id="line-102">@SuppressWarnings({</span>
-<span class="source-line-no">103</span><span id="line-103">   "java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
-<span class="source-line-no">104</span><span id="line-104">   "java:S6213" // Method name 'record' is part of the established MetricsRecorder SPI; renaming this overriding method would be a breaking API change.</span>
-<span class="source-line-no">105</span><span id="line-105">})</span>
-<span class="source-line-no">106</span><span id="line-106">public class MicrometerMetricsRecorder implements MetricsRecorder {</span>
-<span class="source-line-no">107</span><span id="line-107"></span>
-<span class="source-line-no">108</span><span id="line-108">   /** Default timer name {@code "http.server.requests"} &amp;mdash; matches Spring Boot's convention. */</span>
-<span class="source-line-no">109</span><span id="line-109">   public static final String DEFAULT_TIMER_NAME = "http.server.requests";</span>
-<span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">   /** Tag value used for the {@code exception} tag when the call completed normally. */</span>
-<span class="source-line-no">112</span><span id="line-112">   public static final String NO_EXCEPTION_TAG = "None";</span>
-<span class="source-line-no">113</span><span id="line-113"></span>
-<span class="source-line-no">114</span><span id="line-114">   private final MeterRegistry registry;</span>
-<span class="source-line-no">115</span><span id="line-115">   private final String timerName;</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">   /**</span>
-<span class="source-line-no">118</span><span id="line-118">    * Constructor using the default timer name {@value #DEFAULT_TIMER_NAME}.</span>
-<span class="source-line-no">119</span><span id="line-119">    *</span>
-<span class="source-line-no">120</span><span id="line-120">    * @param registry The Micrometer {@link MeterRegistry} to publish timers to. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">121</span><span id="line-121">    */</span>
-<span class="source-line-no">122</span><span id="line-122">   public MicrometerMetricsRecorder(MeterRegistry registry) {</span>
-<span class="source-line-no">123</span><span id="line-123">      this(registry, DEFAULT_TIMER_NAME);</span>
-<span class="source-line-no">124</span><span id="line-124">   }</span>
-<span class="source-line-no">125</span><span id="line-125"></span>
-<span class="source-line-no">126</span><span id="line-126">   /**</span>
-<span class="source-line-no">127</span><span id="line-127">    * Constructor with a custom timer name.</span>
-<span class="source-line-no">128</span><span id="line-128">    *</span>
-<span class="source-line-no">129</span><span id="line-129">    * @param registry The Micrometer {@link MeterRegistry} to publish timers to. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">130</span><span id="line-130">    * @param timerName The timer name. Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">131</span><span id="line-131">    */</span>
-<span class="source-line-no">132</span><span id="line-132">   public MicrometerMetricsRecorder(MeterRegistry registry, String timerName) {</span>
-<span class="source-line-no">133</span><span id="line-133">      this.registry = reqnn("registry", registry);</span>
-<span class="source-line-no">134</span><span id="line-134">      this.timerName = reqnb("timerName", timerName);</span>
-<span class="source-line-no">135</span><span id="line-135">   }</span>
-<span class="source-line-no">136</span><span id="line-136"></span>
-<span class="source-line-no">137</span><span id="line-137">   /**</span>
-<span class="source-line-no">138</span><span id="line-138">    * Returns the {@link MeterRegistry} this recorder publishes to.</span>
-<span class="source-line-no">139</span><span id="line-139">    *</span>
-<span class="source-line-no">140</span><span id="line-140">    * @return The {@link MeterRegistry}.</span>
-<span class="source-line-no">141</span><span id="line-141">    */</span>
-<span class="source-line-no">142</span><span id="line-142">   public MeterRegistry getRegistry() { return registry; }</span>
-<span class="source-line-no">143</span><span id="line-143"></span>
-<span class="source-line-no">144</span><span id="line-144">   /**</span>
-<span class="source-line-no">145</span><span id="line-145">    * Returns the configured timer name.</span>
-<span class="source-line-no">146</span><span id="line-146">    *</span>
-<span class="source-line-no">147</span><span id="line-147">    * @return The timer name.</span>
-<span class="source-line-no">148</span><span id="line-148">    */</span>
-<span class="source-line-no">149</span><span id="line-149">   public String getTimerName() { return timerName; }</span>
+<span class="source-line-no">099</span><span id="line-99"> */</span>
+<span class="source-line-no">100</span><span id="line-100">@SuppressWarnings({</span>
+<span class="source-line-no">101</span><span id="line-101">   "java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
+<span class="source-line-no">102</span><span id="line-102">   "java:S6213" // Method name 'record' is part of the established MetricsRecorder SPI; renaming this overriding method would be a breaking API change.</span>
+<span class="source-line-no">103</span><span id="line-103">})</span>
+<span class="source-line-no">104</span><span id="line-104">public class MicrometerMetricsRecorder implements MetricsRecorder {</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">   /** Default timer name {@code "http.server.requests"} &amp;mdash; matches Spring Boot's convention. */</span>
+<span class="source-line-no">107</span><span id="line-107">   public static final String DEFAULT_TIMER_NAME = "http.server.requests";</span>
+<span class="source-line-no">108</span><span id="line-108"></span>
+<span class="source-line-no">109</span><span id="line-109">   /** Tag value used for the {@code exception} tag when the call completed normally. */</span>
+<span class="source-line-no">110</span><span id="line-110">   public static final String NO_EXCEPTION_TAG = "None";</span>
+<span class="source-line-no">111</span><span id="line-111"></span>
+<span class="source-line-no">112</span><span id="line-112">   private final MeterRegistry registry;</span>
+<span class="source-line-no">113</span><span id="line-113">   private final String timerName;</span>
+<span class="source-line-no">114</span><span id="line-114"></span>
+<span class="source-line-no">115</span><span id="line-115">   /**</span>
+<span class="source-line-no">116</span><span id="line-116">    * Constructor using the default timer name {@value #DEFAULT_TIMER_NAME}.</span>
+<span class="source-line-no">117</span><span id="line-117">    *</span>
+<span class="source-line-no">118</span><span id="line-118">    * @param registry The Micrometer {@link MeterRegistry} to publish timers to. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">119</span><span id="line-119">    */</span>
+<span class="source-line-no">120</span><span id="line-120">   public MicrometerMetricsRecorder(MeterRegistry registry) {</span>
+<span class="source-line-no">121</span><span id="line-121">      this(registry, DEFAULT_TIMER_NAME);</span>
+<span class="source-line-no">122</span><span id="line-122">   }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">   /**</span>
+<span class="source-line-no">125</span><span id="line-125">    * Constructor with a custom timer name.</span>
+<span class="source-line-no">126</span><span id="line-126">    *</span>
+<span class="source-line-no">127</span><span id="line-127">    * @param registry The Micrometer {@link MeterRegistry} to publish timers to. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">128</span><span id="line-128">    * @param timerName The timer name. Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">129</span><span id="line-129">    */</span>
+<span class="source-line-no">130</span><span id="line-130">   public MicrometerMetricsRecorder(MeterRegistry registry, String timerName) {</span>
+<span class="source-line-no">131</span><span id="line-131">      this.registry = reqnn("registry", registry);</span>
+<span class="source-line-no">132</span><span id="line-132">      this.timerName = reqnb("timerName", timerName);</span>
+<span class="source-line-no">133</span><span id="line-133">   }</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">   /**</span>
+<span class="source-line-no">136</span><span id="line-136">    * Returns the {@link MeterRegistry} this recorder publishes to.</span>
+<span class="source-line-no">137</span><span id="line-137">    *</span>
+<span class="source-line-no">138</span><span id="line-138">    * @return The {@link MeterRegistry}.</span>
+<span class="source-line-no">139</span><span id="line-139">    */</span>
+<span class="source-line-no">140</span><span id="line-140">   public MeterRegistry getRegistry() { return registry; }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   /**</span>
+<span class="source-line-no">143</span><span id="line-143">    * Returns the configured timer name.</span>
+<span class="source-line-no">144</span><span id="line-144">    *</span>
+<span class="source-line-no">145</span><span id="line-145">    * @return The timer name.</span>
+<span class="source-line-no">146</span><span id="line-146">    */</span>
+<span class="source-line-no">147</span><span id="line-147">   public String getTimerName() { return timerName; }</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">   private static final Set&lt;String&gt; STANDARD_METHODS = Set.of("GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "TRACE", "CONNECT");</span>
 <span class="source-line-no">150</span><span id="line-150"></span>
-<span class="source-line-no">151</span><span id="line-151">   private static final Set&lt;String&gt; STANDARD_METHODS = Set.of("GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "TRACE", "CONNECT");</span>
-<span class="source-line-no">152</span><span id="line-152"></span>
-<span class="source-line-no">153</span><span id="line-153">   /** Buckets non-standard request methods so the number of distinct meters stays bounded. */</span>
-<span class="source-line-no">154</span><span id="line-154">   private static String methodTag(String httpMethod) {</span>
-<span class="source-line-no">155</span><span id="line-155">      if (httpMethod == null || httpMethod.isBlank())</span>
-<span class="source-line-no">156</span><span id="line-156">         return "";</span>
-<span class="source-line-no">157</span><span id="line-157">      var m = httpMethod.toUpperCase(Locale.ROOT);</span>
-<span class="source-line-no">158</span><span id="line-158">      return STANDARD_METHODS.contains(m) ? m : "OTHER";</span>
-<span class="source-line-no">159</span><span id="line-159">   }</span>
-<span class="source-line-no">160</span><span id="line-160"></span>
-<span class="source-line-no">161</span><span id="line-161">   @Override /* MetricsRecorder */</span>
-<span class="source-line-no">162</span><span id="line-162">   public void record(String opName, String httpMethod, String uriTemplate, int statusCode, Duration elapsed, Throwable error, String metricName, String metricTags) {</span>
-<span class="source-line-no">163</span><span id="line-163">      var effectiveName = ine(metricName) ? metricName : timerName;</span>
-<span class="source-line-no">164</span><span id="line-164">      var builder = Timer.builder(effectiveName)</span>
-<span class="source-line-no">165</span><span id="line-165">         .tag("method", methodTag(httpMethod))</span>
-<span class="source-line-no">166</span><span id="line-166">         .tag("uri", defaultIfBlank(uriTemplate, ""))</span>
-<span class="source-line-no">167</span><span id="line-167">         .tag("status", Integer.toString(statusCode))</span>
-<span class="source-line-no">168</span><span id="line-168">         .tag("exception", exceptionTag(error));</span>
-<span class="source-line-no">169</span><span id="line-169">      builder = applyMetricTags(builder, metricTags);</span>
-<span class="source-line-no">170</span><span id="line-170">      builder.register(registry).record(elapsed);</span>
-<span class="source-line-no">171</span><span id="line-171">   }</span>
-<span class="source-line-no">172</span><span id="line-172"></span>
-<span class="source-line-no">173</span><span id="line-173">   @Override /* MetricsRecorder */</span>
-<span class="source-line-no">174</span><span id="line-174">   public void record(String metricName, String metricTags, Duration elapsed, Throwable error) {</span>
-<span class="source-line-no">175</span><span id="line-175">      // Custom (non-request) observation: a timer named metricName carrying only the exception tag</span>
-<span class="source-line-no">176</span><span id="line-176">      // plus any caller-supplied metricTags - no HTTP method/uri/status tags (there is no request).</span>
-<span class="source-line-no">177</span><span id="line-177">      var builder = Timer.builder(metricName)</span>
-<span class="source-line-no">178</span><span id="line-178">         .tag("exception", exceptionTag(error));</span>
-<span class="source-line-no">179</span><span id="line-179">      builder = applyMetricTags(builder, metricTags);</span>
-<span class="source-line-no">180</span><span id="line-180">      builder.register(registry).record(elapsed);</span>
-<span class="source-line-no">181</span><span id="line-181">   }</span>
-<span class="source-line-no">182</span><span id="line-182"></span>
-<span class="source-line-no">183</span><span id="line-183">   private static Timer.Builder applyMetricTags(Timer.Builder builder, String metricTags) {</span>
-<span class="source-line-no">184</span><span id="line-184">      if (ine(metricTags))</span>
-<span class="source-line-no">185</span><span id="line-185">         for (var pair : metricTags.split(",")) {</span>
-<span class="source-line-no">186</span><span id="line-186">            var kv = pair.split("=", 2);</span>
-<span class="source-line-no">187</span><span id="line-187">            if (kv.length == 2)</span>
-<span class="source-line-no">188</span><span id="line-188">               builder = builder.tag(kv[0].strip(), kv[1].strip());</span>
-<span class="source-line-no">189</span><span id="line-189">         }</span>
-<span class="source-line-no">190</span><span id="line-190">      return builder;</span>
-<span class="source-line-no">191</span><span id="line-191">   }</span>
-<span class="source-line-no">192</span><span id="line-192"></span>
-<span class="source-line-no">193</span><span id="line-193">   private static String exceptionTag(Throwable error) {</span>
-<span class="source-line-no">194</span><span id="line-194">      return error == null ? NO_EXCEPTION_TAG : cns(error);</span>
-<span class="source-line-no">195</span><span id="line-195">   }</span>
-<span class="source-line-no">196</span><span id="line-196"></span>
-<span class="source-line-no">197</span><span id="line-197">   private static String defaultIfBlank(String value, String fallback) {</span>
-<span class="source-line-no">198</span><span id="line-198">      return isEmpty(value) ? fallback : value;</span>
-<span class="source-line-no">199</span><span id="line-199">   }</span>
-<span class="source-line-no">200</span><span id="line-200">}</span>
+<span class="source-line-no">151</span><span id="line-151">   /** Buckets non-standard request methods so the number of distinct meters stays bounded. */</span>
+<span class="source-line-no">152</span><span id="line-152">   private static String methodTag(String httpMethod) {</span>
+<span class="source-line-no">153</span><span id="line-153">      if (httpMethod == null || httpMethod.isBlank())</span>
+<span class="source-line-no">154</span><span id="line-154">         return "";</span>
+<span class="source-line-no">155</span><span id="line-155">      var m = httpMethod.toUpperCase(Locale.ROOT);</span>
+<span class="source-line-no">156</span><span id="line-156">      return STANDARD_METHODS.contains(m) ? m : "OTHER";</span>
+<span class="source-line-no">157</span><span id="line-157">   }</span>
+<span class="source-line-no">158</span><span id="line-158"></span>
+<span class="source-line-no">159</span><span id="line-159">   @Override /* MetricsRecorder */</span>
+<span class="source-line-no">160</span><span id="line-160">   public void record(String opName, String httpMethod, String uriTemplate, int statusCode, Duration elapsed, Throwable error, String metricName, String metricTags) {</span>
+<span class="source-line-no">161</span><span id="line-161">      var effectiveName = ine(metricName) ? metricName : timerName;</span>
+<span class="source-line-no">162</span><span id="line-162">      var builder = Timer.builder(effectiveName)</span>
+<span class="source-line-no">163</span><span id="line-163">         .tag("method", methodTag(httpMethod))</span>
+<span class="source-line-no">164</span><span id="line-164">         .tag("uri", defaultIfBlank(uriTemplate, ""))</span>
+<span class="source-line-no">165</span><span id="line-165">         .tag("status", Integer.toString(statusCode))</span>
+<span class="source-line-no">166</span><span id="line-166">         .tag("exception", exceptionTag(error));</span>
+<span class="source-line-no">167</span><span id="line-167">      builder = applyMetricTags(builder, metricTags);</span>
+<span class="source-line-no">168</span><span id="line-168">      builder.register(registry).record(elapsed);</span>
+<span class="source-line-no">169</span><span id="line-169">   }</span>
+<span class="source-line-no">170</span><span id="line-170"></span>
+<span class="source-line-no">171</span><span id="line-171">   @Override /* MetricsRecorder */</span>
+<span class="source-line-no">172</span><span id="line-172">   public void record(String metricName, String metricTags, Duration elapsed, Throwable error) {</span>
+<span class="source-line-no">173</span><span id="line-173">      // Custom (non-request) observation: a timer named metricName carrying only the exception tag</span>
+<span class="source-line-no">174</span><span id="line-174">      // plus any caller-supplied metricTags - no HTTP method/uri/status tags (there is no request).</span>
+<span class="source-line-no">175</span><span id="line-175">      var builder = Timer.builder(metricName)</span>
+<span class="source-line-no">176</span><span id="line-176">         .tag("exception", exceptionTag(error));</span>
+<span class="source-line-no">177</span><span id="line-177">      builder = applyMetricTags(builder, metricTags);</span>
+<span class="source-line-no">178</span><span id="line-178">      builder.register(registry).record(elapsed);</span>
+<span class="source-line-no">179</span><span id="line-179">   }</span>
+<span class="source-line-no">180</span><span id="line-180"></span>
+<span class="source-line-no">181</span><span id="line-181">   private static Timer.Builder applyMetricTags(Timer.Builder builder, String metricTags) {</span>
+<span class="source-line-no">182</span><span id="line-182">      if (ine(metricTags))</span>
+<span class="source-line-no">183</span><span id="line-183">         for (var pair : metricTags.split(",")) {</span>
+<span class="source-line-no">184</span><span id="line-184">            var kv = pair.split("=", 2);</span>
+<span class="source-line-no">185</span><span id="line-185">            if (kv.length == 2)</span>
+<span class="source-line-no">186</span><span id="line-186">               builder = builder.tag(kv[0].strip(), kv[1].strip());</span>
+<span class="source-line-no">187</span><span id="line-187">         }</span>
+<span class="source-line-no">188</span><span id="line-188">      return builder;</span>
+<span class="source-line-no">189</span><span id="line-189">   }</span>
+<span class="source-line-no">190</span><span id="line-190"></span>
+<span class="source-line-no">191</span><span id="line-191">   private static String exceptionTag(Throwable error) {</span>
+<span class="source-line-no">192</span><span id="line-192">      return error == null ? NO_EXCEPTION_TAG : cns(error);</span>
+<span class="source-line-no">193</span><span id="line-193">   }</span>
+<span class="source-line-no">194</span><span id="line-194"></span>
+<span class="source-line-no">195</span><span id="line-195">   private static String defaultIfBlank(String value, String fallback) {</span>
+<span class="source-line-no">196</span><span id="line-196">      return isEmpty(value) ? fallback : value;</span>
+<span class="source-line-no">197</span><span id="line-197">   }</span>
+<span class="source-line-no">198</span><span id="line-198">}</span>
 
 
 

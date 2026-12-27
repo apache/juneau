@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../CardTypeHandler.html" title="interface in org.apache.juneau.console">CardTypeHandler</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-48">DatatablesCardType</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-46">DatatablesCardType</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../CardTypeHandler.html" title="interface in org.apache.juneau.console">CardTypeHandler</a></span></div>
 <div class="block">The built-in <code>datatables</code> card type, registered through <code>META-INF/services</code>: validates the author
@@ -97,10 +97,6 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
      .build();
    JsonMap <jv>frag</jv> = <jk>new</jk> DatatablesCardType().toFragment(<jv>s</jv>);  <jc>// {"table": {...}}</jc>
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -138,7 +134,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acceptedRoles()" class="member-name-link">acceptedRoles</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">A table applies <code>filter:</code>-shaped (or mapped) payloads as a <code>set-filter</code> patch.</div>
+<div class="block">A table applies <code>filter:</code>-shaped (or mapped) payloads as a <code>set-filter</code> patch, and <code>rows</code> frames as live row patches.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#implicitTopics(org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">implicitTopics</a><wbr>(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;card)</code></div>
@@ -185,7 +181,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>DatatablesCardType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-72">DatatablesCardType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-71">DatatablesCardType</a></span>()</div>
 <div class="block">Public no-arg constructor, required by <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ServiceLoader.html" title="class or interface in java.util" class="external-link"><code>ServiceLoader</code></a>.</div>
 </section>
 </li>
@@ -200,7 +196,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="type()">
 <h3>type</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-80">type</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-79">type</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../CardTypeHandler.html#type()">CardTypeHandler</a></code></span></div>
 <div class="block">The type name this handler serves.</div>
 <dl class="notes">
@@ -214,7 +210,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="implicitTopics(org.apache.juneau.marshall.collections.JsonMap)">
 <h3>implicitTopics</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-91">implicitTopics</a></span><wbr><span class="parameters">(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;card)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-90">implicitTopics</a></span><wbr><span class="parameters">(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;card)</span></div>
 <div class="block"><code>filter:</code> and <code>redraw:</code> always; <code>selection:</code>, <code>detail:</code> and <code>bulk:</code>
  only when the catalog sets that key.  A <code>src</code>-only card's catalog arrives at runtime, so it is credited
  with all five.  The JS side applies this same rule and does not re-check once the catalog is known: a topic the
@@ -232,8 +228,8 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="acceptedRoles()">
 <h3>acceptedRoles</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-109">acceptedRoles</a></span>()</div>
-<div class="block">A table applies <code>filter:</code>-shaped (or mapped) payloads as a <code>set-filter</code> patch.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-108">acceptedRoles</a></span>()</div>
+<div class="block">A table applies <code>filter:</code>-shaped (or mapped) payloads as a <code>set-filter</code> patch, and <code>rows</code> frames as live row patches.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../CardTypeHandler.html#acceptedRoles()">acceptedRoles</a></code>&nbsp;in interface&nbsp;<code><a href="../CardTypeHandler.html" title="interface in org.apache.juneau.console">CardTypeHandler</a></code></dd>
@@ -245,7 +241,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="acceptedOps()">
 <h3>acceptedOps</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-114">acceptedOps</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-113">acceptedOps</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../CardTypeHandler.html#acceptedOps()">CardTypeHandler</a></code></span></div>
 <div class="block"><code>cmd:&lt;id&gt;</code> ops this type handles, beyond the shell's <code>refresh</code>, for E-43 on a ribbon <code>target</code>.
  For a card class these mirror the keys of its JS <code>static ops</code>.
@@ -268,7 +264,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="toFragment(org.apache.juneau.console.CardSource)">
 <h3>toFragment</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-119">toFragment</a></span><wbr><span class="parameters">(<a href="../CardSource.html" title="class in org.apache.juneau.console">CardSource</a>&nbsp;source)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-118">toFragment</a></span><wbr><span class="parameters">(<a href="../CardSource.html" title="class in org.apache.juneau.console">CardSource</a>&nbsp;source)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../CardTypeHandler.html#toFragment(org.apache.juneau.console.CardSource)">CardTypeHandler</a></code></span></div>
 <div class="block">Validates the authored card and returns its contract fragment.</div>
 <dl class="notes">
@@ -284,7 +280,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="requiredPacks(org.apache.juneau.marshall.collections.JsonMap)">
 <h3>requiredPacks</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-276">requiredPacks</a></span><wbr><span class="parameters">(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DatatablesCardType.html#line-275">requiredPacks</a></span><wbr><span class="parameters">(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</span></div>
 <div class="block">A datatables card whose detail region is a job-log region needs the <code>joblog</code> pack's populator; one whose detail
  has a chart tab needs the <code>charts</code> pack.</div>
 <dl class="notes">

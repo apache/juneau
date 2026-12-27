@@ -56,13 +56,24 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.cp">org.apache.juneau.marshall.cp</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.freemarker">org.apache.juneau.console.freemarker</a></div>
 <div class="col-last even-row-color">
+<div class="block">FreeMarker-only delivery of the admin-console chrome: the reserved-classpath <code>base.ftlh</code> template, the
+ <code>&lt;@tag&gt;</code> macro, and <a href="../../../console/freemarker/ConsoleFreemarkerMixin.html" title="class in org.apache.juneau.console.freemarker"><code>ConsoleFreemarkerMixin</code></a>
+ (registers a reserved-path <code>ClassTemplateLoader</code> on top of the host's own <code>FreemarkerMixin</code>
+ configuration).</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.cp">org.apache.juneau.marshall.cp</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Classpath Utilities</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.microservice">org.apache.juneau.microservice</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.microservice">org.apache.juneau.microservice</a></div>
+<div class="col-last even-row-color">
 <div class="block">Microservice API</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console">org.apache.juneau.petstore.console</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Petstore admin console: the <code>/console</code> page tree.</div>
 </div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
 <div class="col-last even-row-color">
@@ -82,6 +93,26 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.console.freemarker">
+<h2>Uses of <a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a> in <a href="../../../console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></h2>
+<div class="caption"><span>Methods in <a href="../../../console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a> with parameters of type <a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/SortedMap.html" title="class or interface in java.util" class="external-link">SortedMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ConsoleStringCatalog.</span><code><a href="../../../console/freemarker/ConsoleStringCatalog.html#delta(java.lang.String,java.util.Collection,boolean,java.util.Collection,org.apache.juneau.marshall.cp.Messages)" class="member-name-link">delta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;packs,
+ boolean&nbsp;badges,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;adopterPrefixes,
+ <a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a>&nbsp;adopter)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Builds the delta using the bundled console strings.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.marshall.cp">
 <h2>Uses of <a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a> in <a href="../package-summary.html">org.apache.juneau.marshall.cp</a></h2>
@@ -158,6 +189,22 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Prints a localized message to the console writer.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console">
+<h2>Uses of <a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a> in <a href="../../../petstore/console/package-summary.html">org.apache.juneau.petstore.console</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/package-summary.html">org.apache.juneau.petstore.console</a> that return <a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../Messages.html" title="class in org.apache.juneau.marshall.cp">Messages</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PetstoreConsolePage.</span><code><a href="../../../petstore/console/PetstoreConsolePage.html#messages()" class="member-name-link">messages</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">The adopter strings every console page shares (<code>PetstoreConsoleResource*.properties</code>).</div>
 </div>
 </div>
 </section>

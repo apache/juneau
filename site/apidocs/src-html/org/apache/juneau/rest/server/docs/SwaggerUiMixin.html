@@ -36,117 +36,123 @@
 <span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.marshall.html.*;</span>
 <span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.marshall.jsonschema.*;</span>
 <span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.rest.server.*;</span>
-<span class="source-line-no">026</span><span id="line-26"></span>
-<span class="source-line-no">027</span><span id="line-27">/**</span>
-<span class="source-line-no">028</span><span id="line-28"> * Mixin that publishes the Swagger-UI HTML view at {@code /swagger}.</span>
-<span class="source-line-no">029</span><span id="line-29"> *</span>
-<span class="source-line-no">030</span><span id="line-30"> * &lt;p&gt;</span>
-<span class="source-line-no">031</span><span id="line-31"> * Sibling of {@link SwaggerMixin} (Swagger v2 spec at {@code /api}),</span>
-<span class="source-line-no">032</span><span id="line-32"> * {@link OpenApiMixin} (OpenAPI 3.1 spec at {@code /openapi*}), and</span>
-<span class="source-line-no">033</span><span id="line-33"> * {@link RedocMixin} (HTML-first mount at {@code /redoc}). All four classes live in the</span>
-<span class="source-line-no">034</span><span id="line-34"> * {@code org.apache.juneau.rest.server.docs} api-docs mixin pack.</span>
-<span class="source-line-no">035</span><span id="line-35"> *</span>
-<span class="source-line-no">036</span><span id="line-36"> * &lt;p&gt;</span>
-<span class="source-line-no">037</span><span id="line-37"> * Declares {@link Rest#mixins() @Rest(mixins=&amp;#123;SwaggerMixin.class&amp;#125;)} so transitive resolution</span>
-<span class="source-line-no">038</span><span id="line-38"> * pulls in {@code SwaggerMixin} (and its {@code /api} mount) automatically when this mixin</span>
-<span class="source-line-no">039</span><span id="line-39"> * is composed into a host. The two endpoints share the same Swagger document; they differ only in</span>
-<span class="source-line-no">040</span><span id="line-40"> * URL surface and content-negotiation defaults.</span>
-<span class="source-line-no">041</span><span id="line-41"> *</span>
-<span class="source-line-no">042</span><span id="line-42"> * &lt;h2 class='section'&gt;Configurable mount path:&lt;/h2&gt;</span>
-<span class="source-line-no">043</span><span id="line-43"> *</span>
-<span class="source-line-no">044</span><span id="line-44"> * &lt;p&gt;</span>
-<span class="source-line-no">045</span><span id="line-45"> * The default mount {@code /swagger/*} can be overridden via the SVL variable</span>
-<span class="source-line-no">046</span><span id="line-46"> * {@code ${juneau.swaggerui.path:swagger}} &amp;mdash; set via system property</span>
-<span class="source-line-no">047</span><span id="line-47"> * ({@code -Djuneau.swaggerui.path=docs}), environment variable</span>
-<span class="source-line-no">048</span><span id="line-48"> * ({@code JUNEAU_SWAGGERUI_PATH=docs}), or {@code Config} key</span>
-<span class="source-line-no">049</span><span id="line-49"> * ({@code juneau.swaggerui.path = docs}) to change the runtime mount without subclassing.</span>
-<span class="source-line-no">050</span><span id="line-50"> * Resolution happens once at {@link RestContext} construction time (SVL resolution in {@code @RestOp(path)}).</span>
-<span class="source-line-no">051</span><span id="line-51"> *</span>
-<span class="source-line-no">052</span><span id="line-52"> * &lt;p&gt;</span>
-<span class="source-line-no">053</span><span id="line-53"> * Override accepts bare token ({@code swagger}), leading slash ({@code /swagger}), trailing slash</span>
-<span class="source-line-no">054</span><span id="line-54"> * ({@code swagger/}), or wildcard suffix ({@code /swagger/*}) &amp;mdash; all resolve to the same mount.</span>
-<span class="source-line-no">055</span><span id="line-55"> *</span>
-<span class="source-line-no">056</span><span id="line-56"> * &lt;h2 class='section'&gt;Mixin-only deployment:&lt;/h2&gt;</span>
-<span class="source-line-no">057</span><span id="line-57"> *</span>
-<span class="source-line-no">058</span><span id="line-58"> * &lt;p&gt;</span>
-<span class="source-line-no">059</span><span id="line-59"> * This resource is designed for composition via {@code @Rest(mixins=...)}. The mount path is</span>
-<span class="source-line-no">060</span><span id="line-60"> * pinned at the op level by {@link RestGet @RestGet(path="/&amp;#123;juneau.swaggerui.path:swagger&amp;#125;/*")}</span>
-<span class="source-line-no">061</span><span id="line-61"> * on {@link #getSwaggerUi}; a class-level {@code @Rest(paths=...)} declaration would be silently</span>
-<span class="source-line-no">062</span><span id="line-62"> * ignored under the mixin pattern (see {@link Rest#paths() @Rest(paths)} Javadoc).</span>
-<span class="source-line-no">063</span><span id="line-63"> *</span>
-<span class="source-line-no">064</span><span id="line-64"> * &lt;h2 class='figure'&gt;Composition example:&lt;/h2&gt;</span>
-<span class="source-line-no">065</span><span id="line-65"> *</span>
-<span class="source-line-no">066</span><span id="line-66"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">067</span><span id="line-67"> *    &lt;ja&gt;@Rest&lt;/ja&gt;(path=&lt;js&gt;"/myresource"&lt;/js&gt;, mixins=SwaggerUiMixin.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">068</span><span id="line-68"> *    &lt;jk&gt;public class&lt;/jk&gt; MyResource &lt;jk&gt;extends&lt;/jk&gt; RestServlet {</span>
-<span class="source-line-no">069</span><span id="line-69"> *       &lt;jc&gt;// Serves /myresource/api  (transitively) and /myresource/swagger (this mixin).&lt;/jc&gt;</span>
-<span class="source-line-no">070</span><span id="line-70"> *    }</span>
-<span class="source-line-no">071</span><span id="line-71"> * &lt;/p&gt;</span>
-<span class="source-line-no">072</span><span id="line-72"> *</span>
-<span class="source-line-no">073</span><span id="line-73"> * &lt;h2 class='section'&gt;Content negotiation:&lt;/h2&gt;</span>
-<span class="source-line-no">074</span><span id="line-74"> *</span>
-<span class="source-line-no">075</span><span id="line-75"> * &lt;p&gt;</span>
-<span class="source-line-no">076</span><span id="line-76"> * The {@code @Rest(defaultAccept="text/html")} declaration causes bare browser requests</span>
-<span class="source-line-no">077</span><span id="line-77"> * (no {@code Accept} header) to render HTML via the {@link SwaggerUI} swap.</span>
-<span class="source-line-no">078</span><span id="line-78"> * Explicit accept headers (e.g. {@code Accept: application/json}) are honored normally.</span>
-<span class="source-line-no">079</span><span id="line-79"> * &lt;/p&gt;</span>
-<span class="source-line-no">080</span><span id="line-80"> *</span>
-<span class="source-line-no">081</span><span id="line-81"> * &lt;p&gt;</span>
-<span class="source-line-no">082</span><span id="line-82"> * Sub-context inheritance confines the {@code defaultAccept} contribution to this</span>
-<span class="source-line-no">083</span><span id="line-83"> * mixin's endpoints — the host's other endpoints retain their own content-negotiation defaults.</span>
-<span class="source-line-no">084</span><span id="line-84"> * &lt;/p&gt;</span>
-<span class="source-line-no">085</span><span id="line-85"> *</span>
-<span class="source-line-no">086</span><span id="line-86"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">087</span><span id="line-87"> *    &lt;li class='jc'&gt;{@link SwaggerMixin}</span>
-<span class="source-line-no">088</span><span id="line-88"> *    &lt;li class='jc'&gt;{@link OpenApiMixin}</span>
-<span class="source-line-no">089</span><span id="line-89"> *    &lt;li class='jc'&gt;{@link RedocMixin}</span>
-<span class="source-line-no">090</span><span id="line-90"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition"&gt;REST Server — Mixins and Multi-Mount Paths&lt;/a&gt;</span>
-<span class="source-line-no">091</span><span id="line-91"> * &lt;/ul&gt;</span>
-<span class="source-line-no">092</span><span id="line-92"> *</span>
-<span class="source-line-no">093</span><span id="line-93"> * @since 10.0.0</span>
-<span class="source-line-no">094</span><span id="line-94"> */</span>
-<span class="source-line-no">095</span><span id="line-95">// @formatter:off</span>
-<span class="source-line-no">096</span><span id="line-96">@Rest(</span>
-<span class="source-line-no">097</span><span id="line-97">   mixins={SwaggerMixin.class},</span>
-<span class="source-line-no">098</span><span id="line-98">   defaultAccept="text/html"</span>
-<span class="source-line-no">099</span><span id="line-99">)</span>
-<span class="source-line-no">100</span><span id="line-100">@JsonSchemaConfig(</span>
-<span class="source-line-no">101</span><span id="line-101">   addDescriptionsTo="bean,collection,array,map,enum",</span>
-<span class="source-line-no">102</span><span id="line-102">   addExamplesTo="bean,collection,array,map",</span>
-<span class="source-line-no">103</span><span id="line-103">   ignoreTypes="Swagger,org.apache.juneau.bean.html5.*",</span>
-<span class="source-line-no">104</span><span id="line-104">   useBeanDefs="true"</span>
+<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.rest.server.guard.*;</span>
+<span class="source-line-no">027</span><span id="line-27"></span>
+<span class="source-line-no">028</span><span id="line-28">/**</span>
+<span class="source-line-no">029</span><span id="line-29"> * Mixin that publishes the Swagger-UI HTML view at {@code /swagger}.</span>
+<span class="source-line-no">030</span><span id="line-30"> *</span>
+<span class="source-line-no">031</span><span id="line-31"> * &lt;p&gt;</span>
+<span class="source-line-no">032</span><span id="line-32"> * Sibling of {@link SwaggerMixin} (Swagger v2 spec at {@code /api}),</span>
+<span class="source-line-no">033</span><span id="line-33"> * {@link OpenApiMixin} (OpenAPI 3.1 spec at {@code /openapi*}), and</span>
+<span class="source-line-no">034</span><span id="line-34"> * {@link RedocMixin} (HTML-first mount at {@code /redoc}). All four classes live in the</span>
+<span class="source-line-no">035</span><span id="line-35"> * {@code org.apache.juneau.rest.server.docs} api-docs mixin pack.</span>
+<span class="source-line-no">036</span><span id="line-36"> *</span>
+<span class="source-line-no">037</span><span id="line-37"> * &lt;p&gt;</span>
+<span class="source-line-no">038</span><span id="line-38"> * Declares {@link Rest#mixins() @Rest(mixins=&amp;#123;SwaggerMixin.class&amp;#125;)} so transitive resolution</span>
+<span class="source-line-no">039</span><span id="line-39"> * pulls in {@code SwaggerMixin} (and its {@code /api} mount) automatically when this mixin</span>
+<span class="source-line-no">040</span><span id="line-40"> * is composed into a host. The two endpoints share the same Swagger document; they differ only in</span>
+<span class="source-line-no">041</span><span id="line-41"> * URL surface and content-negotiation defaults.</span>
+<span class="source-line-no">042</span><span id="line-42"> *</span>
+<span class="source-line-no">043</span><span id="line-43"> * &lt;h2 class='section'&gt;Configurable mount path:&lt;/h2&gt;</span>
+<span class="source-line-no">044</span><span id="line-44"> *</span>
+<span class="source-line-no">045</span><span id="line-45"> * &lt;p&gt;</span>
+<span class="source-line-no">046</span><span id="line-46"> * The default mount {@code /swagger/*} can be overridden via the SVL variable</span>
+<span class="source-line-no">047</span><span id="line-47"> * {@code ${juneau.swaggerui.path:swagger}} &amp;mdash; set via system property</span>
+<span class="source-line-no">048</span><span id="line-48"> * ({@code -Djuneau.swaggerui.path=docs}), environment variable</span>
+<span class="source-line-no">049</span><span id="line-49"> * ({@code JUNEAU_SWAGGERUI_PATH=docs}), or {@code Config} key</span>
+<span class="source-line-no">050</span><span id="line-50"> * ({@code juneau.swaggerui.path = docs}) to change the runtime mount without subclassing.</span>
+<span class="source-line-no">051</span><span id="line-51"> * Resolution happens once at {@link RestContext} construction time (SVL resolution in {@code @RestOp(path)}).</span>
+<span class="source-line-no">052</span><span id="line-52"> *</span>
+<span class="source-line-no">053</span><span id="line-53"> * &lt;p&gt;</span>
+<span class="source-line-no">054</span><span id="line-54"> * Override accepts bare token ({@code swagger}), leading slash ({@code /swagger}), trailing slash</span>
+<span class="source-line-no">055</span><span id="line-55"> * ({@code swagger/}), or wildcard suffix ({@code /swagger/*}) &amp;mdash; all resolve to the same mount.</span>
+<span class="source-line-no">056</span><span id="line-56"> *</span>
+<span class="source-line-no">057</span><span id="line-57"> * &lt;h2 class='section'&gt;Mixin-only deployment:&lt;/h2&gt;</span>
+<span class="source-line-no">058</span><span id="line-58"> *</span>
+<span class="source-line-no">059</span><span id="line-59"> * &lt;p&gt;</span>
+<span class="source-line-no">060</span><span id="line-60"> * This resource is designed for composition via {@code @Rest(mixins=...)}. The mount path is</span>
+<span class="source-line-no">061</span><span id="line-61"> * pinned at the op level by {@link RestGet @RestGet(path="/&amp;#123;juneau.swaggerui.path:swagger&amp;#125;/*")}</span>
+<span class="source-line-no">062</span><span id="line-62"> * on {@link #getSwaggerUi}; a class-level {@code @Rest(paths=...)} declaration would be silently</span>
+<span class="source-line-no">063</span><span id="line-63"> * ignored under the mixin pattern (see {@link Rest#paths() @Rest(paths)} Javadoc).</span>
+<span class="source-line-no">064</span><span id="line-64"> *</span>
+<span class="source-line-no">065</span><span id="line-65"> * &lt;h2 class='figure'&gt;Composition example:&lt;/h2&gt;</span>
+<span class="source-line-no">066</span><span id="line-66"> *</span>
+<span class="source-line-no">067</span><span id="line-67"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">068</span><span id="line-68"> *    &lt;ja&gt;@Rest&lt;/ja&gt;(path=&lt;js&gt;"/myresource"&lt;/js&gt;, mixins=SwaggerUiMixin.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">069</span><span id="line-69"> *    &lt;jk&gt;public class&lt;/jk&gt; MyResource &lt;jk&gt;extends&lt;/jk&gt; RestServlet {</span>
+<span class="source-line-no">070</span><span id="line-70"> *       &lt;jc&gt;// Serves /myresource/api  (transitively) and /myresource/swagger (this mixin).&lt;/jc&gt;</span>
+<span class="source-line-no">071</span><span id="line-71"> *    }</span>
+<span class="source-line-no">072</span><span id="line-72"> * &lt;/p&gt;</span>
+<span class="source-line-no">073</span><span id="line-73"> *</span>
+<span class="source-line-no">074</span><span id="line-74"> * &lt;h2 class='section'&gt;Content negotiation:&lt;/h2&gt;</span>
+<span class="source-line-no">075</span><span id="line-75"> *</span>
+<span class="source-line-no">076</span><span id="line-76"> * &lt;p&gt;</span>
+<span class="source-line-no">077</span><span id="line-77"> * The {@code @Rest(defaultAccept="text/html")} declaration causes bare browser requests</span>
+<span class="source-line-no">078</span><span id="line-78"> * (no {@code Accept} header) to render HTML via the {@link SwaggerUI} swap.</span>
+<span class="source-line-no">079</span><span id="line-79"> * Explicit accept headers (e.g. {@code Accept: application/json}) are honored normally.</span>
+<span class="source-line-no">080</span><span id="line-80"> * &lt;/p&gt;</span>
+<span class="source-line-no">081</span><span id="line-81"> *</span>
+<span class="source-line-no">082</span><span id="line-82"> * &lt;p&gt;</span>
+<span class="source-line-no">083</span><span id="line-83"> * Sub-context inheritance confines the {@code defaultAccept} contribution to this</span>
+<span class="source-line-no">084</span><span id="line-84"> * mixin's endpoints — the host's other endpoints retain their own content-negotiation defaults.</span>
+<span class="source-line-no">085</span><span id="line-85"> * &lt;/p&gt;</span>
+<span class="source-line-no">086</span><span id="line-86"> *</span>
+<span class="source-line-no">087</span><span id="line-87"> * &lt;h2 class='section'&gt;Default-deny security posture:&lt;/h2&gt;</span>
+<span class="source-line-no">088</span><span id="line-88"> *</span>
+<span class="source-line-no">089</span><span id="line-89"> * &lt;p&gt;</span>
+<span class="source-line-no">090</span><span id="line-90"> * This class implements {@link ManagementEndpoint} so the UI page follows the same {@link Rest#management() @Rest(management)}</span>
+<span class="source-line-no">091</span><span id="line-91"> * level as the API document it loads: every request is refused with {@code 403 Forbidden} until the host enables</span>
+<span class="source-line-no">092</span><span id="line-92"> * management endpoints.</span>
+<span class="source-line-no">093</span><span id="line-93"> *</span>
+<span class="source-line-no">094</span><span id="line-94"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">095</span><span id="line-95"> *    &lt;li class='jc'&gt;{@link SwaggerMixin}</span>
+<span class="source-line-no">096</span><span id="line-96"> *    &lt;li class='jc'&gt;{@link OpenApiMixin}</span>
+<span class="source-line-no">097</span><span id="line-97"> *    &lt;li class='jc'&gt;{@link RedocMixin}</span>
+<span class="source-line-no">098</span><span id="line-98"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition"&gt;REST Server — Mixins and Multi-Mount Paths&lt;/a&gt;</span>
+<span class="source-line-no">099</span><span id="line-99"> * &lt;/ul&gt;</span>
+<span class="source-line-no">100</span><span id="line-100"> */</span>
+<span class="source-line-no">101</span><span id="line-101">// @formatter:off</span>
+<span class="source-line-no">102</span><span id="line-102">@Rest(</span>
+<span class="source-line-no">103</span><span id="line-103">   mixins={SwaggerMixin.class},</span>
+<span class="source-line-no">104</span><span id="line-104">   defaultAccept="text/html"</span>
 <span class="source-line-no">105</span><span id="line-105">)</span>
-<span class="source-line-no">106</span><span id="line-106">public class SwaggerUiMixin {</span>
-<span class="source-line-no">107</span><span id="line-107"></span>
-<span class="source-line-no">108</span><span id="line-108">   /**</span>
-<span class="source-line-no">109</span><span id="line-109">    * [GET /swagger] — render the Swagger-UI HTML view (or the spec, depending on {@code Accept}).</span>
-<span class="source-line-no">110</span><span id="line-110">    *</span>
-<span class="source-line-no">111</span><span id="line-111">    * @param req The current REST request.</span>
-<span class="source-line-no">112</span><span id="line-112">    * @return The Swagger document.</span>
-<span class="source-line-no">113</span><span id="line-113">    * @throws NotFound If no Swagger document is available for this resource.</span>
-<span class="source-line-no">114</span><span id="line-114">    */</span>
-<span class="source-line-no">115</span><span id="line-115">   @RestGet(</span>
-<span class="source-line-no">116</span><span id="line-116">      path="/#{pathToken(${juneau.swaggerui.path:swagger})}/*",</span>
-<span class="source-line-no">117</span><span id="line-117">      summary="Swagger UI",</span>
-<span class="source-line-no">118</span><span id="line-118">      description="Swagger-UI HTML view of the Swagger v2 documentation for this resource."</span>
-<span class="source-line-no">119</span><span id="line-119">   )</span>
-<span class="source-line-no">120</span><span id="line-120">   @HtmlDocConfig(</span>
-<span class="source-line-no">121</span><span id="line-121">      rank=10,</span>
-<span class="source-line-no">122</span><span id="line-122">      navlinks={</span>
-<span class="source-line-no">123</span><span id="line-123">         "back: servlet:/",</span>
-<span class="source-line-no">124</span><span id="line-124">         "json: servlet:/swagger?Accept=text/json&amp;plainText=true"</span>
-<span class="source-line-no">125</span><span id="line-125">      },</span>
-<span class="source-line-no">126</span><span id="line-126">      aside="NONE"</span>
-<span class="source-line-no">127</span><span id="line-127">   )</span>
-<span class="source-line-no">128</span><span id="line-128">   @MarshalledConfig(</span>
-<span class="source-line-no">129</span><span id="line-129">      swaps={</span>
-<span class="source-line-no">130</span><span id="line-130">         SwaggerUI.class</span>
-<span class="source-line-no">131</span><span id="line-131">      }</span>
-<span class="source-line-no">132</span><span id="line-132">   )</span>
-<span class="source-line-no">133</span><span id="line-133">   public Swagger getSwaggerUi(RestRequest req) {</span>
-<span class="source-line-no">134</span><span id="line-134">      return req.getSwagger().orElseThrow(NotFound::new);</span>
-<span class="source-line-no">135</span><span id="line-135">   }</span>
-<span class="source-line-no">136</span><span id="line-136">}</span>
+<span class="source-line-no">106</span><span id="line-106">@JsonSchemaConfig(</span>
+<span class="source-line-no">107</span><span id="line-107">   addDescriptionsTo="bean,collection,array,map,enum",</span>
+<span class="source-line-no">108</span><span id="line-108">   addExamplesTo="bean,collection,array,map",</span>
+<span class="source-line-no">109</span><span id="line-109">   ignoreTypes="Swagger,org.apache.juneau.bean.html5.*",</span>
+<span class="source-line-no">110</span><span id="line-110">   useBeanDefs="true"</span>
+<span class="source-line-no">111</span><span id="line-111">)</span>
+<span class="source-line-no">112</span><span id="line-112">public class SwaggerUiMixin implements ManagementEndpoint {</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">   /**</span>
+<span class="source-line-no">115</span><span id="line-115">    * [GET /swagger] — render the Swagger-UI HTML view (or the spec, depending on {@code Accept}).</span>
+<span class="source-line-no">116</span><span id="line-116">    *</span>
+<span class="source-line-no">117</span><span id="line-117">    * @param req The current REST request.</span>
+<span class="source-line-no">118</span><span id="line-118">    * @return The Swagger document.</span>
+<span class="source-line-no">119</span><span id="line-119">    * @throws NotFound If no Swagger document is available for this resource.</span>
+<span class="source-line-no">120</span><span id="line-120">    */</span>
+<span class="source-line-no">121</span><span id="line-121">   @RestGet(</span>
+<span class="source-line-no">122</span><span id="line-122">      path="/#{pathToken(${juneau.swaggerui.path:swagger})}/*",</span>
+<span class="source-line-no">123</span><span id="line-123">      summary="Swagger UI",</span>
+<span class="source-line-no">124</span><span id="line-124">      description="Swagger-UI HTML view of the Swagger v2 documentation for this resource."</span>
+<span class="source-line-no">125</span><span id="line-125">   )</span>
+<span class="source-line-no">126</span><span id="line-126">   @HtmlDocConfig(</span>
+<span class="source-line-no">127</span><span id="line-127">      rank=10,</span>
+<span class="source-line-no">128</span><span id="line-128">      navlinks={</span>
+<span class="source-line-no">129</span><span id="line-129">         "back: servlet:/",</span>
+<span class="source-line-no">130</span><span id="line-130">         "json: servlet:/swagger?Accept=text/json&amp;plainText=true"</span>
+<span class="source-line-no">131</span><span id="line-131">      },</span>
+<span class="source-line-no">132</span><span id="line-132">      aside="NONE"</span>
+<span class="source-line-no">133</span><span id="line-133">   )</span>
+<span class="source-line-no">134</span><span id="line-134">   @MarshalledConfig(</span>
+<span class="source-line-no">135</span><span id="line-135">      swaps={</span>
+<span class="source-line-no">136</span><span id="line-136">         SwaggerUI.class</span>
+<span class="source-line-no">137</span><span id="line-137">      }</span>
+<span class="source-line-no">138</span><span id="line-138">   )</span>
+<span class="source-line-no">139</span><span id="line-139">   public Swagger getSwaggerUi(RestRequest req) {</span>
+<span class="source-line-no">140</span><span id="line-140">      return req.getSwagger().orElseThrow(NotFound::new);</span>
+<span class="source-line-no">141</span><span id="line-141">   }</span>
+<span class="source-line-no">142</span><span id="line-142">}</span>
 
 
 

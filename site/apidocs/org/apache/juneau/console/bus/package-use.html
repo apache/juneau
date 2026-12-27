@@ -64,8 +64,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Jakarta WebSocket 2.2 transport for the console message bus.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.terminal.bus">org.apache.juneau.terminal.bus</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
 <div class="col-last even-row-color">
+<div class="block">Petstore console orders page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.terminal.bus">org.apache.juneau.terminal.bus</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Connects terminals to the Juneau server bus: the <code>term.input</code> upstream handler, and the <code>term.nudge:&lt;id&gt;</code>
  downstream nudges that tell a terminal card when new bytes are ready.</div>
 </div>
@@ -99,12 +103,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">A transport's outbound side, handed to <a href="ServerBus.html#connect(org.apache.juneau.console.bus.BusSession,org.apache.juneau.console.bus.FrameSink)"><code>ServerBus.connect(BusSession, FrameSink)</code></a> for one connection.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ServerBus.html#org.apache.juneau.console.bus">ServerBus</a></div>
+<div class="col-first odd-row-color"><a href="class-use/RowFrames.html#org.apache.juneau.console.bus">RowFrames</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Builds and publishes row frames for a table card's <code>rows</code> role.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/ServerBus.html#org.apache.juneau.console.bus">ServerBus</a></div>
+<div class="col-last even-row-color">
 <div class="block">The server half of the console message bus: a retained-value store plus the sessions that bridge it to pages.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/UpstreamHandler.html#org.apache.juneau.console.bus">UpstreamHandler</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/UpstreamHandler.html#org.apache.juneau.console.bus">UpstreamHandler</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Handles one upstream topic (page → server, WebSocket bridges only).</div>
 </div>
 </div>
@@ -118,6 +126,23 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="class-use/ServerBus.html#org.apache.juneau.console.bus.websocket">ServerBus</a></div>
 <div class="col-last even-row-color">
+<div class="block">The server half of the console message bus: a retained-value store plus the sessions that bridge it to pages.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.orders">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.bus</a> used by <a href="../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/BusEventsMixin.html#org.apache.juneau.petstore.console.orders">BusEventsMixin</a></div>
+<div class="col-last even-row-color">
+<div class="block">Exposes the bus's session POST and SSE stream on a REST resource.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ServerBus.html#org.apache.juneau.petstore.console.orders">ServerBus</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The server half of the console message bus: a retained-value store plus the sessions that bridge it to pages.</div>
 </div>
 </div>

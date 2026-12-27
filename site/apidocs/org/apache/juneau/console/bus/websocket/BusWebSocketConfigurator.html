@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-76">BusWebSocketConfigurator</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-74">BusWebSocketConfigurator</a></span>
 <span class="extends-implements">extends jakarta.websocket.server.ServerEndpointConfig.Configurator</span></div>
 <div class="block">The handshake guards of the bus's WebSocket endpoint (Origin, Host, fetch-site and capability checks).  Not for
  direct use: it is public only because the container calls it.  <a href="BusWebSockets.html#register(jakarta.servlet.ServletContext,org.apache.juneau.console.bus.ServerBus)"><code>BusWebSockets.register(jakarta.servlet.ServletContext, org.apache.juneau.console.bus.ServerBus)</code></a> installs it.
@@ -126,10 +126,6 @@ loadScripts(document, 'script');</script>
    <jc>// Do not construct this class; register the endpoint instead:</jc>
    BusWebSockets.<jsm>register</jsm>(<jv>servletContext</jv>, JobsRest.<jsf>BUS</jsf>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -178,7 +174,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="checkOrigin(java.lang.String)">
 <h3>checkOrigin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-126">checkOrigin</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;originHeaderValue)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-124">checkOrigin</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;originHeaderValue)</span></div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>checkOrigin</code>&nbsp;in class&nbsp;<code>jakarta.websocket.server.ServerEndpointConfig.Configurator</code></dd>
@@ -188,7 +184,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="modifyHandshake(jakarta.websocket.server.ServerEndpointConfig,jakarta.websocket.server.HandshakeRequest,jakarta.websocket.HandshakeResponse)">
 <h3>modifyHandshake</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-133">modifyHandshake</a></span><wbr><span class="parameters">(jakarta.websocket.server.ServerEndpointConfig&nbsp;sec,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-131">modifyHandshake</a></span><wbr><span class="parameters">(jakarta.websocket.server.ServerEndpointConfig&nbsp;sec,
  jakarta.websocket.server.HandshakeRequest&nbsp;request,
  jakarta.websocket.HandshakeResponse&nbsp;response)</span></div>
 <dl class="notes">
@@ -200,7 +196,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getEndpointInstance(java.lang.Class)">
 <h3>getEndpointInstance</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-203">getEndpointInstance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;endpointClass)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketConfigurator.html#line-201">getEndpointInstance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;endpointClass)</span>
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/InstantiationException.html" title="class or interface in java.lang" class="external-link">InstantiationException</a></span></div>
 <dl class="notes">
 <dt>Overrides:</dt>

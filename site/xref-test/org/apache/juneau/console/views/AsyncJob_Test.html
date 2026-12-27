@@ -315,7 +315,37 @@
 <a class="jxr_linenumber" name="L307" href="#L307">307</a> 		assertTrue(past.getMessage().contains(<span class="jxr_string">"4"</span>), past.getMessage());
 <a class="jxr_linenumber" name="L308" href="#L308">308</a> 		assertTrue(past.getMessage().contains(<span class="jxr_string">"3"</span>), past.getMessage());
 <a class="jxr_linenumber" name="L309" href="#L309">309</a> 	}
-<a class="jxr_linenumber" name="L310" href="#L310">310</a> }
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 	<em class="jxr_comment">// onSettled hooks</em>
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 	@Test <strong class="jxr_keyword">void</strong> m01_onSettledRunsOnceWhenTheJobSettlesAndImmediatelyWhenAlreadyTerminal() {
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		<strong class="jxr_keyword">var</strong> j = job();
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		<strong class="jxr_keyword">var</strong> ran = <strong class="jxr_keyword">new</strong> java.util.concurrent.atomic.AtomicInteger();
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> 		j.onSettled(ran::incrementAndGet);
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> 		assertEquals(0, ran.get());
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> 		j.complete(ActionResult.success(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		j.cancel();
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> 		assertEquals(1, ran.get());
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		j.onSettled(ran::incrementAndGet);
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		assertEquals(2, ran.get(), <span class="jxr_string">"a hook added to a terminal job runs at once"</span>);
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 	}
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> 	@Test <strong class="jxr_keyword">void</strong> m02_onSettledRunsOnCancelAndOnTimeoutAndSurvivesAThrowingHook() {
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> 		<strong class="jxr_keyword">var</strong> c = job();
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> 		<strong class="jxr_keyword">var</strong> ran = <strong class="jxr_keyword">new</strong> java.util.concurrent.atomic.AtomicInteger();
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> 		c.onSettled(() -&gt; { <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(<span class="jxr_string">"hook failed"</span>); });
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> 		c.onSettled(ran::incrementAndGet);
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> 		c.cancel();
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		assertEquals(1, ran.get(), <span class="jxr_string">"a failing hook does not stop the next one"</span>);
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 		assertTrue(c.isTerminal());
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 		<strong class="jxr_keyword">var</strong> t = job(AsyncJobRegistry.MAX_OUTPUT_BYTES, 2, Duration.ofSeconds(1));
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 		t.onSettled(ran::incrementAndGet);
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		t.enforceTimeout(Instant.parse(<span class="jxr_string">"2026-08-19T00:00:05Z"</span>));
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		assertEquals(2, ran.get());
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 	}
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>ExportFormat_Test xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../testapidocs/org/apache/juneau/console/views/ExportFormat_Test.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.console.views;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assertions.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> java.math.*;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.sql.Time;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> java.sql.Timestamp;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> java.time.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> java.util.concurrent.atomic.AtomicInteger;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment">/** Cell conversion and file-format ids for server export. */</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <strong class="jxr_keyword">class</strong> <a name="ExportFormat_Test" href="../../../../../org/apache/juneau/console/views/ExportFormat_Test.html#ExportFormat_Test">ExportFormat_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  	@Test <strong class="jxr_keyword">void</strong> a01_fileFormatIdsAndTypes() {
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  		assertEquals(<span class="jxr_string">"text/csv; charset=UTF-8"</span>, ExportFileFormat.CSV.contentType());
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  		assertEquals(<span class="jxr_string">"application/x-ndjson"</span>, ExportFileFormat.NDJSON.contentType());
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  		assertEquals(<span class="jxr_string">"application/json"</span>, ExportFileFormat.JSON.contentType());
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  		assertEquals(<span class="jxr_string">"ndjson"</span>, ExportFileFormat.NDJSON.extension());
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  		assertSame(ExportFileFormat.JSON, ExportFileFormat.parse(<span class="jxr_string">"json"</span>));
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  		assertThrows(RuntimeException.<strong class="jxr_keyword">class</strong>, () -&gt; ExportFileFormat.parse(<span class="jxr_string">"xlsx"</span>));
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		assertThrows(RuntimeException.<strong class="jxr_keyword">class</strong>, () -&gt; ExportFileFormat.parse(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	}
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	@Test <strong class="jxr_keyword">void</strong> b01_rawIsStringValueOfAndNullStaysNull() {
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		assertNull(ExportFormat.RAW.apply(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		assertEquals(<span class="jxr_string">"PLACED"</span>, ExportFormat.RAW.apply(Status.PLACED));
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		assertEquals(<span class="jxr_string">"12"</span>, ExportFormat.RAW.apply(12));          <em class="jxr_comment">// raw is a string cell, by design</em>
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	}
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	@Test <strong class="jxr_keyword">void</strong> b02_isoCoversInstantDateAndLocalTypes() {
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		assertEquals(<span class="jxr_string">"2026-12-20T10:15:30Z"</span>, ExportFormat.ISO.apply(Instant.parse(<span class="jxr_string">"2026-12-20T10:15:30Z"</span>)));
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		assertEquals(<span class="jxr_string">"2026-12-20T10:15:30Z"</span>, ExportFormat.ISO.apply(Date.from(Instant.parse(<span class="jxr_string">"2026-12-20T10:15:30Z"</span>))));
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		assertEquals(<span class="jxr_string">"2026-12-20"</span>, ExportFormat.ISO.apply(LocalDate.of(2026, 12, 20)));
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		assertEquals(<span class="jxr_string">"2026-12-20T10:15:30+01:00"</span>, ExportFormat.ISO.apply(OffsetDateTime.parse(<span class="jxr_string">"2026-12-20T10:15:30+01:00"</span>)));
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	}
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	@Test <strong class="jxr_keyword">void</strong> b02b_isoKeepsSqlTimestampPrecisionAndSqlDateAndTimeKeepTheirOwnShape() {
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> ts = Timestamp.from(Instant.parse(<span class="jxr_string">"2026-12-20T10:15:30.123456789Z"</span>));
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		assertEquals(<span class="jxr_string">"2026-12-20T10:15:30.123456789Z"</span>, ExportFormat.ISO.apply(ts));
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		assertEquals(<span class="jxr_string">"2026-12-20"</span>, ExportFormat.ISO.apply(java.sql.Date.valueOf(<span class="jxr_string">"2026-12-20"</span>)));
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		assertEquals(<span class="jxr_string">"10:15:30"</span>, ExportFormat.ISO.apply(Time.valueOf(<span class="jxr_string">"10:15:30"</span>)));
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	}
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  	@Test <strong class="jxr_keyword">void</strong> b03b_numberHandlesOtherNumberTypesAndRefusesUnparseableOnes() {
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		assertEquals(<span class="jxr_string">"5"</span>, ExportFormat.NUMBER.apply(<strong class="jxr_keyword">new</strong> AtomicInteger(5)).toString());
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertEquals(<span class="jxr_string">"123456789012345678901234567890"</span>, ExportFormat.NUMBER.apply(<strong class="jxr_keyword">new</strong> BigInteger(<span class="jxr_string">"123456789012345678901234567890"</span>)).toString());
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">var</strong> odd = <strong class="jxr_keyword">new</strong> Number() {
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  			@Override <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">int</strong> intValue() { <strong class="jxr_keyword">return</strong> 0; }
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  			@Override <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">long</strong> longValue() { <strong class="jxr_keyword">return</strong> 0; }
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  			@Override <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">float</strong> floatValue() { <strong class="jxr_keyword">return</strong> 0; }
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  			@Override <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">double</strong> doubleValue() { <strong class="jxr_keyword">return</strong> 0; }
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  			@Override <strong class="jxr_keyword">public</strong> String toString() { <strong class="jxr_keyword">return</strong> <span class="jxr_string">"not-a-number"</span>; }
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		};
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  		assertNull(ExportFormat.NUMBER.apply(odd));
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	}
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  	@Test <strong class="jxr_keyword">void</strong> b03_numberIsPlainDecimalWithADotRegardlessOfLocale() {
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">var</strong> saved = Locale.getDefault();
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			Locale.setDefault(Locale.GERMANY);
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  			assertEquals(<span class="jxr_string">"1234567.5"</span>, ExportFormat.NUMBER.apply(1234567.5d).toString());
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  			assertEquals(<span class="jxr_string">"100000000000000000000"</span>, ExportFormat.NUMBER.apply(<strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"1E+20"</span>)).toString());
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  			assertEquals(<span class="jxr_string">"-3"</span>, ExportFormat.NUMBER.apply(-3L).toString());
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		} <strong class="jxr_keyword">finally</strong> {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  			Locale.setDefault(saved);
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		}
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		assertTrue(ExportFormat.NUMBER.apply(-3L) instanceof Number, <span class="jxr_string">"numeric cells stay Number so the CSV guard skips them"</span>);
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		assertNull(ExportFormat.NUMBER.apply(Double.NaN));
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		assertNull(ExportFormat.NUMBER.apply(Double.POSITIVE_INFINITY));
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	}
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  	@Test <strong class="jxr_keyword">void</strong> b04_boolIsTrueOrFalse() {
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		assertEquals(Boolean.TRUE, ExportFormat.BOOL.apply(<strong class="jxr_keyword">true</strong>));
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		assertEquals(Boolean.FALSE, ExportFormat.BOOL.apply(<span class="jxr_string">"false"</span>));
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  		assertNull(ExportFormat.BOOL.apply(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  	}
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  	@Test <strong class="jxr_keyword">void</strong> c01_customFunctionResultIsNormalizedToTheCellTypes() {
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		<strong class="jxr_keyword">var</strong> f = ExportFormat.custom(v -&gt; <span class="jxr_string">"x"</span> + v);
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		assertEquals(<span class="jxr_string">"x1"</span>, f.apply(1));
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		assertTrue(f.guardsFormulas());
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 	}
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 	@Test <strong class="jxr_keyword">void</strong> c02_unsafeRawDisablesTheGuardOnly() {
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		assertFalse(ExportFormat.UNSAFE_RAW.guardsFormulas());
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 		assertEquals(<span class="jxr_string">"-5"</span>, ExportFormat.UNSAFE_RAW.apply(<span class="jxr_string">"-5"</span>));
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 	}
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	@Test <strong class="jxr_keyword">void</strong> d01_defaultsComeFromThePropertyType() {
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		assertSame(ExportFormat.ISO, ExportFormat.defaultFor(Instant.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertSame(ExportFormat.ISO, ExportFormat.defaultFor(Date.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		assertSame(ExportFormat.ISO, ExportFormat.defaultFor(LocalDate.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 		assertSame(ExportFormat.NUMBER, ExportFormat.defaultFor(<strong class="jxr_keyword">long</strong>.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertSame(ExportFormat.NUMBER, ExportFormat.defaultFor(BigDecimal.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertSame(ExportFormat.BOOL, ExportFormat.defaultFor(<strong class="jxr_keyword">boolean</strong>.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 		assertSame(ExportFormat.BOOL, ExportFormat.defaultFor(Boolean.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertSame(ExportFormat.RAW, ExportFormat.defaultFor(String.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 		assertSame(ExportFormat.RAW, ExportFormat.defaultFor(Status.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 	}
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 	@Test <strong class="jxr_keyword">void</strong> e01_columnCarriesTheFormatAndIgnoresRenderers() {
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 		<strong class="jxr_keyword">var</strong> col = Column.create(<span class="jxr_string">"shipDate"</span>).label(<span class="jxr_string">"Ship date"</span>).render(<span class="jxr_string">"date"</span>).exportFormat(ExportFormat.ISO);
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertSame(ExportFormat.ISO, col.exportFormat());
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		assertNull(Column.create(<span class="jxr_string">"x"</span>).exportFormat(), <span class="jxr_string">"unset means 'choose from the property type'"</span>);
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 	}
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	@Test <strong class="jxr_keyword">void</strong> e02_catalogMapCarriesOnlyTheFormatId() {
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 		assertEquals(<span class="jxr_string">"iso"</span>, Column.create(<span class="jxr_string">"x"</span>).exportFormat(ExportFormat.ISO).toCatalogMap().get(<span class="jxr_string">"exportFormat"</span>));
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 		assertFalse(Column.create(<span class="jxr_string">"x"</span>).toCatalogMap().containsKey(<span class="jxr_string">"exportFormat"</span>));
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 	}
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 	@Test <strong class="jxr_keyword">void</strong> f01_nullsAndFallbacksOfTheBuiltInConversions() {
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		assertNull(ExportFormat.ISO.apply(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 		assertNull(ExportFormat.NUMBER.apply(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 		assertEquals(<span class="jxr_string">"2026-12-20T10:15:30+01:00"</span>, ExportFormat.ISO.apply(ZonedDateTime.parse(<span class="jxr_string">"2026-12-20T10:15:30+01:00[Europe/Paris]"</span>)));
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 		assertEquals(<span class="jxr_string">"2.5"</span>, ExportFormat.NUMBER.apply(2.5f).toString());
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 		assertNull(ExportFormat.NUMBER.apply(Float.NaN));
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 		assertNull(ExportFormat.NUMBER.apply(Float.NEGATIVE_INFINITY));
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 		assertEquals(<span class="jxr_string">"abc"</span>, ExportFormat.NUMBER.apply(<span class="jxr_string">"abc"</span>));
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 	}
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 	@Test <strong class="jxr_keyword">void</strong> f02_customRejectsNullAndStringifiesOtherResults() {
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ExportFormat.custom(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		assertEquals(<span class="jxr_string">"PLACED"</span>, ExportFormat.custom(v -&gt; Status.PLACED).apply(1));
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 	}
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 	@Test <strong class="jxr_keyword">void</strong> f03_typelessDefaultToStringAndPlainNumberViews() {
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 		assertSame(ExportFormat.RAW, ExportFormat.defaultFor(<strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 		assertEquals(<span class="jxr_string">"number"</span>, ExportFormat.NUMBER.toString());
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		<strong class="jxr_keyword">var</strong> n = (Number)ExportFormat.NUMBER.apply(<strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.75"</span>));
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertEquals(12, n.intValue());
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 		assertEquals(12L, n.longValue());
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 		assertEquals(12.75f, n.floatValue());
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 		assertEquals(12.75d, n.doubleValue());
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 	}
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 	@Test <strong class="jxr_keyword">void</strong> f04_nestedValuesWriteAsCompactJson() {
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 		m.put(<span class="jxr_string">"a"</span>, 1);
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 		m.put(<span class="jxr_string">"b"</span>, List.of(2, <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 		assertEquals(<span class="jxr_string">"{\&quot;a\&quot;:1,\&quot;b\&quot;:[2,\&quot;x\&quot;]}"</span>, ExportFormat.RAW.apply(m));
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 		assertEquals(<span class="jxr_string">"[1,2]"</span>, ExportFormat.RAW.apply(List.of(1, 2)));
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 		assertEquals(<span class="jxr_string">"[\&quot;a\&quot;]"</span>, ExportFormat.UNSAFE_RAW.apply(<strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"a"</span>}));
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 		assertEquals(<span class="jxr_string">"plain"</span>, ExportFormat.RAW.apply(<span class="jxr_string">"plain"</span>));
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 	}
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 	@Test <strong class="jxr_keyword">void</strong> f05_wholeSecondInstantsHaveNoFraction() {
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 		assertEquals(<span class="jxr_string">"1970-01-01T00:00:00Z"</span>, ExportFormat.ISO.apply(<strong class="jxr_keyword">new</strong> Date(0)));
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 		assertEquals(<span class="jxr_string">"1970-01-01T00:00:01.500Z"</span>, ExportFormat.ISO.apply(<strong class="jxr_keyword">new</strong> Date(1500)));
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 	}
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 	enum Status { PLACED }
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

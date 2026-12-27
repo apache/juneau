@@ -78,27 +78,25 @@
 <span class="source-line-no">065</span><span id="line-65"> *       .extension(SearchSqlRenderer.&lt;jk&gt;class&lt;/jk&gt;, &lt;jv&gt;renderer&lt;/jv&gt;)</span>
 <span class="source-line-no">066</span><span id="line-66"> *       .build();</span>
 <span class="source-line-no">067</span><span id="line-67"> * &lt;/p&gt;</span>
-<span class="source-line-no">068</span><span id="line-68"> *</span>
-<span class="source-line-no">069</span><span id="line-69"> * @since 10.0.0</span>
-<span class="source-line-no">070</span><span id="line-70"> */</span>
-<span class="source-line-no">071</span><span id="line-71">@FunctionalInterface</span>
-<span class="source-line-no">072</span><span id="line-72">public interface SearchSqlRenderer {</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   /**</span>
-<span class="source-line-no">075</span><span id="line-75">    * Renders this custom operator into a SQL predicate fragment.</span>
-<span class="source-line-no">076</span><span id="line-76">    *</span>
-<span class="source-line-no">077</span><span id="line-77">    * @param dialect The target SQL dialect.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">078</span><span id="line-78">    * @param columnSql The dialect-quoted column reference the predicate applies to (for example {@code "\"age\""}).</span>
-<span class="source-line-no">079</span><span id="line-79">    *    Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param type The column's value type, so the renderer can bind values as the right JDBC type.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">081</span><span id="line-81">    * @param args The operator's arguments (never &lt;jk&gt;null&lt;/jk&gt;; may be empty): {@link SearchExpression#typedArgs() typed</span>
-<span class="source-line-no">082</span><span id="line-82">    *    values} ({@link java.math.BigDecimal}, {@link Boolean}, {@link java.time.OffsetDateTime},</span>
-<span class="source-line-no">083</span><span id="line-83">    *    {@link java.time.LocalDateTime}, {@link java.time.LocalDate}, or {@link String} for text-like types) for a built-in</span>
-<span class="source-line-no">084</span><span id="line-84">    *    value operator or a custom operator with {@code typedArgs(true)}; plain {@link String} literals otherwise.</span>
-<span class="source-line-no">085</span><span id="line-85">    * @return The predicate fragment, or &lt;jk&gt;null&lt;/jk&gt; if this renderer does not support {@code dialect}.</span>
-<span class="source-line-no">086</span><span id="line-86">    */</span>
-<span class="source-line-no">087</span><span id="line-87">   SqlFragment render(SqlDialect dialect, String columnSql, SearchType type, List&lt;Object&gt; args);</span>
-<span class="source-line-no">088</span><span id="line-88">}</span>
+<span class="source-line-no">068</span><span id="line-68"> */</span>
+<span class="source-line-no">069</span><span id="line-69">@FunctionalInterface</span>
+<span class="source-line-no">070</span><span id="line-70">public interface SearchSqlRenderer {</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">   /**</span>
+<span class="source-line-no">073</span><span id="line-73">    * Renders this custom operator into a SQL predicate fragment.</span>
+<span class="source-line-no">074</span><span id="line-74">    *</span>
+<span class="source-line-no">075</span><span id="line-75">    * @param dialect The target SQL dialect.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">076</span><span id="line-76">    * @param columnSql The dialect-quoted column reference the predicate applies to (for example {@code "\"age\""}).</span>
+<span class="source-line-no">077</span><span id="line-77">    *    Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">078</span><span id="line-78">    * @param type The column's value type, so the renderer can bind values as the right JDBC type.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">079</span><span id="line-79">    * @param args The operator's arguments (never &lt;jk&gt;null&lt;/jk&gt;; may be empty): {@link SearchExpression#typedArgs() typed</span>
+<span class="source-line-no">080</span><span id="line-80">    *    values} ({@link java.math.BigDecimal}, {@link Boolean}, {@link java.time.OffsetDateTime},</span>
+<span class="source-line-no">081</span><span id="line-81">    *    {@link java.time.LocalDateTime}, {@link java.time.LocalDate}, or {@link String} for text-like types) for a built-in</span>
+<span class="source-line-no">082</span><span id="line-82">    *    value operator or a custom operator with {@code typedArgs(true)}; plain {@link String} literals otherwise.</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return The predicate fragment, or &lt;jk&gt;null&lt;/jk&gt; if this renderer does not support {@code dialect}.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   SqlFragment render(SqlDialect dialect, String columnSql, SearchType type, List&lt;Object&gt; args);</span>
+<span class="source-line-no">086</span><span id="line-86">}</span>
 
 
 

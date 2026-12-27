@@ -276,10 +276,10 @@
 <a class="jxr_linenumber" name="L268" href="#L268">268</a> 	<em class="jxr_comment">// n — decoder: readVarint edge cases</em>
 <a class="jxr_linenumber" name="L269" href="#L269">269</a> 	<em class="jxr_comment">// -----------------------------------------------------------------------</em>
 <a class="jxr_linenumber" name="L270" href="#L270">270</a> 
-<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	@Test <strong class="jxr_keyword">void</strong> n01_readVarint_eof_returns_zero() <strong class="jxr_keyword">throws</strong> IOException {
-<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<em class="jxr_comment">// Empty stream → header varint = 0 → treated as RLE with count=0 → returns rleValue=0</em>
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	@Test <strong class="jxr_keyword">void</strong> n01_readVarint_eof_<strong class="jxr_keyword">throws</strong>() {
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<em class="jxr_comment">// Empty stream → the header varint cannot be read → end-of-data error</em>
 <a class="jxr_linenumber" name="L273" href="#L273">273</a> 		<strong class="jxr_keyword">var</strong> dec = <strong class="jxr_keyword">new</strong> RleBitPackingDecoder(<strong class="jxr_keyword">new</strong> byte[0], 1);
-<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		assertEquals(0, dec.readInt());
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		assertThrows(EOFException.<strong class="jxr_keyword">class</strong>, dec::readInt);
 <a class="jxr_linenumber" name="L275" href="#L275">275</a> 	}
 <a class="jxr_linenumber" name="L276" href="#L276">276</a> 
 <a class="jxr_linenumber" name="L277" href="#L277">277</a> }

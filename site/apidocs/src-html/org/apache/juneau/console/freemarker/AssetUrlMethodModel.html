@@ -55,62 +55,60 @@
 <span class="source-line-no">042</span><span id="line-42"> * &lt;p class='bcode'&gt;</span>
 <span class="source-line-no">043</span><span id="line-43"> *    &amp;lt;script src="${assetUrl('/js/app.js')}"&amp;gt;&amp;lt;/script&amp;gt;   &amp;lt;#-- /js/app.js?v=1a2b3c4d --&amp;gt;</span>
 <span class="source-line-no">044</span><span id="line-44"> * &lt;/p&gt;</span>
-<span class="source-line-no">045</span><span id="line-45"> *</span>
-<span class="source-line-no">046</span><span id="line-46"> * @since 10.0.0</span>
-<span class="source-line-no">047</span><span id="line-47"> */</span>
-<span class="source-line-no">048</span><span id="line-48">public final class AssetUrlMethodModel implements TemplateMethodModelEx {</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /** The shared-variable name this method registers under. */</span>
-<span class="source-line-no">051</span><span id="line-51">   public static final String NAME = "assetUrl";</span>
+<span class="source-line-no">045</span><span id="line-45"> */</span>
+<span class="source-line-no">046</span><span id="line-46">public final class AssetUrlMethodModel implements TemplateMethodModelEx {</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   /** The shared-variable name this method registers under. */</span>
+<span class="source-line-no">049</span><span id="line-49">   public static final String NAME = "assetUrl";</span>
+<span class="source-line-no">050</span><span id="line-50"></span>
+<span class="source-line-no">051</span><span id="line-51">   private static final Logger LOG = Logger.getLogger(AssetUrlMethodModel.class.getName());</span>
 <span class="source-line-no">052</span><span id="line-52"></span>
-<span class="source-line-no">053</span><span id="line-53">   private static final Logger LOG = Logger.getLogger(AssetUrlMethodModel.class.getName());</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">   private final ClassLoader loader;</span>
-<span class="source-line-no">056</span><span id="line-56">   private final String root;</span>
-<span class="source-line-no">057</span><span id="line-57">   private final boolean devMode;</span>
-<span class="source-line-no">058</span><span id="line-58">   private final Map&lt;String,String&gt; tokens = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="source-line-no">059</span><span id="line-59"></span>
-<span class="source-line-no">060</span><span id="line-60">   AssetUrlMethodModel(ClassLoader loader, String resourceRoot, boolean devMode) {</span>
-<span class="source-line-no">061</span><span id="line-61">      this.loader = loader;</span>
-<span class="source-line-no">062</span><span id="line-62">      var r = resourceRoot.startsWith("/") ? resourceRoot.substring(1) : resourceRoot;</span>
-<span class="source-line-no">063</span><span id="line-63">      this.root = r.isEmpty() || r.endsWith("/") ? r : r + "/";</span>
-<span class="source-line-no">064</span><span id="line-64">      this.devMode = devMode;</span>
-<span class="source-line-no">065</span><span id="line-65">   }</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   @Override</span>
-<span class="source-line-no">068</span><span id="line-68">   public Object exec(@SuppressWarnings("rawtypes") List args) throws TemplateModelException {</span>
-<span class="source-line-no">069</span><span id="line-69">      if (args.size() != 1)</span>
-<span class="source-line-no">070</span><span id="line-70">         throw FtlAttrLists.reject(f("%s(path) takes exactly one argument; got '%s'.", NAME, args.size()));</span>
-<span class="source-line-no">071</span><span id="line-71">      return versioned(String.valueOf(args.get(0)));</span>
-<span class="source-line-no">072</span><span id="line-72">   }</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   /**</span>
-<span class="source-line-no">075</span><span id="line-75">    * Returns {@code path} with {@code ?v=&lt;crc32&gt;} appended, or unchanged when it cannot be versioned.</span>
-<span class="source-line-no">076</span><span id="line-76">    *</span>
-<span class="source-line-no">077</span><span id="line-77">    * @param path A context-root-absolute path such as {@code /js/app.js}.</span>
-<span class="source-line-no">078</span><span id="line-78">    * @return The versioned URL.</span>
-<span class="source-line-no">079</span><span id="line-79">    */</span>
-<span class="source-line-no">080</span><span id="line-80">   String versioned(String path) {</span>
-<span class="source-line-no">081</span><span id="line-81">      if (path.contains("?") || ! path.startsWith("/"))</span>
-<span class="source-line-no">082</span><span id="line-82">         return path;</span>
-<span class="source-line-no">083</span><span id="line-83">      var token = tokens.computeIfAbsent(path, this::token);</span>
-<span class="source-line-no">084</span><span id="line-84">      return token.isEmpty() ? path : path + "?v=" + token;</span>
-<span class="source-line-no">085</span><span id="line-85">   }</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   private String token(String path) {</span>
-<span class="source-line-no">088</span><span id="line-88">      var resource = root + path.substring(1);</span>
-<span class="source-line-no">089</span><span id="line-89">      try (var in = loader.getResourceAsStream(resource)) {</span>
-<span class="source-line-no">090</span><span id="line-90">         if (nn(in))</span>
-<span class="source-line-no">091</span><span id="line-91">            return ChecksumUtils.hash8(in.readAllBytes());</span>
-<span class="source-line-no">092</span><span id="line-92">      } catch (IOException e) {</span>
-<span class="source-line-no">093</span><span id="line-93">         LOG.log(Level.WARNING, e, () -&gt; "assetUrl: cannot read bundled resource '" + resource + "'.");</span>
-<span class="source-line-no">094</span><span id="line-94">         return "";</span>
-<span class="source-line-no">095</span><span id="line-95">      }</span>
-<span class="source-line-no">096</span><span id="line-96">      if (devMode)</span>
-<span class="source-line-no">097</span><span id="line-97">         LOG.log(Level.WARNING, () -&gt; "assetUrl: no bundled resource '" + resource + "' for '" + path + "'; serving it unversioned.");</span>
-<span class="source-line-no">098</span><span id="line-98">      return "";</span>
-<span class="source-line-no">099</span><span id="line-99">   }</span>
-<span class="source-line-no">100</span><span id="line-100">}</span>
+<span class="source-line-no">053</span><span id="line-53">   private final ClassLoader loader;</span>
+<span class="source-line-no">054</span><span id="line-54">   private final String root;</span>
+<span class="source-line-no">055</span><span id="line-55">   private final boolean devMode;</span>
+<span class="source-line-no">056</span><span id="line-56">   private final Map&lt;String,String&gt; tokens = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="source-line-no">057</span><span id="line-57"></span>
+<span class="source-line-no">058</span><span id="line-58">   AssetUrlMethodModel(ClassLoader loader, String resourceRoot, boolean devMode) {</span>
+<span class="source-line-no">059</span><span id="line-59">      this.loader = loader;</span>
+<span class="source-line-no">060</span><span id="line-60">      var r = resourceRoot.startsWith("/") ? resourceRoot.substring(1) : resourceRoot;</span>
+<span class="source-line-no">061</span><span id="line-61">      this.root = r.isEmpty() || r.endsWith("/") ? r : r + "/";</span>
+<span class="source-line-no">062</span><span id="line-62">      this.devMode = devMode;</span>
+<span class="source-line-no">063</span><span id="line-63">   }</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">   @Override</span>
+<span class="source-line-no">066</span><span id="line-66">   public Object exec(@SuppressWarnings("rawtypes") List args) throws TemplateModelException {</span>
+<span class="source-line-no">067</span><span id="line-67">      if (args.size() != 1)</span>
+<span class="source-line-no">068</span><span id="line-68">         throw FtlAttrLists.reject(f("%s(path) takes exactly one argument; got '%s'.", NAME, args.size()));</span>
+<span class="source-line-no">069</span><span id="line-69">      return versioned(String.valueOf(args.get(0)));</span>
+<span class="source-line-no">070</span><span id="line-70">   }</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">   /**</span>
+<span class="source-line-no">073</span><span id="line-73">    * Returns {@code path} with {@code ?v=&lt;crc32&gt;} appended, or unchanged when it cannot be versioned.</span>
+<span class="source-line-no">074</span><span id="line-74">    *</span>
+<span class="source-line-no">075</span><span id="line-75">    * @param path A context-root-absolute path such as {@code /js/app.js}.</span>
+<span class="source-line-no">076</span><span id="line-76">    * @return The versioned URL.</span>
+<span class="source-line-no">077</span><span id="line-77">    */</span>
+<span class="source-line-no">078</span><span id="line-78">   String versioned(String path) {</span>
+<span class="source-line-no">079</span><span id="line-79">      if (path.contains("?") || ! path.startsWith("/"))</span>
+<span class="source-line-no">080</span><span id="line-80">         return path;</span>
+<span class="source-line-no">081</span><span id="line-81">      var token = tokens.computeIfAbsent(path, this::token);</span>
+<span class="source-line-no">082</span><span id="line-82">      return token.isEmpty() ? path : path + "?v=" + token;</span>
+<span class="source-line-no">083</span><span id="line-83">   }</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">   private String token(String path) {</span>
+<span class="source-line-no">086</span><span id="line-86">      var resource = root + path.substring(1);</span>
+<span class="source-line-no">087</span><span id="line-87">      try (var in = loader.getResourceAsStream(resource)) {</span>
+<span class="source-line-no">088</span><span id="line-88">         if (nn(in))</span>
+<span class="source-line-no">089</span><span id="line-89">            return ChecksumUtils.hash8(in.readAllBytes());</span>
+<span class="source-line-no">090</span><span id="line-90">      } catch (IOException e) {</span>
+<span class="source-line-no">091</span><span id="line-91">         LOG.log(Level.WARNING, e, () -&gt; "assetUrl: cannot read bundled resource '" + resource + "'.");</span>
+<span class="source-line-no">092</span><span id="line-92">         return "";</span>
+<span class="source-line-no">093</span><span id="line-93">      }</span>
+<span class="source-line-no">094</span><span id="line-94">      if (devMode)</span>
+<span class="source-line-no">095</span><span id="line-95">         LOG.log(Level.WARNING, () -&gt; "assetUrl: no bundled resource '" + resource + "' for '" + path + "'; serving it unversioned.");</span>
+<span class="source-line-no">096</span><span id="line-96">      return "";</span>
+<span class="source-line-no">097</span><span id="line-97">   }</span>
+<span class="source-line-no">098</span><span id="line-98">}</span>
 
 
 

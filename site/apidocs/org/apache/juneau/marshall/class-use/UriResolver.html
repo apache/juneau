@@ -80,40 +80,44 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">INI format serializer and parser for Apache Juneau.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.jcs">org.apache.juneau.marshall.jcs</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.ion">org.apache.juneau.marshall.ion</a></div>
 <div class="col-last even-row-color">
+<div class="block">Amazon Ion marshalling support (text and binary).</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.jcs">org.apache.juneau.marshall.jcs</a></div>
+<div class="col-last odd-row-color">
 <div class="block">JCS (JSON Canonicalization Scheme) Marshalling Support.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.json">org.apache.juneau.marshall.json</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.json">org.apache.juneau.marshall.json</a></div>
+<div class="col-last even-row-color">
 <div class="block">JSON Marshalling Support.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.markdown">org.apache.juneau.marshall.markdown</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.markdown">org.apache.juneau.marshall.markdown</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Markdown serializer and parser support for Apache Juneau.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.serializer">org.apache.juneau.marshall.serializer</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.serializer">org.apache.juneau.marshall.serializer</a></div>
+<div class="col-last even-row-color">
 <div class="block">Serializer API</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.toml">org.apache.juneau.marshall.toml</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.toml">org.apache.juneau.marshall.toml</a></div>
+<div class="col-last odd-row-color">
 <div class="block">TOML v1.0.0 serializer and parser for Apache Juneau.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.uon">org.apache.juneau.marshall.uon</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.uon">org.apache.juneau.marshall.uon</a></div>
+<div class="col-last even-row-color">
 <div class="block">UON Marshalling Support</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.xml">org.apache.juneau.marshall.xml</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.xml">org.apache.juneau.marshall.xml</a></div>
+<div class="col-last odd-row-color">
 <div class="block">XML Marshalling Support</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.yaml">org.apache.juneau.marshall.yaml</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.yaml">org.apache.juneau.marshall.yaml</a></div>
+<div class="col-last even-row-color">
 <div class="block">YAML Marshalling Support</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
+<div class="col-last odd-row-color">
 <div class="block">REST Server API</div>
 </div>
 </div>
@@ -256,6 +260,26 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;trimStrings,
  char&nbsp;kvSeparator,
  boolean&nbsp;spacedSeparator,
+ <a href="../UriResolver.html" title="class in org.apache.juneau.marshall">UriResolver</a>&nbsp;uriResolver)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Constructor.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.ion">
+<h2>Uses of <a href="../UriResolver.html" title="class in org.apache.juneau.marshall">UriResolver</a> in <a href="../ion/package-summary.html">org.apache.juneau.marshall.ion</a></h2>
+<div class="caption"><span>Constructors in <a href="../ion/package-summary.html">org.apache.juneau.marshall.ion</a> with parameters of type <a href="../UriResolver.html" title="class in org.apache.juneau.marshall">UriResolver</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../ion/IonWriter.html#%3Cinit%3E(java.io.Writer,boolean,int,boolean,org.apache.juneau.marshall.UriResolver)" class="member-name-link">IonWriter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link">Writer</a>&nbsp;out,
+ boolean&nbsp;useWhitespace,
+ int&nbsp;maxIndent,
+ boolean&nbsp;trimStrings,
  <a href="../UriResolver.html" title="class in org.apache.juneau.marshall">UriResolver</a>&nbsp;uriResolver)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Constructor.</div>

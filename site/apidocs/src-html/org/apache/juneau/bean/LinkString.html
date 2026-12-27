@@ -74,7 +74,7 @@
 <span class="source-line-no">061</span><span id="line-61"></span>
 <span class="source-line-no">062</span><span id="line-62">   @Override /* Overridden from Comparable */</span>
 <span class="source-line-no">063</span><span id="line-63">   public int compareTo(LinkString o) {</span>
-<span class="source-line-no">064</span><span id="line-64">      return name.compareTo(o.name);</span>
+<span class="source-line-no">064</span><span id="line-64">      return cmp(name, o.name);</span>
 <span class="source-line-no">065</span><span id="line-65">   }</span>
 <span class="source-line-no">066</span><span id="line-66"></span>
 <span class="source-line-no">067</span><span id="line-67">   @Override /* Overridden from Object */</span>

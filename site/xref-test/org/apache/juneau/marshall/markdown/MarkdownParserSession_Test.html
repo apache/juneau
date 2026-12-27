@@ -833,7 +833,45 @@
 <a class="jxr_linenumber" name="L825" href="#L825">825</a> 			}
 <a class="jxr_linenumber" name="L826" href="#L826">826</a> 		});
 <a class="jxr_linenumber" name="L827" href="#L827">827</a> 	}
-<a class="jxr_linenumber" name="L828" href="#L828">828</a> }
+<a class="jxr_linenumber" name="L828" href="#L828">828</a> 
+<a class="jxr_linenumber" name="L829" href="#L829">829</a> 	<em class="jxr_comment">//====================================================================================================</em>
+<a class="jxr_linenumber" name="L830" href="#L830">830</a> 	<em class="jxr_comment">// j - Generated JSON5 text quotes header, key and _type values</em>
+<a class="jxr_linenumber" name="L831" href="#L831">831</a> 	<em class="jxr_comment">//====================================================================================================</em>
+<a class="jxr_linenumber" name="L832" href="#L832">832</a> 
+<a class="jxr_linenumber" name="L833" href="#L833">833</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> MapHolderSwap <strong class="jxr_keyword">extends</strong> ObjectSwap&lt;MapHolder,Map&lt;String,Object&gt;&gt; {
+<a class="jxr_linenumber" name="L834" href="#L834">834</a> 		@Override
+<a class="jxr_linenumber" name="L835" href="#L835">835</a> 		<strong class="jxr_keyword">public</strong> Map&lt;String,Object&gt; swap(MarshallingSession session, MapHolder o) { <strong class="jxr_keyword">return</strong> o == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : o.m; }
+<a class="jxr_linenumber" name="L836" href="#L836">836</a> 		@Override
+<a class="jxr_linenumber" name="L837" href="#L837">837</a> 		<strong class="jxr_keyword">public</strong> MapHolder unswap(MarshallingSession session, Map&lt;String,Object&gt; in, ClassMeta&lt;?&gt; hint, String attrName) {
+<a class="jxr_linenumber" name="L838" href="#L838">838</a> 			<strong class="jxr_keyword">var</strong> h = <strong class="jxr_keyword">new</strong> MapHolder();
+<a class="jxr_linenumber" name="L839" href="#L839">839</a> 			h.m = in;
+<a class="jxr_linenumber" name="L840" href="#L840">840</a> 			<strong class="jxr_keyword">return</strong> h;
+<a class="jxr_linenumber" name="L841" href="#L841">841</a> 		}
+<a class="jxr_linenumber" name="L842" href="#L842">842</a> 	}
+<a class="jxr_linenumber" name="L843" href="#L843">843</a> 
+<a class="jxr_linenumber" name="L844" href="#L844">844</a> 	@Swap(MapHolderSwap.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L845" href="#L845">845</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> MapHolder {
+<a class="jxr_linenumber" name="L846" href="#L846">846</a> 		<strong class="jxr_keyword">public</strong> Map&lt;String,Object&gt; m;
+<a class="jxr_linenumber" name="L847" href="#L847">847</a> 	}
+<a class="jxr_linenumber" name="L848" href="#L848">848</a> 
+<a class="jxr_linenumber" name="L849" href="#L849">849</a> 	@Test <strong class="jxr_keyword">void</strong> j01_keyValueTable_keysWithStructuralCharacters_keptAsKeys() {
+<a class="jxr_linenumber" name="L850" href="#L850">850</a> 		<strong class="jxr_keyword">var</strong> p = MarkdownParser.create().swaps(MapHolderSwap.<strong class="jxr_keyword">class</strong>).build();
+<a class="jxr_linenumber" name="L851" href="#L851">851</a> 		<strong class="jxr_keyword">var</strong> md = <span class="jxr_string">"| Property | Value |\n|---|---|\n| a,b | 1 |\n| it's | 2 |\n| c:d} | 3 |"</span>;
+<a class="jxr_linenumber" name="L852" href="#L852">852</a> 		<strong class="jxr_keyword">var</strong> r = p.read(md, MapHolder.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L853" href="#L853">853</a> 		assertEquals(3, r.m.size());
+<a class="jxr_linenumber" name="L854" href="#L854">854</a> 		assertEquals(1, ((Number)r.m.get(<span class="jxr_string">"a,b"</span>)).intValue());
+<a class="jxr_linenumber" name="L855" href="#L855">855</a> 		assertEquals(2, ((Number)r.m.get(<span class="jxr_string">"it's"</span>)).intValue());
+<a class="jxr_linenumber" name="L856" href="#L856">856</a> 		assertEquals(3, ((Number)r.m.get(<span class="jxr_string">"c:d}"</span>)).intValue());
+<a class="jxr_linenumber" name="L857" href="#L857">857</a> 	}
+<a class="jxr_linenumber" name="L858" href="#L858">858</a> 
+<a class="jxr_linenumber" name="L859" href="#L859">859</a> 	@Test <strong class="jxr_keyword">void</strong> j02_tableRow_headersWithStructuralCharacters_keptAsKeys() {
+<a class="jxr_linenumber" name="L860" href="#L860">860</a> 		<strong class="jxr_keyword">var</strong> p = MarkdownParser.create().swaps(MapHolderSwap.<strong class="jxr_keyword">class</strong>).build();
+<a class="jxr_linenumber" name="L861" href="#L861">861</a> 		<strong class="jxr_keyword">var</strong> md = <span class="jxr_string">"| a,b | it's |\n|---|---|\n| 1 | 2 |"</span>;
+<a class="jxr_linenumber" name="L862" href="#L862">862</a> 		<strong class="jxr_keyword">var</strong> r = (List&lt;MapHolder&gt;)p.read(md, List.<strong class="jxr_keyword">class</strong>, MapHolder.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L863" href="#L863">863</a> 		assertEquals(1, r.get(0).m.get(<span class="jxr_string">"a,b"</span>));
+<a class="jxr_linenumber" name="L864" href="#L864">864</a> 		assertEquals(2, r.get(0).m.get(<span class="jxr_string">"it's"</span>));
+<a class="jxr_linenumber" name="L865" href="#L865">865</a> 	}
+<a class="jxr_linenumber" name="L866" href="#L866">866</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

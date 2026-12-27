@@ -190,330 +190,328 @@
 <a class="jxr_linenumber" name="L182" href="#L182">182</a> <em class="jxr_javadoccomment"> * 	&lt;li class='jc'&gt;{@link LoopbackBoundaryFilter}</em>
 <a class="jxr_linenumber" name="L183" href="#L183">183</a> <em class="jxr_javadoccomment"> * 	&lt;li class='jc'&gt;{@link SynchronizerToken}</em>
 <a class="jxr_linenumber" name="L184" href="#L184">184</a> <em class="jxr_javadoccomment"> * &lt;/ul&gt;</em>
-<a class="jxr_linenumber" name="L185" href="#L185">185</a> <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L186" href="#L186">186</a> <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L187" href="#L187">187</a> <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L188" href="#L188">188</a> @SuppressWarnings({
-<a class="jxr_linenumber" name="L189" href="#L189">189</a> 	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Duplicate string literals are HTTP header names (e.g. Origin); a constant per header would obscure the wire contract.</em>
-<a class="jxr_linenumber" name="L190" href="#L190">190</a> })
-<a class="jxr_linenumber" name="L191" href="#L191">191</a> <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> LoopbackBoundary <strong class="jxr_keyword">implements</strong> <a name="RequestBoundary" href="../../../../../../org/apache/juneau/rest/server/filter/RequestBoundary.html#RequestBoundary">RequestBoundary</a> {
-<a class="jxr_linenumber" name="L192" href="#L192">192</a> 
-<a class="jxr_linenumber" name="L193" href="#L193">193</a> 	<em class="jxr_javadoccomment">/** Default name of the request header carrying the CSRF token. */</em>
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String DEFAULT_CSRF_HEADER = <span class="jxr_string">"X-Csrf-Token"</span>;
-<a class="jxr_linenumber" name="L195" href="#L195">195</a> 
-<a class="jxr_linenumber" name="L196" href="#L196">196</a> 	<em class="jxr_javadoccomment">/** The only content type accepted on a state-changing request. */</em>
-<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String JSON_CONTENT_TYPE = <span class="jxr_string">"application/json"</span>;
-<a class="jxr_linenumber" name="L198" href="#L198">198</a> 
-<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String authority;
-<a class="jxr_linenumber" name="L200" href="#L200">200</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String origin;
-<a class="jxr_linenumber" name="L201" href="#L201">201</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String csrfHeader;
-<a class="jxr_linenumber" name="L202" href="#L202">202</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="SynchronizerToken" href="../../../../../../org/apache/juneau/rest/server/filter/SynchronizerToken.html#SynchronizerToken">SynchronizerToken</a> token;
-<a class="jxr_linenumber" name="L203" href="#L203">203</a> 
-<a class="jxr_linenumber" name="L204" href="#L204">204</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> <em class="jxr_javadoccomment">	 * Constructor.</em>
-<a class="jxr_linenumber" name="L206" href="#L206">206</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L207" href="#L207">207</a> <em class="jxr_javadoccomment">	 * @param builder The builder.  Must have had an authority and a token set.</em>
-<a class="jxr_linenumber" name="L208" href="#L208">208</a> <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If the builder carries no authority or no token.</em>
-<a class="jxr_linenumber" name="L209" href="#L209">209</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 	<strong class="jxr_keyword">protected</strong> LoopbackBoundary(Builder builder) {
-<a class="jxr_linenumber" name="L211" href="#L211">211</a> 		<strong class="jxr_keyword">if</strong> (builder.authority == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L212" href="#L212">212</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"An authority is required; call Builder.authority(...)."</span>);
-<a class="jxr_linenumber" name="L213" href="#L213">213</a> 		<strong class="jxr_keyword">if</strong> (builder.token == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L214" href="#L214">214</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"A token is required; call Builder.token(...)."</span>);
-<a class="jxr_linenumber" name="L215" href="#L215">215</a> 		<strong class="jxr_keyword">this</strong>.authority = builder.authority;
-<a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">this</strong>.origin = <span class="jxr_string">"http://"</span> + builder.authority;
-<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		<strong class="jxr_keyword">this</strong>.csrfHeader = builder.csrfHeader;
-<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		<strong class="jxr_keyword">this</strong>.token = builder.token;
-<a class="jxr_linenumber" name="L219" href="#L219">219</a> 	}
-<a class="jxr_linenumber" name="L220" href="#L220">220</a> 
-<a class="jxr_linenumber" name="L221" href="#L221">221</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L222" href="#L222">222</a> <em class="jxr_javadoccomment">	 * Creates a new builder.</em>
-<a class="jxr_linenumber" name="L223" href="#L223">223</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L224" href="#L224">224</a> <em class="jxr_javadoccomment">	 * @return A new builder.</em>
-<a class="jxr_linenumber" name="L225" href="#L225">225</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L226" href="#L226">226</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Builder create() {
-<a class="jxr_linenumber" name="L227" href="#L227">227</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Builder();
-<a class="jxr_linenumber" name="L228" href="#L228">228</a> 	}
-<a class="jxr_linenumber" name="L229" href="#L229">229</a> 
-<a class="jxr_linenumber" name="L230" href="#L230">230</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L231" href="#L231">231</a> <em class="jxr_javadoccomment">	 * Applies the boundary to a request.</em>
-<a class="jxr_linenumber" name="L232" href="#L232">232</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L233" href="#L233">233</a> <em class="jxr_javadoccomment">	 * @param req The request to check.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</em>
-<a class="jxr_linenumber" name="L234" href="#L234">234</a> <em class="jxr_javadoccomment">	 * @return {@link BoundaryResult#ALLOWED} when every applicable check passed, else the first rejection encountered.</em>
-<a class="jxr_linenumber" name="L235" href="#L235">235</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L236" href="#L236">236</a> 	@Override <em class="jxr_comment">/* RequestBoundary */</em>
-<a class="jxr_linenumber" name="L237" href="#L237">237</a> 	<strong class="jxr_keyword">public</strong> <a name="BoundaryResult" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryResult.html#BoundaryResult">BoundaryResult</a> check(HttpServletRequest req) {
-<a class="jxr_linenumber" name="L238" href="#L238">238</a> 		reqnn(<span class="jxr_string">"req"</span>, req);
-<a class="jxr_linenumber" name="L239" href="#L239">239</a> 
-<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		<em class="jxr_comment">// Host applies to every request; it is the DNS-rebinding check and a read is just as exfiltratable as a write.</em>
-<a class="jxr_linenumber" name="L241" href="#L241">241</a> 		<em class="jxr_comment">// A real Host is compared as written.  Only an HTTP/2 request with none (its :authority is the container's server</em>
-<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		<em class="jxr_comment">// name and port) takes the parsed comparison.</em>
-<a class="jxr_linenumber" name="L243" href="#L243">243</a> 		<strong class="jxr_keyword">var</strong> host = req.getHeader(<span class="jxr_string">"Host"</span>);
-<a class="jxr_linenumber" name="L244" href="#L244">244</a> 		<strong class="jxr_keyword">var</strong> hostMatches = host != <strong class="jxr_keyword">null</strong> ? ! neqic(host, authority)
-<a class="jxr_linenumber" name="L245" href="#L245">245</a> 			: BoundaryChecks.isSynthesisedHost(req) &amp;&amp; matchesAuthority(BoundaryChecks.hostValues(req).get(0), <span class="jxr_string">"http"</span>);
-<a class="jxr_linenumber" name="L246" href="#L246">246</a> 		<strong class="jxr_keyword">if</strong> (! hostMatches)
-<a class="jxr_linenumber" name="L247" href="#L247">247</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.HOST_MISMATCH, 421,
-<a class="jxr_linenumber" name="L248" href="#L248">248</a> 				<span class="jxr_string">"Request 'Host' does not match this server's expected authority '%s'."</span>, authority);
-<a class="jxr_linenumber" name="L249" href="#L249">249</a> 
-<a class="jxr_linenumber" name="L250" href="#L250">250</a> 		<em class="jxr_comment">// Judged on the method the request claims, so an override cannot carry a write past the checks below.</em>
-<a class="jxr_linenumber" name="L251" href="#L251">251</a> 		<strong class="jxr_keyword">var</strong> method = MethodSafety.effectiveMethod(req.getMethod(), req.getQueryString(), req::getHeader);
-<a class="jxr_linenumber" name="L252" href="#L252">252</a> 		<strong class="jxr_keyword">if</strong> (! isStateChanging(method))
-<a class="jxr_linenumber" name="L253" href="#L253">253</a> 			<strong class="jxr_keyword">return</strong> BoundaryResult.ALLOWED;
-<a class="jxr_linenumber" name="L254" href="#L254">254</a> 
-<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		<strong class="jxr_keyword">var</strong> origin2 = req.getHeader(<span class="jxr_string">"Origin"</span>);
-<a class="jxr_linenumber" name="L256" href="#L256">256</a> 		<strong class="jxr_keyword">if</strong> (ib(origin2))
-<a class="jxr_linenumber" name="L257" href="#L257">257</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.ORIGIN_MISSING, 403,
-<a class="jxr_linenumber" name="L258" href="#L258">258</a> 				<span class="jxr_string">"A state-changing request must carry an 'Origin' header of '%s'."</span>, origin);
-<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		<strong class="jxr_keyword">if</strong> (! origin2.equals(origin))
-<a class="jxr_linenumber" name="L260" href="#L260">260</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.ORIGIN_MISMATCH, 403,
-<a class="jxr_linenumber" name="L261" href="#L261">261</a> 				<span class="jxr_string">"Request 'Origin' is not this server's origin '%s'."</span>, origin);
-<a class="jxr_linenumber" name="L262" href="#L262">262</a> 
-<a class="jxr_linenumber" name="L263" href="#L263">263</a> 		<em class="jxr_comment">// The presented value is deliberately not echoed back: it is caller-controlled, and a rejection message is</em>
-<a class="jxr_linenumber" name="L264" href="#L264">264</a> 		<em class="jxr_comment">// rendered into a response body and a log line, neither of which should carry attacker-chosen text.</em>
-<a class="jxr_linenumber" name="L265" href="#L265">265</a> 		<strong class="jxr_keyword">var</strong> fetchSite = req.getHeader(<span class="jxr_string">"Sec-Fetch-Site"</span>);
-<a class="jxr_linenumber" name="L266" href="#L266">266</a> 		<strong class="jxr_keyword">if</strong> (fetchSite != <strong class="jxr_keyword">null</strong> &amp;&amp; neq(fetchSite, <span class="jxr_string">"same-origin"</span>))
-<a class="jxr_linenumber" name="L267" href="#L267">267</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.FETCH_SITE_NOT_SAME_ORIGIN, 403,
-<a class="jxr_linenumber" name="L268" href="#L268">268</a> 				<span class="jxr_string">"Request 'Sec-Fetch-Site' must be absent or 'same-origin' on a state-changing request."</span>);
-<a class="jxr_linenumber" name="L269" href="#L269">269</a> 
-<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		<strong class="jxr_keyword">if</strong> (! BoundaryChecks.isJson(req.getContentType()))
-<a class="jxr_linenumber" name="L271" href="#L271">271</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.CONTENT_TYPE_NOT_JSON, 415,
-<a class="jxr_linenumber" name="L272" href="#L272">272</a> 				<span class="jxr_string">"A state-changing request must use content type '%s'."</span>, JSON_CONTENT_TYPE);
-<a class="jxr_linenumber" name="L273" href="#L273">273</a> 
-<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		<strong class="jxr_keyword">var</strong> presented = req.getHeader(csrfHeader);
-<a class="jxr_linenumber" name="L275" href="#L275">275</a> 		<strong class="jxr_keyword">if</strong> (ib(presented))
-<a class="jxr_linenumber" name="L276" href="#L276">276</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.CSRF_TOKEN_MISSING, 403,
-<a class="jxr_linenumber" name="L277" href="#L277">277</a> 				<span class="jxr_string">"A state-changing request must carry this server's CSRF token in the '%s' header."</span>, csrfHeader);
-<a class="jxr_linenumber" name="L278" href="#L278">278</a> 		<strong class="jxr_keyword">if</strong> (! token.matches(presented))
-<a class="jxr_linenumber" name="L279" href="#L279">279</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.CSRF_TOKEN_MISMATCH, 403,
-<a class="jxr_linenumber" name="L280" href="#L280">280</a> 				<span class="jxr_string">"The CSRF token in the '%s' header is not this server's token."</span>, csrfHeader);
-<a class="jxr_linenumber" name="L281" href="#L281">281</a> 
-<a class="jxr_linenumber" name="L282" href="#L282">282</a> 		<strong class="jxr_keyword">return</strong> BoundaryResult.ALLOWED;
-<a class="jxr_linenumber" name="L283" href="#L283">283</a> 	}
-<a class="jxr_linenumber" name="L284" href="#L284">284</a> 
-<a class="jxr_linenumber" name="L285" href="#L285">285</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L286" href="#L286">286</a> <em class="jxr_javadoccomment">	 * Whether a WebSocket handshake's {@code Host} values match this boundary's authority.</em>
-<a class="jxr_linenumber" name="L287" href="#L287">287</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L288" href="#L288">288</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L289" href="#L289">289</a> <em class="jxr_javadoccomment">	 * A real {@code Host} header is compared as written, ignoring case, first value only: the same rule as</em>
-<a class="jxr_linenumber" name="L290" href="#L290">290</a> <em class="jxr_javadoccomment">	 * {@link #check(HttpServletRequest)}.  A value synthesised from an HTTP/2 (RFC 8441) handshake's request URI is</em>
-<a class="jxr_linenumber" name="L291" href="#L291">291</a> <em class="jxr_javadoccomment">	 * compared by parsed host and port instead, filling a missing port from the handshake's scheme and the</em>
-<a class="jxr_linenumber" name="L292" href="#L292">292</a> <em class="jxr_javadoccomment">	 * authority's from {@code http}, which is this boundary's own scheme.  An authority that does not parse never</em>
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> <em class="jxr_javadoccomment">	 * matches.</em>
-<a class="jxr_linenumber" name="L294" href="#L294">294</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L295" href="#L295">295</a> <em class="jxr_javadoccomment">	 * @param hosts The handshake's {@code Host} values.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</em>
-<a class="jxr_linenumber" name="L296" href="#L296">296</a> <em class="jxr_javadoccomment">	 * @param scheme The scheme of the handshake's request URI.  Can be &lt;jk&gt;null&lt;/jk&gt;, which matches only a value that</em>
-<a class="jxr_linenumber" name="L297" href="#L297">297</a> <em class="jxr_javadoccomment">	 * 	carries its own port.</em>
-<a class="jxr_linenumber" name="L298" href="#L298">298</a> <em class="jxr_javadoccomment">	 * @return &lt;jk&gt;true&lt;/jk&gt; if the handshake is addressed to this boundary's authority.</em>
-<a class="jxr_linenumber" name="L299" href="#L299">299</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">boolean</strong> acceptsHandshakeHost(<a name="HandshakeHosts" href="../../../../../../org/apache/juneau/rest/server/filter/HandshakeHosts.html#HandshakeHosts">HandshakeHosts</a> hosts, String scheme) {
-<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		reqnn(<span class="jxr_string">"hosts"</span>, hosts);
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		<strong class="jxr_keyword">if</strong> (hosts.values().isEmpty())
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> 			<strong class="jxr_keyword">return</strong> false;
-<a class="jxr_linenumber" name="L304" href="#L304">304</a> 		<strong class="jxr_keyword">var</strong> value = hosts.values().get(0);
-<a class="jxr_linenumber" name="L305" href="#L305">305</a> 		<strong class="jxr_keyword">return</strong> hosts.synthesised() ? matchesAuthority(value, BoundaryChecks.handshakeScheme(scheme)) : authority.equalsIgnoreCase(value);
-<a class="jxr_linenumber" name="L306" href="#L306">306</a> 	}
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> 
-<a class="jxr_linenumber" name="L308" href="#L308">308</a> 	<em class="jxr_javadoccomment">/** Whether a synthesised {@code host[:port]} names the configured authority, after filling default ports. */</em>
-<a class="jxr_linenumber" name="L309" href="#L309">309</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">boolean</strong> matchesAuthority(String value, String scheme) {
-<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		<strong class="jxr_keyword">var</strong> actual = BoundaryChecks.parseHost(value);
-<a class="jxr_linenumber" name="L311" href="#L311">311</a> 		<strong class="jxr_keyword">var</strong> expected = BoundaryChecks.parseHost(authority);
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		<strong class="jxr_keyword">if</strong> (actual == <strong class="jxr_keyword">null</strong> || expected == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 			<strong class="jxr_keyword">return</strong> false;
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<em class="jxr_comment">// This boundary is plain HTTP: its own origin is "http://" + authority.</em>
-<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		<strong class="jxr_keyword">var</strong> actualPort = actual.port() &gt;= 0 ? actual.port() : BoundaryChecks.defaultPort(scheme);
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		<strong class="jxr_keyword">var</strong> expectedPort = expected.port() &gt;= 0 ? expected.port() : BoundaryChecks.defaultPort(<span class="jxr_string">"http"</span>);
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		<strong class="jxr_keyword">return</strong> actualPort &gt; 0 &amp;&amp; actual.host().equals(expected.host()) &amp;&amp; actualPort == expectedPort;
-<a class="jxr_linenumber" name="L318" href="#L318">318</a> 	}
-<a class="jxr_linenumber" name="L319" href="#L319">319</a> 
-<a class="jxr_linenumber" name="L320" href="#L320">320</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> <em class="jxr_javadoccomment">	 * Whether a request method is treated as state-changing, and therefore subject to the write checks.</em>
-<a class="jxr_linenumber" name="L322" href="#L322">322</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L323" href="#L323">323</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L324" href="#L324">324</a> <em class="jxr_javadoccomment">	 * {@code GET}, {@code HEAD}, {@code OPTIONS} and {@code TRACE} are read-only.  Everything else, including an</em>
-<a class="jxr_linenumber" name="L325" href="#L325">325</a> <em class="jxr_javadoccomment">	 * unrecognized method, is state-changing.</em>
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L327" href="#L327">327</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L328" href="#L328">328</a> <em class="jxr_javadoccomment">	 * Delegates to {@link MethodSafety#isSafe(String)} rather than carrying its own copy of the safe-method set.</em>
-<a class="jxr_linenumber" name="L329" href="#L329">329</a> <em class="jxr_javadoccomment">	 * The startup check that refuses a {@link Mutating @Mutating} operation bound to</em>
-<a class="jxr_linenumber" name="L330" href="#L330">330</a> <em class="jxr_javadoccomment">	 * a safe method reads the same definition, and a boundary that disagreed with that check about which methods</em>
-<a class="jxr_linenumber" name="L331" href="#L331">331</a> <em class="jxr_javadoccomment">	 * are writes would silently defeat both.</em>
-<a class="jxr_linenumber" name="L332" href="#L332">332</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L333" href="#L333">333</a> <em class="jxr_javadoccomment">	 * @param method The request method.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is treated as state-changing.</em>
-<a class="jxr_linenumber" name="L334" href="#L334">334</a> <em class="jxr_javadoccomment">	 * @return &lt;jk&gt;true&lt;/jk&gt; if the method is subject to the write checks.</em>
-<a class="jxr_linenumber" name="L335" href="#L335">335</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L336" href="#L336">336</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> isStateChanging(String method) {
-<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		<strong class="jxr_keyword">return</strong> ! MethodSafety.isSafe(method);
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 	}
-<a class="jxr_linenumber" name="L339" href="#L339">339</a> 
-<a class="jxr_linenumber" name="L340" href="#L340">340</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L341" href="#L341">341</a> <em class="jxr_javadoccomment">	 * The expected {@code Host} value.</em>
-<a class="jxr_linenumber" name="L342" href="#L342">342</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L343" href="#L343">343</a> <em class="jxr_javadoccomment">	 * @return The configured authority, e.g. {@code "127.0.0.1:8790"}.</em>
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L345" href="#L345">345</a> 	<strong class="jxr_keyword">public</strong> String authority() { <strong class="jxr_keyword">return</strong> authority; }
-<a class="jxr_linenumber" name="L346" href="#L346">346</a> 
-<a class="jxr_linenumber" name="L347" href="#L347">347</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L348" href="#L348">348</a> <em class="jxr_javadoccomment">	 * The single accepted request origin, derived from the authority.</em>
-<a class="jxr_linenumber" name="L349" href="#L349">349</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L350" href="#L350">350</a> <em class="jxr_javadoccomment">	 * @return The canonical origin, e.g. {@code "<a href="http://127.0.0.1:8790" target="alexandria_uri">http://127.0.0.1:8790</a>"}.</em>
-<a class="jxr_linenumber" name="L351" href="#L351">351</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L352" href="#L352">352</a> 	<strong class="jxr_keyword">public</strong> String origin() { <strong class="jxr_keyword">return</strong> origin; }
-<a class="jxr_linenumber" name="L353" href="#L353">353</a> 
-<a class="jxr_linenumber" name="L354" href="#L354">354</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> <em class="jxr_javadoccomment">	 * The name of the header a state-changing request must carry the CSRF token in.</em>
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L357" href="#L357">357</a> <em class="jxr_javadoccomment">	 * @return The CSRF header name.</em>
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L359" href="#L359">359</a> 	@Override <em class="jxr_comment">/* RequestBoundary */</em>
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> 	<strong class="jxr_keyword">public</strong> String csrfHeader() { <strong class="jxr_keyword">return</strong> csrfHeader; }
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 
-<a class="jxr_linenumber" name="L362" href="#L362">362</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L363" href="#L363">363</a> <em class="jxr_javadoccomment">	 * The token a page must embed: this boundary's single per-process token, the same for every request.</em>
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> <em class="jxr_javadoccomment">	 * @param req The request being answered.  Not consulted.</em>
-<a class="jxr_linenumber" name="L366" href="#L366">366</a> <em class="jxr_javadoccomment">	 * @return {@link SynchronizerToken#value()} of {@link #token()}.</em>
-<a class="jxr_linenumber" name="L367" href="#L367">367</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> 	@Override <em class="jxr_comment">/* RequestBoundary */</em>
-<a class="jxr_linenumber" name="L369" href="#L369">369</a> 	<strong class="jxr_keyword">public</strong> String tokenFor(HttpServletRequest req) {
-<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">return</strong> token.value();
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> 	}
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 
-<a class="jxr_linenumber" name="L373" href="#L373">373</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L374" href="#L374">374</a> <em class="jxr_javadoccomment">	 * The headers an in-process client must add when calling this application's own loopback port.</em>
-<a class="jxr_linenumber" name="L375" href="#L375">375</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L377" href="#L377">377</a> <em class="jxr_javadoccomment">	 * An application that calls back into itself over HTTP &amp;mdash; a mock of an external service mounted on its</em>
-<a class="jxr_linenumber" name="L378" href="#L378">378</a> <em class="jxr_javadoccomment">	 * own port, a background task that drives its own API &amp;mdash; is a state-changing caller like any other, and</em>
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> <em class="jxr_javadoccomment">	 * the boundary offers it no exemption (see the class javadoc's non-browser-callers section).  Rather than</em>
-<a class="jxr_linenumber" name="L380" href="#L380">380</a> <em class="jxr_javadoccomment">	 * leaving each such caller to rediscover what the boundary wants, this returns it: the accepted</em>
-<a class="jxr_linenumber" name="L381" href="#L381">381</a> <em class="jxr_javadoccomment">	 * {@code Origin} and the CSRF token under its configured header name.</em>
-<a class="jxr_linenumber" name="L382" href="#L382">382</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L383" href="#L383">383</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L384" href="#L384">384</a> <em class="jxr_javadoccomment">	 * {@code Host} is deliberately absent.  An HTTP client derives it from the request URI, so a caller already</em>
-<a class="jxr_linenumber" name="L385" href="#L385">385</a> <em class="jxr_javadoccomment">	 * sending to this application's authority sends the right one; and {@code Host} is a restricted header that</em>
-<a class="jxr_linenumber" name="L386" href="#L386">386</a> <em class="jxr_javadoccomment">	 * {@link java.net.http.HttpClient} refuses to set anyway.  The caller's remaining obligation is to send</em>
-<a class="jxr_linenumber" name="L387" href="#L387">387</a> <em class="jxr_javadoccomment">	 * {@code Content-Type: application/json} on writes, which such a client is normally doing already.</em>
-<a class="jxr_linenumber" name="L388" href="#L388">388</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L389" href="#L389">389</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L390" href="#L390">390</a> <em class="jxr_javadoccomment">	 * This is not a back door.  It hands the token only to code already running inside this process, which could</em>
-<a class="jxr_linenumber" name="L391" href="#L391">391</a> <em class="jxr_javadoccomment">	 * equally read it off {@link #token()}; it exists so that "call your own port correctly" does not become the</em>
-<a class="jxr_linenumber" name="L392" href="#L392">392</a> <em class="jxr_javadoccomment">	 * argument for adding a path exemption.</em>
-<a class="jxr_linenumber" name="L393" href="#L393">393</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L394" href="#L394">394</a> <em class="jxr_javadoccomment">	 * @return An immutable map of header name to value.</em>
-<a class="jxr_linenumber" name="L395" href="#L395">395</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L396" href="#L396">396</a> 	<strong class="jxr_keyword">public</strong> Map&lt;String,String&gt; selfCallHeaders() {
-<a class="jxr_linenumber" name="L397" href="#L397">397</a> 		<strong class="jxr_keyword">return</strong> Map.of(<span class="jxr_string">"Origin"</span>, origin, csrfHeader, token.value());
-<a class="jxr_linenumber" name="L398" href="#L398">398</a> 	}
-<a class="jxr_linenumber" name="L399" href="#L399">399</a> 
-<a class="jxr_linenumber" name="L400" href="#L400">400</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L401" href="#L401">401</a> <em class="jxr_javadoccomment">	 * The token a page must embed and a state-changing request must present.</em>
-<a class="jxr_linenumber" name="L402" href="#L402">402</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L403" href="#L403">403</a> <em class="jxr_javadoccomment">	 * @return This boundary's token.</em>
-<a class="jxr_linenumber" name="L404" href="#L404">404</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L405" href="#L405">405</a> 	<strong class="jxr_keyword">public</strong> <a name="SynchronizerToken" href="../../../../../../org/apache/juneau/rest/server/filter/SynchronizerToken.html#SynchronizerToken">SynchronizerToken</a> token() { <strong class="jxr_keyword">return</strong> token; }
-<a class="jxr_linenumber" name="L406" href="#L406">406</a> 
-<a class="jxr_linenumber" name="L407" href="#L407">407</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <a name="BoundaryResult" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryResult.html#BoundaryResult">BoundaryResult</a> reject(<a name="BoundaryReason" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryReason.html#BoundaryReason">BoundaryReason</a> reason, <strong class="jxr_keyword">int</strong> status, String message, Object... args) {
-<a class="jxr_linenumber" name="L408" href="#L408">408</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> <a name="BoundaryResult" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryResult.html#BoundaryResult">BoundaryResult</a>(reason, status, f(message, args));
-<a class="jxr_linenumber" name="L409" href="#L409">409</a> 	}
-<a class="jxr_linenumber" name="L410" href="#L410">410</a> 
-<a class="jxr_linenumber" name="L411" href="#L411">411</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L412" href="#L412">412</a> <em class="jxr_javadoccomment">	 * Builder for {@link LoopbackBoundary}.</em>
-<a class="jxr_linenumber" name="L413" href="#L413">413</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L414" href="#L414">414</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Builder {
-<a class="jxr_linenumber" name="L415" href="#L415">415</a> 
-<a class="jxr_linenumber" name="L416" href="#L416">416</a> 		String authority;
-<a class="jxr_linenumber" name="L417" href="#L417">417</a> 		String csrfHeader = DEFAULT_CSRF_HEADER;
-<a class="jxr_linenumber" name="L418" href="#L418">418</a> 		SynchronizerToken token;
-<a class="jxr_linenumber" name="L419" href="#L419">419</a> 
-<a class="jxr_linenumber" name="L420" href="#L420">420</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L421" href="#L421">421</a> <em class="jxr_javadoccomment">		 * Constructor.</em>
-<a class="jxr_linenumber" name="L422" href="#L422">422</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L423" href="#L423">423</a> 		<strong class="jxr_keyword">protected</strong> Builder() {}
-<a class="jxr_linenumber" name="L424" href="#L424">424</a> 
-<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L426" href="#L426">426</a> <em class="jxr_javadoccomment">		 * The authority every request's {@code Host} must equal, and from which the accepted {@code Origin} is</em>
-<a class="jxr_linenumber" name="L427" href="#L427">427</a> <em class="jxr_javadoccomment">		 * derived.</em>
-<a class="jxr_linenumber" name="L428" href="#L428">428</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L429" href="#L429">429</a> <em class="jxr_javadoccomment">		 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L430" href="#L430">430</a> <em class="jxr_javadoccomment">		 * Required.  Must be the exact host-and-port spelling the application links to, e.g.</em>
-<a class="jxr_linenumber" name="L431" href="#L431">431</a> <em class="jxr_javadoccomment">		 * {@code "127.0.0.1:8790"} &amp;mdash; the boundary accepts one spelling, not a set (see the class javadoc's</em>
-<a class="jxr_linenumber" name="L432" href="#L432">432</a> <em class="jxr_javadoccomment">		 * canonical-origin section).</em>
-<a class="jxr_linenumber" name="L433" href="#L433">433</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L434" href="#L434">434</a> <em class="jxr_javadoccomment">		 * @param value The expected authority.  Must not be &lt;jk&gt;null&lt;/jk&gt;, blank, or carry a scheme or path.</em>
-<a class="jxr_linenumber" name="L435" href="#L435">435</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L436" href="#L436">436</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If {@code value} is &lt;jk&gt;null&lt;/jk&gt;, blank, or is not a bare</em>
-<a class="jxr_linenumber" name="L437" href="#L437">437</a> <em class="jxr_javadoccomment">		 * 	host-and-port.</em>
-<a class="jxr_linenumber" name="L438" href="#L438">438</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L439" href="#L439">439</a> 		<strong class="jxr_keyword">public</strong> Builder authority(String value) {
-<a class="jxr_linenumber" name="L440" href="#L440">440</a> 			reqnn(<span class="jxr_string">"value"</span>, value);
-<a class="jxr_linenumber" name="L441" href="#L441">441</a> 			<strong class="jxr_keyword">var</strong> v = value.trim();
-<a class="jxr_linenumber" name="L442" href="#L442">442</a> 			<strong class="jxr_keyword">if</strong> (v.isEmpty())
-<a class="jxr_linenumber" name="L443" href="#L443">443</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'value' must not be blank."</span>);
-<a class="jxr_linenumber" name="L444" href="#L444">444</a> 			<strong class="jxr_keyword">if</strong> (v.contains(<span class="jxr_string">"://"</span>) || v.indexOf('/') &gt;= 0)
-<a class="jxr_linenumber" name="L445" href="#L445">445</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'value' must be a bare host and port with no scheme or path: '%s'."</span>, value);
-<a class="jxr_linenumber" name="L446" href="#L446">446</a> 			authority = v;
-<a class="jxr_linenumber" name="L447" href="#L447">447</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		}
-<a class="jxr_linenumber" name="L449" href="#L449">449</a> 
-<a class="jxr_linenumber" name="L450" href="#L450">450</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L451" href="#L451">451</a> <em class="jxr_javadoccomment">		 * Convenience form of {@link #authority(String)} taking the host and port separately.</em>
-<a class="jxr_linenumber" name="L452" href="#L452">452</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L453" href="#L453">453</a> <em class="jxr_javadoccomment">		 * @param host The bind host, e.g. {@code "127.0.0.1"}.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
-<a class="jxr_linenumber" name="L454" href="#L454">454</a> <em class="jxr_javadoccomment">		 * @param port The bind port.  Must be positive.</em>
-<a class="jxr_linenumber" name="L455" href="#L455">455</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L456" href="#L456">456</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If {@code host} is &lt;jk&gt;null&lt;/jk&gt;/blank or {@code port} is not</em>
-<a class="jxr_linenumber" name="L457" href="#L457">457</a> <em class="jxr_javadoccomment">		 * 	positive.</em>
-<a class="jxr_linenumber" name="L458" href="#L458">458</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L459" href="#L459">459</a> 		<strong class="jxr_keyword">public</strong> Builder authority(String host, <strong class="jxr_keyword">int</strong> port) {
-<a class="jxr_linenumber" name="L460" href="#L460">460</a> 			reqnn(<span class="jxr_string">"host"</span>, host);
-<a class="jxr_linenumber" name="L461" href="#L461">461</a> 			<strong class="jxr_keyword">if</strong> (port &lt;= 0)
-<a class="jxr_linenumber" name="L462" href="#L462">462</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'port' must be positive: %s."</span>, port);
-<a class="jxr_linenumber" name="L463" href="#L463">463</a> 			<strong class="jxr_keyword">return</strong> authority(host.trim() + <span class="jxr_string">":"</span> + port);
-<a class="jxr_linenumber" name="L464" href="#L464">464</a> 		}
-<a class="jxr_linenumber" name="L465" href="#L465">465</a> 
-<a class="jxr_linenumber" name="L466" href="#L466">466</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L467" href="#L467">467</a> <em class="jxr_javadoccomment">		 * The header a state-changing request must carry the CSRF token in.</em>
-<a class="jxr_linenumber" name="L468" href="#L468">468</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L469" href="#L469">469</a> <em class="jxr_javadoccomment">		 * @param value The header name.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.  Defaults to</em>
-<a class="jxr_linenumber" name="L470" href="#L470">470</a> <em class="jxr_javadoccomment">		 * 	{@link LoopbackBoundary#DEFAULT_CSRF_HEADER}.</em>
-<a class="jxr_linenumber" name="L471" href="#L471">471</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L472" href="#L472">472</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If {@code value} is &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
-<a class="jxr_linenumber" name="L473" href="#L473">473</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L474" href="#L474">474</a> 		<strong class="jxr_keyword">public</strong> Builder csrfHeader(String value) {
-<a class="jxr_linenumber" name="L475" href="#L475">475</a> 			reqnn(<span class="jxr_string">"value"</span>, value);
-<a class="jxr_linenumber" name="L476" href="#L476">476</a> 			<strong class="jxr_keyword">if</strong> (value.isBlank())
-<a class="jxr_linenumber" name="L477" href="#L477">477</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'value' must not be blank."</span>);
-<a class="jxr_linenumber" name="L478" href="#L478">478</a> 			csrfHeader = value.trim();
-<a class="jxr_linenumber" name="L479" href="#L479">479</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L480" href="#L480">480</a> 		}
-<a class="jxr_linenumber" name="L481" href="#L481">481</a> 
-<a class="jxr_linenumber" name="L482" href="#L482">482</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L483" href="#L483">483</a> <em class="jxr_javadoccomment">		 * The token a state-changing request must present.</em>
-<a class="jxr_linenumber" name="L484" href="#L484">484</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L485" href="#L485">485</a> <em class="jxr_javadoccomment">		 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L486" href="#L486">486</a> <em class="jxr_javadoccomment">		 * Required.  Normally one {@link SynchronizerToken#generate() generated} token per process, also embedded</em>
-<a class="jxr_linenumber" name="L487" href="#L487">487</a> <em class="jxr_javadoccomment">		 * into every page the application serves.</em>
-<a class="jxr_linenumber" name="L488" href="#L488">488</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L489" href="#L489">489</a> <em class="jxr_javadoccomment">		 * @param value The token.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</em>
-<a class="jxr_linenumber" name="L490" href="#L490">490</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L491" href="#L491">491</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L492" href="#L492">492</a> 		<strong class="jxr_keyword">public</strong> Builder token(<a name="SynchronizerToken" href="../../../../../../org/apache/juneau/rest/server/filter/SynchronizerToken.html#SynchronizerToken">SynchronizerToken</a> value) {
-<a class="jxr_linenumber" name="L493" href="#L493">493</a> 			reqnn(<span class="jxr_string">"value"</span>, value);
-<a class="jxr_linenumber" name="L494" href="#L494">494</a> 			token = value;
-<a class="jxr_linenumber" name="L495" href="#L495">495</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L496" href="#L496">496</a> 		}
-<a class="jxr_linenumber" name="L497" href="#L497">497</a> 
-<a class="jxr_linenumber" name="L498" href="#L498">498</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L499" href="#L499">499</a> <em class="jxr_javadoccomment">		 * Builds the boundary.</em>
-<a class="jxr_linenumber" name="L500" href="#L500">500</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L501" href="#L501">501</a> <em class="jxr_javadoccomment">		 * @return A new {@link LoopbackBoundary}.</em>
-<a class="jxr_linenumber" name="L502" href="#L502">502</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If no authority or no token was supplied.</em>
-<a class="jxr_linenumber" name="L503" href="#L503">503</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L504" href="#L504">504</a> 		<strong class="jxr_keyword">public</strong> LoopbackBoundary build() {
-<a class="jxr_linenumber" name="L505" href="#L505">505</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> LoopbackBoundary(<strong class="jxr_keyword">this</strong>);
-<a class="jxr_linenumber" name="L506" href="#L506">506</a> 		}
-<a class="jxr_linenumber" name="L507" href="#L507">507</a> 	}
-<a class="jxr_linenumber" name="L508" href="#L508">508</a> }
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> @SuppressWarnings({
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Duplicate string literals are HTTP header names (e.g. Origin); a constant per header would obscure the wire contract.</em>
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> })
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> LoopbackBoundary <strong class="jxr_keyword">implements</strong> <a name="RequestBoundary" href="../../../../../../org/apache/juneau/rest/server/filter/RequestBoundary.html#RequestBoundary">RequestBoundary</a> {
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 	<em class="jxr_javadoccomment">/** Default name of the request header carrying the CSRF token. */</em>
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String DEFAULT_CSRF_HEADER = <span class="jxr_string">"X-Csrf-Token"</span>;
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 	<em class="jxr_javadoccomment">/** The only content type accepted on a state-changing request. */</em>
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String JSON_CONTENT_TYPE = <span class="jxr_string">"application/json"</span>;
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String authority;
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String origin;
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String csrfHeader;
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="SynchronizerToken" href="../../../../../../org/apache/juneau/rest/server/filter/SynchronizerToken.html#SynchronizerToken">SynchronizerToken</a> token;
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> <em class="jxr_javadoccomment">	 * Constructor.</em>
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> <em class="jxr_javadoccomment">	 * @param builder The builder.  Must have had an authority and a token set.</em>
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If the builder carries no authority or no token.</em>
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 	<strong class="jxr_keyword">protected</strong> LoopbackBoundary(Builder builder) {
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 		<strong class="jxr_keyword">if</strong> (builder.authority == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"An authority is required; call Builder.authority(...)."</span>);
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 		<strong class="jxr_keyword">if</strong> (builder.token == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"A token is required; call Builder.token(...)."</span>);
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 		<strong class="jxr_keyword">this</strong>.authority = builder.authority;
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 		<strong class="jxr_keyword">this</strong>.origin = <span class="jxr_string">"http://"</span> + builder.authority;
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 		<strong class="jxr_keyword">this</strong>.csrfHeader = builder.csrfHeader;
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">this</strong>.token = builder.token;
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 	}
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> <em class="jxr_javadoccomment">	 * Creates a new builder.</em>
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> <em class="jxr_javadoccomment">	 * @return A new builder.</em>
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Builder create() {
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Builder();
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> 	}
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> 
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> <em class="jxr_javadoccomment">	 * Applies the boundary to a request.</em>
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> <em class="jxr_javadoccomment">	 * @param req The request to check.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</em>
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> <em class="jxr_javadoccomment">	 * @return {@link BoundaryResult#ALLOWED} when every applicable check passed, else the first rejection encountered.</em>
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 	@Override <em class="jxr_comment">/* RequestBoundary */</em>
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 	<strong class="jxr_keyword">public</strong> <a name="BoundaryResult" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryResult.html#BoundaryResult">BoundaryResult</a> check(HttpServletRequest req) {
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 		reqnn(<span class="jxr_string">"req"</span>, req);
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 		<em class="jxr_comment">// Host applies to every request; it is the DNS-rebinding check and a read is just as exfiltratable as a write.</em>
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 		<em class="jxr_comment">// A real Host is compared as written.  Only an HTTP/2 request with none (its :authority is the container's server</em>
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		<em class="jxr_comment">// name and port) takes the parsed comparison.</em>
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 		<strong class="jxr_keyword">var</strong> host = req.getHeader(<span class="jxr_string">"Host"</span>);
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		<strong class="jxr_keyword">var</strong> hostMatches = host != <strong class="jxr_keyword">null</strong> ? ! neqic(host, authority)
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 			: BoundaryChecks.isSynthesisedHost(req) &amp;&amp; matchesAuthority(BoundaryChecks.hostValues(req).get(0), <span class="jxr_string">"http"</span>);
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 		<strong class="jxr_keyword">if</strong> (! hostMatches)
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.HOST_MISMATCH, 421,
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 				<span class="jxr_string">"Request 'Host' does not match this server's expected authority '%s'."</span>, authority);
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 		<em class="jxr_comment">// Judged on the method the request claims, so an override cannot carry a write past the checks below.</em>
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 		<strong class="jxr_keyword">var</strong> method = MethodSafety.effectiveMethod(req.getMethod(), req.getQueryString(), req::getHeader);
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 		<strong class="jxr_keyword">if</strong> (! isStateChanging(method))
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 			<strong class="jxr_keyword">return</strong> BoundaryResult.ALLOWED;
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		<strong class="jxr_keyword">var</strong> origin2 = req.getHeader(<span class="jxr_string">"Origin"</span>);
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		<strong class="jxr_keyword">if</strong> (ib(origin2))
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.ORIGIN_MISSING, 403,
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 				<span class="jxr_string">"A state-changing request must carry an 'Origin' header of '%s'."</span>, origin);
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 		<strong class="jxr_keyword">if</strong> (! origin2.equals(origin))
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.ORIGIN_MISMATCH, 403,
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 				<span class="jxr_string">"Request 'Origin' is not this server's origin '%s'."</span>, origin);
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		<em class="jxr_comment">// The presented value is deliberately not echoed back: it is caller-controlled, and a rejection message is</em>
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		<em class="jxr_comment">// rendered into a response body and a log line, neither of which should carry attacker-chosen text.</em>
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 		<strong class="jxr_keyword">var</strong> fetchSite = req.getHeader(<span class="jxr_string">"Sec-Fetch-Site"</span>);
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 		<strong class="jxr_keyword">if</strong> (fetchSite != <strong class="jxr_keyword">null</strong> &amp;&amp; neq(fetchSite, <span class="jxr_string">"same-origin"</span>))
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.FETCH_SITE_NOT_SAME_ORIGIN, 403,
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 				<span class="jxr_string">"Request 'Sec-Fetch-Site' must be absent or 'same-origin' on a state-changing request."</span>);
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		<strong class="jxr_keyword">if</strong> (! BoundaryChecks.isJson(req.getContentType()))
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.CONTENT_TYPE_NOT_JSON, 415,
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 				<span class="jxr_string">"A state-changing request must use content type '%s'."</span>, JSON_CONTENT_TYPE);
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<strong class="jxr_keyword">var</strong> presented = req.getHeader(csrfHeader);
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 		<strong class="jxr_keyword">if</strong> (ib(presented))
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.CSRF_TOKEN_MISSING, 403,
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 				<span class="jxr_string">"A state-changing request must carry this server's CSRF token in the '%s' header."</span>, csrfHeader);
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 		<strong class="jxr_keyword">if</strong> (! token.matches(presented))
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 			<strong class="jxr_keyword">return</strong> reject(BoundaryReason.CSRF_TOKEN_MISMATCH, 403,
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 				<span class="jxr_string">"The CSRF token in the '%s' header is not this server's token."</span>, csrfHeader);
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 		<strong class="jxr_keyword">return</strong> BoundaryResult.ALLOWED;
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 	}
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> <em class="jxr_javadoccomment">	 * Whether a WebSocket handshake's {@code Host} values match this boundary's authority.</em>
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> <em class="jxr_javadoccomment">	 * A real {@code Host} header is compared as written, ignoring case, first value only: the same rule as</em>
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> <em class="jxr_javadoccomment">	 * {@link #check(HttpServletRequest)}.  A value synthesised from an HTTP/2 (RFC 8441) handshake's request URI is</em>
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> <em class="jxr_javadoccomment">	 * compared by parsed host and port instead, filling a missing port from the handshake's scheme and the</em>
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> <em class="jxr_javadoccomment">	 * authority's from {@code http}, which is this boundary's own scheme.  An authority that does not parse never</em>
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> <em class="jxr_javadoccomment">	 * matches.</em>
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> <em class="jxr_javadoccomment">	 * @param hosts The handshake's {@code Host} values.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</em>
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> <em class="jxr_javadoccomment">	 * @param scheme The scheme of the handshake's request URI.  Can be &lt;jk&gt;null&lt;/jk&gt;, which matches only a value that</em>
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> <em class="jxr_javadoccomment">	 * 	carries its own port.</em>
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> <em class="jxr_javadoccomment">	 * @return &lt;jk&gt;true&lt;/jk&gt; if the handshake is addressed to this boundary's authority.</em>
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">boolean</strong> acceptsHandshakeHost(<a name="HandshakeHosts" href="../../../../../../org/apache/juneau/rest/server/filter/HandshakeHosts.html#HandshakeHosts">HandshakeHosts</a> hosts, String scheme) {
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		reqnn(<span class="jxr_string">"hosts"</span>, hosts);
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">if</strong> (hosts.values().isEmpty())
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 			<strong class="jxr_keyword">return</strong> false;
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		<strong class="jxr_keyword">var</strong> value = hosts.values().get(0);
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		<strong class="jxr_keyword">return</strong> hosts.synthesised() ? matchesAuthority(value, BoundaryChecks.handshakeScheme(scheme)) : authority.equalsIgnoreCase(value);
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 	}
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 	<em class="jxr_javadoccomment">/** Whether a synthesised {@code host[:port]} names the configured authority, after filling default ports. */</em>
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">boolean</strong> matchesAuthority(String value, String scheme) {
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		<strong class="jxr_keyword">var</strong> actual = BoundaryChecks.parseHost(value);
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 		<strong class="jxr_keyword">var</strong> expected = BoundaryChecks.parseHost(authority);
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		<strong class="jxr_keyword">if</strong> (actual == <strong class="jxr_keyword">null</strong> || expected == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 			<strong class="jxr_keyword">return</strong> false;
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		<em class="jxr_comment">// This boundary is plain HTTP: its own origin is "http://" + authority.</em>
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">var</strong> actualPort = actual.port() &gt;= 0 ? actual.port() : BoundaryChecks.defaultPort(scheme);
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">var</strong> expectedPort = expected.port() &gt;= 0 ? expected.port() : BoundaryChecks.defaultPort(<span class="jxr_string">"http"</span>);
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		<strong class="jxr_keyword">return</strong> actualPort &gt; 0 &amp;&amp; actual.host().equals(expected.host()) &amp;&amp; actualPort == expectedPort;
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 	}
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> <em class="jxr_javadoccomment">	 * Whether a request method is treated as state-changing, and therefore subject to the write checks.</em>
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> <em class="jxr_javadoccomment">	 * {@code GET}, {@code HEAD}, {@code OPTIONS} and {@code TRACE} are read-only.  Everything else, including an</em>
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> <em class="jxr_javadoccomment">	 * unrecognized method, is state-changing.</em>
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> <em class="jxr_javadoccomment">	 * Delegates to {@link MethodSafety#isSafe(String)} rather than carrying its own copy of the safe-method set.</em>
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> <em class="jxr_javadoccomment">	 * The startup check that refuses a {@link Mutating @Mutating} operation bound to</em>
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> <em class="jxr_javadoccomment">	 * a safe method reads the same definition, and a boundary that disagreed with that check about which methods</em>
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> <em class="jxr_javadoccomment">	 * are writes would silently defeat both.</em>
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> <em class="jxr_javadoccomment">	 * @param method The request method.  Can be &lt;jk&gt;null&lt;/jk&gt;, which is treated as state-changing.</em>
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> <em class="jxr_javadoccomment">	 * @return &lt;jk&gt;true&lt;/jk&gt; if the method is subject to the write checks.</em>
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> isStateChanging(String method) {
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 		<strong class="jxr_keyword">return</strong> ! MethodSafety.isSafe(method);
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 	}
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> <em class="jxr_javadoccomment">	 * The expected {@code Host} value.</em>
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> <em class="jxr_javadoccomment">	 * @return The configured authority, e.g. {@code "127.0.0.1:8790"}.</em>
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> 	<strong class="jxr_keyword">public</strong> String authority() { <strong class="jxr_keyword">return</strong> authority; }
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> 
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> <em class="jxr_javadoccomment">	 * The single accepted request origin, derived from the authority.</em>
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> <em class="jxr_javadoccomment">	 * @return The canonical origin, e.g. {@code "<a href="http://127.0.0.1:8790" target="alexandria_uri">http://127.0.0.1:8790</a>"}.</em>
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 	<strong class="jxr_keyword">public</strong> String origin() { <strong class="jxr_keyword">return</strong> origin; }
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> <em class="jxr_javadoccomment">	 * The name of the header a state-changing request must carry the CSRF token in.</em>
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> <em class="jxr_javadoccomment">	 * @return The CSRF header name.</em>
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> 	@Override <em class="jxr_comment">/* RequestBoundary */</em>
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 	<strong class="jxr_keyword">public</strong> String csrfHeader() { <strong class="jxr_keyword">return</strong> csrfHeader; }
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> <em class="jxr_javadoccomment">	 * The token a page must embed: this boundary's single per-process token, the same for every request.</em>
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> <em class="jxr_javadoccomment">	 * @param req The request being answered.  Not consulted.</em>
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> <em class="jxr_javadoccomment">	 * @return {@link SynchronizerToken#value()} of {@link #token()}.</em>
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L366" href="#L366">366</a> 	@Override <em class="jxr_comment">/* RequestBoundary */</em>
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> 	<strong class="jxr_keyword">public</strong> String tokenFor(HttpServletRequest req) {
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> 		<strong class="jxr_keyword">return</strong> token.value();
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> 	}
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> <em class="jxr_javadoccomment">	 * The headers an in-process client must add when calling this application's own loopback port.</em>
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> <em class="jxr_javadoccomment">	 * An application that calls back into itself over HTTP &amp;mdash; a mock of an external service mounted on its</em>
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> <em class="jxr_javadoccomment">	 * own port, a background task that drives its own API &amp;mdash; is a state-changing caller like any other, and</em>
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> <em class="jxr_javadoccomment">	 * the boundary offers it no exemption (see the class javadoc's non-browser-callers section).  Rather than</em>
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> <em class="jxr_javadoccomment">	 * leaving each such caller to rediscover what the boundary wants, this returns it: the accepted</em>
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> <em class="jxr_javadoccomment">	 * {@code Origin} and the CSRF token under its configured header name.</em>
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> <em class="jxr_javadoccomment">	 * {@code Host} is deliberately absent.  An HTTP client derives it from the request URI, so a caller already</em>
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> <em class="jxr_javadoccomment">	 * sending to this application's authority sends the right one; and {@code Host} is a restricted header that</em>
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> <em class="jxr_javadoccomment">	 * {@link java.net.http.HttpClient} refuses to set anyway.  The caller's remaining obligation is to send</em>
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> <em class="jxr_javadoccomment">	 * {@code Content-Type: application/json} on writes, which such a client is normally doing already.</em>
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> <em class="jxr_javadoccomment">	 * This is not a back door.  It hands the token only to code already running inside this process, which could</em>
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> <em class="jxr_javadoccomment">	 * equally read it off {@link #token()}; it exists so that "call your own port correctly" does not become the</em>
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> <em class="jxr_javadoccomment">	 * argument for adding a path exemption.</em>
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> <em class="jxr_javadoccomment">	 * @return An immutable map of header name to value.</em>
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 	<strong class="jxr_keyword">public</strong> Map&lt;String,String&gt; selfCallHeaders() {
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 		<strong class="jxr_keyword">return</strong> Map.of(<span class="jxr_string">"Origin"</span>, origin, csrfHeader, token.value());
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 	}
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> 
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L399" href="#L399">399</a> <em class="jxr_javadoccomment">	 * The token a page must embed and a state-changing request must present.</em>
+<a class="jxr_linenumber" name="L400" href="#L400">400</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L401" href="#L401">401</a> <em class="jxr_javadoccomment">	 * @return This boundary's token.</em>
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 	<strong class="jxr_keyword">public</strong> <a name="SynchronizerToken" href="../../../../../../org/apache/juneau/rest/server/filter/SynchronizerToken.html#SynchronizerToken">SynchronizerToken</a> token() { <strong class="jxr_keyword">return</strong> token; }
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <a name="BoundaryResult" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryResult.html#BoundaryResult">BoundaryResult</a> reject(<a name="BoundaryReason" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryReason.html#BoundaryReason">BoundaryReason</a> reason, <strong class="jxr_keyword">int</strong> status, String message, Object... args) {
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> <a name="BoundaryResult" href="../../../../../../org/apache/juneau/rest/server/filter/BoundaryResult.html#BoundaryResult">BoundaryResult</a>(reason, status, f(message, args));
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 	}
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> <em class="jxr_javadoccomment">	 * Builder for {@link LoopbackBoundary}.</em>
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Builder {
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 		String authority;
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 		String csrfHeader = DEFAULT_CSRF_HEADER;
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 		SynchronizerToken token;
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> <em class="jxr_javadoccomment">		 * Constructor.</em>
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 		<strong class="jxr_keyword">protected</strong> Builder() {}
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> <em class="jxr_javadoccomment">		 * The authority every request's {@code Host} must equal, and from which the accepted {@code Origin} is</em>
+<a class="jxr_linenumber" name="L425" href="#L425">425</a> <em class="jxr_javadoccomment">		 * derived.</em>
+<a class="jxr_linenumber" name="L426" href="#L426">426</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L427" href="#L427">427</a> <em class="jxr_javadoccomment">		 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L428" href="#L428">428</a> <em class="jxr_javadoccomment">		 * Required.  Must be the exact host-and-port spelling the application links to, e.g.</em>
+<a class="jxr_linenumber" name="L429" href="#L429">429</a> <em class="jxr_javadoccomment">		 * {@code "127.0.0.1:8790"} &amp;mdash; the boundary accepts one spelling, not a set (see the class javadoc's</em>
+<a class="jxr_linenumber" name="L430" href="#L430">430</a> <em class="jxr_javadoccomment">		 * canonical-origin section).</em>
+<a class="jxr_linenumber" name="L431" href="#L431">431</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L432" href="#L432">432</a> <em class="jxr_javadoccomment">		 * @param value The expected authority.  Must not be &lt;jk&gt;null&lt;/jk&gt;, blank, or carry a scheme or path.</em>
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
+<a class="jxr_linenumber" name="L434" href="#L434">434</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If {@code value} is &lt;jk&gt;null&lt;/jk&gt;, blank, or is not a bare</em>
+<a class="jxr_linenumber" name="L435" href="#L435">435</a> <em class="jxr_javadoccomment">		 * 	host-and-port.</em>
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L437" href="#L437">437</a> 		<strong class="jxr_keyword">public</strong> Builder authority(String value) {
+<a class="jxr_linenumber" name="L438" href="#L438">438</a> 			reqnn(<span class="jxr_string">"value"</span>, value);
+<a class="jxr_linenumber" name="L439" href="#L439">439</a> 			<strong class="jxr_keyword">var</strong> v = value.trim();
+<a class="jxr_linenumber" name="L440" href="#L440">440</a> 			<strong class="jxr_keyword">if</strong> (v.isEmpty())
+<a class="jxr_linenumber" name="L441" href="#L441">441</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'value' must not be blank."</span>);
+<a class="jxr_linenumber" name="L442" href="#L442">442</a> 			<strong class="jxr_keyword">if</strong> (v.contains(<span class="jxr_string">"://"</span>) || v.indexOf('/') &gt;= 0)
+<a class="jxr_linenumber" name="L443" href="#L443">443</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'value' must be a bare host and port with no scheme or path: '%s'."</span>, value);
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> 			authority = v;
+<a class="jxr_linenumber" name="L445" href="#L445">445</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L446" href="#L446">446</a> 		}
+<a class="jxr_linenumber" name="L447" href="#L447">447</a> 
+<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L449" href="#L449">449</a> <em class="jxr_javadoccomment">		 * Convenience form of {@link #authority(String)} taking the host and port separately.</em>
+<a class="jxr_linenumber" name="L450" href="#L450">450</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L451" href="#L451">451</a> <em class="jxr_javadoccomment">		 * @param host The bind host, e.g. {@code "127.0.0.1"}.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
+<a class="jxr_linenumber" name="L452" href="#L452">452</a> <em class="jxr_javadoccomment">		 * @param port The bind port.  Must be positive.</em>
+<a class="jxr_linenumber" name="L453" href="#L453">453</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
+<a class="jxr_linenumber" name="L454" href="#L454">454</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If {@code host} is &lt;jk&gt;null&lt;/jk&gt;/blank or {@code port} is not</em>
+<a class="jxr_linenumber" name="L455" href="#L455">455</a> <em class="jxr_javadoccomment">		 * 	positive.</em>
+<a class="jxr_linenumber" name="L456" href="#L456">456</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L457" href="#L457">457</a> 		<strong class="jxr_keyword">public</strong> Builder authority(String host, <strong class="jxr_keyword">int</strong> port) {
+<a class="jxr_linenumber" name="L458" href="#L458">458</a> 			reqnn(<span class="jxr_string">"host"</span>, host);
+<a class="jxr_linenumber" name="L459" href="#L459">459</a> 			<strong class="jxr_keyword">if</strong> (port &lt;= 0)
+<a class="jxr_linenumber" name="L460" href="#L460">460</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'port' must be positive: %s."</span>, port);
+<a class="jxr_linenumber" name="L461" href="#L461">461</a> 			<strong class="jxr_keyword">return</strong> authority(host.trim() + <span class="jxr_string">":"</span> + port);
+<a class="jxr_linenumber" name="L462" href="#L462">462</a> 		}
+<a class="jxr_linenumber" name="L463" href="#L463">463</a> 
+<a class="jxr_linenumber" name="L464" href="#L464">464</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L465" href="#L465">465</a> <em class="jxr_javadoccomment">		 * The header a state-changing request must carry the CSRF token in.</em>
+<a class="jxr_linenumber" name="L466" href="#L466">466</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L467" href="#L467">467</a> <em class="jxr_javadoccomment">		 * @param value The header name.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.  Defaults to</em>
+<a class="jxr_linenumber" name="L468" href="#L468">468</a> <em class="jxr_javadoccomment">		 * 	{@link LoopbackBoundary#DEFAULT_CSRF_HEADER}.</em>
+<a class="jxr_linenumber" name="L469" href="#L469">469</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
+<a class="jxr_linenumber" name="L470" href="#L470">470</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If {@code value} is &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
+<a class="jxr_linenumber" name="L471" href="#L471">471</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L472" href="#L472">472</a> 		<strong class="jxr_keyword">public</strong> Builder csrfHeader(String value) {
+<a class="jxr_linenumber" name="L473" href="#L473">473</a> 			reqnn(<span class="jxr_string">"value"</span>, value);
+<a class="jxr_linenumber" name="L474" href="#L474">474</a> 			<strong class="jxr_keyword">if</strong> (value.isBlank())
+<a class="jxr_linenumber" name="L475" href="#L475">475</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'value' must not be blank."</span>);
+<a class="jxr_linenumber" name="L476" href="#L476">476</a> 			csrfHeader = value.trim();
+<a class="jxr_linenumber" name="L477" href="#L477">477</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L478" href="#L478">478</a> 		}
+<a class="jxr_linenumber" name="L479" href="#L479">479</a> 
+<a class="jxr_linenumber" name="L480" href="#L480">480</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L481" href="#L481">481</a> <em class="jxr_javadoccomment">		 * The token a state-changing request must present.</em>
+<a class="jxr_linenumber" name="L482" href="#L482">482</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L483" href="#L483">483</a> <em class="jxr_javadoccomment">		 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L484" href="#L484">484</a> <em class="jxr_javadoccomment">		 * Required.  Normally one {@link SynchronizerToken#generate() generated} token per process, also embedded</em>
+<a class="jxr_linenumber" name="L485" href="#L485">485</a> <em class="jxr_javadoccomment">		 * into every page the application serves.</em>
+<a class="jxr_linenumber" name="L486" href="#L486">486</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L487" href="#L487">487</a> <em class="jxr_javadoccomment">		 * @param value The token.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</em>
+<a class="jxr_linenumber" name="L488" href="#L488">488</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
+<a class="jxr_linenumber" name="L489" href="#L489">489</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L490" href="#L490">490</a> 		<strong class="jxr_keyword">public</strong> Builder token(<a name="SynchronizerToken" href="../../../../../../org/apache/juneau/rest/server/filter/SynchronizerToken.html#SynchronizerToken">SynchronizerToken</a> value) {
+<a class="jxr_linenumber" name="L491" href="#L491">491</a> 			reqnn(<span class="jxr_string">"value"</span>, value);
+<a class="jxr_linenumber" name="L492" href="#L492">492</a> 			token = value;
+<a class="jxr_linenumber" name="L493" href="#L493">493</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L494" href="#L494">494</a> 		}
+<a class="jxr_linenumber" name="L495" href="#L495">495</a> 
+<a class="jxr_linenumber" name="L496" href="#L496">496</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L497" href="#L497">497</a> <em class="jxr_javadoccomment">		 * Builds the boundary.</em>
+<a class="jxr_linenumber" name="L498" href="#L498">498</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L499" href="#L499">499</a> <em class="jxr_javadoccomment">		 * @return A new {@link LoopbackBoundary}.</em>
+<a class="jxr_linenumber" name="L500" href="#L500">500</a> <em class="jxr_javadoccomment">		 * @throws IllegalArgumentException If no authority or no token was supplied.</em>
+<a class="jxr_linenumber" name="L501" href="#L501">501</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L502" href="#L502">502</a> 		<strong class="jxr_keyword">public</strong> LoopbackBoundary build() {
+<a class="jxr_linenumber" name="L503" href="#L503">503</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> LoopbackBoundary(<strong class="jxr_keyword">this</strong>);
+<a class="jxr_linenumber" name="L504" href="#L504">504</a> 		}
+<a class="jxr_linenumber" name="L505" href="#L505">505</a> 	}
+<a class="jxr_linenumber" name="L506" href="#L506">506</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

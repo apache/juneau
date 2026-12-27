@@ -210,7 +210,7 @@
 <a class="jxr_linenumber" name="L202" href="#L202">202</a> 	}
 <a class="jxr_linenumber" name="L203" href="#L203">203</a> 
 <a class="jxr_linenumber" name="L204" href="#L204">204</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	<em class="jxr_comment">// e) The modal overlay + typed-field confirmation via textContent (XSS-safe), then a bound submit</em>
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	<em class="jxr_comment">// e) The modal overlay + typed-field confirmation via textContent (script-safe), then a bound submit</em>
 <a class="jxr_linenumber" name="L206" href="#L206">206</a> 	<em class="jxr_comment">//------------------------------------------------------------------------------------------------------------------</em>
 <a class="jxr_linenumber" name="L207" href="#L207">207</a> 
 <a class="jxr_linenumber" name="L208" href="#L208">208</a> 	@Test <strong class="jxr_keyword">void</strong> e01_modalOverlayOpensWithTypedFields() {
@@ -224,7 +224,7 @@
 <a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<em class="jxr_comment">// The field value is painted with textContent, so an &lt;img onerror&gt; becomes literal text and</em>
 <a class="jxr_linenumber" name="L217" href="#L217">217</a> 		<em class="jxr_comment">// NO &lt;img&gt; element is created anywhere in the dialog.</em>
 <a class="jxr_linenumber" name="L218" href="#L218">218</a> 		<strong class="jxr_keyword">var</strong> m = sub(<span class="jxr_string">"modal"</span>);
-<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		assertEquals(<span class="jxr_string">"&lt;img src=x onerror=alert(1)&gt;"</span>, m.get(<span class="jxr_string">"evilFieldText"</span>), () -&gt; report.toString());
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		assertEquals(<span class="jxr_string">"&lt;img src=x onerror=alert(1)&gt;"</span>, m.get(<span class="jxr_string">"otherFieldText"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L220" href="#L220">220</a> 		assertEquals(0L, ((Number) m.get(<span class="jxr_string">"injectedImgCount"</span>)).longValue(),
 <a class="jxr_linenumber" name="L221" href="#L221">221</a> 			() -&gt; <span class="jxr_string">"an HTML-shaped field value was parsed into an element - textContent invariant broken: "</span> + report);
 <a class="jxr_linenumber" name="L222" href="#L222">222</a> 	}
@@ -246,7 +246,7 @@
 <a class="jxr_linenumber" name="L238" href="#L238">238</a> 		assertEquals(<span class="jxr_string">"ok"</span>, f.get(<span class="jxr_string">"notePrefill"</span>), () -&gt; report.toString());
 <a class="jxr_linenumber" name="L239" href="#L239">239</a> 		assertEquals(Boolean.TRUE, f.get(<span class="jxr_string">"passwordSkipped"</span>), () -&gt; <span class="jxr_string">"non-text type was painted: "</span> + report);
 <a class="jxr_linenumber" name="L240" href="#L240">240</a> 		assertEquals(0L, ((Number) f.get(<span class="jxr_string">"injectedImgCount"</span>)).longValue(),
-<a class="jxr_linenumber" name="L241" href="#L241">241</a> 			() -&gt; <span class="jxr_string">"hostile prefill became an element: "</span> + report);
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 			() -&gt; <span class="jxr_string">"markup-bearing prefill became an element: "</span> + report);
 <a class="jxr_linenumber" name="L242" href="#L242">242</a> 		assertEquals(Boolean.TRUE, f.get(<span class="jxr_string">"templateNotInFormHtml"</span>), () -&gt; <span class="jxr_string">"form.template was used as markup: "</span> + report);
 <a class="jxr_linenumber" name="L243" href="#L243">243</a> 		assertEquals(Boolean.TRUE, f.get(<span class="jxr_string">"submitIssued"</span>), () -&gt; <span class="jxr_string">"confirm did not submit: "</span> + report);
 <a class="jxr_linenumber" name="L244" href="#L244">244</a> 		<strong class="jxr_keyword">var</strong> body = String.valueOf(f.get(<span class="jxr_string">"submitBody"</span>));

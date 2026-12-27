@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-59">ViewDef</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-57">ViewDef</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A datatable view definition &mdash; an ordered set of <a href="Column.html" title="class in org.apache.juneau.console.views"><code>Column</code></a> definitions carrying each column's search
  configuration.  This is the bean the <code>VIEW_META</code> search block is serialized from.
@@ -110,10 +110,6 @@ loadScripts(document, 'script');</script>
  <ul>
    <li class='jc'><a href="Column.html" title="class in org.apache.juneau.console.views"><code>Column</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -183,7 +179,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ViewDef.html" title="class in org.apache.juneau.console.views">ViewDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-76">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ViewDef.html" title="class in org.apache.juneau.console.views">ViewDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-74">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Starts a new view definition.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -198,7 +194,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="column(org.apache.juneau.console.views.Column)">
 <h3>column</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ViewDef.html" title="class in org.apache.juneau.console.views">ViewDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-88">column</a></span><wbr><span class="parameters">(<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ViewDef.html" title="class in org.apache.juneau.console.views">ViewDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-86">column</a></span><wbr><span class="parameters">(<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&nbsp;value)</span></div>
 <div class="block">Adds a column definition, in order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -213,7 +209,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operators(org.apache.juneau.commons.beanquery.SearchOperatorSet)">
 <h3>operators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ViewDef.html" title="class in org.apache.juneau.console.views">ViewDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-102">operators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ViewDef.html" title="class in org.apache.juneau.console.views">ViewDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-100">operators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;value)</span></div>
 <div class="block">Sets the table-level <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a> &mdash; inherited by every column that does not
  supply its own set.</div>
 <dl class="notes">
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-108">id</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-106">id</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The view id.</dd>
@@ -238,7 +234,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="columns()">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-117">columns</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in org.apache.juneau.console.views">Column</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-115">columns</a></span>()</div>
 <div class="block">The column definitions, in insertion order.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -249,7 +245,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="findColumn(java.lang.String)">
 <h3>findColumn</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-127">findColumn</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-125">findColumn</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Looks up a column by name.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -262,7 +258,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operators()">
 <h3>operators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-137">operators</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ViewDef.html#line-135">operators</a></span>()</div>
 <div class="block">This view's table-level operator set, or <jk>null</jk> if absent (columns without their own set fall back to
  <a href="../../commons/beanquery/SearchOperatorSet.html#standard()"><code>SearchOperatorSet.standard()</code></a>).</div>
 <dl class="notes">

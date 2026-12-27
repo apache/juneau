@@ -4725,7 +4725,7 @@
 <a class="jxr_linenumber" name="L4717" href="#L4717">4717</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Short || x instanceof Byte)
 <a class="jxr_linenumber" name="L4718" href="#L4718">4718</a> 			<strong class="jxr_keyword">return</strong> maximum == <strong class="jxr_keyword">null</strong> || x.shortValue() &lt; maximum.shortValue() || (x.intValue() == maximum.shortValue() &amp;&amp; (! exclusiveMaximum));
 <a class="jxr_linenumber" name="L4719" href="#L4719">4719</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Long || x instanceof AtomicLong || x instanceof BigInteger)
-<a class="jxr_linenumber" name="L4720" href="#L4720">4720</a> 			<strong class="jxr_keyword">return</strong> maximum == <strong class="jxr_keyword">null</strong> || x.longValue() &lt; maximum.longValue() || (x.intValue() == maximum.longValue() &amp;&amp; (! exclusiveMaximum));
+<a class="jxr_linenumber" name="L4720" href="#L4720">4720</a> 			<strong class="jxr_keyword">return</strong> maximum == <strong class="jxr_keyword">null</strong> || x.longValue() &lt; maximum.longValue() || (x.longValue() == maximum.longValue() &amp;&amp; (! exclusiveMaximum));
 <a class="jxr_linenumber" name="L4721" href="#L4721">4721</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Float)
 <a class="jxr_linenumber" name="L4722" href="#L4722">4722</a> 			<strong class="jxr_keyword">return</strong> maximum == <strong class="jxr_keyword">null</strong> || x.floatValue() &lt; maximum.floatValue() || (x.floatValue() == maximum.floatValue() &amp;&amp; (! exclusiveMaximum));
 <a class="jxr_linenumber" name="L4723" href="#L4723">4723</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Double || x instanceof BigDecimal)
@@ -4769,7 +4769,7 @@
 <a class="jxr_linenumber" name="L4761" href="#L4761">4761</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Short || x instanceof Byte)
 <a class="jxr_linenumber" name="L4762" href="#L4762">4762</a> 			<strong class="jxr_keyword">return</strong> minimum == <strong class="jxr_keyword">null</strong> || x.shortValue() &gt; minimum.shortValue() || (x.intValue() == minimum.shortValue() &amp;&amp; (! exclusiveMinimum));
 <a class="jxr_linenumber" name="L4763" href="#L4763">4763</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Long || x instanceof AtomicLong || x instanceof BigInteger)
-<a class="jxr_linenumber" name="L4764" href="#L4764">4764</a> 			<strong class="jxr_keyword">return</strong> minimum == <strong class="jxr_keyword">null</strong> || x.longValue() &gt; minimum.longValue() || (x.intValue() == minimum.longValue() &amp;&amp; (! exclusiveMinimum));
+<a class="jxr_linenumber" name="L4764" href="#L4764">4764</a> 			<strong class="jxr_keyword">return</strong> minimum == <strong class="jxr_keyword">null</strong> || x.longValue() &gt; minimum.longValue() || (x.longValue() == minimum.longValue() &amp;&amp; (! exclusiveMinimum));
 <a class="jxr_linenumber" name="L4765" href="#L4765">4765</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Float)
 <a class="jxr_linenumber" name="L4766" href="#L4766">4766</a> 			<strong class="jxr_keyword">return</strong> minimum == <strong class="jxr_keyword">null</strong> || x.floatValue() &gt; minimum.floatValue() || (x.floatValue() == minimum.floatValue() &amp;&amp; (! exclusiveMinimum));
 <a class="jxr_linenumber" name="L4767" href="#L4767">4767</a> 		<strong class="jxr_keyword">if</strong> (x instanceof Double || x instanceof BigDecimal)

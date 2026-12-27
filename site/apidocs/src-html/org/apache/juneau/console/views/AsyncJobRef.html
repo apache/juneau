@@ -59,65 +59,63 @@
 <span class="source-line-no">046</span><span id="line-46"> *    &lt;li class='jc'&gt;{@link AsyncJob}</span>
 <span class="source-line-no">047</span><span id="line-47"> *    &lt;li class='jc'&gt;{@link ActionResult}</span>
 <span class="source-line-no">048</span><span id="line-48"> * &lt;/ul&gt;</span>
-<span class="source-line-no">049</span><span id="line-49"> *</span>
-<span class="source-line-no">050</span><span id="line-50"> * @since 10.0.0</span>
-<span class="source-line-no">051</span><span id="line-51"> */</span>
-<span class="source-line-no">052</span><span id="line-52">@BeanType(properties="jobId,streamUrl,cancelUrl")</span>
-<span class="source-line-no">053</span><span id="line-53">@SuppressWarnings({</span>
-<span class="source-line-no">054</span><span id="line-54">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
-<span class="source-line-no">055</span><span id="line-55">})</span>
-<span class="source-line-no">056</span><span id="line-56">public class AsyncJobRef {</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">   /** The job's unguessable capability id. */</span>
-<span class="source-line-no">059</span><span id="line-59">   public String jobId;</span>
-<span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">   /** The URL of the SSE progress stream (a browser {@code EventSource} target); embeds {@link #jobId}. */</span>
-<span class="source-line-no">062</span><span id="line-62">   @Uri</span>
-<span class="source-line-no">063</span><span id="line-63">   public String streamUrl;</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   /** The URL of the cancel endpoint (a non-safe POST); embeds {@link #jobId}. */</span>
-<span class="source-line-no">066</span><span id="line-66">   @Uri</span>
-<span class="source-line-no">067</span><span id="line-67">   public String cancelUrl;</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">   /**</span>
-<span class="source-line-no">070</span><span id="line-70">    * Builds a reference to the given job using {@code servlet:}-relative URLs against the {@link AsyncJobsMixin}</span>
-<span class="source-line-no">071</span><span id="line-71">    * mount &amp;mdash; the same {@code servlet:} convention {@code ViewsMixin} uses for its asset URLs. {@link #streamUrl}</span>
-<span class="source-line-no">072</span><span id="line-72">    * and {@link #cancelUrl} are {@link Uri &amp;#64;Uri}-annotated, which is what opts them into resolution: Juneau's</span>
-<span class="source-line-no">073</span><span id="line-73">    * serializer only rewrites the {@code servlet:} pseudo-scheme for a property whose {@code ClassMeta} or</span>
-<span class="source-line-no">074</span><span id="line-74">    * {@code BeanPropertyMeta} reports {@code isUri()==true}, and a plain {@code String} field reports that only</span>
-<span class="source-line-no">075</span><span id="line-75">    * via an explicit {@code @Uri} (see {@code MarshalledPropertyPostProcessor}); without it the literal</span>
-<span class="source-line-no">076</span><span id="line-76">    * {@code "servlet:..."} string would reach the wire unresolved.  With the annotation present, every REST</span>
-<span class="source-line-no">077</span><span id="line-77">    * response serializer (JSON, HTML, XML, ...) resolves it against the current request's {@code UriContext}.</span>
-<span class="source-line-no">078</span><span id="line-78">    *</span>
-<span class="source-line-no">079</span><span id="line-79">    * @param job The started job.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">080</span><span id="line-80">    * @return A new reference carrying the job's id and its {@code servlet:}-relative stream + cancel URLs.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   public static AsyncJobRef of(AsyncJob job) {</span>
-<span class="source-line-no">083</span><span id="line-83">      reqnn("job", job);</span>
-<span class="source-line-no">084</span><span id="line-84">      var r = new AsyncJobRef();</span>
-<span class="source-line-no">085</span><span id="line-85">      r.jobId = job.id();</span>
-<span class="source-line-no">086</span><span id="line-86">      r.streamUrl = "servlet:" + AsyncJobsMixin.streamPath(job.id());</span>
-<span class="source-line-no">087</span><span id="line-87">      r.cancelUrl = "servlet:" + AsyncJobsMixin.cancelPath(job.id());</span>
-<span class="source-line-no">088</span><span id="line-88">      return r;</span>
-<span class="source-line-no">089</span><span id="line-89">   }</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">   /**</span>
-<span class="source-line-no">092</span><span id="line-92">    * Builds a reference carrying explicit stream/cancel URLs (for a consumer that resolves URLs itself, e.g. a</span>
-<span class="source-line-no">093</span><span id="line-93">    * template-rendered surface downstream of the {@code servlet:} rewrite).</span>
-<span class="source-line-no">094</span><span id="line-94">    *</span>
-<span class="source-line-no">095</span><span id="line-95">    * @param jobId The job's capability id.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">096</span><span id="line-96">    * @param streamUrl The SSE stream URL.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">097</span><span id="line-97">    * @param cancelUrl The cancel URL.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">098</span><span id="line-98">    * @return A new reference.</span>
-<span class="source-line-no">099</span><span id="line-99">    */</span>
-<span class="source-line-no">100</span><span id="line-100">   public static AsyncJobRef of(String jobId, String streamUrl, String cancelUrl) {</span>
-<span class="source-line-no">101</span><span id="line-101">      var r = new AsyncJobRef();</span>
-<span class="source-line-no">102</span><span id="line-102">      r.jobId = jobId;</span>
-<span class="source-line-no">103</span><span id="line-103">      r.streamUrl = streamUrl;</span>
-<span class="source-line-no">104</span><span id="line-104">      r.cancelUrl = cancelUrl;</span>
-<span class="source-line-no">105</span><span id="line-105">      return r;</span>
-<span class="source-line-no">106</span><span id="line-106">   }</span>
-<span class="source-line-no">107</span><span id="line-107">}</span>
+<span class="source-line-no">049</span><span id="line-49"> */</span>
+<span class="source-line-no">050</span><span id="line-50">@BeanType(properties="jobId,streamUrl,cancelUrl")</span>
+<span class="source-line-no">051</span><span id="line-51">@SuppressWarnings({</span>
+<span class="source-line-no">052</span><span id="line-52">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
+<span class="source-line-no">053</span><span id="line-53">})</span>
+<span class="source-line-no">054</span><span id="line-54">public class AsyncJobRef {</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">   /** The job's unguessable capability id. */</span>
+<span class="source-line-no">057</span><span id="line-57">   public String jobId;</span>
+<span class="source-line-no">058</span><span id="line-58"></span>
+<span class="source-line-no">059</span><span id="line-59">   /** The URL of the SSE progress stream (a browser {@code EventSource} target); embeds {@link #jobId}. */</span>
+<span class="source-line-no">060</span><span id="line-60">   @Uri</span>
+<span class="source-line-no">061</span><span id="line-61">   public String streamUrl;</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">   /** The URL of the cancel endpoint (a non-safe POST); embeds {@link #jobId}. */</span>
+<span class="source-line-no">064</span><span id="line-64">   @Uri</span>
+<span class="source-line-no">065</span><span id="line-65">   public String cancelUrl;</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   /**</span>
+<span class="source-line-no">068</span><span id="line-68">    * Builds a reference to the given job using {@code servlet:}-relative URLs against the {@link AsyncJobsMixin}</span>
+<span class="source-line-no">069</span><span id="line-69">    * mount &amp;mdash; the same {@code servlet:} convention {@code ViewsMixin} uses for its asset URLs. {@link #streamUrl}</span>
+<span class="source-line-no">070</span><span id="line-70">    * and {@link #cancelUrl} are {@link Uri &amp;#64;Uri}-annotated, which is what opts them into resolution: Juneau's</span>
+<span class="source-line-no">071</span><span id="line-71">    * serializer only rewrites the {@code servlet:} pseudo-scheme for a property whose {@code ClassMeta} or</span>
+<span class="source-line-no">072</span><span id="line-72">    * {@code BeanPropertyMeta} reports {@code isUri()==true}, and a plain {@code String} field reports that only</span>
+<span class="source-line-no">073</span><span id="line-73">    * via an explicit {@code @Uri} (see {@code MarshalledPropertyPostProcessor}); without it the literal</span>
+<span class="source-line-no">074</span><span id="line-74">    * {@code "servlet:..."} string would reach the wire unresolved.  With the annotation present, every REST</span>
+<span class="source-line-no">075</span><span id="line-75">    * response serializer (JSON, HTML, XML, ...) resolves it against the current request's {@code UriContext}.</span>
+<span class="source-line-no">076</span><span id="line-76">    *</span>
+<span class="source-line-no">077</span><span id="line-77">    * @param job The started job.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">078</span><span id="line-78">    * @return A new reference carrying the job's id and its {@code servlet:}-relative stream + cancel URLs.</span>
+<span class="source-line-no">079</span><span id="line-79">    */</span>
+<span class="source-line-no">080</span><span id="line-80">   public static AsyncJobRef of(AsyncJob job) {</span>
+<span class="source-line-no">081</span><span id="line-81">      reqnn("job", job);</span>
+<span class="source-line-no">082</span><span id="line-82">      var r = new AsyncJobRef();</span>
+<span class="source-line-no">083</span><span id="line-83">      r.jobId = job.id();</span>
+<span class="source-line-no">084</span><span id="line-84">      r.streamUrl = "servlet:" + AsyncJobsMixin.streamPath(job.id());</span>
+<span class="source-line-no">085</span><span id="line-85">      r.cancelUrl = "servlet:" + AsyncJobsMixin.cancelPath(job.id());</span>
+<span class="source-line-no">086</span><span id="line-86">      return r;</span>
+<span class="source-line-no">087</span><span id="line-87">   }</span>
+<span class="source-line-no">088</span><span id="line-88"></span>
+<span class="source-line-no">089</span><span id="line-89">   /**</span>
+<span class="source-line-no">090</span><span id="line-90">    * Builds a reference carrying explicit stream/cancel URLs (for a consumer that resolves URLs itself, e.g. a</span>
+<span class="source-line-no">091</span><span id="line-91">    * template-rendered surface downstream of the {@code servlet:} rewrite).</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * @param jobId The job's capability id.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">094</span><span id="line-94">    * @param streamUrl The SSE stream URL.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">095</span><span id="line-95">    * @param cancelUrl The cancel URL.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">096</span><span id="line-96">    * @return A new reference.</span>
+<span class="source-line-no">097</span><span id="line-97">    */</span>
+<span class="source-line-no">098</span><span id="line-98">   public static AsyncJobRef of(String jobId, String streamUrl, String cancelUrl) {</span>
+<span class="source-line-no">099</span><span id="line-99">      var r = new AsyncJobRef();</span>
+<span class="source-line-no">100</span><span id="line-100">      r.jobId = jobId;</span>
+<span class="source-line-no">101</span><span id="line-101">      r.streamUrl = streamUrl;</span>
+<span class="source-line-no">102</span><span id="line-102">      r.cancelUrl = cancelUrl;</span>
+<span class="source-line-no">103</span><span id="line-103">      return r;</span>
+<span class="source-line-no">104</span><span id="line-104">   }</span>
+<span class="source-line-no">105</span><span id="line-105">}</span>
 
 
 

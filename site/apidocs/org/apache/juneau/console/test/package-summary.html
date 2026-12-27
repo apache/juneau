@@ -15,7 +15,11 @@
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
 </head>
 <body class="package-declaration-page">
-<script type="text/javascript">var pathtoroot = "../../../../../";
+<script type="text/javascript">var evenRowColor = "even-row-color";
+var oddRowColor = "odd-row-color";
+var tableTab = "table-tab";
+var activeTableTab = "active-table-tab";
+var pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
@@ -68,12 +72,13 @@ loadScripts(document, 'script');</script>
  <a href="AssetResolutionAssert.html" title="class in org.apache.juneau.console.test"><code>AssetResolutionAssert</code></a> asserts that every asset a page links resolves.
 
  <p>
+ Accessibility checks on a rendered page: <a href="PageContractAssert.html#hasNoA11yViolations()"><code>PageContractAssert.hasNoA11yViolations()</code></a>,
+ opt-outs through <a href="A11yOptions.html" title="class in org.apache.juneau.console.test"><code>A11yOptions</code></a> and <a href="A11yRule.html" title="enum class in org.apache.juneau.console.test"><code>A11yRule</code></a>,
+ and the contrast helper <a href="ContrastMath.html" title="class in org.apache.juneau.console.test"><code>ContrastMath</code></a>.
+
+ <p>
  Main scope on purpose: adopters already depend on <code>juneau-console</code>. The package has no
  test-framework dependency; failures are plain <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link"><code>AssertionError</code></a>s.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -94,20 +99,35 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Classes</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">Enum Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="A11yOptions.html" title="class in org.apache.juneau.console.test">A11yOptions</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Opt-outs and extra pairs for <a href="PageContractAssert.html#hasNoA11yViolations(org.apache.juneau.console.test.A11yOptions)"><code>PageContractAssert.hasNoA11yViolations(A11yOptions)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="A11yRule.html" title="enum class in org.apache.juneau.console.test">A11yRule</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="block">The accessibility rules <a href="PageContractAssert.html#hasNoA11yViolations()"><code>PageContractAssert.hasNoA11yViolations()</code></a> runs.</div>
+</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="AssetResolutionAssert.html" title="class in org.apache.juneau.console.test">AssetResolutionAssert</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Test helper that checks every asset a rendered console page links (stylesheets, scripts, images, icons) actually
  resolves.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ContrastMath.html" title="class in org.apache.juneau.console.test">ContrastMath</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">WCAG 2 contrast arithmetic over the CSS color values console themes use, plus the helpers that turn a
+ <a href="../Theme.html" title="class in org.apache.juneau.console"><code>Theme</code></a> into the token map a browser would compute for the light or the dark scheme.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Test helper that extracts the <code>#juneau-page</code> contract and <code>&lt;template&gt;</code> ids from a
  rendered console page, validates them against <a href="../PageContractSchema.html" title="class in org.apache.juneau.console"><code>PageContractSchema</code></a>, and offers fluent
  assertions so adopters assert on the contract instead of on rendered chrome HTML.</div>
+</div>
 </div>
 </div>
 </div>

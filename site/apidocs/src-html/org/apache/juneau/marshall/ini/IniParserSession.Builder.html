@@ -63,321 +63,411 @@
 <span class="source-line-no">050</span><span id="line-50">   /** Delimiter for nested section names (e.g. {@code address/street}). */</span>
 <span class="source-line-no">051</span><span id="line-51">   private static final String SECTION_PATH_DELIMITER = "/";</span>
 <span class="source-line-no">052</span><span id="line-52"></span>
-<span class="source-line-no">053</span><span id="line-53">   private final Memoizer&lt;JsonParser&gt; json5Parser = memoizer(</span>
-<span class="source-line-no">054</span><span id="line-54">      () -&gt; Json5Parser.create().marshallingContext((MarshallingContext) getContext()).build()</span>
-<span class="source-line-no">055</span><span id="line-55">   );</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">   /**</span>
-<span class="source-line-no">058</span><span id="line-58">    * Builder for INI parser session.</span>
-<span class="source-line-no">059</span><span id="line-59">    */</span>
-<span class="source-line-no">060</span><span id="line-60">   public static class Builder extends ReaderParserSession.Builder&lt;Builder&gt; {</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">      private final IniParser ctx;</span>
-<span class="source-line-no">063</span><span id="line-63"></span>
-<span class="source-line-no">064</span><span id="line-64">      protected Builder(IniParser ctx) {</span>
-<span class="source-line-no">065</span><span id="line-65">         super(reqnn("ctx", ctx));</span>
-<span class="source-line-no">066</span><span id="line-66">         this.ctx = ctx;</span>
-<span class="source-line-no">067</span><span id="line-67">      }</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">      @Override</span>
-<span class="source-line-no">070</span><span id="line-70">      public IniParserSession build() {</span>
-<span class="source-line-no">071</span><span id="line-71">         return new IniParserSession(this);</span>
-<span class="source-line-no">072</span><span id="line-72">      }</span>
-<span class="source-line-no">073</span><span id="line-73">   }</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">   /**</span>
-<span class="source-line-no">076</span><span id="line-76">    * Creates a session builder.</span>
-<span class="source-line-no">077</span><span id="line-77">    *</span>
-<span class="source-line-no">078</span><span id="line-78">    * @param ctx The parser context.</span>
-<span class="source-line-no">079</span><span id="line-79">    *    &lt;br&gt;Cannot be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">080</span><span id="line-80">    * @return The builder.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   public static Builder create(IniParser ctx) {</span>
-<span class="source-line-no">083</span><span id="line-83">      return new Builder(reqnn("ctx", ctx));</span>
-<span class="source-line-no">084</span><span id="line-84">   }</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   private final IniParser ctx;</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">   protected IniParserSession(Builder builder) {</span>
-<span class="source-line-no">089</span><span id="line-89">      super(builder);</span>
-<span class="source-line-no">090</span><span id="line-90">      ctx = builder.ctx;</span>
-<span class="source-line-no">091</span><span id="line-91">   }</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">   @Override /* RecordReadable */</span>
-<span class="source-line-no">094</span><span id="line-94">   public RecordReader readRecords(Object input) throws IOException {</span>
-<span class="source-line-no">095</span><span id="line-95">      return RecordAdapter.reader(this, input);</span>
-<span class="source-line-no">096</span><span id="line-96">   }</span>
-<span class="source-line-no">097</span><span id="line-97"></span>
-<span class="source-line-no">098</span><span id="line-98">   @Override /* RecordReadable */</span>
-<span class="source-line-no">099</span><span id="line-99">   public boolean isRecordStreaming() {</span>
-<span class="source-line-no">100</span><span id="line-100">      return false;</span>
-<span class="source-line-no">101</span><span id="line-101">   }</span>
-<span class="source-line-no">102</span><span id="line-102"></span>
-<span class="source-line-no">103</span><span id="line-103">   @Override</span>
-<span class="source-line-no">104</span><span id="line-104">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException, ExecutableException {</span>
-<span class="source-line-no">105</span><span id="line-105">      try (Reader r = pipe.getParserReader()) {</span>
-<span class="source-line-no">106</span><span id="line-106">         if (r == null)</span>
-<span class="source-line-no">107</span><span id="line-107">            return null;</span>
-<span class="source-line-no">108</span><span id="line-108">         var sections = readIniContent(r);</span>
-<span class="source-line-no">109</span><span id="line-109">         if (!type.isBean() &amp;&amp; !type.isMap())</span>
-<span class="source-line-no">110</span><span id="line-110">            throw new ParseException(this, "INI format requires bean or Map&lt;String,?&gt; target. Got: %s", type.inner().getName());</span>
-<span class="source-line-no">111</span><span id="line-111">         if (type.isMap()) {</span>
-<span class="source-line-no">112</span><span id="line-112">            var result = buildMapFromSections(sections, "");</span>
-<span class="source-line-no">113</span><span id="line-113">            return (T) convertMapToTarget(result, type);</span>
-<span class="source-line-no">114</span><span id="line-114">         }</span>
-<span class="source-line-no">115</span><span id="line-115">         var bm = toBeanMap(type.newInstance(getOuter()));</span>
-<span class="source-line-no">116</span><span id="line-116">         populateBean(bm, sections, "");</span>
-<span class="source-line-no">117</span><span id="line-117">         return type.cast(checkRequired(bm).getBean());</span>
-<span class="source-line-no">118</span><span id="line-118">      }</span>
-<span class="source-line-no">119</span><span id="line-119">   }</span>
-<span class="source-line-no">120</span><span id="line-120"></span>
-<span class="source-line-no">121</span><span id="line-121">   /**</span>
-<span class="source-line-no">122</span><span id="line-122">    * Parses INI content into section -&gt; (key -&gt; raw value) structure.</span>
-<span class="source-line-no">123</span><span id="line-123">    *</span>
-<span class="source-line-no">124</span><span id="line-124">    * @param r The reader.</span>
-<span class="source-line-no">125</span><span id="line-125">    *    &lt;br&gt;Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">126</span><span id="line-126">    * @return Map of section name to key-value map. Default section uses "".</span>
-<span class="source-line-no">127</span><span id="line-127">    */</span>
-<span class="source-line-no">128</span><span id="line-128">   protected Map&lt;String,Map&lt;String,String&gt;&gt; readIniContent(Reader r) throws IOException {</span>
-<span class="source-line-no">129</span><span id="line-129">      var sections = new LinkedHashMap&lt;String,Map&lt;String,String&gt;&gt;();</span>
-<span class="source-line-no">130</span><span id="line-130">      var current = sections.computeIfAbsent("", k -&gt; m());</span>
-<span class="source-line-no">131</span><span id="line-131">      var br = r instanceof BufferedReader r2 ? r2 : new BufferedReader(r);</span>
-<span class="source-line-no">132</span><span id="line-132">      String line;</span>
-<span class="source-line-no">133</span><span id="line-133">      while ((line = br.readLine()) != null) {</span>
-<span class="source-line-no">134</span><span id="line-134">         line = line.trim();</span>
-<span class="source-line-no">135</span><span id="line-135">         if (line.isEmpty() || line.startsWith("#"))</span>
-<span class="source-line-no">136</span><span id="line-136">            continue;</span>
-<span class="source-line-no">137</span><span id="line-137">         if (line.startsWith("[")) {</span>
-<span class="source-line-no">138</span><span id="line-138">            var end = line.indexOf(']');</span>
-<span class="source-line-no">139</span><span id="line-139">            if (end &lt; 0)</span>
-<span class="source-line-no">140</span><span id="line-140">               continue;</span>
-<span class="source-line-no">141</span><span id="line-141">            var sectionName = line.substring(1, end).trim();</span>
-<span class="source-line-no">142</span><span id="line-142">            current = sections.computeIfAbsent(sectionName, k -&gt; m());</span>
-<span class="source-line-no">143</span><span id="line-143">            continue;</span>
-<span class="source-line-no">144</span><span id="line-144">         }</span>
-<span class="source-line-no">145</span><span id="line-145">         var kv = splitKeyValue(line);</span>
-<span class="source-line-no">146</span><span id="line-146">         if (kv != null) {</span>
-<span class="source-line-no">147</span><span id="line-147">            var key = kv[0].trim();</span>
-<span class="source-line-no">148</span><span id="line-148">            var value = kv[1].trim();</span>
-<span class="source-line-no">149</span><span id="line-149">            // Strip inline comment (# ...) from value (when not inside quotes)</span>
-<span class="source-line-no">150</span><span id="line-150">            value = stripInlineComment(value);</span>
-<span class="source-line-no">151</span><span id="line-151">            current.put(key, value);</span>
+<span class="source-line-no">053</span><span id="line-53">   /** Maximum accepted length of a section name (the text between {@code [} and {@code ]}, after trimming). */</span>
+<span class="source-line-no">054</span><span id="line-54">   public static final int MAX_SECTION_NAME_LENGTH = 4096;</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">   private final Memoizer&lt;JsonParser&gt; json5Parser = memoizer(</span>
+<span class="source-line-no">057</span><span id="line-57">      () -&gt; Json5Parser.create().marshallingContext((MarshallingContext) getContext()).build()</span>
+<span class="source-line-no">058</span><span id="line-58">   );</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">   /**</span>
+<span class="source-line-no">061</span><span id="line-61">    * Builder for INI parser session.</span>
+<span class="source-line-no">062</span><span id="line-62">    */</span>
+<span class="source-line-no">063</span><span id="line-63">   public static class Builder extends ReaderParserSession.Builder&lt;Builder&gt; {</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">      private final IniParser ctx;</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">      protected Builder(IniParser ctx) {</span>
+<span class="source-line-no">068</span><span id="line-68">         super(reqnn("ctx", ctx));</span>
+<span class="source-line-no">069</span><span id="line-69">         this.ctx = ctx;</span>
+<span class="source-line-no">070</span><span id="line-70">      }</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">      @Override</span>
+<span class="source-line-no">073</span><span id="line-73">      public IniParserSession build() {</span>
+<span class="source-line-no">074</span><span id="line-74">         return new IniParserSession(this);</span>
+<span class="source-line-no">075</span><span id="line-75">      }</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   /**</span>
+<span class="source-line-no">079</span><span id="line-79">    * Creates a session builder.</span>
+<span class="source-line-no">080</span><span id="line-80">    *</span>
+<span class="source-line-no">081</span><span id="line-81">    * @param ctx The parser context.</span>
+<span class="source-line-no">082</span><span id="line-82">    *    &lt;br&gt;Cannot be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return The builder.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   public static Builder create(IniParser ctx) {</span>
+<span class="source-line-no">086</span><span id="line-86">      return new Builder(reqnn("ctx", ctx));</span>
+<span class="source-line-no">087</span><span id="line-87">   }</span>
+<span class="source-line-no">088</span><span id="line-88"></span>
+<span class="source-line-no">089</span><span id="line-89">   private final IniParser ctx;</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">   protected IniParserSession(Builder builder) {</span>
+<span class="source-line-no">092</span><span id="line-92">      super(builder);</span>
+<span class="source-line-no">093</span><span id="line-93">      ctx = builder.ctx;</span>
+<span class="source-line-no">094</span><span id="line-94">   }</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96">   @Override /* RecordReadable */</span>
+<span class="source-line-no">097</span><span id="line-97">   public RecordReader readRecords(Object input) throws IOException {</span>
+<span class="source-line-no">098</span><span id="line-98">      return RecordAdapter.reader(this, input);</span>
+<span class="source-line-no">099</span><span id="line-99">   }</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">   @Override /* RecordReadable */</span>
+<span class="source-line-no">102</span><span id="line-102">   public boolean isRecordStreaming() {</span>
+<span class="source-line-no">103</span><span id="line-103">      return false;</span>
+<span class="source-line-no">104</span><span id="line-104">   }</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">   @Override</span>
+<span class="source-line-no">107</span><span id="line-107">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException, ExecutableException {</span>
+<span class="source-line-no">108</span><span id="line-108">      try (Reader r = pipe.getParserReader()) {</span>
+<span class="source-line-no">109</span><span id="line-109">         if (r == null)</span>
+<span class="source-line-no">110</span><span id="line-110">            return null;</span>
+<span class="source-line-no">111</span><span id="line-111">         var sections = readIniContent(r);</span>
+<span class="source-line-no">112</span><span id="line-112">         if (!type.isBean() &amp;&amp; !type.isMap())</span>
+<span class="source-line-no">113</span><span id="line-113">            throw new ParseException(this, "INI format requires bean or Map&lt;String,?&gt; target. Got: %s", type.inner().getName());</span>
+<span class="source-line-no">114</span><span id="line-114">         if (type.isMap()) {</span>
+<span class="source-line-no">115</span><span id="line-115">            var result = buildMapFromSections(sections, findParentPaths(sections), indexDescendants(sections), "");</span>
+<span class="source-line-no">116</span><span id="line-116">            return (T) convertMapToTarget(result, type);</span>
+<span class="source-line-no">117</span><span id="line-117">         }</span>
+<span class="source-line-no">118</span><span id="line-118">         var bm = toBeanMap(type.newInstance(getOuter()));</span>
+<span class="source-line-no">119</span><span id="line-119">         populateBean(bm, sections, indexDescendants(sections), "");</span>
+<span class="source-line-no">120</span><span id="line-120">         return type.cast(checkRequired(bm).getBean());</span>
+<span class="source-line-no">121</span><span id="line-121">      }</span>
+<span class="source-line-no">122</span><span id="line-122">   }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">   /**</span>
+<span class="source-line-no">125</span><span id="line-125">    * Parses INI content into section -&gt; (key -&gt; raw value) structure.</span>
+<span class="source-line-no">126</span><span id="line-126">    *</span>
+<span class="source-line-no">127</span><span id="line-127">    * @param r The reader.</span>
+<span class="source-line-no">128</span><span id="line-128">    *    &lt;br&gt;Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">129</span><span id="line-129">    * @return Map of section name to key-value map. Default section uses "".</span>
+<span class="source-line-no">130</span><span id="line-130">    */</span>
+<span class="source-line-no">131</span><span id="line-131">   protected Map&lt;String,Map&lt;String,String&gt;&gt; readIniContent(Reader r) throws IOException {</span>
+<span class="source-line-no">132</span><span id="line-132">      var sections = new LinkedHashMap&lt;String,Map&lt;String,String&gt;&gt;();</span>
+<span class="source-line-no">133</span><span id="line-133">      var current = sections.computeIfAbsent("", k -&gt; m());</span>
+<span class="source-line-no">134</span><span id="line-134">      var br = r instanceof BufferedReader r2 ? r2 : new BufferedReader(r);</span>
+<span class="source-line-no">135</span><span id="line-135">      String line;</span>
+<span class="source-line-no">136</span><span id="line-136">      while ((line = br.readLine()) != null) {</span>
+<span class="source-line-no">137</span><span id="line-137">         line = line.trim();</span>
+<span class="source-line-no">138</span><span id="line-138">         if (line.isEmpty() || line.startsWith("#"))</span>
+<span class="source-line-no">139</span><span id="line-139">            continue;</span>
+<span class="source-line-no">140</span><span id="line-140">         if (line.startsWith("[")) {</span>
+<span class="source-line-no">141</span><span id="line-141">            var end = line.indexOf(']');</span>
+<span class="source-line-no">142</span><span id="line-142">            if (end &lt; 0)</span>
+<span class="source-line-no">143</span><span id="line-143">               continue;</span>
+<span class="source-line-no">144</span><span id="line-144">            var sectionName = line.substring(1, end).trim();</span>
+<span class="source-line-no">145</span><span id="line-145">            if (sectionName.length() &gt; MAX_SECTION_NAME_LENGTH)</span>
+<span class="source-line-no">146</span><span id="line-146">               throw new ParseException(this, "Maximum section name length exceeded (%s).", MAX_SECTION_NAME_LENGTH);</span>
+<span class="source-line-no">147</span><span id="line-147">            // Section paths nested deeper than the parse-depth budget cannot be parsed, so reject them before indexing.</span>
+<span class="source-line-no">148</span><span id="line-148">            if (countOccurrences(sectionName, SECTION_PATH_DELIMITER.charAt(0)) &gt;= getMaxParseDepth())</span>
+<span class="source-line-no">149</span><span id="line-149">               throw new ParseException(this, "Maximum parse depth exceeded (%s).", getMaxParseDepth());</span>
+<span class="source-line-no">150</span><span id="line-150">            current = sections.computeIfAbsent(sectionName, k -&gt; m());</span>
+<span class="source-line-no">151</span><span id="line-151">            continue;</span>
 <span class="source-line-no">152</span><span id="line-152">         }</span>
-<span class="source-line-no">153</span><span id="line-153">      }</span>
-<span class="source-line-no">154</span><span id="line-154">      return sections;</span>
-<span class="source-line-no">155</span><span id="line-155">   }</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">   /**</span>
-<span class="source-line-no">158</span><span id="line-158">    * Splits an INI {@code key=value} / {@code key:value} (or configured-separator) line into its key and</span>
-<span class="source-line-no">159</span><span id="line-159">    * raw-value parts.</span>
-<span class="source-line-no">160</span><span id="line-160">    *</span>
-<span class="source-line-no">161</span><span id="line-161">    * &lt;p&gt;</span>
-<span class="source-line-no">162</span><span id="line-162">    * Behavior mirrors the former {@code ^([^=#\s][^=]*)\s*[=:]\s*(.*)$} regex but without its super-linear</span>
-<span class="source-line-no">163</span><span id="line-163">    * backtracking: when this session's {@link IniParser.Builder#kvSeparator(char) kvSeparator} is left at its</span>
-<span class="source-line-no">164</span><span id="line-164">    * default (&lt;c&gt;=&lt;/c&gt;), an {@code '='} delimiter (if present) binds to the first {@code '='}; otherwise the</span>
-<span class="source-line-no">165</span><span id="line-165">    * last {@code ':'} is used (unchanged legacy behavior). When a non-default {@code kvSeparator} has been</span>
-<span class="source-line-no">166</span><span id="line-166">    * configured (e.g. to round-trip an {@link IniSerializer} that was configured with a matching</span>
-<span class="source-line-no">167</span><span id="line-167">    * {@code kvSeparator}), only that character is recognized as the delimiter. Surrounding whitespace is left</span>
-<span class="source-line-no">168</span><span id="line-168">    * in place (callers trim).</span>
-<span class="source-line-no">169</span><span id="line-169">    *</span>
-<span class="source-line-no">170</span><span id="line-170">    * @param line The (already-trimmed) candidate line.</span>
-<span class="source-line-no">171</span><span id="line-171">    * @return A two-element array of {raw-key, raw-value}, or &lt;jk&gt;null&lt;/jk&gt; if the line is not a key/value pair.</span>
-<span class="source-line-no">172</span><span id="line-172">    */</span>
-<span class="source-line-no">173</span><span id="line-173">   @SuppressWarnings({</span>
-<span class="source-line-no">174</span><span id="line-174">      "java:S1168" // null is a distinct "not a key/value pair" sentinel; the caller guards on != null before indexing, so an empty array would change parse semantics.</span>
-<span class="source-line-no">175</span><span id="line-175">   })</span>
-<span class="source-line-no">176</span><span id="line-176">   private String[] splitKeyValue(String line) {</span>
-<span class="source-line-no">177</span><span id="line-177">      if (line.isEmpty())</span>
-<span class="source-line-no">178</span><span id="line-178">         return null;</span>
-<span class="source-line-no">179</span><span id="line-179">      var first = line.charAt(0);</span>
-<span class="source-line-no">180</span><span id="line-180">      if (first == '=' || first == '#' || Character.isWhitespace(first))</span>
-<span class="source-line-no">181</span><span id="line-181">         return null;</span>
-<span class="source-line-no">182</span><span id="line-182">      var sep = ctx.kvSeparator;</span>
-<span class="source-line-no">183</span><span id="line-183">      var idx = line.indexOf(sep);</span>
-<span class="source-line-no">184</span><span id="line-184">      if (idx &lt; 0 &amp;&amp; sep == '=')</span>
-<span class="source-line-no">185</span><span id="line-185">         idx = line.lastIndexOf(':');</span>
-<span class="source-line-no">186</span><span id="line-186">      if (idx &lt; 1)</span>
-<span class="source-line-no">187</span><span id="line-187">         return null;</span>
-<span class="source-line-no">188</span><span id="line-188">      return new String[] { line.substring(0, idx), line.substring(idx + 1) };</span>
-<span class="source-line-no">189</span><span id="line-189">   }</span>
-<span class="source-line-no">190</span><span id="line-190"></span>
-<span class="source-line-no">191</span><span id="line-191">   private void populateBean(BeanMap&lt;?&gt; bm, Map&lt;String,Map&lt;String,String&gt;&gt; sections, String sectionPath) throws ParseException, ExecutableException {</span>
-<span class="source-line-no">192</span><span id="line-192">      var defaultSection = sections.get(sectionPath);</span>
-<span class="source-line-no">193</span><span id="line-193">      if (defaultSection != null) {</span>
-<span class="source-line-no">194</span><span id="line-194">         for (Entry&lt;String,String&gt; e : defaultSection.entrySet()) {</span>
-<span class="source-line-no">195</span><span id="line-195">            var key = e.getKey();</span>
-<span class="source-line-no">196</span><span id="line-196">            var rawValue = e.getValue();</span>
-<span class="source-line-no">197</span><span id="line-197">            var pMeta = bm.getMeta().getProperties().get(key);</span>
-<span class="source-line-no">198</span><span id="line-198">            if (pMeta == null &amp;&amp; isIgnoreUnknownBeanProperties())</span>
-<span class="source-line-no">199</span><span id="line-199">               continue;</span>
-<span class="source-line-no">200</span><span id="line-200">            if (pMeta == null)</span>
-<span class="source-line-no">201</span><span id="line-201">               throw new ParseException(this, "Unknown property '%s'", key);</span>
-<span class="source-line-no">202</span><span id="line-202">            var value = readValue(rawValue, (ClassMeta&lt;?&gt;) pMeta.getBeanInfo());</span>
-<span class="source-line-no">203</span><span id="line-203">            bm.put(key, value);</span>
-<span class="source-line-no">204</span><span id="line-204">         }</span>
-<span class="source-line-no">205</span><span id="line-205">      }</span>
-<span class="source-line-no">206</span><span id="line-206">      // Process nested sections</span>
-<span class="source-line-no">207</span><span id="line-207">      for (var entry : sections.entrySet()) {</span>
-<span class="source-line-no">208</span><span id="line-208">         var sectionName = entry.getKey();</span>
-<span class="source-line-no">209</span><span id="line-209">         var sub = entry.getValue();</span>
-<span class="source-line-no">210</span><span id="line-210">         if (sectionName.equals(sectionPath))</span>
-<span class="source-line-no">211</span><span id="line-211">            continue;</span>
-<span class="source-line-no">212</span><span id="line-212">         var isChild = sectionPath.isEmpty() ? !sectionName.contains(SECTION_PATH_DELIMITER)</span>
-<span class="source-line-no">213</span><span id="line-213">            : sectionName.startsWith(sectionPath + SECTION_PATH_DELIMITER);</span>
-<span class="source-line-no">214</span><span id="line-214">         if (!isChild)</span>
-<span class="source-line-no">215</span><span id="line-215">            continue;</span>
-<span class="source-line-no">216</span><span id="line-216">         var childName = sectionPath.isEmpty() ? sectionName</span>
-<span class="source-line-no">217</span><span id="line-217">            : sectionName.substring(sectionPath.length() + SECTION_PATH_DELIMITER.length()).split(Pattern.quote(SECTION_PATH_DELIMITER))[0];</span>
-<span class="source-line-no">218</span><span id="line-218">         var pMeta = bm.getMeta().getProperties().get(childName);</span>
-<span class="source-line-no">219</span><span id="line-219">         if (pMeta == null &amp;&amp; isIgnoreUnknownBeanProperties())</span>
-<span class="source-line-no">220</span><span id="line-220">            continue;</span>
-<span class="source-line-no">221</span><span id="line-221">         if (pMeta == null)</span>
-<span class="source-line-no">222</span><span id="line-222">            continue;</span>
-<span class="source-line-no">223</span><span id="line-223">         var cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">224</span><span id="line-224">         var childPath = sectionPath.isEmpty() ? childName : sectionPath + SECTION_PATH_DELIMITER + childName;</span>
-<span class="source-line-no">225</span><span id="line-225">         if (cMeta.isBean()) {</span>
-<span class="source-line-no">226</span><span id="line-226">            var child = toBeanMap(cMeta.newInstance(getOuter()));</span>
-<span class="source-line-no">227</span><span id="line-227">            populateBean(child, sections, childPath);</span>
-<span class="source-line-no">228</span><span id="line-228">            bm.put(childName, checkRequired(child).getBean());</span>
-<span class="source-line-no">229</span><span id="line-229">         } else if (cMeta.isMap() &amp;&amp; sub != null) {</span>
-<span class="source-line-no">230</span><span id="line-230">            var valueType = cMeta.getValueType();</span>
-<span class="source-line-no">231</span><span id="line-231">            if (valueType == null)</span>
-<span class="source-line-no">232</span><span id="line-232">               valueType = object();</span>
-<span class="source-line-no">233</span><span id="line-233">            var map = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">234</span><span id="line-234">            for (Entry&lt;String,String&gt; e : sub.entrySet())</span>
-<span class="source-line-no">235</span><span id="line-235">               map.put(e.getKey(), readValue(e.getValue(), valueType));</span>
-<span class="source-line-no">236</span><span id="line-236">            bm.put(childName, convertMapToTarget(map, cMeta));</span>
-<span class="source-line-no">237</span><span id="line-237">         } else if (cMeta.isMap()) {</span>
-<span class="source-line-no">238</span><span id="line-238">            // sub == null: no literal header line for this section, only reachable via nested paths.</span>
-<span class="source-line-no">239</span><span id="line-239">         } else {</span>
-<span class="source-line-no">240</span><span id="line-240">            // The section header matched a real (known) bean property, but its declared type is neither</span>
-<span class="source-line-no">241</span><span id="line-241">            // a bean nor a map shape that a section's key/value content can be poured into (e.g. a plain</span>
-<span class="source-line-no">242</span><span id="line-242">            // scalar). Unlike an unmatched section name (see above), this is a genuine type mismatch on a</span>
-<span class="source-line-no">243</span><span id="line-243">            // property we DO know about, so surface it instead of silently dropping the section's data.</span>
-<span class="source-line-no">244</span><span id="line-244">            throw new ParseException(this, "Cannot populate property '%s' of type '%s' from INI section '%s'; expected a bean or map type.", childName, cMeta, sectionName);</span>
-<span class="source-line-no">245</span><span id="line-245">         }</span>
-<span class="source-line-no">246</span><span id="line-246">      }</span>
-<span class="source-line-no">247</span><span id="line-247">   }</span>
-<span class="source-line-no">248</span><span id="line-248"></span>
-<span class="source-line-no">249</span><span id="line-249">   private Map&lt;String,Object&gt; buildMapFromSections(Map&lt;String,Map&lt;String,String&gt;&gt; sections, String sectionPath) throws ParseException, ExecutableException {</span>
-<span class="source-line-no">250</span><span id="line-250">      var result = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">251</span><span id="line-251">      var defaultSection = sections.get(sectionPath);</span>
-<span class="source-line-no">252</span><span id="line-252">      if (defaultSection != null) {</span>
-<span class="source-line-no">253</span><span id="line-253">         for (Entry&lt;String,String&gt; e : defaultSection.entrySet())</span>
-<span class="source-line-no">254</span><span id="line-254">            result.put(e.getKey(), readValue(e.getValue(), object()));</span>
-<span class="source-line-no">255</span><span id="line-255">      }</span>
-<span class="source-line-no">256</span><span id="line-256">      for (var entry : sections.entrySet()) {</span>
-<span class="source-line-no">257</span><span id="line-257">         var sectionName = entry.getKey();</span>
-<span class="source-line-no">258</span><span id="line-258">         var childSection = entry.getValue();</span>
-<span class="source-line-no">259</span><span id="line-259">         if (sectionName.equals(sectionPath))</span>
-<span class="source-line-no">260</span><span id="line-260">            continue;</span>
-<span class="source-line-no">261</span><span id="line-261">         // Every non-root section is nested under "" by definition, so at the root level a</span>
-<span class="source-line-no">262</span><span id="line-262">         // grandchild-only section (e.g. "employment/company" with no literal "[employment]" header)</span>
-<span class="source-line-no">263</span><span id="line-263">         // must still be recognized as belonging to the "employment" subtree -- restricting root-level</span>
-<span class="source-line-no">264</span><span id="line-264">         // children to sections with no delimiter at all silently dropped that whole subtree.</span>
-<span class="source-line-no">265</span><span id="line-265">         var isChild = sectionPath.isEmpty() || sectionName.startsWith(sectionPath + SECTION_PATH_DELIMITER);</span>
-<span class="source-line-no">266</span><span id="line-266">         if (!isChild)</span>
-<span class="source-line-no">267</span><span id="line-267">            continue;</span>
-<span class="source-line-no">268</span><span id="line-268">         var childName = sectionPath.isEmpty() ? sectionName.split(Pattern.quote(SECTION_PATH_DELIMITER))[0]</span>
-<span class="source-line-no">269</span><span id="line-269">            : sectionName.substring(sectionPath.length() + SECTION_PATH_DELIMITER.length()).split(Pattern.quote(SECTION_PATH_DELIMITER))[0];</span>
-<span class="source-line-no">270</span><span id="line-270">         if (result.containsKey(childName))</span>
-<span class="source-line-no">271</span><span id="line-271">            continue;</span>
-<span class="source-line-no">272</span><span id="line-272">         var childPath = sectionPath.isEmpty() ? childName : sectionPath + SECTION_PATH_DELIMITER + childName;</span>
-<span class="source-line-no">273</span><span id="line-273">         var hasNested = sections.keySet().stream().anyMatch(s -&gt; s.startsWith(childPath + SECTION_PATH_DELIMITER));</span>
-<span class="source-line-no">274</span><span id="line-274">         if (hasNested) {</span>
-<span class="source-line-no">275</span><span id="line-275">            result.put(childName, buildMapFromSections(sections, childPath));</span>
-<span class="source-line-no">276</span><span id="line-276">         } else if (childSection != null) {</span>
-<span class="source-line-no">277</span><span id="line-277">            var map = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">278</span><span id="line-278">            for (Entry&lt;String,String&gt; e : childSection.entrySet())</span>
-<span class="source-line-no">279</span><span id="line-279">               map.put(e.getKey(), readValue(e.getValue(), object()));</span>
-<span class="source-line-no">280</span><span id="line-280">            result.put(childName, map);</span>
-<span class="source-line-no">281</span><span id="line-281">         }</span>
-<span class="source-line-no">282</span><span id="line-282">      }</span>
-<span class="source-line-no">283</span><span id="line-283">      return result;</span>
-<span class="source-line-no">284</span><span id="line-284">   }</span>
-<span class="source-line-no">285</span><span id="line-285"></span>
-<span class="source-line-no">286</span><span id="line-286">   private Object readValue(String raw, ClassMeta&lt;?&gt; targetType) throws ParseException, ExecutableException {</span>
-<span class="source-line-no">287</span><span id="line-287">      if (raw == null)</span>
-<span class="source-line-no">288</span><span id="line-288">         return null;</span>
-<span class="source-line-no">289</span><span id="line-289">      var trimmed = raw.trim();</span>
-<span class="source-line-no">290</span><span id="line-290">      if (eq(trimmed, "null"))</span>
-<span class="source-line-no">291</span><span id="line-291">         return null;</span>
-<span class="source-line-no">292</span><span id="line-292">      if (eqic(trimmed, "true"))</span>
-<span class="source-line-no">293</span><span id="line-293">         return true;</span>
-<span class="source-line-no">294</span><span id="line-294">      if (eqic(trimmed, "false"))</span>
-<span class="source-line-no">295</span><span id="line-295">         return false;</span>
-<span class="source-line-no">296</span><span id="line-296">      if (trimmed.startsWith("'") &amp;&amp; trimmed.endsWith("'") &amp;&amp; trimmed.length() &gt;= 2) {</span>
-<span class="source-line-no">297</span><span id="line-297">         var inner = trimmed.substring(1, trimmed.length() - 1).replace("''", "'");</span>
-<span class="source-line-no">298</span><span id="line-298">         return convertToMemberType(null, inner, targetType);</span>
-<span class="source-line-no">299</span><span id="line-299">      }</span>
-<span class="source-line-no">300</span><span id="line-300">      if (trimmed.startsWith("[") || trimmed.startsWith("{"))</span>
-<span class="source-line-no">301</span><span id="line-301">         return getJson5Parser().read(trimmed, targetType);</span>
-<span class="source-line-no">302</span><span id="line-302">      if (targetType.isNumber()) {</span>
-<span class="source-line-no">303</span><span id="line-303">         try {</span>
-<span class="source-line-no">304</span><span id="line-304">            if (trimmed.contains(".") || trimmed.toLowerCase(Locale.ROOT).contains("e"))</span>
-<span class="source-line-no">305</span><span id="line-305">               return Double.parseDouble(trimmed);</span>
-<span class="source-line-no">306</span><span id="line-306">            return Long.parseLong(trimmed);</span>
-<span class="source-line-no">307</span><span id="line-307">         } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
-<span class="source-line-no">308</span><span id="line-308">            return convertToMemberType(null, trimmed, targetType);</span>
-<span class="source-line-no">309</span><span id="line-309">         }</span>
-<span class="source-line-no">310</span><span id="line-310">      }</span>
-<span class="source-line-no">311</span><span id="line-311">      if (targetType.isDate())</span>
-<span class="source-line-no">312</span><span id="line-312">         return readDate(trimmed, targetType);</span>
-<span class="source-line-no">313</span><span id="line-313">      if (targetType.isCalendar())</span>
-<span class="source-line-no">314</span><span id="line-314">         return readCalendar(trimmed, targetType);</span>
-<span class="source-line-no">315</span><span id="line-315">      if (targetType.isTemporal())</span>
-<span class="source-line-no">316</span><span id="line-316">         return readTemporal(trimmed, targetType);</span>
-<span class="source-line-no">317</span><span id="line-317">      if (targetType.isDuration())</span>
-<span class="source-line-no">318</span><span id="line-318">         return readDuration(trimmed);</span>
-<span class="source-line-no">319</span><span id="line-319">      if (targetType.isPeriod())</span>
-<span class="source-line-no">320</span><span id="line-320">         return readPeriod(trimmed);</span>
-<span class="source-line-no">321</span><span id="line-321">      return convertToMemberType(null, trimmed, targetType);</span>
-<span class="source-line-no">322</span><span id="line-322">   }</span>
-<span class="source-line-no">323</span><span id="line-323"></span>
-<span class="source-line-no">324</span><span id="line-324">   /**</span>
-<span class="source-line-no">325</span><span id="line-325">    * Returns a Json5 parser configured with this session's {@link MarshallingContext}.</span>
-<span class="source-line-no">326</span><span id="line-326">    *</span>
-<span class="source-line-no">327</span><span id="line-327">    * &lt;p&gt;</span>
-<span class="source-line-no">328</span><span id="line-328">    * Required so that format hints carried on the parent {@code IniParser} context (e.g.</span>
-<span class="source-line-no">329</span><span id="line-329">    * {@link LocaleFormat}, {@link TimeZoneFormat}) are honored</span>
-<span class="source-line-no">330</span><span id="line-330">    * when nested JSON5-encoded collection/map values are deserialized.  Using {@code Json5Parser.DEFAULT}</span>
-<span class="source-line-no">331</span><span id="line-331">    * here would silently drop those hints and fall back to the format-default behavior.</span>
-<span class="source-line-no">332</span><span id="line-332">    *</span>
-<span class="source-line-no">333</span><span id="line-333">    * &lt;p&gt;</span>
-<span class="source-line-no">334</span><span id="line-334">    * Memoized via {@link Memoizer} — first call constructs the parser; subsequent calls return</span>
-<span class="source-line-no">335</span><span id="line-335">    * the cached instance.  {@link #readValue} calls this once per JSON5-encoded value, so a single</span>
-<span class="source-line-no">336</span><span id="line-336">    * builder-construction + parser-instantiation is amortized across the whole INI document rather</span>
-<span class="source-line-no">337</span><span id="line-337">    * than repeated for every {@code […]} / {@code {…}} value.</span>
-<span class="source-line-no">338</span><span id="line-338">    *</span>
-<span class="source-line-no">339</span><span id="line-339">    * &lt;p&gt;</span>
-<span class="source-line-no">340</span><span id="line-340">    * List-of-{@link Locale} values written under {@link LocaleFormat#UNDERSCORE}</span>
-<span class="source-line-no">341</span><span id="line-341">    * (wire form {@code "en_US"}) were being parsed via {@code Locale.forLanguageTag("en_US")} (BCP_47 default)</span>
-<span class="source-line-no">342</span><span id="line-342">    * which returns {@link Locale#ROOT}, dropping the locale content.</span>
-<span class="source-line-no">343</span><span id="line-343">    */</span>
-<span class="source-line-no">344</span><span id="line-344">   private JsonParser getJson5Parser() {</span>
-<span class="source-line-no">345</span><span id="line-345">      return json5Parser.get();</span>
-<span class="source-line-no">346</span><span id="line-346">   }</span>
-<span class="source-line-no">347</span><span id="line-347"></span>
-<span class="source-line-no">348</span><span id="line-348">   private static Object convertMapToTarget(Map&lt;String,Object&gt; map, ClassMeta&lt;?&gt; type) throws ParseException, ExecutableException {</span>
-<span class="source-line-no">349</span><span id="line-349">      if (JsonMap.class.isAssignableFrom(type.inner()))</span>
-<span class="source-line-no">350</span><span id="line-350">         return new JsonMap(map);</span>
-<span class="source-line-no">351</span><span id="line-351">      return map;</span>
-<span class="source-line-no">352</span><span id="line-352">   }</span>
-<span class="source-line-no">353</span><span id="line-353"></span>
-<span class="source-line-no">354</span><span id="line-354">   private static String stripInlineComment(String value) {</span>
-<span class="source-line-no">355</span><span id="line-355">      if (value == null || !value.contains("#"))</span>
-<span class="source-line-no">356</span><span id="line-356">         return value;</span>
-<span class="source-line-no">357</span><span id="line-357">      var inQuote = false;</span>
-<span class="source-line-no">358</span><span id="line-358">      for (var i = 0; i &lt; value.length(); i++) {</span>
-<span class="source-line-no">359</span><span id="line-359">         var c = value.charAt(i);</span>
-<span class="source-line-no">360</span><span id="line-360">         if (c == '\'')</span>
-<span class="source-line-no">361</span><span id="line-361">            inQuote = !inQuote;</span>
-<span class="source-line-no">362</span><span id="line-362">         else if (c == '#' &amp;&amp; !inQuote)</span>
-<span class="source-line-no">363</span><span id="line-363">            return value.substring(0, i).trim();</span>
-<span class="source-line-no">364</span><span id="line-364">      }</span>
-<span class="source-line-no">365</span><span id="line-365">      return value;</span>
-<span class="source-line-no">366</span><span id="line-366">   }</span>
-<span class="source-line-no">367</span><span id="line-367">}</span>
+<span class="source-line-no">153</span><span id="line-153">         var kv = splitKeyValue(line);</span>
+<span class="source-line-no">154</span><span id="line-154">         if (kv != null) {</span>
+<span class="source-line-no">155</span><span id="line-155">            var key = kv[0].trim();</span>
+<span class="source-line-no">156</span><span id="line-156">            var value = kv[1].trim();</span>
+<span class="source-line-no">157</span><span id="line-157">            // Strip inline comment (# ...) from value (when not inside quotes)</span>
+<span class="source-line-no">158</span><span id="line-158">            value = stripInlineComment(value);</span>
+<span class="source-line-no">159</span><span id="line-159">            current.put(key, value);</span>
+<span class="source-line-no">160</span><span id="line-160">         }</span>
+<span class="source-line-no">161</span><span id="line-161">      }</span>
+<span class="source-line-no">162</span><span id="line-162">      return sections;</span>
+<span class="source-line-no">163</span><span id="line-163">   }</span>
+<span class="source-line-no">164</span><span id="line-164"></span>
+<span class="source-line-no">165</span><span id="line-165">   private static int countOccurrences(String s, char c) {</span>
+<span class="source-line-no">166</span><span id="line-166">      var n = 0;</span>
+<span class="source-line-no">167</span><span id="line-167">      for (var i = 0; i &lt; s.length(); i++)</span>
+<span class="source-line-no">168</span><span id="line-168">         if (s.charAt(i) == c)</span>
+<span class="source-line-no">169</span><span id="line-169">            n++;</span>
+<span class="source-line-no">170</span><span id="line-170">      return n;</span>
+<span class="source-line-no">171</span><span id="line-171">   }</span>
+<span class="source-line-no">172</span><span id="line-172"></span>
+<span class="source-line-no">173</span><span id="line-173">   /**</span>
+<span class="source-line-no">174</span><span id="line-174">    * Splits an INI {@code key=value} / {@code key:value} (or configured-separator) line into its key and</span>
+<span class="source-line-no">175</span><span id="line-175">    * raw-value parts.</span>
+<span class="source-line-no">176</span><span id="line-176">    *</span>
+<span class="source-line-no">177</span><span id="line-177">    * &lt;p&gt;</span>
+<span class="source-line-no">178</span><span id="line-178">    * Behavior mirrors the former {@code ^([^=#\s][^=]*)\s*[=:]\s*(.*)$} regex but without its super-linear</span>
+<span class="source-line-no">179</span><span id="line-179">    * backtracking: when this session's {@link IniParser.Builder#kvSeparator(char) kvSeparator} is left at its</span>
+<span class="source-line-no">180</span><span id="line-180">    * default (&lt;c&gt;=&lt;/c&gt;), an {@code '='} delimiter (if present) binds to the first {@code '='}; otherwise the</span>
+<span class="source-line-no">181</span><span id="line-181">    * last {@code ':'} is used (unchanged legacy behavior). When a non-default {@code kvSeparator} has been</span>
+<span class="source-line-no">182</span><span id="line-182">    * configured (e.g. to round-trip an {@link IniSerializer} that was configured with a matching</span>
+<span class="source-line-no">183</span><span id="line-183">    * {@code kvSeparator}), only that character is recognized as the delimiter. Surrounding whitespace is left</span>
+<span class="source-line-no">184</span><span id="line-184">    * in place (callers trim).</span>
+<span class="source-line-no">185</span><span id="line-185">    *</span>
+<span class="source-line-no">186</span><span id="line-186">    * @param line The (already-trimmed) candidate line.</span>
+<span class="source-line-no">187</span><span id="line-187">    * @return A two-element array of {raw-key, raw-value}, or &lt;jk&gt;null&lt;/jk&gt; if the line is not a key/value pair.</span>
+<span class="source-line-no">188</span><span id="line-188">    */</span>
+<span class="source-line-no">189</span><span id="line-189">   @SuppressWarnings({</span>
+<span class="source-line-no">190</span><span id="line-190">      "java:S1168" // null is a distinct "not a key/value pair" sentinel; the caller guards on != null before indexing, so an empty array would change parse semantics.</span>
+<span class="source-line-no">191</span><span id="line-191">   })</span>
+<span class="source-line-no">192</span><span id="line-192">   private String[] splitKeyValue(String line) {</span>
+<span class="source-line-no">193</span><span id="line-193">      if (line.isEmpty())</span>
+<span class="source-line-no">194</span><span id="line-194">         return null;</span>
+<span class="source-line-no">195</span><span id="line-195">      var first = line.charAt(0);</span>
+<span class="source-line-no">196</span><span id="line-196">      if (first == '=' || first == '#' || Character.isWhitespace(first))</span>
+<span class="source-line-no">197</span><span id="line-197">         return null;</span>
+<span class="source-line-no">198</span><span id="line-198">      var sep = ctx.kvSeparator;</span>
+<span class="source-line-no">199</span><span id="line-199">      var idx = line.indexOf(sep);</span>
+<span class="source-line-no">200</span><span id="line-200">      if (idx &lt; 0 &amp;&amp; sep == '=')</span>
+<span class="source-line-no">201</span><span id="line-201">         idx = line.lastIndexOf(':');</span>
+<span class="source-line-no">202</span><span id="line-202">      if (idx &lt; 1)</span>
+<span class="source-line-no">203</span><span id="line-203">         return null;</span>
+<span class="source-line-no">204</span><span id="line-204">      return new String[] { line.substring(0, idx), line.substring(idx + 1) };</span>
+<span class="source-line-no">205</span><span id="line-205">   }</span>
+<span class="source-line-no">206</span><span id="line-206"></span>
+<span class="source-line-no">207</span><span id="line-207">   private void populateBean(BeanMap&lt;?&gt; bm, Map&lt;String,Map&lt;String,String&gt;&gt; sections, Map&lt;String,List&lt;Entry&lt;String,Map&lt;String,String&gt;&gt;&gt;&gt; descendants, String sectionPath) throws ParseException, ExecutableException {</span>
+<span class="source-line-no">208</span><span id="line-208">      enterParseDepth();</span>
+<span class="source-line-no">209</span><span id="line-209">      try {</span>
+<span class="source-line-no">210</span><span id="line-210">         populateBeanImpl(bm, sections, descendants, sectionPath);</span>
+<span class="source-line-no">211</span><span id="line-211">      } finally {</span>
+<span class="source-line-no">212</span><span id="line-212">         exitParseDepth();</span>
+<span class="source-line-no">213</span><span id="line-213">      }</span>
+<span class="source-line-no">214</span><span id="line-214">   }</span>
+<span class="source-line-no">215</span><span id="line-215"></span>
+<span class="source-line-no">216</span><span id="line-216">   private void populateBeanImpl(BeanMap&lt;?&gt; bm, Map&lt;String,Map&lt;String,String&gt;&gt; sections, Map&lt;String,List&lt;Entry&lt;String,Map&lt;String,String&gt;&gt;&gt;&gt; descendants, String sectionPath) throws ParseException, ExecutableException {</span>
+<span class="source-line-no">217</span><span id="line-217">      var defaultSection = sections.get(sectionPath);</span>
+<span class="source-line-no">218</span><span id="line-218">      if (defaultSection != null) {</span>
+<span class="source-line-no">219</span><span id="line-219">         for (Entry&lt;String,String&gt; e : defaultSection.entrySet()) {</span>
+<span class="source-line-no">220</span><span id="line-220">            var key = e.getKey();</span>
+<span class="source-line-no">221</span><span id="line-221">            var rawValue = e.getValue();</span>
+<span class="source-line-no">222</span><span id="line-222">            var pMeta = bm.getMeta().getProperties().get(key);</span>
+<span class="source-line-no">223</span><span id="line-223">            if (pMeta == null &amp;&amp; isIgnoreUnknownBeanProperties())</span>
+<span class="source-line-no">224</span><span id="line-224">               continue;</span>
+<span class="source-line-no">225</span><span id="line-225">            if (pMeta == null)</span>
+<span class="source-line-no">226</span><span id="line-226">               throw new ParseException(this, "Unknown property '%s'", key);</span>
+<span class="source-line-no">227</span><span id="line-227">            var value = readValue(rawValue, (ClassMeta&lt;?&gt;) pMeta.getBeanInfo());</span>
+<span class="source-line-no">228</span><span id="line-228">            bm.put(key, value);</span>
+<span class="source-line-no">229</span><span id="line-229">         }</span>
+<span class="source-line-no">230</span><span id="line-230">      }</span>
+<span class="source-line-no">231</span><span id="line-231">      // Process nested sections</span>
+<span class="source-line-no">232</span><span id="line-232">      var populatedChildren = new HashSet&lt;String&gt;();</span>
+<span class="source-line-no">233</span><span id="line-233">      for (var entry : descendants.getOrDefault(sectionPath, List.of())) {</span>
+<span class="source-line-no">234</span><span id="line-234">         var sectionName = entry.getKey();</span>
+<span class="source-line-no">235</span><span id="line-235">         var sub = entry.getValue();</span>
+<span class="source-line-no">236</span><span id="line-236">         if (sectionName.equals(sectionPath))</span>
+<span class="source-line-no">237</span><span id="line-237">            continue;</span>
+<span class="source-line-no">238</span><span id="line-238">         var isChild = sectionPath.isEmpty() ? !sectionName.contains(SECTION_PATH_DELIMITER)</span>
+<span class="source-line-no">239</span><span id="line-239">            : sectionName.startsWith(sectionPath + SECTION_PATH_DELIMITER);</span>
+<span class="source-line-no">240</span><span id="line-240">         if (!isChild)</span>
+<span class="source-line-no">241</span><span id="line-241">            continue;</span>
+<span class="source-line-no">242</span><span id="line-242">         var childName = sectionPath.isEmpty() ? sectionName</span>
+<span class="source-line-no">243</span><span id="line-243">            : sectionName.substring(sectionPath.length() + SECTION_PATH_DELIMITER.length()).split(Pattern.quote(SECTION_PATH_DELIMITER))[0];</span>
+<span class="source-line-no">244</span><span id="line-244">         var pMeta = bm.getMeta().getProperties().get(childName);</span>
+<span class="source-line-no">245</span><span id="line-245">         if (pMeta == null &amp;&amp; isIgnoreUnknownBeanProperties())</span>
+<span class="source-line-no">246</span><span id="line-246">            continue;</span>
+<span class="source-line-no">247</span><span id="line-247">         if (pMeta == null)</span>
+<span class="source-line-no">248</span><span id="line-248">            continue;</span>
+<span class="source-line-no">249</span><span id="line-249">         var cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
+<span class="source-line-no">250</span><span id="line-250">         var childPath = sectionPath.isEmpty() ? childName : sectionPath + SECTION_PATH_DELIMITER + childName;</span>
+<span class="source-line-no">251</span><span id="line-251">         if (cMeta.isBean()) {</span>
+<span class="source-line-no">252</span><span id="line-252">            // Each nested bean is populated once per level, regardless of how many sections share its prefix.</span>
+<span class="source-line-no">253</span><span id="line-253">            if (! populatedChildren.add(childName))</span>
+<span class="source-line-no">254</span><span id="line-254">               continue;</span>
+<span class="source-line-no">255</span><span id="line-255">            var child = toBeanMap(cMeta.newInstance(getOuter()));</span>
+<span class="source-line-no">256</span><span id="line-256">            populateBean(child, sections, descendants, childPath);</span>
+<span class="source-line-no">257</span><span id="line-257">            bm.put(childName, checkRequired(child).getBean());</span>
+<span class="source-line-no">258</span><span id="line-258">         } else if (cMeta.isMap() &amp;&amp; sub != null) {</span>
+<span class="source-line-no">259</span><span id="line-259">            var valueType = cMeta.getValueType();</span>
+<span class="source-line-no">260</span><span id="line-260">            if (valueType == null)</span>
+<span class="source-line-no">261</span><span id="line-261">               valueType = object();</span>
+<span class="source-line-no">262</span><span id="line-262">            var map = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">263</span><span id="line-263">            for (Entry&lt;String,String&gt; e : sub.entrySet())</span>
+<span class="source-line-no">264</span><span id="line-264">               map.put(e.getKey(), readValue(e.getValue(), valueType));</span>
+<span class="source-line-no">265</span><span id="line-265">            bm.put(childName, convertMapToTarget(map, cMeta));</span>
+<span class="source-line-no">266</span><span id="line-266">         } else if (cMeta.isMap()) {</span>
+<span class="source-line-no">267</span><span id="line-267">            // sub == null: no literal header line for this section, only reachable via nested paths.</span>
+<span class="source-line-no">268</span><span id="line-268">         } else {</span>
+<span class="source-line-no">269</span><span id="line-269">            // The section header matched a real (known) bean property, but its declared type is neither</span>
+<span class="source-line-no">270</span><span id="line-270">            // a bean nor a map shape that a section's key/value content can be poured into (e.g. a plain</span>
+<span class="source-line-no">271</span><span id="line-271">            // scalar). Unlike an unmatched section name (see above), this is a genuine type mismatch on a</span>
+<span class="source-line-no">272</span><span id="line-272">            // property we DO know about, so surface it instead of silently dropping the section's data.</span>
+<span class="source-line-no">273</span><span id="line-273">            throw new ParseException(this, "Cannot populate property '%s' of type '%s' from INI section '%s'; expected a bean or map type.", childName, cMeta, sectionName);</span>
+<span class="source-line-no">274</span><span id="line-274">         }</span>
+<span class="source-line-no">275</span><span id="line-275">      }</span>
+<span class="source-line-no">276</span><span id="line-276">   }</span>
+<span class="source-line-no">277</span><span id="line-277"></span>
+<span class="source-line-no">278</span><span id="line-278">   /**</span>
+<span class="source-line-no">279</span><span id="line-279">    * Indexes every non-root section under each of its ancestor paths (including the root path &lt;js&gt;""&lt;/js&gt;), in section order,</span>
+<span class="source-line-no">280</span><span id="line-280">    * so that each recursion level only visits its own descendants instead of rescanning every section.</span>
+<span class="source-line-no">281</span><span id="line-281">    */</span>
+<span class="source-line-no">282</span><span id="line-282">   private static Map&lt;String,List&lt;Entry&lt;String,Map&lt;String,String&gt;&gt;&gt;&gt; indexDescendants(Map&lt;String,Map&lt;String,String&gt;&gt; sections) {</span>
+<span class="source-line-no">283</span><span id="line-283">      var index = new HashMap&lt;String,List&lt;Entry&lt;String,Map&lt;String,String&gt;&gt;&gt;&gt;();</span>
+<span class="source-line-no">284</span><span id="line-284">      for (var entry : sections.entrySet()) {</span>
+<span class="source-line-no">285</span><span id="line-285">         var name = entry.getKey();</span>
+<span class="source-line-no">286</span><span id="line-286">         if (name.isEmpty())</span>
+<span class="source-line-no">287</span><span id="line-287">            continue;</span>
+<span class="source-line-no">288</span><span id="line-288">         index.computeIfAbsent("", k -&gt; new ArrayList&lt;&gt;()).add(entry);</span>
+<span class="source-line-no">289</span><span id="line-289">         var idx = name.indexOf(SECTION_PATH_DELIMITER);</span>
+<span class="source-line-no">290</span><span id="line-290">         while (idx &gt;= 0) {</span>
+<span class="source-line-no">291</span><span id="line-291">            index.computeIfAbsent(name.substring(0, idx), k -&gt; new ArrayList&lt;&gt;()).add(entry);</span>
+<span class="source-line-no">292</span><span id="line-292">            idx = name.indexOf(SECTION_PATH_DELIMITER, idx + 1);</span>
+<span class="source-line-no">293</span><span id="line-293">         }</span>
+<span class="source-line-no">294</span><span id="line-294">      }</span>
+<span class="source-line-no">295</span><span id="line-295">      return index;</span>
+<span class="source-line-no">296</span><span id="line-296">   }</span>
+<span class="source-line-no">297</span><span id="line-297"></span>
+<span class="source-line-no">298</span><span id="line-298">   /**</span>
+<span class="source-line-no">299</span><span id="line-299">    * Collects every section path that has at least one nested section beneath it, in a single pass.</span>
+<span class="source-line-no">300</span><span id="line-300">    */</span>
+<span class="source-line-no">301</span><span id="line-301">   private static Set&lt;String&gt; findParentPaths(Map&lt;String,Map&lt;String,String&gt;&gt; sections) {</span>
+<span class="source-line-no">302</span><span id="line-302">      var parents = new HashSet&lt;String&gt;();</span>
+<span class="source-line-no">303</span><span id="line-303">      for (var name : sections.keySet()) {</span>
+<span class="source-line-no">304</span><span id="line-304">         var idx = name.indexOf(SECTION_PATH_DELIMITER);</span>
+<span class="source-line-no">305</span><span id="line-305">         while (idx &gt;= 0) {</span>
+<span class="source-line-no">306</span><span id="line-306">            parents.add(name.substring(0, idx));</span>
+<span class="source-line-no">307</span><span id="line-307">            idx = name.indexOf(SECTION_PATH_DELIMITER, idx + 1);</span>
+<span class="source-line-no">308</span><span id="line-308">         }</span>
+<span class="source-line-no">309</span><span id="line-309">      }</span>
+<span class="source-line-no">310</span><span id="line-310">      return parents;</span>
+<span class="source-line-no">311</span><span id="line-311">   }</span>
+<span class="source-line-no">312</span><span id="line-312"></span>
+<span class="source-line-no">313</span><span id="line-313">   private Map&lt;String,Object&gt; buildMapFromSections(Map&lt;String,Map&lt;String,String&gt;&gt; sections, Set&lt;String&gt; parentPaths, Map&lt;String,List&lt;Entry&lt;String,Map&lt;String,String&gt;&gt;&gt;&gt; descendants, String sectionPath) throws ParseException, ExecutableException {</span>
+<span class="source-line-no">314</span><span id="line-314">      enterParseDepth();</span>
+<span class="source-line-no">315</span><span id="line-315">      try {</span>
+<span class="source-line-no">316</span><span id="line-316">         return buildMapFromSectionsImpl(sections, parentPaths, descendants, sectionPath);</span>
+<span class="source-line-no">317</span><span id="line-317">      } finally {</span>
+<span class="source-line-no">318</span><span id="line-318">         exitParseDepth();</span>
+<span class="source-line-no">319</span><span id="line-319">      }</span>
+<span class="source-line-no">320</span><span id="line-320">   }</span>
+<span class="source-line-no">321</span><span id="line-321"></span>
+<span class="source-line-no">322</span><span id="line-322">   private Map&lt;String,Object&gt; buildMapFromSectionsImpl(Map&lt;String,Map&lt;String,String&gt;&gt; sections, Set&lt;String&gt; parentPaths, Map&lt;String,List&lt;Entry&lt;String,Map&lt;String,String&gt;&gt;&gt;&gt; descendants, String sectionPath) throws ParseException, ExecutableException {</span>
+<span class="source-line-no">323</span><span id="line-323">      var result = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">324</span><span id="line-324">      var defaultSection = sections.get(sectionPath);</span>
+<span class="source-line-no">325</span><span id="line-325">      if (defaultSection != null) {</span>
+<span class="source-line-no">326</span><span id="line-326">         for (Entry&lt;String,String&gt; e : defaultSection.entrySet())</span>
+<span class="source-line-no">327</span><span id="line-327">            result.put(e.getKey(), readValue(e.getValue(), object()));</span>
+<span class="source-line-no">328</span><span id="line-328">      }</span>
+<span class="source-line-no">329</span><span id="line-329">      for (var entry : descendants.getOrDefault(sectionPath, List.of())) {</span>
+<span class="source-line-no">330</span><span id="line-330">         var sectionName = entry.getKey();</span>
+<span class="source-line-no">331</span><span id="line-331">         var childSection = entry.getValue();</span>
+<span class="source-line-no">332</span><span id="line-332">         if (sectionName.equals(sectionPath))</span>
+<span class="source-line-no">333</span><span id="line-333">            continue;</span>
+<span class="source-line-no">334</span><span id="line-334">         // Every non-root section is nested under "" by definition, so at the root level a</span>
+<span class="source-line-no">335</span><span id="line-335">         // grandchild-only section (e.g. "employment/company" with no literal "[employment]" header)</span>
+<span class="source-line-no">336</span><span id="line-336">         // must still be recognized as belonging to the "employment" subtree -- restricting root-level</span>
+<span class="source-line-no">337</span><span id="line-337">         // children to sections with no delimiter at all silently dropped that whole subtree.</span>
+<span class="source-line-no">338</span><span id="line-338">         var isChild = sectionPath.isEmpty() || sectionName.startsWith(sectionPath + SECTION_PATH_DELIMITER);</span>
+<span class="source-line-no">339</span><span id="line-339">         if (!isChild)</span>
+<span class="source-line-no">340</span><span id="line-340">            continue;</span>
+<span class="source-line-no">341</span><span id="line-341">         var childName = sectionPath.isEmpty() ? sectionName.split(Pattern.quote(SECTION_PATH_DELIMITER))[0]</span>
+<span class="source-line-no">342</span><span id="line-342">            : sectionName.substring(sectionPath.length() + SECTION_PATH_DELIMITER.length()).split(Pattern.quote(SECTION_PATH_DELIMITER))[0];</span>
+<span class="source-line-no">343</span><span id="line-343">         if (result.containsKey(childName))</span>
+<span class="source-line-no">344</span><span id="line-344">            continue;</span>
+<span class="source-line-no">345</span><span id="line-345">         var childPath = sectionPath.isEmpty() ? childName : sectionPath + SECTION_PATH_DELIMITER + childName;</span>
+<span class="source-line-no">346</span><span id="line-346">         var hasNested = parentPaths.contains(childPath);</span>
+<span class="source-line-no">347</span><span id="line-347">         if (hasNested) {</span>
+<span class="source-line-no">348</span><span id="line-348">            result.put(childName, buildMapFromSections(sections, parentPaths, descendants, childPath));</span>
+<span class="source-line-no">349</span><span id="line-349">         } else if (childSection != null) {</span>
+<span class="source-line-no">350</span><span id="line-350">            var map = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">351</span><span id="line-351">            for (Entry&lt;String,String&gt; e : childSection.entrySet())</span>
+<span class="source-line-no">352</span><span id="line-352">               map.put(e.getKey(), readValue(e.getValue(), object()));</span>
+<span class="source-line-no">353</span><span id="line-353">            result.put(childName, map);</span>
+<span class="source-line-no">354</span><span id="line-354">         }</span>
+<span class="source-line-no">355</span><span id="line-355">      }</span>
+<span class="source-line-no">356</span><span id="line-356">      return result;</span>
+<span class="source-line-no">357</span><span id="line-357">   }</span>
+<span class="source-line-no">358</span><span id="line-358"></span>
+<span class="source-line-no">359</span><span id="line-359">   private Object readValue(String raw, ClassMeta&lt;?&gt; targetType) throws ParseException, ExecutableException {</span>
+<span class="source-line-no">360</span><span id="line-360">      if (raw == null)</span>
+<span class="source-line-no">361</span><span id="line-361">         return null;</span>
+<span class="source-line-no">362</span><span id="line-362">      var trimmed = raw.trim();</span>
+<span class="source-line-no">363</span><span id="line-363">      if (eq(trimmed, "null"))</span>
+<span class="source-line-no">364</span><span id="line-364">         return null;</span>
+<span class="source-line-no">365</span><span id="line-365">      if (eqic(trimmed, "true"))</span>
+<span class="source-line-no">366</span><span id="line-366">         return true;</span>
+<span class="source-line-no">367</span><span id="line-367">      if (eqic(trimmed, "false"))</span>
+<span class="source-line-no">368</span><span id="line-368">         return false;</span>
+<span class="source-line-no">369</span><span id="line-369">      if (trimmed.startsWith("'") &amp;&amp; trimmed.endsWith("'") &amp;&amp; trimmed.length() &gt;= 2) {</span>
+<span class="source-line-no">370</span><span id="line-370">         var inner = trimmed.substring(1, trimmed.length() - 1).replace("''", "'");</span>
+<span class="source-line-no">371</span><span id="line-371">         return convertToMemberType(null, inner, targetType);</span>
+<span class="source-line-no">372</span><span id="line-372">      }</span>
+<span class="source-line-no">373</span><span id="line-373">      if (trimmed.length() &gt;= 2 &amp;&amp; trimmed.startsWith("\"") &amp;&amp; trimmed.endsWith("\"")) {</span>
+<span class="source-line-no">374</span><span id="line-374">         // Double-quoted values carry escapes (used for text containing line breaks).</span>
+<span class="source-line-no">375</span><span id="line-375">         var text = getJson5Parser().read(trimmed, String.class);</span>
+<span class="source-line-no">376</span><span id="line-376">         return convertToMemberType(null, text, targetType);</span>
+<span class="source-line-no">377</span><span id="line-377">      }</span>
+<span class="source-line-no">378</span><span id="line-378">      if (trimmed.startsWith("[") || trimmed.startsWith("{"))</span>
+<span class="source-line-no">379</span><span id="line-379">         return getJson5Parser().read(trimmed, targetType);</span>
+<span class="source-line-no">380</span><span id="line-380">      if (targetType.isNumber()) {</span>
+<span class="source-line-no">381</span><span id="line-381">         try {</span>
+<span class="source-line-no">382</span><span id="line-382">            if (trimmed.contains(".") || trimmed.toLowerCase(Locale.ROOT).contains("e"))</span>
+<span class="source-line-no">383</span><span id="line-383">               return Double.parseDouble(trimmed);</span>
+<span class="source-line-no">384</span><span id="line-384">            return Long.parseLong(trimmed);</span>
+<span class="source-line-no">385</span><span id="line-385">         } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
+<span class="source-line-no">386</span><span id="line-386">            return convertToMemberType(null, trimmed, targetType);</span>
+<span class="source-line-no">387</span><span id="line-387">         }</span>
+<span class="source-line-no">388</span><span id="line-388">      }</span>
+<span class="source-line-no">389</span><span id="line-389">      if (targetType.isDate())</span>
+<span class="source-line-no">390</span><span id="line-390">         return readDate(trimmed, targetType);</span>
+<span class="source-line-no">391</span><span id="line-391">      if (targetType.isCalendar())</span>
+<span class="source-line-no">392</span><span id="line-392">         return readCalendar(trimmed, targetType);</span>
+<span class="source-line-no">393</span><span id="line-393">      if (targetType.isTemporal())</span>
+<span class="source-line-no">394</span><span id="line-394">         return readTemporal(trimmed, targetType);</span>
+<span class="source-line-no">395</span><span id="line-395">      if (targetType.isDuration())</span>
+<span class="source-line-no">396</span><span id="line-396">         return readDuration(trimmed);</span>
+<span class="source-line-no">397</span><span id="line-397">      if (targetType.isPeriod())</span>
+<span class="source-line-no">398</span><span id="line-398">         return readPeriod(trimmed);</span>
+<span class="source-line-no">399</span><span id="line-399">      return convertToMemberType(null, trimmed, targetType);</span>
+<span class="source-line-no">400</span><span id="line-400">   }</span>
+<span class="source-line-no">401</span><span id="line-401"></span>
+<span class="source-line-no">402</span><span id="line-402">   /**</span>
+<span class="source-line-no">403</span><span id="line-403">    * Returns a Json5 parser configured with this session's {@link MarshallingContext}.</span>
+<span class="source-line-no">404</span><span id="line-404">    *</span>
+<span class="source-line-no">405</span><span id="line-405">    * &lt;p&gt;</span>
+<span class="source-line-no">406</span><span id="line-406">    * Required so that format hints carried on the parent {@code IniParser} context (e.g.</span>
+<span class="source-line-no">407</span><span id="line-407">    * {@link LocaleFormat}, {@link TimeZoneFormat}) are honored</span>
+<span class="source-line-no">408</span><span id="line-408">    * when nested JSON5-encoded collection/map values are deserialized.  Using {@code Json5Parser.DEFAULT}</span>
+<span class="source-line-no">409</span><span id="line-409">    * here would silently drop those hints and fall back to the format-default behavior.</span>
+<span class="source-line-no">410</span><span id="line-410">    *</span>
+<span class="source-line-no">411</span><span id="line-411">    * &lt;p&gt;</span>
+<span class="source-line-no">412</span><span id="line-412">    * Memoized via {@link Memoizer} — first call constructs the parser; subsequent calls return</span>
+<span class="source-line-no">413</span><span id="line-413">    * the cached instance.  {@link #readValue} calls this once per JSON5-encoded value, so a single</span>
+<span class="source-line-no">414</span><span id="line-414">    * builder-construction + parser-instantiation is amortized across the whole INI document rather</span>
+<span class="source-line-no">415</span><span id="line-415">    * than repeated for every {@code […]} / {@code {…}} value.</span>
+<span class="source-line-no">416</span><span id="line-416">    *</span>
+<span class="source-line-no">417</span><span id="line-417">    * &lt;p&gt;</span>
+<span class="source-line-no">418</span><span id="line-418">    * List-of-{@link Locale} values written under {@link LocaleFormat#UNDERSCORE}</span>
+<span class="source-line-no">419</span><span id="line-419">    * (wire form {@code "en_US"}) were being parsed via {@code Locale.forLanguageTag("en_US")} (BCP_47 default)</span>
+<span class="source-line-no">420</span><span id="line-420">    * which returns {@link Locale#ROOT}, dropping the locale content.</span>
+<span class="source-line-no">421</span><span id="line-421">    */</span>
+<span class="source-line-no">422</span><span id="line-422">   private JsonParser getJson5Parser() {</span>
+<span class="source-line-no">423</span><span id="line-423">      return json5Parser.get();</span>
+<span class="source-line-no">424</span><span id="line-424">   }</span>
+<span class="source-line-no">425</span><span id="line-425"></span>
+<span class="source-line-no">426</span><span id="line-426">   private static Object convertMapToTarget(Map&lt;String,Object&gt; map, ClassMeta&lt;?&gt; type) throws ParseException, ExecutableException {</span>
+<span class="source-line-no">427</span><span id="line-427">      if (JsonMap.class.isAssignableFrom(type.inner()))</span>
+<span class="source-line-no">428</span><span id="line-428">         return new JsonMap(map);</span>
+<span class="source-line-no">429</span><span id="line-429">      return map;</span>
+<span class="source-line-no">430</span><span id="line-430">   }</span>
+<span class="source-line-no">431</span><span id="line-431"></span>
+<span class="source-line-no">432</span><span id="line-432">   private static String stripInlineComment(String value) {</span>
+<span class="source-line-no">433</span><span id="line-433">      if (value == null || !value.contains("#"))</span>
+<span class="source-line-no">434</span><span id="line-434">         return value;</span>
+<span class="source-line-no">435</span><span id="line-435">      if (value.startsWith("\"")) {</span>
+<span class="source-line-no">436</span><span id="line-436">         // Double-quoted value: the closing quote ends it; a backslash escapes the next character.</span>
+<span class="source-line-no">437</span><span id="line-437">         var i = 1;</span>
+<span class="source-line-no">438</span><span id="line-438">         while (i &lt; value.length()) {</span>
+<span class="source-line-no">439</span><span id="line-439">            var c = value.charAt(i);</span>
+<span class="source-line-no">440</span><span id="line-440">            if (c == '"')</span>
+<span class="source-line-no">441</span><span id="line-441">               return value.substring(0, i + 1);</span>
+<span class="source-line-no">442</span><span id="line-442">            // A backslash escapes the next character, so skip it.</span>
+<span class="source-line-no">443</span><span id="line-443">            i += (c == '\\' ? 2 : 1);</span>
+<span class="source-line-no">444</span><span id="line-444">         }</span>
+<span class="source-line-no">445</span><span id="line-445">         return value;</span>
+<span class="source-line-no">446</span><span id="line-446">      }</span>
+<span class="source-line-no">447</span><span id="line-447">      var inQuote = false;</span>
+<span class="source-line-no">448</span><span id="line-448">      for (var i = 0; i &lt; value.length(); i++) {</span>
+<span class="source-line-no">449</span><span id="line-449">         var c = value.charAt(i);</span>
+<span class="source-line-no">450</span><span id="line-450">         if (c == '\'')</span>
+<span class="source-line-no">451</span><span id="line-451">            inQuote = !inQuote;</span>
+<span class="source-line-no">452</span><span id="line-452">         else if (c == '#' &amp;&amp; !inQuote)</span>
+<span class="source-line-no">453</span><span id="line-453">            return value.substring(0, i).trim();</span>
+<span class="source-line-no">454</span><span id="line-454">      }</span>
+<span class="source-line-no">455</span><span id="line-455">      return value;</span>
+<span class="source-line-no">456</span><span id="line-456">   }</span>
+<span class="source-line-no">457</span><span id="line-457">}</span>
 
 
 

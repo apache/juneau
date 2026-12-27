@@ -71,17 +71,17 @@ loadScripts(document, 'script');</script>
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
 <div class="sub-title"><span class="package-label-in-type">Package</span>&nbsp;<a href="package-summary.html">org.apache.juneau.commons.bean</a></div>
-<h1 title="Record Class BeanMeta.BeanMetaValue" class="title">Record Class BeanMeta.BeanMetaValue&lt;T&gt;</h1>
+<h1 title="Record Class BeanMeta.BeanMetaValue" class="title">Record Class BeanMeta.BeanMetaValue&lt;B&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">java.lang.Record</a>
-<div class="inheritance">org.apache.juneau.commons.bean.BeanMeta.BeanMetaValue&lt;T&gt;</div>
+<div class="inheritance">org.apache.juneau.commons.bean.BeanMeta.BeanMetaValue&lt;B&gt;</div>
 </div>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Type Parameters:</dt>
-<dd><code>T</code> - The bean type.</dd>
+<dd><code>B</code> - The bean type.</dd>
 <dt>Record Components:</dt>
 <dd><code><span id="param-beanMeta">beanMeta</span></code> - The bean metadata, or <jk>null</jk> if the class is not a bean.</dd>
 <dd><code><span id="param-notABeanReason">notABeanReason</span></code> - The reason why the class is not a bean, or <jk>null</jk> if it is a bean.</dd>
@@ -91,7 +91,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.html" title="type parameter in BeanMeta">T</a>&gt;</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.html#line-110">BeanMeta.BeanMetaValue</a>&lt;T&gt;</span>(<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;&nbsp;beanMeta, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;notABeanReason)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.html#line-110">BeanMeta.BeanMetaValue</a>&lt;B&gt;</span>(<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;&nbsp;beanMeta, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;notABeanReason)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Represents the result of creating a BeanMeta, including the bean metadata and any reason why it's not a bean.</div>
 </section>
@@ -105,7 +105,7 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.apache.juneau.commons.bean.BeanMeta,java.lang.String)" class="member-name-link">BeanMetaValue</a><wbr>(<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;&nbsp;beanMeta,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.apache.juneau.commons.bean.BeanMeta,java.lang.String)" class="member-name-link">BeanMetaValue</a><wbr>(<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;&nbsp;beanMeta,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;notABeanReason)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>BeanMetaValue</code> record class.</div>
@@ -124,7 +124,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#beanMeta()" class="member-name-link">beanMeta</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-beanMeta"><code>beanMeta</code></a> record component.</div>
@@ -144,7 +144,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-notABeanReason"><code>notABeanReason</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;&gt;</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#optBeanMeta()" class="member-name-link">optBeanMeta</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
@@ -172,7 +172,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.commons.bean.BeanMeta,java.lang.String)">
 <h3>BeanMetaValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.BeanMetaValue.html#line-110">BeanMetaValue</a></span><wbr><span class="parameters">(<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;&nbsp;beanMeta,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.BeanMetaValue.html#line-110">BeanMetaValue</a></span><wbr><span class="parameters">(<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;&nbsp;beanMeta,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;notABeanReason)</span></div>
 <div class="block">Creates an instance of a <code>BeanMetaValue</code> record class.</div>
 <dl class="notes">
@@ -193,7 +193,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="optBeanMeta()">
 <h3>optBeanMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.BeanMetaValue.html#line-111">optBeanMeta</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.BeanMetaValue.html#line-111">optBeanMeta</a></span>()</div>
 </section>
 </li>
 <li>
@@ -240,7 +240,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="beanMeta()">
 <h3>beanMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.BeanMetaValue.html#line-110">beanMeta</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;<a href="BeanMeta.BeanMetaValue.html" title="type parameter in BeanMeta.BeanMetaValue">B</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/BeanMeta.BeanMetaValue.html#line-110">beanMeta</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-beanMeta"><code>beanMeta</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>

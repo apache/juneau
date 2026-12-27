@@ -287,7 +287,7 @@
 <a class="jxr_linenumber" name="L279" href="#L279">279</a> 		assertTrue(functionBody(views, <span class="jxr_string">"\tfunction removeDialogActionsRow("</span>).contains(<span class="jxr_string">"removeEl(el)"</span>), views);
 <a class="jxr_linenumber" name="L280" href="#L280">280</a> 	}
 <a class="jxr_linenumber" name="L281" href="#L281">281</a> 
-<a class="jxr_linenumber" name="L282" href="#L282">282</a> 	<em class="jxr_javadoccomment">/** Painters use createElement + textContent only - live result data is attacker-influenceable. */</em>
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 	<em class="jxr_javadoccomment">/** Painters use createElement + textContent only - live result data is untrusted. */</em>
 <a class="jxr_linenumber" name="L283" href="#L283">283</a> 	@Test <strong class="jxr_keyword">void</strong> a10_noInnerHtmlInAnyNewPainter() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L284" href="#L284">284</a> 		<strong class="jxr_keyword">var</strong> views = viewsJs();
 <a class="jxr_linenumber" name="L285" href="#L285">285</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> fn : List.of(<span class="jxr_string">"\tfunction paintDialogReceipt("</span>, <span class="jxr_string">"\tfunction buildModalFieldValueNode("</span>,

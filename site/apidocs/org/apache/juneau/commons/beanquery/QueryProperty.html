@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-45">QueryProperty</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-43">QueryProperty</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">One bean property as BeanQuery sees it: its column name, value type and inferred <a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery"><code>SearchType</code></a>, and how to read
  and write it.
@@ -94,10 +94,6 @@ loadScripts(document, 'script');</script>
    SearchType <jv>type</jv> = <jv>age</jv>.getSearchType();  <jc>// NUMERIC</jc>
    Object <jv>value</jv> = <jv>age</jv>.read(<jv>person</jv>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -181,7 +177,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchTypeOf(java.lang.Class)">
 <h3>searchTypeOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-92">searchTypeOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;t)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-90">searchTypeOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;t)</span></div>
 <div class="block">Infers a column's <a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery"><code>SearchType</code></a> from a property's declared type.
 
  <p>
@@ -206,7 +202,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getName()">
 <h3>getName</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-111">getName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-109">getName</a></span>()</div>
 <div class="block">Returns the property (column) name.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -217,7 +213,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getType()">
 <h3>getType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-118">getType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-116">getType</a></span>()</div>
 <div class="block">Returns the declared read type: the getter's return type, else the field type, else the setter's parameter type.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getWriteType()">
 <h3>getWriteType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-125">getWriteType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-123">getWriteType</a></span>()</div>
 <div class="block">Returns the type <a href="#write(java.lang.Object,java.lang.Object)"><code>write(Object, Object)</code></a> accepts: the setter's parameter type, else <a href="#getType()"><code>getType()</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -239,7 +235,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSearchType()">
 <h3>getSearchType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-132">getSearchType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-130">getSearchType</a></span>()</div>
 <div class="block">Returns the search type inferred from <a href="#getType()"><code>getType()</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -250,7 +246,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="canRead()">
 <h3>canRead</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-139">canRead</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-137">canRead</a></span>()</div>
 <div class="block">Returns <jk>true</jk> if the property has a getter or a field and isn't write-only.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -261,7 +257,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="canWrite()">
 <h3>canWrite</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-150">canWrite</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-148">canWrite</a></span>()</div>
 <div class="block">Returns <jk>true</jk> if the property has a setter or a non-final field.
 
  <p>
@@ -276,7 +272,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="read(java.lang.Object)">
 <h3>read</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-162">read</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;bean)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-160">read</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;bean)</span></div>
 <div class="block">Reads the property from a bean.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -294,7 +290,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="write(java.lang.Object,java.lang.Object)">
 <h3>write</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-186">write</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;bean,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-184">write</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;bean,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Writes the property on a bean.  A <jk>null</jk> for a primitive property is ignored, so the bean keeps its
  default.</div>
@@ -313,7 +309,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-207">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/QueryProperty.html#line-205">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

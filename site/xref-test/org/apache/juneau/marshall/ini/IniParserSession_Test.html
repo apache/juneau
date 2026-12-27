@@ -411,7 +411,25 @@
 <a class="jxr_linenumber" name="L403" href="#L403">403</a> 		<strong class="jxr_keyword">var</strong> m = (Map&lt;String,Object&gt;) p.read(<span class="jxr_string">"keyonly"</span>, Map.<strong class="jxr_keyword">class</strong>, String.<strong class="jxr_keyword">class</strong>, Object.<strong class="jxr_keyword">class</strong>);
 <a class="jxr_linenumber" name="L404" href="#L404">404</a> 		assertTrue(m.isEmpty(), m.toString());
 <a class="jxr_linenumber" name="L405" href="#L405">405</a> 	}
-<a class="jxr_linenumber" name="L406" href="#L406">406</a> }
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 	@Test <strong class="jxr_keyword">void</strong> z01_sectionNameWithTooManySegments_rejectedBeforeIndexing() {
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 		<strong class="jxr_keyword">var</strong> deep = <span class="jxr_string">"a/"</span>.repeat(600) + <span class="jxr_string">"a"</span>;
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 		assertThrows(ParseException.<strong class="jxr_keyword">class</strong>, () -&gt; IniParser.DEFAULT.read(<span class="jxr_string">"["</span> + deep + <span class="jxr_string">"]\nk=v\n"</span>, Map.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 	}
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 	@Test <strong class="jxr_keyword">void</strong> z02_sectionNameAtLengthLimit_accepted() {
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 		<strong class="jxr_keyword">var</strong> name = <span class="jxr_string">"a"</span>.repeat(IniParserSession.MAX_SECTION_NAME_LENGTH);
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 		<strong class="jxr_keyword">var</strong> m = (Map&lt;String,Object&gt;) IniParser.DEFAULT.read(<span class="jxr_string">"["</span> + name + <span class="jxr_string">"]\nk=v\n"</span>, Map.<strong class="jxr_keyword">class</strong>, String.<strong class="jxr_keyword">class</strong>, Object.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 		<strong class="jxr_keyword">var</strong> section = (Map&lt;String,Object&gt;) m.get(name);
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 		assertEquals(<span class="jxr_string">"v"</span>, section.get(<span class="jxr_string">"k"</span>));
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 	}
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> 	@Test <strong class="jxr_keyword">void</strong> z03_sectionNameOverLengthLimit_rejected() {
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> 		<strong class="jxr_keyword">var</strong> name = <span class="jxr_string">"a"</span>.repeat(IniParserSession.MAX_SECTION_NAME_LENGTH + 1);
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 		assertThrowsWithMessage(ParseException.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Maximum section name length exceeded"</span>,
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 			() -&gt; IniParser.DEFAULT.read(<span class="jxr_string">"["</span> + name + <span class="jxr_string">"]\nk=v\n"</span>, Map.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 	}
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

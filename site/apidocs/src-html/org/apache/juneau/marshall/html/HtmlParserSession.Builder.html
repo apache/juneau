@@ -664,7 +664,7 @@
 <span class="source-line-no">651</span><span id="line-651"></span>
 <span class="source-line-no">652</span><span id="line-652">   private void skipTag(XmlReader r, HtmlTag...expected) throws ParseException, XMLStreamException {</span>
 <span class="source-line-no">653</span><span id="line-653">      var tag = HtmlTag.forEvent(this, r);</span>
-<span class="source-line-no">654</span><span id="line-654">      if (tag.isOneOf(expected))</span>
+<span class="source-line-no">654</span><span id="line-654">      if (nn(tag) &amp;&amp; tag.isOneOf(expected))</span>
 <span class="source-line-no">655</span><span id="line-655">         r.next();</span>
 <span class="source-line-no">656</span><span id="line-656">      else</span>
 <span class="source-line-no">657</span><span id="line-657">         throw new ParseException(this, "Unexpected tag: '%s'.  Expected one of the following: %s", tag, expected);</span>
@@ -807,7 +807,7 @@
 <span class="source-line-no">794</span><span id="line-794">            } else if (tag == FF) {</span>
 <span class="source-line-no">795</span><span id="line-795">               sb.append('\f');</span>
 <span class="source-line-no">796</span><span id="line-796">               r.nextTag();</span>
-<span class="source-line-no">797</span><span id="line-797">            } else if (tag.isOneOf(STRING, NUMBER, BOOLEAN)) {</span>
+<span class="source-line-no">797</span><span id="line-797">            } else if (nn(tag) &amp;&amp; tag.isOneOf(STRING, NUMBER, BOOLEAN)) {</span>
 <span class="source-line-no">798</span><span id="line-798">               et = r.next();</span>
 <span class="source-line-no">799</span><span id="line-799">               if (et == CHARACTERS) {</span>
 <span class="source-line-no">800</span><span id="line-800">                  sb.append(r.getText());</span>

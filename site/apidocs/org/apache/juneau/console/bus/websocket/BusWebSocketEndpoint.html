@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-52">BusWebSocketEndpoint</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-50">BusWebSocketEndpoint</a></span>
 <span class="extends-implements">extends jakarta.websocket.Endpoint</span></div>
 <div class="block">The per-connection endpoint of the bus's WebSocket transport.  Not for direct use: it is public only because the
  container instantiates it through <a href="BusWebSocketConfigurator.html" title="class in org.apache.juneau.console.bus.websocket"><code>BusWebSocketConfigurator</code></a>.
@@ -101,10 +101,6 @@ loadScripts(document, 'script');</script>
    <jc>// Do not construct this class; register the endpoint instead:</jc>
    BusWebSockets.<jsm>register</jsm>(<jv>servletContext</jv>, JobsRest.<jsf>BUS</jsf>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -151,7 +147,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onOpen(jakarta.websocket.Session,jakarta.websocket.EndpointConfig)">
 <h3>onOpen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-71">onOpen</a></span><wbr><span class="parameters">(jakarta.websocket.Session&nbsp;session,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-69">onOpen</a></span><wbr><span class="parameters">(jakarta.websocket.Session&nbsp;session,
  jakarta.websocket.EndpointConfig&nbsp;config)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -162,7 +158,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onClose(jakarta.websocket.Session,jakarta.websocket.CloseReason)">
 <h3>onClose</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-114">onClose</a></span><wbr><span class="parameters">(jakarta.websocket.Session&nbsp;session,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-112">onClose</a></span><wbr><span class="parameters">(jakarta.websocket.Session&nbsp;session,
  jakarta.websocket.CloseReason&nbsp;closeReason)</span></div>
 <dl class="notes">
 <dt>Overrides:</dt>
@@ -173,7 +169,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onError(jakarta.websocket.Session,java.lang.Throwable)">
 <h3>onError</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-123">onError</a></span><wbr><span class="parameters">(jakarta.websocket.Session&nbsp;session,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.html#line-121">onError</a></span><wbr><span class="parameters">(jakarta.websocket.Session&nbsp;session,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;thr)</span></div>
 <dl class="notes">
 <dt>Overrides:</dt>

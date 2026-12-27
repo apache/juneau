@@ -282,15 +282,18 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="soapAction(java.lang.String)">
 <h3>soapAction</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SoapXmlSerializer.Builder.html" title="class in org.apache.juneau.marshall.soap">SoapXmlSerializer.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/soap/SoapXmlSerializer.Builder.html#line-123">soapAction</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SoapXmlSerializer.Builder.html" title="class in org.apache.juneau.marshall.soap">SoapXmlSerializer.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/soap/SoapXmlSerializer.Builder.html#line-125">soapAction</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">The <c>SOAPAction</c> HTTP header value to set on responses.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The new value for this property.
    <br>The default is <js>"http://www.w3.org/2003/05/soap-envelope"</js>.
-   <br>Cannot be <jk>null</jk>.</dd>
+   <br>Cannot be <jk>null</jk>.
+   <br>Cannot contain carriage-return or line-feed characters.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value contains a carriage-return or line-feed character.</dd>
 </dl>
 </section>
 </li>

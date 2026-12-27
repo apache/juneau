@@ -70,51 +70,49 @@
 <span class="source-line-no">057</span><span id="line-57"> *    &lt;li class='jc'&gt;{@link BulkMutateDef}</span>
 <span class="source-line-no">058</span><span id="line-58"> *    &lt;li class='jc'&gt;{@link SelectionDef}</span>
 <span class="source-line-no">059</span><span id="line-59"> * &lt;/ul&gt;</span>
-<span class="source-line-no">060</span><span id="line-60"> *</span>
-<span class="source-line-no">061</span><span id="line-61"> * @since 10.0.0</span>
-<span class="source-line-no">062</span><span id="line-62"> */</span>
-<span class="source-line-no">063</span><span id="line-63">public final class WritePermit {</span>
+<span class="source-line-no">060</span><span id="line-60"> */</span>
+<span class="source-line-no">061</span><span id="line-61">public final class WritePermit {</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">   private final String capability;</span>
 <span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   private final String capability;</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   private WritePermit(String capability) {</span>
-<span class="source-line-no">068</span><span id="line-68">      this.capability = capability;</span>
-<span class="source-line-no">069</span><span id="line-69">   }</span>
-<span class="source-line-no">070</span><span id="line-70"></span>
-<span class="source-line-no">071</span><span id="line-71">   /**</span>
-<span class="source-line-no">072</span><span id="line-72">    * Mints a permit for the named capability.</span>
-<span class="source-line-no">073</span><span id="line-73">    *</span>
-<span class="source-line-no">074</span><span id="line-74">    * &lt;p&gt;</span>
-<span class="source-line-no">075</span><span id="line-75">    * This is a bare proof-of-authorization token, not an enforcement seam: minting one asserts that the CALLER's</span>
-<span class="source-line-no">076</span><span id="line-76">    * own write-gate has already approved {@code capability}. This module trusts that assertion &amp;mdash; it has no</span>
-<span class="source-line-no">077</span><span id="line-77">    * journal, arming, or idempotency logic of its own to check it against &amp;mdash; its only job is to make the</span>
-<span class="source-line-no">078</span><span id="line-78">    * bulk-mutate opt-in unreachable without one.</span>
-<span class="source-line-no">079</span><span id="line-79">    *</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param capability A stable, human-readable identifier for the capability this permit authorizes (e.g.</span>
-<span class="source-line-no">081</span><span id="line-81">    *    {@code "incident:bulk-ack"}). Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">082</span><span id="line-82">    * @return A new {@link WritePermit}.</span>
-<span class="source-line-no">083</span><span id="line-83">    * @throws IllegalArgumentException If {@code capability} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">084</span><span id="line-84">    */</span>
-<span class="source-line-no">085</span><span id="line-85">   public static WritePermit forCapability(String capability) {</span>
-<span class="source-line-no">086</span><span id="line-86">      if (ib(capability))</span>
-<span class="source-line-no">087</span><span id="line-87">         throw iaex("WritePermit capability must not be null or blank.");</span>
-<span class="source-line-no">088</span><span id="line-88">      return new WritePermit(capability);</span>
-<span class="source-line-no">089</span><span id="line-89">   }</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">   /**</span>
-<span class="source-line-no">092</span><span id="line-92">    * The capability this permit authorizes.</span>
-<span class="source-line-no">093</span><span id="line-93">    *</span>
-<span class="source-line-no">094</span><span id="line-94">    * @return The capability identifier passed to {@link #forCapability(String)}.</span>
-<span class="source-line-no">095</span><span id="line-95">    */</span>
-<span class="source-line-no">096</span><span id="line-96">   public String capability() {</span>
-<span class="source-line-no">097</span><span id="line-97">      return capability;</span>
-<span class="source-line-no">098</span><span id="line-98">   }</span>
-<span class="source-line-no">099</span><span id="line-99"></span>
-<span class="source-line-no">100</span><span id="line-100">   @Override /* Object */</span>
-<span class="source-line-no">101</span><span id="line-101">   public String toString() {</span>
-<span class="source-line-no">102</span><span id="line-102">      return "WritePermit(capability=" + capability + ")";</span>
-<span class="source-line-no">103</span><span id="line-103">   }</span>
-<span class="source-line-no">104</span><span id="line-104">}</span>
+<span class="source-line-no">065</span><span id="line-65">   private WritePermit(String capability) {</span>
+<span class="source-line-no">066</span><span id="line-66">      this.capability = capability;</span>
+<span class="source-line-no">067</span><span id="line-67">   }</span>
+<span class="source-line-no">068</span><span id="line-68"></span>
+<span class="source-line-no">069</span><span id="line-69">   /**</span>
+<span class="source-line-no">070</span><span id="line-70">    * Mints a permit for the named capability.</span>
+<span class="source-line-no">071</span><span id="line-71">    *</span>
+<span class="source-line-no">072</span><span id="line-72">    * &lt;p&gt;</span>
+<span class="source-line-no">073</span><span id="line-73">    * This is a bare proof-of-authorization token, not an enforcement seam: minting one asserts that the CALLER's</span>
+<span class="source-line-no">074</span><span id="line-74">    * own write-gate has already approved {@code capability}. This module trusts that assertion &amp;mdash; it has no</span>
+<span class="source-line-no">075</span><span id="line-75">    * journal, arming, or idempotency logic of its own to check it against &amp;mdash; its only job is to make the</span>
+<span class="source-line-no">076</span><span id="line-76">    * bulk-mutate opt-in unreachable without one.</span>
+<span class="source-line-no">077</span><span id="line-77">    *</span>
+<span class="source-line-no">078</span><span id="line-78">    * @param capability A stable, human-readable identifier for the capability this permit authorizes (e.g.</span>
+<span class="source-line-no">079</span><span id="line-79">    *    {@code "incident:bulk-ack"}). Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">080</span><span id="line-80">    * @return A new {@link WritePermit}.</span>
+<span class="source-line-no">081</span><span id="line-81">    * @throws IllegalArgumentException If {@code capability} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">082</span><span id="line-82">    */</span>
+<span class="source-line-no">083</span><span id="line-83">   public static WritePermit forCapability(String capability) {</span>
+<span class="source-line-no">084</span><span id="line-84">      if (ib(capability))</span>
+<span class="source-line-no">085</span><span id="line-85">         throw iaex("WritePermit capability must not be null or blank.");</span>
+<span class="source-line-no">086</span><span id="line-86">      return new WritePermit(capability);</span>
+<span class="source-line-no">087</span><span id="line-87">   }</span>
+<span class="source-line-no">088</span><span id="line-88"></span>
+<span class="source-line-no">089</span><span id="line-89">   /**</span>
+<span class="source-line-no">090</span><span id="line-90">    * The capability this permit authorizes.</span>
+<span class="source-line-no">091</span><span id="line-91">    *</span>
+<span class="source-line-no">092</span><span id="line-92">    * @return The capability identifier passed to {@link #forCapability(String)}.</span>
+<span class="source-line-no">093</span><span id="line-93">    */</span>
+<span class="source-line-no">094</span><span id="line-94">   public String capability() {</span>
+<span class="source-line-no">095</span><span id="line-95">      return capability;</span>
+<span class="source-line-no">096</span><span id="line-96">   }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">   @Override /* Object */</span>
+<span class="source-line-no">099</span><span id="line-99">   public String toString() {</span>
+<span class="source-line-no">100</span><span id="line-100">      return "WritePermit(capability=" + capability + ")";</span>
+<span class="source-line-no">101</span><span id="line-101">   }</span>
+<span class="source-line-no">102</span><span id="line-102">}</span>
 
 
 

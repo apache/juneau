@@ -85,7 +85,7 @@ loadScripts(document, 'script');</script>
 <dd><code><span id="param-unit">unit</span></code> - The time unit. Must not be <jk>null</jk>.</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-50">RelativeDuration</a></span>(long&nbsp;amount, <a href="RelativeDuration.Unit.html" title="enum class in org.apache.juneau.commons.beanquery">RelativeDuration.Unit</a>&nbsp;unit)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-49">RelativeDuration</a></span>(long&nbsp;amount, <a href="RelativeDuration.Unit.html" title="enum class in org.apache.juneau.commons.beanquery">RelativeDuration.Unit</a>&nbsp;unit)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">A signed, relative-to-request-time duration value: wire literal <code>[+-]&lt;n&gt;(ms|s|m|h|d)</code> (a request-time offset
  that stays a plain literal on the wire).
@@ -110,10 +110,6 @@ loadScripts(document, 'script');</script>
       .build();
    <jc>// q.getSearch() == "lastSeen=$gte(\"-24h\")"</jc>
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -237,7 +233,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(long,org.apache.juneau.commons.beanquery.RelativeDuration.Unit)">
 <h3>RelativeDuration</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-58">RelativeDuration</a></span><wbr><span class="parameters">(long&nbsp;amount,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-57">RelativeDuration</a></span><wbr><span class="parameters">(long&nbsp;amount,
  <a href="RelativeDuration.Unit.html" title="enum class in org.apache.juneau.commons.beanquery">RelativeDuration.Unit</a>&nbsp;unit)</span></div>
 <div class="block">Compact constructor &mdash; validates <c>unit</c> is non-<jk>null</jk>.</div>
 <dl class="notes">
@@ -258,7 +254,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(long,org.apache.juneau.commons.beanquery.RelativeDuration.Unit)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-69">of</a></span><wbr><span class="parameters">(long&nbsp;amount,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-68">of</a></span><wbr><span class="parameters">(long&nbsp;amount,
  <a href="RelativeDuration.Unit.html" title="enum class in org.apache.juneau.commons.beanquery">RelativeDuration.Unit</a>&nbsp;unit)</span></div>
 <div class="block">Creates a relative-duration literal.</div>
 <dl class="notes">
@@ -273,7 +269,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofMillis(long)">
 <h3>ofMillis</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-79">ofMillis</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-78">ofMillis</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
 <div class="block">Shorthand for <code>of(amount, Unit.MS)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -286,7 +282,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofSeconds(long)">
 <h3>ofSeconds</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-89">ofSeconds</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-88">ofSeconds</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
 <div class="block">Shorthand for <code>of(amount, Unit.S)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -299,7 +295,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofMinutes(long)">
 <h3>ofMinutes</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-99">ofMinutes</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-98">ofMinutes</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
 <div class="block">Shorthand for <code>of(amount, Unit.M)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -312,7 +308,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofHours(long)">
 <h3>ofHours</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-109">ofHours</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-108">ofHours</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
 <div class="block">Shorthand for <code>of(amount, Unit.H)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -325,7 +321,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofDays(long)">
 <h3>ofDays</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-119">ofDays</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RelativeDuration.html" title="class in org.apache.juneau.commons.beanquery">RelativeDuration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-118">ofDays</a></span><wbr><span class="parameters">(long&nbsp;amount)</span></div>
 <div class="block">Shorthand for <code>of(amount, Unit.D)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -338,7 +334,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-50">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-49">toString</a></span>()</div>
 <div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -351,7 +347,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-50">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-49">hashCode</a></span>()</div>
 <div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -364,7 +360,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-50">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-49">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
 <div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. Reference components are compared with <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>; primitive components are compared with '=='.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -379,7 +375,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="amount()">
 <h3>amount</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-50">amount</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-49">amount</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-amount"><code>amount</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -390,7 +386,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="unit()">
 <h3>unit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RelativeDuration.Unit.html" title="enum class in org.apache.juneau.commons.beanquery">RelativeDuration.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-50">unit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RelativeDuration.Unit.html" title="enum class in org.apache.juneau.commons.beanquery">RelativeDuration.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/RelativeDuration.html#line-49">unit</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-unit"><code>unit</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>

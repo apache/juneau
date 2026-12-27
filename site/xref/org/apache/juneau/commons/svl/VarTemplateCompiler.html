@@ -68,7 +68,7 @@
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment"> * 		throws in strict mode and keeps the marker as literal text in lenient mode.</em>
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;&lt;b&gt;Legacy dollar-brace variable syntax&lt;/b&gt; (removed in 10.0): strict mode throws a positioned</em>
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment"> * 		{@link VarResolverException}; lenient mode keeps the whole marker as literal text.</em>
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;&lt;b&gt;Unterminated&lt;/b&gt; {@code ${} / {@code #{}: strict mode throws a positioned error; lenient mode appends</em>
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;&lt;b&gt;Unterminated&lt;/b&gt; &lt;code&gt;${&lt;/code&gt; / &lt;code&gt;#{&lt;/code&gt;: strict mode throws a positioned error; lenient mode appends</em>
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment"> * 		the rest of the input as literal text.</em>
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;&lt;b&gt;Nesting depth:&lt;/b&gt; {@code ${...}} bodies nest at most {@code maxExprDepth} deep.  A deeper marker throws a</em>
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment"> * 		positioned error in strict mode and is kept as literal text in lenient mode.  ({@code ${...}} inside</em>
@@ -82,7 +82,7 @@
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment"> * offending marker (or, for an expression parse error, of the offending token).  Errors inside a nested</em>
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment"> * {@code ${...}} body are mapped back to the template exactly only when translating the body to its comma form kept</em>
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment"> * its length (only {@code :} became {@code ,}).  When it did not (an unquoted key, a removed prefix, a {@code \:}</em>
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  <em class="jxr_javadoccomment"> * escape), the error points at the start of the enclosing {@code ${} marker instead.</em>
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  <em class="jxr_javadoccomment"> * escape), the error points at the start of the enclosing &lt;code&gt;${&lt;/code&gt; marker instead.</em>
 <a class="jxr_linenumber" name="L78" href="#L78">78</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L79" href="#L79">79</a>  <em class="jxr_javadoccomment"> * &lt;h5 class='section'&gt;Stable-value folding:&lt;/h5&gt;</em>
 <a class="jxr_linenumber" name="L80" href="#L80">80</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
@@ -224,7 +224,7 @@
 <a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">if</strong> (folded != <strong class="jxr_keyword">null</strong>) {
 <a class="jxr_linenumber" name="L217" href="#L217">217</a> 			<em class="jxr_comment">// A folded var is a value, not author text: keep it a separate segment so a value encoder still sees it.</em>
 <a class="jxr_linenumber" name="L218" href="#L218">218</a> 			flushLiteral(segments, literal);
-<a class="jxr_linenumber" name="L219" href="#L219">219</a> 			segments.add(<strong class="jxr_keyword">new</strong> <a name="LiteralSegment" href="../../../../../org/apache/juneau/commons/svl/LiteralSegment.html#LiteralSegment">LiteralSegment</a>(folded, <strong class="jxr_keyword">true</strong>));
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 			segments.add(<strong class="jxr_keyword">new</strong> <a name="LiteralSegment" href="../../../../../org/apache/juneau/commons/svl/LiteralSegment.html#LiteralSegment">LiteralSegment</a>(folded, <strong class="jxr_keyword">true</strong>, ! call.varDef().allowRecurse()));
 <a class="jxr_linenumber" name="L220" href="#L220">220</a> 		} <strong class="jxr_keyword">else</strong> {
 <a class="jxr_linenumber" name="L221" href="#L221">221</a> 			refs.add(<strong class="jxr_keyword">new</strong> <a name="TemplateReference" href="../../../../../org/apache/juneau/commons/svl/TemplateReference.html#TemplateReference">TemplateReference</a>(TemplateReference.Kind.VAR, call.prefix().isEmpty() ? DOLLAR_BRACE_VAR : call.prefix(), call.varDef() != <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, start, close + 1));
 <a class="jxr_linenumber" name="L222" href="#L222">222</a> 			addKeyRef(call, <strong class="jxr_keyword">inner</strong>, start + 2);
@@ -234,7 +234,7 @@
 <a class="jxr_linenumber" name="L226" href="#L226">226</a> 		<strong class="jxr_keyword">return</strong> close + 1;
 <a class="jxr_linenumber" name="L227" href="#L227">227</a> 	}
 <a class="jxr_linenumber" name="L228" href="#L228">228</a> 
-<a class="jxr_linenumber" name="L229" href="#L229">229</a> 	<em class="jxr_javadoccomment">/** Handles a {@code #{} at {@code start}; returns the index to continue scanning from. */</em>
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> 	<em class="jxr_javadoccomment">/** Handles a &lt;code&gt;#{&lt;/code&gt; at {@code start}; returns the index to continue scanning from. */</em>
 <a class="jxr_linenumber" name="L230" href="#L230">230</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">int</strong> hash(String input, <strong class="jxr_keyword">int</strong> start, List&lt;TemplateSegment&gt; segments, StringBuilder literal) {
 <a class="jxr_linenumber" name="L231" href="#L231">231</a> 		<strong class="jxr_keyword">var</strong> n = input.length();
 <a class="jxr_linenumber" name="L232" href="#L232">232</a> 		<strong class="jxr_keyword">var</strong> close = VarSplit.closeOfExpr(input, start + 2);
@@ -291,7 +291,7 @@
 <a class="jxr_linenumber" name="L283" href="#L283">283</a> 
 <a class="jxr_linenumber" name="L284" href="#L284">284</a> 	<em class="jxr_javadoccomment">/**</em>
 <a class="jxr_linenumber" name="L285" href="#L285">285</a> <em class="jxr_javadoccomment">	 * Records the lookup key of a {@code P} reference ({@code ${name}}, {@code ${name:default}}) as an identifier, since</em>
-<a class="jxr_linenumber" name="L286" href="#L286">286</a> <em class="jxr_javadoccomment">	 * the shortcut reads a named value.  The default is not a reference.  A key containing {@code ${} is reported as</em>
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> <em class="jxr_javadoccomment">	 * the shortcut reads a named value.  The default is not a reference.  A key containing &lt;code&gt;${&lt;/code&gt; is reported as</em>
 <a class="jxr_linenumber" name="L287" href="#L287">287</a> <em class="jxr_javadoccomment">	 * written.</em>
 <a class="jxr_linenumber" name="L288" href="#L288">288</a> <em class="jxr_javadoccomment">	 */</em>
 <a class="jxr_linenumber" name="L289" href="#L289">289</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> addKeyRef(VarCall call, String <strong class="jxr_keyword">inner</strong>, <strong class="jxr_keyword">int</strong> innerStart) {
@@ -493,7 +493,7 @@
 <a class="jxr_linenumber" name="L485" href="#L485">485</a> 	record VarCall(String prefix, Var varDef, String body, String error, <strong class="jxr_keyword">int</strong> restStart) {}
 <a class="jxr_linenumber" name="L486" href="#L486">486</a> 
 <a class="jxr_linenumber" name="L487" href="#L487">487</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L488" href="#L488">488</a> <em class="jxr_javadoccomment">	 * Translates the text between {@code ${} and {@code }} into a var and its internal comma-form body.</em>
+<a class="jxr_linenumber" name="L488" href="#L488">488</a> <em class="jxr_javadoccomment">	 * Translates the text between &lt;code&gt;${&lt;/code&gt; and {@code }} into a var and its internal comma-form body.</em>
 <a class="jxr_linenumber" name="L489" href="#L489">489</a> <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L490" href="#L490">490</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L491" href="#L491">491</a> <em class="jxr_javadoccomment">	 * Used by the template compiler and by the expression evaluator for {@code ${...}} inside {@code #{...}}, so both</em>

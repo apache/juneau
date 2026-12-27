@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-132">RouteIndexMixin</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-130">RouteIndexMixin</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Mixin that exposes a content-negotiated index of all <a href="../RestOp.html" title="annotation interface in org.apache.juneau.rest.server"><code>@RestOp</code></a>-annotated methods on the
  host resource (and any other mixins on it) at <code>/options</code> (configurable).
@@ -181,10 +181,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="AdminMixin.html" title="class in org.apache.juneau.rest.server.ops"><code>AdminMixin</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -245,7 +241,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>RouteIndexMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-144">RouteIndexMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-142">RouteIndexMixin</a></span>()</div>
 <div class="block">No-arg constructor &mdash; route-index has no configurable state.</div>
 </section>
 </li>
@@ -260,7 +256,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRoutes(org.apache.juneau.rest.server.RestRequest)">
 <h3>getRoutes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../beans/RouteDescriptions.html" title="class in org.apache.juneau.rest.server.beans">RouteDescriptions</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-160">getRoutes</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../beans/RouteDescriptions.html" title="class in org.apache.juneau.rest.server.beans">RouteDescriptions</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-158">getRoutes</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[GET /options] &mdash; return the route index as a content-negotiated POJO.
 
  <p>
@@ -281,7 +277,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="collect(org.apache.juneau.rest.server.RestContext)">
 <h3>collect</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../beans/RouteDescriptions.html" title="class in org.apache.juneau.rest.server.beans">RouteDescriptions</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-184">collect</a></span><wbr><span class="parameters">(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;hostCtx)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../beans/RouteDescriptions.html" title="class in org.apache.juneau.rest.server.beans">RouteDescriptions</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/RouteIndexMixin.html#line-182">collect</a></span><wbr><span class="parameters">(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;hostCtx)</span></div>
 <div class="block">Collects the route-index entries from the supplied host <a href="../RestContext.html" title="class in org.apache.juneau.rest.server"><code>RestContext</code></a> and any of its
  registered mixin sub-contexts (test/inspection helper).</div>
 <dl class="notes">

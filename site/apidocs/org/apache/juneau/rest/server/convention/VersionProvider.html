@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-52">VersionProvider</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-50">VersionProvider</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Flavor-neutral version/build-metadata worker bean shared by the version <code>@Rest</code> flavors.
 
@@ -97,10 +97,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="VersionServlet.html" title="class in org.apache.juneau.rest.server.convention"><code>VersionServlet</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="UNKNOWN">
 <h3>UNKNOWN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-58">UNKNOWN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-56">UNKNOWN</a></span></div>
 <div class="block">Sentinel value returned for entries that the worker couldn't resolve.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -238,7 +234,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>VersionProvider</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-88">VersionProvider</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-86">VersionProvider</a></span>()</div>
 <div class="block">No-arg constructor &mdash; reads <code>MANIFEST.MF</code>, <code>git.properties</code>, and the JVM
  version from the framework classloader. Equivalent to <code>create().build()</code>.</div>
 </section>
@@ -246,7 +242,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.convention.VersionProvider.Builder)">
 <h3>VersionProvider</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-103">VersionProvider</a></span><wbr><span class="parameters">(<a href="VersionProvider.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionProvider.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-101">VersionProvider</a></span><wbr><span class="parameters">(<a href="VersionProvider.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionProvider.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Builder constructor.
 
  <p>
@@ -271,7 +267,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VersionProvider.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionProvider.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-67">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VersionProvider.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionProvider.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-65">create</a></span>()</div>
 <div class="block">Creates a new builder, with <a href="../../../commons/inject/Value.html" title="annotation interface in org.apache.juneau.commons.inject"><code>@Value</code></a>-annotated fields populated through
  <a href="../../../commons/inject/BeanInstantiator.html" title="class in org.apache.juneau.commons.inject"><code>BeanInstantiator</code></a> from the active
  <a href="../../../commons/settings/Settings.html" title="class in org.apache.juneau.commons.settings"><code>Settings</code></a> chain.</div>
@@ -284,7 +280,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(org.apache.juneau.commons.inject.BeanStore)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VersionProvider.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionProvider.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-78">create</a></span><wbr><span class="parameters">(<a href="../../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;beanStore)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="VersionProvider.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionProvider.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-76">create</a></span><wbr><span class="parameters">(<a href="../../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;beanStore)</span></div>
 <div class="block">Creates a new builder using the supplied <a href="../../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>BeanStore</code></a> for <a href="../../../commons/inject/Value.html" title="annotation interface in org.apache.juneau.commons.inject"><code>@Value</code></a>-resolution
  and dependency injection.</div>
 <dl class="notes">
@@ -298,7 +294,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="serve(org.apache.juneau.rest.server.RestResponse)">
 <h3>serve</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-120">serve</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-118">serve</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Serves the assembled metadata as a JSON map.
 
@@ -317,7 +313,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getInfoMap()">
 <h3>getInfoMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-131">getInfoMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/convention/VersionProvider.html#line-129">getInfoMap</a></span>()</div>
 <div class="block">Returns the configured info map (test/inspection helper).</div>
 <dl class="notes">
 <dt>Returns:</dt>

@@ -68,6 +68,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">The DataTables &harr; <a href="../BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> adapter.</div>
 </div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.views">org.apache.juneau.console.views</a></div>
+<div class="col-last odd-row-color">
+<div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
+ contract consumed by the first-party client runtime.</div>
+</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
@@ -122,17 +127,64 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static &lt;T&gt;&nbsp;<a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">run</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
- <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session)</code></div>
+<div class="col-first even-row-color"><code>&lt;T&gt;&nbsp;<a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DataTablesAggregates.</span><code><a href="../../../console/datatables/adapter/DataTablesAggregates.html#attach(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.datatables.DataTablesResults,java.lang.String)" class="member-name-link">attach</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;&nbsp;results,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;principal)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Computes the totals the request asks for and sets them on the results.</div>
+</div>
+<div class="col-first odd-row-color"><code>&lt;T&gt;&nbsp;<a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DataTablesAggregates.</span><code><a href="../../../console/datatables/adapter/DataTablesAggregates.html#attach(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.datatables.DataTablesResults,java.lang.String,java.lang.String)" class="member-name-link">attach</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;&nbsp;results,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;principal,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scope)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Computes the totals the request asks for and sets them on the results.</div>
+</div>
+<div class="col-first even-row-color"><code>&lt;T&gt;&nbsp;<a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DataTablesAggregates.</span><code><a href="../../../console/datatables/adapter/DataTablesAggregates.html#attachGroups(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.datatables.DataTablesResults)" class="member-name-link">attachGroups</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;&nbsp;results)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Computes the per-group counts and totals a grouped table asks for and sets them on the results.</div>
+</div>
+<div class="col-first odd-row-color"><code>static &lt;T&gt;&nbsp;<a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">run</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Runs the DataTables request against the session and builds the response envelope.</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+<div class="col-first even-row-color"><code>static <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
  <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Runs the DataTables request against the session and builds the response envelope with array rows.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.console.views">
+<h2>Uses of <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a> in <a href="../../../console/views/package-summary.html">org.apache.juneau.console.views</a></h2>
+<div class="caption"><span>Methods in <a href="../../../console/views/package-summary.html">org.apache.juneau.console.views</a> with parameters of type <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static <a href="../../../console/views/CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../../../console/views/CachedRows.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">of</a><wbr>(<a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
+ <a href="../../../console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;spec)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates the helper over the given (already pre-filtered) session.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../console/views/TableExport.html" title="class in org.apache.juneau.console.views">TableExport</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">TableExport.</span><code><a href="../../../console/views/TableExport.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">of</a><wbr>(<a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
+ <a href="../../../console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;spec)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates an export over the given (already pre-filtered) session.</div>
 </div>
 </div>
 </section>

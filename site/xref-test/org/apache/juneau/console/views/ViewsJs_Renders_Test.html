@@ -199,7 +199,7 @@
 <a class="jxr_linenumber" name="L191" href="#L191">191</a> 	}
 <a class="jxr_linenumber" name="L192" href="#L192">192</a> 
 <a class="jxr_linenumber" name="L193" href="#L193">193</a> 	@Test <strong class="jxr_keyword">void</strong> b08_unparseableValue_isHtmlEscaped() {
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		assertEquals(<span class="jxr_string">"&amp;lt;img src=x onerror=alert(1)&amp;gt;"</span>, report().get(<span class="jxr_string">"xss"</span>));
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		assertEquals(<span class="jxr_string">"&amp;lt;img src=x onerror=alert(1)&amp;gt;"</span>, report().get(<span class="jxr_string">"script"</span>));
 <a class="jxr_linenumber" name="L195" href="#L195">195</a> 		assertEquals(<span class="jxr_string">""</span>, report().get(<span class="jxr_string">"blank"</span>));
 <a class="jxr_linenumber" name="L196" href="#L196">196</a> 	}
 <a class="jxr_linenumber" name="L197" href="#L197">197</a> 
@@ -283,12 +283,12 @@
 <a class="jxr_linenumber" name="L275" href="#L275">275</a> 		assertEquals(42, ((Number) r.get(<span class="jxr_string">"progress_sort"</span>)).intValue());
 <a class="jxr_linenumber" name="L276" href="#L276">276</a> 	}
 <a class="jxr_linenumber" name="L277" href="#L277">277</a> 
-<a class="jxr_linenumber" name="L278" href="#L278">278</a> 	@Test <strong class="jxr_keyword">void</strong> c05_progress_hostileInputCanary() {
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 	@Test <strong class="jxr_keyword">void</strong> c05_progress_specialInputCanary() {
 <a class="jxr_linenumber" name="L279" href="#L279">279</a> 		<strong class="jxr_keyword">var</strong> r = report();
 <a class="jxr_linenumber" name="L280" href="#L280">280</a> 		assertEquals(false, r.get(<span class="jxr_string">"progress_script"</span>));
 <a class="jxr_linenumber" name="L281" href="#L281">281</a> 		assertEquals(false, r.get(<span class="jxr_string">"progress_onerror"</span>));
 <a class="jxr_linenumber" name="L282" href="#L282">282</a> 		assertEquals(false, r.get(<span class="jxr_string">"progress_onmouse"</span>));
-<a class="jxr_linenumber" name="L283" href="#L283">283</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"progress_hostileEmpty"</span>));
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"progress_specialEmpty"</span>));
 <a class="jxr_linenumber" name="L284" href="#L284">284</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"progress_widthCanary"</span>));
 <a class="jxr_linenumber" name="L285" href="#L285">285</a> 	}
 <a class="jxr_linenumber" name="L286" href="#L286">286</a> 
@@ -297,10 +297,10 @@
 <a class="jxr_linenumber" name="L289" href="#L289">289</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"freeze_cellHonorsOverride"</span>));
 <a class="jxr_linenumber" name="L290" href="#L290">290</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"freeze_sinkStillBuiltin"</span>));
 <a class="jxr_linenumber" name="L291" href="#L291">291</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"freeze_sinkDisplaySafe"</span>));
-<a class="jxr_linenumber" name="L292" href="#L292">292</a> 		<em class="jxr_comment">// 12 ids, lockstep with SinkRenderAllowlist.BUILTIN_IDS.  `pill` is the hand-registered display-only</em>
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		<em class="jxr_comment">// variant; `code` is the twelfth, added alongside the snapshot-pass ids.</em>
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 		<em class="jxr_comment">// 13 ids, lockstep with SinkRenderAllowlist.BUILTIN_IDS.  `pill` is the hand-registered display-only</em>
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		<em class="jxr_comment">// variant; `code` and `spark` are snapshot-pass ids.</em>
 <a class="jxr_linenumber" name="L294" href="#L294">294</a> 		assertEquals(
-<a class="jxr_linenumber" name="L295" href="#L295">295</a> 			<span class="jxr_string">"bool,code,date,datetime,decimal,json,linked,pill,progress,tag,truncate,ts-zulu"</span>, r.get(<span class="jxr_string">"freeze_ids"</span>));
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 			<span class="jxr_string">"bool,code,date,datetime,decimal,json,linked,pill,progress,spark,tag,truncate,ts-zulu"</span>, r.get(<span class="jxr_string">"freeze_ids"</span>));
 <a class="jxr_linenumber" name="L296" href="#L296">296</a> 	}
 <a class="jxr_linenumber" name="L297" href="#L297">297</a> 
 <a class="jxr_linenumber" name="L298" href="#L298">298</a> 	<em class="jxr_comment">// -----------------------------------------------------------------------------------------------------------</em>
@@ -450,10 +450,10 @@
 <a class="jxr_linenumber" name="L442" href="#L442">442</a> 		assertEquals(<span class="jxr_string">""</span>, r.get(<span class="jxr_string">"pill_empty"</span>));
 <a class="jxr_linenumber" name="L443" href="#L443">443</a> 	}
 <a class="jxr_linenumber" name="L444" href="#L444">444</a> 
-<a class="jxr_linenumber" name="L445" href="#L445">445</a> 	@Test <strong class="jxr_keyword">void</strong> d06_pill_hostileInputEscaped() {
+<a class="jxr_linenumber" name="L445" href="#L445">445</a> 	@Test <strong class="jxr_keyword">void</strong> d06_pill_specialInputEscaped() {
 <a class="jxr_linenumber" name="L446" href="#L446">446</a> 		<strong class="jxr_keyword">var</strong> r = report();
-<a class="jxr_linenumber" name="L447" href="#L447">447</a> 		assertEquals(false, r.get(<span class="jxr_string">"pill_hostileScript"</span>));
-<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"pill_hostileEscaped"</span>));
+<a class="jxr_linenumber" name="L447" href="#L447">447</a> 		assertEquals(false, r.get(<span class="jxr_string">"pill_specialScript"</span>));
+<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"pill_specialEscaped"</span>));
 <a class="jxr_linenumber" name="L449" href="#L449">449</a> 	}
 <a class="jxr_linenumber" name="L450" href="#L450">450</a> 
 <a class="jxr_linenumber" name="L451" href="#L451">451</a> 	<em class="jxr_comment">// -----------------------------------------------------------------------------------------------------------</em>

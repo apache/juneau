@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-43">ResolvedQuery</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-41">ResolvedQuery</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> after validation: the engine-neutral input to every engine hook.
 
@@ -98,10 +98,6 @@ loadScripts(document, 'script');</script>
 
  <p>
  The nested <a href="ResolvedQuery.SortKey.html" title="class in org.apache.juneau.commons.beanquery"><code>ResolvedQuery.SortKey</code></a> type is covered by this example.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -174,7 +170,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="filter()">
 <h3>filter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Filter.html" title="interface in org.apache.juneau.commons.beanquery">Filter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-100">filter</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Filter.html" title="interface in org.apache.juneau.commons.beanquery">Filter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-98">filter</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The resolved search tree, AND-ed and OR-ed across columns as the request's search expressed it;
@@ -185,7 +181,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sort()">
 <h3>sort</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ResolvedQuery.SortKey.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery.SortKey</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-105">sort</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ResolvedQuery.SortKey.html" title="class in org.apache.juneau.commons.beanquery">ResolvedQuery.SortKey</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-103">sort</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The sort keys, most significant first (empty for source order).</dd>
@@ -195,7 +191,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="view()">
 <h3>view</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-110">view</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-108">view</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The view columns; never empty (defaults to every allowed column in declaration order).</dd>
@@ -205,7 +201,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="position()">
 <h3>position</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-115">position</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-113">position</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The zero-based offset of the first row (never negative).</dd>
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="limit()">
 <h3>limit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-120">limit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-118">limit</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The maximum number of rows, or <jk>null</jk> for all rows (only when <code>maxLimit</code> is unset).</dd>
@@ -225,7 +221,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="counts()">
 <h3>counts</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-125">counts</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-123">counts</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The effective count policy: <a href="CountPolicy.html#NONE"><code>CountPolicy.NONE</code></a>, <a href="CountPolicy.html#MATCHED"><code>CountPolicy.MATCHED</code></a> or <a href="CountPolicy.html#BOTH"><code>CountPolicy.BOTH</code></a>.</dd>
@@ -235,7 +231,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-129">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/ResolvedQuery.html#line-142">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

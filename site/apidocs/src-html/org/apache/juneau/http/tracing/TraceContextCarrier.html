@@ -62,46 +62,44 @@
 <span class="source-line-no">049</span><span id="line-49"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://www.w3.org/TR/trace-context/"&gt;W3C Trace Context&lt;/a&gt;</span>
 <span class="source-line-no">050</span><span id="line-50"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability"&gt;Observability — Micrometer + OpenTelemetry&lt;/a&gt;</span>
 <span class="source-line-no">051</span><span id="line-51"> * &lt;/ul&gt;</span>
-<span class="source-line-no">052</span><span id="line-52"> *</span>
-<span class="source-line-no">053</span><span id="line-53"> * @since 10.0.0</span>
-<span class="source-line-no">054</span><span id="line-54"> */</span>
-<span class="source-line-no">055</span><span id="line-55">public interface TraceContextCarrier {</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">   /**</span>
-<span class="source-line-no">058</span><span id="line-58">    * Returns the effective value for the given key.</span>
-<span class="source-line-no">059</span><span id="line-59">    *</span>
-<span class="source-line-no">060</span><span id="line-60">    * @param key The carrier key (e.g. {@code "traceparent"}, {@code "tracestate"}, {@code "baggage"}).</span>
-<span class="source-line-no">061</span><span id="line-61">    *    Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">062</span><span id="line-62">    * @return The value for &lt;c&gt;key&lt;/c&gt;, or &lt;jk&gt;null&lt;/jk&gt; if the key is absent from every underlying</span>
-<span class="source-line-no">063</span><span id="line-63">    *    source the carrier consults.</span>
-<span class="source-line-no">064</span><span id="line-64">    */</span>
-<span class="source-line-no">065</span><span id="line-65">   String get(String key);</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   /**</span>
-<span class="source-line-no">068</span><span id="line-68">    * Returns every key this carrier can resolve through {@link #get(String)}.</span>
-<span class="source-line-no">069</span><span id="line-69">    *</span>
-<span class="source-line-no">070</span><span id="line-70">    * &lt;p&gt;</span>
-<span class="source-line-no">071</span><span id="line-71">    * For a composite carrier, this is the union of the keys available across every underlying</span>
-<span class="source-line-no">072</span><span id="line-72">    * source &amp;mdash; not just the source that happens to win precedence for any single key.</span>
-<span class="source-line-no">073</span><span id="line-73">    *</span>
-<span class="source-line-no">074</span><span id="line-74">    * @return The carrier's keys. Never &lt;jk&gt;null&lt;/jk&gt;; empty if the carrier currently has no keys.</span>
-<span class="source-line-no">075</span><span id="line-75">    */</span>
-<span class="source-line-no">076</span><span id="line-76">   Iterable&lt;String&gt; keys();</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">   /**</span>
-<span class="source-line-no">079</span><span id="line-79">    * Writes a value for the given key.</span>
-<span class="source-line-no">080</span><span id="line-80">    *</span>
-<span class="source-line-no">081</span><span id="line-81">    * &lt;p&gt;</span>
-<span class="source-line-no">082</span><span id="line-82">    * Used for outbound context injection &amp;mdash; a {@code TracerHook} bridge rendering the current</span>
-<span class="source-line-no">083</span><span id="line-83">    * trace context into the carrier so a caller can read it back (for example, an MCP adapter</span>
-<span class="source-line-no">084</span><span id="line-84">    * copying the rendered {@code traceparent} into a JSON-RPC result's {@code _meta}).</span>
-<span class="source-line-no">085</span><span id="line-85">    *</span>
-<span class="source-line-no">086</span><span id="line-86">    * @param key The carrier key (e.g. {@code "traceparent"}, {@code "tracestate"}, {@code "baggage"}).</span>
-<span class="source-line-no">087</span><span id="line-87">    *    Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">088</span><span id="line-88">    * @param value The value to write. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">089</span><span id="line-89">    */</span>
-<span class="source-line-no">090</span><span id="line-90">   void set(String key, String value);</span>
-<span class="source-line-no">091</span><span id="line-91">}</span>
+<span class="source-line-no">052</span><span id="line-52"> */</span>
+<span class="source-line-no">053</span><span id="line-53">public interface TraceContextCarrier {</span>
+<span class="source-line-no">054</span><span id="line-54"></span>
+<span class="source-line-no">055</span><span id="line-55">   /**</span>
+<span class="source-line-no">056</span><span id="line-56">    * Returns the effective value for the given key.</span>
+<span class="source-line-no">057</span><span id="line-57">    *</span>
+<span class="source-line-no">058</span><span id="line-58">    * @param key The carrier key (e.g. {@code "traceparent"}, {@code "tracestate"}, {@code "baggage"}).</span>
+<span class="source-line-no">059</span><span id="line-59">    *    Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">060</span><span id="line-60">    * @return The value for &lt;c&gt;key&lt;/c&gt;, or &lt;jk&gt;null&lt;/jk&gt; if the key is absent from every underlying</span>
+<span class="source-line-no">061</span><span id="line-61">    *    source the carrier consults.</span>
+<span class="source-line-no">062</span><span id="line-62">    */</span>
+<span class="source-line-no">063</span><span id="line-63">   String get(String key);</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">   /**</span>
+<span class="source-line-no">066</span><span id="line-66">    * Returns every key this carrier can resolve through {@link #get(String)}.</span>
+<span class="source-line-no">067</span><span id="line-67">    *</span>
+<span class="source-line-no">068</span><span id="line-68">    * &lt;p&gt;</span>
+<span class="source-line-no">069</span><span id="line-69">    * For a composite carrier, this is the union of the keys available across every underlying</span>
+<span class="source-line-no">070</span><span id="line-70">    * source &amp;mdash; not just the source that happens to win precedence for any single key.</span>
+<span class="source-line-no">071</span><span id="line-71">    *</span>
+<span class="source-line-no">072</span><span id="line-72">    * @return The carrier's keys. Never &lt;jk&gt;null&lt;/jk&gt;; empty if the carrier currently has no keys.</span>
+<span class="source-line-no">073</span><span id="line-73">    */</span>
+<span class="source-line-no">074</span><span id="line-74">   Iterable&lt;String&gt; keys();</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * Writes a value for the given key.</span>
+<span class="source-line-no">078</span><span id="line-78">    *</span>
+<span class="source-line-no">079</span><span id="line-79">    * &lt;p&gt;</span>
+<span class="source-line-no">080</span><span id="line-80">    * Used for outbound context injection &amp;mdash; a {@code TracerHook} bridge rendering the current</span>
+<span class="source-line-no">081</span><span id="line-81">    * trace context into the carrier so a caller can read it back (for example, an MCP adapter</span>
+<span class="source-line-no">082</span><span id="line-82">    * copying the rendered {@code traceparent} into a JSON-RPC result's {@code _meta}).</span>
+<span class="source-line-no">083</span><span id="line-83">    *</span>
+<span class="source-line-no">084</span><span id="line-84">    * @param key The carrier key (e.g. {@code "traceparent"}, {@code "tracestate"}, {@code "baggage"}).</span>
+<span class="source-line-no">085</span><span id="line-85">    *    Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">086</span><span id="line-86">    * @param value The value to write. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">087</span><span id="line-87">    */</span>
+<span class="source-line-no">088</span><span id="line-88">   void set(String key, String value);</span>
+<span class="source-line-no">089</span><span id="line-89">}</span>
 
 
 

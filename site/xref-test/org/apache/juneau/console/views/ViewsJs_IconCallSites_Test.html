@@ -130,7 +130,7 @@
 <a class="jxr_linenumber" name="L122" href="#L122">122</a> 		<strong class="jxr_keyword">var</strong> fn = body(src, <span class="jxr_string">"function actionTriggerMarkup("</span>);
 <a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertFalse(fn.contains(<span class="jxr_string">"u22EF"</span>) || fn.contains(<span class="jxr_string">"\u22ef"</span>) || fn.contains(<span class="jxr_string">"\u22EF"</span>), <span class="jxr_string">"no ellipsis text fallback"</span>);
 <a class="jxr_linenumber" name="L124" href="#L124">124</a> 		assertTrue(fn.contains(<span class="jxr_string">"resolveIcon(\&quot;more_vert\&quot;)"</span>), <span class="jxr_string">"trigger glyph resolves through the registry"</span>);
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		assertTrue(fn.contains(<span class="jxr_string">"aria-label=\&quot;Row actions\&quot;"</span>), <span class="jxr_string">"trigger keeps its accessible name"</span>);
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		assertTrue(fn.contains(<span class="jxr_string">"aria-label=\&quot;"</span>) &amp;&amp; fn.contains(<span class="jxr_string">"t(\&quot;juneau.views.rowActions\&quot;, \&quot;Row actions\&quot;)"</span>), <span class="jxr_string">"trigger keeps its accessible name"</span>);
 <a class="jxr_linenumber" name="L126" href="#L126">126</a> 	}
 <a class="jxr_linenumber" name="L127" href="#L127">127</a> 
 <a class="jxr_linenumber" name="L128" href="#L128">128</a> 	@Test <strong class="jxr_keyword">void</strong> a06_sortHeaderHasNoExpandMoreStandIn() <strong class="jxr_keyword">throws</strong> Exception {

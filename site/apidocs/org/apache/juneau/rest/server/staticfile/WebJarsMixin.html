@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-53">WebJarsMixin</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-51">WebJarsMixin</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Mixin that serves WebJar files from the classpath at <code>/webjars/*</code>.
 
@@ -100,10 +100,6 @@ loadScripts(document, 'script');</script>
  <p>
  The mount path is pinned at the op level by <code>@RestGet(path="/webjars/*")</code>; a class-level
  <code>@Rest(paths=...)</code> would be ignored under the mixin pattern.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -178,7 +174,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PATH">
 <h3>PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-57">PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-55">PATH</a></span></div>
 <div class="block">The mount path, relative to the host.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -201,7 +197,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>WebJarsMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-54">WebJarsMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-52">WebJarsMixin</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getWebJarFile(org.apache.juneau.rest.server.RestRequest)">
 <h3>getWebJarFile</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-82">getWebJarFile</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-80">getWebJarFile</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[GET /webjars/*] &mdash; serve one WebJar file.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -230,7 +226,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="headWebJarFile(org.apache.juneau.rest.server.RestRequest)">
 <h3>headWebJarFile</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-98">headWebJarFile</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../http/HttpResource.html" title="interface in org.apache.juneau.http">HttpResource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/staticfile/WebJarsMixin.html#line-96">headWebJarFile</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[HEAD /webjars/*] &mdash; the <code>GET</code> headers without the body (the response processor drops the body).</div>
 <dl class="notes">
 <dt>Parameters:</dt>

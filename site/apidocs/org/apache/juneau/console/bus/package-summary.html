@@ -88,10 +88,6 @@ loadScripts(document, 'script');</script>
    <jc>// Anywhere in the application:</jc>
    JobsRest.<jsf>BUS</jsf>.publish(<js>"ops.jobs"</js>, JsonMap.<jsm>of</jsm>(<js>"schemaVersion"</js>, 1, <js>"running"</js>, <jv>running</jv>));
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -151,12 +147,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A transport's outbound side, handed to <a href="ServerBus.html#connect(org.apache.juneau.console.bus.BusSession,org.apache.juneau.console.bus.FrameSink)"><code>ServerBus.connect(BusSession, FrameSink)</code></a> for one connection.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RowFrames.html" title="class in org.apache.juneau.console.bus">RowFrames</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Builds and publishes row frames for a table card's <code>rows</code> role.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The server half of the console message bus: a retained-value store plus the sessions that bridge it to pages.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="UpstreamHandler.html" title="interface in org.apache.juneau.console.bus">UpstreamHandler</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="UpstreamHandler.html" title="interface in org.apache.juneau.console.bus">UpstreamHandler</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Handles one upstream topic (page → server, WebSocket bridges only).</div>
 </div>
 </div>

@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="CsrfTokens.PerSession.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens.PerSession</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract sealed class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-80">CsrfTokens</a></span>
+<div class="type-signature"><span class="modifiers">public abstract sealed class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-78">CsrfTokens</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>
 <span class="permits">permits <a href="CsrfTokens.PerSession.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens.PerSession</a> <span class="permits-note">(not exhaustive)</span></span></div>
 <div class="block">Where a CSRF synchronizer token comes from, and how it is masked for embedding and checked on the way back.
@@ -110,8 +110,8 @@ loadScripts(document, 'script');</script>
  <p>
  A presented value must be exactly 128 lower-case hex characters; anything else is refused before the secret is
  touched.  It is then unmasked and compared with <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/MessageDigest.html#isEqual(byte%5B%5D,byte%5B%5D)" title="class or interface in java.security" class="external-link"><code>MessageDigest.isEqual(byte[], byte[])</code></a> against the
- expected 32 bytes.  A request with no session is compared against the HMAC of a fixed placeholder id that no
- container can issue, so "no session" and "wrong token" do the same work and give the same answer.
+ expected 32 bytes.  A request with no session is compared against freshly generated random bytes, so no presented
+ value can match it, and "no session" and "wrong token" do the same work and give the same answer.
 
  <h2 class='section'>Session ids</h2>
  <p>
@@ -131,10 +131,6 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='jc'><a href="SynchronizerToken.html" title="class in org.apache.juneau.rest.server.filter"><code>SynchronizerToken</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -201,7 +197,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="perSession()">
 <h3>perSession</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfTokens.PerSession.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens.PerSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-116">perSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfTokens.PerSession.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens.PerSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-104">perSession</a></span>()</div>
 <div class="block">A per-session strategy keyed by 32 fresh random bytes.
 
  <p>
@@ -216,7 +212,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="perProcess()">
 <h3>perProcess</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-127">perProcess</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-115">perProcess</a></span>()</div>
 <div class="block">A per-process strategy holding one freshly generated token.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -227,7 +223,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="perProcess(org.apache.juneau.rest.server.filter.SynchronizerToken)">
 <h3>perProcess</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-144">perProcess</a></span><wbr><span class="parameters">(<a href="SynchronizerToken.html" title="class in org.apache.juneau.rest.server.filter">SynchronizerToken</a>&nbsp;token)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfTokens.html#line-132">perProcess</a></span><wbr><span class="parameters">(<a href="SynchronizerToken.html" title="class in org.apache.juneau.rest.server.filter">SynchronizerToken</a>&nbsp;token)</span></div>
 <div class="block">A per-process strategy holding the given token.
 
  <p>

@@ -43,36 +43,37 @@
 <a class="jxr_linenumber" name="L35" href="#L35">35</a>  @Rest(
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  	title=<span class="jxr_string">"Task API"</span>,
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  	description=<span class="jxr_string">"Create and list to-do items."</span>,
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  	mixins={SwaggerUiMixin.<strong class="jxr_keyword">class</strong>, RedocMixin.<strong class="jxr_keyword">class</strong>}
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  )
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> TaskResource <strong class="jxr_keyword">extends</strong> RestServlet <strong class="jxr_keyword">implements</strong> BasicUniversalConfig {
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Map&lt;Integer,Task&gt; tasks = <strong class="jxr_keyword">new</strong> ConcurrentSkipListMap&lt;&gt;();
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> AtomicInteger nextId = <strong class="jxr_keyword">new</strong> AtomicInteger(1);
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  	@RestGet(path=<span class="jxr_string">"/tasks"</span>, summary=<span class="jxr_string">"List tasks"</span>, description=<span class="jxr_string">"Returns every task, oldest first."</span>)
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	<strong class="jxr_keyword">public</strong> Collection&lt;Task&gt; list() {
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		<strong class="jxr_keyword">return</strong> tasks.values();
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	}
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	@RestGet(path=<span class="jxr_string">"/tasks/{id}"</span>, summary=<span class="jxr_string">"Get a task"</span>)
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	<strong class="jxr_keyword">public</strong> <a name="Task" href="../../../../../../org/apache/juneau/examples/guides/openapidocs/Task.html#Task">Task</a> get(@Path(<span class="jxr_string">"id"</span>) @Schema(description=<span class="jxr_string">"Task identifier."</span>) <strong class="jxr_keyword">int</strong> id) {
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		<strong class="jxr_keyword">var</strong> t = tasks.get(id);
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		<strong class="jxr_keyword">if</strong> (t == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> NotFound(<span class="jxr_string">"No task with id {0}"</span>, id);
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">return</strong> t;
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  	}
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  	@RestPost(path=<span class="jxr_string">"/tasks"</span>, summary=<span class="jxr_string">"Create a task"</span>)
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	<strong class="jxr_keyword">public</strong> <a name="Task" href="../../../../../../org/apache/juneau/examples/guides/openapidocs/Task.html#Task">Task</a> create(@Content <a name="Task" href="../../../../../../org/apache/juneau/examples/guides/openapidocs/Task.html#Task">Task</a> task) {
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		task.id = nextId.getAndIncrement();
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		tasks.put(task.id, task);
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">return</strong> task;
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	}
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  }
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  <em class="jxr_comment">// endregion resource</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  	mixins={SwaggerUiMixin.<strong class="jxr_keyword">class</strong>, RedocMixin.<strong class="jxr_keyword">class</strong>},
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  	management=<span class="jxr_string">"DELEGATE"</span>  <em class="jxr_comment">// The documentation pages are denied until a management level is chosen; DELEGATE leaves them to the application's own guards.</em>
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  )
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> TaskResource <strong class="jxr_keyword">extends</strong> RestServlet <strong class="jxr_keyword">implements</strong> BasicUniversalConfig {
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Map&lt;Integer,Task&gt; tasks = <strong class="jxr_keyword">new</strong> ConcurrentSkipListMap&lt;&gt;();
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> AtomicInteger nextId = <strong class="jxr_keyword">new</strong> AtomicInteger(1);
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	@RestGet(path=<span class="jxr_string">"/tasks"</span>, summary=<span class="jxr_string">"List tasks"</span>, description=<span class="jxr_string">"Returns every task, oldest first."</span>)
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  	<strong class="jxr_keyword">public</strong> Collection&lt;Task&gt; list() {
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  		<strong class="jxr_keyword">return</strong> tasks.values();
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  	}
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	@RestGet(path=<span class="jxr_string">"/tasks/{id}"</span>, summary=<span class="jxr_string">"Get a task"</span>)
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	<strong class="jxr_keyword">public</strong> <a name="Task" href="../../../../../../org/apache/juneau/examples/guides/openapidocs/Task.html#Task">Task</a> get(@Path(<span class="jxr_string">"id"</span>) @Schema(description=<span class="jxr_string">"Task identifier."</span>) <strong class="jxr_keyword">int</strong> id) {
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		<strong class="jxr_keyword">var</strong> t = tasks.get(id);
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">if</strong> (t == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> NotFound(<span class="jxr_string">"No task with id {0}"</span>, id);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">return</strong> t;
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	}
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	@RestPost(path=<span class="jxr_string">"/tasks"</span>, summary=<span class="jxr_string">"Create a task"</span>)
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	<strong class="jxr_keyword">public</strong> <a name="Task" href="../../../../../../org/apache/juneau/examples/guides/openapidocs/Task.html#Task">Task</a> create(@Content <a name="Task" href="../../../../../../org/apache/juneau/examples/guides/openapidocs/Task.html#Task">Task</a> task) {
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		task.id = nextId.getAndIncrement();
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		tasks.put(task.id, task);
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">return</strong> task;
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  	}
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  }
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  <em class="jxr_comment">// endregion resource</em>
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

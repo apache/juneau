@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="data,title,render")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-33">PopoverField</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-31">PopoverField</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">One labelled value in a <a href="CellPopover.html" title="class in org.apache.juneau.console.views"><code>CellPopover</code></a>, bound to a top-level row-data key.
 
@@ -87,10 +87,6 @@ loadScripts(document, 'script');</script>
  Optional <a href="#render"><code>render</code></a> is restricted to the text-shaped built-ins (<code>date</code>, <code>bool</code>,
  <code>decimal</code>, <code>datetime</code>, <code>ts-zulu</code>).  HTML-shaped renderers are rejected at
  <a href="CellPopover.html#validate()"><code>CellPopover.validate()</code></a>.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -185,21 +181,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="data">
 <h3>data</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-40">data</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-38">data</a></span></div>
 <div class="block">The key into the DataTables row.  Must not be dotted.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="title">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-43">title</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-41">title</a></span></div>
 <div class="block">Optional label shown beside the value.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="render">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-46">render</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-44">render</a></span></div>
 <div class="block">Optional text-shaped renderer.  <jk>null</jk> paints <code>String(value)</code> via <code>textContent</code>.</div>
 </section>
 </li>
@@ -214,7 +210,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>PopoverField</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-37">PopoverField</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-35">PopoverField</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-54">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-52">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data)</span></div>
 <div class="block">Creates a field bound to the specified row-data key.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title(java.lang.String)">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-68">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-66">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the label shown beside the value.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -254,7 +250,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(java.lang.String)">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-79">render</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-77">render</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the named renderer using the <c>"id:field"</c> string sugar (see <a href="Render.html#parse(java.lang.String)"><code>Render.parse(String)</code></a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -267,7 +263,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(org.apache.juneau.console.views.Render)">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-90">render</a></span><wbr><span class="parameters">(<a href="Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/PopoverField.html#line-88">render</a></span><wbr><span class="parameters">(<a href="Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</span></div>
 <div class="block">Sets the named renderer to a pre-built <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

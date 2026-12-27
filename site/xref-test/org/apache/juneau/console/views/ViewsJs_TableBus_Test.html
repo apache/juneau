@@ -188,7 +188,7 @@
 <a class="jxr_linenumber" name="L180" href="#L180">180</a> 		assertEquals(1, report.get(<span class="jxr_string">"registrations"</span>));
 <a class="jxr_linenumber" name="L181" href="#L181">181</a> 		<strong class="jxr_keyword">var</strong> h = map(report.get(<span class="jxr_string">"handler"</span>));
 <a class="jxr_linenumber" name="L182" href="#L182">182</a> 		assertEquals(<span class="jxr_string">"[\&quot;reload\&quot;,\&quot;clear-selection\&quot;,\&quot;select\&quot;,\&quot;set-filter\&quot;,\&quot;pause-polling\&quot;,\&quot;resume-polling\&quot;,\&quot;collapse-all\&quot;]"</span>, h.get(<span class="jxr_string">"ops"</span>));
-<a class="jxr_linenumber" name="L183" href="#L183">183</a> 		assertEquals(<span class="jxr_string">"[\&quot;filter\&quot;]"</span>, h.get(<span class="jxr_string">"roles"</span>));
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 		assertEquals(<span class="jxr_string">"[\&quot;filter\&quot;,\&quot;rows\&quot;]"</span>, h.get(<span class="jxr_string">"roles"</span>));
 <a class="jxr_linenumber" name="L184" href="#L184">184</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, h.get(<span class="jxr_string">"implicitIsTableBus"</span>));
 <a class="jxr_linenumber" name="L185" href="#L185">185</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, h.get(<span class="jxr_string">"filterRoleIsTableBus"</span>));
 <a class="jxr_linenumber" name="L186" href="#L186">186</a> 		<strong class="jxr_keyword">var</strong> r = map(report.get(<span class="jxr_string">"render"</span>));

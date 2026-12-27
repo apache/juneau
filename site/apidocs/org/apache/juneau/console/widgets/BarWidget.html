@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></code>, <code><a href="BarText.html" title="class in org.apache.juneau.console.widgets">BarText</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarWidget.html#line-29">BarWidget</a></span>
+<div class="type-signature"><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarWidget.html#line-27">BarWidget</a></span>
 <span class="permits">permits <a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a>, <a href="BarText.html" title="class in org.apache.juneau.console.widgets">BarText</a></span></div>
 <div class="block">One widget in a <a href="BarSlot.html" title="class in org.apache.juneau.console.widgets"><code>BarSlot</code></a>: either a <a href="BarBadge.html" title="class in org.apache.juneau.console.widgets"><code>BarBadge</code></a> (a labelled count, e.g. "N change pending") or a
  <a href="BarText.html" title="class in org.apache.juneau.console.widgets"><code>BarText</code></a> (a static contextual label).
@@ -83,10 +83,6 @@ loadScripts(document, 'script');</script>
  <p>
  Sealed for the MVP: the permitted implementers are frozen so the views emitter's <code>instanceof</code> dispatch and
  <a href="BarSlot.html#validate()"><code>BarSlot.validate()</code></a> are total.  No fourth implementer compiles.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <!-- ========= END OF CLASS DATA ========= -->
 </main>

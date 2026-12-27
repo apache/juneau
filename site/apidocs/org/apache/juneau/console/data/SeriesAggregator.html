@@ -106,10 +106,6 @@ loadScripts(document, 'script');</script>
       }
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -173,13 +169,18 @@ loadScripts(document, 'script');</script>
 <div class="block">The most result cells (bucket and group combinations).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timeField(java.lang.String)" class="member-name-link">timeField</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxRows(long)" class="member-name-link">maxRows</a><wbr>(long&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The column holding each row's time.</div>
+<div class="block">The most rows read from the stream in one pass.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#weekStart(java.time.DayOfWeek)" class="member-name-link">weekStart</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/DayOfWeek.html" title="class or interface in java.time" class="external-link">DayOfWeek</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timeField(java.lang.String)" class="member-name-link">timeField</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The column holding each row's time.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#weekStart(java.time.DayOfWeek)" class="member-name-link">weekStart</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/DayOfWeek.html" title="class or interface in java.time" class="external-link">DayOfWeek</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The first day of a <c>week</c> bucket.</div>
 </div>
 </div>
@@ -202,7 +203,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-93">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-97">create</a></span>()</div>
 <div class="block">A new aggregator.  Defaults: time field <c>time</c>, weeks start on Monday, at most 10,000 cells, no fields
  allowed.</div>
 <dl class="notes">
@@ -214,7 +215,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="timeField(java.lang.String)">
 <h3>timeField</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-103">timeField</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-107">timeField</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">The column holding each row's time.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -227,7 +228,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="weekStart(java.time.DayOfWeek)">
 <h3>weekStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-114">weekStart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/DayOfWeek.html" title="class or interface in java.time" class="external-link">DayOfWeek</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-118">weekStart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/DayOfWeek.html" title="class or interface in java.time" class="external-link">DayOfWeek</a>&nbsp;value)</span></div>
 <div class="block">The first day of a <c>week</c> bucket.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -238,9 +239,25 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="maxRows(long)">
+<h3>maxRows</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-132">maxRows</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
+<div class="block">The most rows read from the stream in one pass.
+
+ <p>
+ When the stream holds more rows, reading stops and the result is marked truncated.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The cap.  A value of <c>0</c> or less means unlimited.  The default is 10,000,000.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="maxBuckets(int)">
 <h3>maxBuckets</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-125">maxBuckets</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-143">maxBuckets</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">The most result cells (bucket and group combinations).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -253,7 +270,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowFields(java.lang.String...)">
 <h3>allowFields</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-138">allowFields</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.html" title="class in org.apache.juneau.console.data">SeriesAggregator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-156">allowFields</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
 <div class="block">The fields a request may group by or measure.  With none, every such field is rejected.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -266,7 +283,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="aggregate(org.apache.juneau.console.data.SeriesAggregator.Request,java.util.stream.Stream)">
 <h3>aggregate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.Result.html" title="class in org.apache.juneau.console.data">SeriesAggregator.Result</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-353">aggregate</a></span><wbr><span class="parameters">(<a href="SeriesAggregator.Request.html" title="class in org.apache.juneau.console.data">SeriesAggregator.Request</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesAggregator.Result.html" title="class in org.apache.juneau.console.data">SeriesAggregator.Result</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesAggregator.html#line-371">aggregate</a></span><wbr><span class="parameters">(<a href="SeriesAggregator.Request.html" title="class in org.apache.juneau.console.data">SeriesAggregator.Request</a>&nbsp;req,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;? extends <a href="SeriesSource.Row.html" title="interface in org.apache.juneau.console.data">SeriesSource.Row</a>&gt;&nbsp;rows)</span></div>
 <div class="block">Aggregates the rows in one pass.  Rows with a null or out-of-window time are skipped.</div>
 <dl class="notes">

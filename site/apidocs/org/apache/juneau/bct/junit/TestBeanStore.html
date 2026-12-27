@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code>, <code><a href="../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a></code>, <code><a href="../../commons/inject/WritableBeanStore.html" title="interface in org.apache.juneau.commons.inject">WritableBeanStore</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-64">TestBeanStore</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-62">TestBeanStore</a></span>
 <span class="extends-implements">extends <a href="../../commons/inject/BasicBeanStore.html" title="class in org.apache.juneau.commons.inject">BasicBeanStore</a></span></div>
 <div class="block">Fluent <a href="../../commons/inject/BasicBeanStore.html" title="class in org.apache.juneau.commons.inject"><code>BasicBeanStore</code></a> subclass for declaring test-time bean overrides.
 
@@ -121,10 +121,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../../commons/inject/StackOverlay.html" title="class in org.apache.juneau.commons.inject"><code>StackOverlay</code></a> - The stack-aware composition primitive used for class-scope and Mode OVERLAY layering.
    <li class='jc'><a href="JuneauBeanStoreExtension.html" title="class in org.apache.juneau.bct.junit"><code>JuneauBeanStoreExtension</code></a> - Mode INJECT vs Mode OVERLAY contracts and the JUnit 5 lifecycle owner.
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -222,14 +218,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>TestBeanStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-72">TestBeanStore</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-70">TestBeanStore</a></span>()</div>
 <div class="block">Constructor.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.commons.inject.BeanStore)">
 <h3>TestBeanStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-87">TestBeanStore</a></span><wbr><span class="parameters">(<a href="../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;parent)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-84">TestBeanStore</a></span><wbr><span class="parameters">(<a href="../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;parent)</span></div>
 <div class="block">Parent-chaining constructor.
 
  <p>
@@ -239,8 +235,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>parent</code> - The parent bean store.  Can be <jk>null</jk> for a standalone overlay.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
@@ -255,7 +249,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="override(java.lang.Class,T)">
 <h3 id="override(java.lang.Class,java.lang.Object)">override</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-99">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-96">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  T&nbsp;bean)</span></div>
 <div class="block">Registers an unnamed bean as a test-time override.</div>
 <dl class="notes">
@@ -272,7 +266,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="override(java.lang.Class,T,java.lang.String)">
 <h3 id="override(java.lang.Class,java.lang.Object,java.lang.String)">override</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-114">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-111">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  T&nbsp;bean,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Registers a named bean as a test-time override.</div>
@@ -291,7 +285,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="override(java.lang.Class,java.util.function.Supplier)">
 <h3>override</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-131">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-128">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;supplier)</span></div>
 <div class="block">Registers an unnamed supplier-backed bean as a test-time override.
 
@@ -311,7 +305,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="override(java.lang.Class,java.util.function.Supplier,java.lang.String)">
 <h3>override</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-150">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="TestBeanStore.html" title="class in org.apache.juneau.bct.junit">TestBeanStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/bct/junit/TestBeanStore.html#line-147">override</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;supplier,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Registers a named supplier-backed bean as a test-time override.

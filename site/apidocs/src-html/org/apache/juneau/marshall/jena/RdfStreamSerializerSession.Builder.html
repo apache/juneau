@@ -323,7 +323,7 @@
 <span class="source-line-no">310</span><span id="line-310">      } else if (sType.isUri() || isURI) {</span>
 <span class="source-line-no">311</span><span id="line-311">         // RDF URI gate must come before isBean/isMap/isCharSequence: values annotated with Uri need Resource emission, not literal text.</span>
 <span class="source-line-no">312</span><span id="line-312">         var uri = getUri(o);</span>
-<span class="source-line-no">313</span><span id="line-313">         if (isAbsoluteUri(uri))</span>
+<span class="source-line-no">313</span><span id="line-313">         if (isAbsoluteUri(uri) &amp;&amp; RdfSerializerSession.isAllowedUriScheme(uri))</span>
 <span class="source-line-no">314</span><span id="line-314">            n = m.createResource(uri);</span>
 <span class="source-line-no">315</span><span id="line-315">         else</span>
 <span class="source-line-no">316</span><span id="line-316">            n = m.createLiteral(encodeTextInvalidChars(uri));</span>
@@ -474,20 +474,22 @@
 <span class="source-line-no">461</span><span id="line-461">         forEachEntry(c, x -&gt; writeAnything(x, false, object(), "root", null, null)); // HTT: unreachable — see guard above.</span>
 <span class="source-line-no">462</span><span id="line-462">      } else { // HTT: unreachable false-jump target of the guard above (looseCollections is always false for stream serializers, so every write() takes this else branch, but jacoco still marks the residual jump).</span>
 <span class="source-line-no">463</span><span id="line-463">         var n = writeAnything(o, false, getExpectedRootType(o), "root", null, null);</span>
-<span class="source-line-no">464</span><span id="line-464">         Resource r;</span>
-<span class="source-line-no">465</span><span id="line-465">         if (n.isLiteral()) {</span>
-<span class="source-line-no">466</span><span id="line-466">            r = model.createResource();</span>
-<span class="source-line-no">467</span><span id="line-467">            r.addProperty(pValue, n);</span>
-<span class="source-line-no">468</span><span id="line-468">         } else {</span>
-<span class="source-line-no">469</span><span id="line-469">            r = n.asResource();</span>
-<span class="source-line-no">470</span><span id="line-470">         }</span>
-<span class="source-line-no">471</span><span id="line-471">         if (ctx.isAddRootProp()) // HTT: RdfStreamSerializer.Builder only exposes language(); addRootProp is always false for stream serializers.</span>
-<span class="source-line-no">472</span><span id="line-472">            r.addProperty(pRoot, "true"); // HTT: unreachable — see guard above.</span>
-<span class="source-line-no">473</span><span id="line-473">      }</span>
-<span class="source-line-no">474</span><span id="line-474">      RDFDataMgr.write(out.getOutputStream(), model, lang);</span>
-<span class="source-line-no">475</span><span id="line-475">   }</span>
-<span class="source-line-no">476</span><span id="line-476"></span>
-<span class="source-line-no">477</span><span id="line-477">}</span>
+<span class="source-line-no">464</span><span id="line-464">         if (nn(n)) {</span>
+<span class="source-line-no">465</span><span id="line-465">            Resource r;</span>
+<span class="source-line-no">466</span><span id="line-466">            if (n.isLiteral()) {</span>
+<span class="source-line-no">467</span><span id="line-467">               r = model.createResource();</span>
+<span class="source-line-no">468</span><span id="line-468">               r.addProperty(pValue, n);</span>
+<span class="source-line-no">469</span><span id="line-469">            } else {</span>
+<span class="source-line-no">470</span><span id="line-470">               r = n.asResource();</span>
+<span class="source-line-no">471</span><span id="line-471">            }</span>
+<span class="source-line-no">472</span><span id="line-472">            if (ctx.isAddRootProp()) // HTT: RdfStreamSerializer.Builder only exposes language(); addRootProp is always false for stream serializers.</span>
+<span class="source-line-no">473</span><span id="line-473">               r.addProperty(pRoot, "true"); // HTT: unreachable — see guard above.</span>
+<span class="source-line-no">474</span><span id="line-474">         }</span>
+<span class="source-line-no">475</span><span id="line-475">      }</span>
+<span class="source-line-no">476</span><span id="line-476">      RDFDataMgr.write(out.getOutputStream(), model, lang);</span>
+<span class="source-line-no">477</span><span id="line-477">   }</span>
+<span class="source-line-no">478</span><span id="line-478"></span>
+<span class="source-line-no">479</span><span id="line-479">}</span>
 
 
 

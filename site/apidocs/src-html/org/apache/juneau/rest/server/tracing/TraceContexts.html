@@ -60,26 +60,24 @@
 <span class="source-line-no">047</span><span id="line-47"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://www.w3.org/TR/trace-context/"&gt;W3C Trace Context&lt;/a&gt;</span>
 <span class="source-line-no">048</span><span id="line-48"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability"&gt;Observability — Micrometer + OpenTelemetry&lt;/a&gt;</span>
 <span class="source-line-no">049</span><span id="line-49"> * &lt;/ul&gt;</span>
-<span class="source-line-no">050</span><span id="line-50"> *</span>
-<span class="source-line-no">051</span><span id="line-51"> * @since 10.0.0</span>
-<span class="source-line-no">052</span><span id="line-52"> */</span>
-<span class="source-line-no">053</span><span id="line-53">public final class TraceContexts {</span>
+<span class="source-line-no">050</span><span id="line-50"> */</span>
+<span class="source-line-no">051</span><span id="line-51">public final class TraceContexts {</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   private TraceContexts() {}</span>
 <span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">   private TraceContexts() {}</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">   /**</span>
-<span class="source-line-no">058</span><span id="line-58">    * Injects the caller's current trace context (as understood by &lt;c&gt;tracer&lt;/c&gt;) into &lt;c&gt;carrier&lt;/c&gt;.</span>
-<span class="source-line-no">059</span><span id="line-59">    *</span>
-<span class="source-line-no">060</span><span id="line-60">    * @param tracer The {@link TracerHook} whose active trace context (if any) should be rendered.</span>
-<span class="source-line-no">061</span><span id="line-61">    *    Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param carrier The {@link TraceContextCarrier} to write into. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">063</span><span id="line-63">    */</span>
-<span class="source-line-no">064</span><span id="line-64">   public static void inject(TracerHook tracer, TraceContextCarrier carrier) {</span>
-<span class="source-line-no">065</span><span id="line-65">      reqnn("tracer", tracer);</span>
-<span class="source-line-no">066</span><span id="line-66">      reqnn("carrier", carrier);</span>
-<span class="source-line-no">067</span><span id="line-67">      tracer.inject(carrier);</span>
-<span class="source-line-no">068</span><span id="line-68">   }</span>
-<span class="source-line-no">069</span><span id="line-69">}</span>
+<span class="source-line-no">055</span><span id="line-55">   /**</span>
+<span class="source-line-no">056</span><span id="line-56">    * Injects the caller's current trace context (as understood by &lt;c&gt;tracer&lt;/c&gt;) into &lt;c&gt;carrier&lt;/c&gt;.</span>
+<span class="source-line-no">057</span><span id="line-57">    *</span>
+<span class="source-line-no">058</span><span id="line-58">    * @param tracer The {@link TracerHook} whose active trace context (if any) should be rendered.</span>
+<span class="source-line-no">059</span><span id="line-59">    *    Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param carrier The {@link TraceContextCarrier} to write into. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">061</span><span id="line-61">    */</span>
+<span class="source-line-no">062</span><span id="line-62">   public static void inject(TracerHook tracer, TraceContextCarrier carrier) {</span>
+<span class="source-line-no">063</span><span id="line-63">      reqnn("tracer", tracer);</span>
+<span class="source-line-no">064</span><span id="line-64">      reqnn("carrier", carrier);</span>
+<span class="source-line-no">065</span><span id="line-65">      tracer.inject(carrier);</span>
+<span class="source-line-no">066</span><span id="line-66">   }</span>
+<span class="source-line-no">067</span><span id="line-67">}</span>
 
 
 

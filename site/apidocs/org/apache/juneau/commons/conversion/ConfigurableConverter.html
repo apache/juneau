@@ -119,7 +119,7 @@ loadScripts(document, 'script');</script>
 <h2>Field Summary</h2>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.apache.juneau.commons.conversion.BasicConverter">Fields inherited from class&nbsp;org.apache.juneau.commons.conversion.<a href="BasicConverter.html" title="class in org.apache.juneau.commons.conversion">BasicConverter</a></h3>
-<code><a href="BasicConverter.html#INSTANCE">INSTANCE</a></code></div>
+<code><a href="BasicConverter.html#INSTANCE">INSTANCE</a>, <a href="BasicConverter.html#MAX_CLASS_NAME_LENGTH">MAX_CLASS_NAME_LENGTH</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -171,7 +171,7 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.commons.conversion.BasicConverter">Methods inherited from class&nbsp;org.apache.juneau.commons.conversion.<a href="BasicConverter.html" title="class in org.apache.juneau.commons.conversion">BasicConverter</a></h3>
-<code><a href="BasicConverter.html#getClassNameGuard()">getClassNameGuard</a></code></div>
+<code><a href="BasicConverter.html#getClassNameGuard()">getClassNameGuard</a>, <a href="BasicConverter.html#isDefaultClassNameAllowed(java.lang.String)">isDefaultClassNameAllowed</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.commons.conversion.CachingConverter">Methods inherited from class&nbsp;org.apache.juneau.commons.conversion.<a href="CachingConverter.html" title="class in org.apache.juneau.commons.conversion">CachingConverter</a></h3>
 <code><a href="CachingConverter.html#canConvert(java.lang.Class,java.lang.Class)">canConvert</a>, <a href="CachingConverter.html#to(java.lang.Object,java.lang.Class)">to</a>, <a href="CachingConverter.html#to(java.lang.Object,java.lang.Object,org.apache.juneau.commons.conversion.ConverterSession,java.lang.Class)">to</a>, <a href="CachingConverter.html#to(java.lang.Object,java.lang.Object,org.apache.juneau.commons.conversion.ConverterSession,java.lang.reflect.Type,java.lang.reflect.Type...)">to</a>, <a href="CachingConverter.html#to(java.lang.Object,java.lang.reflect.Type,java.lang.reflect.Type...)">to</a></code></div>
@@ -192,8 +192,11 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.commons.conversion.ConversionFinder...)">
 <h3>ConfigurableConverter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-56">ConfigurableConverter</a></span><wbr><span class="parameters">(<a href="ConversionFinder.html" title="interface in org.apache.juneau.commons.conversion">ConversionFinder</a>...&nbsp;finders)</span></div>
-<div class="block">Constructor.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-59">ConfigurableConverter</a></span><wbr><span class="parameters">(<a href="ConversionFinder.html" title="interface in org.apache.juneau.commons.conversion">ConversionFinder</a>...&nbsp;finders)</span></div>
+<div class="block">Constructor.
+
+ <p>
+ Class names are vetted with <a href="BasicConverter.html#isDefaultClassNameAllowed(java.lang.String)"><code>BasicConverter.isDefaultClassNameAllowed(String)</code></a>, as with <a href="BasicConverter.html#INSTANCE"><code>BasicConverter.INSTANCE</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>finders</code> - Optional <a href="ConversionFinder.html" title="interface in org.apache.juneau.commons.conversion"><code>ConversionFinder</code></a> instances consulted in order before registered
@@ -204,7 +207,7 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <li>
 <section class="detail" id="&lt;init&gt;(java.util.function.Predicate,org.apache.juneau.commons.conversion.ConversionFinder...)">
 <h3>ConfigurableConverter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-69">ConfigurableConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;classNameGuard,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-72">ConfigurableConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;classNameGuard,
  <a href="ConversionFinder.html" title="interface in org.apache.juneau.commons.conversion">ConversionFinder</a>...&nbsp;finders)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
@@ -227,7 +230,7 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <li>
 <section class="detail" id="hasCustomConversion(java.lang.Class,java.lang.Class)">
 <h3>hasCustomConversion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-84">hasCustomConversion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;inType,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-87">hasCustomConversion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;inType,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;outType)</span></div>
 <div class="block">Returns <jk>true</jk> if any registered <a href="ConversionFinder.html" title="interface in org.apache.juneau.commons.conversion"><code>ConversionFinder</code></a> can convert the specified type pair.
 
@@ -246,7 +249,7 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <section class="detail" id="findConversion(java.lang.Class,java.lang.Class)">
 <h3>findConversion</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="type-parameters">&lt;I,<wbr>
-O&gt;</span>&nbsp;<span class="return-type"><a href="Conversion.html" title="interface in org.apache.juneau.commons.conversion">Conversion</a>&lt;I,<wbr>O&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-91">findConversion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;I&gt;&nbsp;inType,
+O&gt;</span>&nbsp;<span class="return-type"><a href="Conversion.html" title="interface in org.apache.juneau.commons.conversion">Conversion</a>&lt;I,<wbr>O&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/ConfigurableConverter.html#line-94">findConversion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;I&gt;&nbsp;inType,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;O&gt;&nbsp;outType)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="CachingConverter.html#findConversion(java.lang.Class,java.lang.Class)">CachingConverter</a></code></span></div>
 <div class="block">Finds a conversion function from the specified input type to the specified output type.

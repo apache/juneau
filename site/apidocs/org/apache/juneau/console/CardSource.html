@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-44">CardSource</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-42">CardSource</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">One authored card handed to a <a href="CardTypeHandler.html" title="interface in org.apache.juneau.console"><code>CardTypeHandler</code></a>: its attributes, its raw body, and helpers to parse the
  body as JSON5 or capture it as a <code>&lt;template data-card&gt;</code>. Built by <code>&lt;@card&gt;</code> and by C3's
@@ -92,10 +92,6 @@ loadScripts(document, 'script');</script>
      .build();
    JsonMap <jv>frag</jv> = CardTypeRegistry.<jsm>standard</jsm>().handler(<js>"datatables"</js>).toFragment(<jv>s</jv>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -191,7 +187,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String,java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CardSource.Builder.html" title="class in org.apache.juneau.console">CardSource.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-77">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CardSource.Builder.html" title="class in org.apache.juneau.console">CardSource.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-75">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Starts building a <a href="CardSource.html" title="class in org.apache.juneau.console"><code>CardSource</code></a>.</div>
 <dl class="notes">
@@ -208,7 +204,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="type()">
 <h3>type</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-82">type</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-80">type</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The card type name.</dd>
@@ -218,7 +214,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-85">id</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-83">id</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The card id.</dd>
@@ -228,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title()">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-88">title</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-86">title</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The card title, or <jk>null</jk>.</dd>
@@ -238,7 +234,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="src()">
 <h3>src</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-91">src</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-89">src</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The card's data-source URL, or <jk>null</jk>.</dd>
@@ -248,7 +244,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="body()">
 <h3>body</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-94">body</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-92">body</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The raw, trimmed body, or <jk>null</jk> when absent.</dd>
@@ -258,7 +254,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasJsonBody()">
 <h3>hasJsonBody</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-103">hasJsonBody</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-101">hasJsonBody</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><jk>true</jk> when <a href="CardSource.Builder.html#bodyMap(java.util.Map)"><code>CardSource.Builder.bodyMap(Map)</code></a> was used, or the raw body's first non-whitespace character
@@ -269,7 +265,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="json()">
 <h3>json</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-115">json</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-113">json</a></span>()</div>
 <div class="block">Parses the body as JSON5 (cached after the first call).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -282,7 +278,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="bodyMap()">
 <h3>bodyMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-135">bodyMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-133">bodyMap</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The pre-built map passed to <a href="CardSource.Builder.html#bodyMap(java.util.Map)"><code>CardSource.Builder.bodyMap(Map)</code></a> (the C3 path), or <jk>null</jk>.</dd>
@@ -292,7 +288,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="captureTemplate()">
 <h3>captureTemplate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-144">captureTemplate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-142">captureTemplate</a></span>()</div>
 <div class="block">Registers the raw body as a <code>&lt;template data-card="{id}"&gt;</code> via the builder's <code>CardSource.Builder.templateSink</code>
  and returns the card's own id as the template name.</div>
 <dl class="notes">
@@ -306,7 +302,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="error(java.lang.String,java.lang.Object...)">
 <h3>error</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-160">error</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fmt,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/CardSource.html#line-158">error</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fmt,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</span></div>
 <div class="block">Builds an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link"><code>IllegalArgumentException</code></a> whose message is prefixed with <code>"&lt;@card id='%s'&gt; "</code>.</div>
 <dl class="notes">

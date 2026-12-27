@@ -110,57 +110,55 @@
 <span class="source-line-no">097</span><span id="line-97"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/Request"&gt;@Request&lt;/a&gt;</span>
 <span class="source-line-no">098</span><span id="line-98"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauCommonsBeanQuery"&gt;BeanQuery Package&lt;/a&gt;</span>
 <span class="source-line-no">099</span><span id="line-99"> * &lt;/ul&gt;</span>
-<span class="source-line-no">100</span><span id="line-100"> *</span>
-<span class="source-line-no">101</span><span id="line-101"> * @since 10.0.0</span>
-<span class="source-line-no">102</span><span id="line-102"> */</span>
-<span class="source-line-no">103</span><span id="line-103">@Request</span>
-<span class="source-line-no">104</span><span id="line-104">public class BeanQueryRequest extends BeanQuery {</span>
-<span class="source-line-no">105</span><span id="line-105"></span>
-<span class="source-line-no">106</span><span id="line-106">   /**</span>
-<span class="source-line-no">107</span><span id="line-107">    * The response header {@code RestContext.convertThrowable} sets to a {@link BeanQuerySyntaxException}'s</span>
-<span class="source-line-no">108</span><span id="line-108">    * {@link BeanQuerySyntaxException#code() code()} name on every 400 it produces from that exception (with or without</span>
-<span class="source-line-no">109</span><span id="line-109">    * problem details).</span>
-<span class="source-line-no">110</span><span id="line-110">    */</span>
-<span class="source-line-no">111</span><span id="line-111">   public static final String ERROR_HEADER = "X-BeanQuery-Error";</span>
-<span class="source-line-no">112</span><span id="line-112"></span>
-<span class="source-line-no">113</span><span id="line-113">   @Override /* BeanQuery */</span>
-<span class="source-line-no">114</span><span id="line-114">   @Query(schema=@Schema(d="Search expression: comma-separated column=expression clauses, e.g. "</span>
-<span class="source-line-no">115</span><span id="line-115">      + "name=$contains(smith),age=$gte(18). See the BeanQuery search language docs: "</span>
-<span class="source-line-no">116</span><span id="line-116">      + "https://juneau.apache.org/docs/topics/JuneauCommonsBeanQuery"))</span>
-<span class="source-line-no">117</span><span id="line-117">   public String getSearch() {</span>
-<span class="source-line-no">118</span><span id="line-118">      return super.getSearch();</span>
-<span class="source-line-no">119</span><span id="line-119">   }</span>
-<span class="source-line-no">120</span><span id="line-120"></span>
-<span class="source-line-no">121</span><span id="line-121">   @Override /* BeanQuery */</span>
-<span class="source-line-no">122</span><span id="line-122">   @Query(schema=@Schema(d="Comma-separated columns to return, in order."))</span>
-<span class="source-line-no">123</span><span id="line-123">   public String getView() {</span>
-<span class="source-line-no">124</span><span id="line-124">      return super.getView();</span>
-<span class="source-line-no">125</span><span id="line-125">   }</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">   @Override /* BeanQuery */</span>
-<span class="source-line-no">128</span><span id="line-128">   @Query(schema=@Schema(d="Comma-separated sort columns; append \":desc\" (or \"-\") for descending."))</span>
-<span class="source-line-no">129</span><span id="line-129">   public String getSort() {</span>
-<span class="source-line-no">130</span><span id="line-130">      return super.getSort();</span>
-<span class="source-line-no">131</span><span id="line-131">   }</span>
-<span class="source-line-no">132</span><span id="line-132"></span>
-<span class="source-line-no">133</span><span id="line-133">   @Override /* BeanQuery */</span>
-<span class="source-line-no">134</span><span id="line-134">   @Query(schema=@Schema(d="0-based index of the first row.", minimum="0"))</span>
-<span class="source-line-no">135</span><span id="line-135">   public Integer getPosition() {</span>
-<span class="source-line-no">136</span><span id="line-136">      return super.getPosition();</span>
-<span class="source-line-no">137</span><span id="line-137">   }</span>
-<span class="source-line-no">138</span><span id="line-138"></span>
-<span class="source-line-no">139</span><span id="line-139">   @Override /* BeanQuery */</span>
-<span class="source-line-no">140</span><span id="line-140">   @Query(schema=@Schema(d="Maximum rows to return. Defaults and caps are set by the server."))</span>
-<span class="source-line-no">141</span><span id="line-141">   public Integer getLimit() {</span>
-<span class="source-line-no">142</span><span id="line-142">      return super.getLimit();</span>
-<span class="source-line-no">143</span><span id="line-143">   }</span>
-<span class="source-line-no">144</span><span id="line-144"></span>
-<span class="source-line-no">145</span><span id="line-145">   @Override /* BeanQuery */</span>
-<span class="source-line-no">146</span><span id="line-146">   @Query(schema=@Schema(d="Options as key=value clauses, e.g. counts=true."))</span>
-<span class="source-line-no">147</span><span id="line-147">   public String getOpts() {</span>
-<span class="source-line-no">148</span><span id="line-148">      return super.getOpts();</span>
-<span class="source-line-no">149</span><span id="line-149">   }</span>
-<span class="source-line-no">150</span><span id="line-150">}</span>
+<span class="source-line-no">100</span><span id="line-100"> */</span>
+<span class="source-line-no">101</span><span id="line-101">@Request</span>
+<span class="source-line-no">102</span><span id="line-102">public class BeanQueryRequest extends BeanQuery {</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">   /**</span>
+<span class="source-line-no">105</span><span id="line-105">    * The response header {@code RestContext.convertThrowable} sets to a {@link BeanQuerySyntaxException}'s</span>
+<span class="source-line-no">106</span><span id="line-106">    * {@link BeanQuerySyntaxException#code() code()} name on every 400 it produces from that exception (with or without</span>
+<span class="source-line-no">107</span><span id="line-107">    * problem details).</span>
+<span class="source-line-no">108</span><span id="line-108">    */</span>
+<span class="source-line-no">109</span><span id="line-109">   public static final String ERROR_HEADER = "X-BeanQuery-Error";</span>
+<span class="source-line-no">110</span><span id="line-110"></span>
+<span class="source-line-no">111</span><span id="line-111">   @Override /* BeanQuery */</span>
+<span class="source-line-no">112</span><span id="line-112">   @Query(schema=@Schema(d="Search expression: comma-separated column=expression clauses, e.g. "</span>
+<span class="source-line-no">113</span><span id="line-113">      + "name=$contains(smith),age=$gte(18). See the BeanQuery search language docs: "</span>
+<span class="source-line-no">114</span><span id="line-114">      + "https://juneau.apache.org/docs/topics/JuneauCommonsBeanQuery"))</span>
+<span class="source-line-no">115</span><span id="line-115">   public String getSearch() {</span>
+<span class="source-line-no">116</span><span id="line-116">      return super.getSearch();</span>
+<span class="source-line-no">117</span><span id="line-117">   }</span>
+<span class="source-line-no">118</span><span id="line-118"></span>
+<span class="source-line-no">119</span><span id="line-119">   @Override /* BeanQuery */</span>
+<span class="source-line-no">120</span><span id="line-120">   @Query(schema=@Schema(d="Comma-separated columns to return, in order."))</span>
+<span class="source-line-no">121</span><span id="line-121">   public String getView() {</span>
+<span class="source-line-no">122</span><span id="line-122">      return super.getView();</span>
+<span class="source-line-no">123</span><span id="line-123">   }</span>
+<span class="source-line-no">124</span><span id="line-124"></span>
+<span class="source-line-no">125</span><span id="line-125">   @Override /* BeanQuery */</span>
+<span class="source-line-no">126</span><span id="line-126">   @Query(schema=@Schema(d="Comma-separated sort columns; append \":desc\" (or \"-\") for descending."))</span>
+<span class="source-line-no">127</span><span id="line-127">   public String getSort() {</span>
+<span class="source-line-no">128</span><span id="line-128">      return super.getSort();</span>
+<span class="source-line-no">129</span><span id="line-129">   }</span>
+<span class="source-line-no">130</span><span id="line-130"></span>
+<span class="source-line-no">131</span><span id="line-131">   @Override /* BeanQuery */</span>
+<span class="source-line-no">132</span><span id="line-132">   @Query(schema=@Schema(d="0-based index of the first row.", minimum="0"))</span>
+<span class="source-line-no">133</span><span id="line-133">   public Integer getPosition() {</span>
+<span class="source-line-no">134</span><span id="line-134">      return super.getPosition();</span>
+<span class="source-line-no">135</span><span id="line-135">   }</span>
+<span class="source-line-no">136</span><span id="line-136"></span>
+<span class="source-line-no">137</span><span id="line-137">   @Override /* BeanQuery */</span>
+<span class="source-line-no">138</span><span id="line-138">   @Query(schema=@Schema(d="Maximum rows to return. Defaults and caps are set by the server."))</span>
+<span class="source-line-no">139</span><span id="line-139">   public Integer getLimit() {</span>
+<span class="source-line-no">140</span><span id="line-140">      return super.getLimit();</span>
+<span class="source-line-no">141</span><span id="line-141">   }</span>
+<span class="source-line-no">142</span><span id="line-142"></span>
+<span class="source-line-no">143</span><span id="line-143">   @Override /* BeanQuery */</span>
+<span class="source-line-no">144</span><span id="line-144">   @Query(schema=@Schema(d="Options as key=value clauses, e.g. counts=true."))</span>
+<span class="source-line-no">145</span><span id="line-145">   public String getOpts() {</span>
+<span class="source-line-no">146</span><span id="line-146">      return super.getOpts();</span>
+<span class="source-line-no">147</span><span id="line-147">   }</span>
+<span class="source-line-no">148</span><span id="line-148">}</span>
 
 
 

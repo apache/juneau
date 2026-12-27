@@ -207,7 +207,7 @@
 <a class="jxr_linenumber" name="L199" href="#L199">199</a> 	}
 <a class="jxr_linenumber" name="L200" href="#L200">200</a> 
 <a class="jxr_linenumber" name="L201" href="#L201">201</a> 	@Test <strong class="jxr_keyword">void</strong> g02_perRow_usesSnapshotsSoOffScreenRowsStillSubmit() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		<strong class="jxr_keyword">var</strong> fn = functionBody(viewsJs(), <span class="jxr_string">"async function submitPerRowBulk("</span>);
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		<strong class="jxr_keyword">var</strong> fn = functionBody(viewsJs(), <span class="jxr_string">"function submitPerRowBulk("</span>);
 <a class="jxr_linenumber" name="L203" href="#L203">203</a> 		assertTrue(fn.contains(<span class="jxr_string">"selectionState.snapshots[id]"</span>), fn);
 <a class="jxr_linenumber" name="L204" href="#L204">204</a> 	}
 <a class="jxr_linenumber" name="L205" href="#L205">205</a> 
@@ -312,14 +312,14 @@
 <a class="jxr_linenumber" name="L304" href="#L304">304</a> 	@Test <strong class="jxr_keyword">void</strong> j02_perRow_concurrencyIsCappedAtFour() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L305" href="#L305">305</a> 		<strong class="jxr_keyword">var</strong> body = viewsJs();
 <a class="jxr_linenumber" name="L306" href="#L306">306</a> 		assertTrue(body.contains(<span class="jxr_string">"const BULK_PER_ROW_CONCURRENCY = 4;"</span>));
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> 		assertTrue(functionBody(body, <span class="jxr_string">"async function submitPerRowBulk("</span>).contains(<span class="jxr_string">"BULK_PER_ROW_CONCURRENCY"</span>));
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 		assertTrue(functionBody(body, <span class="jxr_string">"function submitPerRowBulk("</span>).contains(<span class="jxr_string">"BULK_PER_ROW_CONCURRENCY"</span>));
 <a class="jxr_linenumber" name="L308" href="#L308">308</a> 	}
 <a class="jxr_linenumber" name="L309" href="#L309">309</a> 
 <a class="jxr_linenumber" name="L310" href="#L310">310</a> 	@Test <strong class="jxr_keyword">void</strong> j03_summaryToast_formatMatchesSpecExactly() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L311" href="#L311">311</a> 		<strong class="jxr_keyword">var</strong> fn = functionBody(viewsJs(), <span class="jxr_string">"function buildBulkSummaryMessage("</span>);
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		assertTrue(fn.contains(<span class="jxr_string">"\&quot; succeeded\&quot;"</span>), fn);
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		assertTrue(fn.contains(<span class="jxr_string">"\&quot; not found\&quot;"</span>), fn);
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		assertTrue(fn.contains(<span class="jxr_string">"\&quot; failed (ids: \&quot;"</span>), fn);
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		assertTrue(fn.contains(<span class="jxr_string">"{succeeded} succeeded\&quot;"</span>), fn);
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		assertTrue(fn.contains(<span class="jxr_string">"\&quot;{count} not found\&quot;"</span>), fn);
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		assertTrue(fn.contains(<span class="jxr_string">"\&quot;{count} failed (ids: {ids})\&quot;"</span>), fn);
 <a class="jxr_linenumber" name="L315" href="#L315">315</a> 	}
 <a class="jxr_linenumber" name="L316" href="#L316">316</a> 
 <a class="jxr_linenumber" name="L317" href="#L317">317</a> 	@Test <strong class="jxr_keyword">void</strong> j04_onSuccess_clearsSucceededAndNotFound_keepsFailedSelected() <strong class="jxr_keyword">throws</strong> Exception {

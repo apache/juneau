@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-35">SqlFragment</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-33">SqlFragment</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A parameterized SQL predicate fragment: a boolean SQL expression plus the ordered bind values its <code>?</code>
  placeholders consume.
@@ -88,10 +88,6 @@ loadScripts(document, 'script');</script>
  into the assembled <code>WHERE</code> clause and appends the <a href="#binds()"><code>binds()</code></a> to the prepared-statement parameter list in
  order.  Values are always bound as parameters (never string-concatenated) so a custom operator cannot open an
  injection hole.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -151,7 +147,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.util.List)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-53">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-51">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;binds)</span></div>
 <div class="block">Creates a fragment.</div>
 <dl class="notes">
@@ -167,7 +163,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.lang.Object...)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-67">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-65">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;binds)</span></div>
 <div class="block">Creates a fragment from a varargs bind list.</div>
 <dl class="notes">
@@ -183,7 +179,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sql()">
 <h3>sql</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-76">sql</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-74">sql</a></span>()</div>
 <div class="block">The boolean SQL expression.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -194,7 +190,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="binds()">
 <h3>binds</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-85">binds</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-83">binds</a></span>()</div>
 <div class="block">The bind values in placeholder order.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -205,7 +201,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-89">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlFragment.html#line-87">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

@@ -83,15 +83,11 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="id,label,badge")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-27">BarBadge</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-25">BarBadge</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="BarWidget.html" title="interface in org.apache.juneau.console.widgets">BarWidget</a></span></div>
 <div class="block">A labelled count widget in a <a href="BarSlot.html" title="class in org.apache.juneau.console.widgets"><code>BarSlot</code></a> &mdash; the "N change pending"-style badge to the right of the subtab
  ribbon.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -181,21 +177,21 @@ implements <a href="BarWidget.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-34">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-32">id</a></span></div>
 <div class="block">The stable widget id, unique within its <a href="BarSlot.html" title="class in org.apache.juneau.console.widgets"><code>BarSlot</code></a>.  Required, non-blank.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="label">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-37">label</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-35">label</a></span></div>
 <div class="block">The contextual label painted as <code>textContent</code> (e.g. <js>"change pending"</js>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="badge">
 <h3>badge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-40">badge</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-38">badge</a></span></div>
 <div class="block">The overlay count/tone badge (amber for the yellow "pending" badge).</div>
 </section>
 </li>
@@ -210,7 +206,7 @@ implements <a href="BarWidget.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BarBadge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-31">BarBadge</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-29">BarBadge</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -224,7 +220,7 @@ implements <a href="BarWidget.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="of(java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-48">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-46">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Creates a bar badge with the given id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -237,7 +233,7 @@ implements <a href="BarWidget.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-60">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-58">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the contextual label.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -250,7 +246,7 @@ implements <a href="BarWidget.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="badge(org.apache.juneau.console.widgets.Badge)">
 <h3>badge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-71">badge</a></span><wbr><span class="parameters">(<a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarBadge.html" title="class in org.apache.juneau.console.widgets">BarBadge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarBadge.html#line-69">badge</a></span><wbr><span class="parameters">(<a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a>&nbsp;value)</span></div>
 <div class="block">Sets the count/tone badge.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextExtractor.html#line-50">TraceContextExtractor</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextExtractor.html#line-48">TraceContextExtractor</a></span></div>
 <div class="block">SPI for recognizing a non-HTTP trace-context carrier inside a resolved <code>@RestOp</code> invocation.
 
  <p>
@@ -98,10 +98,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="TracerHook.html" title="interface in org.apache.juneau.rest.server.tracing"><code>TracerHook</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -145,7 +141,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="extract(org.apache.juneau.rest.server.RestRequest,java.lang.Object[])">
 <h3>extract</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing">TraceContextCarrier</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextExtractor.html#line-62">extract</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../../../http/tracing/TraceContextCarrier.html" title="interface in org.apache.juneau.http.tracing">TraceContextCarrier</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextExtractor.html#line-60">extract</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>[]&nbsp;resolvedArguments)</span></div>
 <div class="block">Attempts to recognize a non-HTTP trace-context carrier among the resolved operation arguments.</div>
 <dl class="notes">
@@ -163,7 +159,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operation(org.apache.juneau.rest.server.RestRequest,java.lang.Object[])">
 <h3>operation</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextExtractor.html#line-77">operation</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceContextExtractor.html#line-75">operation</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;request,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>[]&nbsp;resolvedArguments)</span></div>
 <div class="block">Derives the <a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing"><code>TraceOperation</code></a> a bridge should name/attribute its span with.
 

@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Widget.html" title="interface in org.apache.juneau.console.widgets">Widget</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-56">ServerValues</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-54">ServerValues</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Widget.html" title="interface in org.apache.juneau.console.widgets">Widget</a></span></div>
 <div class="block">A <a href="Widget.html" title="interface in org.apache.juneau.console.widgets"><code>Widget</code></a>-marked declaration of named server-side scalar values.
@@ -111,10 +111,6 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
       .value(<js>"env"</js>, <jv>session</jv> -&gt; <js>"prod"</js>);
    <jc>// Chrome: column title "Failures (${FV:failedCount})" resolves at serve time.</jc>
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -205,7 +201,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-62">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-60">CONTRACT_VERSION</a></span></div>
 <div class="block">The frozen contract version for this widget.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -220,7 +216,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="values">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="ServerValuesValue.html" title="class in org.apache.juneau.console.widgets">ServerValuesValue</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-72">values</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="ServerValuesValue.html" title="class in org.apache.juneau.console.widgets">ServerValuesValue</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-70">values</a></span></div>
 <div class="block">Ordered map of interpolation name &rarr; value declaration.
 
  <p>
@@ -240,7 +236,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ServerValues</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-59">ServerValues</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-57">ServerValues</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -254,7 +250,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ServerValues.html" title="class in org.apache.juneau.console.widgets">ServerValues</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-79">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ServerValues.html" title="class in org.apache.juneau.console.widgets">ServerValues</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-77">create</a></span>()</div>
 <div class="block">Creates an empty declaration.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -265,7 +261,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="value(java.lang.String,java.util.function.Function)">
 <h3>value</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ServerValues.html" title="class in org.apache.juneau.console.widgets">ServerValues</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-90">value</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ServerValues.html" title="class in org.apache.juneau.console.widgets">ServerValues</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-88">value</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="../../commons/svl/VarResolverSession.html" title="class in org.apache.juneau.commons.svl">VarResolverSession</a>,<wbr>?&gt;&nbsp;provider)</span></div>
 <div class="block">Declares a named scalar value provider.</div>
 <dl class="notes">
@@ -280,7 +276,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="values(java.util.Map)">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ServerValues.html" title="class in org.apache.juneau.console.widgets">ServerValues</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-107">values</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="ServerValuesValue.html" title="class in org.apache.juneau.console.widgets">ServerValuesValue</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ServerValues.html" title="class in org.apache.juneau.console.widgets">ServerValues</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-105">values</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="ServerValuesValue.html" title="class in org.apache.juneau.console.widgets">ServerValuesValue</a>&gt;&nbsp;value)</span></div>
 <div class="block">Sets the full ordered map of value declarations.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -293,7 +289,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-112">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ServerValues.html#line-110">validate</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="Widget.html#validate()">Widget</a></code></span></div>
 <div class="block">Fail-closed bean validation.</div>
 <dl class="notes">

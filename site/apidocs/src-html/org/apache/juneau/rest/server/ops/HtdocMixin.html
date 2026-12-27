@@ -54,31 +54,29 @@
 <span class="source-line-no">041</span><span id="line-41"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
 <span class="source-line-no">042</span><span id="line-42"> *    &lt;li class='jc'&gt;{@link StaticFilesMixin}</span>
 <span class="source-line-no">043</span><span id="line-43"> * &lt;/ul&gt;</span>
-<span class="source-line-no">044</span><span id="line-44"> *</span>
-<span class="source-line-no">045</span><span id="line-45"> * @since 10.0.0</span>
-<span class="source-line-no">046</span><span id="line-46"> */</span>
-<span class="source-line-no">047</span><span id="line-47">@Rest</span>
-<span class="source-line-no">048</span><span id="line-48">public class HtdocMixin extends RestMixin {</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /**</span>
-<span class="source-line-no">051</span><span id="line-51">    * [GET /htdocs/*] - Retrieve static file.</span>
-<span class="source-line-no">052</span><span id="line-52">    *</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param req The HTTP request.</span>
-<span class="source-line-no">054</span><span id="line-54">    * @param path The path to retrieve.</span>
-<span class="source-line-no">055</span><span id="line-55">    * @param locale The locale of the HTTP request.</span>
-<span class="source-line-no">056</span><span id="line-56">    * @return An HTTP resource representing the static file.</span>
-<span class="source-line-no">057</span><span id="line-57">    * @throws NotFound If no resource matches the requested path.</span>
-<span class="source-line-no">058</span><span id="line-58">    */</span>
-<span class="source-line-no">059</span><span id="line-59">   @RestGet(</span>
-<span class="source-line-no">060</span><span id="line-60">      path="/htdocs/*",</span>
-<span class="source-line-no">061</span><span id="line-61">      summary="Static files",</span>
-<span class="source-line-no">062</span><span id="line-62">      description="Static file retrieval.",</span>
-<span class="source-line-no">063</span><span id="line-63">      swagger=@OpSwagger(ignore=true)</span>
-<span class="source-line-no">064</span><span id="line-64">   )</span>
-<span class="source-line-no">065</span><span id="line-65">   public HttpResource getHtdoc(RestRequest req, @Path("/*") String path, Locale locale) throws NotFound {</span>
-<span class="source-line-no">066</span><span id="line-66">      return StaticFilesMixin.resolveStaticFile(req, path, locale);</span>
-<span class="source-line-no">067</span><span id="line-67">   }</span>
-<span class="source-line-no">068</span><span id="line-68">}</span>
+<span class="source-line-no">044</span><span id="line-44"> */</span>
+<span class="source-line-no">045</span><span id="line-45">@Rest</span>
+<span class="source-line-no">046</span><span id="line-46">public class HtdocMixin extends RestMixin {</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   /**</span>
+<span class="source-line-no">049</span><span id="line-49">    * [GET /htdocs/*] - Retrieve static file.</span>
+<span class="source-line-no">050</span><span id="line-50">    *</span>
+<span class="source-line-no">051</span><span id="line-51">    * @param req The HTTP request.</span>
+<span class="source-line-no">052</span><span id="line-52">    * @param path The path to retrieve.</span>
+<span class="source-line-no">053</span><span id="line-53">    * @param locale The locale of the HTTP request.</span>
+<span class="source-line-no">054</span><span id="line-54">    * @return An HTTP resource representing the static file.</span>
+<span class="source-line-no">055</span><span id="line-55">    * @throws NotFound If no resource matches the requested path.</span>
+<span class="source-line-no">056</span><span id="line-56">    */</span>
+<span class="source-line-no">057</span><span id="line-57">   @RestGet(</span>
+<span class="source-line-no">058</span><span id="line-58">      path="/htdocs/*",</span>
+<span class="source-line-no">059</span><span id="line-59">      summary="Static files",</span>
+<span class="source-line-no">060</span><span id="line-60">      description="Static file retrieval.",</span>
+<span class="source-line-no">061</span><span id="line-61">      swagger=@OpSwagger(ignore=true)</span>
+<span class="source-line-no">062</span><span id="line-62">   )</span>
+<span class="source-line-no">063</span><span id="line-63">   public HttpResource getHtdoc(RestRequest req, @Path("/*") String path, Locale locale) throws NotFound {</span>
+<span class="source-line-no">064</span><span id="line-64">      return StaticFilesMixin.resolveStaticFile(req, path, locale);</span>
+<span class="source-line-no">065</span><span id="line-65">   }</span>
+<span class="source-line-no">066</span><span id="line-66">}</span>
 
 
 

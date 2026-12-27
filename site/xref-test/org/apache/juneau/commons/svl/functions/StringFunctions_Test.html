@@ -33,7 +33,7 @@
 <a class="jxr_linenumber" name="L25" href="#L25">25</a>  <em class="jxr_javadoccomment">/** Tests for {@link StringFunctions}. */</em>
 <a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">class</strong> <a name="StringFunctions_Test" href="../../../../../../org/apache/juneau/commons/svl/functions/StringFunctions_Test.html#StringFunctions_Test">StringFunctions_Test</a> <strong class="jxr_keyword">extends</strong> <a name="TestBase" href="../../../../../../org/apache/juneau/commons/TestBase.html#TestBase">TestBase</a> {
 <a class="jxr_linenumber" name="L27" href="#L27">27</a>  
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> VarResolver vr = VarResolver.create().defaultFunctions().build();
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> VarResolver vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().build();
 <a class="jxr_linenumber" name="L29" href="#L29">29</a>  
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  	@Test <strong class="jxr_keyword">void</strong> a01_substring_2arg() { assertEquals(<span class="jxr_string">"llo"</span>, vr.resolve(<span class="jxr_string">"#{substring('hello', 2)}"</span>)); }
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  	@Test <strong class="jxr_keyword">void</strong> a02_substring_3arg() { assertEquals(<span class="jxr_string">"ell"</span>, vr.resolve(<span class="jxr_string">"#{substring('hello', 1, 4)}"</span>)); }

@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="contractVersion,id,widgets")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-37">BarSlot</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-35">BarSlot</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Widget.html" title="interface in org.apache.juneau.console.widgets">Widget</a></span></div>
 <div class="block">An additive trailing region beside the subtab ribbon: a small row of <a href="BarWidget.html" title="interface in org.apache.juneau.console.widgets"><code>BarWidget</code></a>s (concept #9).
@@ -93,10 +93,6 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
  <code>.juneau-view-toolbar-*</code> DataTables control row) and, only when the slot is non-empty, a tiny JSON sidecar
  for any dynamic counts.  The remaining Java-only accessor is <code>RowDetailDef.barSlot(...)</code> in the views
  module &mdash; omitted from the wire, and it does not bump any <code>CONTRACT_VERSION</code>.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -201,7 +197,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-44">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-42">CONTRACT_VERSION</a></span></div>
 <div class="block">The frozen contract version for this widget.  Serialized as the JSON <b>string</b> <code>"1"</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -216,28 +212,28 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="contractVersion">
 <h3>contractVersion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-47">contractVersion</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-45">contractVersion</a></span></div>
 <div class="block">The contract version; must equal <a href="#CONTRACT_VERSION"><code>CONTRACT_VERSION</code></a> at validation time.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-50">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-48">id</a></span></div>
 <div class="block">The stable bar-slot id; sidecar id (<code>id="juneau-bar:&lt;id&gt;"</code>).  Required, non-blank.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="widgets">
 <h3>widgets</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BarWidget.html" title="interface in org.apache.juneau.console.widgets">BarWidget</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-53">widgets</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BarWidget.html" title="interface in org.apache.juneau.console.widgets">BarWidget</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-51">widgets</a></span></div>
 <div class="block">The bar widgets, in display order.  At least one is required; ids must be unique within the slot.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="refreshUrl">
 <h3>refreshUrl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-56">refreshUrl</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-54">refreshUrl</a></span></div>
 <div class="block">Optional same-origin refresh endpoint owning the bar sidecar's demand-refresh.  Omit = no live refresh.</div>
 </section>
 </li>
@@ -252,7 +248,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BarSlot</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-41">BarSlot</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-39">BarSlot</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -266,7 +262,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BarSlot.html" title="class in org.apache.juneau.console.widgets">BarSlot</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-64">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BarSlot.html" title="class in org.apache.juneau.console.widgets">BarSlot</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-62">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Creates an empty bar slot with the given id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -279,7 +275,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="widgets(org.apache.juneau.console.widgets.BarWidget...)">
 <h3>widgets</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarSlot.html" title="class in org.apache.juneau.console.widgets">BarSlot</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-76">widgets</a></span><wbr><span class="parameters">(<a href="BarWidget.html" title="interface in org.apache.juneau.console.widgets">BarWidget</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarSlot.html" title="class in org.apache.juneau.console.widgets">BarSlot</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-74">widgets</a></span><wbr><span class="parameters">(<a href="BarWidget.html" title="interface in org.apache.juneau.console.widgets">BarWidget</a>...&nbsp;value)</span></div>
 <div class="block">Sets the bar widgets, in display order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -292,7 +288,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="refreshUrl(java.lang.String)">
 <h3>refreshUrl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarSlot.html" title="class in org.apache.juneau.console.widgets">BarSlot</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-87">refreshUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BarSlot.html" title="class in org.apache.juneau.console.widgets">BarSlot</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-85">refreshUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the same-origin bar refresh endpoint.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -305,7 +301,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-92">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/BarSlot.html#line-90">validate</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="Widget.html#validate()">Widget</a></code></span></div>
 <div class="block">Fail-closed bean validation.</div>
 <dl class="notes">

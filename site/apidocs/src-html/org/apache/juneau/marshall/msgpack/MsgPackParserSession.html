@@ -261,128 +261,130 @@
 <span class="source-line-no">248</span><span id="line-248">               try {</span>
 <span class="source-line-no">249</span><span id="line-249">                  for (var i = 0; i &lt; length; i++) {</span>
 <span class="source-line-no">250</span><span id="line-250">                     String pName = readAnything(string(), is, m.getBean(false), null);</span>
-<span class="source-line-no">251</span><span id="line-251">                     var bpm = m.getPropertyMeta(pName);</span>
-<span class="source-line-no">252</span><span id="line-252">                     if (bpm == null) {</span>
-<span class="source-line-no">253</span><span id="line-253">                        if (pName.equals(getBeanTypePropertyName(eType)))</span>
-<span class="source-line-no">254</span><span id="line-254">                           readAnything(string(), is, null, null);</span>
-<span class="source-line-no">255</span><span id="line-255">                        else</span>
-<span class="source-line-no">256</span><span id="line-256">                           onUnknownProperty(pName, m, readAnything(string(), is, null, null));</span>
-<span class="source-line-no">257</span><span id="line-257">                     } else {</span>
-<span class="source-line-no">258</span><span id="line-258">                        var cm = (ClassMeta&lt;?&gt;) bpm.getBeanInfo();</span>
-<span class="source-line-no">259</span><span id="line-259">                        Object value = readAnything(cm, is, m.getBean(false), bpm);</span>
-<span class="source-line-no">260</span><span id="line-260">                        setName(cm, value, pName);</span>
-<span class="source-line-no">261</span><span id="line-261">                        try {</span>
-<span class="source-line-no">262</span><span id="line-262">                           bpm.set(m, pName, value);</span>
-<span class="source-line-no">263</span><span id="line-263">                        } catch (BeanRuntimeException e) {</span>
-<span class="source-line-no">264</span><span id="line-264">                           onBeanSetterException(pMeta, e);</span>
-<span class="source-line-no">265</span><span id="line-265">                           throw e;</span>
-<span class="source-line-no">266</span><span id="line-266">                        }</span>
-<span class="source-line-no">267</span><span id="line-267">                     }</span>
-<span class="source-line-no">268</span><span id="line-268">                  }</span>
-<span class="source-line-no">269</span><span id="line-269">               } finally {</span>
-<span class="source-line-no">270</span><span id="line-270">                  swapParentBean(pb);</span>
-<span class="source-line-no">271</span><span id="line-271">               }</span>
-<span class="source-line-no">272</span><span id="line-272">               o = builder == null ? checkRequired(m).getBean() : builder.build(this, checkRequired(m).getBean(), eType);</span>
-<span class="source-line-no">273</span><span id="line-273">            } else {</span>
-<span class="source-line-no">274</span><span id="line-274">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
-<span class="source-line-no">275</span><span id="line-275">            }</span>
-<span class="source-line-no">276</span><span id="line-276">         } else if (sType.isMap()) {</span>
-<span class="source-line-no">277</span><span id="line-277">            if (dt == MAP) {</span>
-<span class="source-line-no">278</span><span id="line-278">               Map m = (sType.canCreateNewInstance(outer) ? (Map)sType.newInstance(outer) : newGenericMap(sType));</span>
-<span class="source-line-no">279</span><span id="line-279">               for (var i = 0; i &lt; length; i++) {</span>
-<span class="source-line-no">280</span><span id="line-280">                  Object key = readAnything(sType.getKeyType(), is, outer, pMeta);</span>
-<span class="source-line-no">281</span><span id="line-281">                  var vt = sType.getValueType();</span>
-<span class="source-line-no">282</span><span id="line-282">                  Object value = readAnything(vt, is, m, pMeta);</span>
-<span class="source-line-no">283</span><span id="line-283">                  setName(vt, value, key);</span>
-<span class="source-line-no">284</span><span id="line-284">                  m.put(key, value);</span>
-<span class="source-line-no">285</span><span id="line-285">               }</span>
-<span class="source-line-no">286</span><span id="line-286">               o = m;</span>
-<span class="source-line-no">287</span><span id="line-287">            } else {</span>
-<span class="source-line-no">288</span><span id="line-288">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
-<span class="source-line-no">289</span><span id="line-289">            }</span>
-<span class="source-line-no">290</span><span id="line-290">         } else if (sType.isBoolean() || sType.isCharSequence() || sType.isChar() || sType.isNumber() || sType.isByteArray()) {</span>
-<span class="source-line-no">291</span><span id="line-291">            // Merged scalar tier: one wire-type (BOOLEAN/INT/LONG/FLOAT/DOUBLE/STRING/BIN) covers</span>
-<span class="source-line-no">292</span><span id="line-292">            // many scalar Java types — the read already happened above and convertToType narrows.</span>
-<span class="source-line-no">293</span><span id="line-293">            // A byte[]-targeted string element is a BinaryFormat-encoded payload (mirroring the</span>
-<span class="source-line-no">294</span><span id="line-294">            // serializer) rather than a literal string - decode it back to bytes directly, since</span>
-<span class="source-line-no">295</span><span id="line-295">            // the generic String-to-byte[] conversion doesn't know about BinaryFormat.</span>
-<span class="source-line-no">296</span><span id="line-296">            var binaryFormat = getBinaryFormat();</span>
-<span class="source-line-no">297</span><span id="line-297">            if (dt == STRING &amp;&amp; sType.isByteArray() &amp;&amp; binaryFormat != BinaryFormat.NOT_SET)</span>
-<span class="source-line-no">298</span><span id="line-298">               o = binaryFormat.parse((String)o);</span>
-<span class="source-line-no">299</span><span id="line-299">            else</span>
-<span class="source-line-no">300</span><span id="line-300">               o = convertToType(o, sType);</span>
-<span class="source-line-no">301</span><span id="line-301">         } else if (sType.isDate()) {</span>
-<span class="source-line-no">302</span><span id="line-302">            o = readDate(String.valueOf(o), sType);</span>
-<span class="source-line-no">303</span><span id="line-303">         } else if (sType.isCalendar()) {</span>
-<span class="source-line-no">304</span><span id="line-304">            o = readCalendar(String.valueOf(o), sType);</span>
-<span class="source-line-no">305</span><span id="line-305">         } else if (sType.isTemporal()) {</span>
-<span class="source-line-no">306</span><span id="line-306">            o = readTemporal(String.valueOf(o), sType);</span>
-<span class="source-line-no">307</span><span id="line-307">         } else if (sType.isDuration()) {</span>
-<span class="source-line-no">308</span><span id="line-308">            o = readDuration(String.valueOf(o));</span>
-<span class="source-line-no">309</span><span id="line-309">         } else if (sType.isPeriod()) {</span>
-<span class="source-line-no">310</span><span id="line-310">            o = readPeriod(String.valueOf(o));</span>
-<span class="source-line-no">311</span><span id="line-311">         } else if (sType.canCreateNewInstanceFromString(outer) &amp;&amp; dt == STRING) {</span>
-<span class="source-line-no">312</span><span id="line-312">            o = sType.newInstanceFromString(outer, o == null ? "" : o.toString());</span>
-<span class="source-line-no">313</span><span id="line-313">         } else if (sType.isCollection()) {</span>
-<span class="source-line-no">314</span><span id="line-314">            if (dt == MAP) {</span>
-<span class="source-line-no">315</span><span id="line-315">               var m = newGenericMap();</span>
-<span class="source-line-no">316</span><span id="line-316">               for (var i = 0; i &lt; length; i++)</span>
-<span class="source-line-no">317</span><span id="line-317">                  m.put((String)readAnything(string(), is, outer, pMeta), readAnything(object(), is, m, pMeta));</span>
-<span class="source-line-no">318</span><span id="line-318">               o = cast(m, pMeta, eType);</span>
-<span class="source-line-no">319</span><span id="line-319">            } else if (dt == ARRAY) {</span>
-<span class="source-line-no">320</span><span id="line-320">               Collection l = (sType.canCreateNewInstance(outer) ? (Collection)sType.newInstance() : newGenericList());</span>
-<span class="source-line-no">321</span><span id="line-321">               for (var i = 0; i &lt; length; i++)</span>
-<span class="source-line-no">322</span><span id="line-322">                  l.add(readAnything(sType.getElementType(), is, l, pMeta));</span>
-<span class="source-line-no">323</span><span id="line-323">               o = l;</span>
-<span class="source-line-no">324</span><span id="line-324">            } else {</span>
-<span class="source-line-no">325</span><span id="line-325">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
-<span class="source-line-no">326</span><span id="line-326">            }</span>
-<span class="source-line-no">327</span><span id="line-327">         } else if (sType.isArray() || sType.isArgs()) {</span>
-<span class="source-line-no">328</span><span id="line-328">            if (dt == MAP) {</span>
-<span class="source-line-no">329</span><span id="line-329">               var m = newGenericMap();</span>
-<span class="source-line-no">330</span><span id="line-330">               for (var i = 0; i &lt; length; i++)</span>
-<span class="source-line-no">331</span><span id="line-331">                  m.put((String)readAnything(string(), is, outer, pMeta), readAnything(object(), is, m, pMeta));</span>
-<span class="source-line-no">332</span><span id="line-332">               o = cast(m, pMeta, eType);</span>
-<span class="source-line-no">333</span><span id="line-333">            } else if (dt == ARRAY) {</span>
-<span class="source-line-no">334</span><span id="line-334">               Collection l = (sType.isCollection() &amp;&amp; sType.canCreateNewInstance(outer) ? (Collection)sType.newInstance() : newGenericList());</span>
-<span class="source-line-no">335</span><span id="line-335">               for (var i = 0; i &lt; length; i++)</span>
-<span class="source-line-no">336</span><span id="line-336">                  l.add(readAnything(sType.isArgs() ? sType.getArg(i) : sType.getElementType(), is, l, pMeta));</span>
-<span class="source-line-no">337</span><span id="line-337">               o = toArray(sType, l);</span>
-<span class="source-line-no">338</span><span id="line-338">            } else {</span>
-<span class="source-line-no">339</span><span id="line-339">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
-<span class="source-line-no">340</span><span id="line-340">            }</span>
-<span class="source-line-no">341</span><span id="line-341">         } else if (dt == MAP) {</span>
-<span class="source-line-no">342</span><span id="line-342">            var m = newGenericMap();</span>
-<span class="source-line-no">343</span><span id="line-343">            for (var i = 0; i &lt; length; i++)</span>
-<span class="source-line-no">344</span><span id="line-344">               m.put((String)readAnything(string(), is, outer, pMeta), readAnything(object(), is, m, pMeta));</span>
-<span class="source-line-no">345</span><span id="line-345">            if (m.containsKey(getBeanTypePropertyName(eType)))</span>
-<span class="source-line-no">346</span><span id="line-346">               o = cast(m, pMeta, eType);</span>
-<span class="source-line-no">347</span><span id="line-347">            else if (nn(sType.getProxyInvocationHandler()))</span>
-<span class="source-line-no">348</span><span id="line-348">               o = checkRequired(newBeanMap(outer, sType.inner()).load(m)).getBean();</span>
-<span class="source-line-no">349</span><span id="line-349">            else</span>
-<span class="source-line-no">350</span><span id="line-350">               throw new ParseException(this, "Class '%s' could not be instantiated.  Reason: '%s'", cn(sType), sType.getNotABeanReason());</span>
-<span class="source-line-no">351</span><span id="line-351">         } else {</span>
-<span class="source-line-no">352</span><span id="line-352">            throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
-<span class="source-line-no">353</span><span id="line-353">         }</span>
-<span class="source-line-no">354</span><span id="line-354">      }</span>
-<span class="source-line-no">355</span><span id="line-355"></span>
-<span class="source-line-no">356</span><span id="line-356">      if (nn(swap) &amp;&amp; nn(o))</span>
-<span class="source-line-no">357</span><span id="line-357">         o = unswap(swap, o, eType);</span>
-<span class="source-line-no">358</span><span id="line-358"></span>
-<span class="source-line-no">359</span><span id="line-359">      if (nn(parentBean()))</span>
-<span class="source-line-no">360</span><span id="line-360">         setParent(eType, o, parentBean());</span>
-<span class="source-line-no">361</span><span id="line-361"></span>
-<span class="source-line-no">362</span><span id="line-362">      return (T)o;</span>
-<span class="source-line-no">363</span><span id="line-363">   }</span>
-<span class="source-line-no">364</span><span id="line-364"></span>
-<span class="source-line-no">365</span><span id="line-365">   @Override /* Overridden from ParserSession */</span>
-<span class="source-line-no">366</span><span id="line-366">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException, ExecutableException {</span>
-<span class="source-line-no">367</span><span id="line-367">      try (MsgPackInputStream is = new MsgPackInputStream(pipe)) {</span>
-<span class="source-line-no">368</span><span id="line-368">         is.setMaxLength(maxLength);</span>
-<span class="source-line-no">369</span><span id="line-369">         return readAnything(type, is, getOuter(), null);</span>
-<span class="source-line-no">370</span><span id="line-370">      }</span>
-<span class="source-line-no">371</span><span id="line-371">   }</span>
-<span class="source-line-no">372</span><span id="line-372">}</span>
+<span class="source-line-no">251</span><span id="line-251">                     if (pName == null)</span>
+<span class="source-line-no">252</span><span id="line-252">                        throw new ParseException(this, "Null property name encountered for parse type %s", sType);</span>
+<span class="source-line-no">253</span><span id="line-253">                     var bpm = m.getPropertyMeta(pName);</span>
+<span class="source-line-no">254</span><span id="line-254">                     if (bpm == null) {</span>
+<span class="source-line-no">255</span><span id="line-255">                        if (pName.equals(getBeanTypePropertyName(eType)))</span>
+<span class="source-line-no">256</span><span id="line-256">                           readAnything(object(), is, null, null);</span>
+<span class="source-line-no">257</span><span id="line-257">                        else</span>
+<span class="source-line-no">258</span><span id="line-258">                           onUnknownProperty(pName, m, readAnything(object(), is, null, null));</span>
+<span class="source-line-no">259</span><span id="line-259">                     } else {</span>
+<span class="source-line-no">260</span><span id="line-260">                        var cm = (ClassMeta&lt;?&gt;) bpm.getBeanInfo();</span>
+<span class="source-line-no">261</span><span id="line-261">                        Object value = readAnything(cm, is, m.getBean(false), bpm);</span>
+<span class="source-line-no">262</span><span id="line-262">                        setName(cm, value, pName);</span>
+<span class="source-line-no">263</span><span id="line-263">                        try {</span>
+<span class="source-line-no">264</span><span id="line-264">                           bpm.set(m, pName, value);</span>
+<span class="source-line-no">265</span><span id="line-265">                        } catch (BeanRuntimeException e) {</span>
+<span class="source-line-no">266</span><span id="line-266">                           onBeanSetterException(bpm, e);</span>
+<span class="source-line-no">267</span><span id="line-267">                           throw e;</span>
+<span class="source-line-no">268</span><span id="line-268">                        }</span>
+<span class="source-line-no">269</span><span id="line-269">                     }</span>
+<span class="source-line-no">270</span><span id="line-270">                  }</span>
+<span class="source-line-no">271</span><span id="line-271">               } finally {</span>
+<span class="source-line-no">272</span><span id="line-272">                  swapParentBean(pb);</span>
+<span class="source-line-no">273</span><span id="line-273">               }</span>
+<span class="source-line-no">274</span><span id="line-274">               o = builder == null ? checkRequired(m).getBean() : builder.build(this, checkRequired(m).getBean(), eType);</span>
+<span class="source-line-no">275</span><span id="line-275">            } else {</span>
+<span class="source-line-no">276</span><span id="line-276">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
+<span class="source-line-no">277</span><span id="line-277">            }</span>
+<span class="source-line-no">278</span><span id="line-278">         } else if (sType.isMap()) {</span>
+<span class="source-line-no">279</span><span id="line-279">            if (dt == MAP) {</span>
+<span class="source-line-no">280</span><span id="line-280">               Map m = (sType.canCreateNewInstance(outer) ? (Map)sType.newInstance(outer) : newGenericMap(sType));</span>
+<span class="source-line-no">281</span><span id="line-281">               for (var i = 0; i &lt; length; i++) {</span>
+<span class="source-line-no">282</span><span id="line-282">                  Object key = readAnything(sType.getKeyType(), is, outer, pMeta);</span>
+<span class="source-line-no">283</span><span id="line-283">                  var vt = sType.getValueType();</span>
+<span class="source-line-no">284</span><span id="line-284">                  Object value = readAnything(vt, is, m, pMeta);</span>
+<span class="source-line-no">285</span><span id="line-285">                  setName(vt, value, key);</span>
+<span class="source-line-no">286</span><span id="line-286">                  m.put(key, value);</span>
+<span class="source-line-no">287</span><span id="line-287">               }</span>
+<span class="source-line-no">288</span><span id="line-288">               o = m;</span>
+<span class="source-line-no">289</span><span id="line-289">            } else {</span>
+<span class="source-line-no">290</span><span id="line-290">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
+<span class="source-line-no">291</span><span id="line-291">            }</span>
+<span class="source-line-no">292</span><span id="line-292">         } else if (sType.isBoolean() || sType.isCharSequence() || sType.isChar() || sType.isNumber() || sType.isByteArray()) {</span>
+<span class="source-line-no">293</span><span id="line-293">            // Merged scalar tier: one wire-type (BOOLEAN/INT/LONG/FLOAT/DOUBLE/STRING/BIN) covers</span>
+<span class="source-line-no">294</span><span id="line-294">            // many scalar Java types — the read already happened above and convertToType narrows.</span>
+<span class="source-line-no">295</span><span id="line-295">            // A byte[]-targeted string element is a BinaryFormat-encoded payload (mirroring the</span>
+<span class="source-line-no">296</span><span id="line-296">            // serializer) rather than a literal string - decode it back to bytes directly, since</span>
+<span class="source-line-no">297</span><span id="line-297">            // the generic String-to-byte[] conversion doesn't know about BinaryFormat.</span>
+<span class="source-line-no">298</span><span id="line-298">            var binaryFormat = getBinaryFormat();</span>
+<span class="source-line-no">299</span><span id="line-299">            if (dt == STRING &amp;&amp; sType.isByteArray() &amp;&amp; binaryFormat != BinaryFormat.NOT_SET)</span>
+<span class="source-line-no">300</span><span id="line-300">               o = binaryFormat.parse((String)o);</span>
+<span class="source-line-no">301</span><span id="line-301">            else</span>
+<span class="source-line-no">302</span><span id="line-302">               o = convertToType(o, sType);</span>
+<span class="source-line-no">303</span><span id="line-303">         } else if (sType.isDate()) {</span>
+<span class="source-line-no">304</span><span id="line-304">            o = readDate(String.valueOf(o), sType);</span>
+<span class="source-line-no">305</span><span id="line-305">         } else if (sType.isCalendar()) {</span>
+<span class="source-line-no">306</span><span id="line-306">            o = readCalendar(String.valueOf(o), sType);</span>
+<span class="source-line-no">307</span><span id="line-307">         } else if (sType.isTemporal()) {</span>
+<span class="source-line-no">308</span><span id="line-308">            o = readTemporal(String.valueOf(o), sType);</span>
+<span class="source-line-no">309</span><span id="line-309">         } else if (sType.isDuration()) {</span>
+<span class="source-line-no">310</span><span id="line-310">            o = readDuration(String.valueOf(o));</span>
+<span class="source-line-no">311</span><span id="line-311">         } else if (sType.isPeriod()) {</span>
+<span class="source-line-no">312</span><span id="line-312">            o = readPeriod(String.valueOf(o));</span>
+<span class="source-line-no">313</span><span id="line-313">         } else if (sType.canCreateNewInstanceFromString(outer) &amp;&amp; dt == STRING) {</span>
+<span class="source-line-no">314</span><span id="line-314">            o = sType.newInstanceFromString(outer, o == null ? "" : o.toString());</span>
+<span class="source-line-no">315</span><span id="line-315">         } else if (sType.isCollection()) {</span>
+<span class="source-line-no">316</span><span id="line-316">            if (dt == MAP) {</span>
+<span class="source-line-no">317</span><span id="line-317">               var m = newGenericMap();</span>
+<span class="source-line-no">318</span><span id="line-318">               for (var i = 0; i &lt; length; i++)</span>
+<span class="source-line-no">319</span><span id="line-319">                  m.put((String)readAnything(string(), is, outer, pMeta), readAnything(object(), is, m, pMeta));</span>
+<span class="source-line-no">320</span><span id="line-320">               o = cast(m, pMeta, eType);</span>
+<span class="source-line-no">321</span><span id="line-321">            } else if (dt == ARRAY) {</span>
+<span class="source-line-no">322</span><span id="line-322">               Collection l = (sType.canCreateNewInstance(outer) ? (Collection)sType.newInstance() : newGenericList());</span>
+<span class="source-line-no">323</span><span id="line-323">               for (var i = 0; i &lt; length; i++)</span>
+<span class="source-line-no">324</span><span id="line-324">                  l.add(readAnything(sType.getElementType(), is, l, pMeta));</span>
+<span class="source-line-no">325</span><span id="line-325">               o = l;</span>
+<span class="source-line-no">326</span><span id="line-326">            } else {</span>
+<span class="source-line-no">327</span><span id="line-327">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
+<span class="source-line-no">328</span><span id="line-328">            }</span>
+<span class="source-line-no">329</span><span id="line-329">         } else if (sType.isArray() || sType.isArgs()) {</span>
+<span class="source-line-no">330</span><span id="line-330">            if (dt == MAP) {</span>
+<span class="source-line-no">331</span><span id="line-331">               var m = newGenericMap();</span>
+<span class="source-line-no">332</span><span id="line-332">               for (var i = 0; i &lt; length; i++)</span>
+<span class="source-line-no">333</span><span id="line-333">                  m.put((String)readAnything(string(), is, outer, pMeta), readAnything(object(), is, m, pMeta));</span>
+<span class="source-line-no">334</span><span id="line-334">               o = cast(m, pMeta, eType);</span>
+<span class="source-line-no">335</span><span id="line-335">            } else if (dt == ARRAY) {</span>
+<span class="source-line-no">336</span><span id="line-336">               Collection l = (sType.isCollection() &amp;&amp; sType.canCreateNewInstance(outer) ? (Collection)sType.newInstance() : newGenericList());</span>
+<span class="source-line-no">337</span><span id="line-337">               for (var i = 0; i &lt; length; i++)</span>
+<span class="source-line-no">338</span><span id="line-338">                  l.add(readAnything(sType.isArgs() ? sType.getArg(i) : sType.getElementType(), is, l, pMeta));</span>
+<span class="source-line-no">339</span><span id="line-339">               o = toArray(sType, l);</span>
+<span class="source-line-no">340</span><span id="line-340">            } else {</span>
+<span class="source-line-no">341</span><span id="line-341">               throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
+<span class="source-line-no">342</span><span id="line-342">            }</span>
+<span class="source-line-no">343</span><span id="line-343">         } else if (dt == MAP) {</span>
+<span class="source-line-no">344</span><span id="line-344">            var m = newGenericMap();</span>
+<span class="source-line-no">345</span><span id="line-345">            for (var i = 0; i &lt; length; i++)</span>
+<span class="source-line-no">346</span><span id="line-346">               m.put((String)readAnything(string(), is, outer, pMeta), readAnything(object(), is, m, pMeta));</span>
+<span class="source-line-no">347</span><span id="line-347">            if (m.containsKey(getBeanTypePropertyName(eType)))</span>
+<span class="source-line-no">348</span><span id="line-348">               o = cast(m, pMeta, eType);</span>
+<span class="source-line-no">349</span><span id="line-349">            else if (nn(sType.getProxyInvocationHandler()))</span>
+<span class="source-line-no">350</span><span id="line-350">               o = checkRequired(newBeanMap(outer, sType.inner()).load(m)).getBean();</span>
+<span class="source-line-no">351</span><span id="line-351">            else</span>
+<span class="source-line-no">352</span><span id="line-352">               throw new ParseException(this, "Class '%s' could not be instantiated.  Reason: '%s'", cn(sType), sType.getNotABeanReason());</span>
+<span class="source-line-no">353</span><span id="line-353">         } else {</span>
+<span class="source-line-no">354</span><span id="line-354">            throw new ParseException(this, "Invalid data type %s encountered for parse type %s", dt, sType);</span>
+<span class="source-line-no">355</span><span id="line-355">         }</span>
+<span class="source-line-no">356</span><span id="line-356">      }</span>
+<span class="source-line-no">357</span><span id="line-357"></span>
+<span class="source-line-no">358</span><span id="line-358">      if (nn(swap) &amp;&amp; nn(o))</span>
+<span class="source-line-no">359</span><span id="line-359">         o = unswap(swap, o, eType);</span>
+<span class="source-line-no">360</span><span id="line-360"></span>
+<span class="source-line-no">361</span><span id="line-361">      if (nn(parentBean()))</span>
+<span class="source-line-no">362</span><span id="line-362">         setParent(eType, o, parentBean());</span>
+<span class="source-line-no">363</span><span id="line-363"></span>
+<span class="source-line-no">364</span><span id="line-364">      return (T)o;</span>
+<span class="source-line-no">365</span><span id="line-365">   }</span>
+<span class="source-line-no">366</span><span id="line-366"></span>
+<span class="source-line-no">367</span><span id="line-367">   @Override /* Overridden from ParserSession */</span>
+<span class="source-line-no">368</span><span id="line-368">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException, ExecutableException {</span>
+<span class="source-line-no">369</span><span id="line-369">      try (MsgPackInputStream is = new MsgPackInputStream(pipe)) {</span>
+<span class="source-line-no">370</span><span id="line-370">         is.setMaxLength(maxLength);</span>
+<span class="source-line-no">371</span><span id="line-371">         return readAnything(type, is, getOuter(), null);</span>
+<span class="source-line-no">372</span><span id="line-372">      }</span>
+<span class="source-line-no">373</span><span id="line-373">   }</span>
+<span class="source-line-no">374</span><span id="line-374">}</span>
 
 
 

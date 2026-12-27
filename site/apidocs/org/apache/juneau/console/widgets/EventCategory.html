@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-30">EventCategory</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-28">EventCategory</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A declared calendar event category &mdash; a legend entry and the color family its events paint with.
 
@@ -87,10 +87,6 @@ loadScripts(document, 'script');</script>
  markup only ever carries a <code>jc-cal-cat--{blue|green|amber|red|neutral}</code> class built from the
  <b>sanitized</b> id/color &mdash; no CSS-value injection surface.  Legend text and tooltip are painted with
  <code>textContent</code>.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -217,28 +213,28 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-36">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-34">id</a></span></div>
 <div class="block">Stable, unique id; charset <code>[A-Za-z][A-Za-z0-9_-]*</code>; drives the color class.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="label">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-39">label</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-37">label</a></span></div>
 <div class="block">Legend text; painted with <code>textContent</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="color">
 <h3>color</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-42">color</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-40">color</a></span></div>
 <div class="block">Fixed token family; defaults to <a href="EventCategory.CategoryColor.html#NEUTRAL"><code>EventCategory.CategoryColor.NEUTRAL</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="description">
 <h3>description</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-45">description</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-43">description</a></span></div>
 <div class="block">Optional legend tooltip; painted with <code>textContent</code>.</div>
 </section>
 </li>
@@ -253,7 +249,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>EventCategory</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-33">EventCategory</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-31">EventCategory</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -267,7 +263,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-52">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-50">create</a></span>()</div>
 <div class="block">Creates an empty category.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -278,7 +274,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id(java.lang.String)">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-62">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-60">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -291,7 +287,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-73">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-71">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the legend label.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -304,7 +300,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="color(org.apache.juneau.console.widgets.EventCategory.CategoryColor)">
 <h3>color</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-84">color</a></span><wbr><span class="parameters">(<a href="EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-82">color</a></span><wbr><span class="parameters">(<a href="EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a>&nbsp;value)</span></div>
 <div class="block">Sets the color family.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -317,7 +313,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="description(java.lang.String)">
 <h3>description</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-95">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-93">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the legend tooltip.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -330,7 +326,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="effectiveColor()">
 <h3>effectiveColor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-105">effectiveColor</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/EventCategory.html#line-103">effectiveColor</a></span>()</div>
 <div class="block">The effective color family &mdash; the declared <a href="#color"><code>color</code></a> or <a href="EventCategory.CategoryColor.html#NEUTRAL"><code>EventCategory.CategoryColor.NEUTRAL</code></a> when unset.</div>
 <dl class="notes">
 <dt>Returns:</dt>

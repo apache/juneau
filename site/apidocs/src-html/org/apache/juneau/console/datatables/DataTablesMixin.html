@@ -138,66 +138,64 @@
 <span class="source-line-no">125</span><span id="line-125"> *    &lt;li class='jc'&gt;{@link org.apache.juneau.console.datatables.adapter.DataTablesQuery}</span>
 <span class="source-line-no">126</span><span id="line-126"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://datatables.net/examples/data_sources/dom"&gt;DataTables from a pre-rendered DOM table&lt;/a&gt;</span>
 <span class="source-line-no">127</span><span id="line-127"> * &lt;/ul&gt;</span>
-<span class="source-line-no">128</span><span id="line-128"> *</span>
-<span class="source-line-no">129</span><span id="line-129"> * @since 10.0.0</span>
-<span class="source-line-no">130</span><span id="line-130"> */</span>
-<span class="source-line-no">131</span><span id="line-131">// @formatter:off</span>
-<span class="source-line-no">132</span><span id="line-132">@Rest</span>
-<span class="source-line-no">133</span><span id="line-133">public class DataTablesMixin {</span>
-<span class="source-line-no">134</span><span id="line-134"></span>
-<span class="source-line-no">135</span><span id="line-135">   /** The URL path at which the first-party glue script is served (relative to the host mount). */</span>
-<span class="source-line-no">136</span><span id="line-136">   public static final String GLUE_PATH = "/juneau-datatables.js";</span>
-<span class="source-line-no">137</span><span id="line-137"></span>
-<span class="source-line-no">138</span><span id="line-138">   /** Classpath location of the shipped glue script (resolved against this class's package). */</span>
-<span class="source-line-no">139</span><span id="line-139">   static final String GLUE_RESOURCE = "juneau-datatables.js";</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">   /** Content type emitted for the glue script. */</span>
-<span class="source-line-no">142</span><span id="line-142">   static final String GLUE_CONTENT_TYPE = "text/javascript;charset=utf-8";</span>
-<span class="source-line-no">143</span><span id="line-143"></span>
-<span class="source-line-no">144</span><span id="line-144">   /** {@code Cache-Control} header emitted for the glue script (1 day). */</span>
-<span class="source-line-no">145</span><span id="line-145">   static final String GLUE_CACHE_CONTROL = "max-age=86400, public";</span>
-<span class="source-line-no">146</span><span id="line-146"></span>
-<span class="source-line-no">147</span><span id="line-147">   /** The shipped glue script bytes, read once from the classpath on first request. */</span>
-<span class="source-line-no">148</span><span id="line-148">   private static final AtomicReference&lt;byte[]&gt; glueScript = new AtomicReference&lt;&gt;();</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">   /**</span>
-<span class="source-line-no">151</span><span id="line-151">    * [GET /juneau-datatables.js] &amp;mdash; serve the first-party DataTables glue script.</span>
-<span class="source-line-no">152</span><span id="line-152">    *</span>
-<span class="source-line-no">153</span><span id="line-153">    * @return The glue script as a JavaScript {@link HttpResource}.</span>
-<span class="source-line-no">154</span><span id="line-154">    * @throws IOException If the shipped glue resource could not be read (effectively unreachable &amp;mdash; the resource</span>
-<span class="source-line-no">155</span><span id="line-155">    *    is shipped in the same jar as this class).</span>
-<span class="source-line-no">156</span><span id="line-156">    */</span>
-<span class="source-line-no">157</span><span id="line-157">   @RestGet(</span>
-<span class="source-line-no">158</span><span id="line-158">      path=GLUE_PATH,</span>
-<span class="source-line-no">159</span><span id="line-159">      summary="Juneau DataTables glue script",</span>
-<span class="source-line-no">160</span><span id="line-160">      description="First-party JavaScript that auto-initializes server-rendered &lt;table data-juneau-datatable&gt; elements.",</span>
-<span class="source-line-no">161</span><span id="line-161">      swagger=@OpSwagger(ignore=true)</span>
-<span class="source-line-no">162</span><span id="line-162">   )</span>
-<span class="source-line-no">163</span><span id="line-163">   public HttpResource getGlueScript() throws IOException {</span>
-<span class="source-line-no">164</span><span id="line-164">      return HttpResourceBean.of(</span>
-<span class="source-line-no">165</span><span id="line-165">         ByteArrayBody.of(glueScript(), GLUE_CONTENT_TYPE),</span>
-<span class="source-line-no">166</span><span id="line-166">         list(ContentType.of(GLUE_CONTENT_TYPE), CacheControl.of(GLUE_CACHE_CONTROL))</span>
-<span class="source-line-no">167</span><span id="line-167">      );</span>
-<span class="source-line-no">168</span><span id="line-168">   }</span>
-<span class="source-line-no">169</span><span id="line-169"></span>
-<span class="source-line-no">170</span><span id="line-170">   /** Returns the shipped glue-script bytes, reading (and caching) them from the classpath on first call. */</span>
-<span class="source-line-no">171</span><span id="line-171">   @SuppressWarnings({</span>
-<span class="source-line-no">172</span><span id="line-172">      "resource" // IoUtils.read(InputStream) closes the stream; JDT can't see through the call.</span>
-<span class="source-line-no">173</span><span id="line-173">   })</span>
-<span class="source-line-no">174</span><span id="line-174">   private static byte[] glueScript() throws IOException {</span>
-<span class="source-line-no">175</span><span id="line-175">      var g = glueScript.get();</span>
-<span class="source-line-no">176</span><span id="line-176">      if (g == null) {</span>
-<span class="source-line-no">177</span><span id="line-177">         synchronized (DataTablesMixin.class) {</span>
-<span class="source-line-no">178</span><span id="line-178">            g = glueScript.get();</span>
-<span class="source-line-no">179</span><span id="line-179">            if (g == null) {  // HTT: the "already set" branch is only reachable if another thread wins the race between the two reads - unhittable single-threaded.</span>
-<span class="source-line-no">180</span><span id="line-180">               g = IoUtils.read(DataTablesMixin.class.getResourceAsStream(GLUE_RESOURCE)).getBytes(StandardCharsets.UTF_8);</span>
-<span class="source-line-no">181</span><span id="line-181">               glueScript.set(g);</span>
-<span class="source-line-no">182</span><span id="line-182">            }</span>
-<span class="source-line-no">183</span><span id="line-183">         }</span>
-<span class="source-line-no">184</span><span id="line-184">      }</span>
-<span class="source-line-no">185</span><span id="line-185">      return g;</span>
-<span class="source-line-no">186</span><span id="line-186">   }</span>
-<span class="source-line-no">187</span><span id="line-187">}</span>
+<span class="source-line-no">128</span><span id="line-128"> */</span>
+<span class="source-line-no">129</span><span id="line-129">// @formatter:off</span>
+<span class="source-line-no">130</span><span id="line-130">@Rest</span>
+<span class="source-line-no">131</span><span id="line-131">public class DataTablesMixin {</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">   /** The URL path at which the first-party glue script is served (relative to the host mount). */</span>
+<span class="source-line-no">134</span><span id="line-134">   public static final String GLUE_PATH = "/juneau-datatables.js";</span>
+<span class="source-line-no">135</span><span id="line-135"></span>
+<span class="source-line-no">136</span><span id="line-136">   /** Classpath location of the shipped glue script (resolved against this class's package). */</span>
+<span class="source-line-no">137</span><span id="line-137">   static final String GLUE_RESOURCE = "juneau-datatables.js";</span>
+<span class="source-line-no">138</span><span id="line-138"></span>
+<span class="source-line-no">139</span><span id="line-139">   /** Content type emitted for the glue script. */</span>
+<span class="source-line-no">140</span><span id="line-140">   static final String GLUE_CONTENT_TYPE = "text/javascript;charset=utf-8";</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   /** {@code Cache-Control} header emitted for the glue script (1 day). */</span>
+<span class="source-line-no">143</span><span id="line-143">   static final String GLUE_CACHE_CONTROL = "max-age=86400, public";</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">   /** The shipped glue script bytes, read once from the classpath on first request. */</span>
+<span class="source-line-no">146</span><span id="line-146">   private static final AtomicReference&lt;byte[]&gt; glueScript = new AtomicReference&lt;&gt;();</span>
+<span class="source-line-no">147</span><span id="line-147"></span>
+<span class="source-line-no">148</span><span id="line-148">   /**</span>
+<span class="source-line-no">149</span><span id="line-149">    * [GET /juneau-datatables.js] &amp;mdash; serve the first-party DataTables glue script.</span>
+<span class="source-line-no">150</span><span id="line-150">    *</span>
+<span class="source-line-no">151</span><span id="line-151">    * @return The glue script as a JavaScript {@link HttpResource}.</span>
+<span class="source-line-no">152</span><span id="line-152">    * @throws IOException If the shipped glue resource could not be read (effectively unreachable &amp;mdash; the resource</span>
+<span class="source-line-no">153</span><span id="line-153">    *    is shipped in the same jar as this class).</span>
+<span class="source-line-no">154</span><span id="line-154">    */</span>
+<span class="source-line-no">155</span><span id="line-155">   @RestGet(</span>
+<span class="source-line-no">156</span><span id="line-156">      path=GLUE_PATH,</span>
+<span class="source-line-no">157</span><span id="line-157">      summary="Juneau DataTables glue script",</span>
+<span class="source-line-no">158</span><span id="line-158">      description="First-party JavaScript that auto-initializes server-rendered &lt;table data-juneau-datatable&gt; elements.",</span>
+<span class="source-line-no">159</span><span id="line-159">      swagger=@OpSwagger(ignore=true)</span>
+<span class="source-line-no">160</span><span id="line-160">   )</span>
+<span class="source-line-no">161</span><span id="line-161">   public HttpResource getGlueScript() throws IOException {</span>
+<span class="source-line-no">162</span><span id="line-162">      return HttpResourceBean.of(</span>
+<span class="source-line-no">163</span><span id="line-163">         ByteArrayBody.of(glueScript(), GLUE_CONTENT_TYPE),</span>
+<span class="source-line-no">164</span><span id="line-164">         list(ContentType.of(GLUE_CONTENT_TYPE), CacheControl.of(GLUE_CACHE_CONTROL))</span>
+<span class="source-line-no">165</span><span id="line-165">      );</span>
+<span class="source-line-no">166</span><span id="line-166">   }</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">   /** Returns the shipped glue-script bytes, reading (and caching) them from the classpath on first call. */</span>
+<span class="source-line-no">169</span><span id="line-169">   @SuppressWarnings({</span>
+<span class="source-line-no">170</span><span id="line-170">      "resource" // IoUtils.read(InputStream) closes the stream; JDT can't see through the call.</span>
+<span class="source-line-no">171</span><span id="line-171">   })</span>
+<span class="source-line-no">172</span><span id="line-172">   private static byte[] glueScript() throws IOException {</span>
+<span class="source-line-no">173</span><span id="line-173">      var g = glueScript.get();</span>
+<span class="source-line-no">174</span><span id="line-174">      if (g == null) {</span>
+<span class="source-line-no">175</span><span id="line-175">         synchronized (DataTablesMixin.class) {</span>
+<span class="source-line-no">176</span><span id="line-176">            g = glueScript.get();</span>
+<span class="source-line-no">177</span><span id="line-177">            if (g == null) {  // HTT: the "already set" branch is only reachable if another thread wins the race between the two reads - unhittable single-threaded.</span>
+<span class="source-line-no">178</span><span id="line-178">               g = IoUtils.read(DataTablesMixin.class.getResourceAsStream(GLUE_RESOURCE)).getBytes(StandardCharsets.UTF_8);</span>
+<span class="source-line-no">179</span><span id="line-179">               glueScript.set(g);</span>
+<span class="source-line-no">180</span><span id="line-180">            }</span>
+<span class="source-line-no">181</span><span id="line-181">         }</span>
+<span class="source-line-no">182</span><span id="line-182">      }</span>
+<span class="source-line-no">183</span><span id="line-183">      return g;</span>
+<span class="source-line-no">184</span><span id="line-184">   }</span>
+<span class="source-line-no">185</span><span id="line-185">}</span>
 
 
 

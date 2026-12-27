@@ -59,131 +59,129 @@
 <span class="source-line-no">046</span><span id="line-46"> *    &lt;li class='jc'&gt;{@link RequestIdSettings}</span>
 <span class="source-line-no">047</span><span id="line-47"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerLoggingAndDebugging"&gt;Logging / Debugging&lt;/a&gt;</span>
 <span class="source-line-no">048</span><span id="line-48"> * &lt;/ul&gt;</span>
-<span class="source-line-no">049</span><span id="line-49"> *</span>
-<span class="source-line-no">050</span><span id="line-50"> * @since 10.0.0</span>
-<span class="source-line-no">051</span><span id="line-51"> */</span>
-<span class="source-line-no">052</span><span id="line-52">@SuppressWarnings({</span>
-<span class="source-line-no">053</span><span id="line-53">   "java:S1192" // Duplicate string literals are HTTP header names (e.g. X-Request-Id); intentional</span>
-<span class="source-line-no">054</span><span id="line-54">})</span>
-<span class="source-line-no">055</span><span id="line-55">public class RequestIdFilter {</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">   /** Standard request and response header name for the request id. */</span>
-<span class="source-line-no">058</span><span id="line-58">   public static final String HEADER_REQUEST_ID = RequestIdConstants.HEADER;</span>
-<span class="source-line-no">059</span><span id="line-59"></span>
-<span class="source-line-no">060</span><span id="line-60">   /**</span>
-<span class="source-line-no">061</span><span id="line-61">    * Legacy default validator pattern, retained for source compatibility.</span>
-<span class="source-line-no">062</span><span id="line-62">    *</span>
-<span class="source-line-no">063</span><span id="line-63">    * @deprecated The resolver now defaults to sanitize-and-accept (see {@link RequestIdSettings}); this pattern is no</span>
-<span class="source-line-no">064</span><span id="line-64">    *    longer applied.</span>
-<span class="source-line-no">065</span><span id="line-65">    */</span>
-<span class="source-line-no">066</span><span id="line-66">   @Deprecated(since = "10.0.0", forRemoval = false)</span>
-<span class="source-line-no">067</span><span id="line-67">   @SuppressWarnings({</span>
-<span class="source-line-no">068</span><span id="line-68">      "java:S1133" // Retained indefinitely for source compatibility; not scheduled for removal, so not deleted</span>
-<span class="source-line-no">069</span><span id="line-69">   })</span>
-<span class="source-line-no">070</span><span id="line-70">   public static final String DEFAULT_VALIDATOR_PATTERN = "^[A-Za-z0-9-_]{1,128}$";</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">   /**</span>
-<span class="source-line-no">073</span><span id="line-73">    * Constructor.</span>
-<span class="source-line-no">074</span><span id="line-74">    *</span>
-<span class="source-line-no">075</span><span id="line-75">    * @param b The builder configuring this filter.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">076</span><span id="line-76">    */</span>
-<span class="source-line-no">077</span><span id="line-77">   protected RequestIdFilter(Builder b) {</span>
-<span class="source-line-no">078</span><span id="line-78">      reqnn("builder", b);</span>
-<span class="source-line-no">079</span><span id="line-79">   }</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">   /**</span>
-<span class="source-line-no">082</span><span id="line-82">    * Creates a new builder.</span>
-<span class="source-line-no">083</span><span id="line-83">    *</span>
-<span class="source-line-no">084</span><span id="line-84">    * @return A new builder.</span>
-<span class="source-line-no">085</span><span id="line-85">    */</span>
-<span class="source-line-no">086</span><span id="line-86">   public static Builder create() {</span>
-<span class="source-line-no">087</span><span id="line-87">      return new Builder();</span>
-<span class="source-line-no">088</span><span id="line-88">   }</span>
-<span class="source-line-no">089</span><span id="line-89"></span>
-<span class="source-line-no">090</span><span id="line-90">   /**</span>
-<span class="source-line-no">091</span><span id="line-91">    * Re-echoes the correlation id already resolved by the always-on {@link RestSession} resolver.</span>
-<span class="source-line-no">092</span><span id="line-92">    *</span>
-<span class="source-line-no">093</span><span id="line-93">    * &lt;p&gt;</span>
-<span class="source-line-no">094</span><span id="line-94">    * Idempotent façade: the id was already minted/honored/echoed at session build.  This reads it back through the</span>
-<span class="source-line-no">095</span><span id="line-95">    * {@link RestSession#fromRequest session-handle seam} (falling back to the {@code "requestId"}</span>
-<span class="source-line-no">096</span><span id="line-96">    * attribute) and re-echoes it on the response &amp;mdash; it never double-mints.</span>
-<span class="source-line-no">097</span><span id="line-97">    *</span>
-<span class="source-line-no">098</span><span id="line-98">    * @param req The servlet request.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">099</span><span id="line-99">    * @param res The servlet response.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">100</span><span id="line-100">    * @return The resolved request id, or &lt;jk&gt;null&lt;/jk&gt; if none has been resolved (e.g. invoked outside a Juneau call).</span>
-<span class="source-line-no">101</span><span id="line-101">    */</span>
-<span class="source-line-no">102</span><span id="line-102">   public String apply(HttpServletRequest req, HttpServletResponse res) {</span>
-<span class="source-line-no">103</span><span id="line-103">      reqnn("req", req);</span>
-<span class="source-line-no">104</span><span id="line-104">      reqnn("res", res);</span>
-<span class="source-line-no">105</span><span id="line-105">      var session = RestSession.fromRequest(req);</span>
-<span class="source-line-no">106</span><span id="line-106">      String id = session != null ? session.getRequestId() : null;</span>
-<span class="source-line-no">107</span><span id="line-107">      if (id == null &amp;&amp; req.getAttribute("requestId") instanceof String s &amp;&amp; ! s.isEmpty())</span>
-<span class="source-line-no">108</span><span id="line-108">         id = s;</span>
-<span class="source-line-no">109</span><span id="line-109">      if (id != null)</span>
-<span class="source-line-no">110</span><span id="line-110">         res.setHeader(HEADER_REQUEST_ID, id);</span>
-<span class="source-line-no">111</span><span id="line-111">      return id;</span>
-<span class="source-line-no">112</span><span id="line-112">   }</span>
-<span class="source-line-no">113</span><span id="line-113"></span>
-<span class="source-line-no">114</span><span id="line-114">   /**</span>
-<span class="source-line-no">115</span><span id="line-115">    * Builder for {@link RequestIdFilter}.</span>
-<span class="source-line-no">116</span><span id="line-116">    *</span>
-<span class="source-line-no">117</span><span id="line-117">    * &lt;p&gt;</span>
-<span class="source-line-no">118</span><span id="line-118">    * The tuning methods below are &lt;b&gt;documented no-ops&lt;/b&gt; retained for source compatibility.  They still reject a</span>
-<span class="source-line-no">119</span><span id="line-119">    * &lt;jk&gt;null&lt;/jk&gt; argument (so existing null-validation contracts hold) but no longer affect resolution &amp;mdash;</span>
-<span class="source-line-no">120</span><span id="line-120">    * configure {@link RequestIdSettings} instead.</span>
-<span class="source-line-no">121</span><span id="line-121">    */</span>
-<span class="source-line-no">122</span><span id="line-122">   public static class Builder {</span>
-<span class="source-line-no">123</span><span id="line-123"></span>
-<span class="source-line-no">124</span><span id="line-124">      /**</span>
-<span class="source-line-no">125</span><span id="line-125">       * Constructor.</span>
-<span class="source-line-no">126</span><span id="line-126">       */</span>
-<span class="source-line-no">127</span><span id="line-127">      protected Builder() {}</span>
-<span class="source-line-no">128</span><span id="line-128"></span>
-<span class="source-line-no">129</span><span id="line-129">      /**</span>
-<span class="source-line-no">130</span><span id="line-130">       * &lt;b&gt;No-op&lt;/b&gt; (retained for source compatibility).  Configure {@link RequestIdSettings.Builder#idSupplier} instead.</span>
-<span class="source-line-no">131</span><span id="line-131">       *</span>
-<span class="source-line-no">132</span><span id="line-132">       * @param value The supplier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">133</span><span id="line-133">       * @return This object.</span>
-<span class="source-line-no">134</span><span id="line-134">       */</span>
-<span class="source-line-no">135</span><span id="line-135">      public Builder idSupplier(Supplier&lt;String&gt; value) {</span>
-<span class="source-line-no">136</span><span id="line-136">         reqnn("value", value);</span>
-<span class="source-line-no">137</span><span id="line-137">         return this;</span>
-<span class="source-line-no">138</span><span id="line-138">      }</span>
-<span class="source-line-no">139</span><span id="line-139"></span>
-<span class="source-line-no">140</span><span id="line-140">      /**</span>
-<span class="source-line-no">141</span><span id="line-141">       * &lt;b&gt;No-op&lt;/b&gt; (retained for source compatibility).  Configure {@link RequestIdSettings.Builder#validator} instead.</span>
-<span class="source-line-no">142</span><span id="line-142">       *</span>
-<span class="source-line-no">143</span><span id="line-143">       * @param value The predicate.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">144</span><span id="line-144">       * @return This object.</span>
-<span class="source-line-no">145</span><span id="line-145">       */</span>
-<span class="source-line-no">146</span><span id="line-146">      public Builder validator(Predicate&lt;String&gt; value) {</span>
-<span class="source-line-no">147</span><span id="line-147">         reqnn("value", value);</span>
-<span class="source-line-no">148</span><span id="line-148">         return this;</span>
-<span class="source-line-no">149</span><span id="line-149">      }</span>
-<span class="source-line-no">150</span><span id="line-150"></span>
-<span class="source-line-no">151</span><span id="line-151">      /**</span>
-<span class="source-line-no">152</span><span id="line-152">       * &lt;b&gt;No-op&lt;/b&gt; (retained for source compatibility).  Configure {@link RequestIdSettings.Builder#attributeKey} instead.</span>
-<span class="source-line-no">153</span><span id="line-153">       *</span>
-<span class="source-line-no">154</span><span id="line-154">       * @param value The attribute key.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">155</span><span id="line-155">       * @return This object.</span>
-<span class="source-line-no">156</span><span id="line-156">       */</span>
-<span class="source-line-no">157</span><span id="line-157">      public Builder attributeKey(String value) {</span>
-<span class="source-line-no">158</span><span id="line-158">         reqnn("value", value);</span>
-<span class="source-line-no">159</span><span id="line-159">         if (value.isBlank())</span>
-<span class="source-line-no">160</span><span id="line-160">            throw new IllegalArgumentException("Argument 'value' must not be blank.");</span>
-<span class="source-line-no">161</span><span id="line-161">         return this;</span>
-<span class="source-line-no">162</span><span id="line-162">      }</span>
-<span class="source-line-no">163</span><span id="line-163"></span>
-<span class="source-line-no">164</span><span id="line-164">      /**</span>
-<span class="source-line-no">165</span><span id="line-165">       * Builds the filter.</span>
-<span class="source-line-no">166</span><span id="line-166">       *</span>
-<span class="source-line-no">167</span><span id="line-167">       * @return A new {@link RequestIdFilter}.</span>
-<span class="source-line-no">168</span><span id="line-168">       */</span>
-<span class="source-line-no">169</span><span id="line-169">      public RequestIdFilter build() {</span>
-<span class="source-line-no">170</span><span id="line-170">         return new RequestIdFilter(this);</span>
-<span class="source-line-no">171</span><span id="line-171">      }</span>
-<span class="source-line-no">172</span><span id="line-172">   }</span>
-<span class="source-line-no">173</span><span id="line-173">}</span>
+<span class="source-line-no">049</span><span id="line-49"> */</span>
+<span class="source-line-no">050</span><span id="line-50">@SuppressWarnings({</span>
+<span class="source-line-no">051</span><span id="line-51">   "java:S1192" // Duplicate string literals are HTTP header names (e.g. X-Request-Id); intentional</span>
+<span class="source-line-no">052</span><span id="line-52">})</span>
+<span class="source-line-no">053</span><span id="line-53">public class RequestIdFilter {</span>
+<span class="source-line-no">054</span><span id="line-54"></span>
+<span class="source-line-no">055</span><span id="line-55">   /** Standard request and response header name for the request id. */</span>
+<span class="source-line-no">056</span><span id="line-56">   public static final String HEADER_REQUEST_ID = RequestIdConstants.HEADER;</span>
+<span class="source-line-no">057</span><span id="line-57"></span>
+<span class="source-line-no">058</span><span id="line-58">   /**</span>
+<span class="source-line-no">059</span><span id="line-59">    * Legacy default validator pattern, retained for source compatibility.</span>
+<span class="source-line-no">060</span><span id="line-60">    *</span>
+<span class="source-line-no">061</span><span id="line-61">    * @deprecated The resolver now defaults to sanitize-and-accept (see {@link RequestIdSettings}); this pattern is no</span>
+<span class="source-line-no">062</span><span id="line-62">    *    longer applied.</span>
+<span class="source-line-no">063</span><span id="line-63">    */</span>
+<span class="source-line-no">064</span><span id="line-64">   @Deprecated(since = "10.0.0", forRemoval = false)</span>
+<span class="source-line-no">065</span><span id="line-65">   @SuppressWarnings({</span>
+<span class="source-line-no">066</span><span id="line-66">      "java:S1133" // Retained indefinitely for source compatibility; not scheduled for removal, so not deleted</span>
+<span class="source-line-no">067</span><span id="line-67">   })</span>
+<span class="source-line-no">068</span><span id="line-68">   public static final String DEFAULT_VALIDATOR_PATTERN = "^[A-Za-z0-9-_]{1,128}$";</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">   /**</span>
+<span class="source-line-no">071</span><span id="line-71">    * Constructor.</span>
+<span class="source-line-no">072</span><span id="line-72">    *</span>
+<span class="source-line-no">073</span><span id="line-73">    * @param b The builder configuring this filter.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">074</span><span id="line-74">    */</span>
+<span class="source-line-no">075</span><span id="line-75">   protected RequestIdFilter(Builder b) {</span>
+<span class="source-line-no">076</span><span id="line-76">      reqnn("builder", b);</span>
+<span class="source-line-no">077</span><span id="line-77">   }</span>
+<span class="source-line-no">078</span><span id="line-78"></span>
+<span class="source-line-no">079</span><span id="line-79">   /**</span>
+<span class="source-line-no">080</span><span id="line-80">    * Creates a new builder.</span>
+<span class="source-line-no">081</span><span id="line-81">    *</span>
+<span class="source-line-no">082</span><span id="line-82">    * @return A new builder.</span>
+<span class="source-line-no">083</span><span id="line-83">    */</span>
+<span class="source-line-no">084</span><span id="line-84">   public static Builder create() {</span>
+<span class="source-line-no">085</span><span id="line-85">      return new Builder();</span>
+<span class="source-line-no">086</span><span id="line-86">   }</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">   /**</span>
+<span class="source-line-no">089</span><span id="line-89">    * Re-echoes the correlation id already resolved by the always-on {@link RestSession} resolver.</span>
+<span class="source-line-no">090</span><span id="line-90">    *</span>
+<span class="source-line-no">091</span><span id="line-91">    * &lt;p&gt;</span>
+<span class="source-line-no">092</span><span id="line-92">    * Idempotent façade: the id was already minted/honored/echoed at session build.  This reads it back through the</span>
+<span class="source-line-no">093</span><span id="line-93">    * {@link RestSession#fromRequest session-handle seam} (falling back to the {@code "requestId"}</span>
+<span class="source-line-no">094</span><span id="line-94">    * attribute) and re-echoes it on the response &amp;mdash; it never double-mints.</span>
+<span class="source-line-no">095</span><span id="line-95">    *</span>
+<span class="source-line-no">096</span><span id="line-96">    * @param req The servlet request.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">097</span><span id="line-97">    * @param res The servlet response.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">098</span><span id="line-98">    * @return The resolved request id, or &lt;jk&gt;null&lt;/jk&gt; if none has been resolved (e.g. invoked outside a Juneau call).</span>
+<span class="source-line-no">099</span><span id="line-99">    */</span>
+<span class="source-line-no">100</span><span id="line-100">   public String apply(HttpServletRequest req, HttpServletResponse res) {</span>
+<span class="source-line-no">101</span><span id="line-101">      reqnn("req", req);</span>
+<span class="source-line-no">102</span><span id="line-102">      reqnn("res", res);</span>
+<span class="source-line-no">103</span><span id="line-103">      var session = RestSession.fromRequest(req);</span>
+<span class="source-line-no">104</span><span id="line-104">      String id = session != null ? session.getRequestId() : null;</span>
+<span class="source-line-no">105</span><span id="line-105">      if (id == null &amp;&amp; req.getAttribute("requestId") instanceof String s &amp;&amp; ! s.isEmpty())</span>
+<span class="source-line-no">106</span><span id="line-106">         id = s;</span>
+<span class="source-line-no">107</span><span id="line-107">      if (id != null)</span>
+<span class="source-line-no">108</span><span id="line-108">         res.setHeader(HEADER_REQUEST_ID, id);</span>
+<span class="source-line-no">109</span><span id="line-109">      return id;</span>
+<span class="source-line-no">110</span><span id="line-110">   }</span>
+<span class="source-line-no">111</span><span id="line-111"></span>
+<span class="source-line-no">112</span><span id="line-112">   /**</span>
+<span class="source-line-no">113</span><span id="line-113">    * Builder for {@link RequestIdFilter}.</span>
+<span class="source-line-no">114</span><span id="line-114">    *</span>
+<span class="source-line-no">115</span><span id="line-115">    * &lt;p&gt;</span>
+<span class="source-line-no">116</span><span id="line-116">    * The tuning methods below are &lt;b&gt;documented no-ops&lt;/b&gt; retained for source compatibility.  They still reject a</span>
+<span class="source-line-no">117</span><span id="line-117">    * &lt;jk&gt;null&lt;/jk&gt; argument (so existing null-validation contracts hold) but no longer affect resolution &amp;mdash;</span>
+<span class="source-line-no">118</span><span id="line-118">    * configure {@link RequestIdSettings} instead.</span>
+<span class="source-line-no">119</span><span id="line-119">    */</span>
+<span class="source-line-no">120</span><span id="line-120">   public static class Builder {</span>
+<span class="source-line-no">121</span><span id="line-121"></span>
+<span class="source-line-no">122</span><span id="line-122">      /**</span>
+<span class="source-line-no">123</span><span id="line-123">       * Constructor.</span>
+<span class="source-line-no">124</span><span id="line-124">       */</span>
+<span class="source-line-no">125</span><span id="line-125">      protected Builder() {}</span>
+<span class="source-line-no">126</span><span id="line-126"></span>
+<span class="source-line-no">127</span><span id="line-127">      /**</span>
+<span class="source-line-no">128</span><span id="line-128">       * &lt;b&gt;No-op&lt;/b&gt; (retained for source compatibility).  Configure {@link RequestIdSettings.Builder#idSupplier} instead.</span>
+<span class="source-line-no">129</span><span id="line-129">       *</span>
+<span class="source-line-no">130</span><span id="line-130">       * @param value The supplier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">131</span><span id="line-131">       * @return This object.</span>
+<span class="source-line-no">132</span><span id="line-132">       */</span>
+<span class="source-line-no">133</span><span id="line-133">      public Builder idSupplier(Supplier&lt;String&gt; value) {</span>
+<span class="source-line-no">134</span><span id="line-134">         reqnn("value", value);</span>
+<span class="source-line-no">135</span><span id="line-135">         return this;</span>
+<span class="source-line-no">136</span><span id="line-136">      }</span>
+<span class="source-line-no">137</span><span id="line-137"></span>
+<span class="source-line-no">138</span><span id="line-138">      /**</span>
+<span class="source-line-no">139</span><span id="line-139">       * &lt;b&gt;No-op&lt;/b&gt; (retained for source compatibility).  Configure {@link RequestIdSettings.Builder#validator} instead.</span>
+<span class="source-line-no">140</span><span id="line-140">       *</span>
+<span class="source-line-no">141</span><span id="line-141">       * @param value The predicate.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">142</span><span id="line-142">       * @return This object.</span>
+<span class="source-line-no">143</span><span id="line-143">       */</span>
+<span class="source-line-no">144</span><span id="line-144">      public Builder validator(Predicate&lt;String&gt; value) {</span>
+<span class="source-line-no">145</span><span id="line-145">         reqnn("value", value);</span>
+<span class="source-line-no">146</span><span id="line-146">         return this;</span>
+<span class="source-line-no">147</span><span id="line-147">      }</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">      /**</span>
+<span class="source-line-no">150</span><span id="line-150">       * &lt;b&gt;No-op&lt;/b&gt; (retained for source compatibility).  Configure {@link RequestIdSettings.Builder#attributeKey} instead.</span>
+<span class="source-line-no">151</span><span id="line-151">       *</span>
+<span class="source-line-no">152</span><span id="line-152">       * @param value The attribute key.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">153</span><span id="line-153">       * @return This object.</span>
+<span class="source-line-no">154</span><span id="line-154">       */</span>
+<span class="source-line-no">155</span><span id="line-155">      public Builder attributeKey(String value) {</span>
+<span class="source-line-no">156</span><span id="line-156">         reqnn("value", value);</span>
+<span class="source-line-no">157</span><span id="line-157">         if (value.isBlank())</span>
+<span class="source-line-no">158</span><span id="line-158">            throw new IllegalArgumentException("Argument 'value' must not be blank.");</span>
+<span class="source-line-no">159</span><span id="line-159">         return this;</span>
+<span class="source-line-no">160</span><span id="line-160">      }</span>
+<span class="source-line-no">161</span><span id="line-161"></span>
+<span class="source-line-no">162</span><span id="line-162">      /**</span>
+<span class="source-line-no">163</span><span id="line-163">       * Builds the filter.</span>
+<span class="source-line-no">164</span><span id="line-164">       *</span>
+<span class="source-line-no">165</span><span id="line-165">       * @return A new {@link RequestIdFilter}.</span>
+<span class="source-line-no">166</span><span id="line-166">       */</span>
+<span class="source-line-no">167</span><span id="line-167">      public RequestIdFilter build() {</span>
+<span class="source-line-no">168</span><span id="line-168">         return new RequestIdFilter(this);</span>
+<span class="source-line-no">169</span><span id="line-169">      }</span>
+<span class="source-line-no">170</span><span id="line-170">   }</span>
+<span class="source-line-no">171</span><span id="line-171">}</span>
 
 
 

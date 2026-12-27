@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="PropertySource.html" title="interface in org.apache.juneau.commons.settings">PropertySource</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-53">CachingPropertySource</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-51">CachingPropertySource</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="PropertySource.html" title="interface in org.apache.juneau.commons.settings">PropertySource</a></span></div>
 <div class="block">Memoizing decorator for a <a href="PropertySource.html" title="interface in org.apache.juneau.commons.settings"><code>PropertySource</code></a> whose answers can never change after construction.
@@ -111,10 +111,6 @@ implements <a href="PropertySource.html" title="interface in org.apache.juneau.c
  <p>
  A <code>null</code> name skips the cache (it cannot hold a <code>null</code> key) and goes to the delegate, so each delegate
  keeps its own <code>null</code> behavior.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -176,7 +172,7 @@ implements <a href="PropertySource.html" title="interface in org.apache.juneau.c
 <li>
 <section class="detail" id="MAX_ENTRIES">
 <h3>MAX_ENTRIES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-58">MAX_ENTRIES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-56">MAX_ENTRIES</a></span></div>
 <div class="block">The maximum number of names cached by one instance.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -199,7 +195,7 @@ implements <a href="PropertySource.html" title="interface in org.apache.juneau.c
 <li>
 <section class="detail" id="of(org.apache.juneau.commons.settings.PropertySource)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CachingPropertySource.html" title="class in org.apache.juneau.commons.settings">CachingPropertySource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-69">of</a></span><wbr><span class="parameters">(<a href="PropertySource.html" title="interface in org.apache.juneau.commons.settings">PropertySource</a>&nbsp;delegate)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CachingPropertySource.html" title="class in org.apache.juneau.commons.settings">CachingPropertySource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-67">of</a></span><wbr><span class="parameters">(<a href="PropertySource.html" title="interface in org.apache.juneau.commons.settings">PropertySource</a>&nbsp;delegate)</span></div>
 <div class="block">Wraps the specified source.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -212,7 +208,7 @@ implements <a href="PropertySource.html" title="interface in org.apache.juneau.c
 <li>
 <section class="detail" id="get(java.lang.String)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PropertyLookupResult.html" title="class in org.apache.juneau.commons.settings">PropertyLookupResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-77">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PropertyLookupResult.html" title="class in org.apache.juneau.commons.settings">PropertyLookupResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/settings/CachingPropertySource.html#line-75">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="PropertySource.html#get(java.lang.String)">PropertySource</a></code></span></div>
 <div class="block">Returns a property in this property source.</div>
 <dl class="notes">

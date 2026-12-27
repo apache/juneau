@@ -47,43 +47,41 @@
 <span class="source-line-no">034</span><span id="line-34"> * &lt;p class='bcode'&gt;</span>
 <span class="source-line-no">035</span><span id="line-35"> *    &amp;lt;@facts&amp;gt;{"buildVersion": "1.0"}&amp;lt;/@facts&amp;gt;</span>
 <span class="source-line-no">036</span><span id="line-36"> * &lt;/p&gt;</span>
-<span class="source-line-no">037</span><span id="line-37"> *</span>
-<span class="source-line-no">038</span><span id="line-38"> * @since 10.0.0</span>
-<span class="source-line-no">039</span><span id="line-39"> */</span>
-<span class="source-line-no">040</span><span id="line-40">public final class FactsDirectiveModel implements TemplateDirectiveModel {</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   /** The shared-variable name this directive registers under. */</span>
-<span class="source-line-no">043</span><span id="line-43">   public static final String NAME = "facts";</span>
+<span class="source-line-no">037</span><span id="line-37"> */</span>
+<span class="source-line-no">038</span><span id="line-38">public final class FactsDirectiveModel implements TemplateDirectiveModel {</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">   /** The shared-variable name this directive registers under. */</span>
+<span class="source-line-no">041</span><span id="line-41">   public static final String NAME = "facts";</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">   FactsDirectiveModel() {}</span>
 <span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   FactsDirectiveModel() {}</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   @Override</span>
-<span class="source-line-no">048</span><span id="line-48">   @SuppressWarnings({</span>
-<span class="source-line-no">049</span><span id="line-49">      "unchecked" // FreeMarker's raw params Map is String-keyed by contract.</span>
-<span class="source-line-no">050</span><span id="line-50">   })</span>
-<span class="source-line-no">051</span><span id="line-51">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
-<span class="source-line-no">052</span><span id="line-52">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
-<span class="source-line-no">053</span><span id="line-53">      Map&lt;String, TemplateModel&gt; p = params;</span>
-<span class="source-line-no">054</span><span id="line-54">      if (p.containsKey("format"))</span>
-<span class="source-line-no">055</span><span id="line-55">         throw FtlAttrLists.reject("&lt;@facts&gt; has no format= attribute.");</span>
-<span class="source-line-no">056</span><span id="line-56">      FtlAttrLists.rejectUnknown(p, NAME, Set.of());</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">      var cap = PageCapture.get(env);</span>
-<span class="source-line-no">059</span><span id="line-59">      if (cap == null || ! cap.consoleOpen)</span>
-<span class="source-line-no">060</span><span id="line-60">         throw FtlAttrLists.reject("&lt;@facts&gt; must be nested inside &lt;@console&gt;.");</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">      var markup = PageCapture.render(body);</span>
-<span class="source-line-no">063</span><span id="line-63">      if (markup.isBlank())</span>
-<span class="source-line-no">064</span><span id="line-64">         return;</span>
-<span class="source-line-no">065</span><span id="line-65">      JsonMap parsed;</span>
-<span class="source-line-no">066</span><span id="line-66">      try {</span>
-<span class="source-line-no">067</span><span id="line-67">         parsed = Json5Parser.DEFAULT.read(markup.trim(), JsonMap.class);</span>
-<span class="source-line-no">068</span><span id="line-68">      } catch (org.apache.juneau.marshall.parser.ParseException e) {</span>
-<span class="source-line-no">069</span><span id="line-69">         throw FtlAttrLists.reject("&lt;@facts&gt; body is not valid JSON5: " + e.getMessage());</span>
-<span class="source-line-no">070</span><span id="line-70">      }</span>
-<span class="source-line-no">071</span><span id="line-71">      cap.mergeChromeFacts(parsed);</span>
-<span class="source-line-no">072</span><span id="line-72">   }</span>
-<span class="source-line-no">073</span><span id="line-73">}</span>
+<span class="source-line-no">045</span><span id="line-45">   @Override</span>
+<span class="source-line-no">046</span><span id="line-46">   @SuppressWarnings({</span>
+<span class="source-line-no">047</span><span id="line-47">      "unchecked" // FreeMarker's raw params Map is String-keyed by contract.</span>
+<span class="source-line-no">048</span><span id="line-48">   })</span>
+<span class="source-line-no">049</span><span id="line-49">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
+<span class="source-line-no">050</span><span id="line-50">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
+<span class="source-line-no">051</span><span id="line-51">      Map&lt;String, TemplateModel&gt; p = params;</span>
+<span class="source-line-no">052</span><span id="line-52">      if (p.containsKey("format"))</span>
+<span class="source-line-no">053</span><span id="line-53">         throw FtlAttrLists.reject("&lt;@facts&gt; has no format= attribute.");</span>
+<span class="source-line-no">054</span><span id="line-54">      FtlAttrLists.rejectUnknown(p, NAME, Set.of());</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">      var cap = PageCapture.get(env);</span>
+<span class="source-line-no">057</span><span id="line-57">      if (cap == null || ! cap.consoleOpen)</span>
+<span class="source-line-no">058</span><span id="line-58">         throw FtlAttrLists.reject("&lt;@facts&gt; must be nested inside &lt;@console&gt;.");</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">      var markup = PageCapture.render(body);</span>
+<span class="source-line-no">061</span><span id="line-61">      if (markup.isBlank())</span>
+<span class="source-line-no">062</span><span id="line-62">         return;</span>
+<span class="source-line-no">063</span><span id="line-63">      JsonMap parsed;</span>
+<span class="source-line-no">064</span><span id="line-64">      try {</span>
+<span class="source-line-no">065</span><span id="line-65">         parsed = Json5Parser.DEFAULT.read(markup.trim(), JsonMap.class);</span>
+<span class="source-line-no">066</span><span id="line-66">      } catch (org.apache.juneau.marshall.parser.ParseException e) {</span>
+<span class="source-line-no">067</span><span id="line-67">         throw FtlAttrLists.reject("&lt;@facts&gt; body is not valid JSON5: " + e.getMessage());</span>
+<span class="source-line-no">068</span><span id="line-68">      }</span>
+<span class="source-line-no">069</span><span id="line-69">      cap.mergeChromeFacts(parsed);</span>
+<span class="source-line-no">070</span><span id="line-70">   }</span>
+<span class="source-line-no">071</span><span id="line-71">}</span>
 
 
 

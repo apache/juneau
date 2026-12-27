@@ -88,16 +88,12 @@ loadScripts(document, 'script');</script>
 <dd><a href="BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.html#line-58">BeanQuerySyntaxException.Code</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.html#line-55">BeanQuerySyntaxException.Code</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a>&gt;</span></div>
 <div class="block">Stable identity for a <a href="BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuerySyntaxException</code></a>, independent of the (free-text) message.
 
  <p>
  Codes are part of the public API: renaming one is a breaking change. New codes may be added.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -258,161 +254,161 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="EMPTY_EXPRESSION">
 <h3>EMPTY_EXPRESSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-61">EMPTY_EXPRESSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-58">EMPTY_EXPRESSION</a></span></div>
 <div class="block">The search string is empty or blank.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="INVALID_OPERATOR_NAME">
 <h3>INVALID_OPERATOR_NAME</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-63">INVALID_OPERATOR_NAME</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-60">INVALID_OPERATOR_NAME</a></span></div>
 <div class="block"><code>$</code> + letter-led text before <code>(</code> that is not a valid operator name (e.g. <code>$eq!(x)</code>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="MALFORMED_OPERATOR">
 <h3>MALFORMED_OPERATOR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-65">MALFORMED_OPERATOR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-62">MALFORMED_OPERATOR</a></span></div>
 <div class="block">An operator name with no <code>(...)</code> call following it.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="UNKNOWN_OPERATOR">
 <h3>UNKNOWN_OPERATOR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-67">UNKNOWN_OPERATOR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-64">UNKNOWN_OPERATOR</a></span></div>
 <div class="block">The operator name is well-formed but not registered in the operator set in use.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="BAD_ARG_COUNT">
 <h3>BAD_ARG_COUNT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-69">BAD_ARG_COUNT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-66">BAD_ARG_COUNT</a></span></div>
 <div class="block">The operator's argument count is outside its declared <code>minArgs</code>/<code>maxArgs</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="EMPTY_ARGUMENT">
 <h3>EMPTY_ARGUMENT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-71">EMPTY_ARGUMENT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-68">EMPTY_ARGUMENT</a></span></div>
 <div class="block">A comma-separated argument slot is empty (a stray or trailing comma).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="UNBALANCED">
 <h3>UNBALANCED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-73">UNBALANCED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-70">UNBALANCED</a></span></div>
 <div class="block">An operator call, or a #2 group, never closes.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TRAILING_TEXT">
 <h3>TRAILING_TEXT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-75">TRAILING_TEXT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-72">TRAILING_TEXT</a></span></div>
 <div class="block">Text follows the closing <code>)</code> of a top-level operator call.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="UNTERMINATED_QUOTE">
 <h3>UNTERMINATED_QUOTE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-77">UNTERMINATED_QUOTE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-74">UNTERMINATED_QUOTE</a></span></div>
 <div class="block">A quoted literal never finds its closing quote.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="GROUP_ARITY">
 <h3>GROUP_ARITY</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-79">GROUP_ARITY</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-76">GROUP_ARITY</a></span></div>
 <div class="block">A <code>$or</code>/<code>$and</code>/<code>$not</code> group has too few or too many items.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="DUPLICATE_COLUMN">
 <h3>DUPLICATE_COLUMN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-81">DUPLICATE_COLUMN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-78">DUPLICATE_COLUMN</a></span></div>
 <div class="block">The same column appears more than once at the top level of a search string.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="SEARCH_TOO_LONG">
 <h3>SEARCH_TOO_LONG</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-83">SEARCH_TOO_LONG</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-80">SEARCH_TOO_LONG</a></span></div>
 <div class="block">The raw search string exceeds the configured maximum length.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="OPTS_TOO_LONG">
 <h3>OPTS_TOO_LONG</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-85">OPTS_TOO_LONG</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-82">OPTS_TOO_LONG</a></span></div>
 <div class="block">The raw options string exceeds the configured maximum length.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TOO_MANY_CLAUSES">
 <h3>TOO_MANY_CLAUSES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-87">TOO_MANY_CLAUSES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-84">TOO_MANY_CLAUSES</a></span></div>
 <div class="block">The search string has more top-level clauses than the configured maximum.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="UNKNOWN_COLUMN">
 <h3>UNKNOWN_COLUMN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-89">UNKNOWN_COLUMN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-86">UNKNOWN_COLUMN</a></span></div>
 <div class="block">A search, sort, or view column is not in the allow-list.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TOO_DEEP">
 <h3>TOO_DEEP</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-91">TOO_DEEP</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-88">TOO_DEEP</a></span></div>
 <div class="block">An expression nests deeper than the configured maximum.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="REGEX_DISABLED">
 <h3>REGEX_DISABLED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-93">REGEX_DISABLED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-90">REGEX_DISABLED</a></span></div>
 <div class="block"><code>$regex</code> was used but regex search is not enabled for this list.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="REGEX_TOO_LONG">
 <h3>REGEX_TOO_LONG</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-95">REGEX_TOO_LONG</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-92">REGEX_TOO_LONG</a></span></div>
 <div class="block">A <code>$regex</code> pattern exceeds the configured maximum length.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="REGEX_TIMEOUT">
 <h3>REGEX_TIMEOUT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-97">REGEX_TIMEOUT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-94">REGEX_TIMEOUT</a></span></div>
 <div class="block">A <code>$regex</code> match exceeded its evaluation deadline.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="OPERATOR_TYPE">
 <h3>OPERATOR_TYPE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-99">OPERATOR_TYPE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-96">OPERATOR_TYPE</a></span></div>
 <div class="block">An operator does not apply to the column's declared <code>SearchType</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TOO_MANY_SORT_KEYS">
 <h3>TOO_MANY_SORT_KEYS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-101">TOO_MANY_SORT_KEYS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-98">TOO_MANY_SORT_KEYS</a></span></div>
 <div class="block">The sort clause names more keys than the configured maximum.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="NEGATIVE_POSITION">
 <h3>NEGATIVE_POSITION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-103">NEGATIVE_POSITION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-100">NEGATIVE_POSITION</a></span></div>
 <div class="block">A requested paging position is negative.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="BAD_VALUE">
 <h3>BAD_VALUE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-105">BAD_VALUE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-102">BAD_VALUE</a></span></div>
 <div class="block">A literal argument or bare literal is not a parseable <code>numeric</code>, <code>boolean</code> or <code>timestamp</code> value for its column's type (see <a href="SearchType.html#parse(java.lang.String)"><code>SearchType.parse(String)</code></a>).</div>
 </section>
 </li>
@@ -427,7 +423,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-58">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-55">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -439,7 +435,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-58">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-55">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 

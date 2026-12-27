@@ -234,7 +234,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#separator(int)" class="member-name-link">separator</a><wbr>(int&nbsp;depth)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Writes member separator (newline or comma).</div>
+<div class="block">Writes member separator (newline, or comma when newlines are not used or whitespace is off).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tripleQuotedString(java.lang.String)" class="member-name-link">tripleQuotedString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
@@ -272,42 +272,42 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="useNewlineSeparators">
 <h3>useNewlineSeparators</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-57">useNewlineSeparators</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-58">useNewlineSeparators</a></span></div>
 <div class="block">Use newlines instead of commas between members.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="useUnquotedStrings">
 <h3>useUnquotedStrings</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-60">useUnquotedStrings</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-61">useUnquotedStrings</a></span></div>
 <div class="block">Use unquoted strings for simple values.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="useUnquotedKeys">
 <h3>useUnquotedKeys</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-63">useUnquotedKeys</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-64">useUnquotedKeys</a></span></div>
 <div class="block">Use unquoted keys when safe.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="omitRootBraces">
 <h3>omitRootBraces</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-66">omitRootBraces</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-67">omitRootBraces</a></span></div>
 <div class="block">Omit root braces.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="useMultilineStrings">
 <h3>useMultilineStrings</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-69">useMultilineStrings</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-70">useMultilineStrings</a></span></div>
 <div class="block">Use triple-quoted """ for strings with newlines.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="useEqualsSign">
 <h3>useEqualsSign</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-72">useEqualsSign</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-73">useEqualsSign</a></span></div>
 <div class="block">Use = (not :) for key-value separator.</div>
 </section>
 </li>
@@ -322,7 +322,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.io.Writer,boolean,int,boolean,boolean,boolean,boolean,boolean,boolean,boolean,org.apache.juneau.marshall.UriResolver)">
 <h3>HoconWriter</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-89">HoconWriter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link">Writer</a>&nbsp;out,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-90">HoconWriter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link">Writer</a>&nbsp;out,
  boolean&nbsp;useWhitespace,
  int&nbsp;maxIndent,
  boolean&nbsp;trimStrings,
@@ -361,7 +361,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="key(java.lang.String)">
 <h3>key</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-112">key</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-113">key</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
 <div class="block">Writes the key (unquoted or quoted).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -375,7 +375,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="equalsSign()">
 <h3>equalsSign</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-127">equalsSign</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-128">equalsSign</a></span>()</div>
 <div class="block">Writes the key-value separator (= or :).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -386,7 +386,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="objectStart(int)">
 <h3>objectStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-141">objectStart</a></span><wbr><span class="parameters">(int&nbsp;depth)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-142">objectStart</a></span><wbr><span class="parameters">(int&nbsp;depth)</span></div>
 <div class="block">Writes object start.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -399,7 +399,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="objectEnd(int)">
 <h3>objectEnd</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-154">objectEnd</a></span><wbr><span class="parameters">(int&nbsp;depth)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-155">objectEnd</a></span><wbr><span class="parameters">(int&nbsp;depth)</span></div>
 <div class="block">Writes object end.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -412,7 +412,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="arrayStart()">
 <h3>arrayStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-166">arrayStart</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-167">arrayStart</a></span>()</div>
 <div class="block">Writes array start.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -423,7 +423,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="arrayEnd()">
 <h3>arrayEnd</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-176">arrayEnd</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-177">arrayEnd</a></span>()</div>
 <div class="block">Writes array end.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -434,8 +434,8 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="separator(int)">
 <h3>separator</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-187">separator</a></span><wbr><span class="parameters">(int&nbsp;depth)</span></div>
-<div class="block">Writes member separator (newline or comma).</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-188">separator</a></span><wbr><span class="parameters">(int&nbsp;depth)</span></div>
+<div class="block">Writes member separator (newline, or comma when newlines are not used or whitespace is off).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>depth</code> - The current indentation depth.</dd>
@@ -447,7 +447,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="needsQuoting(java.lang.String)">
 <h3>needsQuoting</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-202">needsQuoting</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-203">needsQuoting</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
 <div class="block">Returns whether the key needs quoting.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -461,7 +461,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isSimpleValue(java.lang.String)">
 <h3>isSimpleValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-221">isSimpleValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-222">isSimpleValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Returns whether the value can be written as unquoted.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -475,7 +475,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="unquotedString(java.lang.String)">
 <h3>unquotedString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-272">unquotedString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-275">unquotedString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Writes an unquoted string value.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -489,7 +489,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="quotedString(java.lang.String)">
 <h3>quotedString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-285">quotedString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-288">quotedString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Writes a quoted string with JSON escaping.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -503,7 +503,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tripleQuotedString(java.lang.String)">
 <h3>tripleQuotedString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-320">tripleQuotedString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HoconWriter.html" title="class in org.apache.juneau.marshall.hocon">HoconWriter</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/hocon/HoconWriter.html#line-323">tripleQuotedString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Writes a triple-quoted string using """ syntax.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#line-50">McpAudienceValidator</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#line-48">McpAudienceValidator</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc8707">RFC 8707</a> audience enforcement &mdash; the
  confused-deputy defense pairing with the MCP client's resource indicator.
@@ -100,10 +100,6 @@ loadScripts(document, 'script');</script>
       validator itself (e.g. <code>JwtTokenValidator</code> enforcing <code>aud</code> internally, or an introspection AS that
       legitimately omits <code>aud</code>).
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -145,7 +141,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="matches(java.security.Principal,java.lang.String,boolean)">
 <h3>matches</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#line-67">matches</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>&nbsp;principal,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#line-65">matches</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>&nbsp;principal,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expectedAudience,
  boolean&nbsp;requireAudienceClaim)</span></div>
 <div class="block">Returns whether the principal's token audience matches the expected resource identifier.</div>

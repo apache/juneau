@@ -37,7 +37,7 @@
 <a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> * {@link Rest#mixins() @Rest(mixins=...)} on top of {@link BasicRestServletGroup}:</em>
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> * &lt;ul&gt;</em>
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;{@code /healthz}, {@code /readyz}, {@code /livez} &amp;mdash; {@link HealthMixin} (read-through health view)</em>
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;{@code /threaddump}, {@code /heapdump} &amp;mdash; {@link DumpsMixin} (deny-by-default diagnostics)</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * 	&lt;li&gt;{@code /threaddump}, {@code /heapdump} &amp;mdash; {@link DumpsMixin} (diagnostics, denied until {@code @Rest(management)} is set)</em>
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * &lt;/ul&gt;</em>
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
@@ -68,7 +68,7 @@
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment"> * &lt;b&gt;Exposure policy:&lt;/b&gt; of the mounted endpoints, health is on; the mutating/sensitive ones</em>
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment"> * ({@code /threaddump}, {@code /heapdump}) are deny-by-default via {@link DumpsSettings}.  No auth provider is</em>
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment"> * ({@code /threaddump}, {@code /heapdump}) are deny-by-default via the management level ({@link Rest#management() @Rest(management)} on the group subclass).  No auth provider is</em>
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment"> * auto-wired (explicit-over-magic).</em>
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</em>
@@ -76,23 +76,22 @@
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  <em class="jxr_javadoccomment"> * &lt;/ul&gt;</em>
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  <em class="jxr_javadoccomment"> * @serial exclude</em>
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  @Rest(
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	path=<span class="jxr_string">"${S:juneau.actuator.path:/actuator}"</span>,
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	title=<span class="jxr_string">"Management"</span>,
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	description=<span class="jxr_string">"Actuator-style management surface."</span>,
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  	mixins={
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		HealthMixin.<strong class="jxr_keyword">class</strong>,
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		DumpsMixin.<strong class="jxr_keyword">class</strong>
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  	}
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  )
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  @SuppressWarnings({
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  	<span class="jxr_string">"java:S110"</span> <em class="jxr_comment">// Inheritance depth acceptable for microservice hierarchy.</em>
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  })
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> BasicActuatorGroup <strong class="jxr_keyword">extends</strong> <a name="BasicRestServletGroup" href="../../../../../org/apache/juneau/rest/server/servlet/BasicRestServletGroup.html#BasicRestServletGroup">BasicRestServletGroup</a> {
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  }
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  @Rest(
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	path=<span class="jxr_string">"${S:juneau.actuator.path:/actuator}"</span>,
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	title=<span class="jxr_string">"Management"</span>,
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	description=<span class="jxr_string">"Actuator-style management surface."</span>,
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	mixins={
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		HealthMixin.<strong class="jxr_keyword">class</strong>,
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		DumpsMixin.<strong class="jxr_keyword">class</strong>
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  	}
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  )
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  	<span class="jxr_string">"java:S110"</span> <em class="jxr_comment">// Inheritance depth acceptable for microservice hierarchy.</em>
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  })
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> BasicActuatorGroup <strong class="jxr_keyword">extends</strong> <a name="BasicRestServletGroup" href="../../../../../org/apache/juneau/rest/server/servlet/BasicRestServletGroup.html#BasicRestServletGroup">BasicRestServletGroup</a> {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

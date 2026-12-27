@@ -138,121 +138,120 @@
 <span class="source-line-no">125</span><span id="line-125">    *</span>
 <span class="source-line-no">126</span><span id="line-126">    * @param appContext The application context.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
 <span class="source-line-no">127</span><span id="line-127">    * @return &lt;jk&gt;true&lt;/jk&gt; if the context had a registered bridge.</span>
-<span class="source-line-no">128</span><span id="line-128">    * @since 10.0.0</span>
-<span class="source-line-no">129</span><span id="line-129">    */</span>
-<span class="source-line-no">130</span><span id="line-130">   public static boolean invalidateEnvironmentCache(ApplicationContext appContext) {</span>
-<span class="source-line-no">131</span><span id="line-131">      return SpringEnvironmentBridges.invalidate(appContext);</span>
-<span class="source-line-no">132</span><span id="line-132">   }</span>
-<span class="source-line-no">133</span><span id="line-133"></span>
-<span class="source-line-no">134</span><span id="line-134">   @Override</span>
-<span class="source-line-no">135</span><span id="line-135">   public &lt;T&gt; Optional&lt;T&gt; getBean(Class&lt;T&gt; beanType) {</span>
-<span class="source-line-no">136</span><span id="line-136">      // Try local store first</span>
-<span class="source-line-no">137</span><span id="line-137">      var o = super.getBean(beanType);</span>
-<span class="source-line-no">138</span><span id="line-138">      if (o.isPresent())</span>
-<span class="source-line-no">139</span><span id="line-139">         return o;</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">      // Fall back to Spring context</span>
-<span class="source-line-no">142</span><span id="line-142">      if (nn(appContext)) {</span>
-<span class="source-line-no">143</span><span id="line-143">         var bean = safeOpt(() -&gt; appContext.getBeanProvider(beanType).getIfAvailable()).orElse(null);</span>
-<span class="source-line-no">144</span><span id="line-144">         return bean != null ? o(bean) : oe();</span>
-<span class="source-line-no">145</span><span id="line-145">      }</span>
-<span class="source-line-no">146</span><span id="line-146"></span>
-<span class="source-line-no">147</span><span id="line-147">      return oe();</span>
-<span class="source-line-no">148</span><span id="line-148">   }</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">   @Override</span>
-<span class="source-line-no">151</span><span id="line-151">   public &lt;T&gt; Optional&lt;T&gt; getBean(Class&lt;T&gt; beanType, String name) {</span>
-<span class="source-line-no">152</span><span id="line-152">      // Try local store first</span>
-<span class="source-line-no">153</span><span id="line-153">      var o = super.getBean(beanType, name);</span>
-<span class="source-line-no">154</span><span id="line-154">      if (o.isPresent())</span>
-<span class="source-line-no">155</span><span id="line-155">         return o;</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">      // Fall back to Spring context</span>
-<span class="source-line-no">158</span><span id="line-158">      if (nn(appContext) &amp;&amp; nn(name) &amp;&amp; safeOpt(() -&gt; appContext.containsBean(name)).orElse(false)) {</span>
-<span class="source-line-no">159</span><span id="line-159">         var bean = safeOpt(() -&gt; appContext.getBean(name, beanType)).orElse(null);</span>
-<span class="source-line-no">160</span><span id="line-160">         return bean != null ? o(bean) : oe();</span>
-<span class="source-line-no">161</span><span id="line-161">      }</span>
-<span class="source-line-no">162</span><span id="line-162"></span>
-<span class="source-line-no">163</span><span id="line-163">      return oe();</span>
-<span class="source-line-no">164</span><span id="line-164">   }</span>
-<span class="source-line-no">165</span><span id="line-165"></span>
-<span class="source-line-no">166</span><span id="line-166">   @Override</span>
-<span class="source-line-no">167</span><span id="line-167">   public &lt;T&gt; Map&lt;String,T&gt; getBeansOfType(Class&lt;T&gt; beanType) {</span>
-<span class="source-line-no">168</span><span id="line-168">      // Get beans from parent stores and local store</span>
-<span class="source-line-no">169</span><span id="line-169">      Map&lt;String,T&gt; result = super.getBeansOfType(beanType);</span>
-<span class="source-line-no">170</span><span id="line-170"></span>
-<span class="source-line-no">171</span><span id="line-171">      // Add beans from Spring context (if they don't already exist in the result)</span>
-<span class="source-line-no">172</span><span id="line-172">      if (nn(appContext)) {</span>
-<span class="source-line-no">173</span><span id="line-173">         safeOpt(() -&gt; appContext.getBeansOfType(beanType)).ifPresent(springBeans -&gt; springBeans.forEach(result::putIfAbsent));</span>
-<span class="source-line-no">174</span><span id="line-174">      }</span>
-<span class="source-line-no">175</span><span id="line-175"></span>
-<span class="source-line-no">176</span><span id="line-176">      return result;</span>
-<span class="source-line-no">177</span><span id="line-177">   }</span>
-<span class="source-line-no">178</span><span id="line-178"></span>
-<span class="source-line-no">179</span><span id="line-179">   @Override</span>
-<span class="source-line-no">180</span><span id="line-180">   public boolean hasBean(Class&lt;?&gt; beanType) {</span>
-<span class="source-line-no">181</span><span id="line-181">      // Check local store and parents first</span>
-<span class="source-line-no">182</span><span id="line-182">      if (super.hasBean(beanType))</span>
-<span class="source-line-no">183</span><span id="line-183">         return true;</span>
-<span class="source-line-no">184</span><span id="line-184"></span>
-<span class="source-line-no">185</span><span id="line-185">      // Check Spring context</span>
-<span class="source-line-no">186</span><span id="line-186">      if (nn(appContext)) {</span>
-<span class="source-line-no">187</span><span id="line-187">         return safeOpt(() -&gt; appContext.getBeanNamesForType(beanType))</span>
-<span class="source-line-no">188</span><span id="line-188">            .map(beanNames -&gt; beanNames.length &gt; 0)</span>
-<span class="source-line-no">189</span><span id="line-189">            .orElse(false);</span>
-<span class="source-line-no">190</span><span id="line-190">      }</span>
-<span class="source-line-no">191</span><span id="line-191"></span>
-<span class="source-line-no">192</span><span id="line-192">      return false;</span>
-<span class="source-line-no">193</span><span id="line-193">   }</span>
-<span class="source-line-no">194</span><span id="line-194"></span>
-<span class="source-line-no">195</span><span id="line-195">   @Override</span>
-<span class="source-line-no">196</span><span id="line-196">   public boolean hasBean(Class&lt;?&gt; beanType, String name) {</span>
-<span class="source-line-no">197</span><span id="line-197">      // Check local store and parents first</span>
-<span class="source-line-no">198</span><span id="line-198">      if (super.hasBean(beanType, name))</span>
-<span class="source-line-no">199</span><span id="line-199">         return true;</span>
-<span class="source-line-no">200</span><span id="line-200"></span>
-<span class="source-line-no">201</span><span id="line-201">      // Check Spring context</span>
-<span class="source-line-no">202</span><span id="line-202">      if (nn(appContext) &amp;&amp; nn(name)) {</span>
-<span class="source-line-no">203</span><span id="line-203">         return safeOpt(() -&gt; appContext.containsBean(name) &amp;&amp; appContext.isTypeMatch(name, beanType))</span>
-<span class="source-line-no">204</span><span id="line-204">            .orElse(false);</span>
-<span class="source-line-no">205</span><span id="line-205">      }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">      return false;</span>
-<span class="source-line-no">208</span><span id="line-208">   }</span>
-<span class="source-line-no">209</span><span id="line-209"></span>
-<span class="source-line-no">210</span><span id="line-210">   // No getBeanSupplier(Class) override: BasicBeanStore.getBeanSupplier(Class) delegates via unqualified</span>
-<span class="source-line-no">211</span><span id="line-211">   // this.getBeanSupplier(beanType, null), which polymorphically dispatches to this class's own</span>
-<span class="source-line-no">212</span><span id="line-212">   // getBeanSupplier(Class,String) override below — its name==null branch already performs the Spring lookup.</span>
-<span class="source-line-no">213</span><span id="line-213"></span>
-<span class="source-line-no">214</span><span id="line-214">   @Override</span>
-<span class="source-line-no">215</span><span id="line-215">   public &lt;T&gt; Optional&lt;Supplier&lt;T&gt;&gt; getBeanSupplier(Class&lt;T&gt; beanType, String name) {</span>
-<span class="source-line-no">216</span><span id="line-216">      // Try local store and parents first</span>
-<span class="source-line-no">217</span><span id="line-217">      var supplier = super.getBeanSupplier(beanType, name);</span>
-<span class="source-line-no">218</span><span id="line-218">      if (supplier.isPresent())</span>
-<span class="source-line-no">219</span><span id="line-219">         return supplier;</span>
-<span class="source-line-no">220</span><span id="line-220"></span>
-<span class="source-line-no">221</span><span id="line-221">      // Unnamed lookup: also consult Spring by type so beans like Environment are reachable when this</span>
-<span class="source-line-no">222</span><span id="line-222">      // SpringBeanStore is installed in the BasicBeanStore.overridingParent slot (which always passes</span>
-<span class="source-line-no">223</span><span id="line-223">      // name=null through the resolution chain).</span>
-<span class="source-line-no">224</span><span id="line-224">      if (name == null &amp;&amp; nn(appContext)) {</span>
-<span class="source-line-no">225</span><span id="line-225">         var providerOpt = safeOpt(() -&gt; appContext.getBeanProvider(beanType));</span>
-<span class="source-line-no">226</span><span id="line-226">         if (providerOpt.isPresent()) {</span>
-<span class="source-line-no">227</span><span id="line-227">            var provider = providerOpt.get();</span>
-<span class="source-line-no">228</span><span id="line-228">            if (provider.getIfAvailable() != null)</span>
-<span class="source-line-no">229</span><span id="line-229">               return o(provider::getIfAvailable);</span>
-<span class="source-line-no">230</span><span id="line-230">         }</span>
-<span class="source-line-no">231</span><span id="line-231">         return oe();</span>
-<span class="source-line-no">232</span><span id="line-232">      }</span>
-<span class="source-line-no">233</span><span id="line-233"></span>
-<span class="source-line-no">234</span><span id="line-234">      // Return a supplier that delegates to Spring context</span>
-<span class="source-line-no">235</span><span id="line-235">      if (nn(appContext) &amp;&amp; safeOpt(() -&gt; appContext.containsBean(name) &amp;&amp; appContext.isTypeMatch(name, beanType)).orElse(false)) {</span>
-<span class="source-line-no">236</span><span id="line-236">         return o(() -&gt; safeOpt(() -&gt; appContext.getBean(name, beanType)).orElse(null));</span>
-<span class="source-line-no">237</span><span id="line-237">      }</span>
-<span class="source-line-no">238</span><span id="line-238"></span>
-<span class="source-line-no">239</span><span id="line-239">      return oe();</span>
-<span class="source-line-no">240</span><span id="line-240">   }</span>
-<span class="source-line-no">241</span><span id="line-241">}</span>
-<span class="source-line-no">242</span><span id="line-242"></span>
+<span class="source-line-no">128</span><span id="line-128">    */</span>
+<span class="source-line-no">129</span><span id="line-129">   public static boolean invalidateEnvironmentCache(ApplicationContext appContext) {</span>
+<span class="source-line-no">130</span><span id="line-130">      return SpringEnvironmentBridges.invalidate(appContext);</span>
+<span class="source-line-no">131</span><span id="line-131">   }</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">   @Override</span>
+<span class="source-line-no">134</span><span id="line-134">   public &lt;T&gt; Optional&lt;T&gt; getBean(Class&lt;T&gt; beanType) {</span>
+<span class="source-line-no">135</span><span id="line-135">      // Try local store first</span>
+<span class="source-line-no">136</span><span id="line-136">      var o = super.getBean(beanType);</span>
+<span class="source-line-no">137</span><span id="line-137">      if (o.isPresent())</span>
+<span class="source-line-no">138</span><span id="line-138">         return o;</span>
+<span class="source-line-no">139</span><span id="line-139"></span>
+<span class="source-line-no">140</span><span id="line-140">      // Fall back to Spring context</span>
+<span class="source-line-no">141</span><span id="line-141">      if (nn(appContext)) {</span>
+<span class="source-line-no">142</span><span id="line-142">         var bean = safeOpt(() -&gt; appContext.getBeanProvider(beanType).getIfAvailable()).orElse(null);</span>
+<span class="source-line-no">143</span><span id="line-143">         return bean != null ? o(bean) : oe();</span>
+<span class="source-line-no">144</span><span id="line-144">      }</span>
+<span class="source-line-no">145</span><span id="line-145"></span>
+<span class="source-line-no">146</span><span id="line-146">      return oe();</span>
+<span class="source-line-no">147</span><span id="line-147">   }</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">   @Override</span>
+<span class="source-line-no">150</span><span id="line-150">   public &lt;T&gt; Optional&lt;T&gt; getBean(Class&lt;T&gt; beanType, String name) {</span>
+<span class="source-line-no">151</span><span id="line-151">      // Try local store first</span>
+<span class="source-line-no">152</span><span id="line-152">      var o = super.getBean(beanType, name);</span>
+<span class="source-line-no">153</span><span id="line-153">      if (o.isPresent())</span>
+<span class="source-line-no">154</span><span id="line-154">         return o;</span>
+<span class="source-line-no">155</span><span id="line-155"></span>
+<span class="source-line-no">156</span><span id="line-156">      // Fall back to Spring context</span>
+<span class="source-line-no">157</span><span id="line-157">      if (nn(appContext) &amp;&amp; nn(name) &amp;&amp; safeOpt(() -&gt; appContext.containsBean(name)).orElse(false)) {</span>
+<span class="source-line-no">158</span><span id="line-158">         var bean = safeOpt(() -&gt; appContext.getBean(name, beanType)).orElse(null);</span>
+<span class="source-line-no">159</span><span id="line-159">         return bean != null ? o(bean) : oe();</span>
+<span class="source-line-no">160</span><span id="line-160">      }</span>
+<span class="source-line-no">161</span><span id="line-161"></span>
+<span class="source-line-no">162</span><span id="line-162">      return oe();</span>
+<span class="source-line-no">163</span><span id="line-163">   }</span>
+<span class="source-line-no">164</span><span id="line-164"></span>
+<span class="source-line-no">165</span><span id="line-165">   @Override</span>
+<span class="source-line-no">166</span><span id="line-166">   public &lt;T&gt; Map&lt;String,T&gt; getBeansOfType(Class&lt;T&gt; beanType) {</span>
+<span class="source-line-no">167</span><span id="line-167">      // Get beans from parent stores and local store</span>
+<span class="source-line-no">168</span><span id="line-168">      Map&lt;String,T&gt; result = super.getBeansOfType(beanType);</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">      // Add beans from Spring context (if they don't already exist in the result)</span>
+<span class="source-line-no">171</span><span id="line-171">      if (nn(appContext)) {</span>
+<span class="source-line-no">172</span><span id="line-172">         safeOpt(() -&gt; appContext.getBeansOfType(beanType)).ifPresent(springBeans -&gt; springBeans.forEach(result::putIfAbsent));</span>
+<span class="source-line-no">173</span><span id="line-173">      }</span>
+<span class="source-line-no">174</span><span id="line-174"></span>
+<span class="source-line-no">175</span><span id="line-175">      return result;</span>
+<span class="source-line-no">176</span><span id="line-176">   }</span>
+<span class="source-line-no">177</span><span id="line-177"></span>
+<span class="source-line-no">178</span><span id="line-178">   @Override</span>
+<span class="source-line-no">179</span><span id="line-179">   public boolean hasBean(Class&lt;?&gt; beanType) {</span>
+<span class="source-line-no">180</span><span id="line-180">      // Check local store and parents first</span>
+<span class="source-line-no">181</span><span id="line-181">      if (super.hasBean(beanType))</span>
+<span class="source-line-no">182</span><span id="line-182">         return true;</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">      // Check Spring context</span>
+<span class="source-line-no">185</span><span id="line-185">      if (nn(appContext)) {</span>
+<span class="source-line-no">186</span><span id="line-186">         return safeOpt(() -&gt; appContext.getBeanNamesForType(beanType))</span>
+<span class="source-line-no">187</span><span id="line-187">            .map(beanNames -&gt; beanNames.length &gt; 0)</span>
+<span class="source-line-no">188</span><span id="line-188">            .orElse(false);</span>
+<span class="source-line-no">189</span><span id="line-189">      }</span>
+<span class="source-line-no">190</span><span id="line-190"></span>
+<span class="source-line-no">191</span><span id="line-191">      return false;</span>
+<span class="source-line-no">192</span><span id="line-192">   }</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">   @Override</span>
+<span class="source-line-no">195</span><span id="line-195">   public boolean hasBean(Class&lt;?&gt; beanType, String name) {</span>
+<span class="source-line-no">196</span><span id="line-196">      // Check local store and parents first</span>
+<span class="source-line-no">197</span><span id="line-197">      if (super.hasBean(beanType, name))</span>
+<span class="source-line-no">198</span><span id="line-198">         return true;</span>
+<span class="source-line-no">199</span><span id="line-199"></span>
+<span class="source-line-no">200</span><span id="line-200">      // Check Spring context</span>
+<span class="source-line-no">201</span><span id="line-201">      if (nn(appContext) &amp;&amp; nn(name)) {</span>
+<span class="source-line-no">202</span><span id="line-202">         return safeOpt(() -&gt; appContext.containsBean(name) &amp;&amp; appContext.isTypeMatch(name, beanType))</span>
+<span class="source-line-no">203</span><span id="line-203">            .orElse(false);</span>
+<span class="source-line-no">204</span><span id="line-204">      }</span>
+<span class="source-line-no">205</span><span id="line-205"></span>
+<span class="source-line-no">206</span><span id="line-206">      return false;</span>
+<span class="source-line-no">207</span><span id="line-207">   }</span>
+<span class="source-line-no">208</span><span id="line-208"></span>
+<span class="source-line-no">209</span><span id="line-209">   // No getBeanSupplier(Class) override: BasicBeanStore.getBeanSupplier(Class) delegates via unqualified</span>
+<span class="source-line-no">210</span><span id="line-210">   // this.getBeanSupplier(beanType, null), which polymorphically dispatches to this class's own</span>
+<span class="source-line-no">211</span><span id="line-211">   // getBeanSupplier(Class,String) override below — its name==null branch already performs the Spring lookup.</span>
+<span class="source-line-no">212</span><span id="line-212"></span>
+<span class="source-line-no">213</span><span id="line-213">   @Override</span>
+<span class="source-line-no">214</span><span id="line-214">   public &lt;T&gt; Optional&lt;Supplier&lt;T&gt;&gt; getBeanSupplier(Class&lt;T&gt; beanType, String name) {</span>
+<span class="source-line-no">215</span><span id="line-215">      // Try local store and parents first</span>
+<span class="source-line-no">216</span><span id="line-216">      var supplier = super.getBeanSupplier(beanType, name);</span>
+<span class="source-line-no">217</span><span id="line-217">      if (supplier.isPresent())</span>
+<span class="source-line-no">218</span><span id="line-218">         return supplier;</span>
+<span class="source-line-no">219</span><span id="line-219"></span>
+<span class="source-line-no">220</span><span id="line-220">      // Unnamed lookup: also consult Spring by type so beans like Environment are reachable when this</span>
+<span class="source-line-no">221</span><span id="line-221">      // SpringBeanStore is installed in the BasicBeanStore.overridingParent slot (which always passes</span>
+<span class="source-line-no">222</span><span id="line-222">      // name=null through the resolution chain).</span>
+<span class="source-line-no">223</span><span id="line-223">      if (name == null &amp;&amp; nn(appContext)) {</span>
+<span class="source-line-no">224</span><span id="line-224">         var providerOpt = safeOpt(() -&gt; appContext.getBeanProvider(beanType));</span>
+<span class="source-line-no">225</span><span id="line-225">         if (providerOpt.isPresent()) {</span>
+<span class="source-line-no">226</span><span id="line-226">            var provider = providerOpt.get();</span>
+<span class="source-line-no">227</span><span id="line-227">            if (provider.getIfAvailable() != null)</span>
+<span class="source-line-no">228</span><span id="line-228">               return o(provider::getIfAvailable);</span>
+<span class="source-line-no">229</span><span id="line-229">         }</span>
+<span class="source-line-no">230</span><span id="line-230">         return oe();</span>
+<span class="source-line-no">231</span><span id="line-231">      }</span>
+<span class="source-line-no">232</span><span id="line-232"></span>
+<span class="source-line-no">233</span><span id="line-233">      // Return a supplier that delegates to Spring context</span>
+<span class="source-line-no">234</span><span id="line-234">      if (nn(appContext) &amp;&amp; safeOpt(() -&gt; appContext.containsBean(name) &amp;&amp; appContext.isTypeMatch(name, beanType)).orElse(false)) {</span>
+<span class="source-line-no">235</span><span id="line-235">         return o(() -&gt; safeOpt(() -&gt; appContext.getBean(name, beanType)).orElse(null));</span>
+<span class="source-line-no">236</span><span id="line-236">      }</span>
+<span class="source-line-no">237</span><span id="line-237"></span>
+<span class="source-line-no">238</span><span id="line-238">      return oe();</span>
+<span class="source-line-no">239</span><span id="line-239">   }</span>
+<span class="source-line-no">240</span><span id="line-240">}</span>
+<span class="source-line-no">241</span><span id="line-241"></span>
 
 
 

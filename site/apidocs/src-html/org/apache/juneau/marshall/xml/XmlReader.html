@@ -164,216 +164,218 @@
 <span class="source-line-no">151</span><span id="line-151">    */</span>
 <span class="source-line-no">152</span><span id="line-152">   static boolean isShareable() {</span>
 <span class="source-line-no">153</span><span id="line-153">      var b = shareable.get();</span>
-<span class="source-line-no">154</span><span id="line-154">      if (b == null)</span>
-<span class="source-line-no">155</span><span id="line-155">         shareable.set(b = isShareable(XMLInputFactory.newInstance()));</span>
-<span class="source-line-no">156</span><span id="line-156">      return b;</span>
-<span class="source-line-no">157</span><span id="line-157">   }</span>
-<span class="source-line-no">158</span><span id="line-158"></span>
-<span class="source-line-no">159</span><span id="line-159">   /**</span>
-<span class="source-line-no">160</span><span id="line-160">    * Returns &lt;jk&gt;true&lt;/jk&gt; if the specified factory is a known thread-safe implementation.</span>
-<span class="source-line-no">161</span><span id="line-161">    *</span>
-<span class="source-line-no">162</span><span id="line-162">    * &lt;p&gt;</span>
-<span class="source-line-no">163</span><span id="line-163">    * Only the JDK's built-in implementation and Woodstox are known to be safe; any other StAX implementation is</span>
-<span class="source-line-no">164</span><span id="line-164">    * assumed not to be and gets a fresh factory per parse.</span>
-<span class="source-line-no">165</span><span id="line-165">    *</span>
-<span class="source-line-no">166</span><span id="line-166">    * @param factory The factory to check.</span>
-<span class="source-line-no">167</span><span id="line-167">    * @return &lt;jk&gt;true&lt;/jk&gt; if the factory can be shared between threads.</span>
-<span class="source-line-no">168</span><span id="line-168">    */</span>
-<span class="source-line-no">169</span><span id="line-169">   static boolean isShareable(XMLInputFactory factory) {</span>
-<span class="source-line-no">170</span><span id="line-170">      var n = factory.getClass().getName();</span>
-<span class="source-line-no">171</span><span id="line-171">      return n.startsWith("com.sun.xml.internal.stream.") || n.startsWith("com.ctc.wstx.");</span>
-<span class="source-line-no">172</span><span id="line-172">   }</span>
-<span class="source-line-no">173</span><span id="line-173"></span>
-<span class="source-line-no">174</span><span id="line-174">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">175</span><span id="line-175">   public void close() throws XMLStreamException {</span>
-<span class="source-line-no">176</span><span id="line-176">      sr.close();</span>
-<span class="source-line-no">177</span><span id="line-177">   }</span>
-<span class="source-line-no">178</span><span id="line-178"></span>
-<span class="source-line-no">179</span><span id="line-179">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">180</span><span id="line-180">   public int getAttributeCount() { return sr.getAttributeCount(); }</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">183</span><span id="line-183">   public String getAttributeLocalName(int index) {</span>
-<span class="source-line-no">184</span><span id="line-184">      return sr.getAttributeLocalName(index);</span>
-<span class="source-line-no">185</span><span id="line-185">   }</span>
-<span class="source-line-no">186</span><span id="line-186"></span>
-<span class="source-line-no">187</span><span id="line-187">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">188</span><span id="line-188">   public QName getAttributeName(int index) {</span>
-<span class="source-line-no">189</span><span id="line-189">      return sr.getAttributeName(index);</span>
-<span class="source-line-no">190</span><span id="line-190">   }</span>
-<span class="source-line-no">191</span><span id="line-191"></span>
-<span class="source-line-no">192</span><span id="line-192">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">193</span><span id="line-193">   public String getAttributeNamespace(int index) {</span>
-<span class="source-line-no">194</span><span id="line-194">      return sr.getAttributeNamespace(index);</span>
-<span class="source-line-no">195</span><span id="line-195">   }</span>
-<span class="source-line-no">196</span><span id="line-196"></span>
-<span class="source-line-no">197</span><span id="line-197">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">198</span><span id="line-198">   public String getAttributePrefix(int index) {</span>
-<span class="source-line-no">199</span><span id="line-199">      return sr.getAttributePrefix(index);</span>
-<span class="source-line-no">200</span><span id="line-200">   }</span>
-<span class="source-line-no">201</span><span id="line-201"></span>
-<span class="source-line-no">202</span><span id="line-202">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">203</span><span id="line-203">   public String getAttributeType(int index) {</span>
-<span class="source-line-no">204</span><span id="line-204">      return sr.getAttributeType(index);</span>
-<span class="source-line-no">205</span><span id="line-205">   }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">208</span><span id="line-208">   public String getAttributeValue(int index) {</span>
-<span class="source-line-no">209</span><span id="line-209">      return sr.getAttributeValue(index);</span>
-<span class="source-line-no">210</span><span id="line-210">   }</span>
-<span class="source-line-no">211</span><span id="line-211"></span>
-<span class="source-line-no">212</span><span id="line-212">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">213</span><span id="line-213">   public String getAttributeValue(String namespaceURI, String localName) {</span>
-<span class="source-line-no">214</span><span id="line-214">      return sr.getAttributeValue(namespaceURI, localName);</span>
-<span class="source-line-no">215</span><span id="line-215">   }</span>
-<span class="source-line-no">216</span><span id="line-216"></span>
-<span class="source-line-no">217</span><span id="line-217">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">218</span><span id="line-218">   public String getCharacterEncodingScheme() { return sr.getCharacterEncodingScheme(); }</span>
-<span class="source-line-no">219</span><span id="line-219"></span>
-<span class="source-line-no">220</span><span id="line-220">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">221</span><span id="line-221">   public String getElementText() throws XMLStreamException { return sr.getElementText(); }</span>
-<span class="source-line-no">222</span><span id="line-222"></span>
-<span class="source-line-no">223</span><span id="line-223">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">224</span><span id="line-224">   public String getEncoding() { return sr.getEncoding(); }</span>
-<span class="source-line-no">225</span><span id="line-225"></span>
-<span class="source-line-no">226</span><span id="line-226">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">227</span><span id="line-227">   public int getEventType() { return sr.getEventType(); }</span>
-<span class="source-line-no">228</span><span id="line-228"></span>
-<span class="source-line-no">229</span><span id="line-229">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">230</span><span id="line-230">   public String getLocalName() { return sr.getLocalName(); }</span>
-<span class="source-line-no">231</span><span id="line-231"></span>
-<span class="source-line-no">232</span><span id="line-232">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">233</span><span id="line-233">   public Location getLocation() { return sr.getLocation(); }</span>
-<span class="source-line-no">234</span><span id="line-234"></span>
-<span class="source-line-no">235</span><span id="line-235">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">236</span><span id="line-236">   public QName getName() { return sr.getName(); }</span>
-<span class="source-line-no">237</span><span id="line-237"></span>
-<span class="source-line-no">238</span><span id="line-238">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">239</span><span id="line-239">   public NamespaceContext getNamespaceContext() { return sr.getNamespaceContext(); }</span>
-<span class="source-line-no">240</span><span id="line-240"></span>
-<span class="source-line-no">241</span><span id="line-241">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">242</span><span id="line-242">   public int getNamespaceCount() { return sr.getNamespaceCount(); }</span>
-<span class="source-line-no">243</span><span id="line-243"></span>
-<span class="source-line-no">244</span><span id="line-244">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">245</span><span id="line-245">   public String getNamespacePrefix(int index) {</span>
-<span class="source-line-no">246</span><span id="line-246">      return sr.getNamespacePrefix(index);</span>
-<span class="source-line-no">247</span><span id="line-247">   }</span>
-<span class="source-line-no">248</span><span id="line-248"></span>
-<span class="source-line-no">249</span><span id="line-249">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">250</span><span id="line-250">   public String getNamespaceURI() { return sr.getNamespaceURI(); }</span>
-<span class="source-line-no">251</span><span id="line-251"></span>
-<span class="source-line-no">252</span><span id="line-252">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">253</span><span id="line-253">   public String getNamespaceURI(int index) {</span>
-<span class="source-line-no">254</span><span id="line-254">      return sr.getNamespaceURI(index);</span>
-<span class="source-line-no">255</span><span id="line-255">   }</span>
-<span class="source-line-no">256</span><span id="line-256"></span>
-<span class="source-line-no">257</span><span id="line-257">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">258</span><span id="line-258">   public String getNamespaceURI(String prefix) {</span>
-<span class="source-line-no">259</span><span id="line-259">      return sr.getNamespaceURI(prefix);</span>
-<span class="source-line-no">260</span><span id="line-260">   }</span>
-<span class="source-line-no">261</span><span id="line-261"></span>
-<span class="source-line-no">262</span><span id="line-262">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">263</span><span id="line-263">   public String getPIData() { return sr.getPIData(); }</span>
-<span class="source-line-no">264</span><span id="line-264"></span>
-<span class="source-line-no">265</span><span id="line-265">   /**</span>
-<span class="source-line-no">266</span><span id="line-266">    * Returns the pipe passed into the constructor.</span>
-<span class="source-line-no">267</span><span id="line-267">    *</span>
-<span class="source-line-no">268</span><span id="line-268">    * @return The pipe passed into the constructor.</span>
-<span class="source-line-no">269</span><span id="line-269">    */</span>
-<span class="source-line-no">270</span><span id="line-270">   public ParserPipe getPipe() { return pipe; }</span>
-<span class="source-line-no">271</span><span id="line-271"></span>
-<span class="source-line-no">272</span><span id="line-272">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">273</span><span id="line-273">   public String getPITarget() { return sr.getPITarget(); }</span>
-<span class="source-line-no">274</span><span id="line-274"></span>
-<span class="source-line-no">275</span><span id="line-275">   @Override /* Overridden from Positionable */</span>
-<span class="source-line-no">276</span><span id="line-276">   public Position getPosition() {</span>
-<span class="source-line-no">277</span><span id="line-277">      var l = getLocation();</span>
-<span class="source-line-no">278</span><span id="line-278">      return new Position(l.getLineNumber(), l.getColumnNumber());</span>
-<span class="source-line-no">279</span><span id="line-279">   }</span>
-<span class="source-line-no">280</span><span id="line-280"></span>
-<span class="source-line-no">281</span><span id="line-281">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">282</span><span id="line-282">   public String getPrefix() { return sr.getPrefix(); }</span>
-<span class="source-line-no">283</span><span id="line-283"></span>
-<span class="source-line-no">284</span><span id="line-284">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">285</span><span id="line-285">   public Object getProperty(String name) throws IllegalArgumentException {</span>
-<span class="source-line-no">286</span><span id="line-286">      return sr.getProperty(name);</span>
-<span class="source-line-no">287</span><span id="line-287">   }</span>
-<span class="source-line-no">288</span><span id="line-288"></span>
-<span class="source-line-no">289</span><span id="line-289">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">290</span><span id="line-290">   public String getText() { return sr.getText(); }</span>
-<span class="source-line-no">291</span><span id="line-291"></span>
-<span class="source-line-no">292</span><span id="line-292">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">293</span><span id="line-293">   public char[] getTextCharacters() { return sr.getTextCharacters(); }</span>
-<span class="source-line-no">294</span><span id="line-294"></span>
-<span class="source-line-no">295</span><span id="line-295">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">296</span><span id="line-296">   public int getTextCharacters(int sourceStart, char[] target, int targetStart, int length) throws XMLStreamException {</span>
-<span class="source-line-no">297</span><span id="line-297">      return sr.getTextCharacters(sourceStart, target, targetStart, length);</span>
-<span class="source-line-no">298</span><span id="line-298">   }</span>
-<span class="source-line-no">299</span><span id="line-299"></span>
-<span class="source-line-no">300</span><span id="line-300">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">301</span><span id="line-301">   public int getTextLength() { return sr.getTextLength(); }</span>
-<span class="source-line-no">302</span><span id="line-302"></span>
-<span class="source-line-no">303</span><span id="line-303">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">304</span><span id="line-304">   public int getTextStart() { return sr.getTextStart(); }</span>
-<span class="source-line-no">305</span><span id="line-305"></span>
-<span class="source-line-no">306</span><span id="line-306">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">307</span><span id="line-307">   public String getVersion() { return sr.getVersion(); }</span>
-<span class="source-line-no">308</span><span id="line-308"></span>
-<span class="source-line-no">309</span><span id="line-309">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">310</span><span id="line-310">   public boolean hasName() {</span>
-<span class="source-line-no">311</span><span id="line-311">      return sr.hasName();</span>
-<span class="source-line-no">312</span><span id="line-312">   }</span>
-<span class="source-line-no">313</span><span id="line-313"></span>
-<span class="source-line-no">314</span><span id="line-314">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">315</span><span id="line-315">   public boolean hasNext() throws XMLStreamException {</span>
-<span class="source-line-no">316</span><span id="line-316">      return sr.hasNext();</span>
-<span class="source-line-no">317</span><span id="line-317">   }</span>
-<span class="source-line-no">318</span><span id="line-318"></span>
-<span class="source-line-no">319</span><span id="line-319">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">320</span><span id="line-320">   public boolean hasText() {</span>
-<span class="source-line-no">321</span><span id="line-321">      return sr.hasText();</span>
-<span class="source-line-no">322</span><span id="line-322">   }</span>
-<span class="source-line-no">323</span><span id="line-323"></span>
-<span class="source-line-no">324</span><span id="line-324">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">325</span><span id="line-325">   public boolean isAttributeSpecified(int index) {</span>
-<span class="source-line-no">326</span><span id="line-326">      return sr.isAttributeSpecified(index);</span>
-<span class="source-line-no">327</span><span id="line-327">   }</span>
-<span class="source-line-no">328</span><span id="line-328"></span>
-<span class="source-line-no">329</span><span id="line-329">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">330</span><span id="line-330">   public boolean isCharacters() { return sr.isCharacters(); }</span>
-<span class="source-line-no">331</span><span id="line-331"></span>
-<span class="source-line-no">332</span><span id="line-332">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">333</span><span id="line-333">   public boolean isEndElement() { return sr.isEndElement(); }</span>
-<span class="source-line-no">334</span><span id="line-334"></span>
-<span class="source-line-no">335</span><span id="line-335">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">336</span><span id="line-336">   public boolean isStandalone() { return sr.isStandalone(); }</span>
-<span class="source-line-no">337</span><span id="line-337"></span>
-<span class="source-line-no">338</span><span id="line-338">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">339</span><span id="line-339">   public boolean isStartElement() { return sr.isStartElement(); }</span>
-<span class="source-line-no">340</span><span id="line-340"></span>
-<span class="source-line-no">341</span><span id="line-341">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">342</span><span id="line-342">   public boolean isWhiteSpace() { return sr.isWhiteSpace(); }</span>
-<span class="source-line-no">343</span><span id="line-343"></span>
-<span class="source-line-no">344</span><span id="line-344">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">345</span><span id="line-345">   public int next() throws XMLStreamException {</span>
-<span class="source-line-no">346</span><span id="line-346">      return sr.next();</span>
-<span class="source-line-no">347</span><span id="line-347">   }</span>
-<span class="source-line-no">348</span><span id="line-348"></span>
-<span class="source-line-no">349</span><span id="line-349">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">350</span><span id="line-350">   public int nextTag() throws XMLStreamException {</span>
-<span class="source-line-no">351</span><span id="line-351">      return sr.nextTag();</span>
-<span class="source-line-no">352</span><span id="line-352">   }</span>
-<span class="source-line-no">353</span><span id="line-353"></span>
-<span class="source-line-no">354</span><span id="line-354">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">355</span><span id="line-355">   public void require(int type, String namespaceURI, String localName) throws XMLStreamException {</span>
-<span class="source-line-no">356</span><span id="line-356">      sr.require(type, namespaceURI, localName);</span>
-<span class="source-line-no">357</span><span id="line-357">   }</span>
-<span class="source-line-no">358</span><span id="line-358"></span>
-<span class="source-line-no">359</span><span id="line-359">   @Override /* Overridden from XMLStreamReader */</span>
-<span class="source-line-no">360</span><span id="line-360">   public boolean standaloneSet() {</span>
-<span class="source-line-no">361</span><span id="line-361">      return sr.standaloneSet();</span>
-<span class="source-line-no">362</span><span id="line-362">   }</span>
-<span class="source-line-no">363</span><span id="line-363">}</span>
+<span class="source-line-no">154</span><span id="line-154">      if (b == null) {</span>
+<span class="source-line-no">155</span><span id="line-155">         b = isShareable(XMLInputFactory.newInstance());</span>
+<span class="source-line-no">156</span><span id="line-156">         shareable.set(b);</span>
+<span class="source-line-no">157</span><span id="line-157">      }</span>
+<span class="source-line-no">158</span><span id="line-158">      return b;</span>
+<span class="source-line-no">159</span><span id="line-159">   }</span>
+<span class="source-line-no">160</span><span id="line-160"></span>
+<span class="source-line-no">161</span><span id="line-161">   /**</span>
+<span class="source-line-no">162</span><span id="line-162">    * Returns &lt;jk&gt;true&lt;/jk&gt; if the specified factory is a known thread-safe implementation.</span>
+<span class="source-line-no">163</span><span id="line-163">    *</span>
+<span class="source-line-no">164</span><span id="line-164">    * &lt;p&gt;</span>
+<span class="source-line-no">165</span><span id="line-165">    * Only the JDK's built-in implementation and Woodstox are known to be safe; any other StAX implementation is</span>
+<span class="source-line-no">166</span><span id="line-166">    * assumed not to be and gets a fresh factory per parse.</span>
+<span class="source-line-no">167</span><span id="line-167">    *</span>
+<span class="source-line-no">168</span><span id="line-168">    * @param factory The factory to check.</span>
+<span class="source-line-no">169</span><span id="line-169">    * @return &lt;jk&gt;true&lt;/jk&gt; if the factory can be shared between threads.</span>
+<span class="source-line-no">170</span><span id="line-170">    */</span>
+<span class="source-line-no">171</span><span id="line-171">   static boolean isShareable(XMLInputFactory factory) {</span>
+<span class="source-line-no">172</span><span id="line-172">      var n = factory.getClass().getName();</span>
+<span class="source-line-no">173</span><span id="line-173">      return n.startsWith("com.sun.xml.internal.stream.") || n.startsWith("com.ctc.wstx.");</span>
+<span class="source-line-no">174</span><span id="line-174">   }</span>
+<span class="source-line-no">175</span><span id="line-175"></span>
+<span class="source-line-no">176</span><span id="line-176">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">177</span><span id="line-177">   public void close() throws XMLStreamException {</span>
+<span class="source-line-no">178</span><span id="line-178">      sr.close();</span>
+<span class="source-line-no">179</span><span id="line-179">   }</span>
+<span class="source-line-no">180</span><span id="line-180"></span>
+<span class="source-line-no">181</span><span id="line-181">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">182</span><span id="line-182">   public int getAttributeCount() { return sr.getAttributeCount(); }</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">185</span><span id="line-185">   public String getAttributeLocalName(int index) {</span>
+<span class="source-line-no">186</span><span id="line-186">      return sr.getAttributeLocalName(index);</span>
+<span class="source-line-no">187</span><span id="line-187">   }</span>
+<span class="source-line-no">188</span><span id="line-188"></span>
+<span class="source-line-no">189</span><span id="line-189">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">190</span><span id="line-190">   public QName getAttributeName(int index) {</span>
+<span class="source-line-no">191</span><span id="line-191">      return sr.getAttributeName(index);</span>
+<span class="source-line-no">192</span><span id="line-192">   }</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">195</span><span id="line-195">   public String getAttributeNamespace(int index) {</span>
+<span class="source-line-no">196</span><span id="line-196">      return sr.getAttributeNamespace(index);</span>
+<span class="source-line-no">197</span><span id="line-197">   }</span>
+<span class="source-line-no">198</span><span id="line-198"></span>
+<span class="source-line-no">199</span><span id="line-199">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">200</span><span id="line-200">   public String getAttributePrefix(int index) {</span>
+<span class="source-line-no">201</span><span id="line-201">      return sr.getAttributePrefix(index);</span>
+<span class="source-line-no">202</span><span id="line-202">   }</span>
+<span class="source-line-no">203</span><span id="line-203"></span>
+<span class="source-line-no">204</span><span id="line-204">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">205</span><span id="line-205">   public String getAttributeType(int index) {</span>
+<span class="source-line-no">206</span><span id="line-206">      return sr.getAttributeType(index);</span>
+<span class="source-line-no">207</span><span id="line-207">   }</span>
+<span class="source-line-no">208</span><span id="line-208"></span>
+<span class="source-line-no">209</span><span id="line-209">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">210</span><span id="line-210">   public String getAttributeValue(int index) {</span>
+<span class="source-line-no">211</span><span id="line-211">      return sr.getAttributeValue(index);</span>
+<span class="source-line-no">212</span><span id="line-212">   }</span>
+<span class="source-line-no">213</span><span id="line-213"></span>
+<span class="source-line-no">214</span><span id="line-214">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">215</span><span id="line-215">   public String getAttributeValue(String namespaceURI, String localName) {</span>
+<span class="source-line-no">216</span><span id="line-216">      return sr.getAttributeValue(namespaceURI, localName);</span>
+<span class="source-line-no">217</span><span id="line-217">   }</span>
+<span class="source-line-no">218</span><span id="line-218"></span>
+<span class="source-line-no">219</span><span id="line-219">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">220</span><span id="line-220">   public String getCharacterEncodingScheme() { return sr.getCharacterEncodingScheme(); }</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">223</span><span id="line-223">   public String getElementText() throws XMLStreamException { return sr.getElementText(); }</span>
+<span class="source-line-no">224</span><span id="line-224"></span>
+<span class="source-line-no">225</span><span id="line-225">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">226</span><span id="line-226">   public String getEncoding() { return sr.getEncoding(); }</span>
+<span class="source-line-no">227</span><span id="line-227"></span>
+<span class="source-line-no">228</span><span id="line-228">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">229</span><span id="line-229">   public int getEventType() { return sr.getEventType(); }</span>
+<span class="source-line-no">230</span><span id="line-230"></span>
+<span class="source-line-no">231</span><span id="line-231">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">232</span><span id="line-232">   public String getLocalName() { return sr.getLocalName(); }</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">235</span><span id="line-235">   public Location getLocation() { return sr.getLocation(); }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">238</span><span id="line-238">   public QName getName() { return sr.getName(); }</span>
+<span class="source-line-no">239</span><span id="line-239"></span>
+<span class="source-line-no">240</span><span id="line-240">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">241</span><span id="line-241">   public NamespaceContext getNamespaceContext() { return sr.getNamespaceContext(); }</span>
+<span class="source-line-no">242</span><span id="line-242"></span>
+<span class="source-line-no">243</span><span id="line-243">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">244</span><span id="line-244">   public int getNamespaceCount() { return sr.getNamespaceCount(); }</span>
+<span class="source-line-no">245</span><span id="line-245"></span>
+<span class="source-line-no">246</span><span id="line-246">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">247</span><span id="line-247">   public String getNamespacePrefix(int index) {</span>
+<span class="source-line-no">248</span><span id="line-248">      return sr.getNamespacePrefix(index);</span>
+<span class="source-line-no">249</span><span id="line-249">   }</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">252</span><span id="line-252">   public String getNamespaceURI() { return sr.getNamespaceURI(); }</span>
+<span class="source-line-no">253</span><span id="line-253"></span>
+<span class="source-line-no">254</span><span id="line-254">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">255</span><span id="line-255">   public String getNamespaceURI(int index) {</span>
+<span class="source-line-no">256</span><span id="line-256">      return sr.getNamespaceURI(index);</span>
+<span class="source-line-no">257</span><span id="line-257">   }</span>
+<span class="source-line-no">258</span><span id="line-258"></span>
+<span class="source-line-no">259</span><span id="line-259">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">260</span><span id="line-260">   public String getNamespaceURI(String prefix) {</span>
+<span class="source-line-no">261</span><span id="line-261">      return sr.getNamespaceURI(prefix);</span>
+<span class="source-line-no">262</span><span id="line-262">   }</span>
+<span class="source-line-no">263</span><span id="line-263"></span>
+<span class="source-line-no">264</span><span id="line-264">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">265</span><span id="line-265">   public String getPIData() { return sr.getPIData(); }</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">   /**</span>
+<span class="source-line-no">268</span><span id="line-268">    * Returns the pipe passed into the constructor.</span>
+<span class="source-line-no">269</span><span id="line-269">    *</span>
+<span class="source-line-no">270</span><span id="line-270">    * @return The pipe passed into the constructor.</span>
+<span class="source-line-no">271</span><span id="line-271">    */</span>
+<span class="source-line-no">272</span><span id="line-272">   public ParserPipe getPipe() { return pipe; }</span>
+<span class="source-line-no">273</span><span id="line-273"></span>
+<span class="source-line-no">274</span><span id="line-274">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">275</span><span id="line-275">   public String getPITarget() { return sr.getPITarget(); }</span>
+<span class="source-line-no">276</span><span id="line-276"></span>
+<span class="source-line-no">277</span><span id="line-277">   @Override /* Overridden from Positionable */</span>
+<span class="source-line-no">278</span><span id="line-278">   public Position getPosition() {</span>
+<span class="source-line-no">279</span><span id="line-279">      var l = getLocation();</span>
+<span class="source-line-no">280</span><span id="line-280">      return new Position(l.getLineNumber(), l.getColumnNumber());</span>
+<span class="source-line-no">281</span><span id="line-281">   }</span>
+<span class="source-line-no">282</span><span id="line-282"></span>
+<span class="source-line-no">283</span><span id="line-283">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">284</span><span id="line-284">   public String getPrefix() { return sr.getPrefix(); }</span>
+<span class="source-line-no">285</span><span id="line-285"></span>
+<span class="source-line-no">286</span><span id="line-286">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">287</span><span id="line-287">   public Object getProperty(String name) throws IllegalArgumentException {</span>
+<span class="source-line-no">288</span><span id="line-288">      return sr.getProperty(name);</span>
+<span class="source-line-no">289</span><span id="line-289">   }</span>
+<span class="source-line-no">290</span><span id="line-290"></span>
+<span class="source-line-no">291</span><span id="line-291">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">292</span><span id="line-292">   public String getText() { return sr.getText(); }</span>
+<span class="source-line-no">293</span><span id="line-293"></span>
+<span class="source-line-no">294</span><span id="line-294">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">295</span><span id="line-295">   public char[] getTextCharacters() { return sr.getTextCharacters(); }</span>
+<span class="source-line-no">296</span><span id="line-296"></span>
+<span class="source-line-no">297</span><span id="line-297">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">298</span><span id="line-298">   public int getTextCharacters(int sourceStart, char[] target, int targetStart, int length) throws XMLStreamException {</span>
+<span class="source-line-no">299</span><span id="line-299">      return sr.getTextCharacters(sourceStart, target, targetStart, length);</span>
+<span class="source-line-no">300</span><span id="line-300">   }</span>
+<span class="source-line-no">301</span><span id="line-301"></span>
+<span class="source-line-no">302</span><span id="line-302">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">303</span><span id="line-303">   public int getTextLength() { return sr.getTextLength(); }</span>
+<span class="source-line-no">304</span><span id="line-304"></span>
+<span class="source-line-no">305</span><span id="line-305">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">306</span><span id="line-306">   public int getTextStart() { return sr.getTextStart(); }</span>
+<span class="source-line-no">307</span><span id="line-307"></span>
+<span class="source-line-no">308</span><span id="line-308">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">309</span><span id="line-309">   public String getVersion() { return sr.getVersion(); }</span>
+<span class="source-line-no">310</span><span id="line-310"></span>
+<span class="source-line-no">311</span><span id="line-311">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">312</span><span id="line-312">   public boolean hasName() {</span>
+<span class="source-line-no">313</span><span id="line-313">      return sr.hasName();</span>
+<span class="source-line-no">314</span><span id="line-314">   }</span>
+<span class="source-line-no">315</span><span id="line-315"></span>
+<span class="source-line-no">316</span><span id="line-316">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">317</span><span id="line-317">   public boolean hasNext() throws XMLStreamException {</span>
+<span class="source-line-no">318</span><span id="line-318">      return sr.hasNext();</span>
+<span class="source-line-no">319</span><span id="line-319">   }</span>
+<span class="source-line-no">320</span><span id="line-320"></span>
+<span class="source-line-no">321</span><span id="line-321">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">322</span><span id="line-322">   public boolean hasText() {</span>
+<span class="source-line-no">323</span><span id="line-323">      return sr.hasText();</span>
+<span class="source-line-no">324</span><span id="line-324">   }</span>
+<span class="source-line-no">325</span><span id="line-325"></span>
+<span class="source-line-no">326</span><span id="line-326">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">327</span><span id="line-327">   public boolean isAttributeSpecified(int index) {</span>
+<span class="source-line-no">328</span><span id="line-328">      return sr.isAttributeSpecified(index);</span>
+<span class="source-line-no">329</span><span id="line-329">   }</span>
+<span class="source-line-no">330</span><span id="line-330"></span>
+<span class="source-line-no">331</span><span id="line-331">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">332</span><span id="line-332">   public boolean isCharacters() { return sr.isCharacters(); }</span>
+<span class="source-line-no">333</span><span id="line-333"></span>
+<span class="source-line-no">334</span><span id="line-334">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">335</span><span id="line-335">   public boolean isEndElement() { return sr.isEndElement(); }</span>
+<span class="source-line-no">336</span><span id="line-336"></span>
+<span class="source-line-no">337</span><span id="line-337">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">338</span><span id="line-338">   public boolean isStandalone() { return sr.isStandalone(); }</span>
+<span class="source-line-no">339</span><span id="line-339"></span>
+<span class="source-line-no">340</span><span id="line-340">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">341</span><span id="line-341">   public boolean isStartElement() { return sr.isStartElement(); }</span>
+<span class="source-line-no">342</span><span id="line-342"></span>
+<span class="source-line-no">343</span><span id="line-343">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">344</span><span id="line-344">   public boolean isWhiteSpace() { return sr.isWhiteSpace(); }</span>
+<span class="source-line-no">345</span><span id="line-345"></span>
+<span class="source-line-no">346</span><span id="line-346">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">347</span><span id="line-347">   public int next() throws XMLStreamException {</span>
+<span class="source-line-no">348</span><span id="line-348">      return sr.next();</span>
+<span class="source-line-no">349</span><span id="line-349">   }</span>
+<span class="source-line-no">350</span><span id="line-350"></span>
+<span class="source-line-no">351</span><span id="line-351">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">352</span><span id="line-352">   public int nextTag() throws XMLStreamException {</span>
+<span class="source-line-no">353</span><span id="line-353">      return sr.nextTag();</span>
+<span class="source-line-no">354</span><span id="line-354">   }</span>
+<span class="source-line-no">355</span><span id="line-355"></span>
+<span class="source-line-no">356</span><span id="line-356">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">357</span><span id="line-357">   public void require(int type, String namespaceURI, String localName) throws XMLStreamException {</span>
+<span class="source-line-no">358</span><span id="line-358">      sr.require(type, namespaceURI, localName);</span>
+<span class="source-line-no">359</span><span id="line-359">   }</span>
+<span class="source-line-no">360</span><span id="line-360"></span>
+<span class="source-line-no">361</span><span id="line-361">   @Override /* Overridden from XMLStreamReader */</span>
+<span class="source-line-no">362</span><span id="line-362">   public boolean standaloneSet() {</span>
+<span class="source-line-no">363</span><span id="line-363">      return sr.standaloneSet();</span>
+<span class="source-line-no">364</span><span id="line-364">   }</span>
+<span class="source-line-no">365</span><span id="line-365">}</span>
 
 
 

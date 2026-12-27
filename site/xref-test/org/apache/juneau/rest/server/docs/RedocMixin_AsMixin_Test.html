@@ -48,7 +48,7 @@
 <a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  <strong class="jxr_keyword">class</strong> <a name="RedocMixin_AsMixin_Test" href="../../../../../../org/apache/juneau/rest/server/docs/RedocMixin_AsMixin_Test.html#RedocMixin_AsMixin_Test">RedocMixin_AsMixin_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	@Rest(mixins=RedocMixin.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	@Rest(management=<span class="jxr_string">"DELEGATE"</span>, mixins=RedocMixin.<strong class="jxr_keyword">class</strong>)
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> A <strong class="jxr_keyword">extends</strong> BasicRestServlet {
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  		@RestGet(path=<span class="jxr_string">"/items"</span>) <strong class="jxr_keyword">public</strong> String items() { <strong class="jxr_keyword">return</strong> <span class="jxr_string">"items"</span>; }

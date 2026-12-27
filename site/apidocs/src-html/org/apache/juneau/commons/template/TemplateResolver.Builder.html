@@ -225,7 +225,7 @@
 <span class="source-line-no">212</span><span id="line-212">         b.functions(functions.toArray(new VarFunction[0]));</span>
 <span class="source-line-no">213</span><span id="line-213">         var patterns = new ArrayList&lt;&gt;(replaced ? only : SafeFunctions.patterns());</span>
 <span class="source-line-no">214</span><span id="line-214">         patterns.addAll(extra);</span>
-<span class="source-line-no">215</span><span id="line-215">         b.allowFunctions(patterns.toArray(new String[0]));</span>
+<span class="source-line-no">215</span><span id="line-215">         b.allowOnlyFunctions(patterns.toArray(new String[0]));</span>
 <span class="source-line-no">216</span><span id="line-216">         var r = renderer;</span>
 <span class="source-line-no">217</span><span id="line-217">         if (r == null &amp;&amp; destination != null)</span>
 <span class="source-line-no">218</span><span id="line-218">            r = destination.renderer();</span>

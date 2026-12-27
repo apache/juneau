@@ -163,18 +163,22 @@
 <a class="jxr_linenumber" name="L155" href="#L155">155</a> 		assertBean(report(), <span class="jxr_string">"clickCalledExportedFnWithTableAndCtx"</span>, <span class="jxr_string">"true"</span>);
 <a class="jxr_linenumber" name="L156" href="#L156">156</a> 	}
 <a class="jxr_linenumber" name="L157" href="#L157">157</a> 
-<a class="jxr_linenumber" name="L158" href="#L158">158</a> 	@Test <strong class="jxr_keyword">void</strong> a08_noUrlStateModule_rendersNoButton() {
-<a class="jxr_linenumber" name="L159" href="#L159">159</a> 		assertBean(report(), <span class="jxr_string">"noUrlStateNoButton"</span>, <span class="jxr_string">"true"</span>);
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 	@Test <strong class="jxr_keyword">void</strong> a09_aLinkPastTheCap_isRefusedWithoutCopying() {
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 		assertBean(report(), <span class="jxr_string">"tooLongReason,tooLongNotOk,tooLongNotCopied,withinCapCopied"</span>, <span class="jxr_string">"too-long,true,true,true"</span>);
 <a class="jxr_linenumber" name="L160" href="#L160">160</a> 	}
 <a class="jxr_linenumber" name="L161" href="#L161">161</a> 
-<a class="jxr_linenumber" name="L162" href="#L162">162</a> 	@Test <strong class="jxr_keyword">void</strong> a09_rejectedCopy_isCaughtAndAnnouncesFailure() {
-<a class="jxr_linenumber" name="L163" href="#L163">163</a> 		assertBean(report(), <span class="jxr_string">"rejectedCopyHandled,rejectedCopyAnnounced"</span>, <span class="jxr_string">"true,true"</span>);
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 	@Test <strong class="jxr_keyword">void</strong> a08_noUrlStateModule_rendersNoButton() {
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 		assertBean(report(), <span class="jxr_string">"noUrlStateNoButton"</span>, <span class="jxr_string">"true"</span>);
 <a class="jxr_linenumber" name="L164" href="#L164">164</a> 	}
 <a class="jxr_linenumber" name="L165" href="#L165">165</a> 
-<a class="jxr_linenumber" name="L166" href="#L166">166</a> 	@Test <strong class="jxr_keyword">void</strong> a10_buildCopyLinkButton_returnsDetachedButtonOrNull() {
-<a class="jxr_linenumber" name="L167" href="#L167">167</a> 		assertBean(report(), <span class="jxr_string">"buildReturnsDetachedButton,buildNullWhenCopyLinkFalse,mountStillMountsOnce"</span>, <span class="jxr_string">"true,true,true"</span>);
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 	@Test <strong class="jxr_keyword">void</strong> a09_rejectedCopy_isCaughtAndAnnouncesFailure() {
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 		assertBean(report(), <span class="jxr_string">"rejectedCopyHandled,rejectedCopyAnnounced"</span>, <span class="jxr_string">"true,true"</span>);
 <a class="jxr_linenumber" name="L168" href="#L168">168</a> 	}
-<a class="jxr_linenumber" name="L169" href="#L169">169</a> }
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 	@Test <strong class="jxr_keyword">void</strong> a10_buildCopyLinkButton_returnsDetachedButtonOrNull() {
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 		assertBean(report(), <span class="jxr_string">"buildReturnsDetachedButton,buildNullWhenCopyLinkFalse,mountStillMountsOnce"</span>, <span class="jxr_string">"true,true,true"</span>);
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 	}
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

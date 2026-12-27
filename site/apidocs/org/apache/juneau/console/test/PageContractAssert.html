@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-64">PageContractAssert</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-62">PageContractAssert</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Test helper that extracts the <code>#juneau-page</code> contract and <code>&lt;template&gt;</code> ids from a
  rendered console page, validates them against <a href="../PageContractSchema.html" title="class in org.apache.juneau.console"><code>PageContractSchema</code></a>, and offers fluent
@@ -112,10 +112,6 @@ loadScripts(document, 'script');</script>
       .hasBridge(<js>"ops"</js>)
       .hasNoWiringErrors();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -192,6 +188,24 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasHeaderTitle(java.lang.String)" class="member-name-link">hasHeaderTitle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasHeadingOrder()" class="member-name-link">hasHeadingOrder</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks only the HEADING_ORDER rule.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasLandmarks()" class="member-name-link">hasLandmarks</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks only the LANDMARKS rule.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasLocale(java.lang.String)" class="member-name-link">hasLocale</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNamedControls()" class="member-name-link">hasNamedControls</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks only the CONTROL_NAME rule.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNavChildren(java.lang.String,java.lang.String...)" class="member-name-link">hasNavChildren</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;childIds)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -210,6 +224,16 @@ loadScripts(document, 'script');</script>
 <div class="block">Asserts that a card sits inside another card (a switcher view or section).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNoA11yViolations()" class="member-name-link">hasNoA11yViolations</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs every accessibility rule with default options (all rules on, no exemptions).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNoA11yViolations(org.apache.juneau.console.test.A11yOptions)" class="member-name-link">hasNoA11yViolations</a><wbr>(<a href="A11yOptions.html" title="class in org.apache.juneau.console.test">A11yOptions</a>&nbsp;options)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs every accessibility rule with the given opt-outs.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNoActiveNav()" class="member-name-link">hasNoActiveNav</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Asserts <code>activeNav</code> is empty (the JS prefix fallback applies).</div>
@@ -223,8 +247,27 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNoWiringErrors(org.apache.juneau.console.CardTypeRegistry)" class="member-name-link">hasNoWiringErrors</a><wbr>(<a href="../CardTypeRegistry.html" title="class in org.apache.juneau.console">CardTypeRegistry</a>&nbsp;registry)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasString(java.lang.String,java.lang.String)" class="member-name-link">hasString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTextAlternatives()" class="member-name-link">hasTextAlternatives</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks only the TEXT_ALTERNATIVE rule.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTheme(java.lang.String)" class="member-name-link">hasTheme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasThemeContrast()" class="member-name-link">hasThemeContrast</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks only the THEME_CONTRAST rule for the theme named in the contract (a stock theme; a page with no theme is checked as <js>"open"</js>).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasThemeContrast(org.apache.juneau.console.Theme)" class="member-name-link">hasThemeContrast</a><wbr>(<a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a>&nbsp;theme)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks only the THEME_CONTRAST rule for an explicit (for example custom) theme.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTitle(java.lang.String)" class="member-name-link">hasTitle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -238,29 +281,35 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Asserts the contract passes the schema and rules R-1..R-4.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#predictedLandmarks()" class="member-name-link">predictedLandmarks</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The landmarks the console shell renders for this page's contract, in document order: <c>banner</c>,
+ <c>navigation:&lt;label&gt;</c>, <c>main</c>, <c>contentinfo</c>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publishes(java.lang.String,java.lang.String)" class="member-name-link">publishes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publishes(java.lang.String,java.lang.String)" class="member-name-link">publishes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#subscribes(java.lang.String,java.lang.String)" class="member-name-link">subscribes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#subscribes(java.lang.String,java.lang.String)" class="member-name-link">subscribes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#subscribes(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">subscribes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#subscribes(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">subscribes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;role)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#template(java.lang.String)" class="member-name-link">template</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#templateContains(java.lang.String,java.lang.String)" class="member-name-link">templateContains</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#template(java.lang.String)" class="member-name-link">template</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#templateContains(java.lang.String,java.lang.String)" class="member-name-link">templateContains</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fragment)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#templates()" class="member-name-link">templates</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#templates()" class="member-name-link">templates</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -281,7 +330,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="assertPage(java.lang.String)">
 <h3>assertPage</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-101">assertPage</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;html)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-103">assertPage</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;html)</span></div>
 <div class="block">Parses the contract and templates out of a rendered page.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -296,7 +345,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isValid()">
 <h3>isValid</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-110">isValid</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-112">isValid</a></span>()</div>
 <div class="block">Asserts the contract passes the schema and rules R-1..R-4.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -307,7 +356,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasContractVersion(java.lang.String)">
 <h3>hasContractVersion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-118">hasContractVersion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-120">hasContractVersion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The expected contract version. @return This object.</dd>
@@ -315,9 +364,30 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="hasLocale(java.lang.String)">
+<h3>hasLocale</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-125">hasLocale</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>v</code> - The expected page locale tag. @return This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasString(java.lang.String,java.lang.String)">
+<h3>hasString</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-130">hasString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - The string id. @param value The expected delta value. @return This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="hasTitle(java.lang.String)">
 <h3>hasTitle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-123">hasTitle</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-136">hasTitle</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The expected page title. @return This object.</dd>
@@ -327,7 +397,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasTheme(java.lang.String)">
 <h3>hasTheme</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-128">hasTheme</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-141">hasTheme</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - The expected theme name. @return This object.</dd>
@@ -337,7 +407,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasActiveNav(java.lang.String...)">
 <h3>hasActiveNav</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-134">hasActiveNav</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;idPath)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-147">hasActiveNav</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;idPath)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>idPath</code> - The expected active path, root first. @return This object.</dd>
@@ -347,14 +417,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasNoActiveNav()">
 <h3>hasNoActiveNav</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-142">hasNoActiveNav</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-155">hasNoActiveNav</a></span>()</div>
 <div class="block">Asserts <code>activeNav</code> is empty (the JS prefix fallback applies). @return This object.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="hasNavPath(java.lang.String...)">
 <h3>hasNavPath</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-150">hasNavPath</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;idPath)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-163">hasNavPath</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;idPath)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>idPath</code> - A root-first id path that must exist in <code>nav</code>. @return This object.</dd>
@@ -364,7 +434,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasNavHref(java.lang.String,java.lang.String)">
 <h3>hasNavHref</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-162">hasNavHref</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-175">hasNavHref</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;href)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -378,7 +448,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasNavChildren(java.lang.String,java.lang.String...)">
 <h3>hasNavChildren</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-174">hasNavChildren</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-187">hasNavChildren</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;childIds)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -392,7 +462,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasHeaderTitle(java.lang.String)">
 <h3>hasHeaderTitle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-184">hasHeaderTitle</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-197">hasHeaderTitle</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The expected <code>header.title</code>. @return This object.</dd>
@@ -402,7 +472,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasHeaderSlot(java.lang.String)">
 <h3>hasHeaderSlot</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-190">hasHeaderSlot</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-203">hasHeaderSlot</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - A header slot name (<code>brand</code>, <code>actions</code>, <code>replace</code>, <code>banner</code>). @return This object.</dd>
@@ -412,7 +482,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasFooterText(java.lang.String)">
 <h3>hasFooterText</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-195">hasFooterText</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-208">hasFooterText</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - The expected <code>footer.text</code>. @return This object.</dd>
@@ -422,7 +492,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasFooterSlot(java.lang.String)">
 <h3>hasFooterSlot</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-201">hasFooterSlot</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-214">hasFooterSlot</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - A footer slot name (<code>content</code>). @return This object.</dd>
@@ -432,7 +502,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasCard(java.lang.String,java.lang.String)">
 <h3>hasCard</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-210">hasCard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-223">hasCard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -446,7 +516,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasCardOrder(java.lang.String...)">
 <h3>hasCardOrder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-218">hasCardOrder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;ids)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-231">hasCardOrder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;ids)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>ids</code> - The expected card ids, in contract order. @return This object.</dd>
@@ -456,7 +526,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="subscribes(java.lang.String,java.lang.String)">
 <h3>subscribes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-226">subscribes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-239">subscribes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -467,7 +537,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="subscribes(java.lang.String,java.lang.String,java.lang.String)">
 <h3>subscribes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-237">subscribes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-250">subscribes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;role)</span></div>
 <dl class="notes">
@@ -483,7 +553,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="publishes(java.lang.String,java.lang.String)">
 <h3>publishes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-243">publishes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-256">publishes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cardId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -494,7 +564,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="declaresTopic(java.lang.String)">
 <h3>declaresTopic</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-251">declaresTopic</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-264">declaresTopic</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>topic</code> - A top-level <code>topics</code> entry that must exist. @return This object.</dd>
@@ -504,7 +574,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasBridge(java.lang.String)">
 <h3>hasBridge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-259">hasBridge</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-272">hasBridge</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - A top-level <code>bridges</code> id that must exist. @return This object.</dd>
@@ -514,7 +584,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasNoWiringErrors()">
 <h3>hasNoWiringErrors</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-277">hasNoWiringErrors</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-290">hasNoWiringErrors</a></span>()</div>
 <div class="block">Runs R-10 and R-11 against the standard card-type registry. Pair it with <code>BusPolicy.check(contract())</code>
  (juneau-console-bus) for the server-grant side (E-55). A page with custom card types needs the
  <a href="#hasNoWiringErrors(org.apache.juneau.console.CardTypeRegistry)"><code>hasNoWiringErrors(CardTypeRegistry)</code></a> overload with the registry that knows them.</div>
@@ -527,7 +597,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasNoWiringErrors(org.apache.juneau.console.CardTypeRegistry)">
 <h3>hasNoWiringErrors</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-282">hasNoWiringErrors</a></span><wbr><span class="parameters">(<a href="../CardTypeRegistry.html" title="class in org.apache.juneau.console">CardTypeRegistry</a>&nbsp;registry)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-295">hasNoWiringErrors</a></span><wbr><span class="parameters">(<a href="../CardTypeRegistry.html" title="class in org.apache.juneau.console">CardTypeRegistry</a>&nbsp;registry)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>registry</code> - The registry that knows the page's card types. @return This object.</dd>
@@ -537,7 +607,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasCardSrc(java.lang.String,java.lang.String)">
 <h3>hasCardSrc</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-320">hasCardSrc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-333">hasCardSrc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -551,7 +621,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasCardKey(java.lang.String,java.lang.String,java.lang.Object)">
 <h3>hasCardKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-330">hasCardKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-343">hasCardKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jsonPointer,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;expected)</span></div>
 <dl class="notes">
@@ -567,7 +637,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="templateContains(java.lang.String,java.lang.String)">
 <h3>templateContains</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-342">templateContains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-355">templateContains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fragment)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -581,7 +651,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isTwinOf(org.apache.juneau.console.test.PageContractAssert)">
 <h3>isTwinOf</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-364">isTwinOf</a></span><wbr><span class="parameters">(<a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a>&nbsp;other)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-377">isTwinOf</a></span><wbr><span class="parameters">(<a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a>&nbsp;other)</span></div>
 <div class="block">Asserts this page and another render the same contract and the same template markup.
 
  <p>
@@ -604,7 +674,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="assertTwins(java.util.Map,java.util.Map,java.util.Map,java.util.Map)">
 <h3>assertTwins</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-382">assertTwins</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;?,<wbr>?&gt;&nbsp;contract,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-395">assertTwins</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;?,<wbr>?&gt;&nbsp;contract,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;templates,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;?,<wbr>?&gt;&nbsp;otherContract,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;otherTemplates)</span></div>
@@ -625,9 +695,135 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="hasNoA11yViolations()">
+<h3>hasNoA11yViolations</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-459">hasNoA11yViolations</a></span>()</div>
+<div class="block">Runs every accessibility rule with default options (all rules on, no exemptions).
+
+ <p>
+ The checks read the contract and the server-rendered HTML only, so they are a floor, not proof of conformance:
+ client-built DOM is invisible to them. All violations of all enabled rules are collected into one
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link"><code>AssertionError</code></a>, one per line, each starting with its rule id in brackets.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If any rule is violated.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasNoA11yViolations(org.apache.juneau.console.test.A11yOptions)">
+<h3>hasNoA11yViolations</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-470">hasNoA11yViolations</a></span><wbr><span class="parameters">(<a href="A11yOptions.html" title="class in org.apache.juneau.console.test">A11yOptions</a>&nbsp;options)</span></div>
+<div class="block">Runs every accessibility rule with the given opt-outs.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>options</code> - Skipped rules, exemptions (reason required) and extra contrast pairs.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If any rule is violated, or an exemption matches nothing.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasNamedControls()">
+<h3>hasNamedControls</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-481">hasNamedControls</a></span>()</div>
+<div class="block">Checks only the CONTROL_NAME rule.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If a control has no accessible name.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasLandmarks()">
+<h3>hasLandmarks</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-492">hasLandmarks</a></span>()</div>
+<div class="block">Checks only the LANDMARKS rule.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If a landmark rule is violated.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="predictedLandmarks()">
+<h3>predictedLandmarks</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-504">predictedLandmarks</a></span>()</div>
+<div class="block">The landmarks the console shell renders for this page's contract, in document order: <c>banner</c>,
+ <c>navigation:&lt;label&gt;</c>, <c>main</c>, <c>contentinfo</c>. Exposed so a test can compare the prediction with
+ what the shell actually renders.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The landmark tokens.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasHeadingOrder()">
+<h3>hasHeadingOrder</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-514">hasHeadingOrder</a></span>()</div>
+<div class="block">Checks only the HEADING_ORDER rule.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If a heading rule is violated.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasTextAlternatives()">
+<h3>hasTextAlternatives</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-525">hasTextAlternatives</a></span>()</div>
+<div class="block">Checks only the TEXT_ALTERNATIVE rule.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If a text-alternative rule is violated.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasThemeContrast()">
+<h3>hasThemeContrast</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-536">hasThemeContrast</a></span>()</div>
+<div class="block">Checks only the THEME_CONTRAST rule for the theme named in the contract (a stock theme; a page with no theme is checked as <js>"open"</js>).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If a token pair is below its minimum ratio, or the theme name is not a stock theme.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasThemeContrast(org.apache.juneau.console.Theme)">
+<h3>hasThemeContrast</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-548">hasThemeContrast</a></span><wbr><span class="parameters">(<a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a>&nbsp;theme)</span></div>
+<div class="block">Checks only the THEME_CONTRAST rule for an explicit (for example custom) theme.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>theme</code> - The theme.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link">AssertionError</a></code> - If a token pair is below its minimum ratio.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="contract()">
 <h3>contract</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-440">contract</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-558">contract</a></span>()</div>
 <div class="block">Escape hatch for asserts this class does not offer.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -638,7 +834,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="templates()">
 <h3>templates</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-447">templates</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-565">templates</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>Every <code>&lt;template data-card|data-slot&gt;</code> id mapped to its inner markup, in document order.</dd>
@@ -648,7 +844,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="template(java.lang.String)">
 <h3>template</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-455">template</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-573">template</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;templateId)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>templateId</code> - A <code>data-card</code> or <code>data-slot</code> template id.</dd>
@@ -660,7 +856,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="card(java.lang.String)">
 <h3>card</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-496">card</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-616">card</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - The card id.</dd>
@@ -672,7 +868,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hasNestedCard(java.lang.String,java.lang.String,java.lang.String)">
 <h3>hasNestedCard</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-516">hasNestedCard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/test/PageContractAssert.html#line-636">hasNestedCard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type)</span></div>
 <div class="block">Asserts that a card sits inside another card (a switcher view or section).</div>

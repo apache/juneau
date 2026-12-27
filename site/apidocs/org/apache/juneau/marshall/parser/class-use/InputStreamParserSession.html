@@ -56,13 +56,21 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.bson">org.apache.juneau.marshall.bson</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.avro">org.apache.juneau.marshall.avro</a></div>
 <div class="col-last even-row-color">
+<div class="block">Apache Avro marshalling support.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.bson">org.apache.juneau.marshall.bson</a></div>
+<div class="col-last odd-row-color">
 <div class="block">BSON (Binary JSON) marshalling support.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.cbor">org.apache.juneau.marshall.cbor</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.cbor">org.apache.juneau.marshall.cbor</a></div>
+<div class="col-last even-row-color">
 <div class="block">CBOR (Concise Binary Object Representation) marshalling support per RFC 8949.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.ion">org.apache.juneau.marshall.ion</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Amazon Ion marshalling support (text and binary).</div>
 </div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.jena">org.apache.juneau.marshall.jena</a></div>
 <div class="col-last even-row-color">
@@ -80,9 +88,29 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Parser API</div>
 </div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.smile">org.apache.juneau.marshall.smile</a></div>
+<div class="col-last even-row-color">
+<div class="block">Smile binary JSON marshalling support.</div>
+</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.marshall.avro">
+<h2>Uses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../avro/package-summary.html">org.apache.juneau.marshall.avro</a></h2>
+<div class="caption"><span>Subclasses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../avro/package-summary.html">org.apache.juneau.marshall.avro</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../avro/AvroParserSession.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroParserSession</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Session object that lives for the duration of a single use of <a href="../../avro/AvroParser.html" title="class in org.apache.juneau.marshall.avro"><code>AvroParser</code></a>.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.marshall.bson">
 <h2>Uses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../bson/package-summary.html">org.apache.juneau.marshall.bson</a></h2>
@@ -111,6 +139,22 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="../../cbor/CborParserSession.html" class="type-name-link" title="class in org.apache.juneau.marshall.cbor">CborParserSession</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Session object that lives for the duration of a single use of <a href="../../cbor/CborParser.html" title="class in org.apache.juneau.marshall.cbor"><code>CborParser</code></a>.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.ion">
+<h2>Uses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../ion/package-summary.html">org.apache.juneau.marshall.ion</a></h2>
+<div class="caption"><span>Subclasses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../ion/package-summary.html">org.apache.juneau.marshall.ion</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../ion/IonBinaryParserSession.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinaryParserSession</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Session object that lives for the duration of a single use of <a href="../../ion/IonBinaryParser.html" title="class in org.apache.juneau.marshall.ion"><code>IonBinaryParser</code></a>.</div>
 </div>
 </div>
 </section>
@@ -177,6 +221,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code><a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">InputStreamParser.</span><code><a href="../InputStreamParser.html#getSession()" class="member-name-link">getSession</a>()</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.smile">
+<h2>Uses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../smile/package-summary.html">org.apache.juneau.marshall.smile</a></h2>
+<div class="caption"><span>Subclasses of <a href="../InputStreamParserSession.html" title="class in org.apache.juneau.marshall.parser">InputStreamParserSession</a> in <a href="../../smile/package-summary.html">org.apache.juneau.marshall.smile</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../smile/SmileParserSession.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileParserSession</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Session object that lives for the duration of a single use of <a href="../../smile/SmileParser.html" title="class in org.apache.juneau.marshall.smile"><code>SmileParser</code></a>.</div>
+</div>
 </div>
 </section>
 </li>

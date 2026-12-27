@@ -290,85 +290,112 @@
 <span class="source-line-no">277</span><span id="line-277">   }</span>
 <span class="source-line-no">278</span><span id="line-278"></span>
 <span class="source-line-no">279</span><span id="line-279">   private String formatSimpleValue(Object value, ClassMeta&lt;?&gt; aType) throws SerializeException {</span>
-<span class="source-line-no">280</span><span id="line-280">      if (aType.isCharSequence() || aType.isUri()) {</span>
-<span class="source-line-no">281</span><span id="line-281">         var s = toString(value);</span>
-<span class="source-line-no">282</span><span id="line-282">         return needsQuoting(s) ? "'" + s.replace("'", "''") + "'" : s;</span>
-<span class="source-line-no">283</span><span id="line-283">      }</span>
-<span class="source-line-no">284</span><span id="line-284">      if (aType.isNumber())</span>
-<span class="source-line-no">285</span><span id="line-285">         return value.toString();</span>
-<span class="source-line-no">286</span><span id="line-286">      if (aType.isBoolean())</span>
-<span class="source-line-no">287</span><span id="line-287">         return ((Boolean)value).toString();</span>
-<span class="source-line-no">288</span><span id="line-288">      if (aType.isEnum())</span>
-<span class="source-line-no">289</span><span id="line-289">         return ((Enum&lt;?&gt;)value).name();</span>
-<span class="source-line-no">290</span><span id="line-290">      if (aType.isDate())</span>
-<span class="source-line-no">291</span><span id="line-291">         return writeDate((Date)value, aType);</span>
-<span class="source-line-no">292</span><span id="line-292">      if (aType.isCalendar())</span>
-<span class="source-line-no">293</span><span id="line-293">         return writeCalendar(value, aType);</span>
-<span class="source-line-no">294</span><span id="line-294">      if (aType.isTemporal())</span>
-<span class="source-line-no">295</span><span id="line-295">         return writeTemporal((TemporalAccessor)value, aType);</span>
-<span class="source-line-no">296</span><span id="line-296">      if (aType.isDuration())</span>
-<span class="source-line-no">297</span><span id="line-297">         return writeDuration((Duration)value);</span>
-<span class="source-line-no">298</span><span id="line-298">      if (aType.isPeriod())</span>
-<span class="source-line-no">299</span><span id="line-299">         return writePeriod((Period)value);</span>
-<span class="source-line-no">300</span><span id="line-300">      return toString(value);</span>
-<span class="source-line-no">301</span><span id="line-301">   }</span>
-<span class="source-line-no">302</span><span id="line-302"></span>
-<span class="source-line-no">303</span><span id="line-303">   private static boolean needsQuoting(String s) {</span>
-<span class="source-line-no">304</span><span id="line-304">      if (ie(s))</span>
-<span class="source-line-no">305</span><span id="line-305">         return true;</span>
-<span class="source-line-no">306</span><span id="line-306">      if (eq(s, "null") || eqic(s, "true") || eqic(s, "false"))</span>
-<span class="source-line-no">307</span><span id="line-307">         return true;</span>
-<span class="source-line-no">308</span><span id="line-308">      // Whole-string numeric check; mirrors -?\d+(\.\d+)?([eE][+-]?\d+)? (integer part allows leading zeros).</span>
-<span class="source-line-no">309</span><span id="line-309">      if (StringUtils.matchNumberPrefix(s, true) == s.length())</span>
-<span class="source-line-no">310</span><span id="line-310">         return true;</span>
-<span class="source-line-no">311</span><span id="line-311">      if (s.contains("=") || s.contains("[") || s.contains("]") || s.contains("#") || s.contains("\n"))</span>
-<span class="source-line-no">312</span><span id="line-312">         return true;</span>
-<span class="source-line-no">313</span><span id="line-313">      var trimmed = s.trim();</span>
-<span class="source-line-no">314</span><span id="line-314">      return !trimmed.equals(s);</span>
-<span class="source-line-no">315</span><span id="line-315">   }</span>
-<span class="source-line-no">316</span><span id="line-316"></span>
-<span class="source-line-no">317</span><span id="line-317">   private String encodeComplexValue(Object value) throws SerializeException {</span>
-<span class="source-line-no">318</span><span id="line-318">      return getJson5Serializer().write(value);</span>
-<span class="source-line-no">319</span><span id="line-319">   }</span>
-<span class="source-line-no">320</span><span id="line-320"></span>
-<span class="source-line-no">321</span><span id="line-321">   private JsonSerializer getJson5Serializer() {</span>
-<span class="source-line-no">322</span><span id="line-322">      var b = Json5Serializer.create().marshallingContext((MarshallingContext)getContext());</span>
-<span class="source-line-no">323</span><span id="line-323">      if (isAddBeanTypes())</span>
-<span class="source-line-no">324</span><span id="line-324">         b.addBeanTypes();</span>
-<span class="source-line-no">325</span><span id="line-325">      if (isAddRootType())</span>
-<span class="source-line-no">326</span><span id="line-326">         b.addRootType();</span>
-<span class="source-line-no">327</span><span id="line-327">      return b.build();</span>
+<span class="source-line-no">280</span><span id="line-280">      var r = formatSimpleValue0(value, aType);</span>
+<span class="source-line-no">281</span><span id="line-281">      // A value is one line, so text with line breaks is written as an escaped double-quoted string.</span>
+<span class="source-line-no">282</span><span id="line-282">      return hasLineBreak(r) ? doubleQuote(r) : r;</span>
+<span class="source-line-no">283</span><span id="line-283">   }</span>
+<span class="source-line-no">284</span><span id="line-284"></span>
+<span class="source-line-no">285</span><span id="line-285">   private static boolean hasLineBreak(String s) {</span>
+<span class="source-line-no">286</span><span id="line-286">      return s.indexOf('\n') &gt;= 0 || s.indexOf('\r') &gt;= 0;</span>
+<span class="source-line-no">287</span><span id="line-287">   }</span>
+<span class="source-line-no">288</span><span id="line-288"></span>
+<span class="source-line-no">289</span><span id="line-289">   private static String doubleQuote(String s) {</span>
+<span class="source-line-no">290</span><span id="line-290">      var sb = new StringBuilder("\"");</span>
+<span class="source-line-no">291</span><span id="line-291">      for (var i = 0; i &lt; s.length(); i++) {</span>
+<span class="source-line-no">292</span><span id="line-292">         var c = s.charAt(i);</span>
+<span class="source-line-no">293</span><span id="line-293">         switch (c) {</span>
+<span class="source-line-no">294</span><span id="line-294">            case '\\' -&gt; sb.append("\\\\");</span>
+<span class="source-line-no">295</span><span id="line-295">            case '"' -&gt; sb.append("\\\"");</span>
+<span class="source-line-no">296</span><span id="line-296">            case '\n' -&gt; sb.append("\\n");</span>
+<span class="source-line-no">297</span><span id="line-297">            case '\r' -&gt; sb.append("\\r");</span>
+<span class="source-line-no">298</span><span id="line-298">            default -&gt; sb.append(c);</span>
+<span class="source-line-no">299</span><span id="line-299">         }</span>
+<span class="source-line-no">300</span><span id="line-300">      }</span>
+<span class="source-line-no">301</span><span id="line-301">      return sb.append('"').toString();</span>
+<span class="source-line-no">302</span><span id="line-302">   }</span>
+<span class="source-line-no">303</span><span id="line-303"></span>
+<span class="source-line-no">304</span><span id="line-304">   private String formatSimpleValue0(Object value, ClassMeta&lt;?&gt; aType) throws SerializeException {</span>
+<span class="source-line-no">305</span><span id="line-305">      if (aType.isCharSequence() || aType.isUri()) {</span>
+<span class="source-line-no">306</span><span id="line-306">         var s = toString(value);</span>
+<span class="source-line-no">307</span><span id="line-307">         if (hasLineBreak(s))</span>
+<span class="source-line-no">308</span><span id="line-308">            return s;</span>
+<span class="source-line-no">309</span><span id="line-309">         return needsQuoting(s) ? "'" + s.replace("'", "''") + "'" : s;</span>
+<span class="source-line-no">310</span><span id="line-310">      }</span>
+<span class="source-line-no">311</span><span id="line-311">      if (aType.isNumber())</span>
+<span class="source-line-no">312</span><span id="line-312">         return value.toString();</span>
+<span class="source-line-no">313</span><span id="line-313">      if (aType.isBoolean())</span>
+<span class="source-line-no">314</span><span id="line-314">         return ((Boolean)value).toString();</span>
+<span class="source-line-no">315</span><span id="line-315">      if (aType.isEnum())</span>
+<span class="source-line-no">316</span><span id="line-316">         return ((Enum&lt;?&gt;)value).name();</span>
+<span class="source-line-no">317</span><span id="line-317">      if (aType.isDate())</span>
+<span class="source-line-no">318</span><span id="line-318">         return writeDate((Date)value, aType);</span>
+<span class="source-line-no">319</span><span id="line-319">      if (aType.isCalendar())</span>
+<span class="source-line-no">320</span><span id="line-320">         return writeCalendar(value, aType);</span>
+<span class="source-line-no">321</span><span id="line-321">      if (aType.isTemporal())</span>
+<span class="source-line-no">322</span><span id="line-322">         return writeTemporal((TemporalAccessor)value, aType);</span>
+<span class="source-line-no">323</span><span id="line-323">      if (aType.isDuration())</span>
+<span class="source-line-no">324</span><span id="line-324">         return writeDuration((Duration)value);</span>
+<span class="source-line-no">325</span><span id="line-325">      if (aType.isPeriod())</span>
+<span class="source-line-no">326</span><span id="line-326">         return writePeriod((Period)value);</span>
+<span class="source-line-no">327</span><span id="line-327">      return toString(value);</span>
 <span class="source-line-no">328</span><span id="line-328">   }</span>
 <span class="source-line-no">329</span><span id="line-329"></span>
-<span class="source-line-no">330</span><span id="line-330">   private static boolean isSimpleOrJson5Inline(ClassMeta&lt;?&gt; aType) {</span>
-<span class="source-line-no">331</span><span id="line-331">      if (aType.isBean() || aType.isMap())</span>
-<span class="source-line-no">332</span><span id="line-332">         return false;</span>
-<span class="source-line-no">333</span><span id="line-333">      if (aType.isCollection() || aType.isArray())</span>
-<span class="source-line-no">334</span><span id="line-334">         return false;</span>
-<span class="source-line-no">335</span><span id="line-335">      return !aType.isStreamable();</span>
-<span class="source-line-no">336</span><span id="line-336">   }</span>
-<span class="source-line-no">337</span><span id="line-337"></span>
-<span class="source-line-no">338</span><span id="line-338">   private boolean isSimpleMap(Map&lt;?,?&gt; map, ClassMeta&lt;?&gt; mapType) {</span>
-<span class="source-line-no">339</span><span id="line-339">      if (map == null)</span>
-<span class="source-line-no">340</span><span id="line-340">         return false;</span>
-<span class="source-line-no">341</span><span id="line-341">      var keyType = mapType.getKeyType();</span>
-<span class="source-line-no">342</span><span id="line-342">      // When keyType is null or Object, check keys at runtime; otherwise require CharSequence</span>
-<span class="source-line-no">343</span><span id="line-343">      if (keyType != null &amp;&amp; !keyType.isCharSequence() &amp;&amp; !keyType.isObject())</span>
-<span class="source-line-no">344</span><span id="line-344">         return false;</span>
-<span class="source-line-no">345</span><span id="line-345">      for (Object k : map.keySet()) {</span>
-<span class="source-line-no">346</span><span id="line-346">         if (k != null &amp;&amp; !(k instanceof CharSequence))</span>
-<span class="source-line-no">347</span><span id="line-347">            return false;</span>
-<span class="source-line-no">348</span><span id="line-348">      }</span>
-<span class="source-line-no">349</span><span id="line-349">      for (Object v : map.values()) {</span>
-<span class="source-line-no">350</span><span id="line-350">         if (v != null) {</span>
-<span class="source-line-no">351</span><span id="line-351">            ClassMeta&lt;?&gt; vType = getClassMetaForObject(v);</span>
-<span class="source-line-no">352</span><span id="line-352">            if (vType.isBean() || vType.isMap() || vType.isCollectionOrArray())</span>
-<span class="source-line-no">353</span><span id="line-353">               return false;</span>
-<span class="source-line-no">354</span><span id="line-354">         }</span>
-<span class="source-line-no">355</span><span id="line-355">      }</span>
-<span class="source-line-no">356</span><span id="line-356">      return true;</span>
-<span class="source-line-no">357</span><span id="line-357">   }</span>
-<span class="source-line-no">358</span><span id="line-358">}</span>
+<span class="source-line-no">330</span><span id="line-330">   private static boolean needsQuoting(String s) {</span>
+<span class="source-line-no">331</span><span id="line-331">      if (ie(s))</span>
+<span class="source-line-no">332</span><span id="line-332">         return true;</span>
+<span class="source-line-no">333</span><span id="line-333">      if (eq(s, "null") || eqic(s, "true") || eqic(s, "false"))</span>
+<span class="source-line-no">334</span><span id="line-334">         return true;</span>
+<span class="source-line-no">335</span><span id="line-335">      // Whole-string numeric check; mirrors -?\d+(\.\d+)?([eE][+-]?\d+)? (integer part allows leading zeros).</span>
+<span class="source-line-no">336</span><span id="line-336">      if (StringUtils.matchNumberPrefix(s, true) == s.length())</span>
+<span class="source-line-no">337</span><span id="line-337">         return true;</span>
+<span class="source-line-no">338</span><span id="line-338">      if (s.contains("=") || s.contains("[") || s.contains("]") || s.contains("#") || s.startsWith("\""))</span>
+<span class="source-line-no">339</span><span id="line-339">         return true;</span>
+<span class="source-line-no">340</span><span id="line-340">      var trimmed = s.trim();</span>
+<span class="source-line-no">341</span><span id="line-341">      return !trimmed.equals(s);</span>
+<span class="source-line-no">342</span><span id="line-342">   }</span>
+<span class="source-line-no">343</span><span id="line-343"></span>
+<span class="source-line-no">344</span><span id="line-344">   private String encodeComplexValue(Object value) throws SerializeException {</span>
+<span class="source-line-no">345</span><span id="line-345">      return getJson5Serializer().write(value);</span>
+<span class="source-line-no">346</span><span id="line-346">   }</span>
+<span class="source-line-no">347</span><span id="line-347"></span>
+<span class="source-line-no">348</span><span id="line-348">   private JsonSerializer getJson5Serializer() {</span>
+<span class="source-line-no">349</span><span id="line-349">      var b = Json5Serializer.create().marshallingContext((MarshallingContext)getContext());</span>
+<span class="source-line-no">350</span><span id="line-350">      if (isAddBeanTypes())</span>
+<span class="source-line-no">351</span><span id="line-351">         b.addBeanTypes();</span>
+<span class="source-line-no">352</span><span id="line-352">      if (isAddRootType())</span>
+<span class="source-line-no">353</span><span id="line-353">         b.addRootType();</span>
+<span class="source-line-no">354</span><span id="line-354">      return b.build();</span>
+<span class="source-line-no">355</span><span id="line-355">   }</span>
+<span class="source-line-no">356</span><span id="line-356"></span>
+<span class="source-line-no">357</span><span id="line-357">   private static boolean isSimpleOrJson5Inline(ClassMeta&lt;?&gt; aType) {</span>
+<span class="source-line-no">358</span><span id="line-358">      if (aType.isBean() || aType.isMap())</span>
+<span class="source-line-no">359</span><span id="line-359">         return false;</span>
+<span class="source-line-no">360</span><span id="line-360">      if (aType.isCollection() || aType.isArray())</span>
+<span class="source-line-no">361</span><span id="line-361">         return false;</span>
+<span class="source-line-no">362</span><span id="line-362">      return !aType.isStreamable();</span>
+<span class="source-line-no">363</span><span id="line-363">   }</span>
+<span class="source-line-no">364</span><span id="line-364"></span>
+<span class="source-line-no">365</span><span id="line-365">   private boolean isSimpleMap(Map&lt;?,?&gt; map, ClassMeta&lt;?&gt; mapType) {</span>
+<span class="source-line-no">366</span><span id="line-366">      if (map == null)</span>
+<span class="source-line-no">367</span><span id="line-367">         return false;</span>
+<span class="source-line-no">368</span><span id="line-368">      var keyType = mapType.getKeyType();</span>
+<span class="source-line-no">369</span><span id="line-369">      // When keyType is null or Object, check keys at runtime; otherwise require CharSequence</span>
+<span class="source-line-no">370</span><span id="line-370">      if (keyType != null &amp;&amp; !keyType.isCharSequence() &amp;&amp; !keyType.isObject())</span>
+<span class="source-line-no">371</span><span id="line-371">         return false;</span>
+<span class="source-line-no">372</span><span id="line-372">      for (Object k : map.keySet()) {</span>
+<span class="source-line-no">373</span><span id="line-373">         if (k != null &amp;&amp; !(k instanceof CharSequence))</span>
+<span class="source-line-no">374</span><span id="line-374">            return false;</span>
+<span class="source-line-no">375</span><span id="line-375">      }</span>
+<span class="source-line-no">376</span><span id="line-376">      for (Object v : map.values()) {</span>
+<span class="source-line-no">377</span><span id="line-377">         if (v != null) {</span>
+<span class="source-line-no">378</span><span id="line-378">            ClassMeta&lt;?&gt; vType = getClassMetaForObject(v);</span>
+<span class="source-line-no">379</span><span id="line-379">            if (vType.isBean() || vType.isMap() || vType.isCollectionOrArray())</span>
+<span class="source-line-no">380</span><span id="line-380">               return false;</span>
+<span class="source-line-no">381</span><span id="line-381">         }</span>
+<span class="source-line-no">382</span><span id="line-382">      }</span>
+<span class="source-line-no">383</span><span id="line-383">      return true;</span>
+<span class="source-line-no">384</span><span id="line-384">   }</span>
+<span class="source-line-no">385</span><span id="line-385">}</span>
 
 
 

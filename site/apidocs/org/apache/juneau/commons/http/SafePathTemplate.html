@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-44">SafePathTemplate</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-42">SafePathTemplate</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Shared, dependency-free predicates for validating <b>same-origin</b> request paths declared by higher layers, plus
  the single <a href="#MIN_POLL_INTERVAL_MS"><code>polling floor</code></a> those layers clamp declared poll intervals to.
@@ -94,10 +94,6 @@ loadScripts(document, 'script');</script>
  legitimately needs <code>{year}</code>/<code>{month}</code>) layers <a href="#isSafeTemplate(java.lang.String,java.lang.String...)"><code>isSafeTemplate(String, String...)</code></a> on top of
  <a href="#isSameOriginPath(java.lang.String)"><code>isSameOriginPath(String)</code></a> rather than duplicating the same-origin core.  Document links (an event
  <code>href</code>) use <a href="#isSafeDocumentUrl(java.lang.String)"><code>isSafeDocumentUrl(String)</code></a>, which is the same-origin core plus query/fragment.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -185,7 +181,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="MIN_POLL_INTERVAL_MS">
 <h3>MIN_POLL_INTERVAL_MS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-56">MIN_POLL_INTERVAL_MS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-54">MIN_POLL_INTERVAL_MS</a></span></div>
 <div class="block">The minimum honored polling interval, in milliseconds.
 
  <p>
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isSameOriginPath(java.lang.String)">
 <h3>isSameOriginPath</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-79">isSameOriginPath</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-77">isSameOriginPath</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <div class="block">Whether <code>path</code> is a same-origin path: not blank, no <code>://</code>, no <code>//</code> prefix, no scheme
  (colon before the first slash), and no <code>..</code> path segments.
 
@@ -241,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isNonTemplatedPath(java.lang.String)">
 <h3>isNonTemplatedPath</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-118">isNonTemplatedPath</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-116">isNonTemplatedPath</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <div class="block">Whether <code>path</code> is a same-origin path (per <a href="#isSameOriginPath(java.lang.String)"><code>isSameOriginPath(String)</code></a>) that also carries <b>no</b>
  <code>{…}</code> template placeholder.
 
@@ -259,7 +255,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="clampPollInterval(long)">
 <h3>clampPollInterval</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-128">clampPollInterval</a></span><wbr><span class="parameters">(long&nbsp;intervalMs)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-126">clampPollInterval</a></span><wbr><span class="parameters">(long&nbsp;intervalMs)</span></div>
 <div class="block">Clamps a declared poll interval up to <a href="#MIN_POLL_INTERVAL_MS"><code>MIN_POLL_INTERVAL_MS</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -272,7 +268,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isSafeTemplate(java.lang.String,java.lang.String...)">
 <h3>isSafeTemplate</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-146">isSafeTemplate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-144">isSafeTemplate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;requiredTokens)</span></div>
 <div class="block">Whether <code>template</code> is a same-origin path template (per <a href="#isSameOriginPath(java.lang.String)"><code>isSameOriginPath(String)</code></a>) that also
  contains every required substitution token.
@@ -294,7 +290,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isSafeDocumentUrl(java.lang.String)">
 <h3>isSafeDocumentUrl</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-166">isSafeDocumentUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-164">isSafeDocumentUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</span></div>
 <div class="block">Whether <code>url</code> is a same-origin <b>document</b> URL (query and fragment allowed).
 
  <p>
@@ -311,7 +307,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isSafeRedirect(java.lang.String,java.lang.String...)">
 <h3>isSafeRedirect</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-184">isSafeRedirect</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uri,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/http/SafePathTemplate.html#line-182">isSafeRedirect</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uri,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;allowedHosts)</span></div>
 <div class="block">Whether <code>uri</code> is safe to send as a redirect target: either a relative reference, or an absolute or
  protocol-relative URI whose host is in <code>allowedHosts</code>.

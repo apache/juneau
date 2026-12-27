@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SearchSqlRenderer.html#line-71">SearchSqlRenderer</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SearchSqlRenderer.html#line-69">SearchSqlRenderer</a></span></div>
 <div class="block">The SQL callback an application supplies for a <b>custom</b> search operator (design §5.3) so a SQL context can
  render it into a <code>WHERE</code> clause.
 
@@ -124,10 +124,6 @@ loadScripts(document, 'script');</script>
       .extension(SearchSqlRenderer.<jk>class</jk>, <jv>renderer</jv>)
       .build();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -167,7 +163,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(org.apache.juneau.beanquery.sql.SqlDialect,java.lang.String,org.apache.juneau.commons.beanquery.SearchType,java.util.List)">
 <h3>render</h3>
-<div class="member-signature"><span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SearchSqlRenderer.html#line-87">render</a></span><wbr><span class="parameters">(<a href="SqlDialect.html" title="interface in org.apache.juneau.beanquery.sql">SqlDialect</a>&nbsp;dialect,
+<div class="member-signature"><span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SearchSqlRenderer.html#line-85">render</a></span><wbr><span class="parameters">(<a href="SqlDialect.html" title="interface in org.apache.juneau.beanquery.sql">SqlDialect</a>&nbsp;dialect,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;columnSql,
  <a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;args)</span></div>

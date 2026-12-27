@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="InMemoryAuthnRequestStore.html" title="class in org.apache.juneau.rest.server.auth.saml">InMemoryAuthnRequestStore</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/AuthnRequestStore.html#line-34">AuthnRequestStore</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/AuthnRequestStore.html#line-33">AuthnRequestStore</a></span></div>
 <div class="block">SPI for the registry of outstanding SAML authentication request IDs.
 
  <p>
@@ -91,8 +91,6 @@ loadScripts(document, 'script');</script>
  <p>
  Implementations must be thread-safe.</div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -146,7 +144,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="remember(java.lang.String,byte[],long,long)">
 <h3>remember</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/AuthnRequestStore.html#line-45">remember</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/AuthnRequestStore.html#line-44">remember</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  byte[]&nbsp;bindingDigest,
  long&nbsp;expiresAtMs,
  long&nbsp;nowMs)</span></div>
@@ -165,7 +163,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="consume(java.lang.String,byte[],long)">
 <h3>consume</h3>
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/AuthnRequestStore.html#line-56">consume</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/AuthnRequestStore.html#line-55">consume</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  byte[]&nbsp;bindingDigest,
  long&nbsp;nowMs)</span></div>
 <div class="block">Atomically removes a request ID and reports whether it was outstanding.</div>

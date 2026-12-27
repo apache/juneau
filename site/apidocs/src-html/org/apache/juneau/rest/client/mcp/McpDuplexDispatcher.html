@@ -45,61 +45,59 @@
 <span class="source-line-no">032</span><span id="line-32"> * revision-neutral wire representation - never projected into a typed request bean - since the set of</span>
 <span class="source-line-no">033</span><span id="line-33"> * server-initiated methods (for example {@code sampling/createMessage}; illustrative only, as sampling is</span>
 <span class="source-line-no">034</span><span id="line-34"> * deprecated per SEP-2577) is revision- and deployment-specific and this dispatcher has no knowledge of it.</span>
-<span class="source-line-no">035</span><span id="line-35"> *</span>
-<span class="source-line-no">036</span><span id="line-36"> * @since 10.0.0</span>
-<span class="source-line-no">037</span><span id="line-37"> */</span>
-<span class="source-line-no">038</span><span id="line-38">public class McpDuplexDispatcher {</span>
+<span class="source-line-no">035</span><span id="line-35"> */</span>
+<span class="source-line-no">036</span><span id="line-36">public class McpDuplexDispatcher {</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">   private final AtomicReference&lt;McpServerRequestHandler&gt; handler = new AtomicReference&lt;&gt;();</span>
 <span class="source-line-no">039</span><span id="line-39"></span>
-<span class="source-line-no">040</span><span id="line-40">   private final AtomicReference&lt;McpServerRequestHandler&gt; handler = new AtomicReference&lt;&gt;();</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   /**</span>
-<span class="source-line-no">043</span><span id="line-43">    * Registers (or de-registers) the handler invoked by {@link #dispatch(JsonRpcRequest, BeanStore)}.</span>
-<span class="source-line-no">044</span><span id="line-44">    *</span>
-<span class="source-line-no">045</span><span id="line-45">    * @param value The handler to register. Passing &lt;jk&gt;null&lt;/jk&gt; de-registers any previously-registered handler -</span>
-<span class="source-line-no">046</span><span id="line-46">    *    a subsequent {@link #dispatch(JsonRpcRequest, BeanStore)} call then behaves as if no handler was ever</span>
-<span class="source-line-no">047</span><span id="line-47">    *    registered (see the "no handler" behavior documented there).</span>
-<span class="source-line-no">048</span><span id="line-48">    * @return This object.</span>
-<span class="source-line-no">049</span><span id="line-49">    */</span>
-<span class="source-line-no">050</span><span id="line-50">   public McpDuplexDispatcher register(McpServerRequestHandler value) {</span>
-<span class="source-line-no">051</span><span id="line-51">      handler.set(value);</span>
-<span class="source-line-no">052</span><span id="line-52">      return this;</span>
-<span class="source-line-no">053</span><span id="line-53">   }</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">   /**</span>
-<span class="source-line-no">056</span><span id="line-56">    * Dispatches a single server-initiated request to the registered handler.</span>
-<span class="source-line-no">057</span><span id="line-57">    *</span>
-<span class="source-line-no">058</span><span id="line-58">    * &lt;p&gt;</span>
-<span class="source-line-no">059</span><span id="line-59">    * When no handler is registered: a notification (a &lt;jk&gt;null&lt;/jk&gt; {@link JsonRpcRequest#getId() id}) is</span>
-<span class="source-line-no">060</span><span id="line-60">    * silently dropped (returns &lt;jk&gt;null&lt;/jk&gt;); a request is rejected with a {@code -32601} {@link McpException}.</span>
-<span class="source-line-no">061</span><span id="line-61">    *</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param request The inbound request. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">063</span><span id="line-63">    * @param ctx The request-scoped bean store to hand to the handler. Can be &lt;jk&gt;null&lt;/jk&gt;, in which case</span>
-<span class="source-line-no">064</span><span id="line-64">    *    {@link BasicBeanStore#INSTANCE} is used instead.</span>
-<span class="source-line-no">065</span><span id="line-65">    * @return The handler's result, or &lt;jk&gt;null&lt;/jk&gt; for a notification with no registered handler.</span>
-<span class="source-line-no">066</span><span id="line-66">    * @throws McpException If no handler is registered and {@code request} is not a notification, or if the</span>
-<span class="source-line-no">067</span><span id="line-67">    *    handler itself throws (an {@link McpException} thrown by the handler propagates as-is; any other</span>
-<span class="source-line-no">068</span><span id="line-68">    *    exception is wrapped as a {@code -32603} internal-error {@link McpException} with the original</span>
-<span class="source-line-no">069</span><span id="line-69">    *    exception preserved as its cause).</span>
-<span class="source-line-no">070</span><span id="line-70">    */</span>
-<span class="source-line-no">071</span><span id="line-71">   public Object dispatch(JsonRpcRequest request, BeanStore ctx) {</span>
-<span class="source-line-no">072</span><span id="line-72">      reqnn("request", request);</span>
-<span class="source-line-no">073</span><span id="line-73">      var h = handler.get();</span>
-<span class="source-line-no">074</span><span id="line-74">      if (h == null) {</span>
-<span class="source-line-no">075</span><span id="line-75">         if (JsonRpcResponse.notification(request.getId()))</span>
-<span class="source-line-no">076</span><span id="line-76">            return null;</span>
-<span class="source-line-no">077</span><span id="line-77">         throw new McpException(-32601, f("No server-request handler registered for method '%s'", request.getMethod()));</span>
-<span class="source-line-no">078</span><span id="line-78">      }</span>
-<span class="source-line-no">079</span><span id="line-79">      try {</span>
-<span class="source-line-no">080</span><span id="line-80">         return h.handle(request, ctx == null ? BasicBeanStore.INSTANCE : ctx);</span>
-<span class="source-line-no">081</span><span id="line-81">      } catch (McpException e) {</span>
-<span class="source-line-no">082</span><span id="line-82">         throw e;</span>
-<span class="source-line-no">083</span><span id="line-83">      } catch (Exception e) {</span>
-<span class="source-line-no">084</span><span id="line-84">         var e2 = new McpException(-32603, "Internal error handling server request '" + request.getMethod() + "'");</span>
-<span class="source-line-no">085</span><span id="line-85">         e2.initCause(e);</span>
-<span class="source-line-no">086</span><span id="line-86">         throw e2;</span>
-<span class="source-line-no">087</span><span id="line-87">      }</span>
-<span class="source-line-no">088</span><span id="line-88">   }</span>
-<span class="source-line-no">089</span><span id="line-89">}</span>
+<span class="source-line-no">040</span><span id="line-40">   /**</span>
+<span class="source-line-no">041</span><span id="line-41">    * Registers (or de-registers) the handler invoked by {@link #dispatch(JsonRpcRequest, BeanStore)}.</span>
+<span class="source-line-no">042</span><span id="line-42">    *</span>
+<span class="source-line-no">043</span><span id="line-43">    * @param value The handler to register. Passing &lt;jk&gt;null&lt;/jk&gt; de-registers any previously-registered handler -</span>
+<span class="source-line-no">044</span><span id="line-44">    *    a subsequent {@link #dispatch(JsonRpcRequest, BeanStore)} call then behaves as if no handler was ever</span>
+<span class="source-line-no">045</span><span id="line-45">    *    registered (see the "no handler" behavior documented there).</span>
+<span class="source-line-no">046</span><span id="line-46">    * @return This object.</span>
+<span class="source-line-no">047</span><span id="line-47">    */</span>
+<span class="source-line-no">048</span><span id="line-48">   public McpDuplexDispatcher register(McpServerRequestHandler value) {</span>
+<span class="source-line-no">049</span><span id="line-49">      handler.set(value);</span>
+<span class="source-line-no">050</span><span id="line-50">      return this;</span>
+<span class="source-line-no">051</span><span id="line-51">   }</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   /**</span>
+<span class="source-line-no">054</span><span id="line-54">    * Dispatches a single server-initiated request to the registered handler.</span>
+<span class="source-line-no">055</span><span id="line-55">    *</span>
+<span class="source-line-no">056</span><span id="line-56">    * &lt;p&gt;</span>
+<span class="source-line-no">057</span><span id="line-57">    * When no handler is registered: a notification (a &lt;jk&gt;null&lt;/jk&gt; {@link JsonRpcRequest#getId() id}) is</span>
+<span class="source-line-no">058</span><span id="line-58">    * silently dropped (returns &lt;jk&gt;null&lt;/jk&gt;); a request is rejected with a {@code -32601} {@link McpException}.</span>
+<span class="source-line-no">059</span><span id="line-59">    *</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param request The inbound request. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">061</span><span id="line-61">    * @param ctx The request-scoped bean store to hand to the handler. Can be &lt;jk&gt;null&lt;/jk&gt;, in which case</span>
+<span class="source-line-no">062</span><span id="line-62">    *    {@link BasicBeanStore#INSTANCE} is used instead.</span>
+<span class="source-line-no">063</span><span id="line-63">    * @return The handler's result, or &lt;jk&gt;null&lt;/jk&gt; for a notification with no registered handler.</span>
+<span class="source-line-no">064</span><span id="line-64">    * @throws McpException If no handler is registered and {@code request} is not a notification, or if the</span>
+<span class="source-line-no">065</span><span id="line-65">    *    handler itself throws (an {@link McpException} thrown by the handler propagates as-is; any other</span>
+<span class="source-line-no">066</span><span id="line-66">    *    exception is wrapped as a {@code -32603} internal-error {@link McpException} with the original</span>
+<span class="source-line-no">067</span><span id="line-67">    *    exception preserved as its cause).</span>
+<span class="source-line-no">068</span><span id="line-68">    */</span>
+<span class="source-line-no">069</span><span id="line-69">   public Object dispatch(JsonRpcRequest request, BeanStore ctx) {</span>
+<span class="source-line-no">070</span><span id="line-70">      reqnn("request", request);</span>
+<span class="source-line-no">071</span><span id="line-71">      var h = handler.get();</span>
+<span class="source-line-no">072</span><span id="line-72">      if (h == null) {</span>
+<span class="source-line-no">073</span><span id="line-73">         if (JsonRpcResponse.notification(request.getId()))</span>
+<span class="source-line-no">074</span><span id="line-74">            return null;</span>
+<span class="source-line-no">075</span><span id="line-75">         throw new McpException(-32601, f("No server-request handler registered for method '%s'", request.getMethod()));</span>
+<span class="source-line-no">076</span><span id="line-76">      }</span>
+<span class="source-line-no">077</span><span id="line-77">      try {</span>
+<span class="source-line-no">078</span><span id="line-78">         return h.handle(request, ctx == null ? BasicBeanStore.INSTANCE : ctx);</span>
+<span class="source-line-no">079</span><span id="line-79">      } catch (McpException e) {</span>
+<span class="source-line-no">080</span><span id="line-80">         throw e;</span>
+<span class="source-line-no">081</span><span id="line-81">      } catch (Exception e) {</span>
+<span class="source-line-no">082</span><span id="line-82">         var e2 = new McpException(-32603, "Internal error handling server request '" + request.getMethod() + "'");</span>
+<span class="source-line-no">083</span><span id="line-83">         e2.initCause(e);</span>
+<span class="source-line-no">084</span><span id="line-84">         throw e2;</span>
+<span class="source-line-no">085</span><span id="line-85">      }</span>
+<span class="source-line-no">086</span><span id="line-86">   }</span>
+<span class="source-line-no">087</span><span id="line-87">}</span>
 
 
 

@@ -80,17 +80,13 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/ConfigPropertiesValidator.html#line-29">ConfigPropertiesValidator</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/ConfigPropertiesValidator.html#line-27">ConfigPropertiesValidator</a></span></div>
 <div class="block">Post-bind extension seam for <a href="ConfigPropertiesBinder.html" title="class in org.apache.juneau.commons.inject"><code>ConfigPropertiesBinder</code></a>.
 
  <p>
  The binder invokes <a href="#validate(java.lang.Object)"><code>validate(Object)</code></a> once on each fully-bound target. <a href="#NO_OP"><code>NO_OP</code></a> is the default and
  performs no validation; supply a custom implementation to enforce constraints on a bound object without changing
  <a href="ConfigPropertiesBinder.html" title="class in org.apache.juneau.commons.inject"><code>ConfigPropertiesBinder</code></a>'s public shape.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -144,7 +140,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="NO_OP">
 <h3>NO_OP</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="ConfigPropertiesValidator.html" title="interface in org.apache.juneau.commons.inject">ConfigPropertiesValidator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/ConfigPropertiesValidator.html#line-33">NO_OP</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="ConfigPropertiesValidator.html" title="interface in org.apache.juneau.commons.inject">ConfigPropertiesValidator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/ConfigPropertiesValidator.html#line-31">NO_OP</a></span></div>
 <div class="block">The default: performs no validation.</div>
 </section>
 </li>
@@ -159,7 +155,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validate(java.lang.Object)">
 <h3>validate</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/ConfigPropertiesValidator.html#line-44">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;target)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/ConfigPropertiesValidator.html#line-42">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;target)</span></div>
 <div class="block">Called once, after a target has been fully bound.
 
  <p>

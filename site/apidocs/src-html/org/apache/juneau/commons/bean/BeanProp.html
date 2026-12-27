@@ -90,292 +90,291 @@
 <span class="source-line-no">077</span><span id="line-77">    * for the canonical definition; this field is the bean-property-level counterpart.</span>
 <span class="source-line-no">078</span><span id="line-78">    *</span>
 <span class="source-line-no">079</span><span id="line-79">    * @return The annotation value.</span>
-<span class="source-line-no">080</span><span id="line-80">    * @since 10.0.0</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   String summary() default "";</span>
-<span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">   /**</span>
-<span class="source-line-no">085</span><span id="line-85">    * Element type for streaming/consuming bean properties.</span>
-<span class="source-line-no">086</span><span id="line-86">    *</span>
-<span class="source-line-no">087</span><span id="line-87">    * &lt;p&gt;</span>
-<span class="source-line-no">088</span><span id="line-88">    * Specifies the element type for properties of type {@link Stream},</span>
-<span class="source-line-no">089</span><span id="line-89">    * {@link BeanSupplier},</span>
-<span class="source-line-no">090</span><span id="line-90">    * {@link BeanConsumer}, or</span>
-<span class="source-line-no">091</span><span id="line-91">    * {@link BeanChannel} when type erasure prevents</span>
-<span class="source-line-no">092</span><span id="line-92">    * the framework from inferring the generic type argument at runtime.</span>
-<span class="source-line-no">093</span><span id="line-93">    *</span>
-<span class="source-line-no">094</span><span id="line-94">    * &lt;p&gt;</span>
-<span class="source-line-no">095</span><span id="line-95">    * This attribute also supports:</span>
-<span class="source-line-no">096</span><span id="line-96">    * &lt;ul&gt;</span>
-<span class="source-line-no">097</span><span id="line-97">    *    &lt;li&gt;&lt;b&gt;Narrowing&lt;/b&gt; - Specify a more specific subtype than the declared type</span>
-<span class="source-line-no">098</span><span id="line-98">    *    &lt;li&gt;&lt;b&gt;Concrete implementation&lt;/b&gt; - Specify a concrete class for an abstract/interface element type</span>
-<span class="source-line-no">099</span><span id="line-99">    * &lt;/ul&gt;</span>
-<span class="source-line-no">100</span><span id="line-100">    *</span>
-<span class="source-line-no">101</span><span id="line-101">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">102</span><span id="line-102">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">103</span><span id="line-103">    *    &lt;jk&gt;public class&lt;/jk&gt; OrderCollection {</span>
-<span class="source-line-no">104</span><span id="line-104">    *       &lt;jc&gt;// Stream property - element type cannot be inferred at runtime due to erasure&lt;/jc&gt;</span>
-<span class="source-line-no">105</span><span id="line-105">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(elementType=Order.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">106</span><span id="line-106">    *       &lt;jk&gt;public&lt;/jk&gt; Stream&amp;lt;Order&amp;gt; getOrders() { ... }</span>
-<span class="source-line-no">107</span><span id="line-107">    *</span>
-<span class="source-line-no">108</span><span id="line-108">    *       &lt;jc&gt;// BeanChannel with concrete impl specified instead of abstract element type&lt;/jc&gt;</span>
-<span class="source-line-no">109</span><span id="line-109">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(elementType=ConcreteItem.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">110</span><span id="line-110">    *       &lt;jk&gt;public&lt;/jk&gt; BeanChannel&amp;lt;AbstractItem&amp;gt; getItems() { ... }</span>
-<span class="source-line-no">111</span><span id="line-111">    *    }</span>
-<span class="source-line-no">112</span><span id="line-112">    * &lt;/p&gt;</span>
-<span class="source-line-no">113</span><span id="line-113">    *</span>
-<span class="source-line-no">114</span><span id="line-114">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">115</span><span id="line-115">    *    &lt;li class='jc'&gt;{@link BeanSupplier}</span>
-<span class="source-line-no">116</span><span id="line-116">    *    &lt;li class='jc'&gt;{@link BeanConsumer}</span>
-<span class="source-line-no">117</span><span id="line-117">    *    &lt;li class='jc'&gt;{@link BeanChannel}</span>
-<span class="source-line-no">118</span><span id="line-118">    * &lt;/ul&gt;</span>
-<span class="source-line-no">119</span><span id="line-119">    *</span>
-<span class="source-line-no">120</span><span id="line-120">    * @return The annotation value.</span>
-<span class="source-line-no">121</span><span id="line-121">    */</span>
-<span class="source-line-no">122</span><span id="line-122">   Class&lt;?&gt; elementType() default void.class;</span>
-<span class="source-line-no">123</span><span id="line-123"></span>
-<span class="source-line-no">124</span><span id="line-124">   /**</span>
-<span class="source-line-no">125</span><span id="line-125">    * Bean factory class for this property's value.</span>
-<span class="source-line-no">126</span><span id="line-126">    *</span>
-<span class="source-line-no">127</span><span id="line-127">    * &lt;p&gt;</span>
-<span class="source-line-no">128</span><span id="line-128">    * Specifies a {@link BeanFactory} class to use when instantiating</span>
-<span class="source-line-no">129</span><span id="line-129">    * the value of this specific bean property, overriding the class-level {@link BeanType#factory()} if present.</span>
-<span class="source-line-no">130</span><span id="line-130">    *</span>
-<span class="source-line-no">131</span><span id="line-131">    * &lt;p&gt;</span>
-<span class="source-line-no">132</span><span id="line-132">    * When a factory class is specified, the framework resolves it in the following order:</span>
-<span class="source-line-no">133</span><span id="line-133">    * &lt;ol&gt;</span>
-<span class="source-line-no">134</span><span id="line-134">    *    &lt;li&gt;Look up the factory class in the configured {@link BeanStore}</span>
-<span class="source-line-no">135</span><span id="line-135">    *    &lt;li&gt;Attempt direct instantiation via no-arg constructor or {@code getInstance()} static method</span>
-<span class="source-line-no">136</span><span id="line-136">    *    &lt;li&gt;Throw {@link IllegalArgumentException} if both fail</span>
-<span class="source-line-no">137</span><span id="line-137">    * &lt;/ol&gt;</span>
-<span class="source-line-no">138</span><span id="line-138">    *</span>
-<span class="source-line-no">139</span><span id="line-139">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">140</span><span id="line-140">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">141</span><span id="line-141">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
-<span class="source-line-no">142</span><span id="line-142">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(factory=ItemChannelFactory.&lt;jk&gt;class&lt;/jk&gt;, elementType=Item.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">143</span><span id="line-143">    *       &lt;jk&gt;public&lt;/jk&gt; BeanChannel&amp;lt;Item&amp;gt; getItems() { ... }</span>
-<span class="source-line-no">144</span><span id="line-144">    *    }</span>
-<span class="source-line-no">145</span><span id="line-145">    * &lt;/p&gt;</span>
-<span class="source-line-no">146</span><span id="line-146">    *</span>
-<span class="source-line-no">147</span><span id="line-147">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">148</span><span id="line-148">    *    &lt;li class='jc'&gt;{@link BeanFactory}</span>
-<span class="source-line-no">149</span><span id="line-149">    *    &lt;li class='ja'&gt;{@link BeanType#factory()}</span>
-<span class="source-line-no">150</span><span id="line-150">    * &lt;/ul&gt;</span>
-<span class="source-line-no">151</span><span id="line-151">    *</span>
-<span class="source-line-no">152</span><span id="line-152">    * @return The annotation value.</span>
-<span class="source-line-no">153</span><span id="line-153">    */</span>
-<span class="source-line-no">154</span><span id="line-154">   @SuppressWarnings({</span>
-<span class="source-line-no">155</span><span id="line-155">      "rawtypes" // Raw BeanFactory type required for annotation attribute declaration</span>
-<span class="source-line-no">156</span><span id="line-156">   })</span>
-<span class="source-line-no">157</span><span id="line-157">   Class&lt;? extends BeanFactory&gt; factory() default BeanFactory.Void.class;</span>
-<span class="source-line-no">158</span><span id="line-158"></span>
-<span class="source-line-no">159</span><span id="line-159">   /**</span>
-<span class="source-line-no">160</span><span id="line-160">    * Identifies the name of the property.</span>
-<span class="source-line-no">161</span><span id="line-161">    *</span>
-<span class="source-line-no">162</span><span id="line-162">    * &lt;p&gt;</span>
-<span class="source-line-no">163</span><span id="line-163">    * Normally, this is automatically inferred from the field name or getter method name of the property.</span>
-<span class="source-line-no">164</span><span id="line-164">    * However, this property can be used to assign a different property name from the automatically inferred value.</span>
-<span class="source-line-no">165</span><span id="line-165">    *</span>
-<span class="source-line-no">166</span><span id="line-166">    * &lt;h4 class='topic'&gt;Dynamic beans&lt;/h4&gt;</span>
-<span class="source-line-no">167</span><span id="line-167">    * &lt;p&gt;</span>
-<span class="source-line-no">168</span><span id="line-168">    * On a &lt;strong&gt;field&lt;/strong&gt; whose type is not a {@link Map}, &lt;js&gt;"*"&lt;/js&gt; does not create a dynamic property:</span>
-<span class="source-line-no">169</span><span id="line-169">    * the property name is the field name (same as omitting {@code name}/{@code value}), while other attributes on</span>
-<span class="source-line-no">170</span><span id="line-170">    * this annotation still apply.</span>
-<span class="source-line-no">171</span><span id="line-171">    * &lt;/p&gt;</span>
-<span class="source-line-no">172</span><span id="line-172">    * &lt;p&gt;</span>
-<span class="source-line-no">173</span><span id="line-173">    * The bean property named &lt;js&gt;"*"&lt;/js&gt; is the designated "dynamic property" which allows for "extra" bean</span>
-<span class="source-line-no">174</span><span id="line-174">    * properties not otherwise defined.</span>
-<span class="source-line-no">175</span><span id="line-175">    *</span>
-<span class="source-line-no">176</span><span id="line-176">    * &lt;p&gt;</span>
-<span class="source-line-no">177</span><span id="line-177">    * The following examples show how to define dynamic bean properties.</span>
-<span class="source-line-no">178</span><span id="line-178">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">179</span><span id="line-179">    *    &lt;jc&gt;// Option #1 - A simple public Map field.</span>
-<span class="source-line-no">180</span><span id="line-180">    *    // The field name can be anything.&lt;/jc&gt;</span>
-<span class="source-line-no">181</span><span id="line-181">    *    &lt;jk&gt;public class&lt;/jk&gt; BeanWithDynaField {</span>
-<span class="source-line-no">182</span><span id="line-182">    *</span>
-<span class="source-line-no">183</span><span id="line-183">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"*"&lt;/js&gt;)</span>
-<span class="source-line-no">184</span><span id="line-184">    *       &lt;jk&gt;public&lt;/jk&gt; Map&amp;lt;String,Object&amp;gt; &lt;jf&gt;extraStuff&lt;/jf&gt; = &lt;jk&gt;new&lt;/jk&gt; LinkedHashMap&amp;lt;&amp;gt;();</span>
-<span class="source-line-no">185</span><span id="line-185">    *    }</span>
-<span class="source-line-no">186</span><span id="line-186">    *</span>
-<span class="source-line-no">187</span><span id="line-187">    *    &lt;jc&gt;// Option #2 - Getters and setters.</span>
-<span class="source-line-no">188</span><span id="line-188">    *    // Method names can be anything.</span>
-<span class="source-line-no">189</span><span id="line-189">    *    // Getter must return a Map with String keys.</span>
-<span class="source-line-no">190</span><span id="line-190">    *    // Setter must take in two arguments.&lt;/jc&gt;</span>
-<span class="source-line-no">191</span><span id="line-191">    *    &lt;jk&gt;public class&lt;/jk&gt; BeanWithDynaMethods {</span>
-<span class="source-line-no">192</span><span id="line-192">    *</span>
-<span class="source-line-no">193</span><span id="line-193">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"*"&lt;/js&gt;)</span>
-<span class="source-line-no">194</span><span id="line-194">    *       &lt;jk&gt;public&lt;/jk&gt; Map&amp;lt;String,Object&amp;gt; getMyExtraStuff() {</span>
-<span class="source-line-no">195</span><span id="line-195">    *          ...</span>
-<span class="source-line-no">196</span><span id="line-196">    *       }</span>
-<span class="source-line-no">197</span><span id="line-197">    *</span>
-<span class="source-line-no">198</span><span id="line-198">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"*"&lt;/js&gt;)</span>
-<span class="source-line-no">199</span><span id="line-199">    *       &lt;jk&gt;public void&lt;/jk&gt; setAnExtraField(String &lt;jv&gt;name&lt;/jv&gt;, Object &lt;jv&gt;value&lt;/jv&gt;) {</span>
-<span class="source-line-no">200</span><span id="line-200">    *          ...</span>
-<span class="source-line-no">201</span><span id="line-201">    *       }</span>
-<span class="source-line-no">202</span><span id="line-202">    *    }</span>
-<span class="source-line-no">203</span><span id="line-203">    * &lt;/p&gt;</span>
-<span class="source-line-no">204</span><span id="line-204">    *</span>
-<span class="source-line-no">205</span><span id="line-205">    * &lt;div class='info'&gt;</span>
-<span class="source-line-no">206</span><span id="line-206">    *       Note that the {@link Name @Name} annotation can also be used for identifying a property name.</span>
-<span class="source-line-no">207</span><span id="line-207">    * &lt;/div&gt;</span>
-<span class="source-line-no">208</span><span id="line-208">    *</span>
-<span class="source-line-no">209</span><span id="line-209">    * @return The annotation value.</span>
-<span class="source-line-no">210</span><span id="line-210">    */</span>
-<span class="source-line-no">211</span><span id="line-211">   String name() default "";</span>
-<span class="source-line-no">212</span><span id="line-212"></span>
-<span class="source-line-no">213</span><span id="line-213">   /**</span>
-<span class="source-line-no">214</span><span id="line-214">    * For bean properties of maps and collections, this annotation can be used to identify the class types of the</span>
-<span class="source-line-no">215</span><span id="line-215">    * contents of the bean property object when the generic parameter types are interfaces or abstract classes.</span>
-<span class="source-line-no">216</span><span id="line-216">    *</span>
-<span class="source-line-no">217</span><span id="line-217">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">218</span><span id="line-218">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">219</span><span id="line-219">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
-<span class="source-line-no">220</span><span id="line-220">    *</span>
-<span class="source-line-no">221</span><span id="line-221">    *       &lt;jc&gt;// Identify concrete map type with String keys and Integer values.&lt;/jc&gt;</span>
-<span class="source-line-no">222</span><span id="line-222">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(type=HashMap.&lt;jk&gt;class&lt;/jk&gt;, params={String.&lt;jk&gt;class&lt;/jk&gt;,Integer.&lt;jk&gt;class&lt;/jk&gt;})</span>
-<span class="source-line-no">223</span><span id="line-223">    *       &lt;jk&gt;public&lt;/jk&gt; Map &lt;jf&gt;p1&lt;/jf&gt;;</span>
-<span class="source-line-no">224</span><span id="line-224">    *    }</span>
-<span class="source-line-no">225</span><span id="line-225">    * &lt;/p&gt;</span>
-<span class="source-line-no">226</span><span id="line-226">    *</span>
-<span class="source-line-no">227</span><span id="line-227">    * @return The annotation value.</span>
-<span class="source-line-no">228</span><span id="line-228">    */</span>
-<span class="source-line-no">229</span><span id="line-229">   Class&lt;?&gt;[] params() default {};</span>
-<span class="source-line-no">230</span><span id="line-230"></span>
-<span class="source-line-no">231</span><span id="line-231">   /**</span>
-<span class="source-line-no">232</span><span id="line-232">    * Marks this property as required on input.</span>
-<span class="source-line-no">233</span><span id="line-233">    *</span>
-<span class="source-line-no">234</span><span id="line-234">    * &lt;p&gt;</span>
-<span class="source-line-no">235</span><span id="line-235">    * When &lt;jk&gt;true&lt;/jk&gt;, parsers (and {@code Map}-to-bean conversion) throw a</span>
-<span class="source-line-no">236</span><span id="line-236">    * {@code org.apache.juneau.marshall.parser.MissingRequiredPropertyException} if the input does not contain this</span>
-<span class="source-line-no">237</span><span id="line-237">    * property.  The check runs once per bean, before the bean is constructed, so records and constructor-argument</span>
-<span class="source-line-no">238</span><span id="line-238">    * beans get a clear error instead of a constructor failure.</span>
-<span class="source-line-no">239</span><span id="line-239">    *</span>
-<span class="source-line-no">240</span><span id="line-240">    * &lt;p&gt;</span>
-<span class="source-line-no">241</span><span id="line-241">    * "Present" means the key appears in the input.  An explicit &lt;jk&gt;null&lt;/jk&gt; value counts as present; use your own</span>
-<span class="source-line-no">242</span><span id="line-242">    * validation (or a compact record constructor) to reject null values.</span>
-<span class="source-line-no">243</span><span id="line-243">    *</span>
-<span class="source-line-no">244</span><span id="line-244">    * &lt;p&gt;</span>
-<span class="source-line-no">245</span><span id="line-245">    * The flag is OR-merged across the field, getter and setter: annotating any one of them makes the property required.</span>
-<span class="source-line-no">246</span><span id="line-246">    * Wrapping an existing object (for example {@code MarshallingSession.toBeanMap(Object)}) never checks.</span>
-<span class="source-line-no">247</span><span id="line-247">    *</span>
-<span class="source-line-no">248</span><span id="line-248">    * &lt;p&gt;</span>
-<span class="source-line-no">249</span><span id="line-249">    * This attribute is independent of {@code @Schema(required)}, which only affects generated schema documentation and</span>
-<span class="source-line-no">250</span><span id="line-250">    * HTTP part validation.</span>
-<span class="source-line-no">251</span><span id="line-251">    *</span>
-<span class="source-line-no">252</span><span id="line-252">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">253</span><span id="line-253">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">254</span><span id="line-254">    *    &lt;jk&gt;public record&lt;/jk&gt; Person(&lt;ja&gt;@BeanProp&lt;/ja&gt;(required=&lt;jk&gt;true&lt;/jk&gt;) String &lt;jv&gt;name&lt;/jv&gt;, Integer &lt;jv&gt;age&lt;/jv&gt;) {}</span>
-<span class="source-line-no">255</span><span id="line-255">    *</span>
-<span class="source-line-no">256</span><span id="line-256">    *    &lt;jc&gt;// Throws MissingRequiredPropertyException:</span>
-<span class="source-line-no">257</span><span id="line-257">    *    //   Missing required properties on bean class 'Person': [name]&lt;/jc&gt;</span>
-<span class="source-line-no">258</span><span id="line-258">    *    JsonParser.&lt;jsf&gt;DEFAULT&lt;/jsf&gt;.read(&lt;js&gt;"{\"age\":30}"&lt;/js&gt;, Person.&lt;jk&gt;class&lt;/jk&gt;);</span>
-<span class="source-line-no">259</span><span id="line-259">    *</span>
-<span class="source-line-no">260</span><span id="line-260">    *    &lt;jc&gt;// OK: explicit null counts as present.&lt;/jc&gt;</span>
-<span class="source-line-no">261</span><span id="line-261">    *    JsonParser.&lt;jsf&gt;DEFAULT&lt;/jsf&gt;.read(&lt;js&gt;"{\"name\":null}"&lt;/js&gt;, Person.&lt;jk&gt;class&lt;/jk&gt;);</span>
-<span class="source-line-no">262</span><span id="line-262">    * &lt;/p&gt;</span>
-<span class="source-line-no">263</span><span id="line-263">    *</span>
-<span class="source-line-no">264</span><span id="line-264">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">265</span><span id="line-265">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">266</span><span id="line-266">    *       A required property must be writable (a field, setter or constructor argument).  Marking a read-only</span>
-<span class="source-line-no">267</span><span id="line-267">    *       property required fails when the bean metadata is built.</span>
-<span class="source-line-no">268</span><span id="line-268">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">269</span><span id="line-269">    *       For builder-based beans, put the annotation on the builder's setter.</span>
-<span class="source-line-no">270</span><span id="line-270">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">271</span><span id="line-271">    *       On a non-record bean, put the annotation on the field or getter; it is not read from constructor parameters.</span>
-<span class="source-line-no">272</span><span id="line-272">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">273</span><span id="line-273">    *       In REST methods, a missing required property in an {@code @Content} body produces &lt;c&gt;400 Bad Request&lt;/c&gt;.</span>
-<span class="source-line-no">274</span><span id="line-274">    * &lt;/ul&gt;</span>
-<span class="source-line-no">275</span><span id="line-275">    *</span>
-<span class="source-line-no">276</span><span id="line-276">    * @return &lt;jk&gt;true&lt;/jk&gt; if this property must be present in the input.</span>
-<span class="source-line-no">277</span><span id="line-277">    */</span>
-<span class="source-line-no">278</span><span id="line-278">   boolean required() default false;</span>
-<span class="source-line-no">279</span><span id="line-279"></span>
-<span class="source-line-no">280</span><span id="line-280">   /**</span>
-<span class="source-line-no">281</span><span id="line-281">    * Identifies a property as read-only.</span>
-<span class="source-line-no">282</span><span id="line-282">    *</span>
-<span class="source-line-no">283</span><span id="line-283">    * &lt;p&gt;</span>
-<span class="source-line-no">284</span><span id="line-284">    * Serializers will serialize such properties as usual, but parsers will silently ignore them.</span>
-<span class="source-line-no">285</span><span id="line-285">    *</span>
-<span class="source-line-no">286</span><span id="line-286">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">287</span><span id="line-287">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">288</span><span id="line-288">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
-<span class="source-line-no">289</span><span id="line-289">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(ro=&lt;js&gt;"true"&lt;/js&gt;)</span>
-<span class="source-line-no">290</span><span id="line-290">    *       &lt;jk&gt;public float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
-<span class="source-line-no">291</span><span id="line-291">    *    }</span>
-<span class="source-line-no">292</span><span id="line-292">    * &lt;/p&gt;</span>
-<span class="source-line-no">293</span><span id="line-293">    *</span>
-<span class="source-line-no">294</span><span id="line-294">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">295</span><span id="line-295">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">296</span><span id="line-296">    *       &lt;b&gt;Java Records:&lt;/b&gt; Marking record components as read-only is not supported during parsing.</span>
-<span class="source-line-no">297</span><span id="line-297">    *       Because records are immutable, all components must be provided to the canonical constructor.</span>
-<span class="source-line-no">298</span><span id="line-298">    *       Read-only components will be serialized as usual, but the parser will be unable to instantiate the</span>
-<span class="source-line-no">299</span><span id="line-299">    *       record if the read-only component values are missing from the input.</span>
-<span class="source-line-no">300</span><span id="line-300">    * &lt;/ul&gt;</span>
-<span class="source-line-no">301</span><span id="line-301">    *</span>
-<span class="source-line-no">302</span><span id="line-302">    * @return The annotation value.</span>
-<span class="source-line-no">303</span><span id="line-303">    */</span>
-<span class="source-line-no">304</span><span id="line-304">   String ro() default "";</span>
-<span class="source-line-no">305</span><span id="line-305"></span>
-<span class="source-line-no">306</span><span id="line-306">   /**</span>
-<span class="source-line-no">307</span><span id="line-307">    * Identifies a specialized class type for the property.</span>
-<span class="source-line-no">308</span><span id="line-308">    *</span>
-<span class="source-line-no">309</span><span id="line-309">    * &lt;p&gt;</span>
-<span class="source-line-no">310</span><span id="line-310">    * Normally this can be inferred through reflection of the field type or getter return type.</span>
-<span class="source-line-no">311</span><span id="line-311">    * However, you'll want to specify this value if you're parsing beans where the bean property class is an interface</span>
-<span class="source-line-no">312</span><span id="line-312">    * or abstract class to identify the bean type to instantiate.</span>
-<span class="source-line-no">313</span><span id="line-313">    * Otherwise, you may cause an {@link InstantiationException} when trying to set these fields.</span>
-<span class="source-line-no">314</span><span id="line-314">    *</span>
-<span class="source-line-no">315</span><span id="line-315">    * &lt;p&gt;</span>
-<span class="source-line-no">316</span><span id="line-316">    * This property must denote a concrete bean class with a no-arg constructor.</span>
-<span class="source-line-no">317</span><span id="line-317">    *</span>
-<span class="source-line-no">318</span><span id="line-318">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">319</span><span id="line-319">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">320</span><span id="line-320">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
-<span class="source-line-no">321</span><span id="line-321">    *</span>
-<span class="source-line-no">322</span><span id="line-322">    *       &lt;jc&gt;// Identify concrete map type.&lt;/jc&gt;</span>
-<span class="source-line-no">323</span><span id="line-323">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(type=HashMap.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">324</span><span id="line-324">    *       &lt;jk&gt;public&lt;/jk&gt; Map &lt;jf&gt;p1&lt;/jf&gt;;</span>
-<span class="source-line-no">325</span><span id="line-325">    *    }</span>
-<span class="source-line-no">326</span><span id="line-326">    * &lt;/p&gt;</span>
-<span class="source-line-no">327</span><span id="line-327">    *</span>
-<span class="source-line-no">328</span><span id="line-328">    * @return The annotation value.</span>
-<span class="source-line-no">329</span><span id="line-329">    */</span>
-<span class="source-line-no">330</span><span id="line-330">   Class&lt;?&gt; type() default void.class;</span>
-<span class="source-line-no">331</span><span id="line-331"></span>
-<span class="source-line-no">332</span><span id="line-332">   /**</span>
-<span class="source-line-no">333</span><span id="line-333">    * A synonym for {@link #name()}.</span>
-<span class="source-line-no">334</span><span id="line-334">    *</span>
-<span class="source-line-no">335</span><span id="line-335">    * &lt;p&gt;</span>
-<span class="source-line-no">336</span><span id="line-336">    * The following annotations are equivalent:</span>
-<span class="source-line-no">337</span><span id="line-337">    *</span>
-<span class="source-line-no">338</span><span id="line-338">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">339</span><span id="line-339">    *    &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"foo"&lt;/js&gt;)</span>
-<span class="source-line-no">340</span><span id="line-340">    *</span>
-<span class="source-line-no">341</span><span id="line-341">    *    &lt;ja&gt;@BeanProp&lt;/ja&gt;(&lt;js&gt;"foo"&lt;/js&gt;)</span>
-<span class="source-line-no">342</span><span id="line-342">    * &lt;/p&gt;</span>
-<span class="source-line-no">343</span><span id="line-343">    *</span>
-<span class="source-line-no">344</span><span id="line-344">    * @return The annotation value.</span>
-<span class="source-line-no">345</span><span id="line-345">    */</span>
-<span class="source-line-no">346</span><span id="line-346">   String value() default "";</span>
-<span class="source-line-no">347</span><span id="line-347"></span>
-<span class="source-line-no">348</span><span id="line-348">   /**</span>
-<span class="source-line-no">349</span><span id="line-349">    * Identifies a property as write-only.</span>
-<span class="source-line-no">350</span><span id="line-350">    *</span>
-<span class="source-line-no">351</span><span id="line-351">    * &lt;p&gt;</span>
-<span class="source-line-no">352</span><span id="line-352">    * Parsers will parse such properties as usual, but serializers will silently ignore them.</span>
-<span class="source-line-no">353</span><span id="line-353">    *</span>
-<span class="source-line-no">354</span><span id="line-354">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">355</span><span id="line-355">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">356</span><span id="line-356">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
-<span class="source-line-no">357</span><span id="line-357">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(wo=&lt;js&gt;"true"&lt;/js&gt;)</span>
-<span class="source-line-no">358</span><span id="line-358">    *       &lt;jk&gt;public float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
-<span class="source-line-no">359</span><span id="line-359">    *    }</span>
-<span class="source-line-no">360</span><span id="line-360">    * &lt;/p&gt;</span>
-<span class="source-line-no">361</span><span id="line-361">    *</span>
-<span class="source-line-no">362</span><span id="line-362">    * @return The annotation value.</span>
-<span class="source-line-no">363</span><span id="line-363">    */</span>
-<span class="source-line-no">364</span><span id="line-364">   String wo() default "";</span>
-<span class="source-line-no">365</span><span id="line-365">}</span>
+<span class="source-line-no">080</span><span id="line-80">    */</span>
+<span class="source-line-no">081</span><span id="line-81">   String summary() default "";</span>
+<span class="source-line-no">082</span><span id="line-82"></span>
+<span class="source-line-no">083</span><span id="line-83">   /**</span>
+<span class="source-line-no">084</span><span id="line-84">    * Element type for streaming/consuming bean properties.</span>
+<span class="source-line-no">085</span><span id="line-85">    *</span>
+<span class="source-line-no">086</span><span id="line-86">    * &lt;p&gt;</span>
+<span class="source-line-no">087</span><span id="line-87">    * Specifies the element type for properties of type {@link Stream},</span>
+<span class="source-line-no">088</span><span id="line-88">    * {@link BeanSupplier},</span>
+<span class="source-line-no">089</span><span id="line-89">    * {@link BeanConsumer}, or</span>
+<span class="source-line-no">090</span><span id="line-90">    * {@link BeanChannel} when type erasure prevents</span>
+<span class="source-line-no">091</span><span id="line-91">    * the framework from inferring the generic type argument at runtime.</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * &lt;p&gt;</span>
+<span class="source-line-no">094</span><span id="line-94">    * This attribute also supports:</span>
+<span class="source-line-no">095</span><span id="line-95">    * &lt;ul&gt;</span>
+<span class="source-line-no">096</span><span id="line-96">    *    &lt;li&gt;&lt;b&gt;Narrowing&lt;/b&gt; - Specify a more specific subtype than the declared type</span>
+<span class="source-line-no">097</span><span id="line-97">    *    &lt;li&gt;&lt;b&gt;Concrete implementation&lt;/b&gt; - Specify a concrete class for an abstract/interface element type</span>
+<span class="source-line-no">098</span><span id="line-98">    * &lt;/ul&gt;</span>
+<span class="source-line-no">099</span><span id="line-99">    *</span>
+<span class="source-line-no">100</span><span id="line-100">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">101</span><span id="line-101">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">102</span><span id="line-102">    *    &lt;jk&gt;public class&lt;/jk&gt; OrderCollection {</span>
+<span class="source-line-no">103</span><span id="line-103">    *       &lt;jc&gt;// Stream property - element type cannot be inferred at runtime due to erasure&lt;/jc&gt;</span>
+<span class="source-line-no">104</span><span id="line-104">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(elementType=Order.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">105</span><span id="line-105">    *       &lt;jk&gt;public&lt;/jk&gt; Stream&amp;lt;Order&amp;gt; getOrders() { ... }</span>
+<span class="source-line-no">106</span><span id="line-106">    *</span>
+<span class="source-line-no">107</span><span id="line-107">    *       &lt;jc&gt;// BeanChannel with concrete impl specified instead of abstract element type&lt;/jc&gt;</span>
+<span class="source-line-no">108</span><span id="line-108">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(elementType=ConcreteItem.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">109</span><span id="line-109">    *       &lt;jk&gt;public&lt;/jk&gt; BeanChannel&amp;lt;AbstractItem&amp;gt; getItems() { ... }</span>
+<span class="source-line-no">110</span><span id="line-110">    *    }</span>
+<span class="source-line-no">111</span><span id="line-111">    * &lt;/p&gt;</span>
+<span class="source-line-no">112</span><span id="line-112">    *</span>
+<span class="source-line-no">113</span><span id="line-113">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">114</span><span id="line-114">    *    &lt;li class='jc'&gt;{@link BeanSupplier}</span>
+<span class="source-line-no">115</span><span id="line-115">    *    &lt;li class='jc'&gt;{@link BeanConsumer}</span>
+<span class="source-line-no">116</span><span id="line-116">    *    &lt;li class='jc'&gt;{@link BeanChannel}</span>
+<span class="source-line-no">117</span><span id="line-117">    * &lt;/ul&gt;</span>
+<span class="source-line-no">118</span><span id="line-118">    *</span>
+<span class="source-line-no">119</span><span id="line-119">    * @return The annotation value.</span>
+<span class="source-line-no">120</span><span id="line-120">    */</span>
+<span class="source-line-no">121</span><span id="line-121">   Class&lt;?&gt; elementType() default void.class;</span>
+<span class="source-line-no">122</span><span id="line-122"></span>
+<span class="source-line-no">123</span><span id="line-123">   /**</span>
+<span class="source-line-no">124</span><span id="line-124">    * Bean factory class for this property's value.</span>
+<span class="source-line-no">125</span><span id="line-125">    *</span>
+<span class="source-line-no">126</span><span id="line-126">    * &lt;p&gt;</span>
+<span class="source-line-no">127</span><span id="line-127">    * Specifies a {@link BeanFactory} class to use when instantiating</span>
+<span class="source-line-no">128</span><span id="line-128">    * the value of this specific bean property, overriding the class-level {@link BeanType#factory()} if present.</span>
+<span class="source-line-no">129</span><span id="line-129">    *</span>
+<span class="source-line-no">130</span><span id="line-130">    * &lt;p&gt;</span>
+<span class="source-line-no">131</span><span id="line-131">    * When a factory class is specified, the framework resolves it in the following order:</span>
+<span class="source-line-no">132</span><span id="line-132">    * &lt;ol&gt;</span>
+<span class="source-line-no">133</span><span id="line-133">    *    &lt;li&gt;Look up the factory class in the configured {@link BeanStore}</span>
+<span class="source-line-no">134</span><span id="line-134">    *    &lt;li&gt;Attempt direct instantiation via no-arg constructor or {@code getInstance()} static method</span>
+<span class="source-line-no">135</span><span id="line-135">    *    &lt;li&gt;Throw {@link IllegalArgumentException} if both fail</span>
+<span class="source-line-no">136</span><span id="line-136">    * &lt;/ol&gt;</span>
+<span class="source-line-no">137</span><span id="line-137">    *</span>
+<span class="source-line-no">138</span><span id="line-138">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">139</span><span id="line-139">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">140</span><span id="line-140">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
+<span class="source-line-no">141</span><span id="line-141">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(factory=ItemChannelFactory.&lt;jk&gt;class&lt;/jk&gt;, elementType=Item.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">142</span><span id="line-142">    *       &lt;jk&gt;public&lt;/jk&gt; BeanChannel&amp;lt;Item&amp;gt; getItems() { ... }</span>
+<span class="source-line-no">143</span><span id="line-143">    *    }</span>
+<span class="source-line-no">144</span><span id="line-144">    * &lt;/p&gt;</span>
+<span class="source-line-no">145</span><span id="line-145">    *</span>
+<span class="source-line-no">146</span><span id="line-146">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">    *    &lt;li class='jc'&gt;{@link BeanFactory}</span>
+<span class="source-line-no">148</span><span id="line-148">    *    &lt;li class='ja'&gt;{@link BeanType#factory()}</span>
+<span class="source-line-no">149</span><span id="line-149">    * &lt;/ul&gt;</span>
+<span class="source-line-no">150</span><span id="line-150">    *</span>
+<span class="source-line-no">151</span><span id="line-151">    * @return The annotation value.</span>
+<span class="source-line-no">152</span><span id="line-152">    */</span>
+<span class="source-line-no">153</span><span id="line-153">   @SuppressWarnings({</span>
+<span class="source-line-no">154</span><span id="line-154">      "rawtypes" // Raw BeanFactory type required for annotation attribute declaration</span>
+<span class="source-line-no">155</span><span id="line-155">   })</span>
+<span class="source-line-no">156</span><span id="line-156">   Class&lt;? extends BeanFactory&gt; factory() default BeanFactory.Void.class;</span>
+<span class="source-line-no">157</span><span id="line-157"></span>
+<span class="source-line-no">158</span><span id="line-158">   /**</span>
+<span class="source-line-no">159</span><span id="line-159">    * Identifies the name of the property.</span>
+<span class="source-line-no">160</span><span id="line-160">    *</span>
+<span class="source-line-no">161</span><span id="line-161">    * &lt;p&gt;</span>
+<span class="source-line-no">162</span><span id="line-162">    * Normally, this is automatically inferred from the field name or getter method name of the property.</span>
+<span class="source-line-no">163</span><span id="line-163">    * However, this property can be used to assign a different property name from the automatically inferred value.</span>
+<span class="source-line-no">164</span><span id="line-164">    *</span>
+<span class="source-line-no">165</span><span id="line-165">    * &lt;h4 class='topic'&gt;Dynamic beans&lt;/h4&gt;</span>
+<span class="source-line-no">166</span><span id="line-166">    * &lt;p&gt;</span>
+<span class="source-line-no">167</span><span id="line-167">    * On a &lt;strong&gt;field&lt;/strong&gt; whose type is not a {@link Map}, &lt;js&gt;"*"&lt;/js&gt; does not create a dynamic property:</span>
+<span class="source-line-no">168</span><span id="line-168">    * the property name is the field name (same as omitting {@code name}/{@code value}), while other attributes on</span>
+<span class="source-line-no">169</span><span id="line-169">    * this annotation still apply.</span>
+<span class="source-line-no">170</span><span id="line-170">    * &lt;/p&gt;</span>
+<span class="source-line-no">171</span><span id="line-171">    * &lt;p&gt;</span>
+<span class="source-line-no">172</span><span id="line-172">    * The bean property named &lt;js&gt;"*"&lt;/js&gt; is the designated "dynamic property" which allows for "extra" bean</span>
+<span class="source-line-no">173</span><span id="line-173">    * properties not otherwise defined.</span>
+<span class="source-line-no">174</span><span id="line-174">    *</span>
+<span class="source-line-no">175</span><span id="line-175">    * &lt;p&gt;</span>
+<span class="source-line-no">176</span><span id="line-176">    * The following examples show how to define dynamic bean properties.</span>
+<span class="source-line-no">177</span><span id="line-177">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">178</span><span id="line-178">    *    &lt;jc&gt;// Option #1 - A simple public Map field.</span>
+<span class="source-line-no">179</span><span id="line-179">    *    // The field name can be anything.&lt;/jc&gt;</span>
+<span class="source-line-no">180</span><span id="line-180">    *    &lt;jk&gt;public class&lt;/jk&gt; BeanWithDynaField {</span>
+<span class="source-line-no">181</span><span id="line-181">    *</span>
+<span class="source-line-no">182</span><span id="line-182">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"*"&lt;/js&gt;)</span>
+<span class="source-line-no">183</span><span id="line-183">    *       &lt;jk&gt;public&lt;/jk&gt; Map&amp;lt;String,Object&amp;gt; &lt;jf&gt;extraStuff&lt;/jf&gt; = &lt;jk&gt;new&lt;/jk&gt; LinkedHashMap&amp;lt;&amp;gt;();</span>
+<span class="source-line-no">184</span><span id="line-184">    *    }</span>
+<span class="source-line-no">185</span><span id="line-185">    *</span>
+<span class="source-line-no">186</span><span id="line-186">    *    &lt;jc&gt;// Option #2 - Getters and setters.</span>
+<span class="source-line-no">187</span><span id="line-187">    *    // Method names can be anything.</span>
+<span class="source-line-no">188</span><span id="line-188">    *    // Getter must return a Map with String keys.</span>
+<span class="source-line-no">189</span><span id="line-189">    *    // Setter must take in two arguments.&lt;/jc&gt;</span>
+<span class="source-line-no">190</span><span id="line-190">    *    &lt;jk&gt;public class&lt;/jk&gt; BeanWithDynaMethods {</span>
+<span class="source-line-no">191</span><span id="line-191">    *</span>
+<span class="source-line-no">192</span><span id="line-192">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"*"&lt;/js&gt;)</span>
+<span class="source-line-no">193</span><span id="line-193">    *       &lt;jk&gt;public&lt;/jk&gt; Map&amp;lt;String,Object&amp;gt; getMyExtraStuff() {</span>
+<span class="source-line-no">194</span><span id="line-194">    *          ...</span>
+<span class="source-line-no">195</span><span id="line-195">    *       }</span>
+<span class="source-line-no">196</span><span id="line-196">    *</span>
+<span class="source-line-no">197</span><span id="line-197">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"*"&lt;/js&gt;)</span>
+<span class="source-line-no">198</span><span id="line-198">    *       &lt;jk&gt;public void&lt;/jk&gt; setAnExtraField(String &lt;jv&gt;name&lt;/jv&gt;, Object &lt;jv&gt;value&lt;/jv&gt;) {</span>
+<span class="source-line-no">199</span><span id="line-199">    *          ...</span>
+<span class="source-line-no">200</span><span id="line-200">    *       }</span>
+<span class="source-line-no">201</span><span id="line-201">    *    }</span>
+<span class="source-line-no">202</span><span id="line-202">    * &lt;/p&gt;</span>
+<span class="source-line-no">203</span><span id="line-203">    *</span>
+<span class="source-line-no">204</span><span id="line-204">    * &lt;div class='info'&gt;</span>
+<span class="source-line-no">205</span><span id="line-205">    *       Note that the {@link Name @Name} annotation can also be used for identifying a property name.</span>
+<span class="source-line-no">206</span><span id="line-206">    * &lt;/div&gt;</span>
+<span class="source-line-no">207</span><span id="line-207">    *</span>
+<span class="source-line-no">208</span><span id="line-208">    * @return The annotation value.</span>
+<span class="source-line-no">209</span><span id="line-209">    */</span>
+<span class="source-line-no">210</span><span id="line-210">   String name() default "";</span>
+<span class="source-line-no">211</span><span id="line-211"></span>
+<span class="source-line-no">212</span><span id="line-212">   /**</span>
+<span class="source-line-no">213</span><span id="line-213">    * For bean properties of maps and collections, this annotation can be used to identify the class types of the</span>
+<span class="source-line-no">214</span><span id="line-214">    * contents of the bean property object when the generic parameter types are interfaces or abstract classes.</span>
+<span class="source-line-no">215</span><span id="line-215">    *</span>
+<span class="source-line-no">216</span><span id="line-216">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">217</span><span id="line-217">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">218</span><span id="line-218">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
+<span class="source-line-no">219</span><span id="line-219">    *</span>
+<span class="source-line-no">220</span><span id="line-220">    *       &lt;jc&gt;// Identify concrete map type with String keys and Integer values.&lt;/jc&gt;</span>
+<span class="source-line-no">221</span><span id="line-221">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(type=HashMap.&lt;jk&gt;class&lt;/jk&gt;, params={String.&lt;jk&gt;class&lt;/jk&gt;,Integer.&lt;jk&gt;class&lt;/jk&gt;})</span>
+<span class="source-line-no">222</span><span id="line-222">    *       &lt;jk&gt;public&lt;/jk&gt; Map &lt;jf&gt;p1&lt;/jf&gt;;</span>
+<span class="source-line-no">223</span><span id="line-223">    *    }</span>
+<span class="source-line-no">224</span><span id="line-224">    * &lt;/p&gt;</span>
+<span class="source-line-no">225</span><span id="line-225">    *</span>
+<span class="source-line-no">226</span><span id="line-226">    * @return The annotation value.</span>
+<span class="source-line-no">227</span><span id="line-227">    */</span>
+<span class="source-line-no">228</span><span id="line-228">   Class&lt;?&gt;[] params() default {};</span>
+<span class="source-line-no">229</span><span id="line-229"></span>
+<span class="source-line-no">230</span><span id="line-230">   /**</span>
+<span class="source-line-no">231</span><span id="line-231">    * Marks this property as required on input.</span>
+<span class="source-line-no">232</span><span id="line-232">    *</span>
+<span class="source-line-no">233</span><span id="line-233">    * &lt;p&gt;</span>
+<span class="source-line-no">234</span><span id="line-234">    * When &lt;jk&gt;true&lt;/jk&gt;, parsers (and {@code Map}-to-bean conversion) throw a</span>
+<span class="source-line-no">235</span><span id="line-235">    * {@code org.apache.juneau.marshall.parser.MissingRequiredPropertyException} if the input does not contain this</span>
+<span class="source-line-no">236</span><span id="line-236">    * property.  The check runs once per bean, before the bean is constructed, so records and constructor-argument</span>
+<span class="source-line-no">237</span><span id="line-237">    * beans get a clear error instead of a constructor failure.</span>
+<span class="source-line-no">238</span><span id="line-238">    *</span>
+<span class="source-line-no">239</span><span id="line-239">    * &lt;p&gt;</span>
+<span class="source-line-no">240</span><span id="line-240">    * "Present" means the key appears in the input.  An explicit &lt;jk&gt;null&lt;/jk&gt; value counts as present; use your own</span>
+<span class="source-line-no">241</span><span id="line-241">    * validation (or a compact record constructor) to reject null values.</span>
+<span class="source-line-no">242</span><span id="line-242">    *</span>
+<span class="source-line-no">243</span><span id="line-243">    * &lt;p&gt;</span>
+<span class="source-line-no">244</span><span id="line-244">    * The flag is OR-merged across the field, getter and setter: annotating any one of them makes the property required.</span>
+<span class="source-line-no">245</span><span id="line-245">    * Wrapping an existing object (for example {@code MarshallingSession.toBeanMap(Object)}) never checks.</span>
+<span class="source-line-no">246</span><span id="line-246">    *</span>
+<span class="source-line-no">247</span><span id="line-247">    * &lt;p&gt;</span>
+<span class="source-line-no">248</span><span id="line-248">    * This attribute is independent of {@code @Schema(required)}, which only affects generated schema documentation and</span>
+<span class="source-line-no">249</span><span id="line-249">    * HTTP part validation.</span>
+<span class="source-line-no">250</span><span id="line-250">    *</span>
+<span class="source-line-no">251</span><span id="line-251">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">252</span><span id="line-252">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">253</span><span id="line-253">    *    &lt;jk&gt;public record&lt;/jk&gt; Person(&lt;ja&gt;@BeanProp&lt;/ja&gt;(required=&lt;jk&gt;true&lt;/jk&gt;) String &lt;jv&gt;name&lt;/jv&gt;, Integer &lt;jv&gt;age&lt;/jv&gt;) {}</span>
+<span class="source-line-no">254</span><span id="line-254">    *</span>
+<span class="source-line-no">255</span><span id="line-255">    *    &lt;jc&gt;// Throws MissingRequiredPropertyException:</span>
+<span class="source-line-no">256</span><span id="line-256">    *    //   Missing required properties on bean class 'Person': [name]&lt;/jc&gt;</span>
+<span class="source-line-no">257</span><span id="line-257">    *    JsonParser.&lt;jsf&gt;DEFAULT&lt;/jsf&gt;.read(&lt;js&gt;"{\"age\":30}"&lt;/js&gt;, Person.&lt;jk&gt;class&lt;/jk&gt;);</span>
+<span class="source-line-no">258</span><span id="line-258">    *</span>
+<span class="source-line-no">259</span><span id="line-259">    *    &lt;jc&gt;// OK: explicit null counts as present.&lt;/jc&gt;</span>
+<span class="source-line-no">260</span><span id="line-260">    *    JsonParser.&lt;jsf&gt;DEFAULT&lt;/jsf&gt;.read(&lt;js&gt;"{\"name\":null}"&lt;/js&gt;, Person.&lt;jk&gt;class&lt;/jk&gt;);</span>
+<span class="source-line-no">261</span><span id="line-261">    * &lt;/p&gt;</span>
+<span class="source-line-no">262</span><span id="line-262">    *</span>
+<span class="source-line-no">263</span><span id="line-263">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">264</span><span id="line-264">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">265</span><span id="line-265">    *       A required property must be writable (a field, setter or constructor argument).  Marking a read-only</span>
+<span class="source-line-no">266</span><span id="line-266">    *       property required fails when the bean metadata is built.</span>
+<span class="source-line-no">267</span><span id="line-267">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">268</span><span id="line-268">    *       For builder-based beans, put the annotation on the builder's setter.</span>
+<span class="source-line-no">269</span><span id="line-269">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">270</span><span id="line-270">    *       On a non-record bean, put the annotation on the field or getter; it is not read from constructor parameters.</span>
+<span class="source-line-no">271</span><span id="line-271">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">272</span><span id="line-272">    *       In REST methods, a missing required property in an {@code @Content} body produces &lt;c&gt;400 Bad Request&lt;/c&gt;.</span>
+<span class="source-line-no">273</span><span id="line-273">    * &lt;/ul&gt;</span>
+<span class="source-line-no">274</span><span id="line-274">    *</span>
+<span class="source-line-no">275</span><span id="line-275">    * @return &lt;jk&gt;true&lt;/jk&gt; if this property must be present in the input.</span>
+<span class="source-line-no">276</span><span id="line-276">    */</span>
+<span class="source-line-no">277</span><span id="line-277">   boolean required() default false;</span>
+<span class="source-line-no">278</span><span id="line-278"></span>
+<span class="source-line-no">279</span><span id="line-279">   /**</span>
+<span class="source-line-no">280</span><span id="line-280">    * Identifies a property as read-only.</span>
+<span class="source-line-no">281</span><span id="line-281">    *</span>
+<span class="source-line-no">282</span><span id="line-282">    * &lt;p&gt;</span>
+<span class="source-line-no">283</span><span id="line-283">    * Serializers will serialize such properties as usual, but parsers will silently ignore them.</span>
+<span class="source-line-no">284</span><span id="line-284">    *</span>
+<span class="source-line-no">285</span><span id="line-285">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">286</span><span id="line-286">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">287</span><span id="line-287">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
+<span class="source-line-no">288</span><span id="line-288">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(ro=&lt;js&gt;"true"&lt;/js&gt;)</span>
+<span class="source-line-no">289</span><span id="line-289">    *       &lt;jk&gt;public float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
+<span class="source-line-no">290</span><span id="line-290">    *    }</span>
+<span class="source-line-no">291</span><span id="line-291">    * &lt;/p&gt;</span>
+<span class="source-line-no">292</span><span id="line-292">    *</span>
+<span class="source-line-no">293</span><span id="line-293">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">294</span><span id="line-294">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">295</span><span id="line-295">    *       &lt;b&gt;Java Records:&lt;/b&gt; Marking record components as read-only is not supported during parsing.</span>
+<span class="source-line-no">296</span><span id="line-296">    *       Because records are immutable, all components must be provided to the canonical constructor.</span>
+<span class="source-line-no">297</span><span id="line-297">    *       Read-only components will be serialized as usual, but the parser will be unable to instantiate the</span>
+<span class="source-line-no">298</span><span id="line-298">    *       record if the read-only component values are missing from the input.</span>
+<span class="source-line-no">299</span><span id="line-299">    * &lt;/ul&gt;</span>
+<span class="source-line-no">300</span><span id="line-300">    *</span>
+<span class="source-line-no">301</span><span id="line-301">    * @return The annotation value.</span>
+<span class="source-line-no">302</span><span id="line-302">    */</span>
+<span class="source-line-no">303</span><span id="line-303">   String ro() default "";</span>
+<span class="source-line-no">304</span><span id="line-304"></span>
+<span class="source-line-no">305</span><span id="line-305">   /**</span>
+<span class="source-line-no">306</span><span id="line-306">    * Identifies a specialized class type for the property.</span>
+<span class="source-line-no">307</span><span id="line-307">    *</span>
+<span class="source-line-no">308</span><span id="line-308">    * &lt;p&gt;</span>
+<span class="source-line-no">309</span><span id="line-309">    * Normally this can be inferred through reflection of the field type or getter return type.</span>
+<span class="source-line-no">310</span><span id="line-310">    * However, you'll want to specify this value if you're parsing beans where the bean property class is an interface</span>
+<span class="source-line-no">311</span><span id="line-311">    * or abstract class to identify the bean type to instantiate.</span>
+<span class="source-line-no">312</span><span id="line-312">    * Otherwise, you may cause an {@link InstantiationException} when trying to set these fields.</span>
+<span class="source-line-no">313</span><span id="line-313">    *</span>
+<span class="source-line-no">314</span><span id="line-314">    * &lt;p&gt;</span>
+<span class="source-line-no">315</span><span id="line-315">    * This property must denote a concrete bean class with a no-arg constructor.</span>
+<span class="source-line-no">316</span><span id="line-316">    *</span>
+<span class="source-line-no">317</span><span id="line-317">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">318</span><span id="line-318">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">319</span><span id="line-319">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
+<span class="source-line-no">320</span><span id="line-320">    *</span>
+<span class="source-line-no">321</span><span id="line-321">    *       &lt;jc&gt;// Identify concrete map type.&lt;/jc&gt;</span>
+<span class="source-line-no">322</span><span id="line-322">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(type=HashMap.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">323</span><span id="line-323">    *       &lt;jk&gt;public&lt;/jk&gt; Map &lt;jf&gt;p1&lt;/jf&gt;;</span>
+<span class="source-line-no">324</span><span id="line-324">    *    }</span>
+<span class="source-line-no">325</span><span id="line-325">    * &lt;/p&gt;</span>
+<span class="source-line-no">326</span><span id="line-326">    *</span>
+<span class="source-line-no">327</span><span id="line-327">    * @return The annotation value.</span>
+<span class="source-line-no">328</span><span id="line-328">    */</span>
+<span class="source-line-no">329</span><span id="line-329">   Class&lt;?&gt; type() default void.class;</span>
+<span class="source-line-no">330</span><span id="line-330"></span>
+<span class="source-line-no">331</span><span id="line-331">   /**</span>
+<span class="source-line-no">332</span><span id="line-332">    * A synonym for {@link #name()}.</span>
+<span class="source-line-no">333</span><span id="line-333">    *</span>
+<span class="source-line-no">334</span><span id="line-334">    * &lt;p&gt;</span>
+<span class="source-line-no">335</span><span id="line-335">    * The following annotations are equivalent:</span>
+<span class="source-line-no">336</span><span id="line-336">    *</span>
+<span class="source-line-no">337</span><span id="line-337">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">338</span><span id="line-338">    *    &lt;ja&gt;@BeanProp&lt;/ja&gt;(name=&lt;js&gt;"foo"&lt;/js&gt;)</span>
+<span class="source-line-no">339</span><span id="line-339">    *</span>
+<span class="source-line-no">340</span><span id="line-340">    *    &lt;ja&gt;@BeanProp&lt;/ja&gt;(&lt;js&gt;"foo"&lt;/js&gt;)</span>
+<span class="source-line-no">341</span><span id="line-341">    * &lt;/p&gt;</span>
+<span class="source-line-no">342</span><span id="line-342">    *</span>
+<span class="source-line-no">343</span><span id="line-343">    * @return The annotation value.</span>
+<span class="source-line-no">344</span><span id="line-344">    */</span>
+<span class="source-line-no">345</span><span id="line-345">   String value() default "";</span>
+<span class="source-line-no">346</span><span id="line-346"></span>
+<span class="source-line-no">347</span><span id="line-347">   /**</span>
+<span class="source-line-no">348</span><span id="line-348">    * Identifies a property as write-only.</span>
+<span class="source-line-no">349</span><span id="line-349">    *</span>
+<span class="source-line-no">350</span><span id="line-350">    * &lt;p&gt;</span>
+<span class="source-line-no">351</span><span id="line-351">    * Parsers will parse such properties as usual, but serializers will silently ignore them.</span>
+<span class="source-line-no">352</span><span id="line-352">    *</span>
+<span class="source-line-no">353</span><span id="line-353">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">354</span><span id="line-354">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">355</span><span id="line-355">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
+<span class="source-line-no">356</span><span id="line-356">    *       &lt;ja&gt;@BeanProp&lt;/ja&gt;(wo=&lt;js&gt;"true"&lt;/js&gt;)</span>
+<span class="source-line-no">357</span><span id="line-357">    *       &lt;jk&gt;public float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
+<span class="source-line-no">358</span><span id="line-358">    *    }</span>
+<span class="source-line-no">359</span><span id="line-359">    * &lt;/p&gt;</span>
+<span class="source-line-no">360</span><span id="line-360">    *</span>
+<span class="source-line-no">361</span><span id="line-361">    * @return The annotation value.</span>
+<span class="source-line-no">362</span><span id="line-362">    */</span>
+<span class="source-line-no">363</span><span id="line-363">   String wo() default "";</span>
+<span class="source-line-no">364</span><span id="line-364">}</span>
 
 
 

@@ -33,9 +33,9 @@
 <a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> java.text.*;
 <a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> java.time.*;
 <a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> java.util.*;
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.inject.*;
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.utils.*;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> java.util.logging.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.inject.*;
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.<strong class="jxr_keyword">rest</strong>.auth.oauth.flow.*;
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.<strong class="jxr_keyword">rest</strong>.server.auth.*;
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  
@@ -109,13 +109,13 @@
 <a class="jxr_linenumber" name="L101" href="#L101">101</a> <em class="jxr_javadoccomment"> * 	&lt;li class='link'&gt;&lt;a class="doclink" href="<a href="https://datatracker.ietf.org/doc/html/rfc7517" target="alexandria_uri">https://datatracker.ietf.org/doc/html/rfc7517</a>"&gt;RFC 7517 — JSON Web Key&lt;/a&gt;</em>
 <a class="jxr_linenumber" name="L102" href="#L102">102</a> <em class="jxr_javadoccomment"> * 	&lt;li class='link'&gt;&lt;a class="doclink" href="<a href="https://juneau.apache.org/docs/topics/RestServerAuthGuards" target="alexandria_uri">https://juneau.apache.org/docs/topics/RestServerAuthGuards</a>"&gt;AuthN Guards — Bearer / API-Key / JWT&lt;/a&gt;</em>
 <a class="jxr_linenumber" name="L103" href="#L103">103</a> <em class="jxr_javadoccomment"> * &lt;/ul&gt;</em>
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> @SuppressWarnings({
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Duplicate string literals are JWT claim names and algorithm identifiers; intentional</em>
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> })
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> JwtTokenValidator <strong class="jxr_keyword">implements</strong> <a name="TokenValidator" href="../../../../../../../org/apache/juneau/rest/server/auth/TokenValidator.html#TokenValidator">TokenValidator</a> {
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> @SuppressWarnings({
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Duplicate string literals are JWT claim names and algorithm identifiers; intentional</em>
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> })
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> JwtTokenValidator <strong class="jxr_keyword">implements</strong> <a name="TokenValidator" href="../../../../../../../org/apache/juneau/rest/server/auth/TokenValidator.html#TokenValidator">TokenValidator</a> {
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Logger LOG = Logger.getLogger(JwtTokenValidator.<strong class="jxr_keyword">class</strong>.getName());
 <a class="jxr_linenumber" name="L111" href="#L111">111</a> 
 <a class="jxr_linenumber" name="L112" href="#L112">112</a> 	<em class="jxr_javadoccomment">/** Maximum clock-skew tolerance the builder will accept. */</em>
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Duration MAX_CLOCK_SKEW = Duration.ofSeconds(300);
@@ -499,106 +499,113 @@
 <a class="jxr_linenumber" name="L491" href="#L491">491</a> 		<strong class="jxr_keyword">if</strong> (alg == <strong class="jxr_keyword">null</strong> || eq(Algorithm.NONE, alg))
 <a class="jxr_linenumber" name="L492" href="#L492">492</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(<span class="jxr_string">"JWT alg \&quot;none\&quot; is not permitted"</span>)
 <a class="jxr_linenumber" name="L493" href="#L493">493</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;alg=none rejected\&quot;"</span>);
-<a class="jxr_linenumber" name="L494" href="#L494">494</a> 		<strong class="jxr_keyword">if</strong> (! algorithms.contains(alg))
-<a class="jxr_linenumber" name="L495" href="#L495">495</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(<span class="jxr_string">"JWT algorithm not allowlisted: "</span> + alg)
-<a class="jxr_linenumber" name="L496" href="#L496">496</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;algorithm not allowed\&quot;"</span>);
-<a class="jxr_linenumber" name="L497" href="#L497">497</a> 
-<a class="jxr_linenumber" name="L498" href="#L498">498</a> 		<em class="jxr_comment">// Verify signature.</em>
-<a class="jxr_linenumber" name="L499" href="#L499">499</a> 		<strong class="jxr_keyword">var</strong> processor = <strong class="jxr_keyword">new</strong> DefaultJWTProcessor&lt;SecurityContext&gt;();
-<a class="jxr_linenumber" name="L500" href="#L500">500</a> 		processor.setJWSTypeVerifier(<strong class="jxr_keyword">new</strong> DefaultJOSEObjectTypeVerifier&lt;&gt;(<strong class="jxr_keyword">null</strong>, JOSEObjectType.JWT,
-<a class="jxr_linenumber" name="L501" href="#L501">501</a> 			<strong class="jxr_keyword">new</strong> JOSEObjectType(<span class="jxr_string">"at+jwt"</span>), <strong class="jxr_keyword">new</strong> JOSEObjectType(<span class="jxr_string">"application/at+jwt"</span>)));
-<a class="jxr_linenumber" name="L502" href="#L502">502</a> 		processor.setJWSKeySelector(<strong class="jxr_keyword">new</strong> JWSVerificationKeySelector&lt;&gt;(algorithms, jwkSource));
-<a class="jxr_linenumber" name="L503" href="#L503">503</a> 		<em class="jxr_comment">// Disable nimbus' internal claims verifier — we run our own below so we control the Clock.</em>
-<a class="jxr_linenumber" name="L504" href="#L504">504</a> 		processor.setJWTClaimsSetVerifier((claims, ctx) -&gt; { <em class="jxr_comment">/* no-op */</em> });
-<a class="jxr_linenumber" name="L505" href="#L505">505</a> 
-<a class="jxr_linenumber" name="L506" href="#L506">506</a> 		JWTClaimsSet claims;
-<a class="jxr_linenumber" name="L507" href="#L507">507</a> 		<strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L508" href="#L508">508</a> 			claims = processor.process(jwt2, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L509" href="#L509">509</a> 		} <strong class="jxr_keyword">catch</strong> (BadJOSEException e) {
-<a class="jxr_linenumber" name="L510" href="#L510">510</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(e, <span class="jxr_string">"JWT validation failed: "</span> + e.getMessage())
-<a class="jxr_linenumber" name="L511" href="#L511">511</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;"</span> + sanitize(e.getMessage()) + <span class="jxr_string">"\&quot;"</span>);
-<a class="jxr_linenumber" name="L512" href="#L512">512</a> 		} <strong class="jxr_keyword">catch</strong> (JOSEException e) {
-<a class="jxr_linenumber" name="L513" href="#L513">513</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(e, <span class="jxr_string">"JWT signature verification failed"</span>)
-<a class="jxr_linenumber" name="L514" href="#L514">514</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;signature verification failed\&quot;"</span>);
-<a class="jxr_linenumber" name="L515" href="#L515">515</a> 		}
-<a class="jxr_linenumber" name="L516" href="#L516">516</a> 
-<a class="jxr_linenumber" name="L517" href="#L517">517</a> 		verifyClaims(claims);
-<a class="jxr_linenumber" name="L518" href="#L518">518</a> 		verifyTokenType(jwt2.getHeader(), claims);
+<a class="jxr_linenumber" name="L494" href="#L494">494</a> 		<strong class="jxr_keyword">if</strong> (! algorithms.contains(alg)) {
+<a class="jxr_linenumber" name="L495" href="#L495">495</a> 			LOG.fine(() -&gt; <span class="jxr_string">"JWT algorithm not allowlisted: "</span> + loggable(alg.getName()));
+<a class="jxr_linenumber" name="L496" href="#L496">496</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(<span class="jxr_string">"JWT algorithm not allowlisted"</span>)
+<a class="jxr_linenumber" name="L497" href="#L497">497</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;algorithm not allowed\&quot;"</span>);
+<a class="jxr_linenumber" name="L498" href="#L498">498</a> 		}
+<a class="jxr_linenumber" name="L499" href="#L499">499</a> 
+<a class="jxr_linenumber" name="L500" href="#L500">500</a> 		<em class="jxr_comment">// Verify signature.</em>
+<a class="jxr_linenumber" name="L501" href="#L501">501</a> 		<strong class="jxr_keyword">var</strong> processor = <strong class="jxr_keyword">new</strong> DefaultJWTProcessor&lt;SecurityContext&gt;();
+<a class="jxr_linenumber" name="L502" href="#L502">502</a> 		processor.setJWSTypeVerifier(<strong class="jxr_keyword">new</strong> DefaultJOSEObjectTypeVerifier&lt;&gt;(<strong class="jxr_keyword">null</strong>, JOSEObjectType.JWT,
+<a class="jxr_linenumber" name="L503" href="#L503">503</a> 			<strong class="jxr_keyword">new</strong> JOSEObjectType(<span class="jxr_string">"at+jwt"</span>), <strong class="jxr_keyword">new</strong> JOSEObjectType(<span class="jxr_string">"application/at+jwt"</span>)));
+<a class="jxr_linenumber" name="L504" href="#L504">504</a> 		processor.setJWSKeySelector(<strong class="jxr_keyword">new</strong> JWSVerificationKeySelector&lt;&gt;(algorithms, jwkSource));
+<a class="jxr_linenumber" name="L505" href="#L505">505</a> 		<em class="jxr_comment">// Disable nimbus' internal claims verifier — we run our own below so we control the Clock.</em>
+<a class="jxr_linenumber" name="L506" href="#L506">506</a> 		processor.setJWTClaimsSetVerifier((claims, ctx) -&gt; { <em class="jxr_comment">/* no-op */</em> });
+<a class="jxr_linenumber" name="L507" href="#L507">507</a> 
+<a class="jxr_linenumber" name="L508" href="#L508">508</a> 		JWTClaimsSet claims;
+<a class="jxr_linenumber" name="L509" href="#L509">509</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L510" href="#L510">510</a> 			claims = processor.process(jwt2, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L511" href="#L511">511</a> 		} <strong class="jxr_keyword">catch</strong> (BadJOSEException e) {
+<a class="jxr_linenumber" name="L512" href="#L512">512</a> 			<em class="jxr_comment">// The processor's message can carry caller-supplied header values, so only fixed text is reported.</em>
+<a class="jxr_linenumber" name="L513" href="#L513">513</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(e, <span class="jxr_string">"JWT validation failed: signature or header not accepted"</span>)
+<a class="jxr_linenumber" name="L514" href="#L514">514</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;token not accepted\&quot;"</span>);
+<a class="jxr_linenumber" name="L515" href="#L515">515</a> 		} <strong class="jxr_keyword">catch</strong> (JOSEException e) {
+<a class="jxr_linenumber" name="L516" href="#L516">516</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(e, <span class="jxr_string">"JWT signature verification failed"</span>)
+<a class="jxr_linenumber" name="L517" href="#L517">517</a> 				.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;signature verification failed\&quot;"</span>);
+<a class="jxr_linenumber" name="L518" href="#L518">518</a> 		}
 <a class="jxr_linenumber" name="L519" href="#L519">519</a> 
-<a class="jxr_linenumber" name="L520" href="#L520">520</a> 		<strong class="jxr_keyword">var</strong> subject = claims.getSubject();
-<a class="jxr_linenumber" name="L521" href="#L521">521</a> 		<strong class="jxr_keyword">if</strong> (isBlank(subject))
-<a class="jxr_linenumber" name="L522" href="#L522">522</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;sub\&quot; claim is required"</span>);
-<a class="jxr_linenumber" name="L523" href="#L523">523</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> <a name="ClaimsPrincipal" href="../../../../../../../org/apache/juneau/rest/server/auth/ClaimsPrincipal.html#ClaimsPrincipal">ClaimsPrincipal</a>(subject, claims.toJSONObject());
-<a class="jxr_linenumber" name="L524" href="#L524">524</a> 	}
-<a class="jxr_linenumber" name="L525" href="#L525">525</a> 
-<a class="jxr_linenumber" name="L526" href="#L526">526</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> verifyClaims(JWTClaimsSet claims) <strong class="jxr_keyword">throws</strong> AuthenticationException {
-<a class="jxr_linenumber" name="L527" href="#L527">527</a> 		<em class="jxr_comment">// Required claims: iss, aud, exp, nbf are non-negotiable defaults.</em>
-<a class="jxr_linenumber" name="L528" href="#L528">528</a> 		<strong class="jxr_keyword">var</strong> iss = claims.getIssuer();
-<a class="jxr_linenumber" name="L529" href="#L529">529</a> 		<strong class="jxr_keyword">if</strong> (isBlank(iss))
-<a class="jxr_linenumber" name="L530" href="#L530">530</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;iss\&quot; claim is required"</span>);
-<a class="jxr_linenumber" name="L531" href="#L531">531</a> 		<strong class="jxr_keyword">if</strong> (neq(issuer, iss))
-<a class="jxr_linenumber" name="L532" href="#L532">532</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;iss\&quot; claim does not match expected issuer"</span>);
-<a class="jxr_linenumber" name="L533" href="#L533">533</a> 
-<a class="jxr_linenumber" name="L534" href="#L534">534</a> 		<strong class="jxr_keyword">var</strong> aud = claims.getAudience();
-<a class="jxr_linenumber" name="L535" href="#L535">535</a> 		<strong class="jxr_keyword">if</strong> (ie(aud))
-<a class="jxr_linenumber" name="L536" href="#L536">536</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;aud\&quot; claim is required"</span>);
-<a class="jxr_linenumber" name="L537" href="#L537">537</a> 		<strong class="jxr_keyword">if</strong> (! aud.contains(audience))
-<a class="jxr_linenumber" name="L538" href="#L538">538</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;aud\&quot; claim does not include expected audience"</span>);
-<a class="jxr_linenumber" name="L539" href="#L539">539</a> 
-<a class="jxr_linenumber" name="L540" href="#L540">540</a> 		<strong class="jxr_keyword">var</strong> exp = claims.getExpirationTime();
-<a class="jxr_linenumber" name="L541" href="#L541">541</a> 		<strong class="jxr_keyword">if</strong> (exp == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L542" href="#L542">542</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;exp\&quot; claim is required"</span>);
-<a class="jxr_linenumber" name="L543" href="#L543">543</a> 		<strong class="jxr_keyword">var</strong> nbf = claims.getNotBeforeTime();
-<a class="jxr_linenumber" name="L544" href="#L544">544</a> 		<strong class="jxr_keyword">if</strong> (nbf == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L545" href="#L545">545</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;nbf\&quot; claim is required"</span>);
-<a class="jxr_linenumber" name="L546" href="#L546">546</a> 
-<a class="jxr_linenumber" name="L547" href="#L547">547</a> 		<strong class="jxr_keyword">var</strong> now = clock.instant();
-<a class="jxr_linenumber" name="L548" href="#L548">548</a> 		<strong class="jxr_keyword">if</strong> (exp.toInstant().plus(clockSkew).isBefore(now))
-<a class="jxr_linenumber" name="L549" href="#L549">549</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token has expired"</span>);
-<a class="jxr_linenumber" name="L550" href="#L550">550</a> 		<strong class="jxr_keyword">if</strong> (nbf.toInstant().minus(clockSkew).isAfter(now))
-<a class="jxr_linenumber" name="L551" href="#L551">551</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token not yet valid"</span>);
-<a class="jxr_linenumber" name="L552" href="#L552">552</a> 	}
-<a class="jxr_linenumber" name="L553" href="#L553">553</a> 
-<a class="jxr_linenumber" name="L554" href="#L554">554</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> verifyTokenType(JWSHeader header, JWTClaimsSet claims) <strong class="jxr_keyword">throws</strong> AuthenticationException {
-<a class="jxr_linenumber" name="L555" href="#L555">555</a> 		<strong class="jxr_keyword">var</strong> typ = header.getType() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : header.getType().getType();
-<a class="jxr_linenumber" name="L556" href="#L556">556</a> 		<strong class="jxr_keyword">if</strong> (typ != <strong class="jxr_keyword">null</strong>) {
-<a class="jxr_linenumber" name="L557" href="#L557">557</a> 			<strong class="jxr_keyword">var</strong> t = typ.toLowerCase(Locale.ROOT);
-<a class="jxr_linenumber" name="L558" href="#L558">558</a> 			<strong class="jxr_keyword">if</strong> (eq(t, <span class="jxr_string">"id_token"</span>) || eq(t, <span class="jxr_string">"logout+jwt"</span>) || eq(t, <span class="jxr_string">"secevent+jwt"</span>))
-<a class="jxr_linenumber" name="L559" href="#L559">559</a> 				<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token type is not an access token"</span>);
-<a class="jxr_linenumber" name="L560" href="#L560">560</a> 		}
-<a class="jxr_linenumber" name="L561" href="#L561">561</a> 		<strong class="jxr_keyword">if</strong> (requireAccessTokenType) {
-<a class="jxr_linenumber" name="L562" href="#L562">562</a> 			<strong class="jxr_keyword">var</strong> t = typ == <strong class="jxr_keyword">null</strong> ? <span class="jxr_string">""</span> : typ.toLowerCase(Locale.ROOT);
-<a class="jxr_linenumber" name="L563" href="#L563">563</a> 			<strong class="jxr_keyword">if</strong> (! (eq(t, <span class="jxr_string">"at+jwt"</span>) || eq(t, <span class="jxr_string">"application/at+jwt"</span>)))
-<a class="jxr_linenumber" name="L564" href="#L564">564</a> 				<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token type must be at+jwt"</span>);
-<a class="jxr_linenumber" name="L565" href="#L565">565</a> 		}
-<a class="jxr_linenumber" name="L566" href="#L566">566</a> 		<strong class="jxr_keyword">var</strong> use = claims.getClaim(<span class="jxr_string">"token_use"</span>);
-<a class="jxr_linenumber" name="L567" href="#L567">567</a> 		<strong class="jxr_keyword">if</strong> (use != <strong class="jxr_keyword">null</strong> &amp;&amp; neq(<span class="jxr_string">"access"</span>, use))
-<a class="jxr_linenumber" name="L568" href="#L568">568</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token is not an access token"</span>);
-<a class="jxr_linenumber" name="L569" href="#L569">569</a> 		<strong class="jxr_keyword">if</strong> (claims.getClaim(<span class="jxr_string">"nonce"</span>) != <strong class="jxr_keyword">null</strong> || claims.getClaim(<span class="jxr_string">"at_hash"</span>) != <strong class="jxr_keyword">null</strong> || claims.getClaim(<span class="jxr_string">"events"</span>) != <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L570" href="#L570">570</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token carries ID-token or logout-token claims"</span>);
-<a class="jxr_linenumber" name="L571" href="#L571">571</a> 	}
-<a class="jxr_linenumber" name="L572" href="#L572">572</a> 
-<a class="jxr_linenumber" name="L573" href="#L573">573</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> AuthenticationException reject(String reason) {
-<a class="jxr_linenumber" name="L574" href="#L574">574</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(<span class="jxr_string">"JWT validation failed: "</span> + reason)
-<a class="jxr_linenumber" name="L575" href="#L575">575</a> 			.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;"</span> + sanitize(reason) + <span class="jxr_string">"\&quot;"</span>);
-<a class="jxr_linenumber" name="L576" href="#L576">576</a> 	}
-<a class="jxr_linenumber" name="L577" href="#L577">577</a> 
-<a class="jxr_linenumber" name="L578" href="#L578">578</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> JWKSource&lt;SecurityContext&gt; createRemoteJwkSource(URI jwksUrl) {
-<a class="jxr_linenumber" name="L579" href="#L579">579</a> 		<strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L580" href="#L580">580</a> 			<strong class="jxr_keyword">return</strong> JWKSourceBuilder.&lt;SecurityContext&gt;create(jwksUrl.toURL(), <strong class="jxr_keyword">new</strong> <a name="JwksResourceRetriever" href="../../../../../../../org/apache/juneau/rest/auth/oauth/flow/JwksResourceRetriever.html#JwksResourceRetriever">JwksResourceRetriever</a>()).outageTolerant(false).build();
-<a class="jxr_linenumber" name="L581" href="#L581">581</a> 		} <strong class="jxr_keyword">catch</strong> (MalformedURLException e) {
-<a class="jxr_linenumber" name="L582" href="#L582">582</a> 			<strong class="jxr_keyword">throw</strong> iaex(e, <span class="jxr_string">"Invalid JWKS URL: %s"</span>, jwksUrl);
-<a class="jxr_linenumber" name="L583" href="#L583">583</a> 		}
-<a class="jxr_linenumber" name="L584" href="#L584">584</a> 	}
-<a class="jxr_linenumber" name="L585" href="#L585">585</a> 
-<a class="jxr_linenumber" name="L586" href="#L586">586</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String sanitize(String s) {
-<a class="jxr_linenumber" name="L587" href="#L587">587</a> 		<em class="jxr_comment">// Don't echo arbitrary characters into a WWW-Authenticate header value.</em>
-<a class="jxr_linenumber" name="L588" href="#L588">588</a> 		<em class="jxr_comment">// Both call sites pass a non-null message: reject(String) always passes a string literal, and the</em>
-<a class="jxr_linenumber" name="L589" href="#L589">589</a> 		<em class="jxr_comment">// BadJOSEException branch in validate() only ever catches Nimbus exceptions thrown (for a SignedJWT) with a</em>
-<a class="jxr_linenumber" name="L590" href="#L590">590</a> 		<em class="jxr_comment">// literal, non-null message.</em>
-<a class="jxr_linenumber" name="L591" href="#L591">591</a> 		<strong class="jxr_keyword">return</strong> s.replaceAll(<span class="jxr_string">"[\&quot;&#92;&#92;r&#92;&#92;n]"</span>, <span class="jxr_string">" "</span>);
-<a class="jxr_linenumber" name="L592" href="#L592">592</a> 	}
-<a class="jxr_linenumber" name="L593" href="#L593">593</a> }
+<a class="jxr_linenumber" name="L520" href="#L520">520</a> 		verifyClaims(claims);
+<a class="jxr_linenumber" name="L521" href="#L521">521</a> 		verifyTokenType(jwt2.getHeader(), claims);
+<a class="jxr_linenumber" name="L522" href="#L522">522</a> 
+<a class="jxr_linenumber" name="L523" href="#L523">523</a> 		<strong class="jxr_keyword">var</strong> subject = claims.getSubject();
+<a class="jxr_linenumber" name="L524" href="#L524">524</a> 		<strong class="jxr_keyword">if</strong> (isBlank(subject))
+<a class="jxr_linenumber" name="L525" href="#L525">525</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;sub\&quot; claim is required"</span>);
+<a class="jxr_linenumber" name="L526" href="#L526">526</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> <a name="ClaimsPrincipal" href="../../../../../../../org/apache/juneau/rest/server/auth/ClaimsPrincipal.html#ClaimsPrincipal">ClaimsPrincipal</a>(subject, claims.toJSONObject());
+<a class="jxr_linenumber" name="L527" href="#L527">527</a> 	}
+<a class="jxr_linenumber" name="L528" href="#L528">528</a> 
+<a class="jxr_linenumber" name="L529" href="#L529">529</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> verifyClaims(JWTClaimsSet claims) <strong class="jxr_keyword">throws</strong> AuthenticationException {
+<a class="jxr_linenumber" name="L530" href="#L530">530</a> 		<em class="jxr_comment">// Required claims: iss, aud, exp, nbf are non-negotiable defaults.</em>
+<a class="jxr_linenumber" name="L531" href="#L531">531</a> 		<strong class="jxr_keyword">var</strong> iss = claims.getIssuer();
+<a class="jxr_linenumber" name="L532" href="#L532">532</a> 		<strong class="jxr_keyword">if</strong> (isBlank(iss))
+<a class="jxr_linenumber" name="L533" href="#L533">533</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;iss\&quot; claim is required"</span>);
+<a class="jxr_linenumber" name="L534" href="#L534">534</a> 		<strong class="jxr_keyword">if</strong> (neq(issuer, iss))
+<a class="jxr_linenumber" name="L535" href="#L535">535</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;iss\&quot; claim does not match expected issuer"</span>);
+<a class="jxr_linenumber" name="L536" href="#L536">536</a> 
+<a class="jxr_linenumber" name="L537" href="#L537">537</a> 		<strong class="jxr_keyword">var</strong> aud = claims.getAudience();
+<a class="jxr_linenumber" name="L538" href="#L538">538</a> 		<strong class="jxr_keyword">if</strong> (ie(aud))
+<a class="jxr_linenumber" name="L539" href="#L539">539</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;aud\&quot; claim is required"</span>);
+<a class="jxr_linenumber" name="L540" href="#L540">540</a> 		<strong class="jxr_keyword">if</strong> (! aud.contains(audience))
+<a class="jxr_linenumber" name="L541" href="#L541">541</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;aud\&quot; claim does not include expected audience"</span>);
+<a class="jxr_linenumber" name="L542" href="#L542">542</a> 
+<a class="jxr_linenumber" name="L543" href="#L543">543</a> 		<strong class="jxr_keyword">var</strong> exp = claims.getExpirationTime();
+<a class="jxr_linenumber" name="L544" href="#L544">544</a> 		<strong class="jxr_keyword">if</strong> (exp == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L545" href="#L545">545</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;exp\&quot; claim is required"</span>);
+<a class="jxr_linenumber" name="L546" href="#L546">546</a> 		<strong class="jxr_keyword">var</strong> nbf = claims.getNotBeforeTime();
+<a class="jxr_linenumber" name="L547" href="#L547">547</a> 		<strong class="jxr_keyword">if</strong> (nbf == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L548" href="#L548">548</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"\&quot;nbf\&quot; claim is required"</span>);
+<a class="jxr_linenumber" name="L549" href="#L549">549</a> 
+<a class="jxr_linenumber" name="L550" href="#L550">550</a> 		<strong class="jxr_keyword">var</strong> now = clock.instant();
+<a class="jxr_linenumber" name="L551" href="#L551">551</a> 		<strong class="jxr_keyword">if</strong> (exp.toInstant().plus(clockSkew).isBefore(now))
+<a class="jxr_linenumber" name="L552" href="#L552">552</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token has expired"</span>);
+<a class="jxr_linenumber" name="L553" href="#L553">553</a> 		<strong class="jxr_keyword">if</strong> (nbf.toInstant().minus(clockSkew).isAfter(now))
+<a class="jxr_linenumber" name="L554" href="#L554">554</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token not yet valid"</span>);
+<a class="jxr_linenumber" name="L555" href="#L555">555</a> 	}
+<a class="jxr_linenumber" name="L556" href="#L556">556</a> 
+<a class="jxr_linenumber" name="L557" href="#L557">557</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> verifyTokenType(JWSHeader header, JWTClaimsSet claims) <strong class="jxr_keyword">throws</strong> AuthenticationException {
+<a class="jxr_linenumber" name="L558" href="#L558">558</a> 		<strong class="jxr_keyword">var</strong> typ = header.getType() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : header.getType().getType();
+<a class="jxr_linenumber" name="L559" href="#L559">559</a> 		<strong class="jxr_keyword">if</strong> (typ != <strong class="jxr_keyword">null</strong>) {
+<a class="jxr_linenumber" name="L560" href="#L560">560</a> 			<strong class="jxr_keyword">var</strong> t = typ.toLowerCase(Locale.ROOT);
+<a class="jxr_linenumber" name="L561" href="#L561">561</a> 			<strong class="jxr_keyword">if</strong> (eq(t, <span class="jxr_string">"id_token"</span>) || eq(t, <span class="jxr_string">"logout+jwt"</span>) || eq(t, <span class="jxr_string">"secevent+jwt"</span>))
+<a class="jxr_linenumber" name="L562" href="#L562">562</a> 				<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token type is not an access token"</span>);
+<a class="jxr_linenumber" name="L563" href="#L563">563</a> 		}
+<a class="jxr_linenumber" name="L564" href="#L564">564</a> 		<strong class="jxr_keyword">if</strong> (requireAccessTokenType) {
+<a class="jxr_linenumber" name="L565" href="#L565">565</a> 			<strong class="jxr_keyword">var</strong> t = typ == <strong class="jxr_keyword">null</strong> ? <span class="jxr_string">""</span> : typ.toLowerCase(Locale.ROOT);
+<a class="jxr_linenumber" name="L566" href="#L566">566</a> 			<strong class="jxr_keyword">if</strong> (! (eq(t, <span class="jxr_string">"at+jwt"</span>) || eq(t, <span class="jxr_string">"application/at+jwt"</span>)))
+<a class="jxr_linenumber" name="L567" href="#L567">567</a> 				<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token type must be at+jwt"</span>);
+<a class="jxr_linenumber" name="L568" href="#L568">568</a> 		}
+<a class="jxr_linenumber" name="L569" href="#L569">569</a> 		<strong class="jxr_keyword">var</strong> use = claims.getClaim(<span class="jxr_string">"token_use"</span>);
+<a class="jxr_linenumber" name="L570" href="#L570">570</a> 		<strong class="jxr_keyword">if</strong> (use != <strong class="jxr_keyword">null</strong> &amp;&amp; neq(<span class="jxr_string">"access"</span>, use))
+<a class="jxr_linenumber" name="L571" href="#L571">571</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token is not an access token"</span>);
+<a class="jxr_linenumber" name="L572" href="#L572">572</a> 		<strong class="jxr_keyword">if</strong> (claims.getClaim(<span class="jxr_string">"nonce"</span>) != <strong class="jxr_keyword">null</strong> || claims.getClaim(<span class="jxr_string">"at_hash"</span>) != <strong class="jxr_keyword">null</strong> || claims.getClaim(<span class="jxr_string">"events"</span>) != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L573" href="#L573">573</a> 			<strong class="jxr_keyword">throw</strong> reject(<span class="jxr_string">"token carries ID-token or logout-token claims"</span>);
+<a class="jxr_linenumber" name="L574" href="#L574">574</a> 	}
+<a class="jxr_linenumber" name="L575" href="#L575">575</a> 
+<a class="jxr_linenumber" name="L576" href="#L576">576</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String loggable(String value) {
+<a class="jxr_linenumber" name="L577" href="#L577">577</a> 		<strong class="jxr_keyword">if</strong> (value == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L578" href="#L578">578</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L579" href="#L579">579</a> 		<strong class="jxr_keyword">var</strong> v = abbreviate(value, 64);
+<a class="jxr_linenumber" name="L580" href="#L580">580</a> 		<strong class="jxr_keyword">return</strong> v.replaceAll(<span class="jxr_string">"[^&#92;&#92;x20-&#92;&#92;x7E]"</span>, <span class="jxr_string">"?"</span>);
+<a class="jxr_linenumber" name="L581" href="#L581">581</a> 	}
+<a class="jxr_linenumber" name="L582" href="#L582">582</a> 
+<a class="jxr_linenumber" name="L583" href="#L583">583</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> AuthenticationException reject(String reason) {
+<a class="jxr_linenumber" name="L584" href="#L584">584</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> AuthenticationException(<span class="jxr_string">"JWT validation failed: "</span> + reason)
+<a class="jxr_linenumber" name="L585" href="#L585">585</a> 			.wwwAuthenticate(<span class="jxr_string">"Bearer error=\&quot;invalid_token\&quot;, error_description=\&quot;"</span> + sanitize(reason) + <span class="jxr_string">"\&quot;"</span>);
+<a class="jxr_linenumber" name="L586" href="#L586">586</a> 	}
+<a class="jxr_linenumber" name="L587" href="#L587">587</a> 
+<a class="jxr_linenumber" name="L588" href="#L588">588</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> JWKSource&lt;SecurityContext&gt; createRemoteJwkSource(URI jwksUrl) {
+<a class="jxr_linenumber" name="L589" href="#L589">589</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L590" href="#L590">590</a> 			<strong class="jxr_keyword">return</strong> JWKSourceBuilder.&lt;SecurityContext&gt;create(jwksUrl.toURL(), <strong class="jxr_keyword">new</strong> <a name="JwksResourceRetriever" href="../../../../../../../org/apache/juneau/rest/auth/oauth/flow/JwksResourceRetriever.html#JwksResourceRetriever">JwksResourceRetriever</a>()).outageTolerant(false).build();
+<a class="jxr_linenumber" name="L591" href="#L591">591</a> 		} <strong class="jxr_keyword">catch</strong> (MalformedURLException e) {
+<a class="jxr_linenumber" name="L592" href="#L592">592</a> 			<strong class="jxr_keyword">throw</strong> iaex(e, <span class="jxr_string">"Invalid JWKS URL: %s"</span>, jwksUrl);
+<a class="jxr_linenumber" name="L593" href="#L593">593</a> 		}
+<a class="jxr_linenumber" name="L594" href="#L594">594</a> 	}
+<a class="jxr_linenumber" name="L595" href="#L595">595</a> 
+<a class="jxr_linenumber" name="L596" href="#L596">596</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String sanitize(String s) {
+<a class="jxr_linenumber" name="L597" href="#L597">597</a> 		<em class="jxr_comment">// Only printable ASCII (minus quote and backslash) is allowed in a WWW-Authenticate header value.</em>
+<a class="jxr_linenumber" name="L598" href="#L598">598</a> 		<strong class="jxr_keyword">return</strong> s.replaceAll(<span class="jxr_string">"[^&#92;&#92;x20&#92;&#92;x21&#92;&#92;x23-&#92;&#92;x5B&#92;&#92;x5D-&#92;&#92;x7E]"</span>, <span class="jxr_string">" "</span>);
+<a class="jxr_linenumber" name="L599" href="#L599">599</a> 	}
+<a class="jxr_linenumber" name="L600" href="#L600">600</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

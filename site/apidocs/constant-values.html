@@ -314,6 +314,19 @@ loadScripts(document, 'script');</script>
 </ul>
 <ul class="block-list">
 <li>
+<div class="caption"><span>org.apache.juneau.commons.conversion.<a href="org/apache/juneau/commons/conversion/BasicConverter.html" title="class in org.apache.juneau.commons.conversion">BasicConverter</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.commons.conversion.BasicConverter.MAX_CLASS_NAME_LENGTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/commons/conversion/BasicConverter.html#MAX_CLASS_NAME_LENGTH">MAX_CLASS_NAME_LENGTH</a></code></div>
+<div class="col-last even-row-color"><code>4096</code></div>
+</div>
+</li>
+</ul>
+<ul class="block-list">
+<li>
 <div class="caption"><span>org.apache.juneau.commons.http.<a href="org/apache/juneau/commons/http/SafePathTemplate.html" title="class in org.apache.juneau.commons.http">SafePathTemplate</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -641,24 +654,42 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CHROME_CSS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CHROME_CSS_PATH">CHROME_CSS_PATH</a></code></div>
 <div class="col-last even-row-color"><code>"/juneau-console/chrome.css"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONSOLE_JS_PATH">CONSOLE_JS_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-console/juneau-console.js"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONSOLE_JS_PATH_UNPREFIXED">CONSOLE_JS_PATH_UNPREFIXED</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-console.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONSOLE_JS_RESOURCE">CONSOLE_JS_RESOURCE</a></code></div>
-<div class="col-last odd-row-color"><code>"/org/apache/juneau/console/juneau-console.js"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_JS_PATH">DASHBOARD_JS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-console/juneau-dashboard.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_JS_PATH_UNPREFIXED">DASHBOARD_JS_PATH_UNPREFIXED</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-dashboard.js"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_JS_RESOURCE">DASHBOARD_JS_RESOURCE</a></code></div>
-<div class="col-last even-row-color"><code>"/org/apache/juneau/console/juneau-dashboard.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONNECTION_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONNECTION_JS_PATH">CONNECTION_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-console/juneau-connection.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONNECTION_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONNECTION_JS_PATH_UNPREFIXED">CONNECTION_JS_PATH_UNPREFIXED</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-connection.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONNECTION_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONNECTION_JS_RESOURCE">CONNECTION_JS_RESOURCE</a></code></div>
+<div class="col-last odd-row-color"><code>"/org/apache/juneau/console/juneau-connection.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONSOLE_JS_PATH">CONSOLE_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-console/juneau-console.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONSOLE_JS_PATH_UNPREFIXED">CONSOLE_JS_PATH_UNPREFIXED</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-console.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#CONSOLE_JS_RESOURCE">CONSOLE_JS_RESOURCE</a></code></div>
+<div class="col-last even-row-color"><code>"/org/apache/juneau/console/juneau-console.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_JS_PATH">DASHBOARD_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-console/juneau-dashboard.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_JS_PATH_UNPREFIXED">DASHBOARD_JS_PATH_UNPREFIXED</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-dashboard.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_JS_RESOURCE">DASHBOARD_JS_RESOURCE</a></code></div>
+<div class="col-last odd-row-color"><code>"/org/apache/juneau/console/juneau-dashboard.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_LAYOUT_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_LAYOUT_JS_PATH">DASHBOARD_LAYOUT_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-console/juneau-dashboard-layout.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_LAYOUT_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_LAYOUT_JS_PATH_UNPREFIXED">DASHBOARD_LAYOUT_JS_PATH_UNPREFIXED</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-dashboard-layout.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.DASHBOARD_LAYOUT_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#DASHBOARD_LAYOUT_JS_RESOURCE">DASHBOARD_LAYOUT_JS_RESOURCE</a></code></div>
+<div class="col-last even-row-color"><code>"/org/apache/juneau/console/juneau-dashboard-layout.js"</code></div>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.JOBLOG_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#JOBLOG_JS_PATH">JOBLOG_JS_PATH</a></code></div>
 <div class="col-last odd-row-color"><code>"/juneau-console/juneau-joblog.js"</code></div>
@@ -671,6 +702,24 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.SCHEMA_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#SCHEMA_PATH">SCHEMA_PATH</a></code></div>
 <div class="col-last even-row-color"><code>"/juneau-console/juneau-page.schema.json"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.STAT_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#STAT_JS_PATH">STAT_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-console/juneau-stat.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.STAT_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#STAT_JS_PATH_UNPREFIXED">STAT_JS_PATH_UNPREFIXED</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-stat.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.STAT_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#STAT_JS_RESOURCE">STAT_JS_RESOURCE</a></code></div>
+<div class="col-last odd-row-color"><code>"/org/apache/juneau/console/juneau-stat.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.STRINGS_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#STRINGS_JS_PATH">STRINGS_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-console/juneau-strings.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.STRINGS_JS_PATH_UNPREFIXED">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#STRINGS_JS_PATH_UNPREFIXED">STRINGS_JS_PATH_UNPREFIXED</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-strings.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.STRINGS_JS_RESOURCE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#STRINGS_JS_RESOURCE">STRINGS_JS_RESOURCE</a></code></div>
+<div class="col-last even-row-color"><code>"/org/apache/juneau/console/juneau-strings.js"</code></div>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.SWITCHER_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#SWITCHER_JS_PATH">SWITCHER_JS_PATH</a></code></div>
 <div class="col-last odd-row-color"><code>"/juneau-console/juneau-switcher.js"</code></div>
@@ -683,6 +732,28 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleChromeMixin.THEME_CSS_DIR">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleChromeMixin.html#THEME_CSS_DIR">THEME_CSS_DIR</a></code></div>
 <div class="col-last even-row-color"><code>"/juneau-console/themes/"</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.console.<a href="org/apache/juneau/console/ConsoleLocale.html" title="class in org.apache.juneau.console">ConsoleLocale</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleLocale.DEFAULT">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleLocale.html#DEFAULT">DEFAULT</a></code></div>
+<div class="col-last even-row-color"><code>"en"</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.console.<a href="org/apache/juneau/console/ConsoleMessages.html" title="class in org.apache.juneau.console">ConsoleMessages</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.ConsoleMessages.BUNDLE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/ConsoleMessages.html#BUNDLE">BUNDLE</a></code></div>
+<div class="col-last even-row-color"><code>"org.apache.juneau.console.Console"</code></div>
 </div>
 </li>
 <li>
@@ -797,6 +868,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.console.datatables.DataTablesTable.MARKER_ATTR">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/datatables/DataTablesTable.html#MARKER_ATTR">MARKER_ATTR</a></code></div>
 <div class="col-last odd-row-color"><code>"data-juneau-datatable"</code></div>
+</div>
+</li>
+</ul>
+<ul class="block-list">
+<li>
+<div class="caption"><span>org.apache.juneau.console.datatables.adapter.<a href="org/apache/juneau/console/datatables/adapter/DataTablesAggregates.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.datatables.adapter.DataTablesAggregates.DEFAULT_MAX_GROUPS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/datatables/adapter/DataTablesAggregates.html#DEFAULT_MAX_GROUPS">DEFAULT_MAX_GROUPS</a></code></div>
+<div class="col-last even-row-color"><code>500</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.datatables.adapter.DataTablesAggregates.DEFAULT_MAX_ROWS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/datatables/adapter/DataTablesAggregates.html#DEFAULT_MAX_ROWS">DEFAULT_MAX_ROWS</a></code></div>
+<div class="col-last odd-row-color"><code>100000</code></div>
 </div>
 </li>
 </ul>
@@ -1028,9 +1115,15 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_CHARTS">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_CHARTS">PACK_CHARTS</a></code></div>
 <div class="col-last odd-row-color"><code>"charts"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_DASHBOARD">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_DASHBOARD">PACK_DASHBOARD</a></code></div>
-<div class="col-last even-row-color"><code>"dashboard"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_CONNECTION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_CONNECTION">PACK_CONNECTION</a></code></div>
+<div class="col-last even-row-color"><code>"connection"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_DASHBOARD">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_DASHBOARD">PACK_DASHBOARD</a></code></div>
+<div class="col-last odd-row-color"><code>"dashboard"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_DASHBOARD_LAYOUT">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_DASHBOARD_LAYOUT">PACK_DASHBOARD_LAYOUT</a></code></div>
+<div class="col-last even-row-color"><code>"dashboard-layout"</code></div>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_DATA">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_DATA">PACK_DATA</a></code></div>
 <div class="col-last odd-row-color"><code>"data"</code></div>
@@ -1055,18 +1148,27 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_JQUERY">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_JQUERY">PACK_JQUERY</a></code></div>
 <div class="col-last even-row-color"><code>"jquery"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_SWITCHER">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_SWITCHER">PACK_SWITCHER</a></code></div>
-<div class="col-last odd-row-color"><code>"switcher"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_TERMINAL">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_TERMINAL">PACK_TERMINAL</a></code></div>
-<div class="col-last even-row-color"><code>"terminal"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_VIEWS">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_VIEWS">PACK_VIEWS</a></code></div>
-<div class="col-last odd-row-color"><code>"views"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_XTERM">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_XTERM">PACK_XTERM</a></code></div>
-<div class="col-last even-row-color"><code>"xterm"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_ROWCACHE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_ROWCACHE">PACK_ROWCACHE</a></code></div>
+<div class="col-last odd-row-color"><code>"rowcache"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_STAT">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_STAT">PACK_STAT</a></code></div>
+<div class="col-last even-row-color"><code>"stat"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_SVG">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_SVG">PACK_SVG</a></code></div>
+<div class="col-last odd-row-color"><code>"svg"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_SWITCHER">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_SWITCHER">PACK_SWITCHER</a></code></div>
+<div class="col-last even-row-color"><code>"switcher"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_TERMINAL">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_TERMINAL">PACK_TERMINAL</a></code></div>
+<div class="col-last odd-row-color"><code>"terminal"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_VIEWS">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_VIEWS">PACK_VIEWS</a></code></div>
+<div class="col-last even-row-color"><code>"views"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.freemarker.ToolkitPackRegistry.PACK_XTERM">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#PACK_XTERM">PACK_XTERM</a></code></div>
+<div class="col-last odd-row-color"><code>"xterm"</code></div>
 </div>
 </li>
 <li>
@@ -1125,12 +1227,15 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.views.AsyncJobsMixin.CANCEL_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/AsyncJobsMixin.html#CANCEL_PATH">CANCEL_PATH</a></code></div>
 <div class="col-last even-row-color"><code>"/juneau-jobs/{jobId}/cancel"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.AsyncJobsMixin.JOBS_PREFIX">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/AsyncJobsMixin.html#JOBS_PREFIX">JOBS_PREFIX</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-jobs"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.AsyncJobsMixin.STREAM_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/AsyncJobsMixin.html#STREAM_PATH">STREAM_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-jobs/{jobId}/stream"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.AsyncJobsMixin.DOWNLOAD_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/AsyncJobsMixin.html#DOWNLOAD_PATH">DOWNLOAD_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-jobs/{jobId}/download"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.AsyncJobsMixin.JOBS_PREFIX">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/AsyncJobsMixin.html#JOBS_PREFIX">JOBS_PREFIX</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-jobs"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.AsyncJobsMixin.STREAM_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/AsyncJobsMixin.html#STREAM_PATH">STREAM_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-jobs/{jobId}/stream"</code></div>
 </div>
 </li>
 <li>
@@ -1170,6 +1275,56 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.views.BulkResult.CONTRACT_VERSION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/BulkResult.html#CONTRACT_VERSION">CONTRACT_VERSION</a></code></div>
 <div class="col-last even-row-color"><code>"1"</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CacheDef.html" title="class in org.apache.juneau.console.views">CacheDef</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.CacheDef.DEFAULT_LOAD_CHUNK_ROWS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/CacheDef.html#DEFAULT_LOAD_CHUNK_ROWS">DEFAULT_LOAD_CHUNK_ROWS</a></code></div>
+<div class="col-last even-row-color"><code>5000</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.CacheDef.DEFAULT_MAX_BYTES">public&nbsp;static&nbsp;final&nbsp;long</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/CacheDef.html#DEFAULT_MAX_BYTES">DEFAULT_MAX_BYTES</a></code></div>
+<div class="col-last odd-row-color"><code>150000000L</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.CacheDef.DEFAULT_MAX_ROWS">public&nbsp;static&nbsp;final&nbsp;long</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/CacheDef.html#DEFAULT_MAX_ROWS">DEFAULT_MAX_ROWS</a></code></div>
+<div class="col-last even-row-color"><code>200000L</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.CachedRows.DEFAULT_SNAPSHOTS_PER_HOUR">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/CachedRows.html#DEFAULT_SNAPSHOTS_PER_HOUR">DEFAULT_SNAPSHOTS_PER_HOUR</a></code></div>
+<div class="col-last even-row-color"><code>6</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ChangeLog.html" title="class in org.apache.juneau.console.views">ChangeLog</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ChangeLog.DEFAULT_MAX_ENTRIES">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ChangeLog.html#DEFAULT_MAX_ENTRIES">DEFAULT_MAX_ENTRIES</a></code></div>
+<div class="col-last even-row-color"><code>10000</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/Column.html" title="class in org.apache.juneau.console.views">Column</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.Column.DEFAULT_MIN_WIDTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/Column.html#DEFAULT_MIN_WIDTH">DEFAULT_MIN_WIDTH</a></code></div>
+<div class="col-last even-row-color"><code>48</code></div>
 </div>
 </li>
 <li>
@@ -1246,6 +1401,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.views.QuickStat.MAX_SEGMENTS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/QuickStat.html#MAX_SEGMENTS">MAX_SEGMENTS</a></code></div>
 <div class="col-last even-row-color"><code>8</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.QuickStat.MAX_SERIES_POINTS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/QuickStat.html#MAX_SERIES_POINTS">MAX_SERIES_POINTS</a></code></div>
+<div class="col-last odd-row-color"><code>200</code></div>
 </div>
 </li>
 <li>
@@ -1343,6 +1501,41 @@ loadScripts(document, 'script');</script>
 </div>
 </li>
 <li>
+<div class="caption"><span>org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.TableSpec.AGGREGATE_MAX_ROWS_DEFAULT">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#AGGREGATE_MAX_ROWS_DEFAULT">AGGREGATE_MAX_ROWS_DEFAULT</a></code></div>
+<div class="col-last even-row-color"><code>100000</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.TableSpec.COPY_MAX_ROWS_DEFAULT">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#COPY_MAX_ROWS_DEFAULT">COPY_MAX_ROWS_DEFAULT</a></code></div>
+<div class="col-last odd-row-color"><code>10000</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.TableSpec.COPY_MAX_ROWS_LIMIT">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#COPY_MAX_ROWS_LIMIT">COPY_MAX_ROWS_LIMIT</a></code></div>
+<div class="col-last even-row-color"><code>100000</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.TableSpec.DEFAULT_EXPORT_ASYNC_ABOVE">public&nbsp;static&nbsp;final&nbsp;long</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#DEFAULT_EXPORT_ASYNC_ABOVE">DEFAULT_EXPORT_ASYNC_ABOVE</a></code></div>
+<div class="col-last odd-row-color"><code>50000L</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.TableSpec.DEFAULT_EXPORT_MAX_ROWS">public&nbsp;static&nbsp;final&nbsp;long</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#DEFAULT_EXPORT_MAX_ROWS">DEFAULT_EXPORT_MAX_ROWS</a></code></div>
+<div class="col-last even-row-color"><code>1000000L</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.TableSpec.FOOTER_LABEL_DEFAULT">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#FOOTER_LABEL_DEFAULT">FOOTER_LABEL_DEFAULT</a></code></div>
+<div class="col-last odd-row-color"><code>"Total"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.TableSpec.GROUP_COLUMNS_LIMIT">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#GROUP_COLUMNS_LIMIT">GROUP_COLUMNS_LIMIT</a></code></div>
+<div class="col-last even-row-color"><code>2</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.TableSpec.GROUP_MAX_GROUPS_DEFAULT">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#GROUP_MAX_GROUPS_DEFAULT">GROUP_MAX_GROUPS_DEFAULT</a></code></div>
+<div class="col-last odd-row-color"><code>500</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.TableSpec.MAX_SORT_KEYS_LIMIT">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/TableSpec.html#MAX_SORT_KEYS_LIMIT">MAX_SORT_KEYS_LIMIT</a></code></div>
+<div class="col-last even-row-color"><code>8</code></div>
+</div>
+</li>
+<li>
 <div class="caption"><span>org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TerminalViewDef.html" title="class in org.apache.juneau.console.views">TerminalViewDef</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -1433,24 +1626,30 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CALENDAR_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CALENDAR_JS_PATH">CALENDAR_JS_PATH</a></code></div>
 <div class="col-last odd-row-color"><code>"/juneau-calendar.js"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONFIG_CSS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONFIG_CSS_PATH">CONFIG_CSS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-config.css"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONFIG_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONFIG_JS_PATH">CONFIG_JS_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-config.js"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONSOLE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONSOLE_JS_PATH">CONSOLE_JS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-console.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONTRACT_VERSION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONTRACT_VERSION">CONTRACT_VERSION</a></code></div>
-<div class="col-last odd-row-color"><code>"5"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.DATA_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#DATA_JS_PATH">DATA_JS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-data.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.DATATABLES_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#DATATABLES_JS_PATH">DATATABLES_JS_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-datatables.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.COLAYOUT_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#COLAYOUT_JS_PATH">COLAYOUT_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-colayout.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONFIG_CSS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONFIG_CSS_PATH">CONFIG_CSS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-config.css"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONFIG_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONFIG_JS_PATH">CONFIG_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-config.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONSOLE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONSOLE_JS_PATH">CONSOLE_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-console.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.CONTRACT_VERSION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#CONTRACT_VERSION">CONTRACT_VERSION</a></code></div>
+<div class="col-last even-row-color"><code>"5"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.DATA_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#DATA_JS_PATH">DATA_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-data.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.DATATABLES_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#DATATABLES_JS_PATH">DATATABLES_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-datatables.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.GRID_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#GRID_JS_PATH">GRID_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-grid.js"</code></div>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.HEADER_CONTRACT_VERSION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#HEADER_CONTRACT_VERSION">HEADER_CONTRACT_VERSION</a></code></div>
 <div class="col-last even-row-color"><code>"1"</code></div>
@@ -1478,36 +1677,45 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.RIBBON_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#RIBBON_JS_PATH">RIBBON_JS_PATH</a></code></div>
 <div class="col-last even-row-color"><code>"/juneau-ribbon.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.RUN_VIEW_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#RUN_VIEW_JS_PATH">RUN_VIEW_JS_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-terminal-view.js"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SEARCH_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SEARCH_JS_PATH">SEARCH_JS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-search.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SLOT_CONTRACT_VERSION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SLOT_CONTRACT_VERSION">SLOT_CONTRACT_VERSION</a></code></div>
-<div class="col-last odd-row-color"><code>"1"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOL_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOL_SVG_PATH">SYMBOL_SVG_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-symbol/{file}"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOLS_LUCIDE_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOLS_LUCIDE_SVG_PATH">SYMBOLS_LUCIDE_SVG_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-symbols-lucide.svg"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOLS_MATERIAL_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOLS_MATERIAL_SVG_PATH">SYMBOLS_MATERIAL_SVG_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-symbols-material.svg"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOLS_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOLS_SVG_PATH">SYMBOLS_SVG_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-symbols.svg"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.URLSTATE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#URLSTATE_JS_PATH">URLSTATE_JS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-urlstate.js"</code></div>
-<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.VIEWS_CSS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#VIEWS_CSS_PATH">VIEWS_CSS_PATH</a></code></div>
-<div class="col-last odd-row-color"><code>"/juneau-views.css"</code></div>
-<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.VIEWS_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#VIEWS_JS_PATH">VIEWS_JS_PATH</a></code></div>
-<div class="col-last even-row-color"><code>"/juneau-views.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.ROWCACHE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#ROWCACHE_JS_PATH">ROWCACHE_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-rowcache.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.RUN_VIEW_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#RUN_VIEW_JS_PATH">RUN_VIEW_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-terminal-view.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SEARCH_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SEARCH_JS_PATH">SEARCH_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-search.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SLOT_CONTRACT_VERSION">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SLOT_CONTRACT_VERSION">SLOT_CONTRACT_VERSION</a></code></div>
+<div class="col-last even-row-color"><code>"1"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SVG_CSS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SVG_CSS_PATH">SVG_CSS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-svg.css"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SVG_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SVG_JS_PATH">SVG_JS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-svg.js"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOL_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOL_SVG_PATH">SYMBOL_SVG_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-symbol/{file}"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOLS_LUCIDE_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOLS_LUCIDE_SVG_PATH">SYMBOLS_LUCIDE_SVG_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-symbols-lucide.svg"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOLS_MATERIAL_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOLS_MATERIAL_SVG_PATH">SYMBOLS_MATERIAL_SVG_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-symbols-material.svg"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.SYMBOLS_SVG_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#SYMBOLS_SVG_PATH">SYMBOLS_SVG_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-symbols.svg"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.URLSTATE_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#URLSTATE_JS_PATH">URLSTATE_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-urlstate.js"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.VIEWS_CSS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#VIEWS_CSS_PATH">VIEWS_CSS_PATH</a></code></div>
+<div class="col-last even-row-color"><code>"/juneau-views.css"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.console.views.ViewsMixin.VIEWS_JS_PATH">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/console/views/ViewsMixin.html#VIEWS_JS_PATH">VIEWS_JS_PATH</a></code></div>
+<div class="col-last odd-row-color"><code>"/juneau-views.js"</code></div>
 </div>
 </li>
 <li>
@@ -4356,6 +4564,23 @@ loadScripts(document, 'script');</script>
 </ul>
 <ul class="block-list">
 <li>
+<div class="caption"><span>org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/ClassFormat.html" title="enum class in org.apache.juneau.marshall">ClassFormat</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.marshall.ClassFormat.MAX_ARRAY_DIMENSIONS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/marshall/ClassFormat.html#MAX_ARRAY_DIMENSIONS">MAX_ARRAY_DIMENSIONS</a></code></div>
+<div class="col-last even-row-color"><code>255</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.marshall.ClassFormat.MAX_NAME_LENGTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/marshall/ClassFormat.html#MAX_NAME_LENGTH">MAX_NAME_LENGTH</a></code></div>
+<div class="col-last odd-row-color"><code>4096</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.marshall.ClassFormat.MAX_NESTED_ATTEMPTS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/marshall/ClassFormat.html#MAX_NESTED_ATTEMPTS">MAX_NESTED_ATTEMPTS</a></code></div>
+<div class="col-last even-row-color"><code>16</code></div>
+</div>
+</li>
+<li>
 <div class="caption"><span>org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/Constants.html" title="class in org.apache.juneau.marshall">Constants</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -4388,6 +4613,35 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.marshall.html.HtmlWidgetVar.NAME">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/marshall/html/HtmlWidgetVar.html#NAME">NAME</a></code></div>
 <div class="col-last even-row-color"><code>"W"</code></div>
+</div>
+</li>
+</ul>
+<ul class="block-list">
+<li>
+<div class="caption"><span>org.apache.juneau.marshall.ini.<a href="org/apache/juneau/marshall/ini/IniParserSession.html" title="class in org.apache.juneau.marshall.ini">IniParserSession</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.marshall.ini.IniParserSession.MAX_SECTION_NAME_LENGTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/marshall/ini/IniParserSession.html#MAX_SECTION_NAME_LENGTH">MAX_SECTION_NAME_LENGTH</a></code></div>
+<div class="col-last even-row-color"><code>4096</code></div>
+</div>
+</li>
+</ul>
+<ul class="block-list">
+<li>
+<div class="caption"><span>org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.marshall.javaprops.JavaPropsParser.DEFAULT_MAX_KEY_LENGTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/marshall/javaprops/JavaPropsParser.html#DEFAULT_MAX_KEY_LENGTH">DEFAULT_MAX_KEY_LENGTH</a></code></div>
+<div class="col-last even-row-color"><code>4096</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.marshall.javaprops.JavaPropsParser.DEFAULT_MAX_LINE_LENGTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/marshall/javaprops/JavaPropsParser.html#DEFAULT_MAX_LINE_LENGTH">DEFAULT_MAX_LINE_LENGTH</a></code></div>
+<div class="col-last odd-row-color"><code>1048576</code></div>
 </div>
 </li>
 </ul>
@@ -4612,6 +4866,17 @@ loadScripts(document, 'script');</script>
 </ul>
 <ul class="block-list">
 <li>
+<div class="caption"><span>org.apache.juneau.marshall.stream.<a href="org/apache/juneau/marshall/stream/PojoWalker.html" title="class in org.apache.juneau.marshall.stream">PojoWalker</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.marshall.stream.PojoWalker.MAX_WALK_DEPTH">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/marshall/stream/PojoWalker.html#MAX_WALK_DEPTH">MAX_WALK_DEPTH</a></code></div>
+<div class="col-last even-row-color"><code>500</code></div>
+</div>
+</li>
+<li>
 <div class="caption"><span>org.apache.juneau.marshall.stream.<a href="org/apache/juneau/marshall/stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream">TokenReader</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -4732,6 +4997,20 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code id="org.apache.juneau.petstore.console.PetstoreConsolePage.TEMPLATES">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="org/apache/juneau/petstore/console/PetstoreConsolePage.html#TEMPLATES">TEMPLATES</a></code></div>
 <div class="col-last odd-row-color"><code>"/org/apache/juneau/petstore/console/templates/"</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.petstore.console.<a href="org/apache/juneau/petstore/console/PetstoreLanguage.html" title="class in org.apache.juneau.petstore.console">PetstoreLanguage</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.petstore.console.PetstoreLanguage.COOKIE">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/petstore/console/PetstoreLanguage.html#COOKIE">COOKIE</a></code></div>
+<div class="col-last even-row-color"><code>"petstore-lang"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.petstore.console.PetstoreLanguage.PARAM">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/petstore/console/PetstoreLanguage.html#PARAM">PARAM</a></code></div>
+<div class="col-last odd-row-color"><code>"lang"</code></div>
 </div>
 </li>
 </ul>
@@ -4864,6 +5143,19 @@ loadScripts(document, 'script');</script>
 </ul>
 <ul class="block-list">
 <li>
+<div class="caption"><span>org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.petstore.console.pages.StorePageBuilders.QuickStats.TREND_DAYS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/petstore/console/pages/StorePageBuilders.QuickStats.html#TREND_DAYS">TREND_DAYS</a></code></div>
+<div class="col-last even-row-color"><code>14</code></div>
+</div>
+</li>
+</ul>
+<ul class="block-list">
+<li>
 <div class="caption"><span>org.apache.juneau.petstore.jetty.<a href="org/apache/juneau/petstore/jetty/App.AppConfig.html" title="class in org.apache.juneau.petstore.jetty">App.AppConfig</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -4963,6 +5255,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.rest.client.JavaHttpTransport.DEFAULT_MAX_RESPONSE_BYTES">public&nbsp;static&nbsp;final&nbsp;long</code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/rest/client/JavaHttpTransport.html#DEFAULT_MAX_RESPONSE_BYTES">DEFAULT_MAX_RESPONSE_BYTES</a></code></div>
 <div class="col-last even-row-color"><code>134217728L</code></div>
+</div>
+</li>
+<li>
+<div class="caption"><span>org.apache.juneau.rest.client.<a href="org/apache/juneau/rest/client/ResponseBody.html" title="class in org.apache.juneau.rest.client">ResponseBody</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.rest.client.ResponseBody.DEFAULT_MAX_BYTES">public&nbsp;static&nbsp;final&nbsp;long</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/rest/client/ResponseBody.html#DEFAULT_MAX_BYTES">DEFAULT_MAX_BYTES</a></code></div>
+<div class="col-last even-row-color"><code>268435456L</code></div>
 </div>
 </li>
 </ul>
@@ -5285,6 +5588,26 @@ loadScripts(document, 'script');</script>
 </ul>
 <ul class="block-list">
 <li>
+<div class="caption"><span>org.apache.juneau.rest.server.guard.<a href="org/apache/juneau/rest/server/guard/ManagementLevel.html" title="enum class in org.apache.juneau.rest.server.guard">ManagementLevel</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.rest.server.guard.ManagementLevel.AUTHENTICATED_NAME">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/rest/server/guard/ManagementLevel.html#AUTHENTICATED_NAME">AUTHENTICATED_NAME</a></code></div>
+<div class="col-last even-row-color"><code>"AUTHENTICATED"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.rest.server.guard.ManagementLevel.DELEGATE_NAME">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/rest/server/guard/ManagementLevel.html#DELEGATE_NAME">DELEGATE_NAME</a></code></div>
+<div class="col-last odd-row-color"><code>"DELEGATE"</code></div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.rest.server.guard.ManagementLevel.DENY_NAME">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/rest/server/guard/ManagementLevel.html#DENY_NAME">DENY_NAME</a></code></div>
+<div class="col-last even-row-color"><code>"DENY"</code></div>
+<div class="col-first odd-row-color"><code id="org.apache.juneau.rest.server.guard.ManagementLevel.ROLES_NAME">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="org/apache/juneau/rest/server/guard/ManagementLevel.html#ROLES_NAME">ROLES_NAME</a></code></div>
+<div class="col-last odd-row-color"><code>"ROLES"</code></div>
+</div>
+</li>
+<li>
 <div class="caption"><span>org.apache.juneau.rest.server.guard.<a href="org/apache/juneau/rest/server/guard/RateLimitGuard.html" title="class in org.apache.juneau.rest.server.guard">RateLimitGuard</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -5583,6 +5906,19 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code id="org.apache.juneau.rest.server.servlet.JuneauRestServletContainerInitializer.AUTO_REGISTER_PARAM">public&nbsp;static&nbsp;final&nbsp;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="org/apache/juneau/rest/server/servlet/JuneauRestServletContainerInitializer.html#AUTO_REGISTER_PARAM">AUTO_REGISTER_PARAM</a></code></div>
 <div class="col-last even-row-color"><code>"juneau.rest.auto-register"</code></div>
+</div>
+</li>
+</ul>
+<ul class="block-list">
+<li>
+<div class="caption"><span>org.apache.juneau.rest.server.sse.<a href="org/apache/juneau/rest/server/sse/SseBroadcaster.html" title="class in org.apache.juneau.rest.server.sse">SseBroadcaster</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Constant Field</div>
+<div class="table-header col-last">Value</div>
+<div class="col-first even-row-color"><code id="org.apache.juneau.rest.server.sse.SseBroadcaster.DEFAULT_MAX_SUBSCRIBERS">public&nbsp;static&nbsp;final&nbsp;int</code></div>
+<div class="col-second even-row-color"><code><a href="org/apache/juneau/rest/server/sse/SseBroadcaster.html#DEFAULT_MAX_SUBSCRIBERS">DEFAULT_MAX_SUBSCRIBERS</a></code></div>
+<div class="col-last even-row-color"><code>10000</code></div>
 </div>
 </li>
 </ul>

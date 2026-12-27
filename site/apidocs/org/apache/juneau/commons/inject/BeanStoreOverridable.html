@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../../marshall/encoders/EncoderSet.Builder.html" title="class in org.apache.juneau.marshall.encoders">EncoderSet.Builder</a></code>, <code><a href="../../microservice/Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></code>, <code><a href="../../rest/mock/classic/MockRestClient.Builder.html" title="class in org.apache.juneau.rest.mock.classic">MockRestClient.Builder</a></code>, <code><a href="../../rest/mock/MockRestClient.Builder.html" title="class in org.apache.juneau.rest.mock">MockRestClient.Builder</a></code>, <code><a href="../../marshall/parser/ParserSet.Builder.html" title="class in org.apache.juneau.marshall.parser">ParserSet.Builder</a></code>, <code><a href="../../marshall/serializer/SerializerSet.Builder.html" title="class in org.apache.juneau.marshall.serializer">SerializerSet.Builder</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/BeanStoreOverridable.html#line-72">BeanStoreOverridable</a>&lt;B extends BeanStoreOverridable&lt;B&gt;&gt;</span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/BeanStoreOverridable.html#line-71">BeanStoreOverridable</a>&lt;B extends BeanStoreOverridable&lt;B&gt;&gt;</span></div>
 <div class="block">Marker interface for builders that accept an <i>overriding</i> <a href="BeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>BeanStore</code></a> &mdash; a layer
  whose entries take precedence over the builder's local bean registrations during construction-time
  reflective injection.
@@ -132,10 +132,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="BeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>BeanStore</code></a> - The base lookup interface this layer extends.
    <li class='jc'><a href="BasicBeanStore.html" title="class in org.apache.juneau.commons.inject"><code>BasicBeanStore</code></a> - The default writable implementation with the <code>overridingParent</code> slot.
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -173,7 +169,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="overridingBeanStore(org.apache.juneau.commons.inject.BeanStore)">
 <h3>overridingBeanStore</h3>
-<div class="member-signature"><span class="return-type"><a href="BeanStoreOverridable.html" title="type parameter in BeanStoreOverridable">B</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/BeanStoreOverridable.html#line-85">overridingBeanStore</a></span><wbr><span class="parameters">(<a href="BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
+<div class="member-signature"><span class="return-type"><a href="BeanStoreOverridable.html" title="type parameter in BeanStoreOverridable">B</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/inject/BeanStoreOverridable.html#line-83">overridingBeanStore</a></span><wbr><span class="parameters">(<a href="BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
 <div class="block">Installs the supplied <a href="BeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>BeanStore</code></a> as the <code>overridingParent</code> of the underlying bean store
  used by this builder during construction-time reflective injection.
 
@@ -184,8 +180,6 @@ loadScripts(document, 'script');</script>
 <dd><code>store</code> - The override layer.  Can be <jk>null</jk> to clear a previously-set value.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>

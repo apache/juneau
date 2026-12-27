@@ -47,30 +47,30 @@
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  	}
 <a class="jxr_linenumber" name="L40" href="#L40">40</a>  
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  	@Test <strong class="jxr_keyword">void</strong> a03_export_toMap() {
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  		<strong class="jxr_keyword">var</strong> m = RibbonItem.export(<span class="jxr_string">"copy"</span>, <span class="jxr_string">"csv"</span>, <span class="jxr_string">"print"</span>, <span class="jxr_string">"pdf"</span>).toMap();
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  		<strong class="jxr_keyword">var</strong> m = RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>, <span class="jxr_string">"print"</span>, <span class="jxr_string">"pdf"</span>).toMap();
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  		assertEquals(<span class="jxr_string">"export"</span>, m.get(<span class="jxr_string">"type"</span>));
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		assertEquals(List.of(<span class="jxr_string">"copy"</span>, <span class="jxr_string">"csv"</span>, <span class="jxr_string">"print"</span>, <span class="jxr_string">"pdf"</span>), m.get(<span class="jxr_string">"buttons"</span>));
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		assertEquals(List.of(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>, <span class="jxr_string">"print"</span>, <span class="jxr_string">"pdf"</span>), m.get(<span class="jxr_string">"buttons"</span>));
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  		assertFalse(m.containsKey(<span class="jxr_string">"optional"</span>));
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  	}
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  	@Test <strong class="jxr_keyword">void</strong> a04_export_optional() {
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		<strong class="jxr_keyword">var</strong> m = RibbonItem.export(<span class="jxr_string">"copy"</span>).optional(<span class="jxr_string">"excel"</span>, <span class="jxr_string">"pdf"</span>).toMap();
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		<strong class="jxr_keyword">var</strong> m = RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>).optional(<span class="jxr_string">"excel"</span>, <span class="jxr_string">"pdf"</span>).toMap();
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  		assertEquals(List.of(<span class="jxr_string">"excel"</span>, <span class="jxr_string">"pdf"</span>), m.get(<span class="jxr_string">"optional"</span>));
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  	}
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  	@Test <strong class="jxr_keyword">void</strong> a05_export_unknownButton_rejected() {
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		<strong class="jxr_keyword">var</strong> ex = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.export(<span class="jxr_string">"copy"</span>, <span class="jxr_string">"xml"</span>));
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		assertEquals(<span class="jxr_string">"RibbonItem export button 'xml' is not one of 'copy, csv, print, excel, pdf'."</span>, ex.getMessage());
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		<strong class="jxr_keyword">var</strong> ex = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"xml"</span>));
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		assertEquals(<span class="jxr_string">"RibbonItem export button 'xml' is not one of 'export-copy, csv, print, excel, pdf'."</span>, ex.getMessage());
 <a class="jxr_linenumber" name="L56" href="#L56">56</a>  	}
 <a class="jxr_linenumber" name="L57" href="#L57">57</a>  
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  	@Test <strong class="jxr_keyword">void</strong> a06_export_emptyButtons_buildsButToMapRejects() {
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">var</strong> item = RibbonItem.export();
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">var</strong> item = RibbonItem.exportButtons();
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">var</strong> ex = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, item::toMap);
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  		assertEquals(<span class="jxr_string">"RibbonItem export requires at least one button."</span>, ex.getMessage());
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  	}
 <a class="jxr_linenumber" name="L63" href="#L63">63</a>  
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  	@Test <strong class="jxr_keyword">void</strong> a07_optional_unknown_rejected() {
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">var</strong> item = RibbonItem.export(<span class="jxr_string">"copy"</span>);
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">var</strong> item = RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>);
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  		<strong class="jxr_keyword">var</strong> ex = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; item.optional(<span class="jxr_string">"csv"</span>));
 <a class="jxr_linenumber" name="L67" href="#L67">67</a>  		assertEquals(<span class="jxr_string">"RibbonItem optional export button 'csv' is not one of 'excel, pdf'."</span>, ex.getMessage());
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  	}
@@ -193,13 +193,13 @@
 <a class="jxr_linenumber" name="L185" href="#L185">185</a> 	}
 <a class="jxr_linenumber" name="L186" href="#L186">186</a> 
 <a class="jxr_linenumber" name="L187" href="#L187">187</a> 	@Test <strong class="jxr_keyword">void</strong> a25_export_optionalOnly_allowed() {
-<a class="jxr_linenumber" name="L188" href="#L188">188</a> 		<strong class="jxr_keyword">var</strong> m = RibbonItem.export().optional(<span class="jxr_string">"excel"</span>).toMap();
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 		<strong class="jxr_keyword">var</strong> m = RibbonItem.exportButtons().optional(<span class="jxr_string">"excel"</span>).toMap();
 <a class="jxr_linenumber" name="L189" href="#L189">189</a> 		assertFalse(m.containsKey(<span class="jxr_string">"buttons"</span>));
 <a class="jxr_linenumber" name="L190" href="#L190">190</a> 		assertEquals(List.of(<span class="jxr_string">"excel"</span>), m.get(<span class="jxr_string">"optional"</span>));
 <a class="jxr_linenumber" name="L191" href="#L191">191</a> 	}
 <a class="jxr_linenumber" name="L192" href="#L192">192</a> 
 <a class="jxr_linenumber" name="L193" href="#L193">193</a> 	@Test <strong class="jxr_keyword">void</strong> a26_export_buttonBothRequiredAndOptional_rejected() {
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		<strong class="jxr_keyword">var</strong> item = RibbonItem.export(<span class="jxr_string">"excel"</span>);
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		<strong class="jxr_keyword">var</strong> item = RibbonItem.exportButtons(<span class="jxr_string">"excel"</span>);
 <a class="jxr_linenumber" name="L195" href="#L195">195</a> 		<strong class="jxr_keyword">var</strong> ex = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; item.optional(<span class="jxr_string">"excel"</span>));
 <a class="jxr_linenumber" name="L196" href="#L196">196</a> 		assertEquals(<span class="jxr_string">"RibbonItem export button 'excel' is both required and optional."</span>, ex.getMessage());
 <a class="jxr_linenumber" name="L197" href="#L197">197</a> 	}
@@ -240,8 +240,8 @@
 <a class="jxr_linenumber" name="L232" href="#L232">232</a> 		assertIgnored(<span class="jxr_string">"collapseAll"</span>, RibbonItem.collapseAll().onSuccess(RowAction.OnSuccess.REDRAW), <span class="jxr_string">"onSuccess"</span>);
 <a class="jxr_linenumber" name="L233" href="#L233">233</a> 		assertIgnored(<span class="jxr_string">"pausePolling"</span>, RibbonItem.pausePolling().optional(<span class="jxr_string">"excel"</span>), <span class="jxr_string">"optional"</span>);
 <a class="jxr_linenumber" name="L234" href="#L234">234</a> 		assertIgnored(<span class="jxr_string">"dialog"</span>, dlg.persist(<strong class="jxr_keyword">true</strong>), <span class="jxr_string">"persist"</span>);
-<a class="jxr_linenumber" name="L235" href="#L235">235</a> 		assertIgnored(<span class="jxr_string">"export"</span>, RibbonItem.export(<span class="jxr_string">"copy"</span>).title(<span class="jxr_string">"t"</span>), <span class="jxr_string">"title"</span>);
-<a class="jxr_linenumber" name="L236" href="#L236">236</a> 		assertIgnored(<span class="jxr_string">"export"</span>, RibbonItem.export(<span class="jxr_string">"copy"</span>).symbol(<span class="jxr_string">"s"</span>), <span class="jxr_string">"symbol"</span>);
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 		assertIgnored(<span class="jxr_string">"export"</span>, RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>).title(<span class="jxr_string">"t"</span>), <span class="jxr_string">"title"</span>);
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 		assertIgnored(<span class="jxr_string">"export"</span>, RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>).symbol(<span class="jxr_string">"s"</span>), <span class="jxr_string">"symbol"</span>);
 <a class="jxr_linenumber" name="L237" href="#L237">237</a> 		assertIgnored(<span class="jxr_string">"refresh"</span>, RibbonItem.refresh().column(<span class="jxr_string">"c"</span>), <span class="jxr_string">"column"</span>);
 <a class="jxr_linenumber" name="L238" href="#L238">238</a> 		assertIgnored(<span class="jxr_string">"option"</span>, RibbonItem.option(<span class="jxr_string">"a"</span>).column(<span class="jxr_string">"c"</span>).value(<span class="jxr_string">"v"</span>).deselectable(<strong class="jxr_keyword">true</strong>), <span class="jxr_string">"deselectable"</span>);
 <a class="jxr_linenumber" name="L239" href="#L239">239</a> 		assertIgnored(<span class="jxr_string">"option"</span>, RibbonItem.option(<span class="jxr_string">"a"</span>).column(<span class="jxr_string">"c"</span>).value(<span class="jxr_string">"v"</span>).form(<span class="jxr_string">"f"</span>), <span class="jxr_string">"form"</span>);
@@ -305,7 +305,7 @@
 <a class="jxr_linenumber" name="L297" href="#L297">297</a> 		RibbonItem.validate(Map.of(<span class="jxr_string">"type"</span>, <span class="jxr_string">"optionGroup"</span>, <span class="jxr_string">"id"</span>, <span class="jxr_string">"g"</span>, <span class="jxr_string">"default"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"options"</span>, List.of(Map.of(<span class="jxr_string">"id"</span>, <span class="jxr_string">"a"</span>))));
 <a class="jxr_linenumber" name="L298" href="#L298">298</a> 		<strong class="jxr_keyword">var</strong> arg12 = Map.of(<span class="jxr_string">"type"</span>, <span class="jxr_string">"export"</span>, <span class="jxr_string">"buttons"</span>, List.of(<span class="jxr_string">"bogus"</span>));
 <a class="jxr_linenumber" name="L299" href="#L299">299</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(arg12));
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> arg13 = Map.of(<span class="jxr_string">"type"</span>, <span class="jxr_string">"export"</span>, <span class="jxr_string">"buttons"</span>, List.of(<span class="jxr_string">"copy"</span>), <span class="jxr_string">"optional"</span>, List.of(<span class="jxr_string">"csv"</span>));
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> arg13 = Map.of(<span class="jxr_string">"type"</span>, <span class="jxr_string">"export"</span>, <span class="jxr_string">"buttons"</span>, List.of(<span class="jxr_string">"export-copy"</span>), <span class="jxr_string">"optional"</span>, List.of(<span class="jxr_string">"csv"</span>));
 <a class="jxr_linenumber" name="L301" href="#L301">301</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(arg13));
 <a class="jxr_linenumber" name="L302" href="#L302">302</a> 		<strong class="jxr_keyword">var</strong> arg6 = Map.of(<span class="jxr_string">"type"</span>, <span class="jxr_string">"refresh"</span>, <span class="jxr_string">"appearance"</span>, <span class="jxr_string">"big"</span>);
 <a class="jxr_linenumber" name="L303" href="#L303">303</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(arg6));
@@ -342,7 +342,7 @@
 <a class="jxr_linenumber" name="L334" href="#L334">334</a> 
 <a class="jxr_linenumber" name="L335" href="#L335">335</a> 	@Test <strong class="jxr_keyword">void</strong> a40_id_rejectedWhereTheRuntimeIgnoresIt() {
 <a class="jxr_linenumber" name="L336" href="#L336">336</a> 		assertIgnored(<span class="jxr_string">"divider"</span>, RibbonItem.divider().id(<span class="jxr_string">"x"</span>), <span class="jxr_string">"id"</span>);
-<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		assertEquals(<span class="jxr_string">"x"</span>, RibbonItem.export(<span class="jxr_string">"copy"</span>).id(<span class="jxr_string">"x"</span>).toMap().get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		assertEquals(<span class="jxr_string">"x"</span>, RibbonItem.exportButtons(<span class="jxr_string">"export-copy"</span>).id(<span class="jxr_string">"x"</span>).toMap().get(<span class="jxr_string">"id"</span>));
 <a class="jxr_linenumber" name="L338" href="#L338">338</a> 	}
 <a class="jxr_linenumber" name="L339" href="#L339">339</a> 
 <a class="jxr_linenumber" name="L340" href="#L340">340</a> 	@Test <strong class="jxr_keyword">void</strong> a41_id_blank_rejected() {
@@ -414,7 +414,59 @@
 <a class="jxr_linenumber" name="L406" href="#L406">406</a> 	@Test <strong class="jxr_keyword">void</strong> a46_divider_needs_no_id() {
 <a class="jxr_linenumber" name="L407" href="#L407">407</a> 		RibbonItem.validateList(<span class="jxr_string">"t"</span>, List.of(RibbonItem.divider(), RibbonItem.divider()));
 <a class="jxr_linenumber" name="L408" href="#L408">408</a> 	}
-<a class="jxr_linenumber" name="L409" href="#L409">409</a> }
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; exportMap(Object...kv) {
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 		m.put(<span class="jxr_string">"type"</span>, <span class="jxr_string">"export"</span>);
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; kv.length; i += 2)
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 			m.put((String)kv[i], kv[i + 1]);
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 		<strong class="jxr_keyword">return</strong> m;
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 	}
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 	@Test <strong class="jxr_keyword">void</strong> k01_validate_accepts_a_server_export_with_formats() {
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> 		assertDoesNotThrow(() -&gt; RibbonItem.validate(exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"csv"</span>, <span class="jxr_string">"json"</span>))));
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> 	}
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 	@Test <strong class="jxr_keyword">void</strong> k02_validate_rejects_an_unknown_export_mode() {
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 		<strong class="jxr_keyword">var</strong> bad1 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"stream"</span>);
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad1));
+<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		assertTrue(e.getMessage().contains(<span class="jxr_string">"stream"</span>), e.getMessage());
+<a class="jxr_linenumber" name="L426" href="#L426">426</a> 	}
+<a class="jxr_linenumber" name="L427" href="#L427">427</a> 
+<a class="jxr_linenumber" name="L428" href="#L428">428</a> 	@Test <strong class="jxr_keyword">void</strong> k03_validate_rejects_buttons_or_optional_on_a_server_export() {
+<a class="jxr_linenumber" name="L429" href="#L429">429</a> 		<strong class="jxr_keyword">var</strong> bad1 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"csv"</span>), <span class="jxr_string">"buttons"</span>, List.of(<span class="jxr_string">"export-copy"</span>));
+<a class="jxr_linenumber" name="L430" href="#L430">430</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad1));
+<a class="jxr_linenumber" name="L431" href="#L431">431</a> 		<strong class="jxr_keyword">var</strong> bad2 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"csv"</span>), <span class="jxr_string">"optional"</span>, List.of(<span class="jxr_string">"excel"</span>));
+<a class="jxr_linenumber" name="L432" href="#L432">432</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad2));
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> 	}
+<a class="jxr_linenumber" name="L434" href="#L434">434</a> 
+<a class="jxr_linenumber" name="L435" href="#L435">435</a> 	@Test <strong class="jxr_keyword">void</strong> k04_validate_requires_a_non_empty_list_of_formats_on_a_server_export() {
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> 		<strong class="jxr_keyword">var</strong> bad1 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>);
+<a class="jxr_linenumber" name="L437" href="#L437">437</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad1));
+<a class="jxr_linenumber" name="L438" href="#L438">438</a> 		<strong class="jxr_keyword">var</strong> bad2 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, List.of());
+<a class="jxr_linenumber" name="L439" href="#L439">439</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad2));
+<a class="jxr_linenumber" name="L440" href="#L440">440</a> 		<strong class="jxr_keyword">var</strong> bad3 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, <span class="jxr_string">"csv"</span>);
+<a class="jxr_linenumber" name="L441" href="#L441">441</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad3));
+<a class="jxr_linenumber" name="L442" href="#L442">442</a> 	}
+<a class="jxr_linenumber" name="L443" href="#L443">443</a> 
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> 	@Test <strong class="jxr_keyword">void</strong> k05_validate_rejects_an_unknown_format() {
+<a class="jxr_linenumber" name="L445" href="#L445">445</a> 		<strong class="jxr_keyword">var</strong> bad1 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"xlsx"</span>));
+<a class="jxr_linenumber" name="L446" href="#L446">446</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad1));
+<a class="jxr_linenumber" name="L447" href="#L447">447</a> 	}
+<a class="jxr_linenumber" name="L448" href="#L448">448</a> 
+<a class="jxr_linenumber" name="L449" href="#L449">449</a> 	@Test <strong class="jxr_keyword">void</strong> k06_validate_rejects_repeated_formats() {
+<a class="jxr_linenumber" name="L450" href="#L450">450</a> 		<strong class="jxr_keyword">var</strong> bad1 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"server"</span>, <span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"csv"</span>, <span class="jxr_string">"csv"</span>));
+<a class="jxr_linenumber" name="L451" href="#L451">451</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad1));
+<a class="jxr_linenumber" name="L452" href="#L452">452</a> 		assertTrue(e.getMessage().contains(<span class="jxr_string">"repeat"</span>), e.getMessage());
+<a class="jxr_linenumber" name="L453" href="#L453">453</a> 	}
+<a class="jxr_linenumber" name="L454" href="#L454">454</a> 
+<a class="jxr_linenumber" name="L455" href="#L455">455</a> 	@Test <strong class="jxr_keyword">void</strong> k07_validate_rejects_formats_on_a_buttons_export() {
+<a class="jxr_linenumber" name="L456" href="#L456">456</a> 		<strong class="jxr_keyword">var</strong> bad1 = exportMap(<span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"csv"</span>));
+<a class="jxr_linenumber" name="L457" href="#L457">457</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad1));
+<a class="jxr_linenumber" name="L458" href="#L458">458</a> 		<strong class="jxr_keyword">var</strong> bad2 = exportMap(<span class="jxr_string">"mode"</span>, <span class="jxr_string">"buttons"</span>, <span class="jxr_string">"formats"</span>, List.of(<span class="jxr_string">"csv"</span>));
+<a class="jxr_linenumber" name="L459" href="#L459">459</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; RibbonItem.validate(bad2));
+<a class="jxr_linenumber" name="L460" href="#L460">460</a> 	}
+<a class="jxr_linenumber" name="L461" href="#L461">461</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

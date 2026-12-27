@@ -64,39 +64,37 @@
 <span class="source-line-no">051</span><span id="line-51"> * Unlike the package-private {@link SearchItem} it mirrors, {@code Filter} is public: {@code SqlSearchCompiler}</span>
 <span class="source-line-no">052</span><span id="line-52"> * (above) lives in {@code juneau-beanquery-sql}, a separate module downstream of this one, and must be able to</span>
 <span class="source-line-no">053</span><span id="line-53"> * pattern-match over this tree directly.</span>
-<span class="source-line-no">054</span><span id="line-54"> *</span>
-<span class="source-line-no">055</span><span id="line-55"> * @since 10.0.0</span>
-<span class="source-line-no">056</span><span id="line-56"> */</span>
-<span class="source-line-no">057</span><span id="line-57">public sealed interface Filter {</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   /**</span>
-<span class="source-line-no">060</span><span id="line-60">    * One resolved {@code column=expression} leaf, with the column's {@link SearchType} carried alongside for the</span>
-<span class="source-line-no">061</span><span id="line-61">    * engine.</span>
-<span class="source-line-no">062</span><span id="line-62">    *</span>
-<span class="source-line-no">063</span><span id="line-63">    * &lt;p&gt;</span>
-<span class="source-line-no">064</span><span id="line-64">    * Note: {@link SearchExpression} has no value-based {@code equals}/{@code hashCode} of its own, so two</span>
-<span class="source-line-no">065</span><span id="line-65">    * {@code Leaf} instances built from separately-parsed-but-identical expression text are &lt;b&gt;not&lt;/b&gt;</span>
-<span class="source-line-no">066</span><span id="line-66">    * {@link #equals(Object) equal} unless they share the same {@code expression} instance.</span>
-<span class="source-line-no">067</span><span id="line-67">    */</span>
-<span class="source-line-no">068</span><span id="line-68">   record Leaf(String column, SearchExpression expression, SearchType type) implements Filter {}</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   /** An AND of two or more (or, at the top level, zero) sub-filters.  An empty {@code And} matches every row. */</span>
-<span class="source-line-no">071</span><span id="line-71">   record And(List&lt;Filter&gt; items) implements Filter {</span>
-<span class="source-line-no">072</span><span id="line-72">      public And(List&lt;Filter&gt; items) {</span>
-<span class="source-line-no">073</span><span id="line-73">         this.items = List.copyOf(items);</span>
-<span class="source-line-no">074</span><span id="line-74">      }</span>
-<span class="source-line-no">075</span><span id="line-75">   }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">   /** An OR of two or more sub-filters. */</span>
-<span class="source-line-no">078</span><span id="line-78">   record Or(List&lt;Filter&gt; items) implements Filter {</span>
-<span class="source-line-no">079</span><span id="line-79">      public Or(List&lt;Filter&gt; items) {</span>
-<span class="source-line-no">080</span><span id="line-80">         this.items = List.copyOf(items);</span>
-<span class="source-line-no">081</span><span id="line-81">      }</span>
-<span class="source-line-no">082</span><span id="line-82">   }</span>
-<span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">   /** The negation of exactly one sub-filter. */</span>
-<span class="source-line-no">085</span><span id="line-85">   record Not(Filter item) implements Filter {}</span>
-<span class="source-line-no">086</span><span id="line-86">}</span>
+<span class="source-line-no">054</span><span id="line-54"> */</span>
+<span class="source-line-no">055</span><span id="line-55">public sealed interface Filter {</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">   /**</span>
+<span class="source-line-no">058</span><span id="line-58">    * One resolved {@code column=expression} leaf, with the column's {@link SearchType} carried alongside for the</span>
+<span class="source-line-no">059</span><span id="line-59">    * engine.</span>
+<span class="source-line-no">060</span><span id="line-60">    *</span>
+<span class="source-line-no">061</span><span id="line-61">    * &lt;p&gt;</span>
+<span class="source-line-no">062</span><span id="line-62">    * Note: {@link SearchExpression} has no value-based {@code equals}/{@code hashCode} of its own, so two</span>
+<span class="source-line-no">063</span><span id="line-63">    * {@code Leaf} instances built from separately-parsed-but-identical expression text are &lt;b&gt;not&lt;/b&gt;</span>
+<span class="source-line-no">064</span><span id="line-64">    * {@link #equals(Object) equal} unless they share the same {@code expression} instance.</span>
+<span class="source-line-no">065</span><span id="line-65">    */</span>
+<span class="source-line-no">066</span><span id="line-66">   record Leaf(String column, SearchExpression expression, SearchType type) implements Filter {}</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /** An AND of two or more (or, at the top level, zero) sub-filters.  An empty {@code And} matches every row. */</span>
+<span class="source-line-no">069</span><span id="line-69">   record And(List&lt;Filter&gt; items) implements Filter {</span>
+<span class="source-line-no">070</span><span id="line-70">      public And(List&lt;Filter&gt; items) {</span>
+<span class="source-line-no">071</span><span id="line-71">         this.items = List.copyOf(items);</span>
+<span class="source-line-no">072</span><span id="line-72">      }</span>
+<span class="source-line-no">073</span><span id="line-73">   }</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">   /** An OR of two or more sub-filters. */</span>
+<span class="source-line-no">076</span><span id="line-76">   record Or(List&lt;Filter&gt; items) implements Filter {</span>
+<span class="source-line-no">077</span><span id="line-77">      public Or(List&lt;Filter&gt; items) {</span>
+<span class="source-line-no">078</span><span id="line-78">         this.items = List.copyOf(items);</span>
+<span class="source-line-no">079</span><span id="line-79">      }</span>
+<span class="source-line-no">080</span><span id="line-80">   }</span>
+<span class="source-line-no">081</span><span id="line-81"></span>
+<span class="source-line-no">082</span><span id="line-82">   /** The negation of exactly one sub-filter. */</span>
+<span class="source-line-no">083</span><span id="line-83">   record Not(Filter item) implements Filter {}</span>
+<span class="source-line-no">084</span><span id="line-84">}</span>
 
 
 

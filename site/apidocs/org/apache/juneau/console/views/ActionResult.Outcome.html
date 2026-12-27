@@ -88,7 +88,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-109">ActionResult.Outcome</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-107">ActionResult.Outcome</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a>&gt;</span></div>
 <div class="block">The outcome discriminator a row-action submit reports.
 
@@ -194,42 +194,42 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="SUCCESS">
 <h3>SUCCESS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-112">SUCCESS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-110">SUCCESS</a></span></div>
 <div class="block">The write completed and <a href="ActionResult.html#row"><code>ActionResult.row</code></a> carries the authoritative row read back.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FAILURE">
 <h3>FAILURE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-115">FAILURE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-113">FAILURE</a></span></div>
 <div class="block">The write was attempted and failed.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="REFUSAL">
 <h3>REFUSAL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-118">REFUSAL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-116">REFUSAL</a></span></div>
 <div class="block">The write was refused; <a href="ActionResult.html#refusalCode"><code>ActionResult.refusalCode</code></a> carries the named reason.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="UNKNOWN">
 <h3>UNKNOWN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-121">UNKNOWN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-119">UNKNOWN</a></span></div>
 <div class="block">The write's outcome is genuinely unknown (e.g. a crash mid-write) &mdash; an honest, non-optimistic state.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CANCELLED">
 <h3>CANCELLED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-124">CANCELLED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-122">CANCELLED</a></span></div>
 <div class="block">Reserved for a future async variant: the job was cancelled before any effect.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CANCELLED_AFTER_EFFECT">
 <h3>CANCELLED_AFTER_EFFECT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-127">CANCELLED_AFTER_EFFECT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-125">CANCELLED_AFTER_EFFECT</a></span></div>
 <div class="block">Reserved for a future async variant: the job was cancelled after a partial/uncertain effect.</div>
 </section>
 </li>
@@ -244,7 +244,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-109">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-107">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -256,7 +256,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-109">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.Outcome.html" title="enum class in org.apache.juneau.console.views">ActionResult.Outcome</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-107">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -275,7 +275,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-140">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.Outcome.html#line-138">wire</a></span>()</div>
 <div class="block">Returns the lowercase wire token for this outcome.</div>
 <dl class="notes">
 <dt>Returns:</dt>

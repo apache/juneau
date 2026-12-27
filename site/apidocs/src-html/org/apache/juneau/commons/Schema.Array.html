@@ -1494,204 +1494,203 @@
 <span class="source-line-no">1481</span><span id="line-1481">    * &lt;/ul&gt;</span>
 <span class="source-line-no">1482</span><span id="line-1482">    *</span>
 <span class="source-line-no">1483</span><span id="line-1483">    * @return The annotation value.</span>
-<span class="source-line-no">1484</span><span id="line-1484">    * @since 10.0.0</span>
-<span class="source-line-no">1485</span><span id="line-1485">    */</span>
-<span class="source-line-no">1486</span><span id="line-1486">   String summary() default "";</span>
-<span class="source-line-no">1487</span><span id="line-1487"></span>
-<span class="source-line-no">1488</span><span id="line-1488">   /**</span>
-<span class="source-line-no">1489</span><span id="line-1489">    * Synonym for {@link #type()}.</span>
-<span class="source-line-no">1490</span><span id="line-1490">    *</span>
-<span class="source-line-no">1491</span><span id="line-1491">    * @return The annotation value.</span>
-<span class="source-line-no">1492</span><span id="line-1492">    */</span>
-<span class="source-line-no">1493</span><span id="line-1493">   String t() default "";</span>
-<span class="source-line-no">1494</span><span id="line-1494"></span>
-<span class="source-line-no">1495</span><span id="line-1495">   /**</span>
-<span class="source-line-no">1496</span><span id="line-1496">    * &lt;mk&gt;title&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
-<span class="source-line-no">1497</span><span id="line-1497">    *</span>
-<span class="source-line-no">1498</span><span id="line-1498">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1499</span><span id="line-1499">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1500</span><span id="line-1500">    *       The format is plain text.</span>
-<span class="source-line-no">1501</span><span id="line-1501">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1502</span><span id="line-1502">    *</span>
-<span class="source-line-no">1503</span><span id="line-1503">    * @return The annotation value.</span>
-<span class="source-line-no">1504</span><span id="line-1504">    */</span>
-<span class="source-line-no">1505</span><span id="line-1505">   String title() default "";</span>
-<span class="source-line-no">1506</span><span id="line-1506"></span>
-<span class="source-line-no">1507</span><span id="line-1507">   /**</span>
-<span class="source-line-no">1508</span><span id="line-1508">    * &lt;mk&gt;type&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
-<span class="source-line-no">1509</span><span id="line-1509">    *</span>
-<span class="source-line-no">1510</span><span id="line-1510">    * &lt;p&gt;</span>
-<span class="source-line-no">1511</span><span id="line-1511">    * The type of the parameter.</span>
-<span class="source-line-no">1512</span><span id="line-1512">    *</span>
-<span class="source-line-no">1513</span><span id="line-1513">    * &lt;h4 class='section'&gt;Examples:&lt;/h4&gt;</span>
-<span class="source-line-no">1514</span><span id="line-1514">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">1515</span><span id="line-1515">    *    &lt;jc&gt;// Used on parameter&lt;/jc&gt;</span>
-<span class="source-line-no">1516</span><span id="line-1516">    *    &lt;ja&gt;@RestPost&lt;/ja&gt;</span>
-<span class="source-line-no">1517</span><span id="line-1517">    *    &lt;jk&gt;public void&lt;/jk&gt; addPet(</span>
-<span class="source-line-no">1518</span><span id="line-1518">    *       &lt;ja&gt;@Content&lt;/ja&gt; &lt;ja&gt;@Schema&lt;/ja&gt;(type=&lt;js&gt;"object"&lt;/js&gt;) Pet &lt;jv&gt;input&lt;/jv&gt;</span>
-<span class="source-line-no">1519</span><span id="line-1519">    *    ) {...}</span>
-<span class="source-line-no">1520</span><span id="line-1520">    * &lt;/p&gt;</span>
-<span class="source-line-no">1521</span><span id="line-1521">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">1522</span><span id="line-1522">    *    &lt;jc&gt;// Used on class&lt;/jc&gt;</span>
-<span class="source-line-no">1523</span><span id="line-1523">    *    &lt;ja&gt;@RestPost&lt;/ja&gt;</span>
-<span class="source-line-no">1524</span><span id="line-1524">    *    &lt;jk&gt;public void&lt;/jk&gt; addPet(Pet &lt;jv&gt;input&lt;/jv&gt;) {...}</span>
-<span class="source-line-no">1525</span><span id="line-1525">    *</span>
-<span class="source-line-no">1526</span><span id="line-1526">    *    &lt;ja&gt;@Content&lt;/ja&gt; &lt;ja&gt;@Schema&lt;/ja&gt;(type=&lt;js&gt;"object"&lt;/js&gt;)</span>
-<span class="source-line-no">1527</span><span id="line-1527">    *    &lt;jk&gt;public class&lt;/jk&gt; Pet {...}</span>
-<span class="source-line-no">1528</span><span id="line-1528">    * &lt;/p&gt;</span>
-<span class="source-line-no">1529</span><span id="line-1529">    *</span>
-<span class="source-line-no">1530</span><span id="line-1530">    * &lt;h4 class='section'&gt;Used for:&lt;/h4&gt;</span>
-<span class="source-line-no">1531</span><span id="line-1531">    * &lt;ul class='spaced-list'&gt;</span>
-<span class="source-line-no">1532</span><span id="line-1532">    *    &lt;li&gt;</span>
-<span class="source-line-no">1533</span><span id="line-1533">    *       Server-side schema-based parsing.</span>
-<span class="source-line-no">1534</span><span id="line-1534">    *    &lt;li&gt;</span>
-<span class="source-line-no">1535</span><span id="line-1535">    *       Server-side generated Swagger documentation.</span>
-<span class="source-line-no">1536</span><span id="line-1536">    *    &lt;li&gt;</span>
-<span class="source-line-no">1537</span><span id="line-1537">    *       Client-side schema-based serializing.</span>
-<span class="source-line-no">1538</span><span id="line-1538">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1539</span><span id="line-1539">    *</span>
-<span class="source-line-no">1540</span><span id="line-1540">    * &lt;ul class='values spaced-list'&gt;</span>
-<span class="source-line-no">1541</span><span id="line-1541">    *    &lt;li&gt;</span>
-<span class="source-line-no">1542</span><span id="line-1542">    *       &lt;js&gt;"string"&lt;/js&gt;</span>
-<span class="source-line-no">1543</span><span id="line-1543">    *       &lt;br&gt;Parameter must be a string or a POJO convertible from a string.</span>
-<span class="source-line-no">1544</span><span id="line-1544">    *    &lt;li&gt;</span>
-<span class="source-line-no">1545</span><span id="line-1545">    *       &lt;js&gt;"number"&lt;/js&gt;</span>
-<span class="source-line-no">1546</span><span id="line-1546">    *       &lt;br&gt;Parameter must be a number primitive or number object.</span>
-<span class="source-line-no">1547</span><span id="line-1547">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates either a &lt;c&gt;Float&lt;/c&gt; or &lt;c&gt;Double&lt;/c&gt; depending on the size of the number.</span>
-<span class="source-line-no">1548</span><span id="line-1548">    *    &lt;li&gt;</span>
-<span class="source-line-no">1549</span><span id="line-1549">    *       &lt;js&gt;"integer"&lt;/js&gt;</span>
-<span class="source-line-no">1550</span><span id="line-1550">    *       &lt;br&gt;Parameter must be a integer/long primitive or integer/long object.</span>
-<span class="source-line-no">1551</span><span id="line-1551">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates either a &lt;c&gt;Short&lt;/c&gt;, &lt;c&gt;Integer&lt;/c&gt;, or &lt;c&gt;Long&lt;/c&gt; depending on the size of the number.</span>
-<span class="source-line-no">1552</span><span id="line-1552">    *    &lt;li&gt;</span>
-<span class="source-line-no">1553</span><span id="line-1553">    *       &lt;js&gt;"boolean"&lt;/js&gt;</span>
-<span class="source-line-no">1554</span><span id="line-1554">    *       &lt;br&gt;Parameter must be a boolean primitive or object.</span>
-<span class="source-line-no">1555</span><span id="line-1555">    *    &lt;li&gt;</span>
-<span class="source-line-no">1556</span><span id="line-1556">    *       &lt;js&gt;"array"&lt;/js&gt;</span>
-<span class="source-line-no">1557</span><span id="line-1557">    *       &lt;br&gt;Parameter must be an array or collection.</span>
-<span class="source-line-no">1558</span><span id="line-1558">    *       &lt;br&gt;Elements must be strings or POJOs convertible from strings.</span>
-<span class="source-line-no">1559</span><span id="line-1559">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates an &lt;c&gt;JsonList&lt;/c&gt;.</span>
-<span class="source-line-no">1560</span><span id="line-1560">    *    &lt;li&gt;</span>
-<span class="source-line-no">1561</span><span id="line-1561">    *       &lt;js&gt;"object"&lt;/js&gt;</span>
-<span class="source-line-no">1562</span><span id="line-1562">    *       &lt;br&gt;Parameter must be a map or bean.</span>
-<span class="source-line-no">1563</span><span id="line-1563">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates an &lt;c&gt;JsonMap&lt;/c&gt;.</span>
-<span class="source-line-no">1564</span><span id="line-1564">    *       &lt;br&gt;Note that this is an extension of the OpenAPI schema as Juneau allows for arbitrarily-complex POJOs to be serialized as HTTP parts.</span>
-<span class="source-line-no">1565</span><span id="line-1565">    *    &lt;li&gt;</span>
-<span class="source-line-no">1566</span><span id="line-1566">    *       &lt;js&gt;"file"&lt;/js&gt;</span>
-<span class="source-line-no">1567</span><span id="line-1567">    *       &lt;br&gt;This type is currently not supported.</span>
-<span class="source-line-no">1568</span><span id="line-1568">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1569</span><span id="line-1569">    *</span>
-<span class="source-line-no">1570</span><span id="line-1570">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1571</span><span id="line-1571">    *    &lt;li class='note'&gt;Static strings are defined in &lt;c&gt;ParameterType&lt;/c&gt;.</span>
-<span class="source-line-no">1572</span><span id="line-1572">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1573</span><span id="line-1573">    *</span>
-<span class="source-line-no">1574</span><span id="line-1574">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1575</span><span id="line-1575">    *    &lt;li class='extlink'&gt;&lt;a class="doclink" href="https://swagger.io/specification#dataTypes"&gt;Swagger Data Types&lt;/a&gt;</span>
-<span class="source-line-no">1576</span><span id="line-1576">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1577</span><span id="line-1577">    *</span>
-<span class="source-line-no">1578</span><span id="line-1578">    * @return The annotation value.</span>
-<span class="source-line-no">1579</span><span id="line-1579">    */</span>
-<span class="source-line-no">1580</span><span id="line-1580">   String type() default "";</span>
-<span class="source-line-no">1581</span><span id="line-1581"></span>
-<span class="source-line-no">1582</span><span id="line-1582">   /**</span>
-<span class="source-line-no">1583</span><span id="line-1583">    * Synonym for {@link #uniqueItems()}.</span>
-<span class="source-line-no">1584</span><span id="line-1584">    *</span>
-<span class="source-line-no">1585</span><span id="line-1585">    * @return The annotation value.</span>
-<span class="source-line-no">1586</span><span id="line-1586">    */</span>
-<span class="source-line-no">1587</span><span id="line-1587">   boolean ui() default false;</span>
-<span class="source-line-no">1588</span><span id="line-1588"></span>
-<span class="source-line-no">1589</span><span id="line-1589">   /**</span>
-<span class="source-line-no">1590</span><span id="line-1590">    * &lt;mk&gt;unevaluatedItems&lt;/mk&gt; field of the JSON Schema.</span>
-<span class="source-line-no">1591</span><span id="line-1591">    *</span>
-<span class="source-line-no">1592</span><span id="line-1592">    * &lt;p&gt;</span>
-<span class="source-line-no">1593</span><span id="line-1593">    * The value of "unevaluatedItems" MUST be a valid JSON Schema.</span>
-<span class="source-line-no">1594</span><span id="line-1594">    * This schema applies to array items that were not evaluated by "items", "prefixItems", "contains", etc.</span>
-<span class="source-line-no">1595</span><span id="line-1595">    *</span>
-<span class="source-line-no">1596</span><span id="line-1596">    * &lt;p&gt;</span>
-<span class="source-line-no">1597</span><span id="line-1597">    * This is a JSON Schema Draft 2020-12 property.</span>
-<span class="source-line-no">1598</span><span id="line-1598">    *</span>
-<span class="source-line-no">1599</span><span id="line-1599">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1600</span><span id="line-1600">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1601</span><span id="line-1601">    *       The format is a &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanJsonSchema"&gt;juneau-bean-jsonschema&lt;/a&gt; object.</span>
-<span class="source-line-no">1602</span><span id="line-1602">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
-<span class="source-line-no">1603</span><span id="line-1603">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1604</span><span id="line-1604">    *</span>
-<span class="source-line-no">1605</span><span id="line-1605">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1606</span><span id="line-1606">    *    &lt;li class='extlink'&gt;&lt;a class="doclink" href="https://json-schema.org/draft/2020-12/json-schema-core.html#rfc.section.11.3"&gt;JSON Schema Core § 11.3&lt;/a&gt;</span>
-<span class="source-line-no">1607</span><span id="line-1607">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1608</span><span id="line-1608">    *</span>
-<span class="source-line-no">1609</span><span id="line-1609">    * @return The annotation value.</span>
-<span class="source-line-no">1610</span><span id="line-1610">    */</span>
-<span class="source-line-no">1611</span><span id="line-1611">   String[] unevaluatedItems() default {};</span>
-<span class="source-line-no">1612</span><span id="line-1612"></span>
-<span class="source-line-no">1613</span><span id="line-1613">   /**</span>
-<span class="source-line-no">1614</span><span id="line-1614">    * &lt;mk&gt;unevaluatedProperties&lt;/mk&gt; field of the JSON Schema.</span>
-<span class="source-line-no">1615</span><span id="line-1615">    *</span>
-<span class="source-line-no">1616</span><span id="line-1616">    * &lt;p&gt;</span>
-<span class="source-line-no">1617</span><span id="line-1617">    * The value of "unevaluatedProperties" MUST be a valid JSON Schema.</span>
-<span class="source-line-no">1618</span><span id="line-1618">    * This schema applies to object properties that were not evaluated by "properties", "patternProperties", etc.</span>
-<span class="source-line-no">1619</span><span id="line-1619">    *</span>
-<span class="source-line-no">1620</span><span id="line-1620">    * &lt;p&gt;</span>
-<span class="source-line-no">1621</span><span id="line-1621">    * This is a JSON Schema Draft 2020-12 property.</span>
-<span class="source-line-no">1622</span><span id="line-1622">    *</span>
-<span class="source-line-no">1623</span><span id="line-1623">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1624</span><span id="line-1624">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1625</span><span id="line-1625">    *       The format is a &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanJsonSchema"&gt;juneau-bean-jsonschema&lt;/a&gt; object.</span>
-<span class="source-line-no">1626</span><span id="line-1626">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
-<span class="source-line-no">1627</span><span id="line-1627">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1628</span><span id="line-1628">    *</span>
-<span class="source-line-no">1629</span><span id="line-1629">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1630</span><span id="line-1630">    *    &lt;li class='extlink'&gt;&lt;a class="doclink" href="https://json-schema.org/draft/2020-12/json-schema-core.html#rfc.section.11.3"&gt;JSON Schema Core § 11.3&lt;/a&gt;</span>
-<span class="source-line-no">1631</span><span id="line-1631">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1632</span><span id="line-1632">    *</span>
-<span class="source-line-no">1633</span><span id="line-1633">    * @return The annotation value.</span>
-<span class="source-line-no">1634</span><span id="line-1634">    */</span>
-<span class="source-line-no">1635</span><span id="line-1635">   String[] unevaluatedProperties() default {};</span>
-<span class="source-line-no">1636</span><span id="line-1636"></span>
-<span class="source-line-no">1637</span><span id="line-1637">   /**</span>
-<span class="source-line-no">1638</span><span id="line-1638">    * &lt;mk&gt;uniqueItems&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
-<span class="source-line-no">1639</span><span id="line-1639">    *</span>
-<span class="source-line-no">1640</span><span id="line-1640">    * &lt;p&gt;</span>
-<span class="source-line-no">1641</span><span id="line-1641">    * If &lt;jk&gt;true&lt;/jk&gt; the input validates successfully if all of its elements are unique.</span>
-<span class="source-line-no">1642</span><span id="line-1642">    *</span>
-<span class="source-line-no">1643</span><span id="line-1643">    * &lt;p&gt;</span>
-<span class="source-line-no">1644</span><span id="line-1644">    * If validation fails during serialization or parsing, the part serializer/parser will throw a &lt;c&gt;SchemaValidationException&lt;/c&gt;.</span>
-<span class="source-line-no">1645</span><span id="line-1645">    * &lt;br&gt;On the client-side, this gets converted to a &lt;c&gt;RestCallException&lt;/c&gt; which is thrown before the connection is made.</span>
-<span class="source-line-no">1646</span><span id="line-1646">    * &lt;br&gt;On the server-side, this gets converted to a &lt;c&gt;BadRequest&lt;/c&gt; (400).</span>
-<span class="source-line-no">1647</span><span id="line-1647">    *</span>
-<span class="source-line-no">1648</span><span id="line-1648">    * &lt;p&gt;</span>
-<span class="source-line-no">1649</span><span id="line-1649">    * If the parameter type is a subclass of {@link Set}, this validation is skipped (since a set can only contain unique items anyway).</span>
-<span class="source-line-no">1650</span><span id="line-1650">    * &lt;br&gt;Otherwise, the collection or array is checked for duplicate items.</span>
-<span class="source-line-no">1651</span><span id="line-1651">    *</span>
-<span class="source-line-no">1652</span><span id="line-1652">    * &lt;p&gt;</span>
-<span class="source-line-no">1653</span><span id="line-1653">    * Only allowed for the following types: &lt;js&gt;"array"&lt;/js&gt;.</span>
-<span class="source-line-no">1654</span><span id="line-1654">    *</span>
-<span class="source-line-no">1655</span><span id="line-1655">    * &lt;h4 class='section'&gt;Used for:&lt;/h4&gt;</span>
-<span class="source-line-no">1656</span><span id="line-1656">    * &lt;ul class='spaced-list'&gt;</span>
-<span class="source-line-no">1657</span><span id="line-1657">    *    &lt;li&gt;</span>
-<span class="source-line-no">1658</span><span id="line-1658">    *       Server-side schema-based parsing validation.</span>
-<span class="source-line-no">1659</span><span id="line-1659">    *    &lt;li&gt;</span>
-<span class="source-line-no">1660</span><span id="line-1660">    *       Server-side generated Swagger documentation.</span>
-<span class="source-line-no">1661</span><span id="line-1661">    *    &lt;li&gt;</span>
-<span class="source-line-no">1662</span><span id="line-1662">    *       Client-side schema-based serializing validation.</span>
-<span class="source-line-no">1663</span><span id="line-1663">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1664</span><span id="line-1664">    *</span>
-<span class="source-line-no">1665</span><span id="line-1665">    * @return The annotation value.</span>
-<span class="source-line-no">1666</span><span id="line-1666">    */</span>
-<span class="source-line-no">1667</span><span id="line-1667">   boolean uniqueItems() default false;</span>
-<span class="source-line-no">1668</span><span id="line-1668"></span>
-<span class="source-line-no">1669</span><span id="line-1669">   /**</span>
-<span class="source-line-no">1670</span><span id="line-1670">    * &lt;mk&gt;xml&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
-<span class="source-line-no">1671</span><span id="line-1671">    *</span>
-<span class="source-line-no">1672</span><span id="line-1672">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">1673</span><span id="line-1673">    *    &lt;li class='note'&gt;</span>
-<span class="source-line-no">1674</span><span id="line-1674">    *       The format is a &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanSwagger2"&gt;juneau-bean-swagger-v2&lt;/a&gt; object.</span>
-<span class="source-line-no">1675</span><span id="line-1675">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
-<span class="source-line-no">1676</span><span id="line-1676">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1677</span><span id="line-1677">    *</span>
-<span class="source-line-no">1678</span><span id="line-1678">    * @return The annotation value.</span>
-<span class="source-line-no">1679</span><span id="line-1679">    */</span>
-<span class="source-line-no">1680</span><span id="line-1680">   String[] xml() default {};</span>
-<span class="source-line-no">1681</span><span id="line-1681">}</span>
+<span class="source-line-no">1484</span><span id="line-1484">    */</span>
+<span class="source-line-no">1485</span><span id="line-1485">   String summary() default "";</span>
+<span class="source-line-no">1486</span><span id="line-1486"></span>
+<span class="source-line-no">1487</span><span id="line-1487">   /**</span>
+<span class="source-line-no">1488</span><span id="line-1488">    * Synonym for {@link #type()}.</span>
+<span class="source-line-no">1489</span><span id="line-1489">    *</span>
+<span class="source-line-no">1490</span><span id="line-1490">    * @return The annotation value.</span>
+<span class="source-line-no">1491</span><span id="line-1491">    */</span>
+<span class="source-line-no">1492</span><span id="line-1492">   String t() default "";</span>
+<span class="source-line-no">1493</span><span id="line-1493"></span>
+<span class="source-line-no">1494</span><span id="line-1494">   /**</span>
+<span class="source-line-no">1495</span><span id="line-1495">    * &lt;mk&gt;title&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
+<span class="source-line-no">1496</span><span id="line-1496">    *</span>
+<span class="source-line-no">1497</span><span id="line-1497">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1498</span><span id="line-1498">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1499</span><span id="line-1499">    *       The format is plain text.</span>
+<span class="source-line-no">1500</span><span id="line-1500">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1501</span><span id="line-1501">    *</span>
+<span class="source-line-no">1502</span><span id="line-1502">    * @return The annotation value.</span>
+<span class="source-line-no">1503</span><span id="line-1503">    */</span>
+<span class="source-line-no">1504</span><span id="line-1504">   String title() default "";</span>
+<span class="source-line-no">1505</span><span id="line-1505"></span>
+<span class="source-line-no">1506</span><span id="line-1506">   /**</span>
+<span class="source-line-no">1507</span><span id="line-1507">    * &lt;mk&gt;type&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
+<span class="source-line-no">1508</span><span id="line-1508">    *</span>
+<span class="source-line-no">1509</span><span id="line-1509">    * &lt;p&gt;</span>
+<span class="source-line-no">1510</span><span id="line-1510">    * The type of the parameter.</span>
+<span class="source-line-no">1511</span><span id="line-1511">    *</span>
+<span class="source-line-no">1512</span><span id="line-1512">    * &lt;h4 class='section'&gt;Examples:&lt;/h4&gt;</span>
+<span class="source-line-no">1513</span><span id="line-1513">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">1514</span><span id="line-1514">    *    &lt;jc&gt;// Used on parameter&lt;/jc&gt;</span>
+<span class="source-line-no">1515</span><span id="line-1515">    *    &lt;ja&gt;@RestPost&lt;/ja&gt;</span>
+<span class="source-line-no">1516</span><span id="line-1516">    *    &lt;jk&gt;public void&lt;/jk&gt; addPet(</span>
+<span class="source-line-no">1517</span><span id="line-1517">    *       &lt;ja&gt;@Content&lt;/ja&gt; &lt;ja&gt;@Schema&lt;/ja&gt;(type=&lt;js&gt;"object"&lt;/js&gt;) Pet &lt;jv&gt;input&lt;/jv&gt;</span>
+<span class="source-line-no">1518</span><span id="line-1518">    *    ) {...}</span>
+<span class="source-line-no">1519</span><span id="line-1519">    * &lt;/p&gt;</span>
+<span class="source-line-no">1520</span><span id="line-1520">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">1521</span><span id="line-1521">    *    &lt;jc&gt;// Used on class&lt;/jc&gt;</span>
+<span class="source-line-no">1522</span><span id="line-1522">    *    &lt;ja&gt;@RestPost&lt;/ja&gt;</span>
+<span class="source-line-no">1523</span><span id="line-1523">    *    &lt;jk&gt;public void&lt;/jk&gt; addPet(Pet &lt;jv&gt;input&lt;/jv&gt;) {...}</span>
+<span class="source-line-no">1524</span><span id="line-1524">    *</span>
+<span class="source-line-no">1525</span><span id="line-1525">    *    &lt;ja&gt;@Content&lt;/ja&gt; &lt;ja&gt;@Schema&lt;/ja&gt;(type=&lt;js&gt;"object"&lt;/js&gt;)</span>
+<span class="source-line-no">1526</span><span id="line-1526">    *    &lt;jk&gt;public class&lt;/jk&gt; Pet {...}</span>
+<span class="source-line-no">1527</span><span id="line-1527">    * &lt;/p&gt;</span>
+<span class="source-line-no">1528</span><span id="line-1528">    *</span>
+<span class="source-line-no">1529</span><span id="line-1529">    * &lt;h4 class='section'&gt;Used for:&lt;/h4&gt;</span>
+<span class="source-line-no">1530</span><span id="line-1530">    * &lt;ul class='spaced-list'&gt;</span>
+<span class="source-line-no">1531</span><span id="line-1531">    *    &lt;li&gt;</span>
+<span class="source-line-no">1532</span><span id="line-1532">    *       Server-side schema-based parsing.</span>
+<span class="source-line-no">1533</span><span id="line-1533">    *    &lt;li&gt;</span>
+<span class="source-line-no">1534</span><span id="line-1534">    *       Server-side generated Swagger documentation.</span>
+<span class="source-line-no">1535</span><span id="line-1535">    *    &lt;li&gt;</span>
+<span class="source-line-no">1536</span><span id="line-1536">    *       Client-side schema-based serializing.</span>
+<span class="source-line-no">1537</span><span id="line-1537">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1538</span><span id="line-1538">    *</span>
+<span class="source-line-no">1539</span><span id="line-1539">    * &lt;ul class='values spaced-list'&gt;</span>
+<span class="source-line-no">1540</span><span id="line-1540">    *    &lt;li&gt;</span>
+<span class="source-line-no">1541</span><span id="line-1541">    *       &lt;js&gt;"string"&lt;/js&gt;</span>
+<span class="source-line-no">1542</span><span id="line-1542">    *       &lt;br&gt;Parameter must be a string or a POJO convertible from a string.</span>
+<span class="source-line-no">1543</span><span id="line-1543">    *    &lt;li&gt;</span>
+<span class="source-line-no">1544</span><span id="line-1544">    *       &lt;js&gt;"number"&lt;/js&gt;</span>
+<span class="source-line-no">1545</span><span id="line-1545">    *       &lt;br&gt;Parameter must be a number primitive or number object.</span>
+<span class="source-line-no">1546</span><span id="line-1546">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates either a &lt;c&gt;Float&lt;/c&gt; or &lt;c&gt;Double&lt;/c&gt; depending on the size of the number.</span>
+<span class="source-line-no">1547</span><span id="line-1547">    *    &lt;li&gt;</span>
+<span class="source-line-no">1548</span><span id="line-1548">    *       &lt;js&gt;"integer"&lt;/js&gt;</span>
+<span class="source-line-no">1549</span><span id="line-1549">    *       &lt;br&gt;Parameter must be a integer/long primitive or integer/long object.</span>
+<span class="source-line-no">1550</span><span id="line-1550">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates either a &lt;c&gt;Short&lt;/c&gt;, &lt;c&gt;Integer&lt;/c&gt;, or &lt;c&gt;Long&lt;/c&gt; depending on the size of the number.</span>
+<span class="source-line-no">1551</span><span id="line-1551">    *    &lt;li&gt;</span>
+<span class="source-line-no">1552</span><span id="line-1552">    *       &lt;js&gt;"boolean"&lt;/js&gt;</span>
+<span class="source-line-no">1553</span><span id="line-1553">    *       &lt;br&gt;Parameter must be a boolean primitive or object.</span>
+<span class="source-line-no">1554</span><span id="line-1554">    *    &lt;li&gt;</span>
+<span class="source-line-no">1555</span><span id="line-1555">    *       &lt;js&gt;"array"&lt;/js&gt;</span>
+<span class="source-line-no">1556</span><span id="line-1556">    *       &lt;br&gt;Parameter must be an array or collection.</span>
+<span class="source-line-no">1557</span><span id="line-1557">    *       &lt;br&gt;Elements must be strings or POJOs convertible from strings.</span>
+<span class="source-line-no">1558</span><span id="line-1558">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates an &lt;c&gt;JsonList&lt;/c&gt;.</span>
+<span class="source-line-no">1559</span><span id="line-1559">    *    &lt;li&gt;</span>
+<span class="source-line-no">1560</span><span id="line-1560">    *       &lt;js&gt;"object"&lt;/js&gt;</span>
+<span class="source-line-no">1561</span><span id="line-1561">    *       &lt;br&gt;Parameter must be a map or bean.</span>
+<span class="source-line-no">1562</span><span id="line-1562">    *       &lt;br&gt;If parameter is &lt;c&gt;Object&lt;/c&gt;, creates an &lt;c&gt;JsonMap&lt;/c&gt;.</span>
+<span class="source-line-no">1563</span><span id="line-1563">    *       &lt;br&gt;Note that this is an extension of the OpenAPI schema as Juneau allows for arbitrarily-complex POJOs to be serialized as HTTP parts.</span>
+<span class="source-line-no">1564</span><span id="line-1564">    *    &lt;li&gt;</span>
+<span class="source-line-no">1565</span><span id="line-1565">    *       &lt;js&gt;"file"&lt;/js&gt;</span>
+<span class="source-line-no">1566</span><span id="line-1566">    *       &lt;br&gt;This type is currently not supported.</span>
+<span class="source-line-no">1567</span><span id="line-1567">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1568</span><span id="line-1568">    *</span>
+<span class="source-line-no">1569</span><span id="line-1569">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1570</span><span id="line-1570">    *    &lt;li class='note'&gt;Static strings are defined in &lt;c&gt;ParameterType&lt;/c&gt;.</span>
+<span class="source-line-no">1571</span><span id="line-1571">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1572</span><span id="line-1572">    *</span>
+<span class="source-line-no">1573</span><span id="line-1573">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1574</span><span id="line-1574">    *    &lt;li class='extlink'&gt;&lt;a class="doclink" href="https://swagger.io/specification#dataTypes"&gt;Swagger Data Types&lt;/a&gt;</span>
+<span class="source-line-no">1575</span><span id="line-1575">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1576</span><span id="line-1576">    *</span>
+<span class="source-line-no">1577</span><span id="line-1577">    * @return The annotation value.</span>
+<span class="source-line-no">1578</span><span id="line-1578">    */</span>
+<span class="source-line-no">1579</span><span id="line-1579">   String type() default "";</span>
+<span class="source-line-no">1580</span><span id="line-1580"></span>
+<span class="source-line-no">1581</span><span id="line-1581">   /**</span>
+<span class="source-line-no">1582</span><span id="line-1582">    * Synonym for {@link #uniqueItems()}.</span>
+<span class="source-line-no">1583</span><span id="line-1583">    *</span>
+<span class="source-line-no">1584</span><span id="line-1584">    * @return The annotation value.</span>
+<span class="source-line-no">1585</span><span id="line-1585">    */</span>
+<span class="source-line-no">1586</span><span id="line-1586">   boolean ui() default false;</span>
+<span class="source-line-no">1587</span><span id="line-1587"></span>
+<span class="source-line-no">1588</span><span id="line-1588">   /**</span>
+<span class="source-line-no">1589</span><span id="line-1589">    * &lt;mk&gt;unevaluatedItems&lt;/mk&gt; field of the JSON Schema.</span>
+<span class="source-line-no">1590</span><span id="line-1590">    *</span>
+<span class="source-line-no">1591</span><span id="line-1591">    * &lt;p&gt;</span>
+<span class="source-line-no">1592</span><span id="line-1592">    * The value of "unevaluatedItems" MUST be a valid JSON Schema.</span>
+<span class="source-line-no">1593</span><span id="line-1593">    * This schema applies to array items that were not evaluated by "items", "prefixItems", "contains", etc.</span>
+<span class="source-line-no">1594</span><span id="line-1594">    *</span>
+<span class="source-line-no">1595</span><span id="line-1595">    * &lt;p&gt;</span>
+<span class="source-line-no">1596</span><span id="line-1596">    * This is a JSON Schema Draft 2020-12 property.</span>
+<span class="source-line-no">1597</span><span id="line-1597">    *</span>
+<span class="source-line-no">1598</span><span id="line-1598">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1599</span><span id="line-1599">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1600</span><span id="line-1600">    *       The format is a &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanJsonSchema"&gt;juneau-bean-jsonschema&lt;/a&gt; object.</span>
+<span class="source-line-no">1601</span><span id="line-1601">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
+<span class="source-line-no">1602</span><span id="line-1602">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1603</span><span id="line-1603">    *</span>
+<span class="source-line-no">1604</span><span id="line-1604">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1605</span><span id="line-1605">    *    &lt;li class='extlink'&gt;&lt;a class="doclink" href="https://json-schema.org/draft/2020-12/json-schema-core.html#rfc.section.11.3"&gt;JSON Schema Core § 11.3&lt;/a&gt;</span>
+<span class="source-line-no">1606</span><span id="line-1606">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1607</span><span id="line-1607">    *</span>
+<span class="source-line-no">1608</span><span id="line-1608">    * @return The annotation value.</span>
+<span class="source-line-no">1609</span><span id="line-1609">    */</span>
+<span class="source-line-no">1610</span><span id="line-1610">   String[] unevaluatedItems() default {};</span>
+<span class="source-line-no">1611</span><span id="line-1611"></span>
+<span class="source-line-no">1612</span><span id="line-1612">   /**</span>
+<span class="source-line-no">1613</span><span id="line-1613">    * &lt;mk&gt;unevaluatedProperties&lt;/mk&gt; field of the JSON Schema.</span>
+<span class="source-line-no">1614</span><span id="line-1614">    *</span>
+<span class="source-line-no">1615</span><span id="line-1615">    * &lt;p&gt;</span>
+<span class="source-line-no">1616</span><span id="line-1616">    * The value of "unevaluatedProperties" MUST be a valid JSON Schema.</span>
+<span class="source-line-no">1617</span><span id="line-1617">    * This schema applies to object properties that were not evaluated by "properties", "patternProperties", etc.</span>
+<span class="source-line-no">1618</span><span id="line-1618">    *</span>
+<span class="source-line-no">1619</span><span id="line-1619">    * &lt;p&gt;</span>
+<span class="source-line-no">1620</span><span id="line-1620">    * This is a JSON Schema Draft 2020-12 property.</span>
+<span class="source-line-no">1621</span><span id="line-1621">    *</span>
+<span class="source-line-no">1622</span><span id="line-1622">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1623</span><span id="line-1623">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1624</span><span id="line-1624">    *       The format is a &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanJsonSchema"&gt;juneau-bean-jsonschema&lt;/a&gt; object.</span>
+<span class="source-line-no">1625</span><span id="line-1625">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
+<span class="source-line-no">1626</span><span id="line-1626">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1627</span><span id="line-1627">    *</span>
+<span class="source-line-no">1628</span><span id="line-1628">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1629</span><span id="line-1629">    *    &lt;li class='extlink'&gt;&lt;a class="doclink" href="https://json-schema.org/draft/2020-12/json-schema-core.html#rfc.section.11.3"&gt;JSON Schema Core § 11.3&lt;/a&gt;</span>
+<span class="source-line-no">1630</span><span id="line-1630">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1631</span><span id="line-1631">    *</span>
+<span class="source-line-no">1632</span><span id="line-1632">    * @return The annotation value.</span>
+<span class="source-line-no">1633</span><span id="line-1633">    */</span>
+<span class="source-line-no">1634</span><span id="line-1634">   String[] unevaluatedProperties() default {};</span>
+<span class="source-line-no">1635</span><span id="line-1635"></span>
+<span class="source-line-no">1636</span><span id="line-1636">   /**</span>
+<span class="source-line-no">1637</span><span id="line-1637">    * &lt;mk&gt;uniqueItems&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
+<span class="source-line-no">1638</span><span id="line-1638">    *</span>
+<span class="source-line-no">1639</span><span id="line-1639">    * &lt;p&gt;</span>
+<span class="source-line-no">1640</span><span id="line-1640">    * If &lt;jk&gt;true&lt;/jk&gt; the input validates successfully if all of its elements are unique.</span>
+<span class="source-line-no">1641</span><span id="line-1641">    *</span>
+<span class="source-line-no">1642</span><span id="line-1642">    * &lt;p&gt;</span>
+<span class="source-line-no">1643</span><span id="line-1643">    * If validation fails during serialization or parsing, the part serializer/parser will throw a &lt;c&gt;SchemaValidationException&lt;/c&gt;.</span>
+<span class="source-line-no">1644</span><span id="line-1644">    * &lt;br&gt;On the client-side, this gets converted to a &lt;c&gt;RestCallException&lt;/c&gt; which is thrown before the connection is made.</span>
+<span class="source-line-no">1645</span><span id="line-1645">    * &lt;br&gt;On the server-side, this gets converted to a &lt;c&gt;BadRequest&lt;/c&gt; (400).</span>
+<span class="source-line-no">1646</span><span id="line-1646">    *</span>
+<span class="source-line-no">1647</span><span id="line-1647">    * &lt;p&gt;</span>
+<span class="source-line-no">1648</span><span id="line-1648">    * If the parameter type is a subclass of {@link Set}, this validation is skipped (since a set can only contain unique items anyway).</span>
+<span class="source-line-no">1649</span><span id="line-1649">    * &lt;br&gt;Otherwise, the collection or array is checked for duplicate items.</span>
+<span class="source-line-no">1650</span><span id="line-1650">    *</span>
+<span class="source-line-no">1651</span><span id="line-1651">    * &lt;p&gt;</span>
+<span class="source-line-no">1652</span><span id="line-1652">    * Only allowed for the following types: &lt;js&gt;"array"&lt;/js&gt;.</span>
+<span class="source-line-no">1653</span><span id="line-1653">    *</span>
+<span class="source-line-no">1654</span><span id="line-1654">    * &lt;h4 class='section'&gt;Used for:&lt;/h4&gt;</span>
+<span class="source-line-no">1655</span><span id="line-1655">    * &lt;ul class='spaced-list'&gt;</span>
+<span class="source-line-no">1656</span><span id="line-1656">    *    &lt;li&gt;</span>
+<span class="source-line-no">1657</span><span id="line-1657">    *       Server-side schema-based parsing validation.</span>
+<span class="source-line-no">1658</span><span id="line-1658">    *    &lt;li&gt;</span>
+<span class="source-line-no">1659</span><span id="line-1659">    *       Server-side generated Swagger documentation.</span>
+<span class="source-line-no">1660</span><span id="line-1660">    *    &lt;li&gt;</span>
+<span class="source-line-no">1661</span><span id="line-1661">    *       Client-side schema-based serializing validation.</span>
+<span class="source-line-no">1662</span><span id="line-1662">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1663</span><span id="line-1663">    *</span>
+<span class="source-line-no">1664</span><span id="line-1664">    * @return The annotation value.</span>
+<span class="source-line-no">1665</span><span id="line-1665">    */</span>
+<span class="source-line-no">1666</span><span id="line-1666">   boolean uniqueItems() default false;</span>
+<span class="source-line-no">1667</span><span id="line-1667"></span>
+<span class="source-line-no">1668</span><span id="line-1668">   /**</span>
+<span class="source-line-no">1669</span><span id="line-1669">    * &lt;mk&gt;xml&lt;/mk&gt; field of the &lt;a class="doclink" href="https://swagger.io/specification/v2#schemaObject"&gt;Swagger Schema Object&lt;/a&gt;.</span>
+<span class="source-line-no">1670</span><span id="line-1670">    *</span>
+<span class="source-line-no">1671</span><span id="line-1671">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">1672</span><span id="line-1672">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">1673</span><span id="line-1673">    *       The format is a &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanSwagger2"&gt;juneau-bean-swagger-v2&lt;/a&gt; object.</span>
+<span class="source-line-no">1674</span><span id="line-1674">    *       &lt;br&gt;Multiple lines are concatenated with newlines.</span>
+<span class="source-line-no">1675</span><span id="line-1675">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1676</span><span id="line-1676">    *</span>
+<span class="source-line-no">1677</span><span id="line-1677">    * @return The annotation value.</span>
+<span class="source-line-no">1678</span><span id="line-1678">    */</span>
+<span class="source-line-no">1679</span><span id="line-1679">   String[] xml() default {};</span>
+<span class="source-line-no">1680</span><span id="line-1680">}</span>
 
 
 

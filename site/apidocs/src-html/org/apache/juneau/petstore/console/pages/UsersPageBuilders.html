@@ -68,14 +68,14 @@
 <span class="source-line-no">055</span><span id="line-55">               Column.create("lastName").label("Last name").searchType(SearchType.TEXT),</span>
 <span class="source-line-no">056</span><span id="line-56">               Column.create("userStatus").label("Status").render(PillRenders.userStatus()).searchType(SearchType.ENUM))</span>
 <span class="source-line-no">057</span><span id="line-57">            .columnConfig(true)</span>
-<span class="source-line-no">058</span><span id="line-58">            .ribbon(Ribbons.standard()</span>
+<span class="source-line-no">058</span><span id="line-58">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
 <span class="source-line-no">059</span><span id="line-59">               .create(RibbonItem.dialog("add-user").title("+ Add user").symbol("plus")</span>
 <span class="source-line-no">060</span><span id="line-60">                  .form("/console/users/form").endpoint("/console/users").method(Method.POST).onSuccess(OnSuccess.REDRAW))</span>
 <span class="source-line-no">061</span><span id="line-61">               .filter(RibbonItem.optionGroup("userStatus",</span>
 <span class="source-line-no">062</span><span id="line-62">                  RibbonItem.option("active").title("Active").symbol("user_check").column("userStatus").value("$eq(ACTIVE)"),</span>
 <span class="source-line-no">063</span><span id="line-63">                  RibbonItem.option("inactive").title("Inactive").symbol("user_x").column("userStatus").value("$eq(INACTIVE)"))</span>
 <span class="source-line-no">064</span><span id="line-64">                  .title("User status").deselectable(true))</span>
-<span class="source-line-no">065</span><span id="line-65">               .export("excel", "pdf")</span>
+<span class="source-line-no">065</span><span id="line-65">               .exportOptional("excel", "pdf")</span>
 <span class="source-line-no">066</span><span id="line-66">               .build())</span>
 <span class="source-line-no">067</span><span id="line-67">            .rowActions(</span>
 <span class="source-line-no">068</span><span id="line-68">               RowAction.create("edit").label("Edit").form("/console/users/form?username={username}").present(Present.DIALOG)</span>

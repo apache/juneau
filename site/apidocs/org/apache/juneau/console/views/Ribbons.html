@@ -78,12 +78,12 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.html#line-63">Ribbons</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.html#line-66">Ribbons</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builds the standard table ribbon.
 
  <p>
- <code>[search] [create] [filters] [export: copy/csv/link + extras] [view: collapse / columns / reset] [refresh]</code>
+ <code>[search] [create] [filters] [export: server export / export buttons / link] [view: collapse / columns / reset] [refresh]</code>
 
  <p>
  Each slot has a canonical group, so the ribbon sorts the same way everywhere:
@@ -94,7 +94,7 @@ loadScripts(document, 'script');</script>
    <tr><td>search</td><td><code>search</code></td><td><code>search</code></td></tr>
    <tr><td>create</td><td><code>entity</code></td><td>your <a href="Ribbons.Standard.html#create(org.apache.juneau.console.views.RibbonItem...)"><code>Ribbons.Standard.create(RibbonItem...)</code></a> items</td></tr>
    <tr><td>filters</td><td><code>filter</code></td><td>your <a href="Ribbons.Standard.html#filter(org.apache.juneau.console.views.RibbonItem...)"><code>Ribbons.Standard.filter(RibbonItem...)</code></a> items</td></tr>
-   <tr><td>export</td><td><code>export</code></td><td><code>export</code> (buttons <code>copy</code>, <code>csv</code> plus extras), <code>link</code></td></tr>
+   <tr><td>export</td><td><code>export</code></td><td><code>export</code> (server export, opt-in), <code>export-buttons</code> (browser export, opt-in), <code>link</code></td></tr>
    <tr><td>view</td><td><code>viewing</code></td><td><code>collapse</code>, <code>columns</code>, <code>reset</code></td></tr>
    <tr><td>refresh</td><td><code>page</code></td><td><code>refresh</code></td></tr>
  </table>
@@ -105,8 +105,10 @@ loadScripts(document, 'script');</script>
  replaces the group of every item you pass to <code>create</code> or <code>filter</code> with the slot's group.
 
  <p>
- The <code>copy</code> and <code>csv</code> buttons need the DataTables Buttons extension, so a page using the preset must
- list the <code>datatables-buttons</code> toolkit pack.  Without it the export cluster is omitted at runtime and the link
+ The preset has no export item until you ask for one.  <a href="Ribbons.Standard.html#export(java.lang.String...)"><code>Ribbons.Standard.export(String...)</code></a> adds the server export
+ (needs <a href="TableSpec.html#exportUrl(java.lang.String)"><code>TableSpec.exportUrl(String)</code></a>, <code>dataMode</code> <code>server</code> and a row-id field).
+ <a href="Ribbons.Standard.html#exportButtons(java.lang.String...)"><code>Ribbons.Standard.exportButtons(String...)</code></a> adds the browser-side DataTables Buttons export, which needs the
+ <code>datatables-buttons</code> toolkit pack on the page; without it that cluster is omitted at runtime and the link
  button still renders.  The collapse button is hidden at runtime on a table with no row detail, and the columns and
  reset buttons on a table without <code>columnConfig</code>.
 
@@ -115,7 +117,8 @@ loadScripts(document, 'script');</script>
    TableSpec.<jsm>create</jsm>(<js>"pets"</js>)
       .ribbon(Ribbons.<jsm>standard</jsm>()
          .create(RibbonItem.<jsm>dialog</jsm>(<js>"add-pet"</js>).title(<js>"Add pet"</js>))
-         .export(<js>"excel"</js>, <js>"pdf"</js>)
+         .export(<js>"csv"</js>, <js>"json"</js>)
+         .exportButtons(<js>"export-copy"</js>, <js>"csv"</js>).exportOptional(<js>"excel"</js>, <js>"pdf"</js>)
          .build());
  </p></div>
 </section>
@@ -174,7 +177,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="standard()">
 <h3>standard</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.html#line-78">standard</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.html#line-81">standard</a></span>()</div>
 <div class="block">Starts the standard preset.</div>
 <dl class="notes">
 <dt>Returns:</dt>

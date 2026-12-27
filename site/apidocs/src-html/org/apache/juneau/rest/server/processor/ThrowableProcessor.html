@@ -65,19 +65,36 @@
 <span class="source-line-no">052</span><span id="line-52">      RestResponse res = opSession.getResponse();</span>
 <span class="source-line-no">053</span><span id="line-53">      Throwable t = res.getContent(Throwable.class);</span>
 <span class="source-line-no">054</span><span id="line-54">      if (t != null &amp;&amp; isExposable(opSession, t))</span>
-<span class="source-line-no">055</span><span id="line-55">         res.addHeader(t instanceof BasicHttpException t2 &amp;&amp; t2.isCauseMessageHidden()</span>
-<span class="source-line-no">056</span><span id="line-56">            ? Thrown.of(urlEncode(UnmodifiableBean.logicalType(t2).getName()) + ";" + urlEncode(t2.getResponseMessage()))</span>
-<span class="source-line-no">057</span><span id="line-57">            : Thrown.of(t));</span>
-<span class="source-line-no">058</span><span id="line-58">      return NEXT; // Continue processing as bean.</span>
-<span class="source-line-no">059</span><span id="line-59">   }</span>
-<span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">   private static boolean isExposable(RestOpSession opSession, Throwable t) {</span>
-<span class="source-line-no">062</span><span id="line-62">      return t instanceof BasicHttpException</span>
-<span class="source-line-no">063</span><span id="line-63">         || ClassInfo.of(t).hasAnnotation(Response.class)</span>
-<span class="source-line-no">064</span><span id="line-64">         || opSession.getRestContext().isRenderResponseStackTraces()</span>
-<span class="source-line-no">065</span><span id="line-65">         || opSession.getContext() instanceof RrpcRestOpContext;</span>
-<span class="source-line-no">066</span><span id="line-66">   }</span>
-<span class="source-line-no">067</span><span id="line-67">}</span>
+<span class="source-line-no">055</span><span id="line-55">         res.addHeader(thrownHeader(t, opSession.getRestContext().isRenderResponseStackTraces()));</span>
+<span class="source-line-no">056</span><span id="line-56">      return NEXT; // Continue processing as bean.</span>
+<span class="source-line-no">057</span><span id="line-57">   }</span>
+<span class="source-line-no">058</span><span id="line-58"></span>
+<span class="source-line-no">059</span><span id="line-59">   /**</span>
+<span class="source-line-no">060</span><span id="line-60">    * Builds the &lt;c&gt;Thrown&lt;/c&gt; header for a returned exception.</span>
+<span class="source-line-no">061</span><span id="line-61">    *</span>
+<span class="source-line-no">062</span><span id="line-62">    * &lt;p&gt;</span>
+<span class="source-line-no">063</span><span id="line-63">    * Applies the same rule as for exceptions that are thrown: the full class name and message are included only when</span>
+<span class="source-line-no">064</span><span id="line-64">    * response stack-trace rendering is on; otherwise only the class name is included.</span>
+<span class="source-line-no">065</span><span id="line-65">    *</span>
+<span class="source-line-no">066</span><span id="line-66">    * @param t The exception.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">067</span><span id="line-67">    * @param renderResponseStackTraces The resolved &lt;c&gt;renderResponseStackTraces&lt;/c&gt; setting.</span>
+<span class="source-line-no">068</span><span id="line-68">    * @return The header.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">069</span><span id="line-69">    */</span>
+<span class="source-line-no">070</span><span id="line-70">   static Thrown thrownHeader(Throwable t, boolean renderResponseStackTraces) {</span>
+<span class="source-line-no">071</span><span id="line-71">      if (! renderResponseStackTraces)</span>
+<span class="source-line-no">072</span><span id="line-72">         return Thrown.of(urlEncode(UnmodifiableBean.logicalType(t).getName()) + ";");</span>
+<span class="source-line-no">073</span><span id="line-73">      return t instanceof BasicHttpException t2 &amp;&amp; t2.isCauseMessageHidden()</span>
+<span class="source-line-no">074</span><span id="line-74">         ? Thrown.of(urlEncode(UnmodifiableBean.logicalType(t2).getName()) + ";" + urlEncode(t2.getResponseMessage()))</span>
+<span class="source-line-no">075</span><span id="line-75">         : Thrown.of(t);</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   private static boolean isExposable(RestOpSession opSession, Throwable t) {</span>
+<span class="source-line-no">079</span><span id="line-79">      return t instanceof BasicHttpException</span>
+<span class="source-line-no">080</span><span id="line-80">         || ClassInfo.of(t).hasAnnotation(Response.class)</span>
+<span class="source-line-no">081</span><span id="line-81">         || opSession.getRestContext().isRenderResponseStackTraces()</span>
+<span class="source-line-no">082</span><span id="line-82">         || opSession.getContext() instanceof RrpcRestOpContext;</span>
+<span class="source-line-no">083</span><span id="line-83">   }</span>
+<span class="source-line-no">084</span><span id="line-84">}</span>
 
 
 

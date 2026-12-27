@@ -78,17 +78,22 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-64">MimeTypeDetector</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-69">MimeTypeDetector</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A lightweight MIME type detector that doesn't require Jakarta Activation.
 
  <p>
  This class provides MIME type detection using multiple strategies:
  <ol>
-   <li>Java NIO's <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/Files.html#probeContentType(java.nio.file.Path)" title="class or interface in java.nio.file" class="external-link"><code>Files.probeContentType(Path)</code></a> for content-based detection
    <li>Extension-based mapping for common file types
    <li>Configurable MIME type mappings
+   <li>Java NIO's <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/Files.html#probeContentType(java.nio.file.Path)" title="class or interface in java.nio.file" class="external-link"><code>Files.probeContentType(Path)</code></a> for content-based detection, <b>off by default</b>
  </ol>
+
+ <p>
+ Detection is by name only unless <a href="MimeTypeDetector.Builder.html#addNioContentBasedDetection()"><code>MimeTypeDetector.Builder.addNioContentBasedDetection()</code></a> is called.  NIO probing reads the
+ named path from the local file system, so it is opt-in: enable it only when every name passed to
+ <a href="#getContentType(java.lang.String)"><code>getContentType(String)</code></a> is trusted and resolved against a directory you control.
 
  <p>
  This class is thread-safe and can be used as a drop-in replacement for
@@ -171,7 +176,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Clears the MIME type cache.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCacheHits()" class="member-name-link">getCacheHits</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the number of cache hits since the cache was created.</div>
@@ -206,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="MimeTypeDetector.html" title="class in org.apache.juneau.commons.io">MimeTypeDetector</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-273">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="MimeTypeDetector.html" title="class in org.apache.juneau.commons.io">MimeTypeDetector</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-281">DEFAULT</a></span></div>
 <div class="block">Default MIME type detector instance.</div>
 </section>
 </li>
@@ -221,7 +226,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="builder()">
 <h3>builder</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="MimeTypeDetector.Builder.html" title="class in org.apache.juneau.commons.io">MimeTypeDetector.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-280">builder</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="MimeTypeDetector.Builder.html" title="class in org.apache.juneau.commons.io">MimeTypeDetector.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-288">builder</a></span>()</div>
 <div class="block">Creates a new builder for MimeTypeDetector.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -232,7 +237,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="clearCache()">
 <h3>clearCache</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-318">clearCache</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-326">clearCache</a></span>()</div>
 <div class="block">Clears the MIME type cache.
 
  <p>
@@ -243,7 +248,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getCacheHits()">
 <h3>getCacheHits</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-327">getCacheHits</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-335">getCacheHits</a></span>()</div>
 <div class="block">Returns the number of cache hits since the cache was created.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -254,7 +259,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getCacheSize()">
 <h3>getCacheSize</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-334">getCacheSize</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-342">getCacheSize</a></span>()</div>
 <div class="block">Returns the current cache size.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -265,7 +270,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getContentType(java.lang.String)">
 <h3>getContentType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-354">getContentType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fileName)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/io/MimeTypeDetector.html#line-362">getContentType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fileName)</span></div>
 <div class="block">Determines the MIME type of a file based on its name or path.
 
  <p>

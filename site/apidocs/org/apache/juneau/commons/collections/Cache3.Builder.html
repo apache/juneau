@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="Cache3.html" title="class in org.apache.juneau.commons.collections">Cache3</a>&lt;<a href="Cache3.html" title="type parameter in Cache3">K1</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">K2</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">K3</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">V</a>&gt;</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-103">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>
+<div class="type-signature"><span class="modifiers">public static class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-125">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builder for creating configured <a href="Cache3.html" title="class in org.apache.juneau.commons.collections"><code>Cache3</code></a> instances.</div>
 </section>
@@ -117,34 +117,49 @@ loadScripts(document, 'script');</script>
 <div class="block">Sets the caching mode for this cache.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logOnExit(boolean,java.lang.String)" class="member-name-link">logOnExit</a><wbr>(boolean&nbsp;value,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idValue)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clock()" class="member-name-link">clock</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Shortcut for <c>eviction(CacheEviction.CLOCK)</c>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#eviction(org.apache.juneau.commons.collections.CacheEviction)" class="member-name-link">eviction</a><wbr>(<a href="CacheEviction.html" title="enum class in org.apache.juneau.commons.collections">CacheEviction</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Specifies the policy used to make room when the cache is over its maximum size.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fifo()" class="member-name-link">fifo</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Shortcut for <c>eviction(CacheEviction.FIFO)</c>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logOnExit(boolean,java.lang.String)" class="member-name-link">logOnExit</a><wbr>(boolean&nbsp;value,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idValue)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Conditionally enables logging of cache statistics when the JVM exits.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logOnExit(java.lang.String)" class="member-name-link">logOnExit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logOnExit(java.lang.String)" class="member-name-link">logOnExit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enables logging of cache statistics when the JVM exits.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxSize(int)" class="member-name-link">maxSize</a><wbr>(int&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxSize(int)" class="member-name-link">maxSize</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Specifies the maximum number of entries allowed in this cache.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#supplier(org.apache.juneau.commons.function.Function3)" class="member-name-link">supplier</a><wbr>(<a href="../function/Function3.html" title="interface in org.apache.juneau.commons.function">Function3</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#supplier(org.apache.juneau.commons.function.Function3)" class="member-name-link">supplier</a><wbr>(<a href="../function/Function3.html" title="interface in org.apache.juneau.commons.function">Function3</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Specifies the default supplier function for computing values when keys are not found.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#threadLocal()" class="member-name-link">threadLocal</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#threadLocal()" class="member-name-link">threadLocal</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enables thread-local caching.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#weak()" class="member-name-link">weak</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#weak()" class="member-name-link">weak</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the caching mode to <a href="CacheMode.html#WEAK"><code>WEAK</code></a>.</div>
 </div>
 </div>
@@ -167,7 +182,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="build()">
 <h3>build</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="class in org.apache.juneau.commons.collections">Cache3</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-130">build</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="class in org.apache.juneau.commons.collections">Cache3</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-157">build</a></span>()</div>
 <div class="block">Builds a new <a href="Cache3.html" title="class in org.apache.juneau.commons.collections"><code>Cache3</code></a> instance with the configured settings.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -178,7 +193,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="cacheMode(org.apache.juneau.commons.collections.CacheMode)">
 <h3>cacheMode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-151">cacheMode</a></span><wbr><span class="parameters">(<a href="CacheMode.html" title="enum class in org.apache.juneau.commons.collections">CacheMode</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-178">cacheMode</a></span><wbr><span class="parameters">(<a href="CacheMode.html" title="enum class in org.apache.juneau.commons.collections">CacheMode</a>&nbsp;value)</span></div>
 <div class="block">Sets the caching mode for this cache.
 
  <p>
@@ -202,13 +217,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="logOnExit(boolean,java.lang.String)">
 <h3>logOnExit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-167">logOnExit</a></span><wbr><span class="parameters">(boolean&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-195">logOnExit</a></span><wbr><span class="parameters">(boolean&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idValue)</span></div>
 <div class="block">Conditionally enables logging of cache statistics when the JVM exits.
 
  <p>
  When enabled, the cache will register a shutdown hook that logs the cache name,
- total cache hits, and total cache misses (size of cache) to help analyze cache effectiveness.</div>
+ total cache hits, misses and evictions to help analyze cache effectiveness.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - Whether to enable logging on exit.</dd>
@@ -221,7 +236,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="logOnExit(java.lang.String)">
 <h3>logOnExit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-179">logOnExit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-207">logOnExit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Enables logging of cache statistics when the JVM exits.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -234,11 +249,56 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxSize(int)">
 <h3>maxSize</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-191">maxSize</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-219">maxSize</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Specifies the maximum number of entries allowed in this cache.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>value</code> - The maximum number of cache entries. Must be positive.</dd>
+<dd><code>value</code> - The maximum number of cache entries. Must be at least 1 when an eviction policy other than <a href="CacheEviction.html#CLEAR_ALL"><code>CacheEviction.CLEAR_ALL</code></a> is used.</dd>
+<dt>Returns:</dt>
+<dd>This object for method chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="eviction(org.apache.juneau.commons.collections.CacheEviction)">
+<h3>eviction</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-241">eviction</a></span><wbr><span class="parameters">(<a href="CacheEviction.html" title="enum class in org.apache.juneau.commons.collections">CacheEviction</a>&nbsp;value)</span></div>
+<div class="block">Specifies the policy used to make room when the cache is over its maximum size.
+
+ <p>
+ Default value: <a href="CacheEviction.html#CLEAR_ALL"><code>CacheEviction.CLEAR_ALL</code></a> (or value of system property <c>juneau.cache.eviction</c>).
+ <a href="CacheEviction.html#FIFO"><code>CacheEviction.FIFO</code></a> and <a href="CacheEviction.html#CLOCK"><code>CacheEviction.CLOCK</code></a> evict a single entry at a time and require a
+ <c>maxSize</c> of at least 1.  The policy is ignored in <a href="CacheMode.html#NONE"><code>NONE</code></a> mode.
+
+ <p>
+ <a href="#build()"><code>build()</code></a> throws an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link"><code>IllegalArgumentException</code></a> if a policy other than <c>CLEAR_ALL</c> was set in code
+ together with an explicit <a href="CacheMode.html#WEAK"><code>WEAK</code></a> mode or an explicit <c>maxSize</c> below 1.  When the
+ conflicting value came from a system property instead, the cache falls back to <c>CLEAR_ALL</c>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The eviction policy.  Can be <jk>null</jk> to use the default.</dd>
+<dt>Returns:</dt>
+<dd>This object for method chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="fifo()">
+<h3>fifo</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-251">fifo</a></span>()</div>
+<div class="block">Shortcut for <c>eviction(CacheEviction.FIFO)</c>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object for method chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="clock()">
+<h3>clock</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-258">clock</a></span>()</div>
+<div class="block">Shortcut for <c>eviction(CacheEviction.CLOCK)</c>.</div>
+<dl class="notes">
 <dt>Returns:</dt>
 <dd>This object for method chaining.</dd>
 </dl>
@@ -247,7 +307,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="supplier(org.apache.juneau.commons.function.Function3)">
 <h3>supplier</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-202">supplier</a></span><wbr><span class="parameters">(<a href="../function/Function3.html" title="interface in org.apache.juneau.commons.function">Function3</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-266">supplier</a></span><wbr><span class="parameters">(<a href="../function/Function3.html" title="interface in org.apache.juneau.commons.function">Function3</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;&nbsp;value)</span></div>
 <div class="block">Specifies the default supplier function for computing values when keys are not found.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -260,7 +320,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="threadLocal()">
 <h3>threadLocal</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-220">threadLocal</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-284">threadLocal</a></span>()</div>
 <div class="block">Enables thread-local caching.
 
  <p>
@@ -284,7 +344,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="weak()">
 <h3>weak</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-243">weak</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K1</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K2</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">K3</a>,<wbr><a href="Cache3.Builder.html" title="type parameter in Cache3.Builder">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.Builder.html#line-307">weak</a></span>()</div>
 <div class="block">Sets the caching mode to <a href="CacheMode.html#WEAK"><code>WEAK</code></a>.
 
  <p>

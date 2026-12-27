@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-114">IdempotencyKey</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-112">IdempotencyKey</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A server-minted idempotency key for a row-action submit, bound at mint time to the <code>(action, targetId)</code> pair
  it was issued for.
@@ -165,10 +165,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../../rest/server/filter/SynchronizerToken.html" title="class in org.apache.juneau.rest.server.filter"><code>SynchronizerToken</code></a>
    <li class='jc'><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views"><code>JobKeyLedger</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -247,7 +243,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mint(java.lang.String,java.lang.String)">
 <h3>mint</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-146">mint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-144">mint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</span></div>
 <div class="block">Mints a fresh key bound to the specified <code>(action, targetId)</code> pair.</div>
 <dl class="notes">
@@ -264,7 +260,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mintSelfTargeted(java.lang.String)">
 <h3>mintSelfTargeted</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-180">mintSelfTargeted</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-178">mintSelfTargeted</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action)</span></div>
 <div class="block">Mints a fresh key that is bound to <b>itself</b>: its <a href="#targetId()"><code>targetId()</code></a> is its own <a href="#value()"><code>value()</code></a>.
 
  <p>
@@ -298,7 +294,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.lang.String,java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-201">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-199">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</span></div>
 <div class="block">Rehydrates a previously-minted key from its recorded value and binding.
@@ -321,7 +317,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="value()">
 <h3>value</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-213">value</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-211">value</a></span>()</div>
 <div class="block">The opaque key value, for carrying in the modal and echoing back on the submit.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -332,7 +328,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="action()">
 <h3>action</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-220">action</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-218">action</a></span>()</div>
 <div class="block">The action id this key is bound to.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -343,7 +339,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="targetId()">
 <h3>targetId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-227">targetId</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-225">targetId</a></span>()</div>
 <div class="block">The target id this key is bound to.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -354,7 +350,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="matches(java.lang.String,java.lang.String)">
 <h3>matches</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-241">matches</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;submittedAction,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-239">matches</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;submittedAction,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;submittedTargetId)</span></div>
 <div class="block">Whether a submitted <code>(action, targetId)</code> matches this key's binding.
 
@@ -374,7 +370,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-266">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/IdempotencyKey.html#line-264">toString</a></span>()</div>
 <div class="block">Returns a description that does <b>not</b> include the key value.
 
  <p>

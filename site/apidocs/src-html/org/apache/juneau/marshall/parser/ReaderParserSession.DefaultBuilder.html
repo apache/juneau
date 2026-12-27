@@ -182,7 +182,7 @@
 <span class="source-line-no">169</span><span id="line-169">   })</span>
 <span class="source-line-no">170</span><span id="line-170">   @Override /* Overridden from ParserSesson */</span>
 <span class="source-line-no">171</span><span id="line-171">   public final ParserPipe createPipe(Object input) {</span>
-<span class="source-line-no">172</span><span id="line-172">      return setPipe(new ParserPipe(input, isDebug(), true, ctx.isAutoCloseStreams(), ctx.isUnbuffered(), streamCharset));</span>
+<span class="source-line-no">172</span><span id="line-172">      return setPipe(new ParserPipe(input, isDebug(), true, ctx.isAutoCloseStreams(), ctx.isUnbuffered(), streamCharset).setMaxInput(getMaxInput()));</span>
 <span class="source-line-no">173</span><span id="line-173">   }</span>
 <span class="source-line-no">174</span><span id="line-174"></span>
 <span class="source-line-no">175</span><span id="line-175">   /**</span>

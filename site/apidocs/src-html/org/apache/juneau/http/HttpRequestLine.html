@@ -39,32 +39,30 @@
 <span class="source-line-no">026</span><span id="line-26"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
 <span class="source-line-no">027</span><span id="line-27"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/NextGenRestClient"&gt;Next-Generation REST Client&lt;/a&gt;</span>
 <span class="source-line-no">028</span><span id="line-28"> * &lt;/ul&gt;</span>
-<span class="source-line-no">029</span><span id="line-29"> *</span>
-<span class="source-line-no">030</span><span id="line-30"> * @since 10.0.0</span>
-<span class="source-line-no">031</span><span id="line-31"> */</span>
-<span class="source-line-no">032</span><span id="line-32">public interface HttpRequestLine {</span>
-<span class="source-line-no">033</span><span id="line-33"></span>
-<span class="source-line-no">034</span><span id="line-34">   /**</span>
-<span class="source-line-no">035</span><span id="line-35">    * Returns the request method (e.g. {@code "GET"}, {@code "POST"}).</span>
-<span class="source-line-no">036</span><span id="line-36">    *</span>
-<span class="source-line-no">037</span><span id="line-37">    * @return The method name. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">038</span><span id="line-38">    */</span>
-<span class="source-line-no">039</span><span id="line-39">   String getMethod();</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">   /**</span>
-<span class="source-line-no">042</span><span id="line-42">    * Returns the request URI (e.g. {@code "/users/123?verbose=true"}).</span>
-<span class="source-line-no">043</span><span id="line-43">    *</span>
-<span class="source-line-no">044</span><span id="line-44">    * @return The URI. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">045</span><span id="line-45">    */</span>
-<span class="source-line-no">046</span><span id="line-46">   String getUri();</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">   /**</span>
-<span class="source-line-no">049</span><span id="line-49">    * Returns the HTTP protocol version (e.g. {@link HttpProtocolVersion#HTTP_1_1}).</span>
-<span class="source-line-no">050</span><span id="line-50">    *</span>
-<span class="source-line-no">051</span><span id="line-51">    * @return The protocol version. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">052</span><span id="line-52">    */</span>
-<span class="source-line-no">053</span><span id="line-53">   HttpProtocolVersion getProtocolVersion();</span>
-<span class="source-line-no">054</span><span id="line-54">}</span>
+<span class="source-line-no">029</span><span id="line-29"> */</span>
+<span class="source-line-no">030</span><span id="line-30">public interface HttpRequestLine {</span>
+<span class="source-line-no">031</span><span id="line-31"></span>
+<span class="source-line-no">032</span><span id="line-32">   /**</span>
+<span class="source-line-no">033</span><span id="line-33">    * Returns the request method (e.g. {@code "GET"}, {@code "POST"}).</span>
+<span class="source-line-no">034</span><span id="line-34">    *</span>
+<span class="source-line-no">035</span><span id="line-35">    * @return The method name. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">036</span><span id="line-36">    */</span>
+<span class="source-line-no">037</span><span id="line-37">   String getMethod();</span>
+<span class="source-line-no">038</span><span id="line-38"></span>
+<span class="source-line-no">039</span><span id="line-39">   /**</span>
+<span class="source-line-no">040</span><span id="line-40">    * Returns the request URI (e.g. {@code "/users/123?verbose=true"}).</span>
+<span class="source-line-no">041</span><span id="line-41">    *</span>
+<span class="source-line-no">042</span><span id="line-42">    * @return The URI. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">043</span><span id="line-43">    */</span>
+<span class="source-line-no">044</span><span id="line-44">   String getUri();</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   /**</span>
+<span class="source-line-no">047</span><span id="line-47">    * Returns the HTTP protocol version (e.g. {@link HttpProtocolVersion#HTTP_1_1}).</span>
+<span class="source-line-no">048</span><span id="line-48">    *</span>
+<span class="source-line-no">049</span><span id="line-49">    * @return The protocol version. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">050</span><span id="line-50">    */</span>
+<span class="source-line-no">051</span><span id="line-51">   HttpProtocolVersion getProtocolVersion();</span>
+<span class="source-line-no">052</span><span id="line-52">}</span>
 
 
 

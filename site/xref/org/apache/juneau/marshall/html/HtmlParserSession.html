@@ -659,7 +659,7 @@
 <a class="jxr_linenumber" name="L651" href="#L651">651</a> 
 <a class="jxr_linenumber" name="L652" href="#L652">652</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> skipTag(XmlReader r, HtmlTag...expected) <strong class="jxr_keyword">throws</strong> ParseException, XMLStreamException {
 <a class="jxr_linenumber" name="L653" href="#L653">653</a> 		<strong class="jxr_keyword">var</strong> tag = HtmlTag.forEvent(<strong class="jxr_keyword">this</strong>, r);
-<a class="jxr_linenumber" name="L654" href="#L654">654</a> 		<strong class="jxr_keyword">if</strong> (tag.isOneOf(expected))
+<a class="jxr_linenumber" name="L654" href="#L654">654</a> 		<strong class="jxr_keyword">if</strong> (nn(tag) &amp;&amp; tag.isOneOf(expected))
 <a class="jxr_linenumber" name="L655" href="#L655">655</a> 			r.next();
 <a class="jxr_linenumber" name="L656" href="#L656">656</a> 		<strong class="jxr_keyword">else</strong>
 <a class="jxr_linenumber" name="L657" href="#L657">657</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Unexpected tag: '%s'.  Expected one of the following: %s"</span>, tag, expected);
@@ -802,7 +802,7 @@
 <a class="jxr_linenumber" name="L794" href="#L794">794</a> 				} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (tag == FF) {
 <a class="jxr_linenumber" name="L795" href="#L795">795</a> 					sb.append('\f');
 <a class="jxr_linenumber" name="L796" href="#L796">796</a> 					r.nextTag();
-<a class="jxr_linenumber" name="L797" href="#L797">797</a> 				} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (tag.isOneOf(STRING, NUMBER, BOOLEAN)) {
+<a class="jxr_linenumber" name="L797" href="#L797">797</a> 				} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (nn(tag) &amp;&amp; tag.isOneOf(STRING, NUMBER, BOOLEAN)) {
 <a class="jxr_linenumber" name="L798" href="#L798">798</a> 					et = r.next();
 <a class="jxr_linenumber" name="L799" href="#L799">799</a> 					<strong class="jxr_keyword">if</strong> (et == CHARACTERS) {
 <a class="jxr_linenumber" name="L800" href="#L800">800</a> 						sb.append(r.getText());

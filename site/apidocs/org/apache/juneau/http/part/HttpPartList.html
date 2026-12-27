@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="HttpPartList.Unmodifiable.html" title="class in org.apache.juneau.http.part">HttpPartList.Unmodifiable</a></code>, <code><a href="HttpPartList.Void.html" title="class in org.apache.juneau.http.part">HttpPartList.Void</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-45">HttpPartList</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-43">HttpPartList</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;</span></div>
 <div class="block">A mutable, ordered list of <a href="../HttpPart.html" title="interface in org.apache.juneau.http"><code>HttpPart</code></a> instances.
 
@@ -110,8 +110,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/NextGenRestClient">Next-Generation REST Client</a>
  </ul></div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -352,14 +350,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>HttpPartList</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-106">HttpPartList</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-104">HttpPartList</a></span>()</div>
 <div class="block">Constructor.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.http.part.HttpPartList)">
 <h3>HttpPartList</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-115">HttpPartList</a></span><wbr><span class="parameters">(<a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a>&nbsp;copyFrom)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-113">HttpPartList</a></span><wbr><span class="parameters">(<a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a>&nbsp;copyFrom)</span></div>
 <div class="block">Copy constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -378,7 +376,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-64">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-62">create</a></span>()</div>
 <div class="block">Creates a new empty <a href="HttpPartList.html" title="class in org.apache.juneau.http.part"><code>HttpPartList</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -389,7 +387,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.http.HttpPart...)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-74">of</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;parts)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-72">of</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;parts)</span></div>
 <div class="block">Creates a new <a href="HttpPartList.html" title="class in org.apache.juneau.http.part"><code>HttpPartList</code></a> initialized with the given parts.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -402,7 +400,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.util.List)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-84">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;&nbsp;parts)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-82">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;&nbsp;parts)</span></div>
 <div class="block">Creates a new <a href="HttpPartList.html" title="class in org.apache.juneau.http.part"><code>HttpPartList</code></a> initialized with the given parts.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -415,7 +413,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ofPairs(java.lang.String...)">
 <h3>ofPairs</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-95">ofPairs</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;pairs)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-93">ofPairs</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;pairs)</span></div>
 <div class="block">Creates a new <a href="HttpPartList.html" title="class in org.apache.juneau.http.part"><code>HttpPartList</code></a> initialized with the given alternating <code>name</code>/<code>value</code> pairs.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -430,7 +428,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="caseInsensitive(boolean)">
 <h3>caseInsensitive</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-126">caseInsensitive</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-124">caseInsensitive</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Sets whether part-name comparisons are case-insensitive. Defaults to <code>false</code> (case-sensitive).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -443,7 +441,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="append(org.apache.juneau.http.HttpPart)">
 <h3>append</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-137">append</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-135">append</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&nbsp;value)</span></div>
 <div class="block">Appends the given part.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -456,7 +454,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="append(org.apache.juneau.http.HttpPart...)">
 <h3>append</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-149">append</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-147">append</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;values)</span></div>
 <div class="block">Appends the given parts in order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -469,7 +467,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="append(java.util.List)">
 <h3>append</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-162">append</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-160">append</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;&nbsp;values)</span></div>
 <div class="block">Appends the given parts in order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -482,7 +480,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="append(java.lang.String,java.lang.String)">
 <h3>append</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-175">append</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-173">append</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Appends a part constructed from the given name and string value.</div>
 <dl class="notes">
@@ -497,7 +495,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setDefault(org.apache.juneau.http.HttpPart)">
 <h3>setDefault</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-186">setDefault</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-184">setDefault</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&nbsp;value)</span></div>
 <div class="block">Sets the given part as a default. If a part with the same name already exists, this is a no-op
  (first-in-chain wins per name).</div>
 <dl class="notes">
@@ -511,7 +509,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setDefault(org.apache.juneau.http.HttpPart...)">
 <h3>setDefault</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-199">setDefault</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-197">setDefault</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;values)</span></div>
 <div class="block">Sets the given parts as defaults, in order. For each, if a part with the same name already exists,
  the entry is skipped (first-in-chain wins per name).</div>
 <dl class="notes">
@@ -525,7 +523,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setDefault(java.lang.String,java.lang.String)">
 <h3>setDefault</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-213">setDefault</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-211">setDefault</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets a default part with the given name and value (first-in-chain wins per name).</div>
 <dl class="notes">
@@ -540,7 +538,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="set(org.apache.juneau.http.HttpPart)">
 <h3>set</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-223">set</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-221">set</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&nbsp;value)</span></div>
 <div class="block">Sets the given part, replacing any prior entry with the same name.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -553,7 +551,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="set(org.apache.juneau.http.HttpPart...)">
 <h3>set</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-237">set</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-235">set</a></span><wbr><span class="parameters">(<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>...&nbsp;values)</span></div>
 <div class="block">Sets the given parts, each replacing any prior entry with the same name.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -566,7 +564,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="set(java.lang.String,java.lang.String)">
 <h3>set</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-251">set</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-249">set</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets a part with the given name and value, replacing any prior entry with the same name.</div>
 <dl class="notes">
@@ -581,7 +579,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="removeAll(java.lang.String)">
 <h3>removeAll</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-261">removeAll</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-259">removeAll</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Removes all parts with the given name.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -594,7 +592,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contains(java.lang.String)">
 <h3>contains</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-273">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-271">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns <code>true</code> if a part with the given name is present.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -607,7 +605,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getFirst(java.lang.String)">
 <h3>getFirst</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-283">getFirst</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-281">getFirst</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the first part with the given name, or <code>null</code> if absent.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -620,7 +618,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getLast(java.lang.String)">
 <h3>getLast</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-293">getLast</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-291">getLast</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the last part with the given name, or <code>null</code> if absent.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -633,7 +631,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getAll(java.lang.String)">
 <h3>getAll</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-307">getAll</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-305">getAll</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns all parts with the given name in insertion order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -646,7 +644,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getAll()">
 <h3>getAll</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-316">getAll</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-314">getAll</a></span>()</div>
 <div class="block">Returns all parts in this list as a typed array.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -657,7 +655,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="forEach(java.lang.String,java.util.function.Consumer)">
 <h3>forEach</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-327">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-325">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>&gt;&nbsp;action)</span></div>
 <div class="block">Performs an action on each part whose name matches.</div>
 <dl class="notes">
@@ -672,7 +670,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-339">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-337">copy</a></span>()</div>
 <div class="block">Returns a copy of this list.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -683,7 +681,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="unmodifiable()">
 <h3>unmodifiable</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-351">unmodifiable</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HttpPartList.html" title="class in org.apache.juneau.http.part">HttpPartList</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-349">unmodifiable</a></span>()</div>
 <div class="block">Returns an unmodifiable snapshot of this list.
 
  <p>
@@ -697,7 +695,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isUnmodifiable()">
 <h3>isUnmodifiable</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-360">isUnmodifiable</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-358">isUnmodifiable</a></span>()</div>
 <div class="block">Returns <jk>true</jk> if this list is an unmodifiable snapshot.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -708,7 +706,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toPartArray()">
 <h3>toPartArray</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-369">toPartArray</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../HttpPart.html" title="interface in org.apache.juneau.http">HttpPart</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/http/part/HttpPartList.html#line-367">toPartArray</a></span>()</div>
 <div class="block">Returns the parts in this list as a typed array.</div>
 <dl class="notes">
 <dt>Returns:</dt>

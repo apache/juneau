@@ -85,11 +85,12 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Implemented Interfaces:</dt>
-<dd><code>jakarta.servlet.Servlet</code>, <code>jakarta.servlet.ServletConfig</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code></dd>
+<dd><code>jakarta.servlet.Servlet</code>, <code>jakarta.servlet.ServletConfig</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-69">AdminServlet</a></span>
-<span class="extends-implements">extends <a href="../servlet/RestServlet.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet</a></span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-68">AdminServlet</a></span>
+<span class="extends-implements">extends <a href="../servlet/RestServlet.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet</a>
+implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></span></div>
 <div class="block">Standalone servlet companion of the <a href="AdminMixin.html" title="class in org.apache.juneau.rest.server.ops"><code>AdminMixin</code></a> mixin.
 
  <p>
@@ -108,10 +109,10 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>Default-deny security posture:</h2>
 
  <p>
- Like the mixin, this servlet is annotated <a href="../Rest.html#guards()"><code>@Rest(guards=DenyAllGuard.class)</code></a>,
- so every admin path returns <code>403 Forbidden</code> until the importer registers a
- <a href="../guard/RestGuardList.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuardList</code></a> factory. Pair the servlet with whatever authentication / authorization
- story your service uses.
+ This class implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>, so every request is refused with <code>403 Forbidden</code> until the
+ host enables management endpoints with <a href="../Rest.html#management()"><code>@Rest(management)</code></a> (<js>"AUTHENTICATED"</js>,
+ <js>"ROLES"</js> or <js>"DELEGATE"</js>).  The check runs in front of any <a href="../guard/RestGuardList.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuardList</code></a> the application
+ registers, and both must pass.
 
  <h2 class='figure'>Microservice registration:</h2>
 
@@ -124,14 +125,10 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='jc'><a href="AdminMixin.html" title="class in org.apache.juneau.rest.server.ops"><code>AdminMixin</code></a>
    <li class='jc'><a href="AdminProvider.html" title="class in org.apache.juneau.rest.server.ops"><code>AdminProvider</code></a>
-   <li class='jc'><a href="../guard/DenyAllGuard.html" title="class in org.apache.juneau.rest.server.guard"><code>DenyAllGuard</code></a>
+   <li class='jc'><a href="../guard/ManagementLevel.html" title="enum class in org.apache.juneau.rest.server.guard"><code>ManagementLevel</code></a>
    <li class='jc'><a href="../guard/RestGuardList.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuardList</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -237,14 +234,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>AdminServlet</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-80">AdminServlet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-78">AdminServlet</a></span>()</div>
 <div class="block">No-arg constructor &mdash; uses a default <a href="AdminProvider.html" title="class in org.apache.juneau.rest.server.ops"><code>AdminProvider</code></a> worker.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.ops.AdminProvider)">
 <h3>AdminServlet</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-90">AdminServlet</a></span><wbr><span class="parameters">(<a href="AdminProvider.html" title="class in org.apache.juneau.rest.server.ops">AdminProvider</a>&nbsp;worker)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-88">AdminServlet</a></span><wbr><span class="parameters">(<a href="AdminProvider.html" title="class in org.apache.juneau.rest.server.ops">AdminProvider</a>&nbsp;worker)</span></div>
 <div class="block">Worker constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -264,7 +261,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getThreads(org.apache.juneau.rest.server.RestResponse)">
 <h3>getThreads</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-100">getThreads</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-98">getThreads</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /threads] &mdash; emit a JSON list of currently-live threads.</div>
 <dl class="notes">
@@ -278,7 +275,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getHeap(org.apache.juneau.rest.server.RestResponse)">
 <h3>getHeap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-116">getHeap</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-114">getHeap</a></span><wbr><span class="parameters">(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /heap] &mdash; emit JVM heap and non-heap memory statistics.</div>
 <dl class="notes">
@@ -292,7 +289,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="postCacheFlush(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>postCacheFlush</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-133">postCacheFlush</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-131">postCacheFlush</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                     throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[POST /cache/flush] &mdash; run all registered cache-flush hooks (or a subset).</div>
@@ -308,7 +305,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRateLimit(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>getRateLimit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-152">getRateLimit</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/ops/AdminServlet.html#line-150">getRateLimit</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                   throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /ratelimit] &mdash; emit registered <a href="../guard/RateLimitGuard.html" title="class in org.apache.juneau.rest.server.guard"><code>RateLimitGuard</code></a> bean configuration.</div>

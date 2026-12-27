@@ -105,7 +105,7 @@
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Pattern INDEXED_LINK_PATTERN = Pattern.compile(<span class="jxr_string">"(?s)(&#92;&#92;S*)&#92;&#92;[(&#92;&#92;d+)&#92;&#92;]&#92;&#92;:(.*)"</span>);
 <a class="jxr_linenumber" name="L98" href="#L98">98</a>  
 <a class="jxr_linenumber" name="L99" href="#L99">99</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> &lt;T&gt; List&lt;T&gt; copy(List&lt;T&gt; s) {
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 			<strong class="jxr_keyword">return</strong> s == <strong class="jxr_keyword">null</strong> || s.isEmpty() ? <strong class="jxr_keyword">null</strong> : cp(s);
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 			<strong class="jxr_keyword">return</strong> isEmpty(s) ? <strong class="jxr_keyword">null</strong> : cp(s);
 <a class="jxr_linenumber" name="L101" href="#L101">101</a> 		}
 <a class="jxr_linenumber" name="L102" href="#L102">102</a> 
 <a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> &lt;T&gt; List&lt;T&gt; copy(T[] s) {

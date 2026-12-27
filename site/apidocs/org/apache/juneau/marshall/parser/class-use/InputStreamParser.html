@@ -60,13 +60,21 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Parser Examples</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.bson">org.apache.juneau.marshall.bson</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.avro">org.apache.juneau.marshall.avro</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Apache Avro marshalling support.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.bson">org.apache.juneau.marshall.bson</a></div>
+<div class="col-last even-row-color">
 <div class="block">BSON (Binary JSON) marshalling support.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.cbor">org.apache.juneau.marshall.cbor</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.cbor">org.apache.juneau.marshall.cbor</a></div>
+<div class="col-last odd-row-color">
 <div class="block">CBOR (Concise Binary Object Representation) marshalling support per RFC 8949.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.ion">org.apache.juneau.marshall.ion</a></div>
+<div class="col-last even-row-color">
+<div class="block">Amazon Ion marshalling support (text and binary).</div>
 </div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.jena">org.apache.juneau.marshall.jena</a></div>
 <div class="col-last odd-row-color">
@@ -88,8 +96,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Parser API</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.marshall">org.apache.juneau.petstore.marshall</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.smile">org.apache.juneau.marshall.smile</a></div>
 <div class="col-last even-row-color">
+<div class="block">Smile binary JSON marshalling support.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.marshall">org.apache.juneau.petstore.marshall</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Petstore-local marshalling support.</div>
 </div>
 </div>
@@ -107,6 +119,32 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="../../../examples/parser/ImageParser.html" class="type-name-link" title="class in org.apache.juneau.examples.parser">ImageParser</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Example parser that converts byte streams to <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link"><code>BufferedImage</code></a> objects.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.avro">
+<h2>Uses of <a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a> in <a href="../../avro/package-summary.html">org.apache.juneau.marshall.avro</a></h2>
+<div class="caption"><span>Subclasses of <a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a> in <a href="../../avro/package-summary.html">org.apache.juneau.marshall.avro</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../avro/AvroParser.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroParser</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Parses Apache Avro Object Container Files (embedded schema, version 1) into POJO models.</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../avro/AvroParser.Base64.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroParser.Base64</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default parser, BASE64 string input.</div>
+</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../avro/AvroParser.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.avro">AvroParser.SpacedHex</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default parser, spaced-hex string input.</div>
 </div>
 </div>
 </section>
@@ -159,6 +197,32 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="../../cbor/CborParser.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.cbor">CborParser.SpacedHex</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Default parser, string input encoded as spaced-hex.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.ion">
+<h2>Uses of <a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a> in <a href="../../ion/package-summary.html">org.apache.juneau.marshall.ion</a></h2>
+<div class="caption"><span>Subclasses of <a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a> in <a href="../../ion/package-summary.html">org.apache.juneau.marshall.ion</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../ion/IonBinaryParser.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinaryParser</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Parses Ion 1.0 binary into POJO models.</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../ion/IonBinaryParser.Base64.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Base64</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default parser, BASE64 string input.</div>
+</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../ion/IonBinaryParser.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.SpacedHex</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default parser, spaced-hex string input.</div>
 </div>
 </div>
 </section>
@@ -285,6 +349,32 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color"><code><a href="../InputStreamParserSession.Builder.html#%3Cinit%3E(org.apache.juneau.marshall.parser.InputStreamParser)" class="member-name-link">Builder</a><wbr>(<a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a>&nbsp;ctx)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Constructor</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.smile">
+<h2>Uses of <a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a> in <a href="../../smile/package-summary.html">org.apache.juneau.marshall.smile</a></h2>
+<div class="caption"><span>Subclasses of <a href="../InputStreamParser.html" title="class in org.apache.juneau.marshall.parser">InputStreamParser</a> in <a href="../../smile/package-summary.html">org.apache.juneau.marshall.smile</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../smile/SmileParser.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileParser</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Parses Smile, the binary encoding of the JSON data model, into POJO models.</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../smile/SmileParser.Base64.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileParser.Base64</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Default parser, BASE64 string input.</div>
+</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../smile/SmileParser.SpacedHex.html" class="type-name-link" title="class in org.apache.juneau.marshall.smile">SmileParser.SpacedHex</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Default parser, spaced-hex string input.</div>
 </div>
 </div>
 </section>

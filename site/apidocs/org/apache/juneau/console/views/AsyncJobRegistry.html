@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-90">AsyncJobRegistry</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-88">AsyncJobRegistry</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></span></div>
 <div class="block">An in-memory, per-process registry of <a href="AsyncJob.html" title="class in org.apache.juneau.console.views"><code>async jobs</code></a> &mdash; the single-process job store a future
@@ -145,10 +145,6 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
    <li class='jc'><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views"><code>IdempotencyKey</code></a>
    <li class='jc'><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views"><code>JobKeyLedger</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -274,6 +270,17 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the job registered under the specified idempotency key, or atomically creates and registers one.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tryCreateOwnedBy(java.lang.String)" class="member-name-link">tryCreateOwnedBy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;owner)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Attempts to create and register a new job that is already bound to the specified owner.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tryCreateOwnedBy(java.lang.String,java.time.Duration)" class="member-name-link">tryCreateOwnedBy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;owner,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;jobTimeout)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Attempts to create and register a new owned job with its own hard timeout.</div>
+</div>
 </div>
 </div>
 </div>
@@ -294,7 +301,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="CAPABILITY_BYTES">
 <h3>CAPABILITY_BYTES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-93">CAPABILITY_BYTES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-91">CAPABILITY_BYTES</a></span></div>
 <div class="block">Number of random bytes behind a capability id.  <a href="#CAPABILITY_BITS">256</a> bits, matching <code>SynchronizerToken</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -309,7 +316,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="CAPABILITY_BITS">
 <h3>CAPABILITY_BITS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-96">CAPABILITY_BITS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-94">CAPABILITY_BITS</a></span></div>
 <div class="block">Width of a capability id, in bits &mdash; well beyond the &ge;128-bit bar.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -324,7 +331,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="MAX_CONCURRENT_JOBS">
 <h3>MAX_CONCURRENT_JOBS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-99">MAX_CONCURRENT_JOBS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-97">MAX_CONCURRENT_JOBS</a></span></div>
 <div class="block">Maximum number of concurrent (non-terminal) jobs; <a href="#tryCreate()"><code>tryCreate()</code></a> refuses beyond this.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -339,7 +346,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="MAX_SUBSCRIBERS_PER_JOB">
 <h3>MAX_SUBSCRIBERS_PER_JOB</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-102">MAX_SUBSCRIBERS_PER_JOB</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-100">MAX_SUBSCRIBERS_PER_JOB</a></span></div>
 <div class="block">Maximum number of concurrent subscribers per job (a reload plus one straggler).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -354,7 +361,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="MAX_OUTPUT_BYTES">
 <h3>MAX_OUTPUT_BYTES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-105">MAX_OUTPUT_BYTES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-103">MAX_OUTPUT_BYTES</a></span></div>
 <div class="block">Maximum streamed output per job, in bytes (1 MiB); a data-egress bound, not only a heap bound.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -369,7 +376,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="HARD_TIMEOUT">
 <h3>HARD_TIMEOUT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-108">HARD_TIMEOUT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-106">HARD_TIMEOUT</a></span></div>
 <div class="block">Hard per-job timeout; caps how long triage keeps streaming customer-adjacent content.</div>
 </section>
 </li>
@@ -384,7 +391,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>AsyncJobRegistry</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-135">AsyncJobRegistry</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-133">AsyncJobRegistry</a></span>()</div>
 <div class="block">Creates a registry with the production defaults: a system clock, the <a href="#HARD_TIMEOUT"><code>HARD_TIMEOUT</code></a> (120s) timeout,
  <a href="#MAX_OUTPUT_BYTES"><code>MAX_OUTPUT_BYTES</code></a> / <a href="#MAX_SUBSCRIBERS_PER_JOB"><code>MAX_SUBSCRIBERS_PER_JOB</code></a> caps, and a private daemon scheduler that enforces
  each job's hard timeout.
@@ -399,7 +406,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="&lt;init&gt;(java.time.Duration)">
 <h3>AsyncJobRegistry</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-150">AsyncJobRegistry</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;timeout)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-148">AsyncJobRegistry</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;timeout)</span></div>
 <div class="block">Creates a registry with a caller-chosen hard per-job timeout and the production caps / scheduler.
 
  <p>
@@ -425,7 +432,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="tryCreate()">
 <h3>tryCreate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-202">tryCreate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-200">tryCreate</a></span>()</div>
 <div class="block">Attempts to create and register a new job with a freshly-minted capability id.
 
  <p>
@@ -439,9 +446,48 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 </section>
 </li>
 <li>
+<section class="detail" id="tryCreateOwnedBy(java.lang.String)">
+<h3>tryCreateOwnedBy</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-216">tryCreateOwnedBy</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;owner)</span></div>
+<div class="block">Attempts to create and register a new job that is already bound to the specified owner.
+
+ <p>
+ Behaves like <a href="#tryCreate()"><code>tryCreate()</code></a>, except the owner is set <b>before</b> the job becomes visible to
+ <a href="#get(java.lang.String)"><code>get(String)</code></a>, so no caller can observe the job without its owner (a job with no owner is reachable by its
+ id alone).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>owner</code> - The principal name to bind the job to; <jk>null</jk> leaves it unbound, like <a href="#tryCreate()"><code>tryCreate()</code></a>.</dd>
+<dt>Returns:</dt>
+<dd>The new job, or empty if <a href="#MAX_CONCURRENT_JOBS"><code>MAX_CONCURRENT_JOBS</code></a> concurrent jobs are already running.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="tryCreateOwnedBy(java.lang.String,java.time.Duration)">
+<h3>tryCreateOwnedBy</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-233">tryCreateOwnedBy</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;owner,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;jobTimeout)</span></div>
+<div class="block">Attempts to create and register a new owned job with its own hard timeout.
+
+ <p>
+ Behaves like <a href="#tryCreateOwnedBy(java.lang.String)"><code>tryCreateOwnedBy(String)</code></a>, except the job times out after <code>jobTimeout</code> instead of this
+ registry's default.  The override is per job; other jobs keep the registry default.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>owner</code> - The principal name to bind the job to; <jk>null</jk> leaves it unbound.</dd>
+<dd><code>jobTimeout</code> - The hard timeout for this job, or <jk>null</jk> for the registry default.  Must be positive when set.</dd>
+<dt>Returns:</dt>
+<dd>The new job, or empty if <a href="#MAX_CONCURRENT_JOBS"><code>MAX_CONCURRENT_JOBS</code></a> concurrent jobs are already running.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>jobTimeout</code> is zero or negative.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-234">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-271">create</a></span>()</div>
 <div class="block">Creates and registers a new job, throwing when the concurrency cap is reached.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -454,7 +500,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="tryCreate(org.apache.juneau.console.views.IdempotencyKey)">
 <h3>tryCreate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-252">tryCreate</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-289">tryCreate</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key)</span></div>
 <div class="block">Returns the job registered under the specified idempotency key, or atomically creates and registers one.
 
  <p>
@@ -474,7 +520,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="create(org.apache.juneau.console.views.IdempotencyKey)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-271">create</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-308">create</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key)</span></div>
 <div class="block">Returns the job registered under the specified idempotency key, or creates and registers one, throwing when the
  concurrency cap is reached.</div>
 <dl class="notes">
@@ -496,7 +542,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="get(java.lang.String)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-286">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-323">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Looks up a job by its capability id.
 
  <p>
@@ -513,7 +559,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="cancel(java.lang.String)">
 <h3>cancel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-298">cancel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-335">cancel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Cancels the job with the given id (see <a href="AsyncJob.html#cancel()"><code>AsyncJob.cancel()</code></a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -526,7 +572,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="runningCount()">
 <h3>runningCount</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-305">runningCount</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-342">runningCount</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The number of concurrent (non-terminal) jobs currently registered.</dd>
@@ -536,7 +582,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="size()">
 <h3>size</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-314">size</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-351">size</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The total number of jobs currently registered (running plus retained-terminal).</dd>
@@ -546,7 +592,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="sweepTimeouts()">
 <h3>sweepTimeouts</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-321">sweepTimeouts</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-358">sweepTimeouts</a></span>()</div>
 <div class="block">Enforces the hard timeout on every job at the current clock instant and reaps terminal jobs past their
  retention window.  Called on every <a href="#tryCreate()"><code>tryCreate()</code></a>, scheduled per-job by the private scheduler, and callable
  directly by deterministic tests (with a mutable clock) instead of waiting on wall time.</div>
@@ -555,7 +601,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="close()">
 <h3>close</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-360">close</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRegistry.html#line-397">close</a></span>()</div>
 <div class="block">Shuts down the private scheduler (if this registry created one).  Registered jobs are left as-is.</div>
 <dl class="notes">
 <dt>Specified by:</dt>

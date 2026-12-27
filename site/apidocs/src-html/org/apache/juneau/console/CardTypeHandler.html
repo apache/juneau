@@ -57,114 +57,112 @@
 <span class="source-line-no">044</span><span id="line-44"> *   ConsoleFreemarkerMixin.&lt;jsm&gt;create&lt;/jsm&gt;().cardType(&lt;jk&gt;new&lt;/jk&gt; KpiCardType()).build();</span>
 <span class="source-line-no">045</span><span id="line-45"> *   &lt;jc&gt;// or META-INF/services/org.apache.juneau.console.CardTypeHandler&lt;/jc&gt;</span>
 <span class="source-line-no">046</span><span id="line-46"> * &lt;/p&gt;</span>
-<span class="source-line-no">047</span><span id="line-47"> *</span>
-<span class="source-line-no">048</span><span id="line-48"> * @since 10.0.0</span>
-<span class="source-line-no">049</span><span id="line-49"> */</span>
-<span class="source-line-no">050</span><span id="line-50">public interface CardTypeHandler {</span>
-<span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">   /**</span>
-<span class="source-line-no">053</span><span id="line-53">    * The type name this handler serves.</span>
-<span class="source-line-no">054</span><span id="line-54">    *</span>
-<span class="source-line-no">055</span><span id="line-55">    * @return The type name; must match {@code ^[a-z][a-z0-9-]{0,31}$} (E-21).</span>
-<span class="source-line-no">056</span><span id="line-56">    */</span>
-<span class="source-line-no">057</span><span id="line-57">   String type();</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   /**</span>
-<span class="source-line-no">060</span><span id="line-60">    * Validates the authored card and returns its contract fragment.</span>
-<span class="source-line-no">061</span><span id="line-61">    *</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param source The authored card (attributes plus body).</span>
-<span class="source-line-no">063</span><span id="line-63">    * @return The fragment merged flat onto the card's base keys; must not contain a reserved key (E-23).</span>
-<span class="source-line-no">064</span><span id="line-64">    * @throws IllegalArgumentException via {@link CardSource#error(String, Object...)} on invalid input.</span>
-<span class="source-line-no">065</span><span id="line-65">    */</span>
-<span class="source-line-no">066</span><span id="line-66">   JsonMap toFragment(CardSource source);</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   /**</span>
-<span class="source-line-no">069</span><span id="line-69">    * Topics this card publishes without declaring them, for R-10. Default: none (the shell adds card:/cmd:).</span>
-<span class="source-line-no">070</span><span id="line-70">    *</span>
-<span class="source-line-no">071</span><span id="line-71">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">072</span><span id="line-72">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">073</span><span id="line-73">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
-<span class="source-line-no">074</span><span id="line-74">    *   &lt;jk&gt;public&lt;/jk&gt; List&amp;lt;String&amp;gt; implicitTopics(JsonMap &lt;jv&gt;card&lt;/jv&gt;) {</span>
-<span class="source-line-no">075</span><span id="line-75">    *     &lt;jk&gt;return&lt;/jk&gt; List.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"kpi.threshold-crossed"&lt;/js&gt;);</span>
-<span class="source-line-no">076</span><span id="line-76">    *   }</span>
-<span class="source-line-no">077</span><span id="line-77">    * &lt;/p&gt;</span>
-<span class="source-line-no">078</span><span id="line-78">    *</span>
-<span class="source-line-no">079</span><span id="line-79">    * @param card The card object from the page contract (base keys plus this type's fragment).</span>
-<span class="source-line-no">080</span><span id="line-80">    * @return The concrete topics (or {@code ns.name:*} patterns) the type's JS publishes for this card.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   default List&lt;String&gt; implicitTopics(JsonMap card) { return List.of(); }</span>
-<span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">   /**</span>
-<span class="source-line-no">085</span><span id="line-85">    * Roles this type accepts in {@code subscribes[].as}, beyond {@code refresh} and {@code params}.</span>
-<span class="source-line-no">086</span><span id="line-86">    * {@code null} (the default) means "unknown to Java": the Java validator skips E-44 and the JS check (E-JS-47) decides.</span>
-<span class="source-line-no">087</span><span id="line-87">    * For a card class these mirror the keys of its JS {@code static roles}.  A handler subscription ({@code topic} + {@code handler}) names no role and is never checked against this set.</span>
-<span class="source-line-no">088</span><span id="line-88">    *</span>
-<span class="source-line-no">089</span><span id="line-89">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">090</span><span id="line-90">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">091</span><span id="line-91">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
-<span class="source-line-no">092</span><span id="line-92">    *   &lt;jk&gt;public&lt;/jk&gt; Set&amp;lt;String&amp;gt; acceptedRoles() { &lt;jk&gt;return&lt;/jk&gt; Set.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"highlight"&lt;/js&gt;); }</span>
-<span class="source-line-no">093</span><span id="line-93">    * &lt;/p&gt;</span>
-<span class="source-line-no">094</span><span id="line-94">    *</span>
-<span class="source-line-no">095</span><span id="line-95">    * @return The accepted role names, or {@code null} if unknown.</span>
-<span class="source-line-no">096</span><span id="line-96">    */</span>
-<span class="source-line-no">097</span><span id="line-97">   @SuppressWarnings({</span>
-<span class="source-line-no">098</span><span id="line-98">      "java:S1168" // null means "unknown to Java" in the public API</span>
-<span class="source-line-no">099</span><span id="line-99">   })</span>
-<span class="source-line-no">100</span><span id="line-100">   default Set&lt;String&gt; acceptedRoles() { return null; }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   /**</span>
-<span class="source-line-no">103</span><span id="line-103">    * {@code cmd:&lt;id&gt;} ops this type handles, beyond the shell's {@code refresh}, for E-43 on a ribbon {@code target}.</span>
-<span class="source-line-no">104</span><span id="line-104">    * For a card class these mirror the keys of its JS {@code static ops}.</span>
-<span class="source-line-no">105</span><span id="line-105">    * {@code null} (the default) means "unknown to Java": the Java validator skips the check and the JS shell reports</span>
-<span class="source-line-no">106</span><span id="line-106">    * an unhandled op at runtime (E-JS-48).</span>
-<span class="source-line-no">107</span><span id="line-107">    *</span>
-<span class="source-line-no">108</span><span id="line-108">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">109</span><span id="line-109">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">110</span><span id="line-110">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
-<span class="source-line-no">111</span><span id="line-111">    *   &lt;jk&gt;public&lt;/jk&gt; Set&amp;lt;String&amp;gt; acceptedOps() { &lt;jk&gt;return&lt;/jk&gt; Set.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"set-target"&lt;/js&gt;); }</span>
-<span class="source-line-no">112</span><span id="line-112">    * &lt;/p&gt;</span>
-<span class="source-line-no">113</span><span id="line-113">    *</span>
-<span class="source-line-no">114</span><span id="line-114">    * @return The handled op names, or {@code null} if unknown.</span>
-<span class="source-line-no">115</span><span id="line-115">    */</span>
-<span class="source-line-no">116</span><span id="line-116">   @SuppressWarnings({</span>
-<span class="source-line-no">117</span><span id="line-117">      "java:S1168" // null means "unknown to Java" in the public API</span>
-<span class="source-line-no">118</span><span id="line-118">   })</span>
-<span class="source-line-no">119</span><span id="line-119">   default Set&lt;String&gt; acceptedOps() { return null; }</span>
-<span class="source-line-no">120</span><span id="line-120"></span>
-<span class="source-line-no">121</span><span id="line-121">   /**</span>
-<span class="source-line-no">122</span><span id="line-122">    * Toolkit packs this card needs because of what its body declares, beyond the packs its type always needs.</span>
-<span class="source-line-no">123</span><span id="line-123">    * Unioned with the type's packs and the card's {@code requires=}.  Default: none.</span>
-<span class="source-line-no">124</span><span id="line-124">    *</span>
-<span class="source-line-no">125</span><span id="line-125">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">126</span><span id="line-126">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">127</span><span id="line-127">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
-<span class="source-line-no">128</span><span id="line-128">    *   &lt;jk&gt;public&lt;/jk&gt; List&amp;lt;String&amp;gt; requiredPacks(JsonMap &lt;jv&gt;body&lt;/jv&gt;) {</span>
-<span class="source-line-no">129</span><span id="line-129">    *     &lt;jk&gt;return&lt;/jk&gt; &lt;jv&gt;body&lt;/jv&gt;.containsKey(&lt;js&gt;"terminal"&lt;/js&gt;) ? List.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"terminal"&lt;/js&gt;) : List.&lt;jsm&gt;of&lt;/jsm&gt;();</span>
-<span class="source-line-no">130</span><span id="line-130">    *   }</span>
-<span class="source-line-no">131</span><span id="line-131">    * &lt;/p&gt;</span>
-<span class="source-line-no">132</span><span id="line-132">    *</span>
-<span class="source-line-no">133</span><span id="line-133">    * @param body The card's body: this type's fragment, as {@link #toFragment(CardSource)} returned it.</span>
-<span class="source-line-no">134</span><span id="line-134">    * @return The pack names; each must be a registered pack.</span>
-<span class="source-line-no">135</span><span id="line-135">    */</span>
-<span class="source-line-no">136</span><span id="line-136">   default List&lt;String&gt; requiredPacks(JsonMap body) { return List.of(); }</span>
-<span class="source-line-no">137</span><span id="line-137"></span>
-<span class="source-line-no">138</span><span id="line-138">   /**</span>
-<span class="source-line-no">139</span><span id="line-139">    * The cards this card holds, for a container type such as a switcher.  The registry lifts each one through its own</span>
-<span class="source-line-no">140</span><span id="line-140">    * type's handler, and the page validators and pack requirements treat them as page cards.  Default: none.</span>
-<span class="source-line-no">141</span><span id="line-141">    *</span>
-<span class="source-line-no">142</span><span id="line-142">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">143</span><span id="line-143">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">144</span><span id="line-144">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
-<span class="source-line-no">145</span><span id="line-145">    *   &lt;jk&gt;public&lt;/jk&gt; List&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt; nestedCards(JsonMap &lt;jv&gt;body&lt;/jv&gt;) {</span>
-<span class="source-line-no">146</span><span id="line-146">    *     &lt;jk&gt;return&lt;/jk&gt; (List&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt;)&lt;jv&gt;body&lt;/jv&gt;.get(&lt;js&gt;"cards"&lt;/js&gt;);</span>
-<span class="source-line-no">147</span><span id="line-147">    *   }</span>
-<span class="source-line-no">148</span><span id="line-148">    * &lt;/p&gt;</span>
-<span class="source-line-no">149</span><span id="line-149">    *</span>
-<span class="source-line-no">150</span><span id="line-150">    * @param body The card's body: this type's fragment, or the card object as the page contract holds it.</span>
-<span class="source-line-no">151</span><span id="line-151">    * @return The nested card maps themselves (each with {@code id} and {@code type}), not copies, so they can be replaced in place.</span>
-<span class="source-line-no">152</span><span id="line-152">    */</span>
-<span class="source-line-no">153</span><span id="line-153">   default List&lt;Map&lt;String,Object&gt;&gt; nestedCards(JsonMap body) { return List.of(); }</span>
-<span class="source-line-no">154</span><span id="line-154">}</span>
+<span class="source-line-no">047</span><span id="line-47"> */</span>
+<span class="source-line-no">048</span><span id="line-48">public interface CardTypeHandler {</span>
+<span class="source-line-no">049</span><span id="line-49"></span>
+<span class="source-line-no">050</span><span id="line-50">   /**</span>
+<span class="source-line-no">051</span><span id="line-51">    * The type name this handler serves.</span>
+<span class="source-line-no">052</span><span id="line-52">    *</span>
+<span class="source-line-no">053</span><span id="line-53">    * @return The type name; must match {@code ^[a-z][a-z0-9-]{0,31}$} (E-21).</span>
+<span class="source-line-no">054</span><span id="line-54">    */</span>
+<span class="source-line-no">055</span><span id="line-55">   String type();</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">   /**</span>
+<span class="source-line-no">058</span><span id="line-58">    * Validates the authored card and returns its contract fragment.</span>
+<span class="source-line-no">059</span><span id="line-59">    *</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param source The authored card (attributes plus body).</span>
+<span class="source-line-no">061</span><span id="line-61">    * @return The fragment merged flat onto the card's base keys; must not contain a reserved key (E-23).</span>
+<span class="source-line-no">062</span><span id="line-62">    * @throws IllegalArgumentException via {@link CardSource#error(String, Object...)} on invalid input.</span>
+<span class="source-line-no">063</span><span id="line-63">    */</span>
+<span class="source-line-no">064</span><span id="line-64">   JsonMap toFragment(CardSource source);</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">   /**</span>
+<span class="source-line-no">067</span><span id="line-67">    * Topics this card publishes without declaring them, for R-10. Default: none (the shell adds card:/cmd:).</span>
+<span class="source-line-no">068</span><span id="line-68">    *</span>
+<span class="source-line-no">069</span><span id="line-69">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">070</span><span id="line-70">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">071</span><span id="line-71">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
+<span class="source-line-no">072</span><span id="line-72">    *   &lt;jk&gt;public&lt;/jk&gt; List&amp;lt;String&amp;gt; implicitTopics(JsonMap &lt;jv&gt;card&lt;/jv&gt;) {</span>
+<span class="source-line-no">073</span><span id="line-73">    *     &lt;jk&gt;return&lt;/jk&gt; List.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"kpi.threshold-crossed"&lt;/js&gt;);</span>
+<span class="source-line-no">074</span><span id="line-74">    *   }</span>
+<span class="source-line-no">075</span><span id="line-75">    * &lt;/p&gt;</span>
+<span class="source-line-no">076</span><span id="line-76">    *</span>
+<span class="source-line-no">077</span><span id="line-77">    * @param card The card object from the page contract (base keys plus this type's fragment).</span>
+<span class="source-line-no">078</span><span id="line-78">    * @return The concrete topics (or {@code ns.name:*} patterns) the type's JS publishes for this card.</span>
+<span class="source-line-no">079</span><span id="line-79">    */</span>
+<span class="source-line-no">080</span><span id="line-80">   default List&lt;String&gt; implicitTopics(JsonMap card) { return List.of(); }</span>
+<span class="source-line-no">081</span><span id="line-81"></span>
+<span class="source-line-no">082</span><span id="line-82">   /**</span>
+<span class="source-line-no">083</span><span id="line-83">    * Roles this type accepts in {@code subscribes[].as}, beyond {@code refresh} and {@code params}.</span>
+<span class="source-line-no">084</span><span id="line-84">    * {@code null} (the default) means "unknown to Java": the Java validator skips E-44 and the JS check (E-JS-47) decides.</span>
+<span class="source-line-no">085</span><span id="line-85">    * For a card class these mirror the keys of its JS {@code static roles}.  A handler subscription ({@code topic} + {@code handler}) names no role and is never checked against this set.</span>
+<span class="source-line-no">086</span><span id="line-86">    *</span>
+<span class="source-line-no">087</span><span id="line-87">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">088</span><span id="line-88">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">089</span><span id="line-89">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
+<span class="source-line-no">090</span><span id="line-90">    *   &lt;jk&gt;public&lt;/jk&gt; Set&amp;lt;String&amp;gt; acceptedRoles() { &lt;jk&gt;return&lt;/jk&gt; Set.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"highlight"&lt;/js&gt;); }</span>
+<span class="source-line-no">091</span><span id="line-91">    * &lt;/p&gt;</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * @return The accepted role names, or {@code null} if unknown.</span>
+<span class="source-line-no">094</span><span id="line-94">    */</span>
+<span class="source-line-no">095</span><span id="line-95">   @SuppressWarnings({</span>
+<span class="source-line-no">096</span><span id="line-96">      "java:S1168" // null means "unknown to Java" in the public API</span>
+<span class="source-line-no">097</span><span id="line-97">   })</span>
+<span class="source-line-no">098</span><span id="line-98">   default Set&lt;String&gt; acceptedRoles() { return null; }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   /**</span>
+<span class="source-line-no">101</span><span id="line-101">    * {@code cmd:&lt;id&gt;} ops this type handles, beyond the shell's {@code refresh}, for E-43 on a ribbon {@code target}.</span>
+<span class="source-line-no">102</span><span id="line-102">    * For a card class these mirror the keys of its JS {@code static ops}.</span>
+<span class="source-line-no">103</span><span id="line-103">    * {@code null} (the default) means "unknown to Java": the Java validator skips the check and the JS shell reports</span>
+<span class="source-line-no">104</span><span id="line-104">    * an unhandled op at runtime (E-JS-48).</span>
+<span class="source-line-no">105</span><span id="line-105">    *</span>
+<span class="source-line-no">106</span><span id="line-106">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">107</span><span id="line-107">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">108</span><span id="line-108">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
+<span class="source-line-no">109</span><span id="line-109">    *   &lt;jk&gt;public&lt;/jk&gt; Set&amp;lt;String&amp;gt; acceptedOps() { &lt;jk&gt;return&lt;/jk&gt; Set.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"set-target"&lt;/js&gt;); }</span>
+<span class="source-line-no">110</span><span id="line-110">    * &lt;/p&gt;</span>
+<span class="source-line-no">111</span><span id="line-111">    *</span>
+<span class="source-line-no">112</span><span id="line-112">    * @return The handled op names, or {@code null} if unknown.</span>
+<span class="source-line-no">113</span><span id="line-113">    */</span>
+<span class="source-line-no">114</span><span id="line-114">   @SuppressWarnings({</span>
+<span class="source-line-no">115</span><span id="line-115">      "java:S1168" // null means "unknown to Java" in the public API</span>
+<span class="source-line-no">116</span><span id="line-116">   })</span>
+<span class="source-line-no">117</span><span id="line-117">   default Set&lt;String&gt; acceptedOps() { return null; }</span>
+<span class="source-line-no">118</span><span id="line-118"></span>
+<span class="source-line-no">119</span><span id="line-119">   /**</span>
+<span class="source-line-no">120</span><span id="line-120">    * Toolkit packs this card needs because of what its body declares, beyond the packs its type always needs.</span>
+<span class="source-line-no">121</span><span id="line-121">    * Unioned with the type's packs and the card's {@code requires=}.  Default: none.</span>
+<span class="source-line-no">122</span><span id="line-122">    *</span>
+<span class="source-line-no">123</span><span id="line-123">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">124</span><span id="line-124">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">125</span><span id="line-125">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
+<span class="source-line-no">126</span><span id="line-126">    *   &lt;jk&gt;public&lt;/jk&gt; List&amp;lt;String&amp;gt; requiredPacks(JsonMap &lt;jv&gt;body&lt;/jv&gt;) {</span>
+<span class="source-line-no">127</span><span id="line-127">    *     &lt;jk&gt;return&lt;/jk&gt; &lt;jv&gt;body&lt;/jv&gt;.containsKey(&lt;js&gt;"terminal"&lt;/js&gt;) ? List.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;js&gt;"terminal"&lt;/js&gt;) : List.&lt;jsm&gt;of&lt;/jsm&gt;();</span>
+<span class="source-line-no">128</span><span id="line-128">    *   }</span>
+<span class="source-line-no">129</span><span id="line-129">    * &lt;/p&gt;</span>
+<span class="source-line-no">130</span><span id="line-130">    *</span>
+<span class="source-line-no">131</span><span id="line-131">    * @param body The card's body: this type's fragment, as {@link #toFragment(CardSource)} returned it.</span>
+<span class="source-line-no">132</span><span id="line-132">    * @return The pack names; each must be a registered pack.</span>
+<span class="source-line-no">133</span><span id="line-133">    */</span>
+<span class="source-line-no">134</span><span id="line-134">   default List&lt;String&gt; requiredPacks(JsonMap body) { return List.of(); }</span>
+<span class="source-line-no">135</span><span id="line-135"></span>
+<span class="source-line-no">136</span><span id="line-136">   /**</span>
+<span class="source-line-no">137</span><span id="line-137">    * The cards this card holds, for a container type such as a switcher.  The registry lifts each one through its own</span>
+<span class="source-line-no">138</span><span id="line-138">    * type's handler, and the page validators and pack requirements treat them as page cards.  Default: none.</span>
+<span class="source-line-no">139</span><span id="line-139">    *</span>
+<span class="source-line-no">140</span><span id="line-140">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">141</span><span id="line-141">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">142</span><span id="line-142">    *   &lt;ja&gt;@Override&lt;/ja&gt;</span>
+<span class="source-line-no">143</span><span id="line-143">    *   &lt;jk&gt;public&lt;/jk&gt; List&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt; nestedCards(JsonMap &lt;jv&gt;body&lt;/jv&gt;) {</span>
+<span class="source-line-no">144</span><span id="line-144">    *     &lt;jk&gt;return&lt;/jk&gt; (List&amp;lt;Map&amp;lt;String,Object&amp;gt;&amp;gt;)&lt;jv&gt;body&lt;/jv&gt;.get(&lt;js&gt;"cards"&lt;/js&gt;);</span>
+<span class="source-line-no">145</span><span id="line-145">    *   }</span>
+<span class="source-line-no">146</span><span id="line-146">    * &lt;/p&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">    *</span>
+<span class="source-line-no">148</span><span id="line-148">    * @param body The card's body: this type's fragment, or the card object as the page contract holds it.</span>
+<span class="source-line-no">149</span><span id="line-149">    * @return The nested card maps themselves (each with {@code id} and {@code type}), not copies, so they can be replaced in place.</span>
+<span class="source-line-no">150</span><span id="line-150">    */</span>
+<span class="source-line-no">151</span><span id="line-151">   default List&lt;Map&lt;String,Object&gt;&gt; nestedCards(JsonMap body) { return List.of(); }</span>
+<span class="source-line-no">152</span><span id="line-152">}</span>
 
 
 

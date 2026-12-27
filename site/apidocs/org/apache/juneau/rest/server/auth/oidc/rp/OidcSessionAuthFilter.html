@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code>jakarta.servlet.Filter</code>, <code><a href="../../Authenticator.html" title="interface in org.apache.juneau.rest.server.auth">Authenticator</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/OidcSessionAuthFilter.html#line-52">OidcSessionAuthFilter</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/OidcSessionAuthFilter.html#line-51">OidcSessionAuthFilter</a></span>
 <span class="extends-implements">extends <a href="../../AuthFilter.html" title="class in org.apache.juneau.rest.server.auth">AuthFilter</a></span></div>
 <div class="block"><a href="../../AuthFilter.html" title="class in org.apache.juneau.rest.server.auth"><code>AuthFilter</code></a> that resolves the OIDC Relying Party session cookie into a <a href="../../ClaimsPrincipal.html" title="class in org.apache.juneau.rest.server.auth"><code>ClaimsPrincipal</code></a>
  on each request, so <code>RoleBasedRestGuard</code> and <code>@Auth Principal</code> injection see the
@@ -106,10 +106,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../../AuthFilter.html" title="class in org.apache.juneau.rest.server.auth"><code>AuthFilter</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/OidcRelyingParty">OIDC Relying Party Login (juneau-rest-server-auth-oidc-rp)</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -125,6 +121,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieName)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Constructor.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.apache.juneau.rest.server.auth.oidc.rp.SessionStore,java.lang.String,java.time.Clock)" class="member-name-link">OidcSessionAuthFilter</a><wbr>(<a href="SessionStore.html" title="interface in org.apache.juneau.rest.server.auth.oidc.rp">SessionStore</a>&nbsp;sessionStore,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieName,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Constructor with an explicit clock.</div>
 </div>
 </div>
 </section>
@@ -178,6 +180,25 @@ loadScripts(document, 'script');</script>
 </dl>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.auth.oidc.rp.SessionStore,java.lang.String,java.time.Clock)">
+<h3>OidcSessionAuthFilter</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/OidcSessionAuthFilter.html#line-78">OidcSessionAuthFilter</a></span><wbr><span class="parameters">(<a href="SessionStore.html" title="interface in org.apache.juneau.rest.server.auth.oidc.rp">SessionStore</a>&nbsp;sessionStore,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cookieName,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</span></div>
+<div class="block">Constructor with an explicit clock.
+
+ <p>
+ The filter re-checks session expiry against this clock after the store lookup, so a custom
+ <a href="SessionStore.html" title="interface in org.apache.juneau.rest.server.auth.oidc.rp"><code>SessionStore</code></a> that does not apply expiry itself cannot yield a session that has already expired.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>sessionStore</code> - The session store to resolve cookies against.  Must not be <jk>null</jk>.</dd>
+<dd><code>cookieName</code> - The session cookie name.  Must not be <jk>null</jk> or blank.</dd>
+<dd><code>clock</code> - The clock used for the expiry check.  Must not be <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -189,7 +210,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="authenticate(jakarta.servlet.http.HttpServletRequest)">
 <h3>authenticate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../../AuthResult.html" title="class in org.apache.juneau.rest.server.auth">AuthResult</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/OidcSessionAuthFilter.html#line-68">authenticate</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../../AuthResult.html" title="class in org.apache.juneau.rest.server.auth">AuthResult</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../../src-html/org/apache/juneau/rest/server/auth/oidc/rp/OidcSessionAuthFilter.html#line-84">authenticate</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req)</span>
                                   throws <span class="exceptions"><a href="../../AuthenticationException.html" title="class in org.apache.juneau.rest.server.auth">AuthenticationException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../../Authenticator.html#authenticate(jakarta.servlet.http.HttpServletRequest)">Authenticator</a></code></span></div>
 <div class="block">Inspects the request and returns the authentication result.</div>

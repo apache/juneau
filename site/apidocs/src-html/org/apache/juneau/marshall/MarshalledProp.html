@@ -121,211 +121,209 @@
 <span class="source-line-no">108</span><span id="line-108">    * &lt;/ul&gt;</span>
 <span class="source-line-no">109</span><span id="line-109">    *</span>
 <span class="source-line-no">110</span><span id="line-110">    * @return The annotation value.</span>
-<span class="source-line-no">111</span><span id="line-111">    * @since 10.0.0</span>
-<span class="source-line-no">112</span><span id="line-112">    */</span>
-<span class="source-line-no">113</span><span id="line-113">   String[] view() default {};</span>
-<span class="source-line-no">114</span><span id="line-114"></span>
-<span class="source-line-no">115</span><span id="line-115">   /**</span>
-<span class="source-line-no">116</span><span id="line-116">    * Bean dictionary.</span>
-<span class="source-line-no">117</span><span id="line-117">    *</span>
-<span class="source-line-no">118</span><span id="line-118">    * &lt;p&gt;</span>
-<span class="source-line-no">119</span><span id="line-119">    * The list of classes that make up the bean dictionary for this bean property, used during</span>
-<span class="source-line-no">120</span><span id="line-120">    * polymorphic marshalling.</span>
-<span class="source-line-no">121</span><span id="line-121">    *</span>
-<span class="source-line-no">122</span><span id="line-122">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">123</span><span id="line-123">    *    &lt;li class='ja'&gt;{@link Marshalled#dictionary()}</span>
-<span class="source-line-no">124</span><span id="line-124">    *    &lt;li class='ja'&gt;{@link MarshalledConfig#dictionary()}</span>
-<span class="source-line-no">125</span><span id="line-125">    *    &lt;li class='ja'&gt;{@link MarshalledConfig#dictionary_replace()}</span>
-<span class="source-line-no">126</span><span id="line-126">    *    &lt;li class='jm'&gt;{@link MarshallingContext.Builder#beanDictionary(Class...)}</span>
-<span class="source-line-no">127</span><span id="line-127">    * &lt;/ul&gt;</span>
-<span class="source-line-no">128</span><span id="line-128">    *</span>
-<span class="source-line-no">129</span><span id="line-129">    * &lt;p&gt;</span>
-<span class="source-line-no">130</span><span id="line-130">    * This annotation can also be used on private fields of a property.</span>
-<span class="source-line-no">131</span><span id="line-131">    *</span>
-<span class="source-line-no">132</span><span id="line-132">    * @return The annotation value.</span>
-<span class="source-line-no">133</span><span id="line-133">    */</span>
-<span class="source-line-no">134</span><span id="line-134">   Class&lt;?&gt;[] dictionary() default {};</span>
-<span class="source-line-no">135</span><span id="line-135"></span>
-<span class="source-line-no">136</span><span id="line-136">   /**</span>
-<span class="source-line-no">137</span><span id="line-137">    * Calendar wire format override.</span>
-<span class="source-line-no">138</span><span id="line-138">    *</span>
-<span class="source-line-no">139</span><span id="line-139">    * @return The annotation value.</span>
-<span class="source-line-no">140</span><span id="line-140">    */</span>
-<span class="source-line-no">141</span><span id="line-141">   CalendarFormat calendarFormat() default CalendarFormat.NOT_SET;</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">   /**</span>
-<span class="source-line-no">144</span><span id="line-144">    * Date wire format override.</span>
-<span class="source-line-no">145</span><span id="line-145">    *</span>
-<span class="source-line-no">146</span><span id="line-146">    * @return The annotation value.</span>
-<span class="source-line-no">147</span><span id="line-147">    */</span>
-<span class="source-line-no">148</span><span id="line-148">   DateFormat dateFormat() default DateFormat.NOT_SET;</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">   /**</span>
-<span class="source-line-no">151</span><span id="line-151">    * Duration wire format override.</span>
-<span class="source-line-no">152</span><span id="line-152">    *</span>
-<span class="source-line-no">153</span><span id="line-153">    * @return The annotation value.</span>
-<span class="source-line-no">154</span><span id="line-154">    */</span>
-<span class="source-line-no">155</span><span id="line-155">   DurationFormat durationFormat() default DurationFormat.NOT_SET;</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">   /**</span>
-<span class="source-line-no">158</span><span id="line-158">    * Specifies a String format for converting the bean property value to a formatted string.</span>
-<span class="source-line-no">159</span><span id="line-159">    *</span>
-<span class="source-line-no">160</span><span id="line-160">    * &lt;p&gt;</span>
-<span class="source-line-no">161</span><span id="line-161">    * Note that this is usually a one-way conversion during serialization.</span>
-<span class="source-line-no">162</span><span id="line-162">    *</span>
-<span class="source-line-no">163</span><span id="line-163">    * &lt;p&gt;</span>
-<span class="source-line-no">164</span><span id="line-164">    * During parsing, we will attempt to convert the value to the original form by using the</span>
-<span class="source-line-no">165</span><span id="line-165">    * {@link MarshallingSession#convertToType(Object, Class)} but there is no guarantee that this will succeed.</span>
-<span class="source-line-no">166</span><span id="line-166">    *</span>
-<span class="source-line-no">167</span><span id="line-167">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">168</span><span id="line-168">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">169</span><span id="line-169">    *    &lt;ja&gt;@MarshalledProp&lt;/ja&gt;(format=&lt;js&gt;"$%.2f"&lt;/js&gt;)</span>
-<span class="source-line-no">170</span><span id="line-170">    *    &lt;jk&gt;public float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
-<span class="source-line-no">171</span><span id="line-171">    * &lt;/p&gt;</span>
-<span class="source-line-no">172</span><span id="line-172">    *</span>
-<span class="source-line-no">173</span><span id="line-173">    * &lt;p&gt;</span>
-<span class="source-line-no">174</span><span id="line-174">    * This annotation can also be used on private fields of a property like so:</span>
-<span class="source-line-no">175</span><span id="line-175">    *</span>
-<span class="source-line-no">176</span><span id="line-176">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">177</span><span id="line-177">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">178</span><span id="line-178">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
-<span class="source-line-no">179</span><span id="line-179">    *</span>
-<span class="source-line-no">180</span><span id="line-180">    *       &lt;ja&gt;@MarshalledProp&lt;/ja&gt;(format=&lt;js&gt;"$%.2f"&lt;/js&gt;)</span>
-<span class="source-line-no">181</span><span id="line-181">    *       &lt;jk&gt;private float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
-<span class="source-line-no">182</span><span id="line-182">    *</span>
-<span class="source-line-no">183</span><span id="line-183">    *       &lt;jk&gt;public float&lt;/jk&gt; getPrice() {</span>
-<span class="source-line-no">184</span><span id="line-184">    *          &lt;jk&gt;return&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
-<span class="source-line-no">185</span><span id="line-185">    *       }</span>
-<span class="source-line-no">186</span><span id="line-186">    *    }</span>
-<span class="source-line-no">187</span><span id="line-187">    * &lt;/p&gt;</span>
-<span class="source-line-no">188</span><span id="line-188">    *</span>
-<span class="source-line-no">189</span><span id="line-189">    * @return The annotation value.</span>
-<span class="source-line-no">190</span><span id="line-190">    */</span>
-<span class="source-line-no">191</span><span id="line-191">   String format() default "";</span>
-<span class="source-line-no">192</span><span id="line-192"></span>
-<span class="source-line-no">193</span><span id="line-193">   /**</span>
-<span class="source-line-no">194</span><span id="line-194">    * Locale wire format override.</span>
-<span class="source-line-no">195</span><span id="line-195">    *</span>
-<span class="source-line-no">196</span><span id="line-196">    * @return The annotation value.</span>
-<span class="source-line-no">197</span><span id="line-197">    */</span>
-<span class="source-line-no">198</span><span id="line-198">   LocaleFormat localeFormat() default LocaleFormat.NOT_SET;</span>
-<span class="source-line-no">199</span><span id="line-199"></span>
-<span class="source-line-no">200</span><span id="line-200">   /**</span>
-<span class="source-line-no">201</span><span id="line-201">    * Period wire format override.</span>
-<span class="source-line-no">202</span><span id="line-202">    *</span>
-<span class="source-line-no">203</span><span id="line-203">    * @return The annotation value.</span>
-<span class="source-line-no">204</span><span id="line-204">    */</span>
-<span class="source-line-no">205</span><span id="line-205">   PeriodFormat periodFormat() default PeriodFormat.NOT_SET;</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">   /**</span>
-<span class="source-line-no">208</span><span id="line-208">    * Temporal wire format override.</span>
-<span class="source-line-no">209</span><span id="line-209">    *</span>
-<span class="source-line-no">210</span><span id="line-210">    * @return The annotation value.</span>
-<span class="source-line-no">211</span><span id="line-211">    */</span>
-<span class="source-line-no">212</span><span id="line-212">   TemporalFormat temporalFormat() default TemporalFormat.NOT_SET;</span>
-<span class="source-line-no">213</span><span id="line-213"></span>
-<span class="source-line-no">214</span><span id="line-214">   /**</span>
-<span class="source-line-no">215</span><span id="line-215">    * Time-zone wire format override.</span>
-<span class="source-line-no">216</span><span id="line-216">    *</span>
-<span class="source-line-no">217</span><span id="line-217">    * @return The annotation value.</span>
-<span class="source-line-no">218</span><span id="line-218">    */</span>
-<span class="source-line-no">219</span><span id="line-219">   TimeZoneFormat timeZoneFormat() default TimeZoneFormat.NOT_SET;</span>
-<span class="source-line-no">220</span><span id="line-220"></span>
-<span class="source-line-no">221</span><span id="line-221">   /**</span>
-<span class="source-line-no">222</span><span id="line-222">    * Binary wire format override for &lt;code&gt;&lt;jk&gt;byte&lt;/jk&gt;[]&lt;/code&gt; property values.</span>
-<span class="source-line-no">223</span><span id="line-223">    *</span>
-<span class="source-line-no">224</span><span id="line-224">    * @return The annotation value.</span>
-<span class="source-line-no">225</span><span id="line-225">    */</span>
-<span class="source-line-no">226</span><span id="line-226">   BinaryFormat binaryFormat() default BinaryFormat.NOT_SET;</span>
-<span class="source-line-no">227</span><span id="line-227"></span>
-<span class="source-line-no">228</span><span id="line-228">   /**</span>
-<span class="source-line-no">229</span><span id="line-229">    * Enum wire format override for {@link Enum} property values.</span>
-<span class="source-line-no">230</span><span id="line-230">    *</span>
-<span class="source-line-no">231</span><span id="line-231">    * @return The annotation value.</span>
-<span class="source-line-no">232</span><span id="line-232">    */</span>
-<span class="source-line-no">233</span><span id="line-233">   EnumFormat enumFormat() default EnumFormat.NOT_SET;</span>
-<span class="source-line-no">234</span><span id="line-234"></span>
-<span class="source-line-no">235</span><span id="line-235">   /**</span>
-<span class="source-line-no">236</span><span id="line-236">    * UUID wire format override for {@link UUID} property values.</span>
-<span class="source-line-no">237</span><span id="line-237">    *</span>
-<span class="source-line-no">238</span><span id="line-238">    * @return The annotation value.</span>
-<span class="source-line-no">239</span><span id="line-239">    */</span>
-<span class="source-line-no">240</span><span id="line-240">   UuidFormat uuidFormat() default UuidFormat.NOT_SET;</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">   /**</span>
-<span class="source-line-no">243</span><span id="line-243">    * BitSet wire format override for {@link BitSet} property values.</span>
-<span class="source-line-no">244</span><span id="line-244">    *</span>
-<span class="source-line-no">245</span><span id="line-245">    * @return The annotation value.</span>
-<span class="source-line-no">246</span><span id="line-246">    */</span>
-<span class="source-line-no">247</span><span id="line-247">   BitSetFormat bitSetFormat() default BitSetFormat.NOT_SET;</span>
-<span class="source-line-no">248</span><span id="line-248"></span>
-<span class="source-line-no">249</span><span id="line-249">   /**</span>
-<span class="source-line-no">250</span><span id="line-250">    * Big-number wire format override for {@link BigInteger} / {@link BigDecimal} property values.</span>
-<span class="source-line-no">251</span><span id="line-251">    *</span>
-<span class="source-line-no">252</span><span id="line-252">    * @return The annotation value.</span>
-<span class="source-line-no">253</span><span id="line-253">    */</span>
-<span class="source-line-no">254</span><span id="line-254">   BigNumberFormat bigNumberFormat() default BigNumberFormat.NOT_SET;</span>
-<span class="source-line-no">255</span><span id="line-255"></span>
-<span class="source-line-no">256</span><span id="line-256">   /**</span>
-<span class="source-line-no">257</span><span id="line-257">    * Boolean wire format override for {@link Boolean} / &lt;code&gt;&lt;jk&gt;boolean&lt;/jk&gt;&lt;/code&gt; property values.</span>
-<span class="source-line-no">258</span><span id="line-258">    *</span>
-<span class="source-line-no">259</span><span id="line-259">    * @return The annotation value.</span>
-<span class="source-line-no">260</span><span id="line-260">    */</span>
-<span class="source-line-no">261</span><span id="line-261">   BooleanFormat booleanFormat() default BooleanFormat.NOT_SET;</span>
-<span class="source-line-no">262</span><span id="line-262"></span>
-<span class="source-line-no">263</span><span id="line-263">   /**</span>
-<span class="source-line-no">264</span><span id="line-264">    * Float / Double non-finite wire format override for {@link Float} / {@link Double} property values.</span>
-<span class="source-line-no">265</span><span id="line-265">    *</span>
-<span class="source-line-no">266</span><span id="line-266">    * @return The annotation value.</span>
-<span class="source-line-no">267</span><span id="line-267">    */</span>
-<span class="source-line-no">268</span><span id="line-268">   FloatFormat floatFormat() default FloatFormat.NOT_SET;</span>
-<span class="source-line-no">269</span><span id="line-269"></span>
-<span class="source-line-no">270</span><span id="line-270">   /**</span>
-<span class="source-line-no">271</span><span id="line-271">    * Currency wire format override for {@link Currency} property values.</span>
-<span class="source-line-no">272</span><span id="line-272">    *</span>
-<span class="source-line-no">273</span><span id="line-273">    * @return The annotation value.</span>
-<span class="source-line-no">274</span><span id="line-274">    */</span>
-<span class="source-line-no">275</span><span id="line-275">   CurrencyFormat currencyFormat() default CurrencyFormat.NOT_SET;</span>
-<span class="source-line-no">276</span><span id="line-276"></span>
-<span class="source-line-no">277</span><span id="line-277">   /**</span>
-<span class="source-line-no">278</span><span id="line-278">    * Class wire format override for {@link Class} property values.</span>
-<span class="source-line-no">279</span><span id="line-279">    *</span>
-<span class="source-line-no">280</span><span id="line-280">    * @return The annotation value.</span>
-<span class="source-line-no">281</span><span id="line-281">    */</span>
-<span class="source-line-no">282</span><span id="line-282">   ClassFormat classFormat() default ClassFormat.NOT_SET;</span>
-<span class="source-line-no">283</span><span id="line-283"></span>
-<span class="source-line-no">284</span><span id="line-284">   /**</span>
-<span class="source-line-no">285</span><span id="line-285">    * Per-property null-coercion policy applied when a {@code null} JSON-equivalent value reaches this property during</span>
-<span class="source-line-no">286</span><span id="line-286">    * parsing.</span>
-<span class="source-line-no">287</span><span id="line-287">    *</span>
-<span class="source-line-no">288</span><span id="line-288">    * &lt;p&gt;</span>
-<span class="source-line-no">289</span><span id="line-289">    * Juneau's analog of Jackson's {@code @JsonSetter(nulls=…)}.  When the parser encounters an explicit {@code null}</span>
-<span class="source-line-no">290</span><span id="line-290">    * (or an absent {@link Optional}) for this property, the configured policy decides whether to:</span>
-<span class="source-line-no">291</span><span id="line-291">    * &lt;ul&gt;</span>
-<span class="source-line-no">292</span><span id="line-292">    *    &lt;li&gt;{@link Nulls#LEAVE LEAVE} (default) — set the property to {@code null} (or, for an {@link Optional}-typed</span>
-<span class="source-line-no">293</span><span id="line-293">    *       property, to {@link Optional#empty()}).</span>
-<span class="source-line-no">294</span><span id="line-294">    *    &lt;li&gt;{@link Nulls#EMPTY EMPTY} — substitute the type's "empty" value (empty {@link String}/{@link Collection}/</span>
-<span class="source-line-no">295</span><span id="line-295">    *       {@link Map}, primitive default for primitives, {@code Optional.empty()} for {@link Optional}).</span>
-<span class="source-line-no">296</span><span id="line-296">    *    &lt;li&gt;{@link Nulls#DEFAULT DEFAULT} — substitute the bean-constructed default for the property (i.e. the value the</span>
-<span class="source-line-no">297</span><span id="line-297">    *       property holds on a fresh no-arg-constructed instance of the bean).  When no reference instance can be built,</span>
-<span class="source-line-no">298</span><span id="line-298">    *       falls back to {@link Nulls#LEAVE LEAVE}.</span>
-<span class="source-line-no">299</span><span id="line-299">    *    &lt;li&gt;{@link Nulls#SKIP SKIP} — do not call the setter at all, leaving any pre-existing value in place.</span>
-<span class="source-line-no">300</span><span id="line-300">    * &lt;/ul&gt;</span>
-<span class="source-line-no">301</span><span id="line-301">    *</span>
-<span class="source-line-no">302</span><span id="line-302">    * &lt;p&gt;</span>
-<span class="source-line-no">303</span><span id="line-303">    * For an {@link Optional}-typed property, {@code EMPTY}/{@code DEFAULT} resolve to {@link Optional#empty()} —</span>
-<span class="source-line-no">304</span><span id="line-304">    * never a bare {@code null} inside an {@link Optional}.  The same contract applies to {@link OptionalInt},</span>
-<span class="source-line-no">305</span><span id="line-305">    * {@link OptionalLong}, and {@link OptionalDouble}.</span>
-<span class="source-line-no">306</span><span id="line-306">    *</span>
-<span class="source-line-no">307</span><span id="line-307">    * &lt;p&gt;</span>
-<span class="source-line-no">308</span><span id="line-308">    * When this member is {@link Nulls#NOT_SET NOT_SET} (the default), the context-level default configured on</span>
-<span class="source-line-no">309</span><span id="line-309">    * {@link org.apache.juneau.marshall.parser.Parser.Builder#nulls(Nulls)} applies.</span>
-<span class="source-line-no">310</span><span id="line-310">    *</span>
-<span class="source-line-no">311</span><span id="line-311">    * @return The annotation value.</span>
-<span class="source-line-no">312</span><span id="line-312">    * @since 10.0.0</span>
-<span class="source-line-no">313</span><span id="line-313">    */</span>
-<span class="source-line-no">314</span><span id="line-314">   Nulls nulls() default Nulls.NOT_SET;</span>
-<span class="source-line-no">315</span><span id="line-315">}</span>
+<span class="source-line-no">111</span><span id="line-111">    */</span>
+<span class="source-line-no">112</span><span id="line-112">   String[] view() default {};</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">   /**</span>
+<span class="source-line-no">115</span><span id="line-115">    * Bean dictionary.</span>
+<span class="source-line-no">116</span><span id="line-116">    *</span>
+<span class="source-line-no">117</span><span id="line-117">    * &lt;p&gt;</span>
+<span class="source-line-no">118</span><span id="line-118">    * The list of classes that make up the bean dictionary for this bean property, used during</span>
+<span class="source-line-no">119</span><span id="line-119">    * polymorphic marshalling.</span>
+<span class="source-line-no">120</span><span id="line-120">    *</span>
+<span class="source-line-no">121</span><span id="line-121">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">122</span><span id="line-122">    *    &lt;li class='ja'&gt;{@link Marshalled#dictionary()}</span>
+<span class="source-line-no">123</span><span id="line-123">    *    &lt;li class='ja'&gt;{@link MarshalledConfig#dictionary()}</span>
+<span class="source-line-no">124</span><span id="line-124">    *    &lt;li class='ja'&gt;{@link MarshalledConfig#dictionary_replace()}</span>
+<span class="source-line-no">125</span><span id="line-125">    *    &lt;li class='jm'&gt;{@link MarshallingContext.Builder#beanDictionary(Class...)}</span>
+<span class="source-line-no">126</span><span id="line-126">    * &lt;/ul&gt;</span>
+<span class="source-line-no">127</span><span id="line-127">    *</span>
+<span class="source-line-no">128</span><span id="line-128">    * &lt;p&gt;</span>
+<span class="source-line-no">129</span><span id="line-129">    * This annotation can also be used on private fields of a property.</span>
+<span class="source-line-no">130</span><span id="line-130">    *</span>
+<span class="source-line-no">131</span><span id="line-131">    * @return The annotation value.</span>
+<span class="source-line-no">132</span><span id="line-132">    */</span>
+<span class="source-line-no">133</span><span id="line-133">   Class&lt;?&gt;[] dictionary() default {};</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">   /**</span>
+<span class="source-line-no">136</span><span id="line-136">    * Calendar wire format override.</span>
+<span class="source-line-no">137</span><span id="line-137">    *</span>
+<span class="source-line-no">138</span><span id="line-138">    * @return The annotation value.</span>
+<span class="source-line-no">139</span><span id="line-139">    */</span>
+<span class="source-line-no">140</span><span id="line-140">   CalendarFormat calendarFormat() default CalendarFormat.NOT_SET;</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   /**</span>
+<span class="source-line-no">143</span><span id="line-143">    * Date wire format override.</span>
+<span class="source-line-no">144</span><span id="line-144">    *</span>
+<span class="source-line-no">145</span><span id="line-145">    * @return The annotation value.</span>
+<span class="source-line-no">146</span><span id="line-146">    */</span>
+<span class="source-line-no">147</span><span id="line-147">   DateFormat dateFormat() default DateFormat.NOT_SET;</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">   /**</span>
+<span class="source-line-no">150</span><span id="line-150">    * Duration wire format override.</span>
+<span class="source-line-no">151</span><span id="line-151">    *</span>
+<span class="source-line-no">152</span><span id="line-152">    * @return The annotation value.</span>
+<span class="source-line-no">153</span><span id="line-153">    */</span>
+<span class="source-line-no">154</span><span id="line-154">   DurationFormat durationFormat() default DurationFormat.NOT_SET;</span>
+<span class="source-line-no">155</span><span id="line-155"></span>
+<span class="source-line-no">156</span><span id="line-156">   /**</span>
+<span class="source-line-no">157</span><span id="line-157">    * Specifies a String format for converting the bean property value to a formatted string.</span>
+<span class="source-line-no">158</span><span id="line-158">    *</span>
+<span class="source-line-no">159</span><span id="line-159">    * &lt;p&gt;</span>
+<span class="source-line-no">160</span><span id="line-160">    * Note that this is usually a one-way conversion during serialization.</span>
+<span class="source-line-no">161</span><span id="line-161">    *</span>
+<span class="source-line-no">162</span><span id="line-162">    * &lt;p&gt;</span>
+<span class="source-line-no">163</span><span id="line-163">    * During parsing, we will attempt to convert the value to the original form by using the</span>
+<span class="source-line-no">164</span><span id="line-164">    * {@link MarshallingSession#convertToType(Object, Class)} but there is no guarantee that this will succeed.</span>
+<span class="source-line-no">165</span><span id="line-165">    *</span>
+<span class="source-line-no">166</span><span id="line-166">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">167</span><span id="line-167">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">168</span><span id="line-168">    *    &lt;ja&gt;@MarshalledProp&lt;/ja&gt;(format=&lt;js&gt;"$%.2f"&lt;/js&gt;)</span>
+<span class="source-line-no">169</span><span id="line-169">    *    &lt;jk&gt;public float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
+<span class="source-line-no">170</span><span id="line-170">    * &lt;/p&gt;</span>
+<span class="source-line-no">171</span><span id="line-171">    *</span>
+<span class="source-line-no">172</span><span id="line-172">    * &lt;p&gt;</span>
+<span class="source-line-no">173</span><span id="line-173">    * This annotation can also be used on private fields of a property like so:</span>
+<span class="source-line-no">174</span><span id="line-174">    *</span>
+<span class="source-line-no">175</span><span id="line-175">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">176</span><span id="line-176">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">177</span><span id="line-177">    *    &lt;jk&gt;public class&lt;/jk&gt; MyBean {</span>
+<span class="source-line-no">178</span><span id="line-178">    *</span>
+<span class="source-line-no">179</span><span id="line-179">    *       &lt;ja&gt;@MarshalledProp&lt;/ja&gt;(format=&lt;js&gt;"$%.2f"&lt;/js&gt;)</span>
+<span class="source-line-no">180</span><span id="line-180">    *       &lt;jk&gt;private float&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
+<span class="source-line-no">181</span><span id="line-181">    *</span>
+<span class="source-line-no">182</span><span id="line-182">    *       &lt;jk&gt;public float&lt;/jk&gt; getPrice() {</span>
+<span class="source-line-no">183</span><span id="line-183">    *          &lt;jk&gt;return&lt;/jk&gt; &lt;jf&gt;price&lt;/jf&gt;;</span>
+<span class="source-line-no">184</span><span id="line-184">    *       }</span>
+<span class="source-line-no">185</span><span id="line-185">    *    }</span>
+<span class="source-line-no">186</span><span id="line-186">    * &lt;/p&gt;</span>
+<span class="source-line-no">187</span><span id="line-187">    *</span>
+<span class="source-line-no">188</span><span id="line-188">    * @return The annotation value.</span>
+<span class="source-line-no">189</span><span id="line-189">    */</span>
+<span class="source-line-no">190</span><span id="line-190">   String format() default "";</span>
+<span class="source-line-no">191</span><span id="line-191"></span>
+<span class="source-line-no">192</span><span id="line-192">   /**</span>
+<span class="source-line-no">193</span><span id="line-193">    * Locale wire format override.</span>
+<span class="source-line-no">194</span><span id="line-194">    *</span>
+<span class="source-line-no">195</span><span id="line-195">    * @return The annotation value.</span>
+<span class="source-line-no">196</span><span id="line-196">    */</span>
+<span class="source-line-no">197</span><span id="line-197">   LocaleFormat localeFormat() default LocaleFormat.NOT_SET;</span>
+<span class="source-line-no">198</span><span id="line-198"></span>
+<span class="source-line-no">199</span><span id="line-199">   /**</span>
+<span class="source-line-no">200</span><span id="line-200">    * Period wire format override.</span>
+<span class="source-line-no">201</span><span id="line-201">    *</span>
+<span class="source-line-no">202</span><span id="line-202">    * @return The annotation value.</span>
+<span class="source-line-no">203</span><span id="line-203">    */</span>
+<span class="source-line-no">204</span><span id="line-204">   PeriodFormat periodFormat() default PeriodFormat.NOT_SET;</span>
+<span class="source-line-no">205</span><span id="line-205"></span>
+<span class="source-line-no">206</span><span id="line-206">   /**</span>
+<span class="source-line-no">207</span><span id="line-207">    * Temporal wire format override.</span>
+<span class="source-line-no">208</span><span id="line-208">    *</span>
+<span class="source-line-no">209</span><span id="line-209">    * @return The annotation value.</span>
+<span class="source-line-no">210</span><span id="line-210">    */</span>
+<span class="source-line-no">211</span><span id="line-211">   TemporalFormat temporalFormat() default TemporalFormat.NOT_SET;</span>
+<span class="source-line-no">212</span><span id="line-212"></span>
+<span class="source-line-no">213</span><span id="line-213">   /**</span>
+<span class="source-line-no">214</span><span id="line-214">    * Time-zone wire format override.</span>
+<span class="source-line-no">215</span><span id="line-215">    *</span>
+<span class="source-line-no">216</span><span id="line-216">    * @return The annotation value.</span>
+<span class="source-line-no">217</span><span id="line-217">    */</span>
+<span class="source-line-no">218</span><span id="line-218">   TimeZoneFormat timeZoneFormat() default TimeZoneFormat.NOT_SET;</span>
+<span class="source-line-no">219</span><span id="line-219"></span>
+<span class="source-line-no">220</span><span id="line-220">   /**</span>
+<span class="source-line-no">221</span><span id="line-221">    * Binary wire format override for &lt;code&gt;&lt;jk&gt;byte&lt;/jk&gt;[]&lt;/code&gt; property values.</span>
+<span class="source-line-no">222</span><span id="line-222">    *</span>
+<span class="source-line-no">223</span><span id="line-223">    * @return The annotation value.</span>
+<span class="source-line-no">224</span><span id="line-224">    */</span>
+<span class="source-line-no">225</span><span id="line-225">   BinaryFormat binaryFormat() default BinaryFormat.NOT_SET;</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">   /**</span>
+<span class="source-line-no">228</span><span id="line-228">    * Enum wire format override for {@link Enum} property values.</span>
+<span class="source-line-no">229</span><span id="line-229">    *</span>
+<span class="source-line-no">230</span><span id="line-230">    * @return The annotation value.</span>
+<span class="source-line-no">231</span><span id="line-231">    */</span>
+<span class="source-line-no">232</span><span id="line-232">   EnumFormat enumFormat() default EnumFormat.NOT_SET;</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">   /**</span>
+<span class="source-line-no">235</span><span id="line-235">    * UUID wire format override for {@link UUID} property values.</span>
+<span class="source-line-no">236</span><span id="line-236">    *</span>
+<span class="source-line-no">237</span><span id="line-237">    * @return The annotation value.</span>
+<span class="source-line-no">238</span><span id="line-238">    */</span>
+<span class="source-line-no">239</span><span id="line-239">   UuidFormat uuidFormat() default UuidFormat.NOT_SET;</span>
+<span class="source-line-no">240</span><span id="line-240"></span>
+<span class="source-line-no">241</span><span id="line-241">   /**</span>
+<span class="source-line-no">242</span><span id="line-242">    * BitSet wire format override for {@link BitSet} property values.</span>
+<span class="source-line-no">243</span><span id="line-243">    *</span>
+<span class="source-line-no">244</span><span id="line-244">    * @return The annotation value.</span>
+<span class="source-line-no">245</span><span id="line-245">    */</span>
+<span class="source-line-no">246</span><span id="line-246">   BitSetFormat bitSetFormat() default BitSetFormat.NOT_SET;</span>
+<span class="source-line-no">247</span><span id="line-247"></span>
+<span class="source-line-no">248</span><span id="line-248">   /**</span>
+<span class="source-line-no">249</span><span id="line-249">    * Big-number wire format override for {@link BigInteger} / {@link BigDecimal} property values.</span>
+<span class="source-line-no">250</span><span id="line-250">    *</span>
+<span class="source-line-no">251</span><span id="line-251">    * @return The annotation value.</span>
+<span class="source-line-no">252</span><span id="line-252">    */</span>
+<span class="source-line-no">253</span><span id="line-253">   BigNumberFormat bigNumberFormat() default BigNumberFormat.NOT_SET;</span>
+<span class="source-line-no">254</span><span id="line-254"></span>
+<span class="source-line-no">255</span><span id="line-255">   /**</span>
+<span class="source-line-no">256</span><span id="line-256">    * Boolean wire format override for {@link Boolean} / &lt;code&gt;&lt;jk&gt;boolean&lt;/jk&gt;&lt;/code&gt; property values.</span>
+<span class="source-line-no">257</span><span id="line-257">    *</span>
+<span class="source-line-no">258</span><span id="line-258">    * @return The annotation value.</span>
+<span class="source-line-no">259</span><span id="line-259">    */</span>
+<span class="source-line-no">260</span><span id="line-260">   BooleanFormat booleanFormat() default BooleanFormat.NOT_SET;</span>
+<span class="source-line-no">261</span><span id="line-261"></span>
+<span class="source-line-no">262</span><span id="line-262">   /**</span>
+<span class="source-line-no">263</span><span id="line-263">    * Float / Double non-finite wire format override for {@link Float} / {@link Double} property values.</span>
+<span class="source-line-no">264</span><span id="line-264">    *</span>
+<span class="source-line-no">265</span><span id="line-265">    * @return The annotation value.</span>
+<span class="source-line-no">266</span><span id="line-266">    */</span>
+<span class="source-line-no">267</span><span id="line-267">   FloatFormat floatFormat() default FloatFormat.NOT_SET;</span>
+<span class="source-line-no">268</span><span id="line-268"></span>
+<span class="source-line-no">269</span><span id="line-269">   /**</span>
+<span class="source-line-no">270</span><span id="line-270">    * Currency wire format override for {@link Currency} property values.</span>
+<span class="source-line-no">271</span><span id="line-271">    *</span>
+<span class="source-line-no">272</span><span id="line-272">    * @return The annotation value.</span>
+<span class="source-line-no">273</span><span id="line-273">    */</span>
+<span class="source-line-no">274</span><span id="line-274">   CurrencyFormat currencyFormat() default CurrencyFormat.NOT_SET;</span>
+<span class="source-line-no">275</span><span id="line-275"></span>
+<span class="source-line-no">276</span><span id="line-276">   /**</span>
+<span class="source-line-no">277</span><span id="line-277">    * Class wire format override for {@link Class} property values.</span>
+<span class="source-line-no">278</span><span id="line-278">    *</span>
+<span class="source-line-no">279</span><span id="line-279">    * @return The annotation value.</span>
+<span class="source-line-no">280</span><span id="line-280">    */</span>
+<span class="source-line-no">281</span><span id="line-281">   ClassFormat classFormat() default ClassFormat.NOT_SET;</span>
+<span class="source-line-no">282</span><span id="line-282"></span>
+<span class="source-line-no">283</span><span id="line-283">   /**</span>
+<span class="source-line-no">284</span><span id="line-284">    * Per-property null-coercion policy applied when a {@code null} JSON-equivalent value reaches this property during</span>
+<span class="source-line-no">285</span><span id="line-285">    * parsing.</span>
+<span class="source-line-no">286</span><span id="line-286">    *</span>
+<span class="source-line-no">287</span><span id="line-287">    * &lt;p&gt;</span>
+<span class="source-line-no">288</span><span id="line-288">    * Juneau's analog of Jackson's {@code @JsonSetter(nulls=…)}.  When the parser encounters an explicit {@code null}</span>
+<span class="source-line-no">289</span><span id="line-289">    * (or an absent {@link Optional}) for this property, the configured policy decides whether to:</span>
+<span class="source-line-no">290</span><span id="line-290">    * &lt;ul&gt;</span>
+<span class="source-line-no">291</span><span id="line-291">    *    &lt;li&gt;{@link Nulls#LEAVE LEAVE} (default) — set the property to {@code null} (or, for an {@link Optional}-typed</span>
+<span class="source-line-no">292</span><span id="line-292">    *       property, to {@link Optional#empty()}).</span>
+<span class="source-line-no">293</span><span id="line-293">    *    &lt;li&gt;{@link Nulls#EMPTY EMPTY} — substitute the type's "empty" value (empty {@link String}/{@link Collection}/</span>
+<span class="source-line-no">294</span><span id="line-294">    *       {@link Map}, primitive default for primitives, {@code Optional.empty()} for {@link Optional}).</span>
+<span class="source-line-no">295</span><span id="line-295">    *    &lt;li&gt;{@link Nulls#DEFAULT DEFAULT} — substitute the bean-constructed default for the property (i.e. the value the</span>
+<span class="source-line-no">296</span><span id="line-296">    *       property holds on a fresh no-arg-constructed instance of the bean).  When no reference instance can be built,</span>
+<span class="source-line-no">297</span><span id="line-297">    *       falls back to {@link Nulls#LEAVE LEAVE}.</span>
+<span class="source-line-no">298</span><span id="line-298">    *    &lt;li&gt;{@link Nulls#SKIP SKIP} — do not call the setter at all, leaving any pre-existing value in place.</span>
+<span class="source-line-no">299</span><span id="line-299">    * &lt;/ul&gt;</span>
+<span class="source-line-no">300</span><span id="line-300">    *</span>
+<span class="source-line-no">301</span><span id="line-301">    * &lt;p&gt;</span>
+<span class="source-line-no">302</span><span id="line-302">    * For an {@link Optional}-typed property, {@code EMPTY}/{@code DEFAULT} resolve to {@link Optional#empty()} —</span>
+<span class="source-line-no">303</span><span id="line-303">    * never a bare {@code null} inside an {@link Optional}.  The same contract applies to {@link OptionalInt},</span>
+<span class="source-line-no">304</span><span id="line-304">    * {@link OptionalLong}, and {@link OptionalDouble}.</span>
+<span class="source-line-no">305</span><span id="line-305">    *</span>
+<span class="source-line-no">306</span><span id="line-306">    * &lt;p&gt;</span>
+<span class="source-line-no">307</span><span id="line-307">    * When this member is {@link Nulls#NOT_SET NOT_SET} (the default), the context-level default configured on</span>
+<span class="source-line-no">308</span><span id="line-308">    * {@link org.apache.juneau.marshall.parser.Parser.Builder#nulls(Nulls)} applies.</span>
+<span class="source-line-no">309</span><span id="line-309">    *</span>
+<span class="source-line-no">310</span><span id="line-310">    * @return The annotation value.</span>
+<span class="source-line-no">311</span><span id="line-311">    */</span>
+<span class="source-line-no">312</span><span id="line-312">   Nulls nulls() default Nulls.NOT_SET;</span>
+<span class="source-line-no">313</span><span id="line-313">}</span>
 
 
 

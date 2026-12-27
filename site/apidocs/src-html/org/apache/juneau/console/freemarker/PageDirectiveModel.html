@@ -47,96 +47,94 @@
 <span class="source-line-no">034</span><span id="line-34"> * &lt;p&gt;</span>
 <span class="source-line-no">035</span><span id="line-35"> * {@code &lt;@page&gt;} is the outermost console directive; it must not be nested or repeated. The chrome template it</span>
 <span class="source-line-no">036</span><span id="line-36"> * includes is expected to render exactly one {@code &lt;@console&gt;}, which in turn renders the page contract.</span>
-<span class="source-line-no">037</span><span id="line-37"> *</span>
-<span class="source-line-no">038</span><span id="line-38"> * @since 10.0.0</span>
-<span class="source-line-no">039</span><span id="line-39"> */</span>
-<span class="source-line-no">040</span><span id="line-40">public final class PageDirectiveModel implements TemplateDirectiveModel {</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   /** The shared-variable name this directive registers under. */</span>
-<span class="source-line-no">043</span><span id="line-43">   public static final String NAME = "page";</span>
+<span class="source-line-no">037</span><span id="line-37"> */</span>
+<span class="source-line-no">038</span><span id="line-38">public final class PageDirectiveModel implements TemplateDirectiveModel {</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">   /** The shared-variable name this directive registers under. */</span>
+<span class="source-line-no">041</span><span id="line-41">   public static final String NAME = "page";</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">   static final Set&lt;String&gt; ATTRS = Set.of("tab", "init", "css", "toolkit");</span>
 <span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   static final Set&lt;String&gt; ATTRS = Set.of("tab", "init", "css", "toolkit");</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   private final String chromeTemplate;</span>
-<span class="source-line-no">048</span><span id="line-48">   private final ToolkitPackRegistry packs;</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   PageDirectiveModel(String chromeTemplate, ToolkitPackRegistry packs) {</span>
-<span class="source-line-no">051</span><span id="line-51">      this.chromeTemplate = chromeTemplate;</span>
-<span class="source-line-no">052</span><span id="line-52">      this.packs = packs;</span>
-<span class="source-line-no">053</span><span id="line-53">   }</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">   @Override</span>
-<span class="source-line-no">056</span><span id="line-56">   @SuppressWarnings({</span>
-<span class="source-line-no">057</span><span id="line-57">      "unchecked" // FreeMarker passes the directive params as a raw Map; it is assigned to Map&lt;String,TemplateModel&gt;, the type FreeMarker documents for them</span>
-<span class="source-line-no">058</span><span id="line-58">   })</span>
-<span class="source-line-no">059</span><span id="line-59">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
-<span class="source-line-no">060</span><span id="line-60">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
-<span class="source-line-no">061</span><span id="line-61">      Map&lt;String, TemplateModel&gt; p = params;</span>
-<span class="source-line-no">062</span><span id="line-62">      if (p.containsKey("format"))</span>
-<span class="source-line-no">063</span><span id="line-63">         throw FtlAttrLists.reject("&lt;@page&gt; has no format= attribute.");</span>
-<span class="source-line-no">064</span><span id="line-64">      FtlAttrLists.rejectUnknown(p, NAME, ATTRS);</span>
-<span class="source-line-no">065</span><span id="line-65">      if (n(body))</span>
-<span class="source-line-no">066</span><span id="line-66">         throw FtlAttrLists.reject("&lt;@page&gt; requires a nested body.");</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">      var cap = PageCapture.of(env);</span>
-<span class="source-line-no">069</span><span id="line-69">      if (cap.pageOpen || cap.consoleOpen || cap.consoleDone)</span>
-<span class="source-line-no">070</span><span id="line-70">         throw FtlAttrLists.reject("&lt;@page&gt; must be the outermost console directive; it cannot be nested or repeated.");</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">      var toolkit = FtlAttrLists.list(p, NAME, "toolkit");</span>
-<span class="source-line-no">073</span><span id="line-73">      try {</span>
-<span class="source-line-no">074</span><span id="line-74">         packs.requireKnown(toolkit, "&lt;@page toolkit=&gt;");  // Fail fast on an unknown pack, before the body renders.</span>
-<span class="source-line-no">075</span><span id="line-75">      } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">076</span><span id="line-76">         throw FtlAttrLists.reject(e.getMessage());</span>
-<span class="source-line-no">077</span><span id="line-77">      }</span>
-<span class="source-line-no">078</span><span id="line-78">      cap.mergeTab(FtlAttrLists.scalar(p, "tab"));</span>
-<span class="source-line-no">079</span><span id="line-79">      cap.mergeToolkit(toolkit);</span>
-<span class="source-line-no">080</span><span id="line-80">      var css = FtlAttrLists.list(p, NAME, "css");</span>
-<span class="source-line-no">081</span><span id="line-81">      var init = FtlAttrLists.list(p, NAME, "init");</span>
-<span class="source-line-no">082</span><span id="line-82">      FtlAttrLists.requireAbsoluteAssets(NAME, "css", css);</span>
-<span class="source-line-no">083</span><span id="line-83">      FtlAttrLists.requireAbsoluteAssets(NAME, "init", init);</span>
-<span class="source-line-no">084</span><span id="line-84">      cap.mergeCss(css);</span>
-<span class="source-line-no">085</span><span id="line-85">      cap.mergeInit(init);</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">      cap.pageOpen = true;</span>
-<span class="source-line-no">088</span><span id="line-88">      try {</span>
-<span class="source-line-no">089</span><span id="line-89">         body.render(cap.pageBuffer());</span>
-<span class="source-line-no">090</span><span id="line-90">      } finally {</span>
-<span class="source-line-no">091</span><span id="line-91">         cap.pageOpen = false;</span>
-<span class="source-line-no">092</span><span id="line-92">      }</span>
-<span class="source-line-no">093</span><span id="line-93">      cap.flushSegment();</span>
+<span class="source-line-no">045</span><span id="line-45">   private final String chromeTemplate;</span>
+<span class="source-line-no">046</span><span id="line-46">   private final ToolkitPackRegistry packs;</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   PageDirectiveModel(String chromeTemplate, ToolkitPackRegistry packs) {</span>
+<span class="source-line-no">049</span><span id="line-49">      this.chromeTemplate = chromeTemplate;</span>
+<span class="source-line-no">050</span><span id="line-50">      this.packs = packs;</span>
+<span class="source-line-no">051</span><span id="line-51">   }</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   @Override</span>
+<span class="source-line-no">054</span><span id="line-54">   @SuppressWarnings({</span>
+<span class="source-line-no">055</span><span id="line-55">      "unchecked" // FreeMarker passes the directive params as a raw Map; it is assigned to Map&lt;String,TemplateModel&gt;, the type FreeMarker documents for them</span>
+<span class="source-line-no">056</span><span id="line-56">   })</span>
+<span class="source-line-no">057</span><span id="line-57">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
+<span class="source-line-no">058</span><span id="line-58">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
+<span class="source-line-no">059</span><span id="line-59">      Map&lt;String, TemplateModel&gt; p = params;</span>
+<span class="source-line-no">060</span><span id="line-60">      if (p.containsKey("format"))</span>
+<span class="source-line-no">061</span><span id="line-61">         throw FtlAttrLists.reject("&lt;@page&gt; has no format= attribute.");</span>
+<span class="source-line-no">062</span><span id="line-62">      FtlAttrLists.rejectUnknown(p, NAME, ATTRS);</span>
+<span class="source-line-no">063</span><span id="line-63">      if (n(body))</span>
+<span class="source-line-no">064</span><span id="line-64">         throw FtlAttrLists.reject("&lt;@page&gt; requires a nested body.");</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">      var cap = PageCapture.of(env);</span>
+<span class="source-line-no">067</span><span id="line-67">      if (cap.pageOpen || cap.consoleOpen || cap.consoleDone)</span>
+<span class="source-line-no">068</span><span id="line-68">         throw FtlAttrLists.reject("&lt;@page&gt; must be the outermost console directive; it cannot be nested or repeated.");</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">      var toolkit = FtlAttrLists.list(p, NAME, "toolkit");</span>
+<span class="source-line-no">071</span><span id="line-71">      try {</span>
+<span class="source-line-no">072</span><span id="line-72">         packs.requireKnown(toolkit, "&lt;@page toolkit=&gt;");  // Fail fast on an unknown pack, before the body renders.</span>
+<span class="source-line-no">073</span><span id="line-73">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">074</span><span id="line-74">         throw FtlAttrLists.reject(e.getMessage());</span>
+<span class="source-line-no">075</span><span id="line-75">      }</span>
+<span class="source-line-no">076</span><span id="line-76">      cap.mergeTab(FtlAttrLists.scalar(p, "tab"));</span>
+<span class="source-line-no">077</span><span id="line-77">      cap.mergeToolkit(toolkit);</span>
+<span class="source-line-no">078</span><span id="line-78">      var css = FtlAttrLists.list(p, NAME, "css");</span>
+<span class="source-line-no">079</span><span id="line-79">      var init = FtlAttrLists.list(p, NAME, "init");</span>
+<span class="source-line-no">080</span><span id="line-80">      FtlAttrLists.requireAbsoluteAssets(NAME, "css", css);</span>
+<span class="source-line-no">081</span><span id="line-81">      FtlAttrLists.requireAbsoluteAssets(NAME, "init", init);</span>
+<span class="source-line-no">082</span><span id="line-82">      cap.mergeCss(css);</span>
+<span class="source-line-no">083</span><span id="line-83">      cap.mergeInit(init);</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">      cap.pageOpen = true;</span>
+<span class="source-line-no">086</span><span id="line-86">      try {</span>
+<span class="source-line-no">087</span><span id="line-87">         body.render(cap.pageBuffer());</span>
+<span class="source-line-no">088</span><span id="line-88">      } finally {</span>
+<span class="source-line-no">089</span><span id="line-89">         cap.pageOpen = false;</span>
+<span class="source-line-no">090</span><span id="line-90">      }</span>
+<span class="source-line-no">091</span><span id="line-91">      cap.flushSegment();</span>
+<span class="source-line-no">092</span><span id="line-92"></span>
+<span class="source-line-no">093</span><span id="line-93">      resolveAssets(env, cap, packs);</span>
 <span class="source-line-no">094</span><span id="line-94"></span>
-<span class="source-line-no">095</span><span id="line-95">      resolveAssets(env, cap, packs);</span>
+<span class="source-line-no">095</span><span id="line-95">      env.include(env.getConfiguration().getTemplate(chromeTemplate));</span>
 <span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">      env.include(env.getConfiguration().getTemplate(chromeTemplate));</span>
-<span class="source-line-no">098</span><span id="line-98"></span>
-<span class="source-line-no">099</span><span id="line-99">      if (! cap.consoleDone)</span>
-<span class="source-line-no">100</span><span id="line-100">         throw FtlAttrLists.reject(f(</span>
-<span class="source-line-no">101</span><span id="line-101">            "&lt;@page&gt; chrome template '%s' rendered no &lt;@console&gt;; the legacy chrome was removed in 10.0.0.", chromeTemplate));</span>
-<span class="source-line-no">102</span><span id="line-102">   }</span>
-<span class="source-line-no">103</span><span id="line-103"></span>
-<span class="source-line-no">104</span><span id="line-104">   /**</span>
-<span class="source-line-no">105</span><span id="line-105">    * Resolves the page's toolkit and card-required packs into the capture's script and link tags.</span>
-<span class="source-line-no">106</span><span id="line-106">    *</span>
-<span class="source-line-no">107</span><span id="line-107">    * &lt;p&gt;</span>
-<span class="source-line-no">108</span><span id="line-108">    * Called after the page body (so the card requirements are known) against the merged toolkit list, so a pack named</span>
-<span class="source-line-no">109</span><span id="line-109">    * only by a {@link PageSpec} still has its assets emitted.  Shared with {@code &lt;@console&gt;}, which runs it for a</span>
-<span class="source-line-no">110</span><span id="line-110">    * page that never reached {@code &lt;@page&gt;} (a built page rendered straight through the chrome).</span>
-<span class="source-line-no">111</span><span id="line-111">    *</span>
-<span class="source-line-no">112</span><span id="line-112">    * &lt;p&gt;</span>
-<span class="source-line-no">113</span><span id="line-113">    * On the built-page path the template name used in diagnostics is the chrome template, not the page template.</span>
-<span class="source-line-no">114</span><span id="line-114">    */</span>
-<span class="source-line-no">115</span><span id="line-115">   static void resolveAssets(Environment env, PageCapture cap, ToolkitPackRegistry packs) throws TemplateException {</span>
-<span class="source-line-no">116</span><span id="line-116">      var roots = new java.util.ArrayList&lt;&gt;(cap.toolkits());</span>
-<span class="source-line-no">117</span><span id="line-117">      roots.addAll(cap.requiredPacks());</span>
-<span class="source-line-no">118</span><span id="line-118">      try {</span>
-<span class="source-line-no">119</span><span id="line-119">         var pageUrls = new java.util.ArrayList&lt;String&gt;(cap.initScripts());</span>
-<span class="source-line-no">120</span><span id="line-120">         pageUrls.addAll(cap.cssHrefs());</span>
-<span class="source-line-no">121</span><span id="line-121">         cap.toolkitAssets(packs.resolve(roots, FreemarkerRenderScope.request(), pageUrls, env.getMainTemplate().getName()));</span>
-<span class="source-line-no">122</span><span id="line-122">      } catch (IllegalArgumentException | IllegalStateException e) {</span>
-<span class="source-line-no">123</span><span id="line-123">         throw FtlAttrLists.reject(e.getMessage());</span>
-<span class="source-line-no">124</span><span id="line-124">      }</span>
-<span class="source-line-no">125</span><span id="line-125">   }</span>
-<span class="source-line-no">126</span><span id="line-126">}</span>
+<span class="source-line-no">097</span><span id="line-97">      if (! cap.consoleDone)</span>
+<span class="source-line-no">098</span><span id="line-98">         throw FtlAttrLists.reject(f(</span>
+<span class="source-line-no">099</span><span id="line-99">            "&lt;@page&gt; chrome template '%s' rendered no &lt;@console&gt;; the legacy chrome was removed in 10.0.0.", chromeTemplate));</span>
+<span class="source-line-no">100</span><span id="line-100">   }</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">   /**</span>
+<span class="source-line-no">103</span><span id="line-103">    * Resolves the page's toolkit and card-required packs into the capture's script and link tags.</span>
+<span class="source-line-no">104</span><span id="line-104">    *</span>
+<span class="source-line-no">105</span><span id="line-105">    * &lt;p&gt;</span>
+<span class="source-line-no">106</span><span id="line-106">    * Called after the page body (so the card requirements are known) against the merged toolkit list, so a pack named</span>
+<span class="source-line-no">107</span><span id="line-107">    * only by a {@link PageSpec} still has its assets emitted.  Shared with {@code &lt;@console&gt;}, which runs it for a</span>
+<span class="source-line-no">108</span><span id="line-108">    * page that never reached {@code &lt;@page&gt;} (a built page rendered straight through the chrome).</span>
+<span class="source-line-no">109</span><span id="line-109">    *</span>
+<span class="source-line-no">110</span><span id="line-110">    * &lt;p&gt;</span>
+<span class="source-line-no">111</span><span id="line-111">    * On the built-page path the template name used in diagnostics is the chrome template, not the page template.</span>
+<span class="source-line-no">112</span><span id="line-112">    */</span>
+<span class="source-line-no">113</span><span id="line-113">   static void resolveAssets(Environment env, PageCapture cap, ToolkitPackRegistry packs) throws TemplateException {</span>
+<span class="source-line-no">114</span><span id="line-114">      var roots = new java.util.ArrayList&lt;&gt;(cap.toolkits());</span>
+<span class="source-line-no">115</span><span id="line-115">      roots.addAll(cap.requiredPacks());</span>
+<span class="source-line-no">116</span><span id="line-116">      try {</span>
+<span class="source-line-no">117</span><span id="line-117">         var pageUrls = new java.util.ArrayList&lt;String&gt;(cap.initScripts());</span>
+<span class="source-line-no">118</span><span id="line-118">         pageUrls.addAll(cap.cssHrefs());</span>
+<span class="source-line-no">119</span><span id="line-119">         cap.toolkitAssets(packs.resolve(roots, FreemarkerRenderScope.request(), pageUrls, env.getMainTemplate().getName()));</span>
+<span class="source-line-no">120</span><span id="line-120">      } catch (IllegalArgumentException | IllegalStateException e) {</span>
+<span class="source-line-no">121</span><span id="line-121">         throw FtlAttrLists.reject(e.getMessage());</span>
+<span class="source-line-no">122</span><span id="line-122">      }</span>
+<span class="source-line-no">123</span><span id="line-123">   }</span>
+<span class="source-line-no">124</span><span id="line-124">}</span>
 
 
 

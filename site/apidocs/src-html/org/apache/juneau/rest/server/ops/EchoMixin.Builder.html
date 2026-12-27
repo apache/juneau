@@ -189,293 +189,291 @@
 <span class="source-line-no">176</span><span id="line-176"> *    &lt;li class='jc'&gt;{@link RouteIndexMixin}</span>
 <span class="source-line-no">177</span><span id="line-177"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition"&gt;REST Server — Mixins and Multi-Mount Paths&lt;/a&gt;</span>
 <span class="source-line-no">178</span><span id="line-178"> * &lt;/ul&gt;</span>
-<span class="source-line-no">179</span><span id="line-179"> *</span>
-<span class="source-line-no">180</span><span id="line-180"> * @since 10.0.0</span>
-<span class="source-line-no">181</span><span id="line-181"> */</span>
-<span class="source-line-no">182</span><span id="line-182">// @formatter:off</span>
-<span class="source-line-no">183</span><span id="line-183">@Rest</span>
-<span class="source-line-no">184</span><span id="line-184">public class EchoMixin {</span>
-<span class="source-line-no">185</span><span id="line-185"></span>
-<span class="source-line-no">186</span><span id="line-186">   /** Sentinel value emitted in place of redacted header values. Re-exports {@link RedactedHeaders#REDACTED}. */</span>
-<span class="source-line-no">187</span><span id="line-187">   public static final String REDACTED = RedactedHeaders.REDACTED;</span>
-<span class="source-line-no">188</span><span id="line-188"></span>
-<span class="source-line-no">189</span><span id="line-189">   /** Default body capture cap, in bytes (1&amp;nbsp;MB). */</span>
-<span class="source-line-no">190</span><span id="line-190">   public static final long DEFAULT_BODY_LIMIT = 1_048_576L;</span>
-<span class="source-line-no">191</span><span id="line-191"></span>
-<span class="source-line-no">192</span><span id="line-192">   /** Default body capture cap rendered for the class-level javadoc &amp;mdash; do not use programmatically. */</span>
-<span class="source-line-no">193</span><span id="line-193">   static final String DEFAULT_BODY_LIMIT_DOC = "1048576";</span>
-<span class="source-line-no">194</span><span id="line-194"></span>
-<span class="source-line-no">195</span><span id="line-195">   /** Default redacted-header set (case-insensitive lookup). Re-exports {@link RedactedHeaders#DEFAULT}. */</span>
-<span class="source-line-no">196</span><span id="line-196">   protected static final Set&lt;String&gt; DEFAULT_REDACTED_HEADERS = RedactedHeaders.DEFAULT;</span>
-<span class="source-line-no">197</span><span id="line-197"></span>
-<span class="source-line-no">198</span><span id="line-198">   /**</span>
-<span class="source-line-no">199</span><span id="line-199">    * Creates a new builder.</span>
-<span class="source-line-no">200</span><span id="line-200">    *</span>
-<span class="source-line-no">201</span><span id="line-201">    * @return A new builder.</span>
-<span class="source-line-no">202</span><span id="line-202">    */</span>
-<span class="source-line-no">203</span><span id="line-203">   public static Builder create() {</span>
-<span class="source-line-no">204</span><span id="line-204">      return new Builder();</span>
-<span class="source-line-no">205</span><span id="line-205">   }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">   private final long bodyLimit;</span>
-<span class="source-line-no">208</span><span id="line-208">   private final Set&lt;String&gt; redactedHeaders;</span>
-<span class="source-line-no">209</span><span id="line-209">   private final Set&lt;String&gt; redactedHeadersLower;</span>
-<span class="source-line-no">210</span><span id="line-210">   private final Boolean enabled;</span>
-<span class="source-line-no">211</span><span id="line-211"></span>
-<span class="source-line-no">212</span><span id="line-212">   /** No-arg constructor &amp;mdash; uses {@link #DEFAULT_BODY_LIMIT} and {@link #DEFAULT_REDACTED_HEADERS}. */</span>
-<span class="source-line-no">213</span><span id="line-213">   public EchoMixin() {</span>
-<span class="source-line-no">214</span><span id="line-214">      this(create());</span>
-<span class="source-line-no">215</span><span id="line-215">   }</span>
-<span class="source-line-no">216</span><span id="line-216"></span>
-<span class="source-line-no">217</span><span id="line-217">   /**</span>
-<span class="source-line-no">218</span><span id="line-218">    * Builder constructor.</span>
-<span class="source-line-no">219</span><span id="line-219">    *</span>
-<span class="source-line-no">220</span><span id="line-220">    * @param builder The builder. Must not be {@code null}.</span>
-<span class="source-line-no">221</span><span id="line-221">    */</span>
-<span class="source-line-no">222</span><span id="line-222">   protected EchoMixin(Builder builder) {</span>
-<span class="source-line-no">223</span><span id="line-223">      bodyLimit = builder.bodyLimit;</span>
-<span class="source-line-no">224</span><span id="line-224">      redactedHeaders = u(new LinkedHashSet&lt;&gt;(builder.redactedHeaders));</span>
-<span class="source-line-no">225</span><span id="line-225">      var s = builder.redactedHeaders.stream().map(h -&gt; h.toLowerCase(Locale.ROOT)).collect(Collectors.toCollection(LinkedHashSet::new));</span>
-<span class="source-line-no">226</span><span id="line-226">      redactedHeadersLower = u(s);</span>
-<span class="source-line-no">227</span><span id="line-227">      enabled = builder.enabled;</span>
-<span class="source-line-no">228</span><span id="line-228">   }</span>
-<span class="source-line-no">229</span><span id="line-229"></span>
-<span class="source-line-no">230</span><span id="line-230">   /**</span>
-<span class="source-line-no">231</span><span id="line-231">    * [* /echo/*] &amp;mdash; emit an introspection echo of the inbound request.</span>
-<span class="source-line-no">232</span><span id="line-232">    *</span>
-<span class="source-line-no">233</span><span id="line-233">    * &lt;p&gt;</span>
-<span class="source-line-no">234</span><span id="line-234">    * Returns {@code 404 Not Found} when the endpoint is not {@link Builder#enabled(Boolean) enabled} for the current</span>
-<span class="source-line-no">235</span><span id="line-235">    * request. Reachability is independent of the JUL logger level (see the class-level Javadoc for the enablement</span>
-<span class="source-line-no">236</span><span id="line-236">    * rules and the global-fallback blast-radius warning).</span>
-<span class="source-line-no">237</span><span id="line-237">    *</span>
-<span class="source-line-no">238</span><span id="line-238">    * @param req The current REST request.</span>
-<span class="source-line-no">239</span><span id="line-239">    * @param res The current REST response.</span>
-<span class="source-line-no">240</span><span id="line-240">    * @param remainder The path remainder after the mount prefix (multi-segment, may be empty).</span>
-<span class="source-line-no">241</span><span id="line-241">    * @throws IOException If an I/O error occurs while reading the request or writing the response.</span>
-<span class="source-line-no">242</span><span id="line-242">    * @throws NotFound When the endpoint resolves to disabled for the current request.</span>
-<span class="source-line-no">243</span><span id="line-243">    */</span>
-<span class="source-line-no">244</span><span id="line-244">   @RestOp(</span>
-<span class="source-line-no">245</span><span id="line-245">      method="*",</span>
-<span class="source-line-no">246</span><span id="line-246">      path="/#{pathToken(${juneau.echo.path:echo})}/*",</span>
-<span class="source-line-no">247</span><span id="line-247">      summary="Request echo",</span>
-<span class="source-line-no">248</span><span id="line-248">      description="Round-trip introspection of the inbound request. Disabled by default; enable via EchoMixin enablement.",</span>
-<span class="source-line-no">249</span><span id="line-249">      swagger=@OpSwagger(ignore=true)</span>
-<span class="source-line-no">250</span><span id="line-250">   )</span>
-<span class="source-line-no">251</span><span id="line-251">   @SuppressWarnings({</span>
-<span class="source-line-no">252</span><span id="line-252">      "resource" // sreq.getInputStream() is the servlet container's request body stream; it must not be closed by application code (lifecycle is tied to the request, not this handler).</span>
-<span class="source-line-no">253</span><span id="line-253">   })</span>
-<span class="source-line-no">254</span><span id="line-254">   public void echo(RestRequest req, RestResponse res, @Path("/*") String remainder) throws IOException {</span>
-<span class="source-line-no">255</span><span id="line-255">      var sreq = req.getHttpServletRequest();</span>
-<span class="source-line-no">256</span><span id="line-256">      var on = enabled != null ? enabled.booleanValue() : Boolean.parseBoolean(req.getVarResolverSession().resolve("${juneau.echo.enabled:false}"));</span>
-<span class="source-line-no">257</span><span id="line-257">      if (! on)</span>
-<span class="source-line-no">258</span><span id="line-258">         throw new NotFound("Echo endpoint disabled.");</span>
-<span class="source-line-no">259</span><span id="line-259"></span>
-<span class="source-line-no">260</span><span id="line-260">      var headers = new LinkedHashMap&lt;String,String&gt;();</span>
-<span class="source-line-no">261</span><span id="line-261">      var names = sreq.getHeaderNames();</span>
-<span class="source-line-no">262</span><span id="line-262">      while (names != null &amp;&amp; names.hasMoreElements()) {</span>
-<span class="source-line-no">263</span><span id="line-263">         var name = names.nextElement();</span>
-<span class="source-line-no">264</span><span id="line-264">         headers.put(name, RedactedHeaders.redact(name, sreq.getHeader(name), redactedHeaders));</span>
-<span class="source-line-no">265</span><span id="line-265">      }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">      var queryParams = new LinkedHashMap&lt;String,String&gt;();</span>
-<span class="source-line-no">268</span><span id="line-268">      for (var p : req.getQueryParams())</span>
-<span class="source-line-no">269</span><span id="line-269">         queryParams.put(p.getName(), RedactedQueryParams.isSensitive(p.getName()) ? RedactedHeaders.REDACTED : p.asString().orElse(null));</span>
-<span class="source-line-no">270</span><span id="line-270"></span>
-<span class="source-line-no">271</span><span id="line-271">      var attributes = new LinkedHashMap&lt;String,String&gt;();</span>
-<span class="source-line-no">272</span><span id="line-272">      req.getAttributes().asMap().forEach((k, v) -&gt; attributes.put(k, String.valueOf(v)));</span>
+<span class="source-line-no">179</span><span id="line-179"> */</span>
+<span class="source-line-no">180</span><span id="line-180">// @formatter:off</span>
+<span class="source-line-no">181</span><span id="line-181">@Rest</span>
+<span class="source-line-no">182</span><span id="line-182">public class EchoMixin {</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">   /** Sentinel value emitted in place of redacted header values. Re-exports {@link RedactedHeaders#REDACTED}. */</span>
+<span class="source-line-no">185</span><span id="line-185">   public static final String REDACTED = RedactedHeaders.REDACTED;</span>
+<span class="source-line-no">186</span><span id="line-186"></span>
+<span class="source-line-no">187</span><span id="line-187">   /** Default body capture cap, in bytes (1&amp;nbsp;MB). */</span>
+<span class="source-line-no">188</span><span id="line-188">   public static final long DEFAULT_BODY_LIMIT = 1_048_576L;</span>
+<span class="source-line-no">189</span><span id="line-189"></span>
+<span class="source-line-no">190</span><span id="line-190">   /** Default body capture cap rendered for the class-level javadoc &amp;mdash; do not use programmatically. */</span>
+<span class="source-line-no">191</span><span id="line-191">   static final String DEFAULT_BODY_LIMIT_DOC = "1048576";</span>
+<span class="source-line-no">192</span><span id="line-192"></span>
+<span class="source-line-no">193</span><span id="line-193">   /** Default redacted-header set (case-insensitive lookup). Re-exports {@link RedactedHeaders#DEFAULT}. */</span>
+<span class="source-line-no">194</span><span id="line-194">   protected static final Set&lt;String&gt; DEFAULT_REDACTED_HEADERS = RedactedHeaders.DEFAULT;</span>
+<span class="source-line-no">195</span><span id="line-195"></span>
+<span class="source-line-no">196</span><span id="line-196">   /**</span>
+<span class="source-line-no">197</span><span id="line-197">    * Creates a new builder.</span>
+<span class="source-line-no">198</span><span id="line-198">    *</span>
+<span class="source-line-no">199</span><span id="line-199">    * @return A new builder.</span>
+<span class="source-line-no">200</span><span id="line-200">    */</span>
+<span class="source-line-no">201</span><span id="line-201">   public static Builder create() {</span>
+<span class="source-line-no">202</span><span id="line-202">      return new Builder();</span>
+<span class="source-line-no">203</span><span id="line-203">   }</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">   private final long bodyLimit;</span>
+<span class="source-line-no">206</span><span id="line-206">   private final Set&lt;String&gt; redactedHeaders;</span>
+<span class="source-line-no">207</span><span id="line-207">   private final Set&lt;String&gt; redactedHeadersLower;</span>
+<span class="source-line-no">208</span><span id="line-208">   private final Boolean enabled;</span>
+<span class="source-line-no">209</span><span id="line-209"></span>
+<span class="source-line-no">210</span><span id="line-210">   /** No-arg constructor &amp;mdash; uses {@link #DEFAULT_BODY_LIMIT} and {@link #DEFAULT_REDACTED_HEADERS}. */</span>
+<span class="source-line-no">211</span><span id="line-211">   public EchoMixin() {</span>
+<span class="source-line-no">212</span><span id="line-212">      this(create());</span>
+<span class="source-line-no">213</span><span id="line-213">   }</span>
+<span class="source-line-no">214</span><span id="line-214"></span>
+<span class="source-line-no">215</span><span id="line-215">   /**</span>
+<span class="source-line-no">216</span><span id="line-216">    * Builder constructor.</span>
+<span class="source-line-no">217</span><span id="line-217">    *</span>
+<span class="source-line-no">218</span><span id="line-218">    * @param builder The builder. Must not be {@code null}.</span>
+<span class="source-line-no">219</span><span id="line-219">    */</span>
+<span class="source-line-no">220</span><span id="line-220">   protected EchoMixin(Builder builder) {</span>
+<span class="source-line-no">221</span><span id="line-221">      bodyLimit = builder.bodyLimit;</span>
+<span class="source-line-no">222</span><span id="line-222">      redactedHeaders = u(new LinkedHashSet&lt;&gt;(builder.redactedHeaders));</span>
+<span class="source-line-no">223</span><span id="line-223">      var s = builder.redactedHeaders.stream().map(h -&gt; h.toLowerCase(Locale.ROOT)).collect(Collectors.toCollection(LinkedHashSet::new));</span>
+<span class="source-line-no">224</span><span id="line-224">      redactedHeadersLower = u(s);</span>
+<span class="source-line-no">225</span><span id="line-225">      enabled = builder.enabled;</span>
+<span class="source-line-no">226</span><span id="line-226">   }</span>
+<span class="source-line-no">227</span><span id="line-227"></span>
+<span class="source-line-no">228</span><span id="line-228">   /**</span>
+<span class="source-line-no">229</span><span id="line-229">    * [* /echo/*] &amp;mdash; emit an introspection echo of the inbound request.</span>
+<span class="source-line-no">230</span><span id="line-230">    *</span>
+<span class="source-line-no">231</span><span id="line-231">    * &lt;p&gt;</span>
+<span class="source-line-no">232</span><span id="line-232">    * Returns {@code 404 Not Found} when the endpoint is not {@link Builder#enabled(Boolean) enabled} for the current</span>
+<span class="source-line-no">233</span><span id="line-233">    * request. Reachability is independent of the JUL logger level (see the class-level Javadoc for the enablement</span>
+<span class="source-line-no">234</span><span id="line-234">    * rules and the global-fallback blast-radius warning).</span>
+<span class="source-line-no">235</span><span id="line-235">    *</span>
+<span class="source-line-no">236</span><span id="line-236">    * @param req The current REST request.</span>
+<span class="source-line-no">237</span><span id="line-237">    * @param res The current REST response.</span>
+<span class="source-line-no">238</span><span id="line-238">    * @param remainder The path remainder after the mount prefix (multi-segment, may be empty).</span>
+<span class="source-line-no">239</span><span id="line-239">    * @throws IOException If an I/O error occurs while reading the request or writing the response.</span>
+<span class="source-line-no">240</span><span id="line-240">    * @throws NotFound When the endpoint resolves to disabled for the current request.</span>
+<span class="source-line-no">241</span><span id="line-241">    */</span>
+<span class="source-line-no">242</span><span id="line-242">   @RestOp(</span>
+<span class="source-line-no">243</span><span id="line-243">      method="*",</span>
+<span class="source-line-no">244</span><span id="line-244">      path="/#{pathToken(${juneau.echo.path:echo})}/*",</span>
+<span class="source-line-no">245</span><span id="line-245">      summary="Request echo",</span>
+<span class="source-line-no">246</span><span id="line-246">      description="Round-trip introspection of the inbound request. Disabled by default; enable via EchoMixin enablement.",</span>
+<span class="source-line-no">247</span><span id="line-247">      swagger=@OpSwagger(ignore=true)</span>
+<span class="source-line-no">248</span><span id="line-248">   )</span>
+<span class="source-line-no">249</span><span id="line-249">   @SuppressWarnings({</span>
+<span class="source-line-no">250</span><span id="line-250">      "resource" // sreq.getInputStream() is the servlet container's request body stream; it must not be closed by application code (lifecycle is tied to the request, not this handler).</span>
+<span class="source-line-no">251</span><span id="line-251">   })</span>
+<span class="source-line-no">252</span><span id="line-252">   public void echo(RestRequest req, RestResponse res, @Path("/*") String remainder) throws IOException {</span>
+<span class="source-line-no">253</span><span id="line-253">      var sreq = req.getHttpServletRequest();</span>
+<span class="source-line-no">254</span><span id="line-254">      var on = enabled != null ? enabled.booleanValue() : Boolean.parseBoolean(req.getVarResolverSession().resolve("${juneau.echo.enabled:false}"));</span>
+<span class="source-line-no">255</span><span id="line-255">      if (! on)</span>
+<span class="source-line-no">256</span><span id="line-256">         throw new NotFound("Echo endpoint disabled.");</span>
+<span class="source-line-no">257</span><span id="line-257"></span>
+<span class="source-line-no">258</span><span id="line-258">      var headers = new LinkedHashMap&lt;String,String&gt;();</span>
+<span class="source-line-no">259</span><span id="line-259">      var names = sreq.getHeaderNames();</span>
+<span class="source-line-no">260</span><span id="line-260">      while (names != null &amp;&amp; names.hasMoreElements()) {</span>
+<span class="source-line-no">261</span><span id="line-261">         var name = names.nextElement();</span>
+<span class="source-line-no">262</span><span id="line-262">         headers.put(name, RedactedHeaders.redact(name, sreq.getHeader(name), redactedHeaders));</span>
+<span class="source-line-no">263</span><span id="line-263">      }</span>
+<span class="source-line-no">264</span><span id="line-264"></span>
+<span class="source-line-no">265</span><span id="line-265">      var queryParams = new LinkedHashMap&lt;String,String&gt;();</span>
+<span class="source-line-no">266</span><span id="line-266">      for (var p : req.getQueryParams())</span>
+<span class="source-line-no">267</span><span id="line-267">         queryParams.put(p.getName(), RedactedQueryParams.isSensitive(p.getName()) ? RedactedHeaders.REDACTED : p.asString().orElse(null));</span>
+<span class="source-line-no">268</span><span id="line-268"></span>
+<span class="source-line-no">269</span><span id="line-269">      var attributes = new LinkedHashMap&lt;String,String&gt;();</span>
+<span class="source-line-no">270</span><span id="line-270">      req.getAttributes().asMap().forEach((k, v) -&gt; attributes.put(k, String.valueOf(v)));</span>
+<span class="source-line-no">271</span><span id="line-271"></span>
+<span class="source-line-no">272</span><span id="line-272">      var capture = readBoundedBody(sreq.getInputStream(), bodyLimit);</span>
 <span class="source-line-no">273</span><span id="line-273"></span>
-<span class="source-line-no">274</span><span id="line-274">      var capture = readBoundedBody(sreq.getInputStream(), bodyLimit);</span>
-<span class="source-line-no">275</span><span id="line-275"></span>
-<span class="source-line-no">276</span><span id="line-276">      Map&lt;String,Object&gt; out = m(</span>
-<span class="source-line-no">277</span><span id="line-277">         "method", req.getMethod(),</span>
-<span class="source-line-no">278</span><span id="line-278">         "path", sreq.getRequestURI(),</span>
-<span class="source-line-no">279</span><span id="line-279">         "queryString", sreq.getQueryString() == null ? null : RedactedQueryParams.redactUri("?" + sreq.getQueryString()).substring(1),</span>
-<span class="source-line-no">280</span><span id="line-280">         "pathRemainder", remainder == null ? "" : remainder,</span>
-<span class="source-line-no">281</span><span id="line-281">         "headers", headers,</span>
-<span class="source-line-no">282</span><span id="line-282">         "queryParams", queryParams,</span>
-<span class="source-line-no">283</span><span id="line-283">         "attributes", attributes,</span>
-<span class="source-line-no">284</span><span id="line-284">         "contentLength", capture.bytesRead</span>
-<span class="source-line-no">285</span><span id="line-285">      );</span>
-<span class="source-line-no">286</span><span id="line-286">      if (capture.bytesRead &gt; 0)</span>
-<span class="source-line-no">287</span><span id="line-287">         out.put("content", new String(capture.bytes, StandardCharsets.UTF_8));</span>
-<span class="source-line-no">288</span><span id="line-288">      out.put("truncated", capture.truncated);</span>
-<span class="source-line-no">289</span><span id="line-289"></span>
-<span class="source-line-no">290</span><span id="line-290">      try (var w = res.getDirectWriter("application/json")) {</span>
-<span class="source-line-no">291</span><span id="line-291">         JsonSerializer.DEFAULT_READABLE.write(out, w);</span>
-<span class="source-line-no">292</span><span id="line-292">      }</span>
-<span class="source-line-no">293</span><span id="line-293">   }</span>
-<span class="source-line-no">294</span><span id="line-294"></span>
-<span class="source-line-no">295</span><span id="line-295">   /**</span>
-<span class="source-line-no">296</span><span id="line-296">    * Returns the configured body-capture cap (test/inspection helper).</span>
-<span class="source-line-no">297</span><span id="line-297">    *</span>
-<span class="source-line-no">298</span><span id="line-298">    * @return The body capture cap, in bytes.</span>
-<span class="source-line-no">299</span><span id="line-299">    */</span>
-<span class="source-line-no">300</span><span id="line-300">   public long getBodyLimit() {</span>
-<span class="source-line-no">301</span><span id="line-301">      return bodyLimit;</span>
-<span class="source-line-no">302</span><span id="line-302">   }</span>
-<span class="source-line-no">303</span><span id="line-303"></span>
-<span class="source-line-no">304</span><span id="line-304">   /**</span>
-<span class="source-line-no">305</span><span id="line-305">    * Returns the redacted-header set as lowercased, immutable strings (test/inspection helper).</span>
-<span class="source-line-no">306</span><span id="line-306">    *</span>
-<span class="source-line-no">307</span><span id="line-307">    * @return The redacted-header set.</span>
-<span class="source-line-no">308</span><span id="line-308">    */</span>
-<span class="source-line-no">309</span><span id="line-309">   public Set&lt;String&gt; getRedactedHeadersLower() {</span>
-<span class="source-line-no">310</span><span id="line-310">      return redactedHeadersLower;</span>
-<span class="source-line-no">311</span><span id="line-311">   }</span>
-<span class="source-line-no">312</span><span id="line-312"></span>
-<span class="source-line-no">313</span><span id="line-313">   /**</span>
-<span class="source-line-no">314</span><span id="line-314">    * Returns the explicit enablement tri-state configured on the builder (test/inspection helper).</span>
-<span class="source-line-no">315</span><span id="line-315">    *</span>
-<span class="source-line-no">316</span><span id="line-316">    * @return {@code Boolean.TRUE}/{@code Boolean.FALSE} when explicitly configured, or {@code null} when unset</span>
-<span class="source-line-no">317</span><span id="line-317">    *    (deferred to the {@code ${juneau.echo.enabled:false}} deployment fallback).</span>
-<span class="source-line-no">318</span><span id="line-318">    */</span>
-<span class="source-line-no">319</span><span id="line-319">   public Boolean getEnabled() {</span>
-<span class="source-line-no">320</span><span id="line-320">      return enabled;</span>
-<span class="source-line-no">321</span><span id="line-321">   }</span>
-<span class="source-line-no">322</span><span id="line-322"></span>
-<span class="source-line-no">323</span><span id="line-323">   @SuppressWarnings({</span>
-<span class="source-line-no">324</span><span id="line-324">      "java:S135" // The two breaks are distinct truncation exits (limit-reached vs. partial-final-chunk); merging them would obscure the bounded-read logic.</span>
-<span class="source-line-no">325</span><span id="line-325">   })</span>
-<span class="source-line-no">326</span><span id="line-326">   private static BodyCapture readBoundedBody(InputStream in, long limit) throws IOException {</span>
-<span class="source-line-no">327</span><span id="line-327">      if (in == null)</span>
-<span class="source-line-no">328</span><span id="line-328">         return new BodyCapture(new byte[0], 0, false);</span>
-<span class="source-line-no">329</span><span id="line-329">      var buf = new ByteArrayOutputStream();</span>
-<span class="source-line-no">330</span><span id="line-330">      var chunk = new byte[8192];</span>
-<span class="source-line-no">331</span><span id="line-331">      var truncated = false;</span>
-<span class="source-line-no">332</span><span id="line-332">      long total = 0;</span>
-<span class="source-line-no">333</span><span id="line-333">      int n;</span>
-<span class="source-line-no">334</span><span id="line-334">      while ((n = in.read(chunk)) != -1) {</span>
-<span class="source-line-no">335</span><span id="line-335">         var room = limit - total;</span>
-<span class="source-line-no">336</span><span id="line-336">         if (room &lt;= 0) {</span>
-<span class="source-line-no">337</span><span id="line-337">            truncated = true;</span>
-<span class="source-line-no">338</span><span id="line-338">            break;</span>
-<span class="source-line-no">339</span><span id="line-339">         }</span>
-<span class="source-line-no">340</span><span id="line-340">         if (n &gt; room) {</span>
-<span class="source-line-no">341</span><span id="line-341">            buf.write(chunk, 0, (int) room);</span>
-<span class="source-line-no">342</span><span id="line-342">            total += room;</span>
-<span class="source-line-no">343</span><span id="line-343">            truncated = true;</span>
-<span class="source-line-no">344</span><span id="line-344">            break;</span>
-<span class="source-line-no">345</span><span id="line-345">         }</span>
-<span class="source-line-no">346</span><span id="line-346">         buf.write(chunk, 0, n);</span>
-<span class="source-line-no">347</span><span id="line-347">         total += n;</span>
-<span class="source-line-no">348</span><span id="line-348">      }</span>
-<span class="source-line-no">349</span><span id="line-349">      return new BodyCapture(buf.toByteArray(), total, truncated);</span>
-<span class="source-line-no">350</span><span id="line-350">   }</span>
-<span class="source-line-no">351</span><span id="line-351"></span>
-<span class="source-line-no">352</span><span id="line-352">   private static final class BodyCapture {</span>
-<span class="source-line-no">353</span><span id="line-353">      final byte[] bytes;</span>
-<span class="source-line-no">354</span><span id="line-354">      final long bytesRead;</span>
-<span class="source-line-no">355</span><span id="line-355">      final boolean truncated;</span>
-<span class="source-line-no">356</span><span id="line-356"></span>
-<span class="source-line-no">357</span><span id="line-357">      BodyCapture(byte[] bytes, long bytesRead, boolean truncated) {</span>
-<span class="source-line-no">358</span><span id="line-358">         this.bytes = bytes;</span>
-<span class="source-line-no">359</span><span id="line-359">         this.bytesRead = bytesRead;</span>
-<span class="source-line-no">360</span><span id="line-360">         this.truncated = truncated;</span>
-<span class="source-line-no">361</span><span id="line-361">      }</span>
-<span class="source-line-no">362</span><span id="line-362">   }</span>
-<span class="source-line-no">363</span><span id="line-363"></span>
-<span class="source-line-no">364</span><span id="line-364">   /**</span>
-<span class="source-line-no">365</span><span id="line-365">    * Builder for {@link EchoMixin} instances.</span>
-<span class="source-line-no">366</span><span id="line-366">    */</span>
-<span class="source-line-no">367</span><span id="line-367">   public static class Builder {</span>
-<span class="source-line-no">368</span><span id="line-368"></span>
-<span class="source-line-no">369</span><span id="line-369">      private long bodyLimit = DEFAULT_BODY_LIMIT;</span>
-<span class="source-line-no">370</span><span id="line-370">      private final Set&lt;String&gt; redactedHeaders;</span>
-<span class="source-line-no">371</span><span id="line-371">      private Boolean enabled;</span>
-<span class="source-line-no">372</span><span id="line-372"></span>
-<span class="source-line-no">373</span><span id="line-373">      /** Constructor &amp;mdash; package access for {@link EchoMixin#create()}. */</span>
-<span class="source-line-no">374</span><span id="line-374">      protected Builder() {</span>
-<span class="source-line-no">375</span><span id="line-375">         redactedHeaders = new LinkedHashSet&lt;&gt;(DEFAULT_REDACTED_HEADERS);</span>
-<span class="source-line-no">376</span><span id="line-376">      }</span>
-<span class="source-line-no">377</span><span id="line-377"></span>
-<span class="source-line-no">378</span><span id="line-378">      /**</span>
-<span class="source-line-no">379</span><span id="line-379">       * Sets the explicit enablement tri-state for the {@code /echo/*} endpoint.</span>
-<span class="source-line-no">380</span><span id="line-380">       *</span>
-<span class="source-line-no">381</span><span id="line-381">       * &lt;p&gt;</span>
-<span class="source-line-no">382</span><span id="line-382">       * This is a non-logging switch that is independent of the JUL logger level. The default is unset</span>
-<span class="source-line-no">383</span><span id="line-383">       * ({@code null}), which defers to the {@code ${juneau.echo.enabled:false}} deployment fallback (system</span>
-<span class="source-line-no">384</span><span id="line-384">       * property / relaxed environment variable) &amp;mdash; see the class-level Javadoc for the resolution rules and</span>
-<span class="source-line-no">385</span><span id="line-385">       * the global-fallback blast-radius warning.</span>
-<span class="source-line-no">386</span><span id="line-386">       *</span>
-<span class="source-line-no">387</span><span id="line-387">       * @param value {@code Boolean.TRUE} to enable, {@code Boolean.FALSE} to explicitly disable (overriding the</span>
-<span class="source-line-no">388</span><span id="line-388">       *    global fallback), or {@code null} to leave unset (defer to the fallback).</span>
-<span class="source-line-no">389</span><span id="line-389">       * @return This object.</span>
-<span class="source-line-no">390</span><span id="line-390">       */</span>
-<span class="source-line-no">391</span><span id="line-391">      public Builder enabled(Boolean value) {</span>
-<span class="source-line-no">392</span><span id="line-392">         enabled = value;</span>
-<span class="source-line-no">393</span><span id="line-393">         return this;</span>
-<span class="source-line-no">394</span><span id="line-394">      }</span>
-<span class="source-line-no">395</span><span id="line-395"></span>
-<span class="source-line-no">396</span><span id="line-396">      /**</span>
-<span class="source-line-no">397</span><span id="line-397">       * Enables the {@code /echo/*} endpoint &amp;mdash; shorthand for {@link #enabled(Boolean) enabled(Boolean.TRUE)}.</span>
-<span class="source-line-no">398</span><span id="line-398">       *</span>
-<span class="source-line-no">399</span><span id="line-399">       * @return This object.</span>
-<span class="source-line-no">400</span><span id="line-400">       */</span>
-<span class="source-line-no">401</span><span id="line-401">      public Builder enabled() {</span>
-<span class="source-line-no">402</span><span id="line-402">         return enabled(Boolean.TRUE);</span>
-<span class="source-line-no">403</span><span id="line-403">      }</span>
-<span class="source-line-no">404</span><span id="line-404"></span>
-<span class="source-line-no">405</span><span id="line-405">      /**</span>
-<span class="source-line-no">406</span><span id="line-406">       * Sets the body capture cap.</span>
-<span class="source-line-no">407</span><span id="line-407">       *</span>
-<span class="source-line-no">408</span><span id="line-408">       * &lt;p&gt;</span>
-<span class="source-line-no">409</span><span id="line-409">       * Captured content is truncated when the inbound body exceeds this size; the</span>
-<span class="source-line-no">410</span><span id="line-410">       * {@code truncated} flag in the response is set to {@code true}.</span>
-<span class="source-line-no">411</span><span id="line-411">       *</span>
-<span class="source-line-no">412</span><span id="line-412">       * @param value Cap, in bytes. Must be {@code &gt;= 0}.</span>
-<span class="source-line-no">413</span><span id="line-413">       * @return This object.</span>
-<span class="source-line-no">414</span><span id="line-414">       */</span>
-<span class="source-line-no">415</span><span id="line-415">      public Builder bodyLimit(long value) {</span>
-<span class="source-line-no">416</span><span id="line-416">         if (value &lt; 0)</span>
-<span class="source-line-no">417</span><span id="line-417">            throw new IllegalArgumentException("bodyLimit must be &gt;= 0");</span>
-<span class="source-line-no">418</span><span id="line-418">         bodyLimit = value;</span>
-<span class="source-line-no">419</span><span id="line-419">         return this;</span>
-<span class="source-line-no">420</span><span id="line-420">      }</span>
-<span class="source-line-no">421</span><span id="line-421"></span>
-<span class="source-line-no">422</span><span id="line-422">      /**</span>
-<span class="source-line-no">423</span><span id="line-423">       * Replaces the redacted-header set with the supplied values.</span>
-<span class="source-line-no">424</span><span id="line-424">       *</span>
-<span class="source-line-no">425</span><span id="line-425">       * &lt;p&gt;</span>
-<span class="source-line-no">426</span><span id="line-426">       * Header names are matched case-insensitively. Pass an empty array to disable redaction</span>
-<span class="source-line-no">427</span><span id="line-427">       * (not recommended outside of integration tests).</span>
-<span class="source-line-no">428</span><span id="line-428">       *</span>
-<span class="source-line-no">429</span><span id="line-429">       * @param values The header names to redact. Can be {@code null} (equivalent to an empty array</span>
-<span class="source-line-no">430</span><span id="line-430">       *    &amp;mdash; disables redaction); {@code null} or blank elements are skipped.</span>
-<span class="source-line-no">431</span><span id="line-431">       * @return This object.</span>
-<span class="source-line-no">432</span><span id="line-432">       */</span>
-<span class="source-line-no">433</span><span id="line-433">      public Builder redactedHeaders(String...values) {</span>
-<span class="source-line-no">434</span><span id="line-434">         redactedHeaders.clear();</span>
-<span class="source-line-no">435</span><span id="line-435">         if (values != null)</span>
-<span class="source-line-no">436</span><span id="line-436">            for (var v : values)</span>
-<span class="source-line-no">437</span><span id="line-437">               if (inb(v))</span>
-<span class="source-line-no">438</span><span id="line-438">                  redactedHeaders.add(v);</span>
-<span class="source-line-no">439</span><span id="line-439">         return this;</span>
-<span class="source-line-no">440</span><span id="line-440">      }</span>
-<span class="source-line-no">441</span><span id="line-441"></span>
-<span class="source-line-no">442</span><span id="line-442">      /**</span>
-<span class="source-line-no">443</span><span id="line-443">       * Adds an additional header name to the redacted-header set.</span>
-<span class="source-line-no">444</span><span id="line-444">       *</span>
-<span class="source-line-no">445</span><span id="line-445">       * @param value The header name to redact (case-insensitive). Must not be {@code null} or</span>
-<span class="source-line-no">446</span><span id="line-446">       *    blank.</span>
-<span class="source-line-no">447</span><span id="line-447">       * @return This object.</span>
-<span class="source-line-no">448</span><span id="line-448">       */</span>
-<span class="source-line-no">449</span><span id="line-449">      public Builder redactHeader(String value) {</span>
-<span class="source-line-no">450</span><span id="line-450">         if (isBlank(value))</span>
-<span class="source-line-no">451</span><span id="line-451">            throw new IllegalArgumentException("Argument 'value' must not be null or blank");</span>
-<span class="source-line-no">452</span><span id="line-452">         redactedHeaders.add(value);</span>
-<span class="source-line-no">453</span><span id="line-453">         return this;</span>
-<span class="source-line-no">454</span><span id="line-454">      }</span>
-<span class="source-line-no">455</span><span id="line-455"></span>
-<span class="source-line-no">456</span><span id="line-456">      /**</span>
-<span class="source-line-no">457</span><span id="line-457">       * Builds a {@link EchoMixin} instance.</span>
-<span class="source-line-no">458</span><span id="line-458">       *</span>
-<span class="source-line-no">459</span><span id="line-459">       * @return A configured instance.</span>
-<span class="source-line-no">460</span><span id="line-460">       */</span>
-<span class="source-line-no">461</span><span id="line-461">      public EchoMixin build() {</span>
-<span class="source-line-no">462</span><span id="line-462">         return new EchoMixin(this);</span>
-<span class="source-line-no">463</span><span id="line-463">      }</span>
-<span class="source-line-no">464</span><span id="line-464">   }</span>
-<span class="source-line-no">465</span><span id="line-465">}</span>
+<span class="source-line-no">274</span><span id="line-274">      Map&lt;String,Object&gt; out = m(</span>
+<span class="source-line-no">275</span><span id="line-275">         "method", req.getMethod(),</span>
+<span class="source-line-no">276</span><span id="line-276">         "path", sreq.getRequestURI(),</span>
+<span class="source-line-no">277</span><span id="line-277">         "queryString", sreq.getQueryString() == null ? null : RedactedQueryParams.redactUri("?" + sreq.getQueryString()).substring(1),</span>
+<span class="source-line-no">278</span><span id="line-278">         "pathRemainder", remainder == null ? "" : remainder,</span>
+<span class="source-line-no">279</span><span id="line-279">         "headers", headers,</span>
+<span class="source-line-no">280</span><span id="line-280">         "queryParams", queryParams,</span>
+<span class="source-line-no">281</span><span id="line-281">         "attributes", attributes,</span>
+<span class="source-line-no">282</span><span id="line-282">         "contentLength", capture.bytesRead</span>
+<span class="source-line-no">283</span><span id="line-283">      );</span>
+<span class="source-line-no">284</span><span id="line-284">      if (capture.bytesRead &gt; 0)</span>
+<span class="source-line-no">285</span><span id="line-285">         out.put("content", new String(capture.bytes, StandardCharsets.UTF_8));</span>
+<span class="source-line-no">286</span><span id="line-286">      out.put("truncated", capture.truncated);</span>
+<span class="source-line-no">287</span><span id="line-287"></span>
+<span class="source-line-no">288</span><span id="line-288">      try (var w = res.getDirectWriter("application/json")) {</span>
+<span class="source-line-no">289</span><span id="line-289">         JsonSerializer.DEFAULT_READABLE.write(out, w);</span>
+<span class="source-line-no">290</span><span id="line-290">      }</span>
+<span class="source-line-no">291</span><span id="line-291">   }</span>
+<span class="source-line-no">292</span><span id="line-292"></span>
+<span class="source-line-no">293</span><span id="line-293">   /**</span>
+<span class="source-line-no">294</span><span id="line-294">    * Returns the configured body-capture cap (test/inspection helper).</span>
+<span class="source-line-no">295</span><span id="line-295">    *</span>
+<span class="source-line-no">296</span><span id="line-296">    * @return The body capture cap, in bytes.</span>
+<span class="source-line-no">297</span><span id="line-297">    */</span>
+<span class="source-line-no">298</span><span id="line-298">   public long getBodyLimit() {</span>
+<span class="source-line-no">299</span><span id="line-299">      return bodyLimit;</span>
+<span class="source-line-no">300</span><span id="line-300">   }</span>
+<span class="source-line-no">301</span><span id="line-301"></span>
+<span class="source-line-no">302</span><span id="line-302">   /**</span>
+<span class="source-line-no">303</span><span id="line-303">    * Returns the redacted-header set as lowercased, immutable strings (test/inspection helper).</span>
+<span class="source-line-no">304</span><span id="line-304">    *</span>
+<span class="source-line-no">305</span><span id="line-305">    * @return The redacted-header set.</span>
+<span class="source-line-no">306</span><span id="line-306">    */</span>
+<span class="source-line-no">307</span><span id="line-307">   public Set&lt;String&gt; getRedactedHeadersLower() {</span>
+<span class="source-line-no">308</span><span id="line-308">      return redactedHeadersLower;</span>
+<span class="source-line-no">309</span><span id="line-309">   }</span>
+<span class="source-line-no">310</span><span id="line-310"></span>
+<span class="source-line-no">311</span><span id="line-311">   /**</span>
+<span class="source-line-no">312</span><span id="line-312">    * Returns the explicit enablement tri-state configured on the builder (test/inspection helper).</span>
+<span class="source-line-no">313</span><span id="line-313">    *</span>
+<span class="source-line-no">314</span><span id="line-314">    * @return {@code Boolean.TRUE}/{@code Boolean.FALSE} when explicitly configured, or {@code null} when unset</span>
+<span class="source-line-no">315</span><span id="line-315">    *    (deferred to the {@code ${juneau.echo.enabled:false}} deployment fallback).</span>
+<span class="source-line-no">316</span><span id="line-316">    */</span>
+<span class="source-line-no">317</span><span id="line-317">   public Boolean getEnabled() {</span>
+<span class="source-line-no">318</span><span id="line-318">      return enabled;</span>
+<span class="source-line-no">319</span><span id="line-319">   }</span>
+<span class="source-line-no">320</span><span id="line-320"></span>
+<span class="source-line-no">321</span><span id="line-321">   @SuppressWarnings({</span>
+<span class="source-line-no">322</span><span id="line-322">      "java:S135" // The two breaks are distinct truncation exits (limit-reached vs. partial-final-chunk); merging them would obscure the bounded-read logic.</span>
+<span class="source-line-no">323</span><span id="line-323">   })</span>
+<span class="source-line-no">324</span><span id="line-324">   private static BodyCapture readBoundedBody(InputStream in, long limit) throws IOException {</span>
+<span class="source-line-no">325</span><span id="line-325">      if (in == null)</span>
+<span class="source-line-no">326</span><span id="line-326">         return new BodyCapture(new byte[0], 0, false);</span>
+<span class="source-line-no">327</span><span id="line-327">      var buf = new ByteArrayOutputStream();</span>
+<span class="source-line-no">328</span><span id="line-328">      var chunk = new byte[8192];</span>
+<span class="source-line-no">329</span><span id="line-329">      var truncated = false;</span>
+<span class="source-line-no">330</span><span id="line-330">      long total = 0;</span>
+<span class="source-line-no">331</span><span id="line-331">      int n;</span>
+<span class="source-line-no">332</span><span id="line-332">      while ((n = in.read(chunk)) != -1) {</span>
+<span class="source-line-no">333</span><span id="line-333">         var room = limit - total;</span>
+<span class="source-line-no">334</span><span id="line-334">         if (room &lt;= 0) {</span>
+<span class="source-line-no">335</span><span id="line-335">            truncated = true;</span>
+<span class="source-line-no">336</span><span id="line-336">            break;</span>
+<span class="source-line-no">337</span><span id="line-337">         }</span>
+<span class="source-line-no">338</span><span id="line-338">         if (n &gt; room) {</span>
+<span class="source-line-no">339</span><span id="line-339">            buf.write(chunk, 0, (int) room);</span>
+<span class="source-line-no">340</span><span id="line-340">            total += room;</span>
+<span class="source-line-no">341</span><span id="line-341">            truncated = true;</span>
+<span class="source-line-no">342</span><span id="line-342">            break;</span>
+<span class="source-line-no">343</span><span id="line-343">         }</span>
+<span class="source-line-no">344</span><span id="line-344">         buf.write(chunk, 0, n);</span>
+<span class="source-line-no">345</span><span id="line-345">         total += n;</span>
+<span class="source-line-no">346</span><span id="line-346">      }</span>
+<span class="source-line-no">347</span><span id="line-347">      return new BodyCapture(buf.toByteArray(), total, truncated);</span>
+<span class="source-line-no">348</span><span id="line-348">   }</span>
+<span class="source-line-no">349</span><span id="line-349"></span>
+<span class="source-line-no">350</span><span id="line-350">   private static final class BodyCapture {</span>
+<span class="source-line-no">351</span><span id="line-351">      final byte[] bytes;</span>
+<span class="source-line-no">352</span><span id="line-352">      final long bytesRead;</span>
+<span class="source-line-no">353</span><span id="line-353">      final boolean truncated;</span>
+<span class="source-line-no">354</span><span id="line-354"></span>
+<span class="source-line-no">355</span><span id="line-355">      BodyCapture(byte[] bytes, long bytesRead, boolean truncated) {</span>
+<span class="source-line-no">356</span><span id="line-356">         this.bytes = bytes;</span>
+<span class="source-line-no">357</span><span id="line-357">         this.bytesRead = bytesRead;</span>
+<span class="source-line-no">358</span><span id="line-358">         this.truncated = truncated;</span>
+<span class="source-line-no">359</span><span id="line-359">      }</span>
+<span class="source-line-no">360</span><span id="line-360">   }</span>
+<span class="source-line-no">361</span><span id="line-361"></span>
+<span class="source-line-no">362</span><span id="line-362">   /**</span>
+<span class="source-line-no">363</span><span id="line-363">    * Builder for {@link EchoMixin} instances.</span>
+<span class="source-line-no">364</span><span id="line-364">    */</span>
+<span class="source-line-no">365</span><span id="line-365">   public static class Builder {</span>
+<span class="source-line-no">366</span><span id="line-366"></span>
+<span class="source-line-no">367</span><span id="line-367">      private long bodyLimit = DEFAULT_BODY_LIMIT;</span>
+<span class="source-line-no">368</span><span id="line-368">      private final Set&lt;String&gt; redactedHeaders;</span>
+<span class="source-line-no">369</span><span id="line-369">      private Boolean enabled;</span>
+<span class="source-line-no">370</span><span id="line-370"></span>
+<span class="source-line-no">371</span><span id="line-371">      /** Constructor &amp;mdash; package access for {@link EchoMixin#create()}. */</span>
+<span class="source-line-no">372</span><span id="line-372">      protected Builder() {</span>
+<span class="source-line-no">373</span><span id="line-373">         redactedHeaders = new LinkedHashSet&lt;&gt;(DEFAULT_REDACTED_HEADERS);</span>
+<span class="source-line-no">374</span><span id="line-374">      }</span>
+<span class="source-line-no">375</span><span id="line-375"></span>
+<span class="source-line-no">376</span><span id="line-376">      /**</span>
+<span class="source-line-no">377</span><span id="line-377">       * Sets the explicit enablement tri-state for the {@code /echo/*} endpoint.</span>
+<span class="source-line-no">378</span><span id="line-378">       *</span>
+<span class="source-line-no">379</span><span id="line-379">       * &lt;p&gt;</span>
+<span class="source-line-no">380</span><span id="line-380">       * This is a non-logging switch that is independent of the JUL logger level. The default is unset</span>
+<span class="source-line-no">381</span><span id="line-381">       * ({@code null}), which defers to the {@code ${juneau.echo.enabled:false}} deployment fallback (system</span>
+<span class="source-line-no">382</span><span id="line-382">       * property / relaxed environment variable) &amp;mdash; see the class-level Javadoc for the resolution rules and</span>
+<span class="source-line-no">383</span><span id="line-383">       * the global-fallback blast-radius warning.</span>
+<span class="source-line-no">384</span><span id="line-384">       *</span>
+<span class="source-line-no">385</span><span id="line-385">       * @param value {@code Boolean.TRUE} to enable, {@code Boolean.FALSE} to explicitly disable (overriding the</span>
+<span class="source-line-no">386</span><span id="line-386">       *    global fallback), or {@code null} to leave unset (defer to the fallback).</span>
+<span class="source-line-no">387</span><span id="line-387">       * @return This object.</span>
+<span class="source-line-no">388</span><span id="line-388">       */</span>
+<span class="source-line-no">389</span><span id="line-389">      public Builder enabled(Boolean value) {</span>
+<span class="source-line-no">390</span><span id="line-390">         enabled = value;</span>
+<span class="source-line-no">391</span><span id="line-391">         return this;</span>
+<span class="source-line-no">392</span><span id="line-392">      }</span>
+<span class="source-line-no">393</span><span id="line-393"></span>
+<span class="source-line-no">394</span><span id="line-394">      /**</span>
+<span class="source-line-no">395</span><span id="line-395">       * Enables the {@code /echo/*} endpoint &amp;mdash; shorthand for {@link #enabled(Boolean) enabled(Boolean.TRUE)}.</span>
+<span class="source-line-no">396</span><span id="line-396">       *</span>
+<span class="source-line-no">397</span><span id="line-397">       * @return This object.</span>
+<span class="source-line-no">398</span><span id="line-398">       */</span>
+<span class="source-line-no">399</span><span id="line-399">      public Builder enabled() {</span>
+<span class="source-line-no">400</span><span id="line-400">         return enabled(Boolean.TRUE);</span>
+<span class="source-line-no">401</span><span id="line-401">      }</span>
+<span class="source-line-no">402</span><span id="line-402"></span>
+<span class="source-line-no">403</span><span id="line-403">      /**</span>
+<span class="source-line-no">404</span><span id="line-404">       * Sets the body capture cap.</span>
+<span class="source-line-no">405</span><span id="line-405">       *</span>
+<span class="source-line-no">406</span><span id="line-406">       * &lt;p&gt;</span>
+<span class="source-line-no">407</span><span id="line-407">       * Captured content is truncated when the inbound body exceeds this size; the</span>
+<span class="source-line-no">408</span><span id="line-408">       * {@code truncated} flag in the response is set to {@code true}.</span>
+<span class="source-line-no">409</span><span id="line-409">       *</span>
+<span class="source-line-no">410</span><span id="line-410">       * @param value Cap, in bytes. Must be {@code &gt;= 0}.</span>
+<span class="source-line-no">411</span><span id="line-411">       * @return This object.</span>
+<span class="source-line-no">412</span><span id="line-412">       */</span>
+<span class="source-line-no">413</span><span id="line-413">      public Builder bodyLimit(long value) {</span>
+<span class="source-line-no">414</span><span id="line-414">         if (value &lt; 0)</span>
+<span class="source-line-no">415</span><span id="line-415">            throw new IllegalArgumentException("bodyLimit must be &gt;= 0");</span>
+<span class="source-line-no">416</span><span id="line-416">         bodyLimit = value;</span>
+<span class="source-line-no">417</span><span id="line-417">         return this;</span>
+<span class="source-line-no">418</span><span id="line-418">      }</span>
+<span class="source-line-no">419</span><span id="line-419"></span>
+<span class="source-line-no">420</span><span id="line-420">      /**</span>
+<span class="source-line-no">421</span><span id="line-421">       * Replaces the redacted-header set with the supplied values.</span>
+<span class="source-line-no">422</span><span id="line-422">       *</span>
+<span class="source-line-no">423</span><span id="line-423">       * &lt;p&gt;</span>
+<span class="source-line-no">424</span><span id="line-424">       * Header names are matched case-insensitively. Pass an empty array to disable redaction</span>
+<span class="source-line-no">425</span><span id="line-425">       * (not recommended outside of integration tests).</span>
+<span class="source-line-no">426</span><span id="line-426">       *</span>
+<span class="source-line-no">427</span><span id="line-427">       * @param values The header names to redact. Can be {@code null} (equivalent to an empty array</span>
+<span class="source-line-no">428</span><span id="line-428">       *    &amp;mdash; disables redaction); {@code null} or blank elements are skipped.</span>
+<span class="source-line-no">429</span><span id="line-429">       * @return This object.</span>
+<span class="source-line-no">430</span><span id="line-430">       */</span>
+<span class="source-line-no">431</span><span id="line-431">      public Builder redactedHeaders(String...values) {</span>
+<span class="source-line-no">432</span><span id="line-432">         redactedHeaders.clear();</span>
+<span class="source-line-no">433</span><span id="line-433">         if (values != null)</span>
+<span class="source-line-no">434</span><span id="line-434">            for (var v : values)</span>
+<span class="source-line-no">435</span><span id="line-435">               if (inb(v))</span>
+<span class="source-line-no">436</span><span id="line-436">                  redactedHeaders.add(v);</span>
+<span class="source-line-no">437</span><span id="line-437">         return this;</span>
+<span class="source-line-no">438</span><span id="line-438">      }</span>
+<span class="source-line-no">439</span><span id="line-439"></span>
+<span class="source-line-no">440</span><span id="line-440">      /**</span>
+<span class="source-line-no">441</span><span id="line-441">       * Adds an additional header name to the redacted-header set.</span>
+<span class="source-line-no">442</span><span id="line-442">       *</span>
+<span class="source-line-no">443</span><span id="line-443">       * @param value The header name to redact (case-insensitive). Must not be {@code null} or</span>
+<span class="source-line-no">444</span><span id="line-444">       *    blank.</span>
+<span class="source-line-no">445</span><span id="line-445">       * @return This object.</span>
+<span class="source-line-no">446</span><span id="line-446">       */</span>
+<span class="source-line-no">447</span><span id="line-447">      public Builder redactHeader(String value) {</span>
+<span class="source-line-no">448</span><span id="line-448">         if (isBlank(value))</span>
+<span class="source-line-no">449</span><span id="line-449">            throw new IllegalArgumentException("Argument 'value' must not be null or blank");</span>
+<span class="source-line-no">450</span><span id="line-450">         redactedHeaders.add(value);</span>
+<span class="source-line-no">451</span><span id="line-451">         return this;</span>
+<span class="source-line-no">452</span><span id="line-452">      }</span>
+<span class="source-line-no">453</span><span id="line-453"></span>
+<span class="source-line-no">454</span><span id="line-454">      /**</span>
+<span class="source-line-no">455</span><span id="line-455">       * Builds a {@link EchoMixin} instance.</span>
+<span class="source-line-no">456</span><span id="line-456">       *</span>
+<span class="source-line-no">457</span><span id="line-457">       * @return A configured instance.</span>
+<span class="source-line-no">458</span><span id="line-458">       */</span>
+<span class="source-line-no">459</span><span id="line-459">      public EchoMixin build() {</span>
+<span class="source-line-no">460</span><span id="line-460">         return new EchoMixin(this);</span>
+<span class="source-line-no">461</span><span id="line-461">      }</span>
+<span class="source-line-no">462</span><span id="line-462">   }</span>
+<span class="source-line-no">463</span><span id="line-463">}</span>
 
 
 

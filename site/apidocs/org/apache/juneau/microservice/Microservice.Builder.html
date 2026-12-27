@@ -681,7 +681,7 @@ implements <a href="../commons/inject/BeanStoreOverridable.html" title="interfac
 <li>
 <section class="detail" id="configurations(java.lang.Class...)">
 <h3>configurations</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-539">configurations</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;configurations)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-538">configurations</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;configurations)</span></div>
 <div class="block">Registers one or more <c>@Configuration</c>-annotated classes whose <c>@Bean</c> methods/fields
  will be processed during microservice bootstrap.
 
@@ -699,23 +699,19 @@ implements <a href="../commons/inject/BeanStoreOverridable.html" title="interfac
 <dd><code>configurations</code> - The configuration classes.  Can be <jk>null</jk> or empty (no-op); <jk>null</jk> elements are ignored.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="configurations(java.util.List)">
 <h3>configurations</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-552">configurations</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&gt;&nbsp;configurations)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-550">configurations</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&gt;&nbsp;configurations)</span></div>
 <div class="block">Registers one or more <c>@Configuration</c>-annotated classes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>configurations</code> - The configuration classes.  Can be <jk>null</jk> or empty (no-op); <jk>null</jk> elements are ignored.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -728,7 +724,7 @@ implements <a href="../commons/inject/BeanStoreOverridable.html" title="interfac
 <li>
 <section class="detail" id="beanStore(org.apache.juneau.commons.inject.WritableBeanStore)">
 <h3>beanStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-571">beanStore</a></span><wbr><span class="parameters">(<a href="../commons/inject/WritableBeanStore.html" title="interface in org.apache.juneau.commons.inject">WritableBeanStore</a>&nbsp;beanStore)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-568">beanStore</a></span><wbr><span class="parameters">(<a href="../commons/inject/WritableBeanStore.html" title="interface in org.apache.juneau.commons.inject">WritableBeanStore</a>&nbsp;beanStore)</span></div>
 <div class="block">Specifies an external <a href="../commons/inject/WritableBeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>WritableBeanStore</code></a> to use instead of constructing a fresh one.
 
  <p>
@@ -742,15 +738,13 @@ implements <a href="../commons/inject/BeanStoreOverridable.html" title="interfac
 <dd><code>beanStore</code> - The external bean store.  Can be <jk>null</jk> to use a fresh internal store.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="overridingBeanStore(org.apache.juneau.commons.inject.BeanStore)">
 <h3>overridingBeanStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-599">overridingBeanStore</a></span><wbr><span class="parameters">(<a href="../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-595">overridingBeanStore</a></span><wbr><span class="parameters">(<a href="../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;store)</span></div>
 <div class="block">Installs the supplied <a href="../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject"><code>BeanStore</code></a> as the <code>overridingParent</code> of this microservice's
  bean store.
 
@@ -775,15 +769,13 @@ implements <a href="../commons/inject/BeanStoreOverridable.html" title="interfac
 <dd><code>store</code> - The override layer.  Can be <jk>null</jk> to clear a previously-set value.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="resolveFile(java.lang.String)">
 <h3>resolveFile</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-614">resolveFile</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/microservice/Microservice.Builder.html#line-610">resolveFile</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <div class="block">Resolves the specified path.
 
  <p>

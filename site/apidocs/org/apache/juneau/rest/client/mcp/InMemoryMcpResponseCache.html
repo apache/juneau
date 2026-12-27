@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="McpResponseCache.html" title="interface in org.apache.juneau.rest.client.mcp">McpResponseCache</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-45">InMemoryMcpResponseCache</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-43">InMemoryMcpResponseCache</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="McpResponseCache.html" title="interface in org.apache.juneau.rest.client.mcp">McpResponseCache</a></span></div>
 <div class="block">Built-in, process-local, in-memory default implementation of <a href="McpResponseCache.html" title="interface in org.apache.juneau.rest.client.mcp"><code>McpResponseCache</code></a>.
@@ -102,10 +102,6 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 
  <p>
  This class is thread-safe (a synchronized <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link"><code>LinkedHashMap</code></a> in access-order/LRU mode).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -199,7 +195,7 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="DEFAULT_MAX_ENTRIES">
 <h3>DEFAULT_MAX_ENTRIES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-54">DEFAULT_MAX_ENTRIES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-52">DEFAULT_MAX_ENTRIES</a></span></div>
 <div class="block">Default maximum number of entries (across all scopes combined) retained before the least-recently-used
  entry is evicted to make room for a new one. See the class javadoc's size-bound/eviction-policy note.</div>
 <dl class="notes">
@@ -223,7 +219,7 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>InMemoryMcpResponseCache</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-65">InMemoryMcpResponseCache</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-63">InMemoryMcpResponseCache</a></span>()</div>
 <div class="block">Constructor. Uses the system clock (<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#currentTimeMillis()" title="class or interface in java.lang" class="external-link"><code>System.currentTimeMillis()</code></a>) for TTL expiry and
  <a href="#DEFAULT_MAX_ENTRIES"><code>DEFAULT_MAX_ENTRIES</code></a> as the size cap.</div>
 </section>
@@ -231,7 +227,7 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="&lt;init&gt;(int)">
 <h3>InMemoryMcpResponseCache</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-76">InMemoryMcpResponseCache</a></span><wbr><span class="parameters">(int&nbsp;maxEntries)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-74">InMemoryMcpResponseCache</a></span><wbr><span class="parameters">(int&nbsp;maxEntries)</span></div>
 <div class="block">Constructor with an explicit size cap. Uses the system clock (<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#currentTimeMillis()" title="class or interface in java.lang" class="external-link"><code>System.currentTimeMillis()</code></a>) for TTL
  expiry.</div>
 <dl class="notes">
@@ -252,7 +248,7 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="get(java.lang.String,java.lang.String)">
 <h3>get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-109">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scope,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-107">get</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scope,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="McpResponseCache.html#get(java.lang.String,java.lang.String)">McpResponseCache</a></code></span></div>
 <div class="block">Looks up a cached value.</div>
@@ -270,7 +266,7 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="put(java.lang.String,java.lang.String,java.lang.Object,long)">
 <h3>put</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-126">put</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scope,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-124">put</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scope,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  long&nbsp;ttlMs)</span></div>
@@ -290,7 +286,7 @@ implements <a href="McpResponseCache.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="clear()">
 <h3>clear</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-135">clear</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.html#line-133">clear</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="McpResponseCache.html#clear()">McpResponseCache</a></code></span></div>
 <div class="block">Removes all cached entries across all scopes.</div>
 <dl class="notes">

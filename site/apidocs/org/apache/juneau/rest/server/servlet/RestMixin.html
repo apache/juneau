@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../management/DumpsMixin.html" title="class in org.apache.juneau.rest.server.management">DumpsMixin</a></code>, <code><a href="../ops/ErrorMixin.html" title="class in org.apache.juneau.rest.server.ops">ErrorMixin</a></code>, <code><a href="../convention/FaviconMixin.html" title="class in org.apache.juneau.rest.server.convention">FaviconMixin</a></code>, <code><a href="../health/HealthMixin.html" title="class in org.apache.juneau.rest.server.health">HealthMixin</a></code>, <code><a href="../ops/HtdocMixin.html" title="class in org.apache.juneau.rest.server.ops">HtdocMixin</a></code>, <code><a href="../../../microservice/management/InfoMixin.html" title="class in org.apache.juneau.microservice.management">InfoMixin</a></code>, <code><a href="../management/LoggersMixin.html" title="class in org.apache.juneau.rest.server.management">LoggersMixin</a></code>, <code><a href="../metrics/micrometer/MetricsMixin.html" title="class in org.apache.juneau.rest.server.metrics.micrometer">MetricsMixin</a></code>, <code><a href="../ops/NavigationMixin.html" title="class in org.apache.juneau.rest.server.ops">NavigationMixin</a></code>, <code><a href="../convention/SeoMixin.html" title="class in org.apache.juneau.rest.server.convention">SeoMixin</a></code>, <code><a href="../ops/StatsMixin.html" title="class in org.apache.juneau.rest.server.ops">StatsMixin</a></code>, <code><a href="../convention/VersionMixin.html" title="class in org.apache.juneau.rest.server.convention">VersionMixin</a></code>, <code><a href="../convention/WellKnownMixin.html" title="class in org.apache.juneau.rest.server.convention">WellKnownMixin</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-76">RestMixin</a></span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-74">RestMixin</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Optional base class for <c>@Rest</c> mixin classes &mdash; the third sibling of <a href="RestServlet.html" title="class in org.apache.juneau.rest.server.servlet"><code>RestServlet</code></a>
  (servlet flavor) and <a href="RestResource.html" title="class in org.apache.juneau.rest.server.servlet"><code>RestResource</code></a> (child-resource flavor), completing the
@@ -133,10 +133,6 @@ loadScripts(document, 'script');</script>
    <li class='jm'><a href="#getHostContext()"><code>getHostContext()</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -236,14 +232,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>RestMixin</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-100">RestMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-98">RestMixin</a></span>()</div>
 <div class="block">Default constructor.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.RestBuilder)">
 <h3>RestMixin</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-107">RestMixin</a></span><wbr><span class="parameters">(<a href="../RestBuilder.html" title="interface in org.apache.juneau.rest.server">RestBuilder</a>&lt;?&gt;&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-105">RestMixin</a></span><wbr><span class="parameters">(<a href="../RestBuilder.html" title="interface in org.apache.juneau.rest.server">RestBuilder</a>&lt;?&gt;&nbsp;builder)</span></div>
 <div class="block">Builder-injection constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -262,7 +258,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRestBuilder()">
 <h3>getRestBuilder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../RestBuilder.html" title="interface in org.apache.juneau.rest.server">RestBuilder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-116">getRestBuilder</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../RestBuilder.html" title="interface in org.apache.juneau.rest.server">RestBuilder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-114">getRestBuilder</a></span>()</div>
 <div class="block">Returns the programmatic configuration builder stashed on this mixin, or <jk>null</jk> if none.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -274,7 +270,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="builder(java.lang.Class)">
 <h3>builder</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;R extends <a href="RestMixin.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin</a>&gt;</span>
-<span class="return-type"><a href="RestMixin.DefaultBuilder.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin.DefaultBuilder</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-130">builder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;R&gt;&nbsp;type)</span></div>
+<span class="return-type"><a href="RestMixin.DefaultBuilder.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin.DefaultBuilder</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-128">builder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;R&gt;&nbsp;type)</span></div>
 <div class="block">Creates a new fluent builder for programmatically configuring an instance of the specified mixin type.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -289,7 +285,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setContext(org.apache.juneau.rest.server.RestContext)">
 <h3>setContext</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-146">setContext</a></span><wbr><span class="parameters">(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-144">setContext</a></span><wbr><span class="parameters">(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;value)</span></div>
 <div class="block">Captures the per-mixin <a href="../RestContext.html" title="class in org.apache.juneau.rest.server"><code>RestContext</code></a> sub-context this mixin instance is bound to.
 
  <p>
@@ -307,7 +303,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getHostContext()">
 <h3>getHostContext</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-174">getHostContext</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/servlet/RestMixin.html#line-171">getHostContext</a></span>()</div>
 <div class="block">Returns the <a href="../RestContext.html" title="class in org.apache.juneau.rest.server"><code>RestContext</code></a> of the host (mixed-into) resource this mixin is composed into.
 
  <p>
@@ -330,8 +326,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The host resource's <a href="../RestContext.html" title="class in org.apache.juneau.rest.server"><code>RestContext</code></a>, or <code>null</code> when this mixin is not composed into a host.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>

@@ -38,9 +38,9 @@
 <span class="source-line-no">025</span><span id="line-25">import java.text.*;</span>
 <span class="source-line-no">026</span><span id="line-26">import java.time.*;</span>
 <span class="source-line-no">027</span><span id="line-27">import java.util.*;</span>
-<span class="source-line-no">028</span><span id="line-28"></span>
-<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.commons.inject.*;</span>
-<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.commons.utils.*;</span>
+<span class="source-line-no">028</span><span id="line-28">import java.util.logging.*;</span>
+<span class="source-line-no">029</span><span id="line-29"></span>
+<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.commons.inject.*;</span>
 <span class="source-line-no">031</span><span id="line-31">import org.apache.juneau.rest.auth.oauth.flow.*;</span>
 <span class="source-line-no">032</span><span id="line-32">import org.apache.juneau.rest.server.auth.*;</span>
 <span class="source-line-no">033</span><span id="line-33"></span>
@@ -114,13 +114,13 @@
 <span class="source-line-no">101</span><span id="line-101"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7517"&gt;RFC 7517 — JSON Web Key&lt;/a&gt;</span>
 <span class="source-line-no">102</span><span id="line-102"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards"&gt;AuthN Guards — Bearer / API-Key / JWT&lt;/a&gt;</span>
 <span class="source-line-no">103</span><span id="line-103"> * &lt;/ul&gt;</span>
-<span class="source-line-no">104</span><span id="line-104"> *</span>
-<span class="source-line-no">105</span><span id="line-105"> * @since 10.0.0</span>
-<span class="source-line-no">106</span><span id="line-106"> */</span>
-<span class="source-line-no">107</span><span id="line-107">@SuppressWarnings({</span>
-<span class="source-line-no">108</span><span id="line-108">   "java:S1192" // Duplicate string literals are JWT claim names and algorithm identifiers; intentional</span>
-<span class="source-line-no">109</span><span id="line-109">})</span>
-<span class="source-line-no">110</span><span id="line-110">public class JwtTokenValidator implements TokenValidator {</span>
+<span class="source-line-no">104</span><span id="line-104"> */</span>
+<span class="source-line-no">105</span><span id="line-105">@SuppressWarnings({</span>
+<span class="source-line-no">106</span><span id="line-106">   "java:S1192" // Duplicate string literals are JWT claim names and algorithm identifiers; intentional</span>
+<span class="source-line-no">107</span><span id="line-107">})</span>
+<span class="source-line-no">108</span><span id="line-108">public class JwtTokenValidator implements TokenValidator {</span>
+<span class="source-line-no">109</span><span id="line-109"></span>
+<span class="source-line-no">110</span><span id="line-110">   private static final Logger LOG = Logger.getLogger(JwtTokenValidator.class.getName());</span>
 <span class="source-line-no">111</span><span id="line-111"></span>
 <span class="source-line-no">112</span><span id="line-112">   /** Maximum clock-skew tolerance the builder will accept. */</span>
 <span class="source-line-no">113</span><span id="line-113">   private static final Duration MAX_CLOCK_SKEW = Duration.ofSeconds(300);</span>
@@ -504,106 +504,113 @@
 <span class="source-line-no">491</span><span id="line-491">      if (alg == null || eq(Algorithm.NONE, alg))</span>
 <span class="source-line-no">492</span><span id="line-492">         throw new AuthenticationException("JWT alg \"none\" is not permitted")</span>
 <span class="source-line-no">493</span><span id="line-493">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"alg=none rejected\"");</span>
-<span class="source-line-no">494</span><span id="line-494">      if (! algorithms.contains(alg))</span>
-<span class="source-line-no">495</span><span id="line-495">         throw new AuthenticationException("JWT algorithm not allowlisted: " + alg)</span>
-<span class="source-line-no">496</span><span id="line-496">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"algorithm not allowed\"");</span>
-<span class="source-line-no">497</span><span id="line-497"></span>
-<span class="source-line-no">498</span><span id="line-498">      // Verify signature.</span>
-<span class="source-line-no">499</span><span id="line-499">      var processor = new DefaultJWTProcessor&lt;SecurityContext&gt;();</span>
-<span class="source-line-no">500</span><span id="line-500">      processor.setJWSTypeVerifier(new DefaultJOSEObjectTypeVerifier&lt;&gt;(null, JOSEObjectType.JWT,</span>
-<span class="source-line-no">501</span><span id="line-501">         new JOSEObjectType("at+jwt"), new JOSEObjectType("application/at+jwt")));</span>
-<span class="source-line-no">502</span><span id="line-502">      processor.setJWSKeySelector(new JWSVerificationKeySelector&lt;&gt;(algorithms, jwkSource));</span>
-<span class="source-line-no">503</span><span id="line-503">      // Disable nimbus' internal claims verifier — we run our own below so we control the Clock.</span>
-<span class="source-line-no">504</span><span id="line-504">      processor.setJWTClaimsSetVerifier((claims, ctx) -&gt; { /* no-op */ });</span>
-<span class="source-line-no">505</span><span id="line-505"></span>
-<span class="source-line-no">506</span><span id="line-506">      JWTClaimsSet claims;</span>
-<span class="source-line-no">507</span><span id="line-507">      try {</span>
-<span class="source-line-no">508</span><span id="line-508">         claims = processor.process(jwt2, null);</span>
-<span class="source-line-no">509</span><span id="line-509">      } catch (BadJOSEException e) {</span>
-<span class="source-line-no">510</span><span id="line-510">         throw new AuthenticationException(e, "JWT validation failed: " + e.getMessage())</span>
-<span class="source-line-no">511</span><span id="line-511">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"" + sanitize(e.getMessage()) + "\"");</span>
-<span class="source-line-no">512</span><span id="line-512">      } catch (JOSEException e) {</span>
-<span class="source-line-no">513</span><span id="line-513">         throw new AuthenticationException(e, "JWT signature verification failed")</span>
-<span class="source-line-no">514</span><span id="line-514">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"signature verification failed\"");</span>
-<span class="source-line-no">515</span><span id="line-515">      }</span>
-<span class="source-line-no">516</span><span id="line-516"></span>
-<span class="source-line-no">517</span><span id="line-517">      verifyClaims(claims);</span>
-<span class="source-line-no">518</span><span id="line-518">      verifyTokenType(jwt2.getHeader(), claims);</span>
+<span class="source-line-no">494</span><span id="line-494">      if (! algorithms.contains(alg)) {</span>
+<span class="source-line-no">495</span><span id="line-495">         LOG.fine(() -&gt; "JWT algorithm not allowlisted: " + loggable(alg.getName()));</span>
+<span class="source-line-no">496</span><span id="line-496">         throw new AuthenticationException("JWT algorithm not allowlisted")</span>
+<span class="source-line-no">497</span><span id="line-497">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"algorithm not allowed\"");</span>
+<span class="source-line-no">498</span><span id="line-498">      }</span>
+<span class="source-line-no">499</span><span id="line-499"></span>
+<span class="source-line-no">500</span><span id="line-500">      // Verify signature.</span>
+<span class="source-line-no">501</span><span id="line-501">      var processor = new DefaultJWTProcessor&lt;SecurityContext&gt;();</span>
+<span class="source-line-no">502</span><span id="line-502">      processor.setJWSTypeVerifier(new DefaultJOSEObjectTypeVerifier&lt;&gt;(null, JOSEObjectType.JWT,</span>
+<span class="source-line-no">503</span><span id="line-503">         new JOSEObjectType("at+jwt"), new JOSEObjectType("application/at+jwt")));</span>
+<span class="source-line-no">504</span><span id="line-504">      processor.setJWSKeySelector(new JWSVerificationKeySelector&lt;&gt;(algorithms, jwkSource));</span>
+<span class="source-line-no">505</span><span id="line-505">      // Disable nimbus' internal claims verifier — we run our own below so we control the Clock.</span>
+<span class="source-line-no">506</span><span id="line-506">      processor.setJWTClaimsSetVerifier((claims, ctx) -&gt; { /* no-op */ });</span>
+<span class="source-line-no">507</span><span id="line-507"></span>
+<span class="source-line-no">508</span><span id="line-508">      JWTClaimsSet claims;</span>
+<span class="source-line-no">509</span><span id="line-509">      try {</span>
+<span class="source-line-no">510</span><span id="line-510">         claims = processor.process(jwt2, null);</span>
+<span class="source-line-no">511</span><span id="line-511">      } catch (BadJOSEException e) {</span>
+<span class="source-line-no">512</span><span id="line-512">         // The processor's message can carry caller-supplied header values, so only fixed text is reported.</span>
+<span class="source-line-no">513</span><span id="line-513">         throw new AuthenticationException(e, "JWT validation failed: signature or header not accepted")</span>
+<span class="source-line-no">514</span><span id="line-514">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"token not accepted\"");</span>
+<span class="source-line-no">515</span><span id="line-515">      } catch (JOSEException e) {</span>
+<span class="source-line-no">516</span><span id="line-516">         throw new AuthenticationException(e, "JWT signature verification failed")</span>
+<span class="source-line-no">517</span><span id="line-517">            .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"signature verification failed\"");</span>
+<span class="source-line-no">518</span><span id="line-518">      }</span>
 <span class="source-line-no">519</span><span id="line-519"></span>
-<span class="source-line-no">520</span><span id="line-520">      var subject = claims.getSubject();</span>
-<span class="source-line-no">521</span><span id="line-521">      if (isBlank(subject))</span>
-<span class="source-line-no">522</span><span id="line-522">         throw reject("\"sub\" claim is required");</span>
-<span class="source-line-no">523</span><span id="line-523">      return new ClaimsPrincipal(subject, claims.toJSONObject());</span>
-<span class="source-line-no">524</span><span id="line-524">   }</span>
-<span class="source-line-no">525</span><span id="line-525"></span>
-<span class="source-line-no">526</span><span id="line-526">   private void verifyClaims(JWTClaimsSet claims) throws AuthenticationException {</span>
-<span class="source-line-no">527</span><span id="line-527">      // Required claims: iss, aud, exp, nbf are non-negotiable defaults.</span>
-<span class="source-line-no">528</span><span id="line-528">      var iss = claims.getIssuer();</span>
-<span class="source-line-no">529</span><span id="line-529">      if (isBlank(iss))</span>
-<span class="source-line-no">530</span><span id="line-530">         throw reject("\"iss\" claim is required");</span>
-<span class="source-line-no">531</span><span id="line-531">      if (neq(issuer, iss))</span>
-<span class="source-line-no">532</span><span id="line-532">         throw reject("\"iss\" claim does not match expected issuer");</span>
-<span class="source-line-no">533</span><span id="line-533"></span>
-<span class="source-line-no">534</span><span id="line-534">      var aud = claims.getAudience();</span>
-<span class="source-line-no">535</span><span id="line-535">      if (ie(aud))</span>
-<span class="source-line-no">536</span><span id="line-536">         throw reject("\"aud\" claim is required");</span>
-<span class="source-line-no">537</span><span id="line-537">      if (! aud.contains(audience))</span>
-<span class="source-line-no">538</span><span id="line-538">         throw reject("\"aud\" claim does not include expected audience");</span>
-<span class="source-line-no">539</span><span id="line-539"></span>
-<span class="source-line-no">540</span><span id="line-540">      var exp = claims.getExpirationTime();</span>
-<span class="source-line-no">541</span><span id="line-541">      if (exp == null)</span>
-<span class="source-line-no">542</span><span id="line-542">         throw reject("\"exp\" claim is required");</span>
-<span class="source-line-no">543</span><span id="line-543">      var nbf = claims.getNotBeforeTime();</span>
-<span class="source-line-no">544</span><span id="line-544">      if (nbf == null)</span>
-<span class="source-line-no">545</span><span id="line-545">         throw reject("\"nbf\" claim is required");</span>
-<span class="source-line-no">546</span><span id="line-546"></span>
-<span class="source-line-no">547</span><span id="line-547">      var now = clock.instant();</span>
-<span class="source-line-no">548</span><span id="line-548">      if (exp.toInstant().plus(clockSkew).isBefore(now))</span>
-<span class="source-line-no">549</span><span id="line-549">         throw reject("token has expired");</span>
-<span class="source-line-no">550</span><span id="line-550">      if (nbf.toInstant().minus(clockSkew).isAfter(now))</span>
-<span class="source-line-no">551</span><span id="line-551">         throw reject("token not yet valid");</span>
-<span class="source-line-no">552</span><span id="line-552">   }</span>
-<span class="source-line-no">553</span><span id="line-553"></span>
-<span class="source-line-no">554</span><span id="line-554">   private void verifyTokenType(JWSHeader header, JWTClaimsSet claims) throws AuthenticationException {</span>
-<span class="source-line-no">555</span><span id="line-555">      var typ = header.getType() == null ? null : header.getType().getType();</span>
-<span class="source-line-no">556</span><span id="line-556">      if (typ != null) {</span>
-<span class="source-line-no">557</span><span id="line-557">         var t = typ.toLowerCase(Locale.ROOT);</span>
-<span class="source-line-no">558</span><span id="line-558">         if (eq(t, "id_token") || eq(t, "logout+jwt") || eq(t, "secevent+jwt"))</span>
-<span class="source-line-no">559</span><span id="line-559">            throw reject("token type is not an access token");</span>
-<span class="source-line-no">560</span><span id="line-560">      }</span>
-<span class="source-line-no">561</span><span id="line-561">      if (requireAccessTokenType) {</span>
-<span class="source-line-no">562</span><span id="line-562">         var t = typ == null ? "" : typ.toLowerCase(Locale.ROOT);</span>
-<span class="source-line-no">563</span><span id="line-563">         if (! (eq(t, "at+jwt") || eq(t, "application/at+jwt")))</span>
-<span class="source-line-no">564</span><span id="line-564">            throw reject("token type must be at+jwt");</span>
-<span class="source-line-no">565</span><span id="line-565">      }</span>
-<span class="source-line-no">566</span><span id="line-566">      var use = claims.getClaim("token_use");</span>
-<span class="source-line-no">567</span><span id="line-567">      if (use != null &amp;&amp; neq("access", use))</span>
-<span class="source-line-no">568</span><span id="line-568">         throw reject("token is not an access token");</span>
-<span class="source-line-no">569</span><span id="line-569">      if (claims.getClaim("nonce") != null || claims.getClaim("at_hash") != null || claims.getClaim("events") != null)</span>
-<span class="source-line-no">570</span><span id="line-570">         throw reject("token carries ID-token or logout-token claims");</span>
-<span class="source-line-no">571</span><span id="line-571">   }</span>
-<span class="source-line-no">572</span><span id="line-572"></span>
-<span class="source-line-no">573</span><span id="line-573">   private static AuthenticationException reject(String reason) {</span>
-<span class="source-line-no">574</span><span id="line-574">      return new AuthenticationException("JWT validation failed: " + reason)</span>
-<span class="source-line-no">575</span><span id="line-575">         .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"" + sanitize(reason) + "\"");</span>
-<span class="source-line-no">576</span><span id="line-576">   }</span>
-<span class="source-line-no">577</span><span id="line-577"></span>
-<span class="source-line-no">578</span><span id="line-578">   private static JWKSource&lt;SecurityContext&gt; createRemoteJwkSource(URI jwksUrl) {</span>
-<span class="source-line-no">579</span><span id="line-579">      try {</span>
-<span class="source-line-no">580</span><span id="line-580">         return JWKSourceBuilder.&lt;SecurityContext&gt;create(jwksUrl.toURL(), new JwksResourceRetriever()).outageTolerant(false).build();</span>
-<span class="source-line-no">581</span><span id="line-581">      } catch (MalformedURLException e) {</span>
-<span class="source-line-no">582</span><span id="line-582">         throw iaex(e, "Invalid JWKS URL: %s", jwksUrl);</span>
-<span class="source-line-no">583</span><span id="line-583">      }</span>
-<span class="source-line-no">584</span><span id="line-584">   }</span>
-<span class="source-line-no">585</span><span id="line-585"></span>
-<span class="source-line-no">586</span><span id="line-586">   private static String sanitize(String s) {</span>
-<span class="source-line-no">587</span><span id="line-587">      // Don't echo arbitrary characters into a WWW-Authenticate header value.</span>
-<span class="source-line-no">588</span><span id="line-588">      // Both call sites pass a non-null message: reject(String) always passes a string literal, and the</span>
-<span class="source-line-no">589</span><span id="line-589">      // BadJOSEException branch in validate() only ever catches Nimbus exceptions thrown (for a SignedJWT) with a</span>
-<span class="source-line-no">590</span><span id="line-590">      // literal, non-null message.</span>
-<span class="source-line-no">591</span><span id="line-591">      return s.replaceAll("[\"\\r\\n]", " ");</span>
-<span class="source-line-no">592</span><span id="line-592">   }</span>
-<span class="source-line-no">593</span><span id="line-593">}</span>
+<span class="source-line-no">520</span><span id="line-520">      verifyClaims(claims);</span>
+<span class="source-line-no">521</span><span id="line-521">      verifyTokenType(jwt2.getHeader(), claims);</span>
+<span class="source-line-no">522</span><span id="line-522"></span>
+<span class="source-line-no">523</span><span id="line-523">      var subject = claims.getSubject();</span>
+<span class="source-line-no">524</span><span id="line-524">      if (isBlank(subject))</span>
+<span class="source-line-no">525</span><span id="line-525">         throw reject("\"sub\" claim is required");</span>
+<span class="source-line-no">526</span><span id="line-526">      return new ClaimsPrincipal(subject, claims.toJSONObject());</span>
+<span class="source-line-no">527</span><span id="line-527">   }</span>
+<span class="source-line-no">528</span><span id="line-528"></span>
+<span class="source-line-no">529</span><span id="line-529">   private void verifyClaims(JWTClaimsSet claims) throws AuthenticationException {</span>
+<span class="source-line-no">530</span><span id="line-530">      // Required claims: iss, aud, exp, nbf are non-negotiable defaults.</span>
+<span class="source-line-no">531</span><span id="line-531">      var iss = claims.getIssuer();</span>
+<span class="source-line-no">532</span><span id="line-532">      if (isBlank(iss))</span>
+<span class="source-line-no">533</span><span id="line-533">         throw reject("\"iss\" claim is required");</span>
+<span class="source-line-no">534</span><span id="line-534">      if (neq(issuer, iss))</span>
+<span class="source-line-no">535</span><span id="line-535">         throw reject("\"iss\" claim does not match expected issuer");</span>
+<span class="source-line-no">536</span><span id="line-536"></span>
+<span class="source-line-no">537</span><span id="line-537">      var aud = claims.getAudience();</span>
+<span class="source-line-no">538</span><span id="line-538">      if (ie(aud))</span>
+<span class="source-line-no">539</span><span id="line-539">         throw reject("\"aud\" claim is required");</span>
+<span class="source-line-no">540</span><span id="line-540">      if (! aud.contains(audience))</span>
+<span class="source-line-no">541</span><span id="line-541">         throw reject("\"aud\" claim does not include expected audience");</span>
+<span class="source-line-no">542</span><span id="line-542"></span>
+<span class="source-line-no">543</span><span id="line-543">      var exp = claims.getExpirationTime();</span>
+<span class="source-line-no">544</span><span id="line-544">      if (exp == null)</span>
+<span class="source-line-no">545</span><span id="line-545">         throw reject("\"exp\" claim is required");</span>
+<span class="source-line-no">546</span><span id="line-546">      var nbf = claims.getNotBeforeTime();</span>
+<span class="source-line-no">547</span><span id="line-547">      if (nbf == null)</span>
+<span class="source-line-no">548</span><span id="line-548">         throw reject("\"nbf\" claim is required");</span>
+<span class="source-line-no">549</span><span id="line-549"></span>
+<span class="source-line-no">550</span><span id="line-550">      var now = clock.instant();</span>
+<span class="source-line-no">551</span><span id="line-551">      if (exp.toInstant().plus(clockSkew).isBefore(now))</span>
+<span class="source-line-no">552</span><span id="line-552">         throw reject("token has expired");</span>
+<span class="source-line-no">553</span><span id="line-553">      if (nbf.toInstant().minus(clockSkew).isAfter(now))</span>
+<span class="source-line-no">554</span><span id="line-554">         throw reject("token not yet valid");</span>
+<span class="source-line-no">555</span><span id="line-555">   }</span>
+<span class="source-line-no">556</span><span id="line-556"></span>
+<span class="source-line-no">557</span><span id="line-557">   private void verifyTokenType(JWSHeader header, JWTClaimsSet claims) throws AuthenticationException {</span>
+<span class="source-line-no">558</span><span id="line-558">      var typ = header.getType() == null ? null : header.getType().getType();</span>
+<span class="source-line-no">559</span><span id="line-559">      if (typ != null) {</span>
+<span class="source-line-no">560</span><span id="line-560">         var t = typ.toLowerCase(Locale.ROOT);</span>
+<span class="source-line-no">561</span><span id="line-561">         if (eq(t, "id_token") || eq(t, "logout+jwt") || eq(t, "secevent+jwt"))</span>
+<span class="source-line-no">562</span><span id="line-562">            throw reject("token type is not an access token");</span>
+<span class="source-line-no">563</span><span id="line-563">      }</span>
+<span class="source-line-no">564</span><span id="line-564">      if (requireAccessTokenType) {</span>
+<span class="source-line-no">565</span><span id="line-565">         var t = typ == null ? "" : typ.toLowerCase(Locale.ROOT);</span>
+<span class="source-line-no">566</span><span id="line-566">         if (! (eq(t, "at+jwt") || eq(t, "application/at+jwt")))</span>
+<span class="source-line-no">567</span><span id="line-567">            throw reject("token type must be at+jwt");</span>
+<span class="source-line-no">568</span><span id="line-568">      }</span>
+<span class="source-line-no">569</span><span id="line-569">      var use = claims.getClaim("token_use");</span>
+<span class="source-line-no">570</span><span id="line-570">      if (use != null &amp;&amp; neq("access", use))</span>
+<span class="source-line-no">571</span><span id="line-571">         throw reject("token is not an access token");</span>
+<span class="source-line-no">572</span><span id="line-572">      if (claims.getClaim("nonce") != null || claims.getClaim("at_hash") != null || claims.getClaim("events") != null)</span>
+<span class="source-line-no">573</span><span id="line-573">         throw reject("token carries ID-token or logout-token claims");</span>
+<span class="source-line-no">574</span><span id="line-574">   }</span>
+<span class="source-line-no">575</span><span id="line-575"></span>
+<span class="source-line-no">576</span><span id="line-576">   private static String loggable(String value) {</span>
+<span class="source-line-no">577</span><span id="line-577">      if (value == null)</span>
+<span class="source-line-no">578</span><span id="line-578">         return null;</span>
+<span class="source-line-no">579</span><span id="line-579">      var v = abbreviate(value, 64);</span>
+<span class="source-line-no">580</span><span id="line-580">      return v.replaceAll("[^\\x20-\\x7E]", "?");</span>
+<span class="source-line-no">581</span><span id="line-581">   }</span>
+<span class="source-line-no">582</span><span id="line-582"></span>
+<span class="source-line-no">583</span><span id="line-583">   private static AuthenticationException reject(String reason) {</span>
+<span class="source-line-no">584</span><span id="line-584">      return new AuthenticationException("JWT validation failed: " + reason)</span>
+<span class="source-line-no">585</span><span id="line-585">         .wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"" + sanitize(reason) + "\"");</span>
+<span class="source-line-no">586</span><span id="line-586">   }</span>
+<span class="source-line-no">587</span><span id="line-587"></span>
+<span class="source-line-no">588</span><span id="line-588">   private static JWKSource&lt;SecurityContext&gt; createRemoteJwkSource(URI jwksUrl) {</span>
+<span class="source-line-no">589</span><span id="line-589">      try {</span>
+<span class="source-line-no">590</span><span id="line-590">         return JWKSourceBuilder.&lt;SecurityContext&gt;create(jwksUrl.toURL(), new JwksResourceRetriever()).outageTolerant(false).build();</span>
+<span class="source-line-no">591</span><span id="line-591">      } catch (MalformedURLException e) {</span>
+<span class="source-line-no">592</span><span id="line-592">         throw iaex(e, "Invalid JWKS URL: %s", jwksUrl);</span>
+<span class="source-line-no">593</span><span id="line-593">      }</span>
+<span class="source-line-no">594</span><span id="line-594">   }</span>
+<span class="source-line-no">595</span><span id="line-595"></span>
+<span class="source-line-no">596</span><span id="line-596">   private static String sanitize(String s) {</span>
+<span class="source-line-no">597</span><span id="line-597">      // Only printable ASCII (minus quote and backslash) is allowed in a WWW-Authenticate header value.</span>
+<span class="source-line-no">598</span><span id="line-598">      return s.replaceAll("[^\\x20\\x21\\x23-\\x5B\\x5D-\\x7E]", " ");</span>
+<span class="source-line-no">599</span><span id="line-599">   }</span>
+<span class="source-line-no">600</span><span id="line-600">}</span>
 
 
 

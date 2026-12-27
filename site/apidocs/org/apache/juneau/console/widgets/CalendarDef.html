@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Widget.html" title="interface in org.apache.juneau.console.widgets">Widget</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-45">CalendarDef</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-43">CalendarDef</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Widget.html" title="interface in org.apache.juneau.console.widgets">Widget</a></span></div>
 <div class="block">A reusable month-calendar definition: month/year navigation, event categories, and a display-only legend
@@ -100,10 +100,6 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
  enhancement); the runtime then computes each month client-side and hydrates events from a same-origin, data-only
  per-month GET whose envelope is <code>{contractVersion, year, month, events}</code>.  When <a href="#endpoint"><code>endpoint</code></a> is
  <jk>null</jk> the calendar is seed-only and month navigation is disabled.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -330,7 +326,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-63">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-61">CONTRACT_VERSION</a></span></div>
 <div class="block">The frozen contract version for the per-month event GET envelope and the stamped
  <code>data-juneau-calendar-contract</code> attribute.  Serialized as the JSON <b>string</b> <code>"2"</code> (a numeric
  <code>2</code> would fail the client's strict <code>===</code> handshake).
@@ -355,7 +351,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="DEFAULT_MAX_PER_DAY">
 <h3>DEFAULT_MAX_PER_DAY</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-66">DEFAULT_MAX_PER_DAY</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-64">DEFAULT_MAX_PER_DAY</a></span></div>
 <div class="block">The default chip cap per day cell before collapsing into "+N more".</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -370,7 +366,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="MAX_LANES_PER_WEEK">
 <h3>MAX_LANES_PER_WEEK</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-76">MAX_LANES_PER_WEEK</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-74">MAX_LANES_PER_WEEK</a></span></div>
 <div class="block">The hard internal ceiling on spanning-bar lanes in one week row.
 
  <p>
@@ -390,14 +386,14 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-82">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-80">id</a></span></div>
 <div class="block">Required, non-blank instance id; charset <code>[A-Za-z][A-Za-z0-9_-]*</code>.  Emitted as <code>data-juneau-calendar</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="endpoint">
 <h3>endpoint</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-88">endpoint</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-86">endpoint</a></span></div>
 <div class="block">Same-origin path template for the per-month event GET; must contain <code>{year}</code> and <code>{month}</code>.
  May be <jk>null</jk>: seed-only, with month navigation disabled.</div>
 </section>
@@ -405,49 +401,49 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="categories">
 <h3>categories</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-91">categories</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-89">categories</a></span></div>
 <div class="block">Declared event categories, in legend display order.  A referenced <code>categoryId</code> must be declared here.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="events">
 <h3>events</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-94">events</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-92">events</a></span></div>
 <div class="block">Optional initial-month seed events, painted into the initial month server-side and embedded as the sidecar.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="view">
 <h3>view</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-97">view</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-95">view</a></span></div>
 <div class="block">Which view to render; v1 supports <a href="CalendarDef.CalendarView.html#MONTH"><code>CalendarDef.CalendarView.MONTH</code></a> only.  Defaults to <code>MONTH</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="weekStart">
 <h3>weekStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.WeekStart.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-100">weekStart</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.WeekStart.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-98">weekStart</a></span></div>
 <div class="block">First column of the week grid; defaults to <a href="CalendarDef.WeekStart.html#SUNDAY"><code>CalendarDef.WeekStart.SUNDAY</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="initialMonth">
 <h3>initialMonth</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-103">initialMonth</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-101">initialMonth</a></span></div>
 <div class="block">Optional 1-based initial month (<code>1..12</code>); paired with <a href="#initialYear"><code>initialYear</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="initialYear">
 <h3>initialYear</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-106">initialYear</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-104">initialYear</a></span></div>
 <div class="block">Optional initial year; paired with <a href="#initialMonth"><code>initialMonth</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="maxPerDay">
 <h3>maxPerDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-109">maxPerDay</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-107">maxPerDay</a></span></div>
 <div class="block">Optional max chips per day before "+N more"; defaults to <a href="#DEFAULT_MAX_PER_DAY"><code>DEFAULT_MAX_PER_DAY</code></a>.</div>
 </section>
 </li>
@@ -462,7 +458,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CalendarDef</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-48">CalendarDef</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-46">CalendarDef</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -476,7 +472,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-116">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-114">create</a></span>()</div>
 <div class="block">Creates an empty calendar definition.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -487,7 +483,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="id(java.lang.String)">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-126">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-124">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the instance id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -500,7 +496,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="endpoint(java.lang.String)">
 <h3>endpoint</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-138">endpoint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-136">endpoint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the per-month event GET template.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -514,7 +510,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="categories(org.apache.juneau.console.widgets.EventCategory...)">
 <h3>categories</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-149">categories</a></span><wbr><span class="parameters">(<a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-147">categories</a></span><wbr><span class="parameters">(<a href="EventCategory.html" title="class in org.apache.juneau.console.widgets">EventCategory</a>...&nbsp;value)</span></div>
 <div class="block">Sets the declared categories, in legend order.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -527,7 +523,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="events(org.apache.juneau.console.widgets.CalendarEvent...)">
 <h3>events</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-160">events</a></span><wbr><span class="parameters">(<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-158">events</a></span><wbr><span class="parameters">(<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>...&nbsp;value)</span></div>
 <div class="block">Sets the initial-month seed events.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -540,7 +536,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="view(org.apache.juneau.console.widgets.CalendarDef.CalendarView)">
 <h3>view</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-171">view</a></span><wbr><span class="parameters">(<a href="CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-169">view</a></span><wbr><span class="parameters">(<a href="CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a>&nbsp;value)</span></div>
 <div class="block">Sets the view.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -553,7 +549,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="weekStart(org.apache.juneau.console.widgets.CalendarDef.WeekStart)">
 <h3>weekStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-182">weekStart</a></span><wbr><span class="parameters">(<a href="CalendarDef.WeekStart.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-180">weekStart</a></span><wbr><span class="parameters">(<a href="CalendarDef.WeekStart.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a>&nbsp;value)</span></div>
 <div class="block">Sets the week start column.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -566,7 +562,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="initial(int,int)">
 <h3>initial</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-194">initial</a></span><wbr><span class="parameters">(int&nbsp;year,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-192">initial</a></span><wbr><span class="parameters">(int&nbsp;year,
  int&nbsp;month)</span></div>
 <div class="block">Sets the initial year and 1-based month together.</div>
 <dl class="notes">
@@ -581,7 +577,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="maxPerDay(int)">
 <h3>maxPerDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-206">maxPerDay</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-204">maxPerDay</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Sets the max chips per day before "+N more".</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -594,7 +590,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="effectiveView()">
 <h3>effectiveView</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-216">effectiveView</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-214">effectiveView</a></span>()</div>
 <div class="block">The effective view &mdash; the declared <a href="#view"><code>view</code></a> or <a href="CalendarDef.CalendarView.html#MONTH"><code>CalendarDef.CalendarView.MONTH</code></a> when unset.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -605,7 +601,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="effectiveWeekStart()">
 <h3>effectiveWeekStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.WeekStart.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-225">effectiveWeekStart</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarDef.WeekStart.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-223">effectiveWeekStart</a></span>()</div>
 <div class="block">The effective week start &mdash; the declared <a href="#weekStart"><code>weekStart</code></a> or <a href="CalendarDef.WeekStart.html#SUNDAY"><code>CalendarDef.WeekStart.SUNDAY</code></a> when unset.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -616,7 +612,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="effectiveMaxPerDay()">
 <h3>effectiveMaxPerDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-234">effectiveMaxPerDay</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-232">effectiveMaxPerDay</a></span>()</div>
 <div class="block">The effective chip cap &mdash; the declared <a href="#maxPerDay"><code>maxPerDay</code></a> or <a href="#DEFAULT_MAX_PER_DAY"><code>DEFAULT_MAX_PER_DAY</code></a> when unset.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -627,7 +623,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="effectiveLaneBudget()">
 <h3>effectiveLaneBudget</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-250">effectiveLaneBudget</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-248">effectiveLaneBudget</a></span>()</div>
 <div class="block">The per-week-row spanning-bar lane budget &mdash; <a href="#effectiveMaxPerDay()"><code>effectiveMaxPerDay()</code></a> clamped to
  <a href="#MAX_LANES_PER_WEEK"><code>MAX_LANES_PER_WEEK</code></a>.
 
@@ -645,7 +641,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="wellFormedEvents()">
 <h3>wellFormedEvents</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-260">wellFormedEvents</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-258">wellFormedEvents</a></span>()</div>
 <div class="block">The seed events that are well-formed enough to paint &mdash; the malformed ones are dropped, exactly as a
  per-month GET handler drops them via <a href="CalendarEvent.html#retainWellFormed(java.util.Collection)"><code>CalendarEvent.retainWellFormed(Collection)</code></a>.</div>
 <dl class="notes">
@@ -657,7 +653,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-273">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-271">validate</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="Widget.html#validate()">Widget</a></code></span></div>
 <div class="block">Fail-closed bean validation.</div>
 <dl class="notes">
@@ -669,7 +665,7 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
 <li>
 <section class="detail" id="validate(java.lang.Integer,java.lang.Integer)">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-289">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;effectiveYear,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarDef.html#line-287">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;effectiveYear,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;effectiveMonth)</span></div>
 <div class="block">Fail-closed bean validation against a resolved (year, month) window.
 

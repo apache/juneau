@@ -117,39 +117,37 @@
 <span class="source-line-no">104</span><span id="line-104"> *    &lt;li class='jc'&gt;{@link MicroserviceExtension}</span>
 <span class="source-line-no">105</span><span id="line-105"> *    &lt;li class='jc'&gt;{@link org.apache.juneau.bct.junit.TestBean}</span>
 <span class="source-line-no">106</span><span id="line-106"> * &lt;/ul&gt;</span>
-<span class="source-line-no">107</span><span id="line-107"> *</span>
-<span class="source-line-no">108</span><span id="line-108"> * @since 10.0.0</span>
-<span class="source-line-no">109</span><span id="line-109"> */</span>
-<span class="source-line-no">110</span><span id="line-110">@Documented</span>
-<span class="source-line-no">111</span><span id="line-111">@Retention(RUNTIME)</span>
-<span class="source-line-no">112</span><span id="line-112">@Target(TYPE)</span>
-<span class="source-line-no">113</span><span id="line-113">@ExtendWith(MicroserviceExtension.class)</span>
-<span class="source-line-no">114</span><span id="line-114">@Tag("microservice")</span>
-<span class="source-line-no">115</span><span id="line-115">public @interface MicroserviceTest {</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">   /**</span>
-<span class="source-line-no">118</span><span id="line-118">    * The {@code @Configuration} classes whose {@code @Bean Servlet} methods the microservice auto-mounts.</span>
-<span class="source-line-no">119</span><span id="line-119">    *</span>
-<span class="source-line-no">120</span><span id="line-120">    * &lt;p&gt;</span>
-<span class="source-line-no">121</span><span id="line-121">    * Appended after any builder produced by a {@link #builderMethod()} supplier, and before the framework's</span>
-<span class="source-line-no">122</span><span id="line-122">    * {@link EphemeralJettyServerConfig} + {@code JettyConfiguration}.</span>
-<span class="source-line-no">123</span><span id="line-123">    *</span>
-<span class="source-line-no">124</span><span id="line-124">    * @return The configuration classes. Empty by default (rely on a {@link #builderMethod()} supplier).</span>
-<span class="source-line-no">125</span><span id="line-125">    */</span>
-<span class="source-line-no">126</span><span id="line-126">   Class&lt;?&gt;[] configurations() default {};</span>
-<span class="source-line-no">127</span><span id="line-127"></span>
-<span class="source-line-no">128</span><span id="line-128">   /**</span>
-<span class="source-line-no">129</span><span id="line-129">    * Name of an optional {@code static} method on the test class returning a</span>
-<span class="source-line-no">130</span><span id="line-130">    * {@link org.apache.juneau.microservice.Microservice.Builder Microservice.Builder} to seed the boot.</span>
-<span class="source-line-no">131</span><span id="line-131">    *</span>
-<span class="source-line-no">132</span><span id="line-132">    * &lt;p&gt;</span>
-<span class="source-line-no">133</span><span id="line-133">    * The method must be {@code static}, take no arguments, and return a {@code Microservice.Builder}. When absent,</span>
-<span class="source-line-no">134</span><span id="line-134">    * a fresh {@code Microservice.create()} builder is used. {@link #configurations()} are appended either way.</span>
-<span class="source-line-no">135</span><span id="line-135">    *</span>
-<span class="source-line-no">136</span><span id="line-136">    * @return The supplier method name. Defaults to {@value MicroserviceExtension#BUILDER_SUPPLIER_METHOD}.</span>
-<span class="source-line-no">137</span><span id="line-137">    */</span>
-<span class="source-line-no">138</span><span id="line-138">   String builderMethod() default MicroserviceExtension.BUILDER_SUPPLIER_METHOD;</span>
-<span class="source-line-no">139</span><span id="line-139">}</span>
+<span class="source-line-no">107</span><span id="line-107"> */</span>
+<span class="source-line-no">108</span><span id="line-108">@Documented</span>
+<span class="source-line-no">109</span><span id="line-109">@Retention(RUNTIME)</span>
+<span class="source-line-no">110</span><span id="line-110">@Target(TYPE)</span>
+<span class="source-line-no">111</span><span id="line-111">@ExtendWith(MicroserviceExtension.class)</span>
+<span class="source-line-no">112</span><span id="line-112">@Tag("microservice")</span>
+<span class="source-line-no">113</span><span id="line-113">public @interface MicroserviceTest {</span>
+<span class="source-line-no">114</span><span id="line-114"></span>
+<span class="source-line-no">115</span><span id="line-115">   /**</span>
+<span class="source-line-no">116</span><span id="line-116">    * The {@code @Configuration} classes whose {@code @Bean Servlet} methods the microservice auto-mounts.</span>
+<span class="source-line-no">117</span><span id="line-117">    *</span>
+<span class="source-line-no">118</span><span id="line-118">    * &lt;p&gt;</span>
+<span class="source-line-no">119</span><span id="line-119">    * Appended after any builder produced by a {@link #builderMethod()} supplier, and before the framework's</span>
+<span class="source-line-no">120</span><span id="line-120">    * {@link EphemeralJettyServerConfig} + {@code JettyConfiguration}.</span>
+<span class="source-line-no">121</span><span id="line-121">    *</span>
+<span class="source-line-no">122</span><span id="line-122">    * @return The configuration classes. Empty by default (rely on a {@link #builderMethod()} supplier).</span>
+<span class="source-line-no">123</span><span id="line-123">    */</span>
+<span class="source-line-no">124</span><span id="line-124">   Class&lt;?&gt;[] configurations() default {};</span>
+<span class="source-line-no">125</span><span id="line-125"></span>
+<span class="source-line-no">126</span><span id="line-126">   /**</span>
+<span class="source-line-no">127</span><span id="line-127">    * Name of an optional {@code static} method on the test class returning a</span>
+<span class="source-line-no">128</span><span id="line-128">    * {@link org.apache.juneau.microservice.Microservice.Builder Microservice.Builder} to seed the boot.</span>
+<span class="source-line-no">129</span><span id="line-129">    *</span>
+<span class="source-line-no">130</span><span id="line-130">    * &lt;p&gt;</span>
+<span class="source-line-no">131</span><span id="line-131">    * The method must be {@code static}, take no arguments, and return a {@code Microservice.Builder}. When absent,</span>
+<span class="source-line-no">132</span><span id="line-132">    * a fresh {@code Microservice.create()} builder is used. {@link #configurations()} are appended either way.</span>
+<span class="source-line-no">133</span><span id="line-133">    *</span>
+<span class="source-line-no">134</span><span id="line-134">    * @return The supplier method name. Defaults to {@value MicroserviceExtension#BUILDER_SUPPLIER_METHOD}.</span>
+<span class="source-line-no">135</span><span id="line-135">    */</span>
+<span class="source-line-no">136</span><span id="line-136">   String builderMethod() default MicroserviceExtension.BUILDER_SUPPLIER_METHOD;</span>
+<span class="source-line-no">137</span><span id="line-137">}</span>
 
 
 

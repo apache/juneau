@@ -88,7 +88,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-82">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>
+<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-81">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="BeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext.Builder</a>&lt;T,<wbr><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;&gt;</span></div>
 <div class="block">Builder for <a href="InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery"><code>InMemoryBeanQueryContext</code></a>.  See the class Javadoc for an example.</div>
 </section>
@@ -144,7 +144,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="accessor(java.lang.String,java.util.function.Function)">
 <h3>accessor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;<a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.Builder.html#line-112">accessor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;<a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.Builder.html#line-111">accessor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>,<wbr>?&gt;&nbsp;value)</span></div>
 <div class="block">Sets how a declared column's value is read, replacing the bean property (or map key).</div>
 <dl class="notes">
@@ -160,7 +160,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="guard(java.util.function.Predicate)">
 <h3>guard</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;<a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.Builder.html#line-124">guard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;<a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.Builder.html#line-123">guard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;&nbsp;value)</span></div>
 <div class="block">Sets a server-only filter applied to every session before the search.  Rows it rejects are not counted in
  <a href="Page.html#total()"><code>Page.total()</code></a>.</div>
 <dl class="notes">
@@ -174,7 +174,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="build()">
 <h3>build</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.Builder.html#line-134">build</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="InMemoryBeanQueryContext.Builder.html" title="type parameter in InMemoryBeanQueryContext.Builder">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.Builder.html#line-133">build</a></span>()</div>
 <div class="block">Builds the immutable context.</div>
 <dl class="notes">
 <dt>Specified by:</dt>

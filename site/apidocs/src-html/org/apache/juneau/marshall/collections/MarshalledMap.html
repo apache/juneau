@@ -843,813 +843,826 @@
 <span class="source-line-no">830</span><span id="line-830">   }</span>
 <span class="source-line-no">831</span><span id="line-831"></span>
 <span class="source-line-no">832</span><span id="line-832">   /**</span>
-<span class="source-line-no">833</span><span id="line-833">    * Same as {@link Map#get(Object) get()}, but casts or converts the value to the specified class type.</span>
+<span class="source-line-no">833</span><span id="line-833">    * Returns &lt;jk&gt;true&lt;/jk&gt; if {@link #get(Object)} returns an already-resolved value for this key.</span>
 <span class="source-line-no">834</span><span id="line-834">    *</span>
 <span class="source-line-no">835</span><span id="line-835">    * &lt;p&gt;</span>
-<span class="source-line-no">836</span><span id="line-836">    * See {@link MarshallingSession#convertToType(Object, ClassMeta)} for the list of valid data conversions.</span>
+<span class="source-line-no">836</span><span id="line-836">    * That is the case when the value comes from an inner map chain that ends in a {@link ResolvingMarshalledMap}.</span>
 <span class="source-line-no">837</span><span id="line-837">    *</span>
 <span class="source-line-no">838</span><span id="line-838">    * @param key The key.</span>
-<span class="source-line-no">839</span><span id="line-839">    * @param &lt;T&gt; The class type returned.</span>
-<span class="source-line-no">840</span><span id="line-840">    * @param type The class type returned.</span>
-<span class="source-line-no">841</span><span id="line-841">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">842</span><span id="line-842">    */</span>
-<span class="source-line-no">843</span><span id="line-843">   public &lt;T&gt; T get(String key, Class&lt;T&gt; type) {</span>
-<span class="source-line-no">844</span><span id="line-844">      return getWithDefault(key, (T)null, type);</span>
-<span class="source-line-no">845</span><span id="line-845">   }</span>
-<span class="source-line-no">846</span><span id="line-846"></span>
-<span class="source-line-no">847</span><span id="line-847">   /**</span>
-<span class="source-line-no">848</span><span id="line-848">    * Same as {@link #get(String,Class)}, but allows for complex data types consisting of collections or maps.</span>
-<span class="source-line-no">849</span><span id="line-849">    *</span>
-<span class="source-line-no">850</span><span id="line-850">    * &lt;p&gt;</span>
-<span class="source-line-no">851</span><span id="line-851">    * The type can be a simple type (e.g. beans, strings, numbers) or parameterized type (collections/maps).</span>
-<span class="source-line-no">852</span><span id="line-852">    *</span>
-<span class="source-line-no">853</span><span id="line-853">    * &lt;p&gt;</span>
-<span class="source-line-no">854</span><span id="line-854">    * See {@link MarshallingSession#convertToType(Object, ClassMeta)} for the list of valid data conversions.</span>
-<span class="source-line-no">855</span><span id="line-855">    *</span>
-<span class="source-line-no">856</span><span id="line-856">    * @param key The key.</span>
-<span class="source-line-no">857</span><span id="line-857">    * @param &lt;T&gt; The class type returned.</span>
-<span class="source-line-no">858</span><span id="line-858">    * @param type The class type returned.</span>
-<span class="source-line-no">859</span><span id="line-859">    * @param args The class type parameters.</span>
-<span class="source-line-no">860</span><span id="line-860">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">861</span><span id="line-861">    */</span>
-<span class="source-line-no">862</span><span id="line-862">   public &lt;T&gt; T get(String key, Type type, Type...args) {</span>
-<span class="source-line-no">863</span><span id="line-863">      return getWithDefault(key, null, type, args);</span>
-<span class="source-line-no">864</span><span id="line-864">   }</span>
-<span class="source-line-no">865</span><span id="line-865"></span>
-<span class="source-line-no">866</span><span id="line-866">   /**</span>
-<span class="source-line-no">867</span><span id="line-867">    * Same as {@link #get(String,Class) get(String,Class)}, but the key is a slash-delimited path used to traverse</span>
-<span class="source-line-no">868</span><span id="line-868">    * entries in this POJO.</span>
-<span class="source-line-no">869</span><span id="line-869">    *</span>
-<span class="source-line-no">870</span><span id="line-870">    * @param path The path to the entry.</span>
-<span class="source-line-no">871</span><span id="line-871">    * @param type The class type.</span>
-<span class="source-line-no">872</span><span id="line-872">    *</span>
-<span class="source-line-no">873</span><span id="line-873">    * @param &lt;T&gt; The class type.</span>
-<span class="source-line-no">874</span><span id="line-874">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">875</span><span id="line-875">    */</span>
-<span class="source-line-no">876</span><span id="line-876">   public &lt;T&gt; T getAt(String path, Class&lt;T&gt; type) {</span>
-<span class="source-line-no">877</span><span id="line-877">      return getPathTraversal().get(path, type);</span>
-<span class="source-line-no">878</span><span id="line-878">   }</span>
-<span class="source-line-no">879</span><span id="line-879"></span>
-<span class="source-line-no">880</span><span id="line-880">   /**</span>
-<span class="source-line-no">881</span><span id="line-881">    * Same as {@link #getAt(String,Class)}, but allows for conversion to complex maps and collections.</span>
+<span class="source-line-no">839</span><span id="line-839">    * @return &lt;jk&gt;true&lt;/jk&gt; if the value returned for this key has already passed through a variable resolver.</span>
+<span class="source-line-no">840</span><span id="line-840">    */</span>
+<span class="source-line-no">841</span><span id="line-841">   boolean isResolvedValue(Object key) {</span>
+<span class="source-line-no">842</span><span id="line-842">      return super.get(key) == null &amp;&amp; inner instanceof MarshalledMap inner2 &amp;&amp; inner2.isResolvedValue(key);</span>
+<span class="source-line-no">843</span><span id="line-843">   }</span>
+<span class="source-line-no">844</span><span id="line-844"></span>
+<span class="source-line-no">845</span><span id="line-845">   /**</span>
+<span class="source-line-no">846</span><span id="line-846">    * Same as {@link Map#get(Object) get()}, but casts or converts the value to the specified class type.</span>
+<span class="source-line-no">847</span><span id="line-847">    *</span>
+<span class="source-line-no">848</span><span id="line-848">    * &lt;p&gt;</span>
+<span class="source-line-no">849</span><span id="line-849">    * See {@link MarshallingSession#convertToType(Object, ClassMeta)} for the list of valid data conversions.</span>
+<span class="source-line-no">850</span><span id="line-850">    *</span>
+<span class="source-line-no">851</span><span id="line-851">    * @param key The key.</span>
+<span class="source-line-no">852</span><span id="line-852">    * @param &lt;T&gt; The class type returned.</span>
+<span class="source-line-no">853</span><span id="line-853">    * @param type The class type returned.</span>
+<span class="source-line-no">854</span><span id="line-854">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">855</span><span id="line-855">    */</span>
+<span class="source-line-no">856</span><span id="line-856">   public &lt;T&gt; T get(String key, Class&lt;T&gt; type) {</span>
+<span class="source-line-no">857</span><span id="line-857">      return getWithDefault(key, (T)null, type);</span>
+<span class="source-line-no">858</span><span id="line-858">   }</span>
+<span class="source-line-no">859</span><span id="line-859"></span>
+<span class="source-line-no">860</span><span id="line-860">   /**</span>
+<span class="source-line-no">861</span><span id="line-861">    * Same as {@link #get(String,Class)}, but allows for complex data types consisting of collections or maps.</span>
+<span class="source-line-no">862</span><span id="line-862">    *</span>
+<span class="source-line-no">863</span><span id="line-863">    * &lt;p&gt;</span>
+<span class="source-line-no">864</span><span id="line-864">    * The type can be a simple type (e.g. beans, strings, numbers) or parameterized type (collections/maps).</span>
+<span class="source-line-no">865</span><span id="line-865">    *</span>
+<span class="source-line-no">866</span><span id="line-866">    * &lt;p&gt;</span>
+<span class="source-line-no">867</span><span id="line-867">    * See {@link MarshallingSession#convertToType(Object, ClassMeta)} for the list of valid data conversions.</span>
+<span class="source-line-no">868</span><span id="line-868">    *</span>
+<span class="source-line-no">869</span><span id="line-869">    * @param key The key.</span>
+<span class="source-line-no">870</span><span id="line-870">    * @param &lt;T&gt; The class type returned.</span>
+<span class="source-line-no">871</span><span id="line-871">    * @param type The class type returned.</span>
+<span class="source-line-no">872</span><span id="line-872">    * @param args The class type parameters.</span>
+<span class="source-line-no">873</span><span id="line-873">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">874</span><span id="line-874">    */</span>
+<span class="source-line-no">875</span><span id="line-875">   public &lt;T&gt; T get(String key, Type type, Type...args) {</span>
+<span class="source-line-no">876</span><span id="line-876">      return getWithDefault(key, null, type, args);</span>
+<span class="source-line-no">877</span><span id="line-877">   }</span>
+<span class="source-line-no">878</span><span id="line-878"></span>
+<span class="source-line-no">879</span><span id="line-879">   /**</span>
+<span class="source-line-no">880</span><span id="line-880">    * Same as {@link #get(String,Class) get(String,Class)}, but the key is a slash-delimited path used to traverse</span>
+<span class="source-line-no">881</span><span id="line-881">    * entries in this POJO.</span>
 <span class="source-line-no">882</span><span id="line-882">    *</span>
 <span class="source-line-no">883</span><span id="line-883">    * @param path The path to the entry.</span>
 <span class="source-line-no">884</span><span id="line-884">    * @param type The class type.</span>
-<span class="source-line-no">885</span><span id="line-885">    * @param args The class parameter types.</span>
-<span class="source-line-no">886</span><span id="line-886">    *</span>
-<span class="source-line-no">887</span><span id="line-887">    * @param &lt;T&gt; The class type.</span>
-<span class="source-line-no">888</span><span id="line-888">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">889</span><span id="line-889">    */</span>
-<span class="source-line-no">890</span><span id="line-890">   public &lt;T&gt; T getAt(String path, Type type, Type...args) {</span>
-<span class="source-line-no">891</span><span id="line-891">      return getPathTraversal().get(path, type, args);</span>
-<span class="source-line-no">892</span><span id="line-892">   }</span>
-<span class="source-line-no">893</span><span id="line-893"></span>
-<span class="source-line-no">894</span><span id="line-894">   /**</span>
-<span class="source-line-no">895</span><span id="line-895">    * Returns the specified entry value converted to a {@link Boolean}.</span>
-<span class="source-line-no">896</span><span id="line-896">    *</span>
-<span class="source-line-no">897</span><span id="line-897">    * @param key The key.</span>
-<span class="source-line-no">898</span><span id="line-898">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">899</span><span id="line-899">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">900</span><span id="line-900">    */</span>
-<span class="source-line-no">901</span><span id="line-901">   public Boolean getBoolean(String key) {</span>
-<span class="source-line-no">902</span><span id="line-902">      return get(key, Boolean.class);</span>
-<span class="source-line-no">903</span><span id="line-903">   }</span>
-<span class="source-line-no">904</span><span id="line-904"></span>
-<span class="source-line-no">905</span><span id="line-905">   /**</span>
-<span class="source-line-no">906</span><span id="line-906">    * Returns the specified entry value converted to a {@link Boolean}.</span>
-<span class="source-line-no">907</span><span id="line-907">    *</span>
-<span class="source-line-no">908</span><span id="line-908">    * @param key The key.</span>
-<span class="source-line-no">909</span><span id="line-909">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">910</span><span id="line-910">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">911</span><span id="line-911">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">912</span><span id="line-912">    */</span>
-<span class="source-line-no">913</span><span id="line-913">   public Boolean getBoolean(String key, Boolean defVal) {</span>
-<span class="source-line-no">914</span><span id="line-914">      return getWithDefault(key, defVal, Boolean.class);</span>
-<span class="source-line-no">915</span><span id="line-915">   }</span>
-<span class="source-line-no">916</span><span id="line-916"></span>
-<span class="source-line-no">917</span><span id="line-917">   /**</span>
-<span class="source-line-no">918</span><span id="line-918">    * Returns the class type of the object at the specified index.</span>
-<span class="source-line-no">919</span><span id="line-919">    *</span>
-<span class="source-line-no">920</span><span id="line-920">    * @param key The key into this map.</span>
-<span class="source-line-no">921</span><span id="line-921">    * @return</span>
-<span class="source-line-no">922</span><span id="line-922">    *    The data type of the object at the specified key, or &lt;jk&gt;null&lt;/jk&gt; if the value is null or does not exist.</span>
-<span class="source-line-no">923</span><span id="line-923">    */</span>
-<span class="source-line-no">924</span><span id="line-924">   @SuppressWarnings({</span>
-<span class="source-line-no">925</span><span id="line-925">      "java:S1452"  // Wildcard required - ClassMeta&lt;?&gt; for value type metadata</span>
-<span class="source-line-no">926</span><span id="line-926">   })</span>
-<span class="source-line-no">927</span><span id="line-927">   public ClassMeta&lt;?&gt; getClassMeta(String key) {</span>
-<span class="source-line-no">928</span><span id="line-928">      return bs().getClassMetaForObject(get(key));</span>
-<span class="source-line-no">929</span><span id="line-929">   }</span>
-<span class="source-line-no">930</span><span id="line-930"></span>
-<span class="source-line-no">931</span><span id="line-931">   /**</span>
-<span class="source-line-no">932</span><span id="line-932">    * Returns the first key in the map.</span>
-<span class="source-line-no">933</span><span id="line-933">    *</span>
-<span class="source-line-no">934</span><span id="line-934">    * @return The first key in the map, or &lt;jk&gt;null&lt;/jk&gt; if the map is empty.</span>
-<span class="source-line-no">935</span><span id="line-935">    */</span>
-<span class="source-line-no">936</span><span id="line-936">   public String getFirstKey() { return first(keySet()).orElse(null); }</span>
-<span class="source-line-no">937</span><span id="line-937"></span>
-<span class="source-line-no">938</span><span id="line-938">   /**</span>
-<span class="source-line-no">939</span><span id="line-939">    * Returns the specified entry value converted to an {@link Integer}.</span>
-<span class="source-line-no">940</span><span id="line-940">    *</span>
-<span class="source-line-no">941</span><span id="line-941">    * @param key The key.</span>
-<span class="source-line-no">942</span><span id="line-942">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">943</span><span id="line-943">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">944</span><span id="line-944">    */</span>
-<span class="source-line-no">945</span><span id="line-945">   public Integer getInt(String key) {</span>
-<span class="source-line-no">946</span><span id="line-946">      return get(key, Integer.class);</span>
-<span class="source-line-no">947</span><span id="line-947">   }</span>
-<span class="source-line-no">948</span><span id="line-948"></span>
-<span class="source-line-no">949</span><span id="line-949">   /**</span>
-<span class="source-line-no">950</span><span id="line-950">    * Returns the specified entry value converted to an {@link Integer}.</span>
-<span class="source-line-no">951</span><span id="line-951">    *</span>
-<span class="source-line-no">952</span><span id="line-952">    * @param key The key.</span>
-<span class="source-line-no">953</span><span id="line-953">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">954</span><span id="line-954">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">955</span><span id="line-955">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">956</span><span id="line-956">    */</span>
-<span class="source-line-no">957</span><span id="line-957">   public Integer getInt(String key, Integer defVal) {</span>
-<span class="source-line-no">958</span><span id="line-958">      return getWithDefault(key, defVal, Integer.class);</span>
-<span class="source-line-no">959</span><span id="line-959">   }</span>
-<span class="source-line-no">960</span><span id="line-960"></span>
-<span class="source-line-no">961</span><span id="line-961">   /**</span>
-<span class="source-line-no">962</span><span id="line-962">    * Returns the specified entry value converted to a {@link MarshalledList}.</span>
-<span class="source-line-no">963</span><span id="line-963">    *</span>
-<span class="source-line-no">964</span><span id="line-964">    * @param key The key.</span>
-<span class="source-line-no">965</span><span id="line-965">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">966</span><span id="line-966">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">967</span><span id="line-967">    */</span>
-<span class="source-line-no">968</span><span id="line-968">   public MarshalledList getList(String key) {</span>
-<span class="source-line-no">969</span><span id="line-969">      return get(key, MarshalledList.class);</span>
-<span class="source-line-no">970</span><span id="line-970">   }</span>
-<span class="source-line-no">971</span><span id="line-971"></span>
-<span class="source-line-no">972</span><span id="line-972">   /**</span>
-<span class="source-line-no">973</span><span id="line-973">    * Same as {@link #getList(String)} but creates a new empty {@link MarshalledList} if it doesn't already exist.</span>
-<span class="source-line-no">974</span><span id="line-974">    *</span>
-<span class="source-line-no">975</span><span id="line-975">    * @param key The key.</span>
-<span class="source-line-no">976</span><span id="line-976">    * @param createIfNotExists If mapping doesn't already exist, create one with an empty {@link MarshalledList}.</span>
-<span class="source-line-no">977</span><span id="line-977">    * @return The converted value, or an empty value if the map contains no mapping for this key.</span>
-<span class="source-line-no">978</span><span id="line-978">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">979</span><span id="line-979">    */</span>
-<span class="source-line-no">980</span><span id="line-980">   public MarshalledList getList(String key, boolean createIfNotExists) {</span>
-<span class="source-line-no">981</span><span id="line-981">      var m = getWithDefault(key, null, MarshalledList.class);</span>
-<span class="source-line-no">982</span><span id="line-982">      if (m == null &amp;&amp; createIfNotExists) {</span>
-<span class="source-line-no">983</span><span id="line-983">         m = new MarshalledList();</span>
-<span class="source-line-no">984</span><span id="line-984">         put(key, m);</span>
-<span class="source-line-no">985</span><span id="line-985">      }</span>
-<span class="source-line-no">986</span><span id="line-986">      return m;</span>
-<span class="source-line-no">987</span><span id="line-987">   }</span>
-<span class="source-line-no">988</span><span id="line-988"></span>
-<span class="source-line-no">989</span><span id="line-989">   /**</span>
-<span class="source-line-no">990</span><span id="line-990">    * Same as {@link #getList(String, MarshalledList)} except converts the elements to the specified types.</span>
-<span class="source-line-no">991</span><span id="line-991">    *</span>
-<span class="source-line-no">992</span><span id="line-992">    * @param &lt;E&gt; The element type.</span>
-<span class="source-line-no">993</span><span id="line-993">    * @param key The key.</span>
-<span class="source-line-no">994</span><span id="line-994">    * @param elementType The element type class.</span>
-<span class="source-line-no">995</span><span id="line-995">    * @param def The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">996</span><span id="line-996">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">997</span><span id="line-997">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">998</span><span id="line-998">    */</span>
-<span class="source-line-no">999</span><span id="line-999">   public &lt;E&gt; List&lt;E&gt; getList(String key, Class&lt;E&gt; elementType, List&lt;E&gt; def) {</span>
-<span class="source-line-no">1000</span><span id="line-1000">      Object o = get(key);</span>
-<span class="source-line-no">1001</span><span id="line-1001">      if (o == null)</span>
-<span class="source-line-no">1002</span><span id="line-1002">         return def;</span>
-<span class="source-line-no">1003</span><span id="line-1003">      return bs().convertToType(o, List.class, elementType);</span>
-<span class="source-line-no">1004</span><span id="line-1004">   }</span>
-<span class="source-line-no">1005</span><span id="line-1005"></span>
-<span class="source-line-no">1006</span><span id="line-1006">   /**</span>
-<span class="source-line-no">1007</span><span id="line-1007">    * Returns the specified entry value converted to a {@link MarshalledList}.</span>
-<span class="source-line-no">1008</span><span id="line-1008">    *</span>
-<span class="source-line-no">1009</span><span id="line-1009">    * @param key The key.</span>
-<span class="source-line-no">1010</span><span id="line-1010">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1011</span><span id="line-1011">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1012</span><span id="line-1012">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1013</span><span id="line-1013">    */</span>
-<span class="source-line-no">1014</span><span id="line-1014">   public MarshalledList getList(String key, MarshalledList defVal) {</span>
-<span class="source-line-no">1015</span><span id="line-1015">      return getWithDefault(key, defVal, MarshalledList.class);</span>
-<span class="source-line-no">1016</span><span id="line-1016">   }</span>
-<span class="source-line-no">1017</span><span id="line-1017"></span>
-<span class="source-line-no">1018</span><span id="line-1018">   /**</span>
-<span class="source-line-no">1019</span><span id="line-1019">    * Returns the specified entry value converted to a {@link Long}.</span>
-<span class="source-line-no">1020</span><span id="line-1020">    *</span>
-<span class="source-line-no">1021</span><span id="line-1021">    * @param key The key.</span>
-<span class="source-line-no">1022</span><span id="line-1022">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1023</span><span id="line-1023">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1024</span><span id="line-1024">    */</span>
-<span class="source-line-no">1025</span><span id="line-1025">   public Long getLong(String key) {</span>
-<span class="source-line-no">1026</span><span id="line-1026">      return get(key, Long.class);</span>
-<span class="source-line-no">1027</span><span id="line-1027">   }</span>
-<span class="source-line-no">1028</span><span id="line-1028"></span>
-<span class="source-line-no">1029</span><span id="line-1029">   /**</span>
-<span class="source-line-no">1030</span><span id="line-1030">    * Returns the specified entry value converted to a {@link Long}.</span>
-<span class="source-line-no">1031</span><span id="line-1031">    *</span>
-<span class="source-line-no">1032</span><span id="line-1032">    * @param key The key.</span>
-<span class="source-line-no">1033</span><span id="line-1033">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1034</span><span id="line-1034">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1035</span><span id="line-1035">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1036</span><span id="line-1036">    */</span>
-<span class="source-line-no">1037</span><span id="line-1037">   public Long getLong(String key, Long defVal) {</span>
-<span class="source-line-no">1038</span><span id="line-1038">      return getWithDefault(key, defVal, Long.class);</span>
-<span class="source-line-no">1039</span><span id="line-1039">   }</span>
-<span class="source-line-no">1040</span><span id="line-1040"></span>
-<span class="source-line-no">1041</span><span id="line-1041">   /**</span>
-<span class="source-line-no">1042</span><span id="line-1042">    * Returns the specified entry value converted to a {@link Map}.</span>
-<span class="source-line-no">1043</span><span id="line-1043">    *</span>
-<span class="source-line-no">1044</span><span id="line-1044">    * @param key The key.</span>
-<span class="source-line-no">1045</span><span id="line-1045">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1046</span><span id="line-1046">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1047</span><span id="line-1047">    */</span>
-<span class="source-line-no">1048</span><span id="line-1048">   public MarshalledMap getMap(String key) {</span>
-<span class="source-line-no">1049</span><span id="line-1049">      return get(key, MarshalledMap.class);</span>
-<span class="source-line-no">1050</span><span id="line-1050">   }</span>
-<span class="source-line-no">1051</span><span id="line-1051"></span>
-<span class="source-line-no">1052</span><span id="line-1052">   /**</span>
-<span class="source-line-no">1053</span><span id="line-1053">    * Same as {@link #getMap(String)} but creates a new empty {@link MarshalledMap} if it doesn't already exist.</span>
-<span class="source-line-no">1054</span><span id="line-1054">    *</span>
-<span class="source-line-no">1055</span><span id="line-1055">    * @param key The key.</span>
-<span class="source-line-no">1056</span><span id="line-1056">    * @param createIfNotExists If mapping doesn't already exist, create one with an empty {@link MarshalledMap}.</span>
-<span class="source-line-no">1057</span><span id="line-1057">    * @return The converted value, or an empty value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1058</span><span id="line-1058">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1059</span><span id="line-1059">    */</span>
-<span class="source-line-no">1060</span><span id="line-1060">   public MarshalledMap getMap(String key, boolean createIfNotExists) {</span>
-<span class="source-line-no">1061</span><span id="line-1061">      var m = getWithDefault(key, null, MarshalledMap.class);</span>
-<span class="source-line-no">1062</span><span id="line-1062">      if (m == null &amp;&amp; createIfNotExists) {</span>
-<span class="source-line-no">1063</span><span id="line-1063">         m = new MarshalledMap();</span>
-<span class="source-line-no">1064</span><span id="line-1064">         put(key, m);</span>
-<span class="source-line-no">1065</span><span id="line-1065">      }</span>
-<span class="source-line-no">1066</span><span id="line-1066">      return m;</span>
-<span class="source-line-no">1067</span><span id="line-1067">   }</span>
-<span class="source-line-no">1068</span><span id="line-1068"></span>
-<span class="source-line-no">1069</span><span id="line-1069">   /**</span>
-<span class="source-line-no">1070</span><span id="line-1070">    * Same as {@link #getMap(String, MarshalledMap)} except converts the keys and values to the specified types.</span>
-<span class="source-line-no">1071</span><span id="line-1071">    *</span>
-<span class="source-line-no">1072</span><span id="line-1072">    * @param &lt;K&gt; The key type.</span>
-<span class="source-line-no">1073</span><span id="line-1073">    * @param &lt;V&gt; The value type.</span>
-<span class="source-line-no">1074</span><span id="line-1074">    * @param key The key.</span>
-<span class="source-line-no">1075</span><span id="line-1075">    * @param keyType The key type class.</span>
-<span class="source-line-no">1076</span><span id="line-1076">    * @param valType The value type class.</span>
-<span class="source-line-no">1077</span><span id="line-1077">    * @param def The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1078</span><span id="line-1078">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1079</span><span id="line-1079">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1080</span><span id="line-1080">    */</span>
-<span class="source-line-no">1081</span><span id="line-1081">   public &lt;K,V&gt; Map&lt;K,V&gt; getMap(String key, Class&lt;K&gt; keyType, Class&lt;V&gt; valType, Map&lt;K,V&gt; def) {</span>
-<span class="source-line-no">1082</span><span id="line-1082">      Object o = get(key);</span>
-<span class="source-line-no">1083</span><span id="line-1083">      if (o == null)</span>
-<span class="source-line-no">1084</span><span id="line-1084">         return def;</span>
-<span class="source-line-no">1085</span><span id="line-1085">      return bs().convertToType(o, Map.class, keyType, valType);</span>
-<span class="source-line-no">1086</span><span id="line-1086">   }</span>
-<span class="source-line-no">1087</span><span id="line-1087"></span>
-<span class="source-line-no">1088</span><span id="line-1088">   /**</span>
-<span class="source-line-no">1089</span><span id="line-1089">    * Returns the specified entry value converted to a {@link MarshalledMap}.</span>
-<span class="source-line-no">1090</span><span id="line-1090">    *</span>
-<span class="source-line-no">1091</span><span id="line-1091">    * @param key The key.</span>
-<span class="source-line-no">1092</span><span id="line-1092">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1093</span><span id="line-1093">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1094</span><span id="line-1094">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1095</span><span id="line-1095">    */</span>
-<span class="source-line-no">1096</span><span id="line-1096">   public MarshalledMap getMap(String key, MarshalledMap defVal) {</span>
-<span class="source-line-no">1097</span><span id="line-1097">      return getWithDefault(key, defVal, MarshalledMap.class);</span>
-<span class="source-line-no">1098</span><span id="line-1098">   }</span>
-<span class="source-line-no">1099</span><span id="line-1099"></span>
-<span class="source-line-no">1100</span><span id="line-1100">   /**</span>
-<span class="source-line-no">1101</span><span id="line-1101">    * Returns the {@link MarshallingSession} currently associated with this map.</span>
-<span class="source-line-no">1102</span><span id="line-1102">    *</span>
-<span class="source-line-no">1103</span><span id="line-1103">    * @return The {@link MarshallingSession} currently associated with this map.</span>
-<span class="source-line-no">1104</span><span id="line-1104">    */</span>
-<span class="source-line-no">1105</span><span id="line-1105">   public MarshallingSession getMarshallingSession() { return session; }</span>
-<span class="source-line-no">1106</span><span id="line-1106"></span>
-<span class="source-line-no">1107</span><span id="line-1107">   /**</span>
-<span class="source-line-no">1108</span><span id="line-1108">    * Returns the specified entry value converted to a {@link String}.</span>
-<span class="source-line-no">1109</span><span id="line-1109">    *</span>
-<span class="source-line-no">1110</span><span id="line-1110">    * @param key The key.</span>
-<span class="source-line-no">1111</span><span id="line-1111">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1112</span><span id="line-1112">    */</span>
-<span class="source-line-no">1113</span><span id="line-1113">   public String getString(String key) {</span>
-<span class="source-line-no">1114</span><span id="line-1114">      return get(key, String.class);</span>
-<span class="source-line-no">1115</span><span id="line-1115">   }</span>
-<span class="source-line-no">1116</span><span id="line-1116"></span>
-<span class="source-line-no">1117</span><span id="line-1117">   /**</span>
-<span class="source-line-no">1118</span><span id="line-1118">    * Returns the specified entry value converted to a {@link String}.</span>
-<span class="source-line-no">1119</span><span id="line-1119">    *</span>
-<span class="source-line-no">1120</span><span id="line-1120">    * @param key The key.</span>
-<span class="source-line-no">1121</span><span id="line-1121">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1122</span><span id="line-1122">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1123</span><span id="line-1123">    */</span>
-<span class="source-line-no">1124</span><span id="line-1124">   public String getString(String key, String defVal) {</span>
-<span class="source-line-no">1125</span><span id="line-1125">      return getWithDefault(key, defVal, String.class);</span>
-<span class="source-line-no">1126</span><span id="line-1126">   }</span>
-<span class="source-line-no">1127</span><span id="line-1127"></span>
-<span class="source-line-no">1128</span><span id="line-1128">   /**</span>
-<span class="source-line-no">1129</span><span id="line-1129">    * Returns the specified entry value converted to a {@link String}[] array.</span>
-<span class="source-line-no">1130</span><span id="line-1130">    *</span>
-<span class="source-line-no">1131</span><span id="line-1131">    * @param key The key.</span>
-<span class="source-line-no">1132</span><span id="line-1132">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1133</span><span id="line-1133">    */</span>
-<span class="source-line-no">1134</span><span id="line-1134">   public String[] getStringArray(String key) {</span>
-<span class="source-line-no">1135</span><span id="line-1135">      return getStringArray(key, null);</span>
-<span class="source-line-no">1136</span><span id="line-1136">   }</span>
-<span class="source-line-no">1137</span><span id="line-1137"></span>
-<span class="source-line-no">1138</span><span id="line-1138">   /**</span>
-<span class="source-line-no">1139</span><span id="line-1139">    * Same as {@link #getStringArray(String)} but returns a default value if the value cannot be found.</span>
-<span class="source-line-no">1140</span><span id="line-1140">    *</span>
-<span class="source-line-no">1141</span><span id="line-1141">    * @param key The map key.</span>
-<span class="source-line-no">1142</span><span id="line-1142">    * @param def The default value if value is not found.</span>
-<span class="source-line-no">1143</span><span id="line-1143">    * @return The value converted to a string array.</span>
-<span class="source-line-no">1144</span><span id="line-1144">    */</span>
-<span class="source-line-no">1145</span><span id="line-1145">   public String[] getStringArray(String key, String[] def) {</span>
-<span class="source-line-no">1146</span><span id="line-1146">      Object s = get(key, Object.class);</span>
-<span class="source-line-no">1147</span><span id="line-1147">      if (s == null)</span>
-<span class="source-line-no">1148</span><span id="line-1148">         return def;</span>
-<span class="source-line-no">1149</span><span id="line-1149">      String[] r = null;</span>
-<span class="source-line-no">1150</span><span id="line-1150">      if (s instanceof Collection&lt;?&gt; s2)</span>
-<span class="source-line-no">1151</span><span id="line-1151">         r = toStringArray(s2);</span>
-<span class="source-line-no">1152</span><span id="line-1152">      else if (s instanceof String[] s2)</span>
-<span class="source-line-no">1153</span><span id="line-1153">         r = s2;</span>
-<span class="source-line-no">1154</span><span id="line-1154">      else if (s instanceof Object[] s3)</span>
-<span class="source-line-no">1155</span><span id="line-1155">         r = toStringArray(l(s3));</span>
-<span class="source-line-no">1156</span><span id="line-1156">      else</span>
-<span class="source-line-no">1157</span><span id="line-1157">         r = StringUtils.splita(s(s));</span>
-<span class="source-line-no">1158</span><span id="line-1158">      return (r == null || r.length == 0) ? def : r;</span>
-<span class="source-line-no">1159</span><span id="line-1159">   }</span>
-<span class="source-line-no">1160</span><span id="line-1160"></span>
-<span class="source-line-no">1161</span><span id="line-1161">   /**</span>
-<span class="source-line-no">1162</span><span id="line-1162">    * Same as {@link Map#get(Object) get()}, but converts the raw value to the specified class type using the specified</span>
-<span class="source-line-no">1163</span><span id="line-1163">    * POJO swap.</span>
-<span class="source-line-no">1164</span><span id="line-1164">    *</span>
-<span class="source-line-no">1165</span><span id="line-1165">    * @param key The key.</span>
-<span class="source-line-no">1166</span><span id="line-1166">    * @param objectSwap The swap class used to convert the raw type to a transformed type.</span>
-<span class="source-line-no">1167</span><span id="line-1167">    * @param &lt;T&gt; The transformed class type.</span>
-<span class="source-line-no">1168</span><span id="line-1168">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">1169</span><span id="line-1169">    * @throws ParseException Malformed input encountered.</span>
-<span class="source-line-no">1170</span><span id="line-1170">    */</span>
-<span class="source-line-no">1171</span><span id="line-1171">   public &lt;T&gt; T getSwapped(String key, ObjectSwap&lt;T,?&gt; objectSwap) throws ParseException {</span>
-<span class="source-line-no">1172</span><span id="line-1172">      try {</span>
-<span class="source-line-no">1173</span><span id="line-1173">         Object o = super.get(key);</span>
-<span class="source-line-no">1174</span><span id="line-1174">         if (o == null)</span>
-<span class="source-line-no">1175</span><span id="line-1175">            return null;</span>
-<span class="source-line-no">1176</span><span id="line-1176">         ObjectSwap swap = objectSwap;</span>
-<span class="source-line-no">1177</span><span id="line-1177">         return (T)swap.unswap(bs(), o, null);</span>
-<span class="source-line-no">1178</span><span id="line-1178">      } catch (ParseException e) {</span>
-<span class="source-line-no">1179</span><span id="line-1179">         throw e;</span>
-<span class="source-line-no">1180</span><span id="line-1180">      } catch (Exception e) {</span>
-<span class="source-line-no">1181</span><span id="line-1181">         throw new ParseException(e);</span>
-<span class="source-line-no">1182</span><span id="line-1182">      }</span>
-<span class="source-line-no">1183</span><span id="line-1183">   }</span>
-<span class="source-line-no">1184</span><span id="line-1184"></span>
-<span class="source-line-no">1185</span><span id="line-1185">   /**</span>
-<span class="source-line-no">1186</span><span id="line-1186">    * Same as {@link Map#get(Object) get()}, but returns the default value if the key could not be found.</span>
-<span class="source-line-no">1187</span><span id="line-1187">    *</span>
-<span class="source-line-no">1188</span><span id="line-1188">    * @param key The key.</span>
-<span class="source-line-no">1189</span><span id="line-1189">    * @param def The default value if the entry doesn't exist.</span>
-<span class="source-line-no">1190</span><span id="line-1190">    * @return The value, or the default value if the entry doesn't exist.</span>
-<span class="source-line-no">1191</span><span id="line-1191">    */</span>
-<span class="source-line-no">1192</span><span id="line-1192">   public Object getWithDefault(String key, Object def) {</span>
-<span class="source-line-no">1193</span><span id="line-1193">      Object o = get(key);</span>
-<span class="source-line-no">1194</span><span id="line-1194">      return (o == null ? def : o);</span>
-<span class="source-line-no">1195</span><span id="line-1195">   }</span>
-<span class="source-line-no">1196</span><span id="line-1196"></span>
-<span class="source-line-no">1197</span><span id="line-1197">   /**</span>
-<span class="source-line-no">1198</span><span id="line-1198">    * Same as {@link #get(String,Class)} but returns a default value if the value does not exist.</span>
-<span class="source-line-no">1199</span><span id="line-1199">    *</span>
-<span class="source-line-no">1200</span><span id="line-1200">    * @param key The key.</span>
-<span class="source-line-no">1201</span><span id="line-1201">    * @param def The default value.  Can be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist).</span>
-<span class="source-line-no">1202</span><span id="line-1202">    * @param &lt;T&gt; The class type returned.</span>
-<span class="source-line-no">1203</span><span id="line-1203">    * @param type The class type returned.</span>
-<span class="source-line-no">1204</span><span id="line-1204">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">1205</span><span id="line-1205">    */</span>
-<span class="source-line-no">1206</span><span id="line-1206">   public &lt;T&gt; T getWithDefault(String key, T def, Class&lt;T&gt; type) {</span>
-<span class="source-line-no">1207</span><span id="line-1207">      return getWithDefault(key, def, type, EMPTY_TYPE_ARRAY);</span>
+<span class="source-line-no">885</span><span id="line-885">    *</span>
+<span class="source-line-no">886</span><span id="line-886">    * @param &lt;T&gt; The class type.</span>
+<span class="source-line-no">887</span><span id="line-887">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">888</span><span id="line-888">    */</span>
+<span class="source-line-no">889</span><span id="line-889">   public &lt;T&gt; T getAt(String path, Class&lt;T&gt; type) {</span>
+<span class="source-line-no">890</span><span id="line-890">      return getPathTraversal().get(path, type);</span>
+<span class="source-line-no">891</span><span id="line-891">   }</span>
+<span class="source-line-no">892</span><span id="line-892"></span>
+<span class="source-line-no">893</span><span id="line-893">   /**</span>
+<span class="source-line-no">894</span><span id="line-894">    * Same as {@link #getAt(String,Class)}, but allows for conversion to complex maps and collections.</span>
+<span class="source-line-no">895</span><span id="line-895">    *</span>
+<span class="source-line-no">896</span><span id="line-896">    * @param path The path to the entry.</span>
+<span class="source-line-no">897</span><span id="line-897">    * @param type The class type.</span>
+<span class="source-line-no">898</span><span id="line-898">    * @param args The class parameter types.</span>
+<span class="source-line-no">899</span><span id="line-899">    *</span>
+<span class="source-line-no">900</span><span id="line-900">    * @param &lt;T&gt; The class type.</span>
+<span class="source-line-no">901</span><span id="line-901">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">902</span><span id="line-902">    */</span>
+<span class="source-line-no">903</span><span id="line-903">   public &lt;T&gt; T getAt(String path, Type type, Type...args) {</span>
+<span class="source-line-no">904</span><span id="line-904">      return getPathTraversal().get(path, type, args);</span>
+<span class="source-line-no">905</span><span id="line-905">   }</span>
+<span class="source-line-no">906</span><span id="line-906"></span>
+<span class="source-line-no">907</span><span id="line-907">   /**</span>
+<span class="source-line-no">908</span><span id="line-908">    * Returns the specified entry value converted to a {@link Boolean}.</span>
+<span class="source-line-no">909</span><span id="line-909">    *</span>
+<span class="source-line-no">910</span><span id="line-910">    * @param key The key.</span>
+<span class="source-line-no">911</span><span id="line-911">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">912</span><span id="line-912">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">913</span><span id="line-913">    */</span>
+<span class="source-line-no">914</span><span id="line-914">   public Boolean getBoolean(String key) {</span>
+<span class="source-line-no">915</span><span id="line-915">      return get(key, Boolean.class);</span>
+<span class="source-line-no">916</span><span id="line-916">   }</span>
+<span class="source-line-no">917</span><span id="line-917"></span>
+<span class="source-line-no">918</span><span id="line-918">   /**</span>
+<span class="source-line-no">919</span><span id="line-919">    * Returns the specified entry value converted to a {@link Boolean}.</span>
+<span class="source-line-no">920</span><span id="line-920">    *</span>
+<span class="source-line-no">921</span><span id="line-921">    * @param key The key.</span>
+<span class="source-line-no">922</span><span id="line-922">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">923</span><span id="line-923">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">924</span><span id="line-924">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">925</span><span id="line-925">    */</span>
+<span class="source-line-no">926</span><span id="line-926">   public Boolean getBoolean(String key, Boolean defVal) {</span>
+<span class="source-line-no">927</span><span id="line-927">      return getWithDefault(key, defVal, Boolean.class);</span>
+<span class="source-line-no">928</span><span id="line-928">   }</span>
+<span class="source-line-no">929</span><span id="line-929"></span>
+<span class="source-line-no">930</span><span id="line-930">   /**</span>
+<span class="source-line-no">931</span><span id="line-931">    * Returns the class type of the object at the specified index.</span>
+<span class="source-line-no">932</span><span id="line-932">    *</span>
+<span class="source-line-no">933</span><span id="line-933">    * @param key The key into this map.</span>
+<span class="source-line-no">934</span><span id="line-934">    * @return</span>
+<span class="source-line-no">935</span><span id="line-935">    *    The data type of the object at the specified key, or &lt;jk&gt;null&lt;/jk&gt; if the value is null or does not exist.</span>
+<span class="source-line-no">936</span><span id="line-936">    */</span>
+<span class="source-line-no">937</span><span id="line-937">   @SuppressWarnings({</span>
+<span class="source-line-no">938</span><span id="line-938">      "java:S1452"  // Wildcard required - ClassMeta&lt;?&gt; for value type metadata</span>
+<span class="source-line-no">939</span><span id="line-939">   })</span>
+<span class="source-line-no">940</span><span id="line-940">   public ClassMeta&lt;?&gt; getClassMeta(String key) {</span>
+<span class="source-line-no">941</span><span id="line-941">      return bs().getClassMetaForObject(get(key));</span>
+<span class="source-line-no">942</span><span id="line-942">   }</span>
+<span class="source-line-no">943</span><span id="line-943"></span>
+<span class="source-line-no">944</span><span id="line-944">   /**</span>
+<span class="source-line-no">945</span><span id="line-945">    * Returns the first key in the map.</span>
+<span class="source-line-no">946</span><span id="line-946">    *</span>
+<span class="source-line-no">947</span><span id="line-947">    * @return The first key in the map, or &lt;jk&gt;null&lt;/jk&gt; if the map is empty.</span>
+<span class="source-line-no">948</span><span id="line-948">    */</span>
+<span class="source-line-no">949</span><span id="line-949">   public String getFirstKey() { return first(keySet()).orElse(null); }</span>
+<span class="source-line-no">950</span><span id="line-950"></span>
+<span class="source-line-no">951</span><span id="line-951">   /**</span>
+<span class="source-line-no">952</span><span id="line-952">    * Returns the specified entry value converted to an {@link Integer}.</span>
+<span class="source-line-no">953</span><span id="line-953">    *</span>
+<span class="source-line-no">954</span><span id="line-954">    * @param key The key.</span>
+<span class="source-line-no">955</span><span id="line-955">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">956</span><span id="line-956">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">957</span><span id="line-957">    */</span>
+<span class="source-line-no">958</span><span id="line-958">   public Integer getInt(String key) {</span>
+<span class="source-line-no">959</span><span id="line-959">      return get(key, Integer.class);</span>
+<span class="source-line-no">960</span><span id="line-960">   }</span>
+<span class="source-line-no">961</span><span id="line-961"></span>
+<span class="source-line-no">962</span><span id="line-962">   /**</span>
+<span class="source-line-no">963</span><span id="line-963">    * Returns the specified entry value converted to an {@link Integer}.</span>
+<span class="source-line-no">964</span><span id="line-964">    *</span>
+<span class="source-line-no">965</span><span id="line-965">    * @param key The key.</span>
+<span class="source-line-no">966</span><span id="line-966">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">967</span><span id="line-967">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">968</span><span id="line-968">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">969</span><span id="line-969">    */</span>
+<span class="source-line-no">970</span><span id="line-970">   public Integer getInt(String key, Integer defVal) {</span>
+<span class="source-line-no">971</span><span id="line-971">      return getWithDefault(key, defVal, Integer.class);</span>
+<span class="source-line-no">972</span><span id="line-972">   }</span>
+<span class="source-line-no">973</span><span id="line-973"></span>
+<span class="source-line-no">974</span><span id="line-974">   /**</span>
+<span class="source-line-no">975</span><span id="line-975">    * Returns the specified entry value converted to a {@link MarshalledList}.</span>
+<span class="source-line-no">976</span><span id="line-976">    *</span>
+<span class="source-line-no">977</span><span id="line-977">    * @param key The key.</span>
+<span class="source-line-no">978</span><span id="line-978">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">979</span><span id="line-979">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">980</span><span id="line-980">    */</span>
+<span class="source-line-no">981</span><span id="line-981">   public MarshalledList getList(String key) {</span>
+<span class="source-line-no">982</span><span id="line-982">      return get(key, MarshalledList.class);</span>
+<span class="source-line-no">983</span><span id="line-983">   }</span>
+<span class="source-line-no">984</span><span id="line-984"></span>
+<span class="source-line-no">985</span><span id="line-985">   /**</span>
+<span class="source-line-no">986</span><span id="line-986">    * Same as {@link #getList(String)} but creates a new empty {@link MarshalledList} if it doesn't already exist.</span>
+<span class="source-line-no">987</span><span id="line-987">    *</span>
+<span class="source-line-no">988</span><span id="line-988">    * @param key The key.</span>
+<span class="source-line-no">989</span><span id="line-989">    * @param createIfNotExists If mapping doesn't already exist, create one with an empty {@link MarshalledList}.</span>
+<span class="source-line-no">990</span><span id="line-990">    * @return The converted value, or an empty value if the map contains no mapping for this key.</span>
+<span class="source-line-no">991</span><span id="line-991">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">992</span><span id="line-992">    */</span>
+<span class="source-line-no">993</span><span id="line-993">   public MarshalledList getList(String key, boolean createIfNotExists) {</span>
+<span class="source-line-no">994</span><span id="line-994">      var m = getWithDefault(key, null, MarshalledList.class);</span>
+<span class="source-line-no">995</span><span id="line-995">      if (m == null &amp;&amp; createIfNotExists) {</span>
+<span class="source-line-no">996</span><span id="line-996">         m = new MarshalledList();</span>
+<span class="source-line-no">997</span><span id="line-997">         put(key, m);</span>
+<span class="source-line-no">998</span><span id="line-998">      }</span>
+<span class="source-line-no">999</span><span id="line-999">      return m;</span>
+<span class="source-line-no">1000</span><span id="line-1000">   }</span>
+<span class="source-line-no">1001</span><span id="line-1001"></span>
+<span class="source-line-no">1002</span><span id="line-1002">   /**</span>
+<span class="source-line-no">1003</span><span id="line-1003">    * Same as {@link #getList(String, MarshalledList)} except converts the elements to the specified types.</span>
+<span class="source-line-no">1004</span><span id="line-1004">    *</span>
+<span class="source-line-no">1005</span><span id="line-1005">    * @param &lt;E&gt; The element type.</span>
+<span class="source-line-no">1006</span><span id="line-1006">    * @param key The key.</span>
+<span class="source-line-no">1007</span><span id="line-1007">    * @param elementType The element type class.</span>
+<span class="source-line-no">1008</span><span id="line-1008">    * @param def The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1009</span><span id="line-1009">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1010</span><span id="line-1010">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1011</span><span id="line-1011">    */</span>
+<span class="source-line-no">1012</span><span id="line-1012">   public &lt;E&gt; List&lt;E&gt; getList(String key, Class&lt;E&gt; elementType, List&lt;E&gt; def) {</span>
+<span class="source-line-no">1013</span><span id="line-1013">      Object o = get(key);</span>
+<span class="source-line-no">1014</span><span id="line-1014">      if (o == null)</span>
+<span class="source-line-no">1015</span><span id="line-1015">         return def;</span>
+<span class="source-line-no">1016</span><span id="line-1016">      return bs().convertToType(o, List.class, elementType);</span>
+<span class="source-line-no">1017</span><span id="line-1017">   }</span>
+<span class="source-line-no">1018</span><span id="line-1018"></span>
+<span class="source-line-no">1019</span><span id="line-1019">   /**</span>
+<span class="source-line-no">1020</span><span id="line-1020">    * Returns the specified entry value converted to a {@link MarshalledList}.</span>
+<span class="source-line-no">1021</span><span id="line-1021">    *</span>
+<span class="source-line-no">1022</span><span id="line-1022">    * @param key The key.</span>
+<span class="source-line-no">1023</span><span id="line-1023">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1024</span><span id="line-1024">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1025</span><span id="line-1025">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1026</span><span id="line-1026">    */</span>
+<span class="source-line-no">1027</span><span id="line-1027">   public MarshalledList getList(String key, MarshalledList defVal) {</span>
+<span class="source-line-no">1028</span><span id="line-1028">      return getWithDefault(key, defVal, MarshalledList.class);</span>
+<span class="source-line-no">1029</span><span id="line-1029">   }</span>
+<span class="source-line-no">1030</span><span id="line-1030"></span>
+<span class="source-line-no">1031</span><span id="line-1031">   /**</span>
+<span class="source-line-no">1032</span><span id="line-1032">    * Returns the specified entry value converted to a {@link Long}.</span>
+<span class="source-line-no">1033</span><span id="line-1033">    *</span>
+<span class="source-line-no">1034</span><span id="line-1034">    * @param key The key.</span>
+<span class="source-line-no">1035</span><span id="line-1035">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1036</span><span id="line-1036">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1037</span><span id="line-1037">    */</span>
+<span class="source-line-no">1038</span><span id="line-1038">   public Long getLong(String key) {</span>
+<span class="source-line-no">1039</span><span id="line-1039">      return get(key, Long.class);</span>
+<span class="source-line-no">1040</span><span id="line-1040">   }</span>
+<span class="source-line-no">1041</span><span id="line-1041"></span>
+<span class="source-line-no">1042</span><span id="line-1042">   /**</span>
+<span class="source-line-no">1043</span><span id="line-1043">    * Returns the specified entry value converted to a {@link Long}.</span>
+<span class="source-line-no">1044</span><span id="line-1044">    *</span>
+<span class="source-line-no">1045</span><span id="line-1045">    * @param key The key.</span>
+<span class="source-line-no">1046</span><span id="line-1046">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1047</span><span id="line-1047">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1048</span><span id="line-1048">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1049</span><span id="line-1049">    */</span>
+<span class="source-line-no">1050</span><span id="line-1050">   public Long getLong(String key, Long defVal) {</span>
+<span class="source-line-no">1051</span><span id="line-1051">      return getWithDefault(key, defVal, Long.class);</span>
+<span class="source-line-no">1052</span><span id="line-1052">   }</span>
+<span class="source-line-no">1053</span><span id="line-1053"></span>
+<span class="source-line-no">1054</span><span id="line-1054">   /**</span>
+<span class="source-line-no">1055</span><span id="line-1055">    * Returns the specified entry value converted to a {@link Map}.</span>
+<span class="source-line-no">1056</span><span id="line-1056">    *</span>
+<span class="source-line-no">1057</span><span id="line-1057">    * @param key The key.</span>
+<span class="source-line-no">1058</span><span id="line-1058">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1059</span><span id="line-1059">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1060</span><span id="line-1060">    */</span>
+<span class="source-line-no">1061</span><span id="line-1061">   public MarshalledMap getMap(String key) {</span>
+<span class="source-line-no">1062</span><span id="line-1062">      return get(key, MarshalledMap.class);</span>
+<span class="source-line-no">1063</span><span id="line-1063">   }</span>
+<span class="source-line-no">1064</span><span id="line-1064"></span>
+<span class="source-line-no">1065</span><span id="line-1065">   /**</span>
+<span class="source-line-no">1066</span><span id="line-1066">    * Same as {@link #getMap(String)} but creates a new empty {@link MarshalledMap} if it doesn't already exist.</span>
+<span class="source-line-no">1067</span><span id="line-1067">    *</span>
+<span class="source-line-no">1068</span><span id="line-1068">    * @param key The key.</span>
+<span class="source-line-no">1069</span><span id="line-1069">    * @param createIfNotExists If mapping doesn't already exist, create one with an empty {@link MarshalledMap}.</span>
+<span class="source-line-no">1070</span><span id="line-1070">    * @return The converted value, or an empty value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1071</span><span id="line-1071">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1072</span><span id="line-1072">    */</span>
+<span class="source-line-no">1073</span><span id="line-1073">   public MarshalledMap getMap(String key, boolean createIfNotExists) {</span>
+<span class="source-line-no">1074</span><span id="line-1074">      var m = getWithDefault(key, null, MarshalledMap.class);</span>
+<span class="source-line-no">1075</span><span id="line-1075">      if (m == null &amp;&amp; createIfNotExists) {</span>
+<span class="source-line-no">1076</span><span id="line-1076">         m = new MarshalledMap();</span>
+<span class="source-line-no">1077</span><span id="line-1077">         put(key, m);</span>
+<span class="source-line-no">1078</span><span id="line-1078">      }</span>
+<span class="source-line-no">1079</span><span id="line-1079">      return m;</span>
+<span class="source-line-no">1080</span><span id="line-1080">   }</span>
+<span class="source-line-no">1081</span><span id="line-1081"></span>
+<span class="source-line-no">1082</span><span id="line-1082">   /**</span>
+<span class="source-line-no">1083</span><span id="line-1083">    * Same as {@link #getMap(String, MarshalledMap)} except converts the keys and values to the specified types.</span>
+<span class="source-line-no">1084</span><span id="line-1084">    *</span>
+<span class="source-line-no">1085</span><span id="line-1085">    * @param &lt;K&gt; The key type.</span>
+<span class="source-line-no">1086</span><span id="line-1086">    * @param &lt;V&gt; The value type.</span>
+<span class="source-line-no">1087</span><span id="line-1087">    * @param key The key.</span>
+<span class="source-line-no">1088</span><span id="line-1088">    * @param keyType The key type class.</span>
+<span class="source-line-no">1089</span><span id="line-1089">    * @param valType The value type class.</span>
+<span class="source-line-no">1090</span><span id="line-1090">    * @param def The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1091</span><span id="line-1091">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1092</span><span id="line-1092">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1093</span><span id="line-1093">    */</span>
+<span class="source-line-no">1094</span><span id="line-1094">   public &lt;K,V&gt; Map&lt;K,V&gt; getMap(String key, Class&lt;K&gt; keyType, Class&lt;V&gt; valType, Map&lt;K,V&gt; def) {</span>
+<span class="source-line-no">1095</span><span id="line-1095">      Object o = get(key);</span>
+<span class="source-line-no">1096</span><span id="line-1096">      if (o == null)</span>
+<span class="source-line-no">1097</span><span id="line-1097">         return def;</span>
+<span class="source-line-no">1098</span><span id="line-1098">      return bs().convertToType(o, Map.class, keyType, valType);</span>
+<span class="source-line-no">1099</span><span id="line-1099">   }</span>
+<span class="source-line-no">1100</span><span id="line-1100"></span>
+<span class="source-line-no">1101</span><span id="line-1101">   /**</span>
+<span class="source-line-no">1102</span><span id="line-1102">    * Returns the specified entry value converted to a {@link MarshalledMap}.</span>
+<span class="source-line-no">1103</span><span id="line-1103">    *</span>
+<span class="source-line-no">1104</span><span id="line-1104">    * @param key The key.</span>
+<span class="source-line-no">1105</span><span id="line-1105">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1106</span><span id="line-1106">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1107</span><span id="line-1107">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1108</span><span id="line-1108">    */</span>
+<span class="source-line-no">1109</span><span id="line-1109">   public MarshalledMap getMap(String key, MarshalledMap defVal) {</span>
+<span class="source-line-no">1110</span><span id="line-1110">      return getWithDefault(key, defVal, MarshalledMap.class);</span>
+<span class="source-line-no">1111</span><span id="line-1111">   }</span>
+<span class="source-line-no">1112</span><span id="line-1112"></span>
+<span class="source-line-no">1113</span><span id="line-1113">   /**</span>
+<span class="source-line-no">1114</span><span id="line-1114">    * Returns the {@link MarshallingSession} currently associated with this map.</span>
+<span class="source-line-no">1115</span><span id="line-1115">    *</span>
+<span class="source-line-no">1116</span><span id="line-1116">    * @return The {@link MarshallingSession} currently associated with this map.</span>
+<span class="source-line-no">1117</span><span id="line-1117">    */</span>
+<span class="source-line-no">1118</span><span id="line-1118">   public MarshallingSession getMarshallingSession() { return session; }</span>
+<span class="source-line-no">1119</span><span id="line-1119"></span>
+<span class="source-line-no">1120</span><span id="line-1120">   /**</span>
+<span class="source-line-no">1121</span><span id="line-1121">    * Returns the specified entry value converted to a {@link String}.</span>
+<span class="source-line-no">1122</span><span id="line-1122">    *</span>
+<span class="source-line-no">1123</span><span id="line-1123">    * @param key The key.</span>
+<span class="source-line-no">1124</span><span id="line-1124">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1125</span><span id="line-1125">    */</span>
+<span class="source-line-no">1126</span><span id="line-1126">   public String getString(String key) {</span>
+<span class="source-line-no">1127</span><span id="line-1127">      return get(key, String.class);</span>
+<span class="source-line-no">1128</span><span id="line-1128">   }</span>
+<span class="source-line-no">1129</span><span id="line-1129"></span>
+<span class="source-line-no">1130</span><span id="line-1130">   /**</span>
+<span class="source-line-no">1131</span><span id="line-1131">    * Returns the specified entry value converted to a {@link String}.</span>
+<span class="source-line-no">1132</span><span id="line-1132">    *</span>
+<span class="source-line-no">1133</span><span id="line-1133">    * @param key The key.</span>
+<span class="source-line-no">1134</span><span id="line-1134">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1135</span><span id="line-1135">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1136</span><span id="line-1136">    */</span>
+<span class="source-line-no">1137</span><span id="line-1137">   public String getString(String key, String defVal) {</span>
+<span class="source-line-no">1138</span><span id="line-1138">      return getWithDefault(key, defVal, String.class);</span>
+<span class="source-line-no">1139</span><span id="line-1139">   }</span>
+<span class="source-line-no">1140</span><span id="line-1140"></span>
+<span class="source-line-no">1141</span><span id="line-1141">   /**</span>
+<span class="source-line-no">1142</span><span id="line-1142">    * Returns the specified entry value converted to a {@link String}[] array.</span>
+<span class="source-line-no">1143</span><span id="line-1143">    *</span>
+<span class="source-line-no">1144</span><span id="line-1144">    * @param key The key.</span>
+<span class="source-line-no">1145</span><span id="line-1145">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1146</span><span id="line-1146">    */</span>
+<span class="source-line-no">1147</span><span id="line-1147">   public String[] getStringArray(String key) {</span>
+<span class="source-line-no">1148</span><span id="line-1148">      return getStringArray(key, null);</span>
+<span class="source-line-no">1149</span><span id="line-1149">   }</span>
+<span class="source-line-no">1150</span><span id="line-1150"></span>
+<span class="source-line-no">1151</span><span id="line-1151">   /**</span>
+<span class="source-line-no">1152</span><span id="line-1152">    * Same as {@link #getStringArray(String)} but returns a default value if the value cannot be found.</span>
+<span class="source-line-no">1153</span><span id="line-1153">    *</span>
+<span class="source-line-no">1154</span><span id="line-1154">    * @param key The map key.</span>
+<span class="source-line-no">1155</span><span id="line-1155">    * @param def The default value if value is not found.</span>
+<span class="source-line-no">1156</span><span id="line-1156">    * @return The value converted to a string array.</span>
+<span class="source-line-no">1157</span><span id="line-1157">    */</span>
+<span class="source-line-no">1158</span><span id="line-1158">   public String[] getStringArray(String key, String[] def) {</span>
+<span class="source-line-no">1159</span><span id="line-1159">      Object s = get(key, Object.class);</span>
+<span class="source-line-no">1160</span><span id="line-1160">      if (s == null)</span>
+<span class="source-line-no">1161</span><span id="line-1161">         return def;</span>
+<span class="source-line-no">1162</span><span id="line-1162">      String[] r = null;</span>
+<span class="source-line-no">1163</span><span id="line-1163">      if (s instanceof Collection&lt;?&gt; s2)</span>
+<span class="source-line-no">1164</span><span id="line-1164">         r = toStringArray(s2);</span>
+<span class="source-line-no">1165</span><span id="line-1165">      else if (s instanceof String[] s2)</span>
+<span class="source-line-no">1166</span><span id="line-1166">         r = s2;</span>
+<span class="source-line-no">1167</span><span id="line-1167">      else if (s instanceof Object[] s3)</span>
+<span class="source-line-no">1168</span><span id="line-1168">         r = toStringArray(l(s3));</span>
+<span class="source-line-no">1169</span><span id="line-1169">      else</span>
+<span class="source-line-no">1170</span><span id="line-1170">         r = StringUtils.splita(s(s));</span>
+<span class="source-line-no">1171</span><span id="line-1171">      return (r == null || r.length == 0) ? def : r;</span>
+<span class="source-line-no">1172</span><span id="line-1172">   }</span>
+<span class="source-line-no">1173</span><span id="line-1173"></span>
+<span class="source-line-no">1174</span><span id="line-1174">   /**</span>
+<span class="source-line-no">1175</span><span id="line-1175">    * Same as {@link Map#get(Object) get()}, but converts the raw value to the specified class type using the specified</span>
+<span class="source-line-no">1176</span><span id="line-1176">    * POJO swap.</span>
+<span class="source-line-no">1177</span><span id="line-1177">    *</span>
+<span class="source-line-no">1178</span><span id="line-1178">    * @param key The key.</span>
+<span class="source-line-no">1179</span><span id="line-1179">    * @param objectSwap The swap class used to convert the raw type to a transformed type.</span>
+<span class="source-line-no">1180</span><span id="line-1180">    * @param &lt;T&gt; The transformed class type.</span>
+<span class="source-line-no">1181</span><span id="line-1181">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">1182</span><span id="line-1182">    * @throws ParseException Malformed input encountered.</span>
+<span class="source-line-no">1183</span><span id="line-1183">    */</span>
+<span class="source-line-no">1184</span><span id="line-1184">   public &lt;T&gt; T getSwapped(String key, ObjectSwap&lt;T,?&gt; objectSwap) throws ParseException {</span>
+<span class="source-line-no">1185</span><span id="line-1185">      try {</span>
+<span class="source-line-no">1186</span><span id="line-1186">         Object o = super.get(key);</span>
+<span class="source-line-no">1187</span><span id="line-1187">         if (o == null)</span>
+<span class="source-line-no">1188</span><span id="line-1188">            return null;</span>
+<span class="source-line-no">1189</span><span id="line-1189">         ObjectSwap swap = objectSwap;</span>
+<span class="source-line-no">1190</span><span id="line-1190">         return (T)swap.unswap(bs(), o, null);</span>
+<span class="source-line-no">1191</span><span id="line-1191">      } catch (ParseException e) {</span>
+<span class="source-line-no">1192</span><span id="line-1192">         throw e;</span>
+<span class="source-line-no">1193</span><span id="line-1193">      } catch (Exception e) {</span>
+<span class="source-line-no">1194</span><span id="line-1194">         throw new ParseException(e);</span>
+<span class="source-line-no">1195</span><span id="line-1195">      }</span>
+<span class="source-line-no">1196</span><span id="line-1196">   }</span>
+<span class="source-line-no">1197</span><span id="line-1197"></span>
+<span class="source-line-no">1198</span><span id="line-1198">   /**</span>
+<span class="source-line-no">1199</span><span id="line-1199">    * Same as {@link Map#get(Object) get()}, but returns the default value if the key could not be found.</span>
+<span class="source-line-no">1200</span><span id="line-1200">    *</span>
+<span class="source-line-no">1201</span><span id="line-1201">    * @param key The key.</span>
+<span class="source-line-no">1202</span><span id="line-1202">    * @param def The default value if the entry doesn't exist.</span>
+<span class="source-line-no">1203</span><span id="line-1203">    * @return The value, or the default value if the entry doesn't exist.</span>
+<span class="source-line-no">1204</span><span id="line-1204">    */</span>
+<span class="source-line-no">1205</span><span id="line-1205">   public Object getWithDefault(String key, Object def) {</span>
+<span class="source-line-no">1206</span><span id="line-1206">      Object o = get(key);</span>
+<span class="source-line-no">1207</span><span id="line-1207">      return (o == null ? def : o);</span>
 <span class="source-line-no">1208</span><span id="line-1208">   }</span>
 <span class="source-line-no">1209</span><span id="line-1209"></span>
 <span class="source-line-no">1210</span><span id="line-1210">   /**</span>
-<span class="source-line-no">1211</span><span id="line-1211">    * Same as {@link #get(String,Type,Type...)} but returns a default value if the value does not exist.</span>
+<span class="source-line-no">1211</span><span id="line-1211">    * Same as {@link #get(String,Class)} but returns a default value if the value does not exist.</span>
 <span class="source-line-no">1212</span><span id="line-1212">    *</span>
 <span class="source-line-no">1213</span><span id="line-1213">    * @param key The key.</span>
 <span class="source-line-no">1214</span><span id="line-1214">    * @param def The default value.  Can be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist).</span>
 <span class="source-line-no">1215</span><span id="line-1215">    * @param &lt;T&gt; The class type returned.</span>
 <span class="source-line-no">1216</span><span id="line-1216">    * @param type The class type returned.</span>
-<span class="source-line-no">1217</span><span id="line-1217">    * @param args The class type parameters.</span>
-<span class="source-line-no">1218</span><span id="line-1218">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">1219</span><span id="line-1219">    */</span>
-<span class="source-line-no">1220</span><span id="line-1220">   public &lt;T&gt; T getWithDefault(String key, T def, Type type, Type...args) {</span>
-<span class="source-line-no">1221</span><span id="line-1221">      Object o = get(key);</span>
-<span class="source-line-no">1222</span><span id="line-1222">      if (o == null)</span>
-<span class="source-line-no">1223</span><span id="line-1223">         return def;</span>
-<span class="source-line-no">1224</span><span id="line-1224">      T t = bs().convertToType(o, type, args);</span>
-<span class="source-line-no">1225</span><span id="line-1225">      return t == null ? def : t;</span>
-<span class="source-line-no">1226</span><span id="line-1226">   }</span>
-<span class="source-line-no">1227</span><span id="line-1227"></span>
-<span class="source-line-no">1228</span><span id="line-1228">   /**</span>
-<span class="source-line-no">1229</span><span id="line-1229">    * Returns a copy of this map with only the specified keys.</span>
-<span class="source-line-no">1230</span><span id="line-1230">    *</span>
-<span class="source-line-no">1231</span><span id="line-1231">    * @param keys The keys of the entries to copy.</span>
-<span class="source-line-no">1232</span><span id="line-1232">    * @return A new map with just the keys and values from this map.</span>
-<span class="source-line-no">1233</span><span id="line-1233">    */</span>
-<span class="source-line-no">1234</span><span id="line-1234">   public MarshalledMap include(String...keys) {</span>
-<span class="source-line-no">1235</span><span id="line-1235">      var m2 = new MarshalledMap();</span>
-<span class="source-line-no">1236</span><span id="line-1236">      this.forEach((k, v) -&gt; {</span>
-<span class="source-line-no">1237</span><span id="line-1237">         for (var kk : keys)</span>
-<span class="source-line-no">1238</span><span id="line-1238">            if (kk.equals(k))</span>
-<span class="source-line-no">1239</span><span id="line-1239">               m2.put(kk, v);</span>
-<span class="source-line-no">1240</span><span id="line-1240">      });</span>
-<span class="source-line-no">1241</span><span id="line-1241">      return m2;</span>
-<span class="source-line-no">1242</span><span id="line-1242">   }</span>
-<span class="source-line-no">1243</span><span id="line-1243"></span>
-<span class="source-line-no">1244</span><span id="line-1244">   /**</span>
-<span class="source-line-no">1245</span><span id="line-1245">    * Set an inner map in this map to allow for chained get calls.</span>
-<span class="source-line-no">1246</span><span id="line-1246">    *</span>
-<span class="source-line-no">1247</span><span id="line-1247">    * &lt;p&gt;</span>
-<span class="source-line-no">1248</span><span id="line-1248">    * If {@link #get(Object)} returns &lt;jk&gt;null&lt;/jk&gt;, then {@link #get(Object)} will be called on the inner map.</span>
-<span class="source-line-no">1249</span><span id="line-1249">    *</span>
-<span class="source-line-no">1250</span><span id="line-1250">    * @param inner</span>
-<span class="source-line-no">1251</span><span id="line-1251">    *    The inner map.</span>
-<span class="source-line-no">1252</span><span id="line-1252">    *    Can be &lt;jk&gt;null&lt;/jk&gt; to remove the inner map from an existing map.</span>
-<span class="source-line-no">1253</span><span id="line-1253">    * @return This object.</span>
-<span class="source-line-no">1254</span><span id="line-1254">    */</span>
-<span class="source-line-no">1255</span><span id="line-1255">   public MarshalledMap inner(Map&lt;String,Object&gt; inner) {</span>
-<span class="source-line-no">1256</span><span id="line-1256">      this.inner = inner;</span>
-<span class="source-line-no">1257</span><span id="line-1257">      return this;</span>
-<span class="source-line-no">1258</span><span id="line-1258">   }</span>
-<span class="source-line-no">1259</span><span id="line-1259"></span>
-<span class="source-line-no">1260</span><span id="line-1260">   /**</span>
-<span class="source-line-no">1261</span><span id="line-1261">    * Shortcut for &lt;code&gt;getWithDefault(key, defVal, Boolean.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1217</span><span id="line-1217">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">1218</span><span id="line-1218">    */</span>
+<span class="source-line-no">1219</span><span id="line-1219">   public &lt;T&gt; T getWithDefault(String key, T def, Class&lt;T&gt; type) {</span>
+<span class="source-line-no">1220</span><span id="line-1220">      return getWithDefault(key, def, type, EMPTY_TYPE_ARRAY);</span>
+<span class="source-line-no">1221</span><span id="line-1221">   }</span>
+<span class="source-line-no">1222</span><span id="line-1222"></span>
+<span class="source-line-no">1223</span><span id="line-1223">   /**</span>
+<span class="source-line-no">1224</span><span id="line-1224">    * Same as {@link #get(String,Type,Type...)} but returns a default value if the value does not exist.</span>
+<span class="source-line-no">1225</span><span id="line-1225">    *</span>
+<span class="source-line-no">1226</span><span id="line-1226">    * @param key The key.</span>
+<span class="source-line-no">1227</span><span id="line-1227">    * @param def The default value.  Can be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist).</span>
+<span class="source-line-no">1228</span><span id="line-1228">    * @param &lt;T&gt; The class type returned.</span>
+<span class="source-line-no">1229</span><span id="line-1229">    * @param type The class type returned.</span>
+<span class="source-line-no">1230</span><span id="line-1230">    * @param args The class type parameters.</span>
+<span class="source-line-no">1231</span><span id="line-1231">    * @return The value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">1232</span><span id="line-1232">    */</span>
+<span class="source-line-no">1233</span><span id="line-1233">   public &lt;T&gt; T getWithDefault(String key, T def, Type type, Type...args) {</span>
+<span class="source-line-no">1234</span><span id="line-1234">      Object o = get(key);</span>
+<span class="source-line-no">1235</span><span id="line-1235">      if (o == null)</span>
+<span class="source-line-no">1236</span><span id="line-1236">         return def;</span>
+<span class="source-line-no">1237</span><span id="line-1237">      T t = bs().convertToType(o, type, args);</span>
+<span class="source-line-no">1238</span><span id="line-1238">      return t == null ? def : t;</span>
+<span class="source-line-no">1239</span><span id="line-1239">   }</span>
+<span class="source-line-no">1240</span><span id="line-1240"></span>
+<span class="source-line-no">1241</span><span id="line-1241">   /**</span>
+<span class="source-line-no">1242</span><span id="line-1242">    * Returns a copy of this map with only the specified keys.</span>
+<span class="source-line-no">1243</span><span id="line-1243">    *</span>
+<span class="source-line-no">1244</span><span id="line-1244">    * @param keys The keys of the entries to copy.</span>
+<span class="source-line-no">1245</span><span id="line-1245">    * @return A new map with just the keys and values from this map.</span>
+<span class="source-line-no">1246</span><span id="line-1246">    */</span>
+<span class="source-line-no">1247</span><span id="line-1247">   public MarshalledMap include(String...keys) {</span>
+<span class="source-line-no">1248</span><span id="line-1248">      var m2 = new MarshalledMap();</span>
+<span class="source-line-no">1249</span><span id="line-1249">      this.forEach((k, v) -&gt; {</span>
+<span class="source-line-no">1250</span><span id="line-1250">         for (var kk : keys)</span>
+<span class="source-line-no">1251</span><span id="line-1251">            if (kk.equals(k))</span>
+<span class="source-line-no">1252</span><span id="line-1252">               m2.put(kk, v);</span>
+<span class="source-line-no">1253</span><span id="line-1253">      });</span>
+<span class="source-line-no">1254</span><span id="line-1254">      return m2;</span>
+<span class="source-line-no">1255</span><span id="line-1255">   }</span>
+<span class="source-line-no">1256</span><span id="line-1256"></span>
+<span class="source-line-no">1257</span><span id="line-1257">   /**</span>
+<span class="source-line-no">1258</span><span id="line-1258">    * Set an inner map in this map to allow for chained get calls.</span>
+<span class="source-line-no">1259</span><span id="line-1259">    *</span>
+<span class="source-line-no">1260</span><span id="line-1260">    * &lt;p&gt;</span>
+<span class="source-line-no">1261</span><span id="line-1261">    * If {@link #get(Object)} returns &lt;jk&gt;null&lt;/jk&gt;, then {@link #get(Object)} will be called on the inner map.</span>
 <span class="source-line-no">1262</span><span id="line-1262">    *</span>
-<span class="source-line-no">1263</span><span id="line-1263">    * @param key The key.</span>
-<span class="source-line-no">1264</span><span id="line-1264">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1265</span><span id="line-1265">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1266</span><span id="line-1266">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1263</span><span id="line-1263">    * @param inner</span>
+<span class="source-line-no">1264</span><span id="line-1264">    *    The inner map.</span>
+<span class="source-line-no">1265</span><span id="line-1265">    *    Can be &lt;jk&gt;null&lt;/jk&gt; to remove the inner map from an existing map.</span>
+<span class="source-line-no">1266</span><span id="line-1266">    * @return This object.</span>
 <span class="source-line-no">1267</span><span id="line-1267">    */</span>
-<span class="source-line-no">1268</span><span id="line-1268">   public boolean is(String key, boolean defVal) {</span>
-<span class="source-line-no">1269</span><span id="line-1269">      Boolean result = getWithDefault(key, defVal, Boolean.class);</span>
-<span class="source-line-no">1270</span><span id="line-1270">      return result != null ? result : defVal;</span>
+<span class="source-line-no">1268</span><span id="line-1268">   public MarshalledMap inner(Map&lt;String,Object&gt; inner) {</span>
+<span class="source-line-no">1269</span><span id="line-1269">      this.inner = inner;</span>
+<span class="source-line-no">1270</span><span id="line-1270">      return this;</span>
 <span class="source-line-no">1271</span><span id="line-1271">   }</span>
 <span class="source-line-no">1272</span><span id="line-1272"></span>
 <span class="source-line-no">1273</span><span id="line-1273">   /**</span>
-<span class="source-line-no">1274</span><span id="line-1274">    * Returns &lt;jk&gt;true&lt;/jk&gt; if this map is unmodifiable.</span>
+<span class="source-line-no">1274</span><span id="line-1274">    * Shortcut for &lt;code&gt;getWithDefault(key, defVal, Boolean.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
 <span class="source-line-no">1275</span><span id="line-1275">    *</span>
-<span class="source-line-no">1276</span><span id="line-1276">    * @return &lt;jk&gt;true&lt;/jk&gt; if this map is unmodifiable.</span>
-<span class="source-line-no">1277</span><span id="line-1277">    */</span>
-<span class="source-line-no">1278</span><span id="line-1278">   public boolean isUnmodifiable() { return false; }</span>
-<span class="source-line-no">1279</span><span id="line-1279"></span>
-<span class="source-line-no">1280</span><span id="line-1280">   /**</span>
-<span class="source-line-no">1281</span><span id="line-1281">    * The opposite of {@link #removeAll(String...)}.</span>
-<span class="source-line-no">1282</span><span id="line-1282">    *</span>
-<span class="source-line-no">1283</span><span id="line-1283">    * &lt;p&gt;</span>
-<span class="source-line-no">1284</span><span id="line-1284">    * Discards all keys from this map that aren't in the specified list.</span>
-<span class="source-line-no">1285</span><span id="line-1285">    *</span>
-<span class="source-line-no">1286</span><span id="line-1286">    * @param keys The keys to keep.</span>
-<span class="source-line-no">1287</span><span id="line-1287">    * @return This map.</span>
-<span class="source-line-no">1288</span><span id="line-1288">    */</span>
-<span class="source-line-no">1289</span><span id="line-1289">   public MarshalledMap keepAll(String...keys) {</span>
-<span class="source-line-no">1290</span><span id="line-1290">      for (var i = keySet().iterator(); i.hasNext();) {</span>
-<span class="source-line-no">1291</span><span id="line-1291">         var remove = true;</span>
-<span class="source-line-no">1292</span><span id="line-1292">         var key = i.next();</span>
-<span class="source-line-no">1293</span><span id="line-1293">         for (var k : keys) {</span>
-<span class="source-line-no">1294</span><span id="line-1294">            if (k.equals(key)) {</span>
-<span class="source-line-no">1295</span><span id="line-1295">               remove = false;</span>
-<span class="source-line-no">1296</span><span id="line-1296">               break;</span>
-<span class="source-line-no">1297</span><span id="line-1297">            }</span>
-<span class="source-line-no">1298</span><span id="line-1298">         }</span>
-<span class="source-line-no">1299</span><span id="line-1299">         if (remove)</span>
-<span class="source-line-no">1300</span><span id="line-1300">            i.remove();</span>
-<span class="source-line-no">1301</span><span id="line-1301">      }</span>
-<span class="source-line-no">1302</span><span id="line-1302">      return this;</span>
-<span class="source-line-no">1303</span><span id="line-1303">   }</span>
-<span class="source-line-no">1304</span><span id="line-1304"></span>
-<span class="source-line-no">1305</span><span id="line-1305">   @Override /* Overridden from Map */</span>
-<span class="source-line-no">1306</span><span id="line-1306">   public Set&lt;String&gt; keySet() {</span>
-<span class="source-line-no">1307</span><span id="line-1307">      if (inner == null)</span>
-<span class="source-line-no">1308</span><span id="line-1308">         return super.keySet();</span>
-<span class="source-line-no">1309</span><span id="line-1309">      Set&lt;String&gt; s = set();</span>
-<span class="source-line-no">1310</span><span id="line-1310">      s.addAll(inner.keySet());</span>
-<span class="source-line-no">1311</span><span id="line-1311">      s.addAll(super.keySet());</span>
-<span class="source-line-no">1312</span><span id="line-1312">      return s;</span>
-<span class="source-line-no">1313</span><span id="line-1313">   }</span>
-<span class="source-line-no">1314</span><span id="line-1314"></span>
-<span class="source-line-no">1315</span><span id="line-1315">   @Override /* Overridden from Object */</span>
-<span class="source-line-no">1316</span><span id="line-1316">   public boolean equals(Object o) {</span>
-<span class="source-line-no">1317</span><span id="line-1317">      return super.equals(o);</span>
-<span class="source-line-no">1318</span><span id="line-1318">   }</span>
-<span class="source-line-no">1319</span><span id="line-1319"></span>
-<span class="source-line-no">1320</span><span id="line-1320">   @Override /* Overridden from Object */</span>
-<span class="source-line-no">1321</span><span id="line-1321">   public int hashCode() {</span>
-<span class="source-line-no">1322</span><span id="line-1322">      return super.hashCode();</span>
-<span class="source-line-no">1323</span><span id="line-1323">   }</span>
-<span class="source-line-no">1324</span><span id="line-1324"></span>
-<span class="source-line-no">1325</span><span id="line-1325">   /**</span>
-<span class="source-line-no">1326</span><span id="line-1326">    * Returns a modifiable copy of this map if it's unmodifiable.</span>
-<span class="source-line-no">1327</span><span id="line-1327">    *</span>
-<span class="source-line-no">1328</span><span id="line-1328">    * @return A modifiable copy of this map if it's unmodifiable, or this map if it is already modifiable.</span>
-<span class="source-line-no">1329</span><span id="line-1329">    */</span>
-<span class="source-line-no">1330</span><span id="line-1330">   public MarshalledMap modifiable() {</span>
-<span class="source-line-no">1331</span><span id="line-1331">      if (isUnmodifiable())</span>
-<span class="source-line-no">1332</span><span id="line-1332">         return new MarshalledMap(this);</span>
-<span class="source-line-no">1333</span><span id="line-1333">      return this;</span>
-<span class="source-line-no">1334</span><span id="line-1334">   }</span>
-<span class="source-line-no">1335</span><span id="line-1335"></span>
-<span class="source-line-no">1336</span><span id="line-1336">   /**</span>
-<span class="source-line-no">1337</span><span id="line-1337">    * Similar to {@link #putAt(String,Object) putAt(String,Object)}, but used to append to collections and arrays.</span>
-<span class="source-line-no">1338</span><span id="line-1338">    *</span>
-<span class="source-line-no">1339</span><span id="line-1339">    * &lt;p&gt;</span>
-<span class="source-line-no">1340</span><span id="line-1340">    * This method uses the {@link PathTraversal} class to perform the lookup, so the map can contain any of the various</span>
-<span class="source-line-no">1341</span><span id="line-1341">    * class types that the {@link PathTraversal} class supports (e.g. beans, collections, arrays).</span>
-<span class="source-line-no">1342</span><span id="line-1342">    *</span>
-<span class="source-line-no">1343</span><span id="line-1343">    * @param path The path to the entry.</span>
-<span class="source-line-no">1344</span><span id="line-1344">    * @param o The new value.</span>
-<span class="source-line-no">1345</span><span id="line-1345">    * @return The previous value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">1346</span><span id="line-1346">    */</span>
-<span class="source-line-no">1347</span><span id="line-1347">   public Object postAt(String path, Object o) {</span>
-<span class="source-line-no">1348</span><span id="line-1348">      return getPathTraversal().post(path, o);</span>
-<span class="source-line-no">1349</span><span id="line-1349">   }</span>
-<span class="source-line-no">1350</span><span id="line-1350"></span>
-<span class="source-line-no">1351</span><span id="line-1351">   @Override</span>
-<span class="source-line-no">1352</span><span id="line-1352">   public Object put(String key, Object value) {</span>
-<span class="source-line-no">1353</span><span id="line-1353">      if (valueFilter.test(value))</span>
-<span class="source-line-no">1354</span><span id="line-1354">         return super.put(key, value);</span>
-<span class="source-line-no">1355</span><span id="line-1355">      return null;</span>
-<span class="source-line-no">1356</span><span id="line-1356">   }</span>
-<span class="source-line-no">1357</span><span id="line-1357"></span>
-<span class="source-line-no">1358</span><span id="line-1358">   /**</span>
-<span class="source-line-no">1359</span><span id="line-1359">    * Same as &lt;c&gt;put(String,Object)&lt;/c&gt;, but the key is a slash-delimited path used to traverse entries in this</span>
-<span class="source-line-no">1360</span><span id="line-1360">    * POJO.</span>
-<span class="source-line-no">1361</span><span id="line-1361">    *</span>
-<span class="source-line-no">1362</span><span id="line-1362">    * &lt;p&gt;</span>
-<span class="source-line-no">1363</span><span id="line-1363">    * This method uses the {@link PathTraversal} class to perform the lookup, so the map can contain any of the various</span>
-<span class="source-line-no">1364</span><span id="line-1364">    * class types that the {@link PathTraversal} class supports (e.g. beans, collections, arrays).</span>
-<span class="source-line-no">1365</span><span id="line-1365">    *</span>
-<span class="source-line-no">1366</span><span id="line-1366">    * @param path The path to the entry.</span>
-<span class="source-line-no">1367</span><span id="line-1367">    * @param o The new value.</span>
-<span class="source-line-no">1368</span><span id="line-1368">    * @return The previous value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
-<span class="source-line-no">1369</span><span id="line-1369">    */</span>
-<span class="source-line-no">1370</span><span id="line-1370">   public Object putAt(String path, Object o) {</span>
-<span class="source-line-no">1371</span><span id="line-1371">      return getPathTraversal().put(path, o);</span>
-<span class="source-line-no">1372</span><span id="line-1372">   }</span>
-<span class="source-line-no">1373</span><span id="line-1373"></span>
-<span class="source-line-no">1374</span><span id="line-1374">   /**</span>
-<span class="source-line-no">1375</span><span id="line-1375">    * Convenience method for removing several keys at once.</span>
-<span class="source-line-no">1376</span><span id="line-1376">    *</span>
-<span class="source-line-no">1377</span><span id="line-1377">    * @param keys The list of keys to remove.</span>
-<span class="source-line-no">1378</span><span id="line-1378">    */</span>
-<span class="source-line-no">1379</span><span id="line-1379">   public void removeAll(Collection&lt;String&gt; keys) {</span>
-<span class="source-line-no">1380</span><span id="line-1380">      keys.forEach(this::remove);</span>
-<span class="source-line-no">1381</span><span id="line-1381">   }</span>
-<span class="source-line-no">1382</span><span id="line-1382"></span>
-<span class="source-line-no">1383</span><span id="line-1383">   /**</span>
-<span class="source-line-no">1384</span><span id="line-1384">    * Convenience method for removing several keys at once.</span>
-<span class="source-line-no">1385</span><span id="line-1385">    *</span>
-<span class="source-line-no">1386</span><span id="line-1386">    * @param keys The list of keys to remove.</span>
-<span class="source-line-no">1387</span><span id="line-1387">    */</span>
-<span class="source-line-no">1388</span><span id="line-1388">   public void removeAll(String...keys) {</span>
-<span class="source-line-no">1389</span><span id="line-1389">      for (var k : keys)</span>
-<span class="source-line-no">1390</span><span id="line-1390">         remove(k);</span>
-<span class="source-line-no">1391</span><span id="line-1391">   }</span>
-<span class="source-line-no">1392</span><span id="line-1392"></span>
-<span class="source-line-no">1393</span><span id="line-1393">   /**</span>
-<span class="source-line-no">1394</span><span id="line-1394">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,&lt;jk&gt;null&lt;/jk&gt;,Boolean.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
-<span class="source-line-no">1395</span><span id="line-1395">    *</span>
-<span class="source-line-no">1396</span><span id="line-1396">    * @param key The key.</span>
-<span class="source-line-no">1397</span><span id="line-1397">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1398</span><span id="line-1398">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1399</span><span id="line-1399">    */</span>
-<span class="source-line-no">1400</span><span id="line-1400">   public Boolean removeBoolean(String key) {</span>
-<span class="source-line-no">1401</span><span id="line-1401">      return removeBoolean(key, null);</span>
-<span class="source-line-no">1402</span><span id="line-1402">   }</span>
-<span class="source-line-no">1403</span><span id="line-1403"></span>
-<span class="source-line-no">1404</span><span id="line-1404">   /**</span>
-<span class="source-line-no">1405</span><span id="line-1405">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,def,Boolean.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
-<span class="source-line-no">1406</span><span id="line-1406">    *</span>
-<span class="source-line-no">1407</span><span id="line-1407">    * @param key The key.</span>
-<span class="source-line-no">1408</span><span id="line-1408">    * @param def The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1409</span><span id="line-1409">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1410</span><span id="line-1410">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1411</span><span id="line-1411">    */</span>
-<span class="source-line-no">1412</span><span id="line-1412">   public Boolean removeBoolean(String key, Boolean def) {</span>
-<span class="source-line-no">1413</span><span id="line-1413">      return removeWithDefault(key, def, Boolean.class);</span>
-<span class="source-line-no">1414</span><span id="line-1414">   }</span>
-<span class="source-line-no">1415</span><span id="line-1415"></span>
-<span class="source-line-no">1416</span><span id="line-1416">   /**</span>
-<span class="source-line-no">1417</span><span id="line-1417">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,&lt;jk&gt;null&lt;/jk&gt;,Integer.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
-<span class="source-line-no">1418</span><span id="line-1418">    *</span>
-<span class="source-line-no">1419</span><span id="line-1419">    * @param key The key.</span>
-<span class="source-line-no">1420</span><span id="line-1420">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1421</span><span id="line-1421">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1422</span><span id="line-1422">    */</span>
-<span class="source-line-no">1423</span><span id="line-1423">   public Integer removeInt(String key) {</span>
-<span class="source-line-no">1424</span><span id="line-1424">      return removeInt(key, null);</span>
-<span class="source-line-no">1425</span><span id="line-1425">   }</span>
-<span class="source-line-no">1426</span><span id="line-1426"></span>
-<span class="source-line-no">1427</span><span id="line-1427">   /**</span>
-<span class="source-line-no">1428</span><span id="line-1428">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,def,Integer.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
-<span class="source-line-no">1429</span><span id="line-1429">    *</span>
-<span class="source-line-no">1430</span><span id="line-1430">    * @param key The key.</span>
-<span class="source-line-no">1431</span><span id="line-1431">    * @param def The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1432</span><span id="line-1432">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1433</span><span id="line-1433">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1434</span><span id="line-1434">    */</span>
-<span class="source-line-no">1435</span><span id="line-1435">   public Integer removeInt(String key, Integer def) {</span>
-<span class="source-line-no">1436</span><span id="line-1436">      return removeWithDefault(key, def, Integer.class);</span>
-<span class="source-line-no">1437</span><span id="line-1437">   }</span>
-<span class="source-line-no">1438</span><span id="line-1438"></span>
-<span class="source-line-no">1439</span><span id="line-1439">   /**</span>
-<span class="source-line-no">1440</span><span id="line-1440">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,&lt;jk&gt;null&lt;/jk&gt;,String.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
-<span class="source-line-no">1441</span><span id="line-1441">    *</span>
-<span class="source-line-no">1442</span><span id="line-1442">    * @param key The key.</span>
-<span class="source-line-no">1443</span><span id="line-1443">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
-<span class="source-line-no">1444</span><span id="line-1444">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1445</span><span id="line-1445">    */</span>
-<span class="source-line-no">1446</span><span id="line-1446">   public String removeString(String key) {</span>
-<span class="source-line-no">1447</span><span id="line-1447">      return removeString(key, null);</span>
-<span class="source-line-no">1448</span><span id="line-1448">   }</span>
-<span class="source-line-no">1449</span><span id="line-1449"></span>
-<span class="source-line-no">1450</span><span id="line-1450">   /**</span>
-<span class="source-line-no">1451</span><span id="line-1451">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,def,String.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
-<span class="source-line-no">1452</span><span id="line-1452">    *</span>
-<span class="source-line-no">1453</span><span id="line-1453">    * @param key The key.</span>
-<span class="source-line-no">1454</span><span id="line-1454">    * @param def The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1455</span><span id="line-1455">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1456</span><span id="line-1456">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1457</span><span id="line-1457">    */</span>
-<span class="source-line-no">1458</span><span id="line-1458">   public String removeString(String key, String def) {</span>
-<span class="source-line-no">1459</span><span id="line-1459">      return removeWithDefault(key, def, String.class);</span>
-<span class="source-line-no">1460</span><span id="line-1460">   }</span>
-<span class="source-line-no">1461</span><span id="line-1461"></span>
-<span class="source-line-no">1462</span><span id="line-1462">   /**</span>
-<span class="source-line-no">1463</span><span id="line-1463">    * Equivalent to calling &lt;c&gt;get(class,key,def)&lt;/c&gt; followed by &lt;c&gt;remove(key);&lt;/c&gt;</span>
-<span class="source-line-no">1464</span><span id="line-1464">    * @param key The key.</span>
-<span class="source-line-no">1465</span><span id="line-1465">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
-<span class="source-line-no">1466</span><span id="line-1466">    * @param type The class type.</span>
-<span class="source-line-no">1467</span><span id="line-1467">    *</span>
-<span class="source-line-no">1468</span><span id="line-1468">    * @param &lt;T&gt; The class type.</span>
-<span class="source-line-no">1469</span><span id="line-1469">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
-<span class="source-line-no">1470</span><span id="line-1470">    * @throws InvalidDataConversionException If value cannot be converted.</span>
-<span class="source-line-no">1471</span><span id="line-1471">    */</span>
-<span class="source-line-no">1472</span><span id="line-1472">   public &lt;T&gt; T removeWithDefault(String key, T defVal, Class&lt;T&gt; type) {</span>
-<span class="source-line-no">1473</span><span id="line-1473">      T t = getWithDefault(key, defVal, type);</span>
-<span class="source-line-no">1474</span><span id="line-1474">      remove(key);</span>
-<span class="source-line-no">1475</span><span id="line-1475">      return t;</span>
-<span class="source-line-no">1476</span><span id="line-1476">   }</span>
-<span class="source-line-no">1477</span><span id="line-1477"></span>
-<span class="source-line-no">1478</span><span id="line-1478">   /**</span>
-<span class="source-line-no">1479</span><span id="line-1479">    * Override the default bean session used for converting POJOs.</span>
+<span class="source-line-no">1276</span><span id="line-1276">    * @param key The key.</span>
+<span class="source-line-no">1277</span><span id="line-1277">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1278</span><span id="line-1278">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1279</span><span id="line-1279">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1280</span><span id="line-1280">    */</span>
+<span class="source-line-no">1281</span><span id="line-1281">   public boolean is(String key, boolean defVal) {</span>
+<span class="source-line-no">1282</span><span id="line-1282">      Boolean result = getWithDefault(key, defVal, Boolean.class);</span>
+<span class="source-line-no">1283</span><span id="line-1283">      return result != null ? result : defVal;</span>
+<span class="source-line-no">1284</span><span id="line-1284">   }</span>
+<span class="source-line-no">1285</span><span id="line-1285"></span>
+<span class="source-line-no">1286</span><span id="line-1286">   /**</span>
+<span class="source-line-no">1287</span><span id="line-1287">    * Returns &lt;jk&gt;true&lt;/jk&gt; if this map is unmodifiable.</span>
+<span class="source-line-no">1288</span><span id="line-1288">    *</span>
+<span class="source-line-no">1289</span><span id="line-1289">    * @return &lt;jk&gt;true&lt;/jk&gt; if this map is unmodifiable.</span>
+<span class="source-line-no">1290</span><span id="line-1290">    */</span>
+<span class="source-line-no">1291</span><span id="line-1291">   public boolean isUnmodifiable() { return false; }</span>
+<span class="source-line-no">1292</span><span id="line-1292"></span>
+<span class="source-line-no">1293</span><span id="line-1293">   /**</span>
+<span class="source-line-no">1294</span><span id="line-1294">    * The opposite of {@link #removeAll(String...)}.</span>
+<span class="source-line-no">1295</span><span id="line-1295">    *</span>
+<span class="source-line-no">1296</span><span id="line-1296">    * &lt;p&gt;</span>
+<span class="source-line-no">1297</span><span id="line-1297">    * Discards all keys from this map that aren't in the specified list.</span>
+<span class="source-line-no">1298</span><span id="line-1298">    *</span>
+<span class="source-line-no">1299</span><span id="line-1299">    * @param keys The keys to keep.</span>
+<span class="source-line-no">1300</span><span id="line-1300">    * @return This map.</span>
+<span class="source-line-no">1301</span><span id="line-1301">    */</span>
+<span class="source-line-no">1302</span><span id="line-1302">   public MarshalledMap keepAll(String...keys) {</span>
+<span class="source-line-no">1303</span><span id="line-1303">      for (var i = keySet().iterator(); i.hasNext();) {</span>
+<span class="source-line-no">1304</span><span id="line-1304">         var remove = true;</span>
+<span class="source-line-no">1305</span><span id="line-1305">         var key = i.next();</span>
+<span class="source-line-no">1306</span><span id="line-1306">         for (var k : keys) {</span>
+<span class="source-line-no">1307</span><span id="line-1307">            if (k.equals(key)) {</span>
+<span class="source-line-no">1308</span><span id="line-1308">               remove = false;</span>
+<span class="source-line-no">1309</span><span id="line-1309">               break;</span>
+<span class="source-line-no">1310</span><span id="line-1310">            }</span>
+<span class="source-line-no">1311</span><span id="line-1311">         }</span>
+<span class="source-line-no">1312</span><span id="line-1312">         if (remove)</span>
+<span class="source-line-no">1313</span><span id="line-1313">            i.remove();</span>
+<span class="source-line-no">1314</span><span id="line-1314">      }</span>
+<span class="source-line-no">1315</span><span id="line-1315">      return this;</span>
+<span class="source-line-no">1316</span><span id="line-1316">   }</span>
+<span class="source-line-no">1317</span><span id="line-1317"></span>
+<span class="source-line-no">1318</span><span id="line-1318">   @Override /* Overridden from Map */</span>
+<span class="source-line-no">1319</span><span id="line-1319">   public Set&lt;String&gt; keySet() {</span>
+<span class="source-line-no">1320</span><span id="line-1320">      if (inner == null)</span>
+<span class="source-line-no">1321</span><span id="line-1321">         return super.keySet();</span>
+<span class="source-line-no">1322</span><span id="line-1322">      Set&lt;String&gt; s = set();</span>
+<span class="source-line-no">1323</span><span id="line-1323">      s.addAll(inner.keySet());</span>
+<span class="source-line-no">1324</span><span id="line-1324">      s.addAll(super.keySet());</span>
+<span class="source-line-no">1325</span><span id="line-1325">      return s;</span>
+<span class="source-line-no">1326</span><span id="line-1326">   }</span>
+<span class="source-line-no">1327</span><span id="line-1327"></span>
+<span class="source-line-no">1328</span><span id="line-1328">   @Override /* Overridden from Object */</span>
+<span class="source-line-no">1329</span><span id="line-1329">   public boolean equals(Object o) {</span>
+<span class="source-line-no">1330</span><span id="line-1330">      return super.equals(o);</span>
+<span class="source-line-no">1331</span><span id="line-1331">   }</span>
+<span class="source-line-no">1332</span><span id="line-1332"></span>
+<span class="source-line-no">1333</span><span id="line-1333">   @Override /* Overridden from Object */</span>
+<span class="source-line-no">1334</span><span id="line-1334">   public int hashCode() {</span>
+<span class="source-line-no">1335</span><span id="line-1335">      return super.hashCode();</span>
+<span class="source-line-no">1336</span><span id="line-1336">   }</span>
+<span class="source-line-no">1337</span><span id="line-1337"></span>
+<span class="source-line-no">1338</span><span id="line-1338">   /**</span>
+<span class="source-line-no">1339</span><span id="line-1339">    * Returns a modifiable copy of this map if it's unmodifiable.</span>
+<span class="source-line-no">1340</span><span id="line-1340">    *</span>
+<span class="source-line-no">1341</span><span id="line-1341">    * @return A modifiable copy of this map if it's unmodifiable, or this map if it is already modifiable.</span>
+<span class="source-line-no">1342</span><span id="line-1342">    */</span>
+<span class="source-line-no">1343</span><span id="line-1343">   public MarshalledMap modifiable() {</span>
+<span class="source-line-no">1344</span><span id="line-1344">      if (isUnmodifiable())</span>
+<span class="source-line-no">1345</span><span id="line-1345">         return new MarshalledMap(this);</span>
+<span class="source-line-no">1346</span><span id="line-1346">      return this;</span>
+<span class="source-line-no">1347</span><span id="line-1347">   }</span>
+<span class="source-line-no">1348</span><span id="line-1348"></span>
+<span class="source-line-no">1349</span><span id="line-1349">   /**</span>
+<span class="source-line-no">1350</span><span id="line-1350">    * Similar to {@link #putAt(String,Object) putAt(String,Object)}, but used to append to collections and arrays.</span>
+<span class="source-line-no">1351</span><span id="line-1351">    *</span>
+<span class="source-line-no">1352</span><span id="line-1352">    * &lt;p&gt;</span>
+<span class="source-line-no">1353</span><span id="line-1353">    * This method uses the {@link PathTraversal} class to perform the lookup, so the map can contain any of the various</span>
+<span class="source-line-no">1354</span><span id="line-1354">    * class types that the {@link PathTraversal} class supports (e.g. beans, collections, arrays).</span>
+<span class="source-line-no">1355</span><span id="line-1355">    *</span>
+<span class="source-line-no">1356</span><span id="line-1356">    * @param path The path to the entry.</span>
+<span class="source-line-no">1357</span><span id="line-1357">    * @param o The new value.</span>
+<span class="source-line-no">1358</span><span id="line-1358">    * @return The previous value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">1359</span><span id="line-1359">    */</span>
+<span class="source-line-no">1360</span><span id="line-1360">   public Object postAt(String path, Object o) {</span>
+<span class="source-line-no">1361</span><span id="line-1361">      return getPathTraversal().post(path, o);</span>
+<span class="source-line-no">1362</span><span id="line-1362">   }</span>
+<span class="source-line-no">1363</span><span id="line-1363"></span>
+<span class="source-line-no">1364</span><span id="line-1364">   @Override</span>
+<span class="source-line-no">1365</span><span id="line-1365">   public Object put(String key, Object value) {</span>
+<span class="source-line-no">1366</span><span id="line-1366">      if (valueFilter.test(value))</span>
+<span class="source-line-no">1367</span><span id="line-1367">         return super.put(key, value);</span>
+<span class="source-line-no">1368</span><span id="line-1368">      return null;</span>
+<span class="source-line-no">1369</span><span id="line-1369">   }</span>
+<span class="source-line-no">1370</span><span id="line-1370"></span>
+<span class="source-line-no">1371</span><span id="line-1371">   /**</span>
+<span class="source-line-no">1372</span><span id="line-1372">    * Same as &lt;c&gt;put(String,Object)&lt;/c&gt;, but the key is a slash-delimited path used to traverse entries in this</span>
+<span class="source-line-no">1373</span><span id="line-1373">    * POJO.</span>
+<span class="source-line-no">1374</span><span id="line-1374">    *</span>
+<span class="source-line-no">1375</span><span id="line-1375">    * &lt;p&gt;</span>
+<span class="source-line-no">1376</span><span id="line-1376">    * This method uses the {@link PathTraversal} class to perform the lookup, so the map can contain any of the various</span>
+<span class="source-line-no">1377</span><span id="line-1377">    * class types that the {@link PathTraversal} class supports (e.g. beans, collections, arrays).</span>
+<span class="source-line-no">1378</span><span id="line-1378">    *</span>
+<span class="source-line-no">1379</span><span id="line-1379">    * @param path The path to the entry.</span>
+<span class="source-line-no">1380</span><span id="line-1380">    * @param o The new value.</span>
+<span class="source-line-no">1381</span><span id="line-1381">    * @return The previous value, or &lt;jk&gt;null&lt;/jk&gt; if the entry doesn't exist.</span>
+<span class="source-line-no">1382</span><span id="line-1382">    */</span>
+<span class="source-line-no">1383</span><span id="line-1383">   public Object putAt(String path, Object o) {</span>
+<span class="source-line-no">1384</span><span id="line-1384">      return getPathTraversal().put(path, o);</span>
+<span class="source-line-no">1385</span><span id="line-1385">   }</span>
+<span class="source-line-no">1386</span><span id="line-1386"></span>
+<span class="source-line-no">1387</span><span id="line-1387">   /**</span>
+<span class="source-line-no">1388</span><span id="line-1388">    * Convenience method for removing several keys at once.</span>
+<span class="source-line-no">1389</span><span id="line-1389">    *</span>
+<span class="source-line-no">1390</span><span id="line-1390">    * @param keys The list of keys to remove.</span>
+<span class="source-line-no">1391</span><span id="line-1391">    */</span>
+<span class="source-line-no">1392</span><span id="line-1392">   public void removeAll(Collection&lt;String&gt; keys) {</span>
+<span class="source-line-no">1393</span><span id="line-1393">      keys.forEach(this::remove);</span>
+<span class="source-line-no">1394</span><span id="line-1394">   }</span>
+<span class="source-line-no">1395</span><span id="line-1395"></span>
+<span class="source-line-no">1396</span><span id="line-1396">   /**</span>
+<span class="source-line-no">1397</span><span id="line-1397">    * Convenience method for removing several keys at once.</span>
+<span class="source-line-no">1398</span><span id="line-1398">    *</span>
+<span class="source-line-no">1399</span><span id="line-1399">    * @param keys The list of keys to remove.</span>
+<span class="source-line-no">1400</span><span id="line-1400">    */</span>
+<span class="source-line-no">1401</span><span id="line-1401">   public void removeAll(String...keys) {</span>
+<span class="source-line-no">1402</span><span id="line-1402">      for (var k : keys)</span>
+<span class="source-line-no">1403</span><span id="line-1403">         remove(k);</span>
+<span class="source-line-no">1404</span><span id="line-1404">   }</span>
+<span class="source-line-no">1405</span><span id="line-1405"></span>
+<span class="source-line-no">1406</span><span id="line-1406">   /**</span>
+<span class="source-line-no">1407</span><span id="line-1407">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,&lt;jk&gt;null&lt;/jk&gt;,Boolean.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1408</span><span id="line-1408">    *</span>
+<span class="source-line-no">1409</span><span id="line-1409">    * @param key The key.</span>
+<span class="source-line-no">1410</span><span id="line-1410">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1411</span><span id="line-1411">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1412</span><span id="line-1412">    */</span>
+<span class="source-line-no">1413</span><span id="line-1413">   public Boolean removeBoolean(String key) {</span>
+<span class="source-line-no">1414</span><span id="line-1414">      return removeBoolean(key, null);</span>
+<span class="source-line-no">1415</span><span id="line-1415">   }</span>
+<span class="source-line-no">1416</span><span id="line-1416"></span>
+<span class="source-line-no">1417</span><span id="line-1417">   /**</span>
+<span class="source-line-no">1418</span><span id="line-1418">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,def,Boolean.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1419</span><span id="line-1419">    *</span>
+<span class="source-line-no">1420</span><span id="line-1420">    * @param key The key.</span>
+<span class="source-line-no">1421</span><span id="line-1421">    * @param def The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1422</span><span id="line-1422">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1423</span><span id="line-1423">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1424</span><span id="line-1424">    */</span>
+<span class="source-line-no">1425</span><span id="line-1425">   public Boolean removeBoolean(String key, Boolean def) {</span>
+<span class="source-line-no">1426</span><span id="line-1426">      return removeWithDefault(key, def, Boolean.class);</span>
+<span class="source-line-no">1427</span><span id="line-1427">   }</span>
+<span class="source-line-no">1428</span><span id="line-1428"></span>
+<span class="source-line-no">1429</span><span id="line-1429">   /**</span>
+<span class="source-line-no">1430</span><span id="line-1430">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,&lt;jk&gt;null&lt;/jk&gt;,Integer.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1431</span><span id="line-1431">    *</span>
+<span class="source-line-no">1432</span><span id="line-1432">    * @param key The key.</span>
+<span class="source-line-no">1433</span><span id="line-1433">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1434</span><span id="line-1434">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1435</span><span id="line-1435">    */</span>
+<span class="source-line-no">1436</span><span id="line-1436">   public Integer removeInt(String key) {</span>
+<span class="source-line-no">1437</span><span id="line-1437">      return removeInt(key, null);</span>
+<span class="source-line-no">1438</span><span id="line-1438">   }</span>
+<span class="source-line-no">1439</span><span id="line-1439"></span>
+<span class="source-line-no">1440</span><span id="line-1440">   /**</span>
+<span class="source-line-no">1441</span><span id="line-1441">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,def,Integer.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1442</span><span id="line-1442">    *</span>
+<span class="source-line-no">1443</span><span id="line-1443">    * @param key The key.</span>
+<span class="source-line-no">1444</span><span id="line-1444">    * @param def The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1445</span><span id="line-1445">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1446</span><span id="line-1446">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1447</span><span id="line-1447">    */</span>
+<span class="source-line-no">1448</span><span id="line-1448">   public Integer removeInt(String key, Integer def) {</span>
+<span class="source-line-no">1449</span><span id="line-1449">      return removeWithDefault(key, def, Integer.class);</span>
+<span class="source-line-no">1450</span><span id="line-1450">   }</span>
+<span class="source-line-no">1451</span><span id="line-1451"></span>
+<span class="source-line-no">1452</span><span id="line-1452">   /**</span>
+<span class="source-line-no">1453</span><span id="line-1453">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,&lt;jk&gt;null&lt;/jk&gt;,String.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1454</span><span id="line-1454">    *</span>
+<span class="source-line-no">1455</span><span id="line-1455">    * @param key The key.</span>
+<span class="source-line-no">1456</span><span id="line-1456">    * @return The converted value, or &lt;jk&gt;null&lt;/jk&gt; if the map contains no mapping for this key.</span>
+<span class="source-line-no">1457</span><span id="line-1457">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1458</span><span id="line-1458">    */</span>
+<span class="source-line-no">1459</span><span id="line-1459">   public String removeString(String key) {</span>
+<span class="source-line-no">1460</span><span id="line-1460">      return removeString(key, null);</span>
+<span class="source-line-no">1461</span><span id="line-1461">   }</span>
+<span class="source-line-no">1462</span><span id="line-1462"></span>
+<span class="source-line-no">1463</span><span id="line-1463">   /**</span>
+<span class="source-line-no">1464</span><span id="line-1464">    * Equivalent to calling &lt;code&gt;removeWithDefault(key,def,String.&lt;jk&gt;class&lt;/jk&gt;)&lt;/code&gt;.</span>
+<span class="source-line-no">1465</span><span id="line-1465">    *</span>
+<span class="source-line-no">1466</span><span id="line-1466">    * @param key The key.</span>
+<span class="source-line-no">1467</span><span id="line-1467">    * @param def The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1468</span><span id="line-1468">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1469</span><span id="line-1469">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1470</span><span id="line-1470">    */</span>
+<span class="source-line-no">1471</span><span id="line-1471">   public String removeString(String key, String def) {</span>
+<span class="source-line-no">1472</span><span id="line-1472">      return removeWithDefault(key, def, String.class);</span>
+<span class="source-line-no">1473</span><span id="line-1473">   }</span>
+<span class="source-line-no">1474</span><span id="line-1474"></span>
+<span class="source-line-no">1475</span><span id="line-1475">   /**</span>
+<span class="source-line-no">1476</span><span id="line-1476">    * Equivalent to calling &lt;c&gt;get(class,key,def)&lt;/c&gt; followed by &lt;c&gt;remove(key);&lt;/c&gt;</span>
+<span class="source-line-no">1477</span><span id="line-1477">    * @param key The key.</span>
+<span class="source-line-no">1478</span><span id="line-1478">    * @param defVal The default value if the map doesn't contain the specified mapping.</span>
+<span class="source-line-no">1479</span><span id="line-1479">    * @param type The class type.</span>
 <span class="source-line-no">1480</span><span id="line-1480">    *</span>
-<span class="source-line-no">1481</span><span id="line-1481">    * &lt;p&gt;</span>
-<span class="source-line-no">1482</span><span id="line-1482">    * Default is {@link MarshallingContext#DEFAULT}, which is sufficient in most cases.</span>
-<span class="source-line-no">1483</span><span id="line-1483">    *</span>
-<span class="source-line-no">1484</span><span id="line-1484">    * &lt;p&gt;</span>
-<span class="source-line-no">1485</span><span id="line-1485">    * Useful if you're serializing/parsing beans with transforms defined.</span>
-<span class="source-line-no">1486</span><span id="line-1486">    *</span>
-<span class="source-line-no">1487</span><span id="line-1487">    * @param session The new bean session.</span>
-<span class="source-line-no">1488</span><span id="line-1488">    * @return This object.</span>
-<span class="source-line-no">1489</span><span id="line-1489">    */</span>
-<span class="source-line-no">1490</span><span id="line-1490">   public MarshalledMap session(MarshallingSession session) {</span>
-<span class="source-line-no">1491</span><span id="line-1491">      this.session = session;</span>
-<span class="source-line-no">1492</span><span id="line-1492">      return this;</span>
-<span class="source-line-no">1493</span><span id="line-1493">   }</span>
-<span class="source-line-no">1494</span><span id="line-1494"></span>
-<span class="source-line-no">1495</span><span id="line-1495">   /**</span>
-<span class="source-line-no">1496</span><span id="line-1496">    * Sets the {@link MarshallingSession} currently associated with this map.</span>
-<span class="source-line-no">1497</span><span id="line-1497">    *</span>
-<span class="source-line-no">1498</span><span id="line-1498">    * @param value The {@link MarshallingSession} currently associated with this map.</span>
-<span class="source-line-no">1499</span><span id="line-1499">    * @return This object.</span>
-<span class="source-line-no">1500</span><span id="line-1500">    */</span>
-<span class="source-line-no">1501</span><span id="line-1501">   public MarshalledMap setBeanSession(MarshallingSession value) {</span>
-<span class="source-line-no">1502</span><span id="line-1502">      session = value;</span>
-<span class="source-line-no">1503</span><span id="line-1503">      return this;</span>
-<span class="source-line-no">1504</span><span id="line-1504">   }</span>
-<span class="source-line-no">1505</span><span id="line-1505"></span>
-<span class="source-line-no">1506</span><span id="line-1506">   /**</span>
-<span class="source-line-no">1507</span><span id="line-1507">    * Returns an unmodifiable copy of this map if it's modifiable.</span>
-<span class="source-line-no">1508</span><span id="line-1508">    *</span>
-<span class="source-line-no">1509</span><span id="line-1509">    * @return An unmodifiable copy of this map if it's modifiable, or this map if it is already unmodifiable.</span>
-<span class="source-line-no">1510</span><span id="line-1510">    */</span>
-<span class="source-line-no">1511</span><span id="line-1511">   public MarshalledMap unmodifiable() {</span>
-<span class="source-line-no">1512</span><span id="line-1512">      if (this instanceof Unmodifiable this2)</span>
-<span class="source-line-no">1513</span><span id="line-1513">         return this2;</span>
-<span class="source-line-no">1514</span><span id="line-1514">      return new Unmodifiable(this);</span>
-<span class="source-line-no">1515</span><span id="line-1515">   }</span>
-<span class="source-line-no">1516</span><span id="line-1516"></span>
-<span class="source-line-no">1517</span><span id="line-1517">   /**</span>
-<span class="source-line-no">1518</span><span id="line-1518">    * Returns the {@link MarshallingSession} associated with this map (lazily defaults to {@link MarshallingContext#DEFAULT_SESSION}).</span>
-<span class="source-line-no">1519</span><span id="line-1519">    *</span>
-<span class="source-line-no">1520</span><span id="line-1520">    * @return The {@link MarshallingSession} for this map.</span>
-<span class="source-line-no">1521</span><span id="line-1521">    */</span>
-<span class="source-line-no">1522</span><span id="line-1522">   protected MarshallingSession bs() {</span>
-<span class="source-line-no">1523</span><span id="line-1523">      if (session == null)</span>
-<span class="source-line-no">1524</span><span id="line-1524">         session = MarshallingContext.DEFAULT_SESSION;</span>
-<span class="source-line-no">1525</span><span id="line-1525">      return session;</span>
-<span class="source-line-no">1526</span><span id="line-1526">   }</span>
-<span class="source-line-no">1527</span><span id="line-1527"></span>
-<span class="source-line-no">1528</span><span id="line-1528">   /**</span>
-<span class="source-line-no">1529</span><span id="line-1529">    * Factory hook used by {@link #cast(Class)} / {@link #cast(ClassMeta)} when the target map type cannot be</span>
-<span class="source-line-no">1530</span><span id="line-1530">    * instantiated directly (e.g. when the caller asks for the {@link Map} interface).</span>
-<span class="source-line-no">1531</span><span id="line-1531">    *</span>
-<span class="source-line-no">1532</span><span id="line-1532">    * &lt;p&gt;</span>
-<span class="source-line-no">1533</span><span id="line-1533">    * Subclasses should override to return an instance of the matching {@code XMap} variant so that callers chaining</span>
-<span class="source-line-no">1534</span><span id="line-1534">    * off of &lt;c&gt;cast(Map.&lt;jk&gt;class&lt;/jk&gt;)&lt;/c&gt; still see their flavored map type.</span>
-<span class="source-line-no">1535</span><span id="line-1535">    *</span>
-<span class="source-line-no">1536</span><span id="line-1536">    * @param bs The marshalling session to associate with the new map.</span>
-<span class="source-line-no">1537</span><span id="line-1537">    * @return A new map instance.</span>
-<span class="source-line-no">1538</span><span id="line-1538">    */</span>
-<span class="source-line-no">1539</span><span id="line-1539">   protected MarshalledMap newMarshalledMap(MarshallingSession bs) {</span>
-<span class="source-line-no">1540</span><span id="line-1540">      return new MarshalledMap(bs);</span>
-<span class="source-line-no">1541</span><span id="line-1541">   }</span>
-<span class="source-line-no">1542</span><span id="line-1542"></span>
-<span class="source-line-no">1543</span><span id="line-1543">   /*</span>
-<span class="source-line-no">1544</span><span id="line-1544">    * Converts this map to the specified class type.</span>
-<span class="source-line-no">1545</span><span id="line-1545">    */</span>
-<span class="source-line-no">1546</span><span id="line-1546">   @SuppressWarnings({</span>
-<span class="source-line-no">1547</span><span id="line-1547">      "java:S3776" // Cognitive complexity acceptable for this specific logic</span>
-<span class="source-line-no">1548</span><span id="line-1548">   })</span>
-<span class="source-line-no">1549</span><span id="line-1549">   private &lt;T&gt; T cast2(ClassMeta&lt;T&gt; cm) {</span>
-<span class="source-line-no">1550</span><span id="line-1550"></span>
-<span class="source-line-no">1551</span><span id="line-1551">      MarshallingSession bs = bs();</span>
-<span class="source-line-no">1552</span><span id="line-1552">      try {</span>
-<span class="source-line-no">1553</span><span id="line-1553">         Object value = get("value");</span>
-<span class="source-line-no">1554</span><span id="line-1554"></span>
-<span class="source-line-no">1555</span><span id="line-1555">         if (cm.isMap()) {</span>
-<span class="source-line-no">1556</span><span id="line-1556">            Map m2 = (cm.canCreateNewInstance() ? (Map)cm.newInstance() : newMarshalledMap(bs));</span>
-<span class="source-line-no">1557</span><span id="line-1557">            ClassMeta&lt;?&gt; kType = cm.getKeyType();</span>
-<span class="source-line-no">1558</span><span id="line-1558">            ClassMeta&lt;?&gt; vType = cm.getValueType();</span>
-<span class="source-line-no">1559</span><span id="line-1559">            forEach((k, v) -&gt; {</span>
-<span class="source-line-no">1560</span><span id="line-1560">               if (! k.equals(bs.getBeanTypePropertyName(cm))) {</span>
-<span class="source-line-no">1561</span><span id="line-1561"></span>
-<span class="source-line-no">1562</span><span id="line-1562">                  // Attempt to recursively cast child maps.</span>
-<span class="source-line-no">1563</span><span id="line-1563">                  if (v instanceof MarshalledMap v2)</span>
-<span class="source-line-no">1564</span><span id="line-1564">                     v = v2.cast(vType);</span>
-<span class="source-line-no">1565</span><span id="line-1565"></span>
-<span class="source-line-no">1566</span><span id="line-1566">                  Object k2 = (kType.isString() ? k : bs.convertToType(k, kType));</span>
-<span class="source-line-no">1567</span><span id="line-1567">                  v = (vType.isObject() ? v : bs.convertToType(v, vType));</span>
-<span class="source-line-no">1568</span><span id="line-1568"></span>
-<span class="source-line-no">1569</span><span id="line-1569">                  m2.put(k2, v);</span>
-<span class="source-line-no">1570</span><span id="line-1570">               }</span>
-<span class="source-line-no">1571</span><span id="line-1571">            });</span>
-<span class="source-line-no">1572</span><span id="line-1572">            return (T)m2;</span>
-<span class="source-line-no">1573</span><span id="line-1573"></span>
-<span class="source-line-no">1574</span><span id="line-1574">         } else if (cm.isBean()) {</span>
-<span class="source-line-no">1575</span><span id="line-1575">            BeanMap&lt;? extends T&gt; bm = bs.newBeanMap(cm.inner());</span>
-<span class="source-line-no">1576</span><span id="line-1576"></span>
-<span class="source-line-no">1577</span><span id="line-1577">            // Iterate through all the entries in the map and set the individual field values.</span>
-<span class="source-line-no">1578</span><span id="line-1578">            forEach((k, v) -&gt; {</span>
-<span class="source-line-no">1579</span><span id="line-1579">            if (! k.equals(bs.getBeanTypePropertyName(cm))) {</span>
-<span class="source-line-no">1580</span><span id="line-1580"></span>
-<span class="source-line-no">1581</span><span id="line-1581">               // Attempt to recursively cast child maps.</span>
-<span class="source-line-no">1582</span><span id="line-1582">               if (v instanceof MarshalledMap v2) {</span>
-<span class="source-line-no">1583</span><span id="line-1583">                  var pm = bm.getProperty(k);</span>
-<span class="source-line-no">1584</span><span id="line-1584">                  if (pm != null)</span>
-<span class="source-line-no">1585</span><span id="line-1585">                     v = v2.cast((ClassMeta&lt;?&gt;) pm.getMeta().getBeanInfo());</span>
-<span class="source-line-no">1586</span><span id="line-1586">               }</span>
-<span class="source-line-no">1587</span><span id="line-1587"></span>
-<span class="source-line-no">1588</span><span id="line-1588">               bm.put(k, v);</span>
-<span class="source-line-no">1589</span><span id="line-1589">            }</span>
-<span class="source-line-no">1590</span><span id="line-1590">            });</span>
-<span class="source-line-no">1591</span><span id="line-1591"></span>
-<span class="source-line-no">1592</span><span id="line-1592">            return MissingRequiredPropertyException.check(null, bm).getBean();</span>
+<span class="source-line-no">1481</span><span id="line-1481">    * @param &lt;T&gt; The class type.</span>
+<span class="source-line-no">1482</span><span id="line-1482">    * @return The converted value, or the default value if the map contains no mapping for this key.</span>
+<span class="source-line-no">1483</span><span id="line-1483">    * @throws InvalidDataConversionException If value cannot be converted.</span>
+<span class="source-line-no">1484</span><span id="line-1484">    */</span>
+<span class="source-line-no">1485</span><span id="line-1485">   public &lt;T&gt; T removeWithDefault(String key, T defVal, Class&lt;T&gt; type) {</span>
+<span class="source-line-no">1486</span><span id="line-1486">      T t = getWithDefault(key, defVal, type);</span>
+<span class="source-line-no">1487</span><span id="line-1487">      remove(key);</span>
+<span class="source-line-no">1488</span><span id="line-1488">      return t;</span>
+<span class="source-line-no">1489</span><span id="line-1489">   }</span>
+<span class="source-line-no">1490</span><span id="line-1490"></span>
+<span class="source-line-no">1491</span><span id="line-1491">   /**</span>
+<span class="source-line-no">1492</span><span id="line-1492">    * Override the default bean session used for converting POJOs.</span>
+<span class="source-line-no">1493</span><span id="line-1493">    *</span>
+<span class="source-line-no">1494</span><span id="line-1494">    * &lt;p&gt;</span>
+<span class="source-line-no">1495</span><span id="line-1495">    * Default is {@link MarshallingContext#DEFAULT}, which is sufficient in most cases.</span>
+<span class="source-line-no">1496</span><span id="line-1496">    *</span>
+<span class="source-line-no">1497</span><span id="line-1497">    * &lt;p&gt;</span>
+<span class="source-line-no">1498</span><span id="line-1498">    * Useful if you're serializing/parsing beans with transforms defined.</span>
+<span class="source-line-no">1499</span><span id="line-1499">    *</span>
+<span class="source-line-no">1500</span><span id="line-1500">    * @param session The new bean session.</span>
+<span class="source-line-no">1501</span><span id="line-1501">    * @return This object.</span>
+<span class="source-line-no">1502</span><span id="line-1502">    */</span>
+<span class="source-line-no">1503</span><span id="line-1503">   public MarshalledMap session(MarshallingSession session) {</span>
+<span class="source-line-no">1504</span><span id="line-1504">      this.session = session;</span>
+<span class="source-line-no">1505</span><span id="line-1505">      return this;</span>
+<span class="source-line-no">1506</span><span id="line-1506">   }</span>
+<span class="source-line-no">1507</span><span id="line-1507"></span>
+<span class="source-line-no">1508</span><span id="line-1508">   /**</span>
+<span class="source-line-no">1509</span><span id="line-1509">    * Sets the {@link MarshallingSession} currently associated with this map.</span>
+<span class="source-line-no">1510</span><span id="line-1510">    *</span>
+<span class="source-line-no">1511</span><span id="line-1511">    * @param value The {@link MarshallingSession} currently associated with this map.</span>
+<span class="source-line-no">1512</span><span id="line-1512">    * @return This object.</span>
+<span class="source-line-no">1513</span><span id="line-1513">    */</span>
+<span class="source-line-no">1514</span><span id="line-1514">   public MarshalledMap setBeanSession(MarshallingSession value) {</span>
+<span class="source-line-no">1515</span><span id="line-1515">      session = value;</span>
+<span class="source-line-no">1516</span><span id="line-1516">      return this;</span>
+<span class="source-line-no">1517</span><span id="line-1517">   }</span>
+<span class="source-line-no">1518</span><span id="line-1518"></span>
+<span class="source-line-no">1519</span><span id="line-1519">   /**</span>
+<span class="source-line-no">1520</span><span id="line-1520">    * Returns an unmodifiable copy of this map if it's modifiable.</span>
+<span class="source-line-no">1521</span><span id="line-1521">    *</span>
+<span class="source-line-no">1522</span><span id="line-1522">    * @return An unmodifiable copy of this map if it's modifiable, or this map if it is already unmodifiable.</span>
+<span class="source-line-no">1523</span><span id="line-1523">    */</span>
+<span class="source-line-no">1524</span><span id="line-1524">   public MarshalledMap unmodifiable() {</span>
+<span class="source-line-no">1525</span><span id="line-1525">      if (this instanceof Unmodifiable this2)</span>
+<span class="source-line-no">1526</span><span id="line-1526">         return this2;</span>
+<span class="source-line-no">1527</span><span id="line-1527">      return new Unmodifiable(this);</span>
+<span class="source-line-no">1528</span><span id="line-1528">   }</span>
+<span class="source-line-no">1529</span><span id="line-1529"></span>
+<span class="source-line-no">1530</span><span id="line-1530">   /**</span>
+<span class="source-line-no">1531</span><span id="line-1531">    * Returns the {@link MarshallingSession} associated with this map (lazily defaults to {@link MarshallingContext#DEFAULT_SESSION}).</span>
+<span class="source-line-no">1532</span><span id="line-1532">    *</span>
+<span class="source-line-no">1533</span><span id="line-1533">    * @return The {@link MarshallingSession} for this map.</span>
+<span class="source-line-no">1534</span><span id="line-1534">    */</span>
+<span class="source-line-no">1535</span><span id="line-1535">   protected MarshallingSession bs() {</span>
+<span class="source-line-no">1536</span><span id="line-1536">      if (session == null)</span>
+<span class="source-line-no">1537</span><span id="line-1537">         session = MarshallingContext.DEFAULT_SESSION;</span>
+<span class="source-line-no">1538</span><span id="line-1538">      return session;</span>
+<span class="source-line-no">1539</span><span id="line-1539">   }</span>
+<span class="source-line-no">1540</span><span id="line-1540"></span>
+<span class="source-line-no">1541</span><span id="line-1541">   /**</span>
+<span class="source-line-no">1542</span><span id="line-1542">    * Factory hook used by {@link #cast(Class)} / {@link #cast(ClassMeta)} when the target map type cannot be</span>
+<span class="source-line-no">1543</span><span id="line-1543">    * instantiated directly (e.g. when the caller asks for the {@link Map} interface).</span>
+<span class="source-line-no">1544</span><span id="line-1544">    *</span>
+<span class="source-line-no">1545</span><span id="line-1545">    * &lt;p&gt;</span>
+<span class="source-line-no">1546</span><span id="line-1546">    * Subclasses should override to return an instance of the matching {@code XMap} variant so that callers chaining</span>
+<span class="source-line-no">1547</span><span id="line-1547">    * off of &lt;c&gt;cast(Map.&lt;jk&gt;class&lt;/jk&gt;)&lt;/c&gt; still see their flavored map type.</span>
+<span class="source-line-no">1548</span><span id="line-1548">    *</span>
+<span class="source-line-no">1549</span><span id="line-1549">    * @param bs The marshalling session to associate with the new map.</span>
+<span class="source-line-no">1550</span><span id="line-1550">    * @return A new map instance.</span>
+<span class="source-line-no">1551</span><span id="line-1551">    */</span>
+<span class="source-line-no">1552</span><span id="line-1552">   protected MarshalledMap newMarshalledMap(MarshallingSession bs) {</span>
+<span class="source-line-no">1553</span><span id="line-1553">      return new MarshalledMap(bs);</span>
+<span class="source-line-no">1554</span><span id="line-1554">   }</span>
+<span class="source-line-no">1555</span><span id="line-1555"></span>
+<span class="source-line-no">1556</span><span id="line-1556">   /*</span>
+<span class="source-line-no">1557</span><span id="line-1557">    * Converts this map to the specified class type.</span>
+<span class="source-line-no">1558</span><span id="line-1558">    */</span>
+<span class="source-line-no">1559</span><span id="line-1559">   @SuppressWarnings({</span>
+<span class="source-line-no">1560</span><span id="line-1560">      "java:S3776" // Cognitive complexity acceptable for this specific logic</span>
+<span class="source-line-no">1561</span><span id="line-1561">   })</span>
+<span class="source-line-no">1562</span><span id="line-1562">   private &lt;T&gt; T cast2(ClassMeta&lt;T&gt; cm) {</span>
+<span class="source-line-no">1563</span><span id="line-1563"></span>
+<span class="source-line-no">1564</span><span id="line-1564">      MarshallingSession bs = bs();</span>
+<span class="source-line-no">1565</span><span id="line-1565">      try {</span>
+<span class="source-line-no">1566</span><span id="line-1566">         Object value = get("value");</span>
+<span class="source-line-no">1567</span><span id="line-1567"></span>
+<span class="source-line-no">1568</span><span id="line-1568">         if (cm.isMap()) {</span>
+<span class="source-line-no">1569</span><span id="line-1569">            Map m2 = (cm.canCreateNewInstance() ? (Map)cm.newInstance() : newMarshalledMap(bs));</span>
+<span class="source-line-no">1570</span><span id="line-1570">            ClassMeta&lt;?&gt; kType = cm.getKeyType();</span>
+<span class="source-line-no">1571</span><span id="line-1571">            ClassMeta&lt;?&gt; vType = cm.getValueType();</span>
+<span class="source-line-no">1572</span><span id="line-1572">            forEach((k, v) -&gt; {</span>
+<span class="source-line-no">1573</span><span id="line-1573">               if (! k.equals(bs.getBeanTypePropertyName(cm))) {</span>
+<span class="source-line-no">1574</span><span id="line-1574"></span>
+<span class="source-line-no">1575</span><span id="line-1575">                  // Attempt to recursively cast child maps.</span>
+<span class="source-line-no">1576</span><span id="line-1576">                  if (v instanceof MarshalledMap v2)</span>
+<span class="source-line-no">1577</span><span id="line-1577">                     v = v2.cast(vType);</span>
+<span class="source-line-no">1578</span><span id="line-1578"></span>
+<span class="source-line-no">1579</span><span id="line-1579">                  Object k2 = (kType.isString() ? k : bs.convertToType(k, kType));</span>
+<span class="source-line-no">1580</span><span id="line-1580">                  v = (vType.isObject() ? v : bs.convertToType(v, vType));</span>
+<span class="source-line-no">1581</span><span id="line-1581"></span>
+<span class="source-line-no">1582</span><span id="line-1582">                  m2.put(k2, v);</span>
+<span class="source-line-no">1583</span><span id="line-1583">               }</span>
+<span class="source-line-no">1584</span><span id="line-1584">            });</span>
+<span class="source-line-no">1585</span><span id="line-1585">            return (T)m2;</span>
+<span class="source-line-no">1586</span><span id="line-1586"></span>
+<span class="source-line-no">1587</span><span id="line-1587">         } else if (cm.isBean()) {</span>
+<span class="source-line-no">1588</span><span id="line-1588">            BeanMap&lt;? extends T&gt; bm = bs.newBeanMap(cm.inner());</span>
+<span class="source-line-no">1589</span><span id="line-1589"></span>
+<span class="source-line-no">1590</span><span id="line-1590">            // Iterate through all the entries in the map and set the individual field values.</span>
+<span class="source-line-no">1591</span><span id="line-1591">            forEach((k, v) -&gt; {</span>
+<span class="source-line-no">1592</span><span id="line-1592">            if (! k.equals(bs.getBeanTypePropertyName(cm))) {</span>
 <span class="source-line-no">1593</span><span id="line-1593"></span>
-<span class="source-line-no">1594</span><span id="line-1594">         } else if (cm.isCollectionOrArray()) {</span>
-<span class="source-line-no">1595</span><span id="line-1595">            var items = (List)get("items");</span>
-<span class="source-line-no">1596</span><span id="line-1596">            return bs.convertToType(items, cm);</span>
-<span class="source-line-no">1597</span><span id="line-1597"></span>
-<span class="source-line-no">1598</span><span id="line-1598">         } else if (nn(value)) {</span>
-<span class="source-line-no">1599</span><span id="line-1599">            return bs.convertToType(value, cm);</span>
-<span class="source-line-no">1600</span><span id="line-1600">         }</span>
-<span class="source-line-no">1601</span><span id="line-1601"></span>
-<span class="source-line-no">1602</span><span id="line-1602">      } catch (Exception e) {</span>
-<span class="source-line-no">1603</span><span id="line-1603">         var mrpe = MissingRequiredPropertyException.find(e);</span>
-<span class="source-line-no">1604</span><span id="line-1604">         if (mrpe != null)</span>
-<span class="source-line-no">1605</span><span id="line-1605">            throw mrpe;</span>
-<span class="source-line-no">1606</span><span id="line-1606">         throw brex(e, cm.inner(), "Error occurred attempting to cast to an object of type '%s'", cn(cm));</span>
-<span class="source-line-no">1607</span><span id="line-1607">      }</span>
-<span class="source-line-no">1608</span><span id="line-1608"></span>
-<span class="source-line-no">1609</span><span id="line-1609">      throw brex(cm.inner(), "Cannot convert to class type '%s'.  Only beans and maps can be converted using this method.", cn(cm));</span>
-<span class="source-line-no">1610</span><span id="line-1610">   }</span>
-<span class="source-line-no">1611</span><span id="line-1611"></span>
-<span class="source-line-no">1612</span><span id="line-1612">   private PathTraversal getPathTraversal() {</span>
-<span class="source-line-no">1613</span><span id="line-1613">      if (pathTraversal == null)</span>
-<span class="source-line-no">1614</span><span id="line-1614">         pathTraversal = new PathTraversal(this);</span>
-<span class="source-line-no">1615</span><span id="line-1615">      return pathTraversal;</span>
-<span class="source-line-no">1616</span><span id="line-1616">   }</span>
-<span class="source-line-no">1617</span><span id="line-1617"></span>
-<span class="source-line-no">1618</span><span id="line-1618">   /*</span>
-<span class="source-line-no">1619</span><span id="line-1619">    * Combines the class specified by a "_type" attribute with the ClassMeta</span>
-<span class="source-line-no">1620</span><span id="line-1620">    * passed in through the cast(ClassMeta) method.</span>
-<span class="source-line-no">1621</span><span id="line-1621">    * The rule is that child classes supersede parent classes, and c2 supersedes c1</span>
-<span class="source-line-no">1622</span><span id="line-1622">    * if one isn't the parent of another.</span>
-<span class="source-line-no">1623</span><span id="line-1623">    */</span>
-<span class="source-line-no">1624</span><span id="line-1624">   private ClassMeta&lt;?&gt; narrowClassMeta(ClassMeta&lt;?&gt; c1, ClassMeta&lt;?&gt; c2) {</span>
-<span class="source-line-no">1625</span><span id="line-1625">      if (c1 == null)</span>
-<span class="source-line-no">1626</span><span id="line-1626">         return c2;</span>
-<span class="source-line-no">1627</span><span id="line-1627">      ClassMeta&lt;?&gt; c = getNarrowedClassMeta(c1, c2);</span>
-<span class="source-line-no">1628</span><span id="line-1628">      if (c1.isMap()) {</span>
-<span class="source-line-no">1629</span><span id="line-1629">         ClassMeta&lt;?&gt; k = getNarrowedClassMeta(c1.getKeyType(), c2.getKeyType());</span>
-<span class="source-line-no">1630</span><span id="line-1630">         ClassMeta&lt;?&gt; v = getNarrowedClassMeta(c1.getValueType(), c2.getValueType());</span>
-<span class="source-line-no">1631</span><span id="line-1631">         return bs().getClassMeta(c.inner(), k, v);</span>
-<span class="source-line-no">1632</span><span id="line-1632">      }</span>
-<span class="source-line-no">1633</span><span id="line-1633">      if (c1.isCollection()) {</span>
-<span class="source-line-no">1634</span><span id="line-1634">         ClassMeta&lt;?&gt; e = getNarrowedClassMeta(c1.getElementType(), c2.getElementType());</span>
-<span class="source-line-no">1635</span><span id="line-1635">         return bs().getClassMeta(c.inner(), e);</span>
-<span class="source-line-no">1636</span><span id="line-1636">      }</span>
-<span class="source-line-no">1637</span><span id="line-1637">      return c;</span>
-<span class="source-line-no">1638</span><span id="line-1638">   }</span>
-<span class="source-line-no">1639</span><span id="line-1639">}</span>
+<span class="source-line-no">1594</span><span id="line-1594">               // Attempt to recursively cast child maps.</span>
+<span class="source-line-no">1595</span><span id="line-1595">               if (v instanceof MarshalledMap v2) {</span>
+<span class="source-line-no">1596</span><span id="line-1596">                  var pm = bm.getProperty(k);</span>
+<span class="source-line-no">1597</span><span id="line-1597">                  if (pm != null)</span>
+<span class="source-line-no">1598</span><span id="line-1598">                     v = v2.cast((ClassMeta&lt;?&gt;) pm.getMeta().getBeanInfo());</span>
+<span class="source-line-no">1599</span><span id="line-1599">               }</span>
+<span class="source-line-no">1600</span><span id="line-1600"></span>
+<span class="source-line-no">1601</span><span id="line-1601">               bm.put(k, v);</span>
+<span class="source-line-no">1602</span><span id="line-1602">            }</span>
+<span class="source-line-no">1603</span><span id="line-1603">            });</span>
+<span class="source-line-no">1604</span><span id="line-1604"></span>
+<span class="source-line-no">1605</span><span id="line-1605">            return MissingRequiredPropertyException.check(null, bm).getBean();</span>
+<span class="source-line-no">1606</span><span id="line-1606"></span>
+<span class="source-line-no">1607</span><span id="line-1607">         } else if (cm.isCollectionOrArray()) {</span>
+<span class="source-line-no">1608</span><span id="line-1608">            var items = (List)get("items");</span>
+<span class="source-line-no">1609</span><span id="line-1609">            return bs.convertToType(items, cm);</span>
+<span class="source-line-no">1610</span><span id="line-1610"></span>
+<span class="source-line-no">1611</span><span id="line-1611">         } else if (nn(value)) {</span>
+<span class="source-line-no">1612</span><span id="line-1612">            return bs.convertToType(value, cm);</span>
+<span class="source-line-no">1613</span><span id="line-1613">         }</span>
+<span class="source-line-no">1614</span><span id="line-1614"></span>
+<span class="source-line-no">1615</span><span id="line-1615">      } catch (Exception e) {</span>
+<span class="source-line-no">1616</span><span id="line-1616">         var mrpe = MissingRequiredPropertyException.find(e);</span>
+<span class="source-line-no">1617</span><span id="line-1617">         if (mrpe != null)</span>
+<span class="source-line-no">1618</span><span id="line-1618">            throw mrpe;</span>
+<span class="source-line-no">1619</span><span id="line-1619">         throw brex(e, cm.inner(), "Error occurred attempting to cast to an object of type '%s'", cn(cm));</span>
+<span class="source-line-no">1620</span><span id="line-1620">      }</span>
+<span class="source-line-no">1621</span><span id="line-1621"></span>
+<span class="source-line-no">1622</span><span id="line-1622">      throw brex(cm.inner(), "Cannot convert to class type '%s'.  Only beans and maps can be converted using this method.", cn(cm));</span>
+<span class="source-line-no">1623</span><span id="line-1623">   }</span>
+<span class="source-line-no">1624</span><span id="line-1624"></span>
+<span class="source-line-no">1625</span><span id="line-1625">   private PathTraversal getPathTraversal() {</span>
+<span class="source-line-no">1626</span><span id="line-1626">      if (pathTraversal == null)</span>
+<span class="source-line-no">1627</span><span id="line-1627">         pathTraversal = new PathTraversal(this);</span>
+<span class="source-line-no">1628</span><span id="line-1628">      return pathTraversal;</span>
+<span class="source-line-no">1629</span><span id="line-1629">   }</span>
+<span class="source-line-no">1630</span><span id="line-1630"></span>
+<span class="source-line-no">1631</span><span id="line-1631">   /*</span>
+<span class="source-line-no">1632</span><span id="line-1632">    * Combines the class specified by a "_type" attribute with the ClassMeta</span>
+<span class="source-line-no">1633</span><span id="line-1633">    * passed in through the cast(ClassMeta) method.</span>
+<span class="source-line-no">1634</span><span id="line-1634">    * The rule is that child classes supersede parent classes, and c2 supersedes c1</span>
+<span class="source-line-no">1635</span><span id="line-1635">    * if one isn't the parent of another.</span>
+<span class="source-line-no">1636</span><span id="line-1636">    */</span>
+<span class="source-line-no">1637</span><span id="line-1637">   private ClassMeta&lt;?&gt; narrowClassMeta(ClassMeta&lt;?&gt; c1, ClassMeta&lt;?&gt; c2) {</span>
+<span class="source-line-no">1638</span><span id="line-1638">      if (c1 == null)</span>
+<span class="source-line-no">1639</span><span id="line-1639">         return c2;</span>
+<span class="source-line-no">1640</span><span id="line-1640">      ClassMeta&lt;?&gt; c = getNarrowedClassMeta(c1, c2);</span>
+<span class="source-line-no">1641</span><span id="line-1641">      if (c1.isMap()) {</span>
+<span class="source-line-no">1642</span><span id="line-1642">         ClassMeta&lt;?&gt; k = getNarrowedClassMeta(c1.getKeyType(), c2.getKeyType());</span>
+<span class="source-line-no">1643</span><span id="line-1643">         ClassMeta&lt;?&gt; v = getNarrowedClassMeta(c1.getValueType(), c2.getValueType());</span>
+<span class="source-line-no">1644</span><span id="line-1644">         return bs().getClassMeta(c.inner(), k, v);</span>
+<span class="source-line-no">1645</span><span id="line-1645">      }</span>
+<span class="source-line-no">1646</span><span id="line-1646">      if (c1.isCollection()) {</span>
+<span class="source-line-no">1647</span><span id="line-1647">         ClassMeta&lt;?&gt; e = getNarrowedClassMeta(c1.getElementType(), c2.getElementType());</span>
+<span class="source-line-no">1648</span><span id="line-1648">         return bs().getClassMeta(c.inner(), e);</span>
+<span class="source-line-no">1649</span><span id="line-1649">      }</span>
+<span class="source-line-no">1650</span><span id="line-1650">      return c;</span>
+<span class="source-line-no">1651</span><span id="line-1651">   }</span>
+<span class="source-line-no">1652</span><span id="line-1652">}</span>
 
 
 

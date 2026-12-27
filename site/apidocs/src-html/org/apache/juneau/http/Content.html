@@ -147,39 +147,38 @@
 <span class="source-line-no">134</span><span id="line-134">    * for the canonical definition.</span>
 <span class="source-line-no">135</span><span id="line-135">    *</span>
 <span class="source-line-no">136</span><span id="line-136">    * @return The annotation value.</span>
-<span class="source-line-no">137</span><span id="line-137">    * @since 10.0.0</span>
-<span class="source-line-no">138</span><span id="line-138">    */</span>
-<span class="source-line-no">139</span><span id="line-139">   String summary() default "";</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">   /**</span>
-<span class="source-line-no">142</span><span id="line-142">    * &lt;mk&gt;schema&lt;/mk&gt; field of the &lt;a class='doclink' href='https://swagger.io/specification/v2#parameterObject'&gt;Swagger Parameter Object&lt;/a&gt;.</span>
-<span class="source-line-no">143</span><span id="line-143">    *</span>
-<span class="source-line-no">144</span><span id="line-144">    * &lt;p&gt;</span>
-<span class="source-line-no">145</span><span id="line-145">    * The schema defining the type used for parameter.</span>
-<span class="source-line-no">146</span><span id="line-146">    *</span>
-<span class="source-line-no">147</span><span id="line-147">    * &lt;p&gt;</span>
-<span class="source-line-no">148</span><span id="line-148">    * This is a required attribute per the swagger definition.</span>
-<span class="source-line-no">149</span><span id="line-149">    * However, if not explicitly specified, the value will be auto-generated using {@link org.apache.juneau.marshall.json.JsonSchemaSerializer}.</span>
-<span class="source-line-no">150</span><span id="line-150">    *</span>
-<span class="source-line-no">151</span><span id="line-151">    * &lt;p&gt;</span>
-<span class="source-line-no">152</span><span id="line-152">    * The {@link Schema @Schema} annotation can also be used standalone on the parameter or type.</span>
-<span class="source-line-no">153</span><span id="line-153">    * Values specified on this field override values specified on the type, and values specified on child types override values</span>
-<span class="source-line-no">154</span><span id="line-154">    * specified on parent types.</span>
-<span class="source-line-no">155</span><span id="line-155">    *</span>
-<span class="source-line-no">156</span><span id="line-156">    * &lt;h4 class='section'&gt;Used for:&lt;/h4&gt;</span>
-<span class="source-line-no">157</span><span id="line-157">    * &lt;ul class='spaced-list'&gt;</span>
-<span class="source-line-no">158</span><span id="line-158">    *    &lt;li&gt;</span>
-<span class="source-line-no">159</span><span id="line-159">    *       Server-side schema-based parsing and parsing validation.</span>
-<span class="source-line-no">160</span><span id="line-160">    *    &lt;li&gt;</span>
-<span class="source-line-no">161</span><span id="line-161">    *       Server-side generated Swagger documentation.</span>
-<span class="source-line-no">162</span><span id="line-162">    *    &lt;li&gt;</span>
-<span class="source-line-no">163</span><span id="line-163">    *       Client-side schema-based serializing and serializing validation.</span>
-<span class="source-line-no">164</span><span id="line-164">    * &lt;/ul&gt;</span>
-<span class="source-line-no">165</span><span id="line-165">    *</span>
-<span class="source-line-no">166</span><span id="line-166">    * @return The annotation value.</span>
-<span class="source-line-no">167</span><span id="line-167">    */</span>
-<span class="source-line-no">168</span><span id="line-168">   Schema schema() default @Schema;</span>
-<span class="source-line-no">169</span><span id="line-169">}</span>
+<span class="source-line-no">137</span><span id="line-137">    */</span>
+<span class="source-line-no">138</span><span id="line-138">   String summary() default "";</span>
+<span class="source-line-no">139</span><span id="line-139"></span>
+<span class="source-line-no">140</span><span id="line-140">   /**</span>
+<span class="source-line-no">141</span><span id="line-141">    * &lt;mk&gt;schema&lt;/mk&gt; field of the &lt;a class='doclink' href='https://swagger.io/specification/v2#parameterObject'&gt;Swagger Parameter Object&lt;/a&gt;.</span>
+<span class="source-line-no">142</span><span id="line-142">    *</span>
+<span class="source-line-no">143</span><span id="line-143">    * &lt;p&gt;</span>
+<span class="source-line-no">144</span><span id="line-144">    * The schema defining the type used for parameter.</span>
+<span class="source-line-no">145</span><span id="line-145">    *</span>
+<span class="source-line-no">146</span><span id="line-146">    * &lt;p&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">    * This is a required attribute per the swagger definition.</span>
+<span class="source-line-no">148</span><span id="line-148">    * However, if not explicitly specified, the value will be auto-generated using {@link org.apache.juneau.marshall.json.JsonSchemaSerializer}.</span>
+<span class="source-line-no">149</span><span id="line-149">    *</span>
+<span class="source-line-no">150</span><span id="line-150">    * &lt;p&gt;</span>
+<span class="source-line-no">151</span><span id="line-151">    * The {@link Schema @Schema} annotation can also be used standalone on the parameter or type.</span>
+<span class="source-line-no">152</span><span id="line-152">    * Values specified on this field override values specified on the type, and values specified on child types override values</span>
+<span class="source-line-no">153</span><span id="line-153">    * specified on parent types.</span>
+<span class="source-line-no">154</span><span id="line-154">    *</span>
+<span class="source-line-no">155</span><span id="line-155">    * &lt;h4 class='section'&gt;Used for:&lt;/h4&gt;</span>
+<span class="source-line-no">156</span><span id="line-156">    * &lt;ul class='spaced-list'&gt;</span>
+<span class="source-line-no">157</span><span id="line-157">    *    &lt;li&gt;</span>
+<span class="source-line-no">158</span><span id="line-158">    *       Server-side schema-based parsing and parsing validation.</span>
+<span class="source-line-no">159</span><span id="line-159">    *    &lt;li&gt;</span>
+<span class="source-line-no">160</span><span id="line-160">    *       Server-side generated Swagger documentation.</span>
+<span class="source-line-no">161</span><span id="line-161">    *    &lt;li&gt;</span>
+<span class="source-line-no">162</span><span id="line-162">    *       Client-side schema-based serializing and serializing validation.</span>
+<span class="source-line-no">163</span><span id="line-163">    * &lt;/ul&gt;</span>
+<span class="source-line-no">164</span><span id="line-164">    *</span>
+<span class="source-line-no">165</span><span id="line-165">    * @return The annotation value.</span>
+<span class="source-line-no">166</span><span id="line-166">    */</span>
+<span class="source-line-no">167</span><span id="line-167">   Schema schema() default @Schema;</span>
+<span class="source-line-no">168</span><span id="line-168">}</span>
 
 
 

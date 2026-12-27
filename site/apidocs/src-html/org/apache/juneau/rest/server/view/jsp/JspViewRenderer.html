@@ -91,118 +91,116 @@
 <span class="source-line-no">078</span><span id="line-78"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/ResponseProcessors"&gt;Response Processors&lt;/a&gt;</span>
 <span class="source-line-no">079</span><span id="line-79"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JspViewSupport"&gt;JSP View Support&lt;/a&gt;</span>
 <span class="source-line-no">080</span><span id="line-80"> * &lt;/ul&gt;</span>
-<span class="source-line-no">081</span><span id="line-81"> *</span>
-<span class="source-line-no">082</span><span id="line-82"> * @since 10.0.0</span>
-<span class="source-line-no">083</span><span id="line-83"> */</span>
-<span class="source-line-no">084</span><span id="line-84">@SuppressWarnings({</span>
-<span class="source-line-no">085</span><span id="line-85">   "resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.</span>
-<span class="source-line-no">086</span><span id="line-86">})</span>
-<span class="source-line-no">087</span><span id="line-87">public class JspViewRenderer implements ViewRenderer {</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">   /**</span>
-<span class="source-line-no">090</span><span id="line-90">    * Diagnostic message emitted when no JSP engine can be found on the classpath at forward-time.</span>
-<span class="source-line-no">091</span><span id="line-91">    *</span>
-<span class="source-line-no">092</span><span id="line-92">    * &lt;p&gt;</span>
-<span class="source-line-no">093</span><span id="line-93">    * Public so tests and consumer apps can pattern-match against the message text without</span>
-<span class="source-line-no">094</span><span id="line-94">    * depending on internal string literals.</span>
-<span class="source-line-no">095</span><span id="line-95">    */</span>
-<span class="source-line-no">096</span><span id="line-96">   public static final String NO_ENGINE_DIAGNOSTIC =</span>
-<span class="source-line-no">097</span><span id="line-97">      """</span>
-<span class="source-line-no">098</span><span id="line-98">      No JSP engine is available on the classpath. Add one of:</span>
-<span class="source-line-no">099</span><span id="line-99">        - org.eclipse.jetty.ee11:jetty-ee11-apache-jsp  (Jetty 12 EE11)</span>
-<span class="source-line-no">100</span><span id="line-100">        - org.apache.tomcat.embed:tomcat-embed-jasper  (embedded Tomcat / Spring Boot default)</span>
-<span class="source-line-no">101</span><span id="line-101">        - Or rely on the deployment container's bundled engine (Tomcat / JBoss / WildFly / ...)</span>
-<span class="source-line-no">102</span><span id="line-102">      See https://juneau.apache.org/docs/topics/JspViewSupport for the full matrix.""";</span>
-<span class="source-line-no">103</span><span id="line-103"></span>
-<span class="source-line-no">104</span><span id="line-104">   @Override /* Overridden from ResponseProcessor */</span>
-<span class="source-line-no">105</span><span id="line-105">   public int process(RestOpSession opSession) throws IOException, BasicHttpException {</span>
-<span class="source-line-no">106</span><span id="line-106">      var req = opSession.getRequest();</span>
-<span class="source-line-no">107</span><span id="line-107">      var res = opSession.getResponse();</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">      var content = res.getContent(Object.class);</span>
-<span class="source-line-no">110</span><span id="line-110">      if (! (content instanceof JspView content2))</span>
-<span class="source-line-no">111</span><span id="line-111">         return NEXT;</span>
-<span class="source-line-no">112</span><span id="line-112"></span>
-<span class="source-line-no">113</span><span id="line-113">      // Resolve the base path. Prefer the registered JspMixin bean (which the mixin</span>
-<span class="source-line-no">114</span><span id="line-114">      // instantiates), fall back to the default base path when the renderer is used standalone.</span>
-<span class="source-line-no">115</span><span id="line-115">      var basePath = req.getContext().getBeanStore()</span>
-<span class="source-line-no">116</span><span id="line-116">         .getBean(JspMixin.class)</span>
-<span class="source-line-no">117</span><span id="line-117">         .map(JspMixin::getBasePath)</span>
-<span class="source-line-no">118</span><span id="line-118">         .orElse(JspDispatcher.DEFAULT_BASE_PATH);</span>
-<span class="source-line-no">119</span><span id="line-119"></span>
-<span class="source-line-no">120</span><span id="line-120">      // Copy attributes onto the request so the JSP / JSTL EL can resolve them.</span>
-<span class="source-line-no">121</span><span id="line-121">      content2.getAttributes().forEach(req::setAttribute);</span>
-<span class="source-line-no">122</span><span id="line-122"></span>
-<span class="source-line-no">123</span><span id="line-123">      // Apply caller-supplied response headers (e.g. Content-Type, Cache-Control).</span>
-<span class="source-line-no">124</span><span id="line-124">      content2.getResponseHeaders().forEach(res::setHeader);</span>
-<span class="source-line-no">125</span><span id="line-125"></span>
-<span class="source-line-no">126</span><span id="line-126">      // Resolve the dispatch path: basePath + templateName, normalized for a single separator.</span>
-<span class="source-line-no">127</span><span id="line-127">      // A path that escapes basePath (e.g. template names assembled from user input that</span>
-<span class="source-line-no">128</span><span id="line-128">      // included ../ segments) is rejected with InternalServerError — template names are</span>
-<span class="source-line-no">129</span><span id="line-129">      // caller-controlled, so an escape attempt indicates a server-side bug, not a request-</span>
-<span class="source-line-no">130</span><span id="line-130">      // side attack. (User-input flowing into JSP rendering is handled by JspMixin.render</span>
-<span class="source-line-no">131</span><span id="line-131">      // which catches IAE and surfaces it as Forbidden.)</span>
-<span class="source-line-no">132</span><span id="line-132">      String target;</span>
-<span class="source-line-no">133</span><span id="line-133">      try {</span>
-<span class="source-line-no">134</span><span id="line-134">         target = joinPath(basePath, content2.getTemplateName());</span>
-<span class="source-line-no">135</span><span id="line-135">      } catch (IllegalArgumentException ex) {</span>
-<span class="source-line-no">136</span><span id="line-136">         throw new InternalServerError(ex, "JSP template name escapes configured base path: '%s'",</span>
-<span class="source-line-no">137</span><span id="line-137">            content2.getTemplateName());</span>
-<span class="source-line-no">138</span><span id="line-138">      }</span>
-<span class="source-line-no">139</span><span id="line-139"></span>
-<span class="source-line-no">140</span><span id="line-140">      if (! JspDispatcher.isServable(basePath, target))</span>
-<span class="source-line-no">141</span><span id="line-141">         throw new InternalServerError("JSP template is not servable: '%s'", content2.getTemplateName());</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">      // Find the JSP engine via the servlet context. Both forward() failure modes (missing</span>
-<span class="source-line-no">144</span><span id="line-144">      // engine, dispatcher==null, ClassNotFoundException during forward) surface as a clear</span>
-<span class="source-line-no">145</span><span id="line-145">      // diagnostic naming the missing dependency.</span>
-<span class="source-line-no">146</span><span id="line-146">      try {</span>
-<span class="source-line-no">147</span><span id="line-147">         var ctx = req.getServletContext();</span>
-<span class="source-line-no">148</span><span id="line-148">         var rd = ctx.getRequestDispatcher(target);</span>
-<span class="source-line-no">149</span><span id="line-149">         if (rd == null)</span>
-<span class="source-line-no">150</span><span id="line-150">            throw new InternalServerError("Could not resolve RequestDispatcher for '%s'. %s",</span>
-<span class="source-line-no">151</span><span id="line-151">               target, NO_ENGINE_DIAGNOSTIC);</span>
-<span class="source-line-no">152</span><span id="line-152">         rd.forward(req.getHttpServletRequest(), res.getHttpServletResponse());</span>
-<span class="source-line-no">153</span><span id="line-153">         return FINISHED;</span>
-<span class="source-line-no">154</span><span id="line-154">      } catch (InternalServerError | IOException ex) {</span>
-<span class="source-line-no">155</span><span id="line-155">         // Re-throw as-is so the specific diagnostic constructed above, or a framework-level IOException,</span>
-<span class="source-line-no">156</span><span id="line-156">         // isn't discarded by the generic fallback below.</span>
-<span class="source-line-no">157</span><span id="line-157">         throw ex;</span>
-<span class="source-line-no">158</span><span id="line-158">      } catch (NoClassDefFoundError ex) {</span>
-<span class="source-line-no">159</span><span id="line-159">         throw new InternalServerError(ex, NO_ENGINE_DIAGNOSTIC);</span>
-<span class="source-line-no">160</span><span id="line-160">      } catch (Exception ex) {</span>
-<span class="source-line-no">161</span><span id="line-161">         throw new InternalServerError(ex, "JSP render failed for '%s'", target);</span>
-<span class="source-line-no">162</span><span id="line-162">      }</span>
-<span class="source-line-no">163</span><span id="line-163">   }</span>
-<span class="source-line-no">164</span><span id="line-164"></span>
-<span class="source-line-no">165</span><span id="line-165">   /**</span>
-<span class="source-line-no">166</span><span id="line-166">    * Joins a base path and a template name with a single {@code "/"} separator, rejecting any</span>
-<span class="source-line-no">167</span><span id="line-167">    * resolved target that escapes {@code basePath} via {@code ..} segments.</span>
-<span class="source-line-no">168</span><span id="line-168">    *</span>
-<span class="source-line-no">169</span><span id="line-169">    * &lt;p&gt;</span>
-<span class="source-line-no">170</span><span id="line-170">    * Delegates to {@link FileUtils#resolveVirtualPathSafely(String, String)} — the canonical</span>
-<span class="source-line-no">171</span><span id="line-171">    * shared implementation reused by {@code JspMixin.render(...)} for the</span>
-<span class="source-line-no">172</span><span id="line-172">    * raw-{@code .jsp} dispatch path. Handles every {@code (basePath, template)} combination of</span>
-<span class="source-line-no">173</span><span id="line-173">    * trailing/leading slashes uniformly so callers can pass {@code basePath("/WEB-INF/views")} or</span>
-<span class="source-line-no">174</span><span id="line-174">    * {@code basePath("/WEB-INF/views/")} and {@code "hello.jsp"} or {@code "/hello.jsp"} without</span>
-<span class="source-line-no">175</span><span id="line-175">    * worrying about double-slash artifacts.</span>
-<span class="source-line-no">176</span><span id="line-176">    *</span>
-<span class="source-line-no">177</span><span id="line-177">    * &lt;p&gt;</span>
-<span class="source-line-no">178</span><span id="line-178">    * A {@code null} or empty {@code basePath} is normalized to {@code "/"} (the</span>
-<span class="source-line-no">179</span><span id="line-179">    * {@link JspMixin#DEFAULT_BASE_PATH default}) before the boundary check runs.</span>
-<span class="source-line-no">180</span><span id="line-180">    *</span>
-<span class="source-line-no">181</span><span id="line-181">    * @param basePath The base path (e.g. {@code "/WEB-INF/views/"}).</span>
-<span class="source-line-no">182</span><span id="line-182">    * @param template The template name (e.g. {@code "hello.jsp"}).</span>
-<span class="source-line-no">183</span><span id="line-183">    * @return The joined path (e.g. {@code "/WEB-INF/views/hello.jsp"}).</span>
-<span class="source-line-no">184</span><span id="line-184">    * @throws IllegalArgumentException If {@code template} escapes {@code basePath} via</span>
-<span class="source-line-no">185</span><span id="line-185">    *    {@code ..} segments.</span>
-<span class="source-line-no">186</span><span id="line-186">    */</span>
-<span class="source-line-no">187</span><span id="line-187">   static String joinPath(String basePath, String template) {</span>
-<span class="source-line-no">188</span><span id="line-188">      ViewTemplateNames.requirePlainName(template);</span>
-<span class="source-line-no">189</span><span id="line-189">      var bp = isEmpty(basePath) ? "/" : basePath;</span>
-<span class="source-line-no">190</span><span id="line-190">      return resolveVirtualPathSafely(bp, template);</span>
-<span class="source-line-no">191</span><span id="line-191">   }</span>
-<span class="source-line-no">192</span><span id="line-192">}</span>
+<span class="source-line-no">081</span><span id="line-81"> */</span>
+<span class="source-line-no">082</span><span id="line-82">@SuppressWarnings({</span>
+<span class="source-line-no">083</span><span id="line-83">   "resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.</span>
+<span class="source-line-no">084</span><span id="line-84">})</span>
+<span class="source-line-no">085</span><span id="line-85">public class JspViewRenderer implements ViewRenderer {</span>
+<span class="source-line-no">086</span><span id="line-86"></span>
+<span class="source-line-no">087</span><span id="line-87">   /**</span>
+<span class="source-line-no">088</span><span id="line-88">    * Diagnostic message emitted when no JSP engine can be found on the classpath at forward-time.</span>
+<span class="source-line-no">089</span><span id="line-89">    *</span>
+<span class="source-line-no">090</span><span id="line-90">    * &lt;p&gt;</span>
+<span class="source-line-no">091</span><span id="line-91">    * Public so tests and consumer apps can pattern-match against the message text without</span>
+<span class="source-line-no">092</span><span id="line-92">    * depending on internal string literals.</span>
+<span class="source-line-no">093</span><span id="line-93">    */</span>
+<span class="source-line-no">094</span><span id="line-94">   public static final String NO_ENGINE_DIAGNOSTIC =</span>
+<span class="source-line-no">095</span><span id="line-95">      """</span>
+<span class="source-line-no">096</span><span id="line-96">      No JSP engine is available on the classpath. Add one of:</span>
+<span class="source-line-no">097</span><span id="line-97">        - org.eclipse.jetty.ee11:jetty-ee11-apache-jsp  (Jetty 12 EE11)</span>
+<span class="source-line-no">098</span><span id="line-98">        - org.apache.tomcat.embed:tomcat-embed-jasper  (embedded Tomcat / Spring Boot default)</span>
+<span class="source-line-no">099</span><span id="line-99">        - Or rely on the deployment container's bundled engine (Tomcat / JBoss / WildFly / ...)</span>
+<span class="source-line-no">100</span><span id="line-100">      See https://juneau.apache.org/docs/topics/JspViewSupport for the full matrix.""";</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">   @Override /* Overridden from ResponseProcessor */</span>
+<span class="source-line-no">103</span><span id="line-103">   public int process(RestOpSession opSession) throws IOException, BasicHttpException {</span>
+<span class="source-line-no">104</span><span id="line-104">      var req = opSession.getRequest();</span>
+<span class="source-line-no">105</span><span id="line-105">      var res = opSession.getResponse();</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">      var content = res.getContent(Object.class);</span>
+<span class="source-line-no">108</span><span id="line-108">      if (! (content instanceof JspView content2))</span>
+<span class="source-line-no">109</span><span id="line-109">         return NEXT;</span>
+<span class="source-line-no">110</span><span id="line-110"></span>
+<span class="source-line-no">111</span><span id="line-111">      // Resolve the base path. Prefer the registered JspMixin bean (which the mixin</span>
+<span class="source-line-no">112</span><span id="line-112">      // instantiates), fall back to the default base path when the renderer is used standalone.</span>
+<span class="source-line-no">113</span><span id="line-113">      var basePath = req.getContext().getBeanStore()</span>
+<span class="source-line-no">114</span><span id="line-114">         .getBean(JspMixin.class)</span>
+<span class="source-line-no">115</span><span id="line-115">         .map(JspMixin::getBasePath)</span>
+<span class="source-line-no">116</span><span id="line-116">         .orElse(JspDispatcher.DEFAULT_BASE_PATH);</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">      // Copy attributes onto the request so the JSP / JSTL EL can resolve them.</span>
+<span class="source-line-no">119</span><span id="line-119">      content2.getAttributes().forEach(req::setAttribute);</span>
+<span class="source-line-no">120</span><span id="line-120"></span>
+<span class="source-line-no">121</span><span id="line-121">      // Apply caller-supplied response headers (e.g. Content-Type, Cache-Control).</span>
+<span class="source-line-no">122</span><span id="line-122">      content2.getResponseHeaders().forEach(res::setHeader);</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">      // Resolve the dispatch path: basePath + templateName, normalized for a single separator.</span>
+<span class="source-line-no">125</span><span id="line-125">      // A path that escapes basePath (e.g. template names assembled from user input that</span>
+<span class="source-line-no">126</span><span id="line-126">      // included ../ segments) is rejected with InternalServerError — template names are</span>
+<span class="source-line-no">127</span><span id="line-127">      // caller-controlled, so an escape attempt indicates a server-side bug, not a request-</span>
+<span class="source-line-no">128</span><span id="line-128">      // side attack. (User-input flowing into JSP rendering is handled by JspMixin.render</span>
+<span class="source-line-no">129</span><span id="line-129">      // which catches IAE and surfaces it as Forbidden.)</span>
+<span class="source-line-no">130</span><span id="line-130">      String target;</span>
+<span class="source-line-no">131</span><span id="line-131">      try {</span>
+<span class="source-line-no">132</span><span id="line-132">         target = joinPath(basePath, content2.getTemplateName());</span>
+<span class="source-line-no">133</span><span id="line-133">      } catch (IllegalArgumentException ex) {</span>
+<span class="source-line-no">134</span><span id="line-134">         throw new InternalServerError(ex, "JSP template name escapes configured base path: '%s'",</span>
+<span class="source-line-no">135</span><span id="line-135">            content2.getTemplateName());</span>
+<span class="source-line-no">136</span><span id="line-136">      }</span>
+<span class="source-line-no">137</span><span id="line-137"></span>
+<span class="source-line-no">138</span><span id="line-138">      if (! JspDispatcher.isServable(basePath, target))</span>
+<span class="source-line-no">139</span><span id="line-139">         throw new InternalServerError("JSP template is not servable: '%s'", content2.getTemplateName());</span>
+<span class="source-line-no">140</span><span id="line-140"></span>
+<span class="source-line-no">141</span><span id="line-141">      // Find the JSP engine via the servlet context. Both forward() failure modes (missing</span>
+<span class="source-line-no">142</span><span id="line-142">      // engine, dispatcher==null, ClassNotFoundException during forward) surface as a clear</span>
+<span class="source-line-no">143</span><span id="line-143">      // diagnostic naming the missing dependency.</span>
+<span class="source-line-no">144</span><span id="line-144">      try {</span>
+<span class="source-line-no">145</span><span id="line-145">         var ctx = req.getServletContext();</span>
+<span class="source-line-no">146</span><span id="line-146">         var rd = ctx.getRequestDispatcher(target);</span>
+<span class="source-line-no">147</span><span id="line-147">         if (rd == null)</span>
+<span class="source-line-no">148</span><span id="line-148">            throw new InternalServerError("Could not resolve RequestDispatcher for '%s'. %s",</span>
+<span class="source-line-no">149</span><span id="line-149">               target, NO_ENGINE_DIAGNOSTIC);</span>
+<span class="source-line-no">150</span><span id="line-150">         rd.forward(req.getHttpServletRequest(), res.getHttpServletResponse());</span>
+<span class="source-line-no">151</span><span id="line-151">         return FINISHED;</span>
+<span class="source-line-no">152</span><span id="line-152">      } catch (InternalServerError | IOException ex) {</span>
+<span class="source-line-no">153</span><span id="line-153">         // Re-throw as-is so the specific diagnostic constructed above, or a framework-level IOException,</span>
+<span class="source-line-no">154</span><span id="line-154">         // isn't discarded by the generic fallback below.</span>
+<span class="source-line-no">155</span><span id="line-155">         throw ex;</span>
+<span class="source-line-no">156</span><span id="line-156">      } catch (NoClassDefFoundError ex) {</span>
+<span class="source-line-no">157</span><span id="line-157">         throw new InternalServerError(ex, NO_ENGINE_DIAGNOSTIC);</span>
+<span class="source-line-no">158</span><span id="line-158">      } catch (Exception ex) {</span>
+<span class="source-line-no">159</span><span id="line-159">         throw new InternalServerError(ex, "JSP render failed for '%s'", target);</span>
+<span class="source-line-no">160</span><span id="line-160">      }</span>
+<span class="source-line-no">161</span><span id="line-161">   }</span>
+<span class="source-line-no">162</span><span id="line-162"></span>
+<span class="source-line-no">163</span><span id="line-163">   /**</span>
+<span class="source-line-no">164</span><span id="line-164">    * Joins a base path and a template name with a single {@code "/"} separator, rejecting any</span>
+<span class="source-line-no">165</span><span id="line-165">    * resolved target that escapes {@code basePath} via {@code ..} segments.</span>
+<span class="source-line-no">166</span><span id="line-166">    *</span>
+<span class="source-line-no">167</span><span id="line-167">    * &lt;p&gt;</span>
+<span class="source-line-no">168</span><span id="line-168">    * Delegates to {@link FileUtils#resolveVirtualPathSafely(String, String)} — the canonical</span>
+<span class="source-line-no">169</span><span id="line-169">    * shared implementation reused by {@code JspMixin.render(...)} for the</span>
+<span class="source-line-no">170</span><span id="line-170">    * raw-{@code .jsp} dispatch path. Handles every {@code (basePath, template)} combination of</span>
+<span class="source-line-no">171</span><span id="line-171">    * trailing/leading slashes uniformly so callers can pass {@code basePath("/WEB-INF/views")} or</span>
+<span class="source-line-no">172</span><span id="line-172">    * {@code basePath("/WEB-INF/views/")} and {@code "hello.jsp"} or {@code "/hello.jsp"} without</span>
+<span class="source-line-no">173</span><span id="line-173">    * worrying about double-slash artifacts.</span>
+<span class="source-line-no">174</span><span id="line-174">    *</span>
+<span class="source-line-no">175</span><span id="line-175">    * &lt;p&gt;</span>
+<span class="source-line-no">176</span><span id="line-176">    * A {@code null} or empty {@code basePath} is normalized to {@code "/"} (the</span>
+<span class="source-line-no">177</span><span id="line-177">    * {@link JspMixin#DEFAULT_BASE_PATH default}) before the boundary check runs.</span>
+<span class="source-line-no">178</span><span id="line-178">    *</span>
+<span class="source-line-no">179</span><span id="line-179">    * @param basePath The base path (e.g. {@code "/WEB-INF/views/"}).</span>
+<span class="source-line-no">180</span><span id="line-180">    * @param template The template name (e.g. {@code "hello.jsp"}).</span>
+<span class="source-line-no">181</span><span id="line-181">    * @return The joined path (e.g. {@code "/WEB-INF/views/hello.jsp"}).</span>
+<span class="source-line-no">182</span><span id="line-182">    * @throws IllegalArgumentException If {@code template} escapes {@code basePath} via</span>
+<span class="source-line-no">183</span><span id="line-183">    *    {@code ..} segments.</span>
+<span class="source-line-no">184</span><span id="line-184">    */</span>
+<span class="source-line-no">185</span><span id="line-185">   static String joinPath(String basePath, String template) {</span>
+<span class="source-line-no">186</span><span id="line-186">      ViewTemplateNames.requirePlainName(template);</span>
+<span class="source-line-no">187</span><span id="line-187">      var bp = isEmpty(basePath) ? "/" : basePath;</span>
+<span class="source-line-no">188</span><span id="line-188">      return resolveVirtualPathSafely(bp, template);</span>
+<span class="source-line-no">189</span><span id="line-189">   }</span>
+<span class="source-line-no">190</span><span id="line-190">}</span>
 
 
 

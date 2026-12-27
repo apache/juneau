@@ -44,107 +44,105 @@
 <span class="source-line-no">031</span><span id="line-31"> * {@code .juneau-view-toolbar-*} DataTables control row) and, only when the slot is non-empty, a tiny JSON sidecar</span>
 <span class="source-line-no">032</span><span id="line-32"> * for any dynamic counts.  The remaining Java-only accessor is {@code RowDetailDef.barSlot(...)} in the views</span>
 <span class="source-line-no">033</span><span id="line-33"> * module &amp;mdash; omitted from the wire, and it does not bump any {@code CONTRACT_VERSION}.</span>
-<span class="source-line-no">034</span><span id="line-34"> *</span>
-<span class="source-line-no">035</span><span id="line-35"> * @since 10.0.0</span>
-<span class="source-line-no">036</span><span id="line-36"> */</span>
-<span class="source-line-no">037</span><span id="line-37">@BeanType(properties="contractVersion,id,widgets")</span>
-<span class="source-line-no">038</span><span id="line-38">@SuppressWarnings({</span>
-<span class="source-line-no">039</span><span id="line-39">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
-<span class="source-line-no">040</span><span id="line-40">})</span>
-<span class="source-line-no">041</span><span id="line-41">public class BarSlot implements Widget {</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   /** The frozen contract version for this widget.  Serialized as the JSON &lt;b&gt;string&lt;/b&gt; {@code "1"}. */</span>
-<span class="source-line-no">044</span><span id="line-44">   public static final String CONTRACT_VERSION = "1";</span>
-<span class="source-line-no">045</span><span id="line-45"></span>
-<span class="source-line-no">046</span><span id="line-46">   /** The contract version; must equal {@link #CONTRACT_VERSION} at validation time. */</span>
-<span class="source-line-no">047</span><span id="line-47">   public String contractVersion = CONTRACT_VERSION;</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">   /** The stable bar-slot id; sidecar id ({@code id="juneau-bar:&lt;id&gt;"}).  Required, non-blank. */</span>
-<span class="source-line-no">050</span><span id="line-50">   public String id;</span>
-<span class="source-line-no">051</span><span id="line-51"></span>
-<span class="source-line-no">052</span><span id="line-52">   /** The bar widgets, in display order.  At least one is required; ids must be unique within the slot. */</span>
-<span class="source-line-no">053</span><span id="line-53">   public List&lt;BarWidget&gt; widgets;</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">   /** Optional same-origin refresh endpoint owning the bar sidecar's demand-refresh.  Omit = no live refresh. */</span>
-<span class="source-line-no">056</span><span id="line-56">   public String refreshUrl;</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">   /**</span>
-<span class="source-line-no">059</span><span id="line-59">    * Creates an empty bar slot with the given id.</span>
-<span class="source-line-no">060</span><span id="line-60">    *</span>
-<span class="source-line-no">061</span><span id="line-61">    * @param id The stable bar-slot id.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">062</span><span id="line-62">    * @return A new {@link BarSlot}.</span>
-<span class="source-line-no">063</span><span id="line-63">    */</span>
-<span class="source-line-no">064</span><span id="line-64">   public static BarSlot create(String id) {</span>
-<span class="source-line-no">065</span><span id="line-65">      var b = new BarSlot();</span>
-<span class="source-line-no">066</span><span id="line-66">      b.id = id;</span>
-<span class="source-line-no">067</span><span id="line-67">      return b;</span>
-<span class="source-line-no">068</span><span id="line-68">   }</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   /**</span>
-<span class="source-line-no">071</span><span id="line-71">    * Sets the bar widgets, in display order.</span>
-<span class="source-line-no">072</span><span id="line-72">    *</span>
-<span class="source-line-no">073</span><span id="line-73">    * @param value The widgets.</span>
-<span class="source-line-no">074</span><span id="line-74">    * @return This object.</span>
-<span class="source-line-no">075</span><span id="line-75">    */</span>
-<span class="source-line-no">076</span><span id="line-76">   public BarSlot widgets(BarWidget...value) {</span>
-<span class="source-line-no">077</span><span id="line-77">      widgets = l(value);</span>
-<span class="source-line-no">078</span><span id="line-78">      return this;</span>
-<span class="source-line-no">079</span><span id="line-79">   }</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">   /**</span>
-<span class="source-line-no">082</span><span id="line-82">    * Sets the same-origin bar refresh endpoint.</span>
-<span class="source-line-no">083</span><span id="line-83">    *</span>
-<span class="source-line-no">084</span><span id="line-84">    * @param value The same-origin refresh path.</span>
-<span class="source-line-no">085</span><span id="line-85">    * @return This object.</span>
-<span class="source-line-no">086</span><span id="line-86">    */</span>
-<span class="source-line-no">087</span><span id="line-87">   public BarSlot refreshUrl(String value) {</span>
-<span class="source-line-no">088</span><span id="line-88">      refreshUrl = value;</span>
-<span class="source-line-no">089</span><span id="line-89">      return this;</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">   @Override /* Widget */</span>
-<span class="source-line-no">093</span><span id="line-93">   public void validate() {</span>
-<span class="source-line-no">094</span><span id="line-94">      if (neq(contractVersion, CONTRACT_VERSION))</span>
-<span class="source-line-no">095</span><span id="line-95">         throw iaex("BarSlot contractVersion must be '%s': %s", CONTRACT_VERSION, contractVersion);</span>
-<span class="source-line-no">096</span><span id="line-96">      if (ib(id))</span>
-<span class="source-line-no">097</span><span id="line-97">         throw iaex("BarSlot id must not be null or blank.");</span>
-<span class="source-line-no">098</span><span id="line-98">      if (ie(widgets))</span>
-<span class="source-line-no">099</span><span id="line-99">         throw iaex("BarSlot '%s' must declare at least one widget.", id);</span>
-<span class="source-line-no">100</span><span id="line-100">      var ids = new HashSet&lt;String&gt;();</span>
-<span class="source-line-no">101</span><span id="line-101">      for (var w : widgets) {</span>
-<span class="source-line-no">102</span><span id="line-102">         if (w == null)</span>
-<span class="source-line-no">103</span><span id="line-103">            throw iaex("BarSlot '%s' widget must not be null.", id);</span>
-<span class="source-line-no">104</span><span id="line-104">         var wid = validateWidget(w);</span>
-<span class="source-line-no">105</span><span id="line-105">         if (!ids.add(wid))</span>
-<span class="source-line-no">106</span><span id="line-106">            throw iaex("BarSlot '%s' duplicate widget id '%s'.", id, wid);</span>
-<span class="source-line-no">107</span><span id="line-107">      }</span>
-<span class="source-line-no">108</span><span id="line-108">      if (refreshUrl != null &amp;&amp; !SafePathTemplate.isSameOriginPath(refreshUrl))</span>
-<span class="source-line-no">109</span><span id="line-109">         throw iaex("BarSlot '%s' refreshUrl must be a same-origin path (no absolute URL, '//', scheme, "</span>
-<span class="source-line-no">110</span><span id="line-110">            + "'..', 'data:', or 'javascript:'): %s", id, refreshUrl);</span>
-<span class="source-line-no">111</span><span id="line-111">   }</span>
-<span class="source-line-no">112</span><span id="line-112"></span>
-<span class="source-line-no">113</span><span id="line-113">   /**</span>
-<span class="source-line-no">114</span><span id="line-114">    * Fail-closed per-widget validation, dispatching over the sealed {@link BarWidget}'s two permitted types.</span>
-<span class="source-line-no">115</span><span id="line-115">    *</span>
-<span class="source-line-no">116</span><span id="line-116">    * @param w The widget.</span>
-<span class="source-line-no">117</span><span id="line-117">    * @return The widget's id (for uniqueness checking).</span>
-<span class="source-line-no">118</span><span id="line-118">    */</span>
-<span class="source-line-no">119</span><span id="line-119">   private String validateWidget(BarWidget w) {</span>
-<span class="source-line-no">120</span><span id="line-120">      if (w instanceof BarBadge b) {</span>
-<span class="source-line-no">121</span><span id="line-121">         if (b.id == null || b.id.isBlank())</span>
-<span class="source-line-no">122</span><span id="line-122">            throw iaex("BarSlot '%s' BarBadge id must not be null or blank.", id);</span>
-<span class="source-line-no">123</span><span id="line-123">         if (b.badge != null)</span>
-<span class="source-line-no">124</span><span id="line-124">            b.badge.validate();</span>
-<span class="source-line-no">125</span><span id="line-125">         return b.id;</span>
-<span class="source-line-no">126</span><span id="line-126">      }</span>
-<span class="source-line-no">127</span><span id="line-127">      var t = (BarText)w;   // BarWidget is sealed to BarBadge and BarText, so this is the only remaining permit</span>
-<span class="source-line-no">128</span><span id="line-128">      if (t.id == null || t.id.isBlank())</span>
-<span class="source-line-no">129</span><span id="line-129">         throw iaex("BarSlot '%s' BarText id must not be null or blank.", id);</span>
-<span class="source-line-no">130</span><span id="line-130">      if (t.text == null || t.text.isBlank())</span>
-<span class="source-line-no">131</span><span id="line-131">         throw iaex("BarSlot '%s' BarText '%s' text must not be null or blank.", id, t.id);</span>
-<span class="source-line-no">132</span><span id="line-132">      return t.id;</span>
-<span class="source-line-no">133</span><span id="line-133">   }</span>
-<span class="source-line-no">134</span><span id="line-134">}</span>
+<span class="source-line-no">034</span><span id="line-34"> */</span>
+<span class="source-line-no">035</span><span id="line-35">@BeanType(properties="contractVersion,id,widgets")</span>
+<span class="source-line-no">036</span><span id="line-36">@SuppressWarnings({</span>
+<span class="source-line-no">037</span><span id="line-37">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
+<span class="source-line-no">038</span><span id="line-38">})</span>
+<span class="source-line-no">039</span><span id="line-39">public class BarSlot implements Widget {</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">   /** The frozen contract version for this widget.  Serialized as the JSON &lt;b&gt;string&lt;/b&gt; {@code "1"}. */</span>
+<span class="source-line-no">042</span><span id="line-42">   public static final String CONTRACT_VERSION = "1";</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">   /** The contract version; must equal {@link #CONTRACT_VERSION} at validation time. */</span>
+<span class="source-line-no">045</span><span id="line-45">   public String contractVersion = CONTRACT_VERSION;</span>
+<span class="source-line-no">046</span><span id="line-46"></span>
+<span class="source-line-no">047</span><span id="line-47">   /** The stable bar-slot id; sidecar id ({@code id="juneau-bar:&lt;id&gt;"}).  Required, non-blank. */</span>
+<span class="source-line-no">048</span><span id="line-48">   public String id;</span>
+<span class="source-line-no">049</span><span id="line-49"></span>
+<span class="source-line-no">050</span><span id="line-50">   /** The bar widgets, in display order.  At least one is required; ids must be unique within the slot. */</span>
+<span class="source-line-no">051</span><span id="line-51">   public List&lt;BarWidget&gt; widgets;</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   /** Optional same-origin refresh endpoint owning the bar sidecar's demand-refresh.  Omit = no live refresh. */</span>
+<span class="source-line-no">054</span><span id="line-54">   public String refreshUrl;</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">   /**</span>
+<span class="source-line-no">057</span><span id="line-57">    * Creates an empty bar slot with the given id.</span>
+<span class="source-line-no">058</span><span id="line-58">    *</span>
+<span class="source-line-no">059</span><span id="line-59">    * @param id The stable bar-slot id.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">060</span><span id="line-60">    * @return A new {@link BarSlot}.</span>
+<span class="source-line-no">061</span><span id="line-61">    */</span>
+<span class="source-line-no">062</span><span id="line-62">   public static BarSlot create(String id) {</span>
+<span class="source-line-no">063</span><span id="line-63">      var b = new BarSlot();</span>
+<span class="source-line-no">064</span><span id="line-64">      b.id = id;</span>
+<span class="source-line-no">065</span><span id="line-65">      return b;</span>
+<span class="source-line-no">066</span><span id="line-66">   }</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /**</span>
+<span class="source-line-no">069</span><span id="line-69">    * Sets the bar widgets, in display order.</span>
+<span class="source-line-no">070</span><span id="line-70">    *</span>
+<span class="source-line-no">071</span><span id="line-71">    * @param value The widgets.</span>
+<span class="source-line-no">072</span><span id="line-72">    * @return This object.</span>
+<span class="source-line-no">073</span><span id="line-73">    */</span>
+<span class="source-line-no">074</span><span id="line-74">   public BarSlot widgets(BarWidget...value) {</span>
+<span class="source-line-no">075</span><span id="line-75">      widgets = l(value);</span>
+<span class="source-line-no">076</span><span id="line-76">      return this;</span>
+<span class="source-line-no">077</span><span id="line-77">   }</span>
+<span class="source-line-no">078</span><span id="line-78"></span>
+<span class="source-line-no">079</span><span id="line-79">   /**</span>
+<span class="source-line-no">080</span><span id="line-80">    * Sets the same-origin bar refresh endpoint.</span>
+<span class="source-line-no">081</span><span id="line-81">    *</span>
+<span class="source-line-no">082</span><span id="line-82">    * @param value The same-origin refresh path.</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return This object.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   public BarSlot refreshUrl(String value) {</span>
+<span class="source-line-no">086</span><span id="line-86">      refreshUrl = value;</span>
+<span class="source-line-no">087</span><span id="line-87">      return this;</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   @Override /* Widget */</span>
+<span class="source-line-no">091</span><span id="line-91">   public void validate() {</span>
+<span class="source-line-no">092</span><span id="line-92">      if (neq(contractVersion, CONTRACT_VERSION))</span>
+<span class="source-line-no">093</span><span id="line-93">         throw iaex("BarSlot contractVersion must be '%s': %s", CONTRACT_VERSION, contractVersion);</span>
+<span class="source-line-no">094</span><span id="line-94">      if (ib(id))</span>
+<span class="source-line-no">095</span><span id="line-95">         throw iaex("BarSlot id must not be null or blank.");</span>
+<span class="source-line-no">096</span><span id="line-96">      if (ie(widgets))</span>
+<span class="source-line-no">097</span><span id="line-97">         throw iaex("BarSlot '%s' must declare at least one widget.", id);</span>
+<span class="source-line-no">098</span><span id="line-98">      var ids = new HashSet&lt;String&gt;();</span>
+<span class="source-line-no">099</span><span id="line-99">      for (var w : widgets) {</span>
+<span class="source-line-no">100</span><span id="line-100">         if (w == null)</span>
+<span class="source-line-no">101</span><span id="line-101">            throw iaex("BarSlot '%s' widget must not be null.", id);</span>
+<span class="source-line-no">102</span><span id="line-102">         var wid = validateWidget(w);</span>
+<span class="source-line-no">103</span><span id="line-103">         if (!ids.add(wid))</span>
+<span class="source-line-no">104</span><span id="line-104">            throw iaex("BarSlot '%s' duplicate widget id '%s'.", id, wid);</span>
+<span class="source-line-no">105</span><span id="line-105">      }</span>
+<span class="source-line-no">106</span><span id="line-106">      if (refreshUrl != null &amp;&amp; !SafePathTemplate.isSameOriginPath(refreshUrl))</span>
+<span class="source-line-no">107</span><span id="line-107">         throw iaex("BarSlot '%s' refreshUrl must be a same-origin path (no absolute URL, '//', scheme, "</span>
+<span class="source-line-no">108</span><span id="line-108">            + "'..', 'data:', or 'javascript:'): %s", id, refreshUrl);</span>
+<span class="source-line-no">109</span><span id="line-109">   }</span>
+<span class="source-line-no">110</span><span id="line-110"></span>
+<span class="source-line-no">111</span><span id="line-111">   /**</span>
+<span class="source-line-no">112</span><span id="line-112">    * Fail-closed per-widget validation, dispatching over the sealed {@link BarWidget}'s two permitted types.</span>
+<span class="source-line-no">113</span><span id="line-113">    *</span>
+<span class="source-line-no">114</span><span id="line-114">    * @param w The widget.</span>
+<span class="source-line-no">115</span><span id="line-115">    * @return The widget's id (for uniqueness checking).</span>
+<span class="source-line-no">116</span><span id="line-116">    */</span>
+<span class="source-line-no">117</span><span id="line-117">   private String validateWidget(BarWidget w) {</span>
+<span class="source-line-no">118</span><span id="line-118">      if (w instanceof BarBadge b) {</span>
+<span class="source-line-no">119</span><span id="line-119">         if (b.id == null || b.id.isBlank())</span>
+<span class="source-line-no">120</span><span id="line-120">            throw iaex("BarSlot '%s' BarBadge id must not be null or blank.", id);</span>
+<span class="source-line-no">121</span><span id="line-121">         if (b.badge != null)</span>
+<span class="source-line-no">122</span><span id="line-122">            b.badge.validate();</span>
+<span class="source-line-no">123</span><span id="line-123">         return b.id;</span>
+<span class="source-line-no">124</span><span id="line-124">      }</span>
+<span class="source-line-no">125</span><span id="line-125">      var t = (BarText)w;   // BarWidget is sealed to BarBadge and BarText, so this is the only remaining permit</span>
+<span class="source-line-no">126</span><span id="line-126">      if (t.id == null || t.id.isBlank())</span>
+<span class="source-line-no">127</span><span id="line-127">         throw iaex("BarSlot '%s' BarText id must not be null or blank.", id);</span>
+<span class="source-line-no">128</span><span id="line-128">      if (t.text == null || t.text.isBlank())</span>
+<span class="source-line-no">129</span><span id="line-129">         throw iaex("BarSlot '%s' BarText '%s' text must not be null or blank.", id, t.id);</span>
+<span class="source-line-no">130</span><span id="line-130">      return t.id;</span>
+<span class="source-line-no">131</span><span id="line-131">   }</span>
+<span class="source-line-no">132</span><span id="line-132">}</span>
 
 
 

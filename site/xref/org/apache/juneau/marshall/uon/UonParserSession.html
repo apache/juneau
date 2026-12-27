@@ -421,12 +421,12 @@
 <a class="jxr_linenumber" name="L413" href="#L413">413</a> 			<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (nn(sType.getProxyInvocationHandler()))
 <a class="jxr_linenumber" name="L414" href="#L414">414</a> 				o = checkRequired(newBeanMap(<strong class="jxr_keyword">outer</strong>, sType.<strong class="jxr_keyword">inner</strong>()).load(m)).getBean();
 <a class="jxr_linenumber" name="L415" href="#L415">415</a> 			<strong class="jxr_keyword">else</strong>
-<a class="jxr_linenumber" name="L416" href="#L416">416</a> 				<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Class '%s' could not be instantiated.  Reason: '%s'"</span>, cn(sType), sType.getNotABeanReason());
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 				<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Class '%s' could not be instantiated."</span>, cn(sType));
 <a class="jxr_linenumber" name="L417" href="#L417">417</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (c == 'n') {
 <a class="jxr_linenumber" name="L418" href="#L418">418</a> 			<strong class="jxr_keyword">int</strong> ignored = r.read();
 <a class="jxr_linenumber" name="L419" href="#L419">419</a> 			readNull(r);
 <a class="jxr_linenumber" name="L420" href="#L420">420</a> 		} <strong class="jxr_keyword">else</strong> {
-<a class="jxr_linenumber" name="L421" href="#L421">421</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Class '%s' could not be instantiated.  Reason: '%s'"</span>, cn(sType), sType.getNotABeanReason());
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Class '%s' could not be instantiated."</span>, cn(sType));
 <a class="jxr_linenumber" name="L422" href="#L422">422</a> 		}
 <a class="jxr_linenumber" name="L423" href="#L423">423</a> 
 <a class="jxr_linenumber" name="L424" href="#L424">424</a> 		<strong class="jxr_keyword">if</strong> (o == <strong class="jxr_keyword">null</strong> &amp;&amp; sType.isPrimitive())
@@ -451,7 +451,7 @@
 <a class="jxr_linenumber" name="L443" href="#L443">443</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">true</strong>;
 <a class="jxr_linenumber" name="L444" href="#L444">444</a> 		<strong class="jxr_keyword">if</strong> (eqic(s, <span class="jxr_string">"false"</span>))
 <a class="jxr_linenumber" name="L445" href="#L445">445</a> 			<strong class="jxr_keyword">return</strong> false;
-<a class="jxr_linenumber" name="L446" href="#L446">446</a> 		<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Unrecognized syntax for boolean.  '%s'."</span>, s);
+<a class="jxr_linenumber" name="L446" href="#L446">446</a> 		<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Unrecognized syntax for boolean."</span>);
 <a class="jxr_linenumber" name="L447" href="#L447">447</a> 	}
 <a class="jxr_linenumber" name="L448" href="#L448">448</a> 
 <a class="jxr_linenumber" name="L449" href="#L449">449</a> 	<strong class="jxr_keyword">private</strong> &lt;T&gt; BeanMap&lt;T&gt; readIntoBeanMap(UonReader r, BeanMap&lt;T&gt; m) <strong class="jxr_keyword">throws</strong> IOException, ParseException, <a name="ExecutableException" href="../../../../../org/apache/juneau/commons/reflect/ExecutableException.html#ExecutableException">ExecutableException</a> {
@@ -726,7 +726,7 @@
 <a class="jxr_linenumber" name="L718" href="#L718">718</a> 		<strong class="jxr_keyword">var</strong> s = readString(r, false);
 <a class="jxr_linenumber" name="L719" href="#L719">719</a> 		<strong class="jxr_keyword">if</strong> (<span class="jxr_string">"ull"</span>.equals(s))
 <a class="jxr_linenumber" name="L720" href="#L720">720</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
-<a class="jxr_linenumber" name="L721" href="#L721">721</a> 		<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Unexpected character sequence: '%s'"</span>, s);
+<a class="jxr_linenumber" name="L721" href="#L721">721</a> 		<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Unexpected character sequence."</span>);
 <a class="jxr_linenumber" name="L722" href="#L722">722</a> 	}
 <a class="jxr_linenumber" name="L723" href="#L723">723</a> 
 <a class="jxr_linenumber" name="L724" href="#L724">724</a> 	<strong class="jxr_keyword">private</strong> Number readNumber(UonReader r, Class&lt;? <strong class="jxr_keyword">extends</strong> Number&gt; c) <strong class="jxr_keyword">throws</strong> IOException, ParseException {
@@ -770,7 +770,7 @@
 <a class="jxr_linenumber" name="L762" href="#L762">762</a> 			<strong class="jxr_keyword">if</strong> (c == -1)
 <a class="jxr_linenumber" name="L763" href="#L763">763</a> 				<strong class="jxr_keyword">return</strong>;
 <a class="jxr_linenumber" name="L764" href="#L764">764</a> 			<strong class="jxr_keyword">if</strong> (! Character.isWhitespace(c))
-<a class="jxr_linenumber" name="L765" href="#L765">765</a> 				<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Remainder after parse: '%s'."</span>, (<strong class="jxr_keyword">char</strong>)c);
+<a class="jxr_linenumber" name="L765" href="#L765">765</a> 				<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> ParseException(<strong class="jxr_keyword">this</strong>, <span class="jxr_string">"Remainder after parse."</span>);
 <a class="jxr_linenumber" name="L766" href="#L766">766</a> 		}
 <a class="jxr_linenumber" name="L767" href="#L767">767</a> 	}
 <a class="jxr_linenumber" name="L768" href="#L768">768</a> 

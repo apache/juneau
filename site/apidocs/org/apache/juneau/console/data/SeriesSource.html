@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-50">SeriesSource</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-49">SeriesSource</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Streams rows to a console data source as CSV or NDJSON.
 
@@ -86,7 +86,8 @@ loadScripts(document, 'script');</script>
  Rows are written in order and flushed every <a href="#FLUSH_ROWS">1000</a> rows or <a href="#FLUSH_CHARS">65536</a> characters, so the
  browser can parse while the response is still arriving.  With <a href="#cap(long)"><code>cap(long)</code></a> the stream stops after that many
  rows and, when more rows exist, writes the truncation sentinel the browser reports as E-JS-102.  Times are written
- as ISO-8601 UTC; a <code>LocalDate</code> is the start of that day in UTC, and a <code>LocalDateTime</code> is read as UTC.
+ as ISO-8601 UTC; a text value starting with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> is written with a leading
+ apostrophe in CSV so spreadsheet programs do not read it as a formula; a <code>LocalDate</code> is the start of that day in UTC, and a <code>LocalDateTime</code> is read as UTC.
 
  <h2 class='section'>Example:</h2>
  <p class='bjava'>
@@ -98,10 +99,6 @@ loadScripts(document, 'script');</script>
       }
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -205,7 +202,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="FLUSH_ROWS">
 <h3>FLUSH_ROWS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-87">FLUSH_ROWS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-86">FLUSH_ROWS</a></span></div>
 <div class="block">Rows written between flushes.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -220,7 +217,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="FLUSH_CHARS">
 <h3>FLUSH_CHARS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-90">FLUSH_CHARS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-89">FLUSH_CHARS</a></span></div>
 <div class="block">Characters written between flushes.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -243,7 +240,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="csv(org.apache.juneau.rest.server.RestResponse)">
 <h3>csv</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-109">csv</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-108">csv</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">A CSV streamer on the response: sets <c>text/csv;charset=utf-8</c> and <c>X-Content-Type-Options: nosniff</c>.</div>
 <dl class="notes">
@@ -259,7 +256,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ndjson(org.apache.juneau.rest.server.RestResponse)">
 <h3>ndjson</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-120">ndjson</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-119">ndjson</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">An NDJSON streamer on the response: sets <c>application/x-ndjson;charset=utf-8</c> and <c>nosniff</c>.</div>
 <dl class="notes">
@@ -275,7 +272,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="columns(java.lang.String...)">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-136">columns</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-135">columns</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
 <div class="block">The columns to write, in order.  CSV writes them as the header row.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -288,7 +285,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="cap(long)">
 <h3>cap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-149">cap</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeriesSource.html" title="class in org.apache.juneau.console.data">SeriesSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-148">cap</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
 <div class="block">The most rows to write.  When more rows exist, the truncation sentinel follows them.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -301,7 +298,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="write(java.util.stream.Stream)">
 <h3>write</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-161">write</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;? extends <a href="SeriesSource.Row.html" title="interface in org.apache.juneau.console.data">SeriesSource.Row</a>&gt;&nbsp;rows)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/data/SeriesSource.html#line-160">write</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;? extends <a href="SeriesSource.Row.html" title="interface in org.apache.juneau.console.data">SeriesSource.Row</a>&gt;&nbsp;rows)</span></div>
 <div class="block">Writes the rows.  Reads at most one row past the cap.  The caller closes the stream.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

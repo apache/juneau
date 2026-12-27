@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>A11yControlRule xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../apidocs/org/apache/juneau/console/test/A11yControlRule.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.console.test;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.commons.utils.Shorts.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.console.test.A11yContext.*;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <em class="jxr_javadoccomment"> * CONTROL_NAME: every interactive control in every template (native controls, {@code summary}, {@code contenteditable}</em>
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment"> * regions and ARIA widget roles) has an accessible name, a focusable element ({@code tabindex &gt;= 0}) is a control or carries</em>
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment"> * a role, and the contract's logo, page title</em>
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment"> * and actions resolve to a non-empty label.</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  	<span class="jxr_string">"java:S3776"</span> <em class="jxr_comment">// Branching is inherent to the accessibility rule checks</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  })
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> A11yControlRule {
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Set&lt;String&gt; ROLES = Set.of(<span class="jxr_string">"button"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"checkbox"</span>, <span class="jxr_string">"radio"</span>, <span class="jxr_string">"switch"</span>, <span class="jxr_string">"tab"</span>, <span class="jxr_string">"menuitem"</span>, <span class="jxr_string">"combobox"</span>, <span class="jxr_string">"textbox"</span>, <span class="jxr_string">"slider"</span>, <span class="jxr_string">"spinbutton"</span>,
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  		<span class="jxr_string">"option"</span>, <span class="jxr_string">"menuitemcheckbox"</span>, <span class="jxr_string">"menuitemradio"</span>, <span class="jxr_string">"searchbox"</span>, <span class="jxr_string">"treeitem"</span>, <span class="jxr_string">"scrollbar"</span>);
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Set&lt;String&gt; NATIVE_FOCUS = Set.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"iframe"</span>, <span class="jxr_string">"object"</span>, <span class="jxr_string">"embed"</span>, <span class="jxr_string">"video"</span>, <span class="jxr_string">"audio"</span>, <span class="jxr_string">"details"</span>, <span class="jxr_string">"area"</span>);
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Set&lt;String&gt; NO_ROLE = Set.of(<span class="jxr_string">"presentation"</span>, <span class="jxr_string">"none"</span>, <span class="jxr_string">"generic"</span>);
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	<strong class="jxr_keyword">private</strong> A11yControlRule() {}
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> run(A11yContext c) {
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> id : c.templates.keySet()) {
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  			<strong class="jxr_keyword">var</strong> root = c.dom(id);
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> e : root.descendants()) {
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  				<strong class="jxr_keyword">if</strong> (e.hidden())
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  					<strong class="jxr_keyword">continue</strong>;
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  				<strong class="jxr_keyword">if</strong> (isControl(e)) {
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  					<strong class="jxr_keyword">var</strong> problem = A11yNames.problem(e, root, c);
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  					<strong class="jxr_keyword">if</strong> (problem != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  						c.report(A11yRule.CONTROL_NAME, c.target(id), <span class="jxr_string">"template:"</span> + e.snippet() + <span class="jxr_string">" "</span> + problem);
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  				} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (focusableWithoutRole(e)) {
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  					c.report(A11yRule.CONTROL_NAME, c.target(id), <span class="jxr_string">"template:"</span> + e.snippet() + <span class="jxr_string">" is focusable (tabindex) but has no widget role; use a button or link, add a role such as button, or remove tabindex"</span>);
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  				}
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  			}
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		}
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		logo(c);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">if</strong> (blank(str(c.contract.get(<span class="jxr_string">"title"</span>))))
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  			c.reportOnce(A11yRule.CONTROL_NAME, <span class="jxr_string">"path:title"</span>, A11yContext.PAGE_TITLE_DETAIL);
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		actions(c);
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	}
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> isControl(A11yDom.El e) {
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">var</strong> role = e.role();
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">if</strong> (role != <strong class="jxr_keyword">null</strong> &amp;&amp; ROLES.contains(role))
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">true</strong>;
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">if</strong> (editable(e))
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">true</strong>;
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">switch</strong> (e.tag) {
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  			<strong class="jxr_keyword">case</strong> <span class="jxr_string">"button"</span>, <span class="jxr_string">"select"</span>, <span class="jxr_string">"textarea"</span>, <span class="jxr_string">"summary"</span> -&gt; <strong class="jxr_keyword">true</strong>;
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  			<strong class="jxr_keyword">case</strong> <span class="jxr_string">"a"</span> -&gt; e.has(<span class="jxr_string">"href"</span>);
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  			<strong class="jxr_keyword">case</strong> <span class="jxr_string">"input"</span> -&gt; ! eqic(e.attr(<span class="jxr_string">"type"</span>), <span class="jxr_string">"hidden"</span>);
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  			<strong class="jxr_keyword">default</strong> -&gt; false;
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  		};
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	}
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  	<em class="jxr_comment">// contenteditable="" and "true" (and "plaintext-only") make a region editable; "false" does not.</em>
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> editable(A11yDom.El e) {
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">var</strong> v = e.attr(<span class="jxr_string">"contenteditable"</span>);
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">return</strong> v != <strong class="jxr_keyword">null</strong> &amp;&amp; ! eqic(v.trim(), <span class="jxr_string">"false"</span>);
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  	}
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  	<em class="jxr_comment">// tabindex &gt;= 0 on an element that is neither a native control nor carrying a role puts an unnamed, role-less stop in the tab order.</em>
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> focusableWithoutRole(A11yDom.El e) {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">var</strong> t = e.attr(<span class="jxr_string">"tabindex"</span>);
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		<strong class="jxr_keyword">if</strong> (t == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  			<strong class="jxr_keyword">return</strong> false;
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">int</strong> n;
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  			n = Integer.parseInt(t.trim());
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		} <strong class="jxr_keyword">catch</strong> (NumberFormatException x) {
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  			<strong class="jxr_keyword">return</strong> false;
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		}
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		<strong class="jxr_keyword">if</strong> (NATIVE_FOCUS.contains(e.tag))
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			<strong class="jxr_keyword">return</strong> false;
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		<strong class="jxr_keyword">var</strong> role = e.role();
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  		<strong class="jxr_keyword">return</strong> n &gt;= 0 &amp;&amp; (role == <strong class="jxr_keyword">null</strong> || NO_ROLE.contains(role));
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  	}
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> logo(A11yContext c) {
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		<strong class="jxr_keyword">var</strong> header = map(c.contract.get(<span class="jxr_string">"header"</span>));
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		<strong class="jxr_keyword">var</strong> logo = header.get(<span class="jxr_string">"logo"</span>);
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">if</strong> (logo == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 			<strong class="jxr_keyword">return</strong>;
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		<strong class="jxr_keyword">var</strong> alt = str(map(logo).get(<span class="jxr_string">"alt"</span>));
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 		<strong class="jxr_keyword">if</strong> (blank(alt) &amp;&amp; blank(str(header.get(<span class="jxr_string">"title"</span>))))
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 			c.report(A11yRule.CONTROL_NAME, <span class="jxr_string">"path:header.logo"</span>, <span class="jxr_string">"logo has no accessible name; set logo.alt or header.title"</span>);
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 	}
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> actions(A11yContext c) {
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> ref : c.cards()) {
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 			<strong class="jxr_keyword">var</strong> base = <span class="jxr_string">"path:/cards/"</span> + ref.id();
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 			<strong class="jxr_keyword">var</strong> card = ref.card();
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 			<strong class="jxr_keyword">var</strong> actions = list(card.get(<span class="jxr_string">"actions"</span>));
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; actions.size(); i++)
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 				action(c, actions.get(i), base + <span class="jxr_string">"/actions["</span> + i + <span class="jxr_string">"]"</span>);
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 			<strong class="jxr_keyword">var</strong> topic = list(card.get(<span class="jxr_string">"topicActions"</span>));
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; topic.size(); i++)
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 				action(c, map(topic.get(i)).get(<span class="jxr_string">"action"</span>), base + <span class="jxr_string">"/topicActions["</span> + i + <span class="jxr_string">"]/action"</span>);
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 			action(c, map(card.get(<span class="jxr_string">"onClick"</span>)).get(<span class="jxr_string">"action"</span>), base + <span class="jxr_string">"/onClick/action"</span>);
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 			<strong class="jxr_keyword">var</strong> rows = list(map(card.get(<span class="jxr_string">"table"</span>)).get(<span class="jxr_string">"rowActions"</span>));
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; rows.size(); i++)
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 				action(c, rows.get(i), base + <span class="jxr_string">"/table/rowActions["</span> + i + <span class="jxr_string">"]"</span>);
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		}
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 	}
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	<em class="jxr_comment">// An action is an object with label/id (client label is label || id) or, for onClick/topicActions, a bare id string.</em>
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> action(A11yContext c, Object a, String target) {
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 		<strong class="jxr_keyword">if</strong> (a == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 			<strong class="jxr_keyword">return</strong>;
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 		<strong class="jxr_keyword">var</strong> label = a instanceof Map&lt;?,?&gt; ? str(map(a).get(<span class="jxr_string">"label"</span>)) : <span class="jxr_string">""</span>;
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		<strong class="jxr_keyword">var</strong> id = str(a instanceof Map&lt;?,?&gt; ? map(a).get(<span class="jxr_string">"id"</span>) : a);
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		<strong class="jxr_keyword">if</strong> (blank(label) &amp;&amp; blank(id))
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			c.report(A11yRule.CONTROL_NAME, target, <span class="jxr_string">"action has neither label nor id, so its control has no accessible name; set label (or id)"</span>);
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 	}
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

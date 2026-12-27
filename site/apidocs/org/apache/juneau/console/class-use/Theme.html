@@ -62,6 +62,12 @@ loadScripts(document, 'script');</script>
  theme stylesheets, the bundled <code>chrome.css</code> asset, and
  <a href="../ConsoleChromeMixin.html" title="class in org.apache.juneau.console"><code>ConsoleChromeMixin</code></a>.</div>
 </div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.test">org.apache.juneau.console.test</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Test helpers for console pages: <a href="../test/PageContractAssert.html" title="class in org.apache.juneau.console.test"><code>PageContractAssert</code></a> asserts on the
+ <code>#juneau-page</code> contract of a rendered page instead of on rendered chrome HTML, and
+ <a href="../test/AssetResolutionAssert.html" title="class in org.apache.juneau.console.test"><code>AssetResolutionAssert</code></a> asserts that every asset a page links resolves.</div>
+</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
@@ -126,6 +132,33 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Renders a theme's override block: one <code>html:root&amp;#123;...&amp;#125;</code> carrying the theme's leaf tokens, then its
  alias tokens, each in declaration order.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.console.test">
+<h2>Uses of <a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a> in <a href="../test/package-summary.html">org.apache.juneau.console.test</a></h2>
+<div class="caption"><span>Methods in <a href="../test/package-summary.html">org.apache.juneau.console.test</a> with parameters of type <a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../test/PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageContractAssert.</span><code><a href="../test/PageContractAssert.html#hasThemeContrast(org.apache.juneau.console.Theme)" class="member-name-link">hasThemeContrast</a><wbr>(<a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a>&nbsp;theme)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Checks only the THEME_CONTRAST rule for an explicit (for example custom) theme.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ContrastMath.</span><code><a href="../test/ContrastMath.html#scheme(org.apache.juneau.console.Theme,boolean)" class="member-name-link">scheme</a><wbr>(<a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a>&nbsp;theme,
+ boolean&nbsp;dark)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Composes the token map a browser sees for a scheme.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../test/A11yOptions.html" title="class in org.apache.juneau.console.test">A11yOptions</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">A11yOptions.</span><code><a href="../test/A11yOptions.html#theme(org.apache.juneau.console.Theme)" class="member-name-link">theme</a><wbr>(<a href="../Theme.html" title="class in org.apache.juneau.console">Theme</a>&nbsp;theme)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Supplies the theme for THEME_CONTRAST instead of resolving the contract's stock theme name.</div>
 </div>
 </div>
 </section>

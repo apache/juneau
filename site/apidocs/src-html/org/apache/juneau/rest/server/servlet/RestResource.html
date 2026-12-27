@@ -222,64 +222,63 @@
 <span class="source-line-no">209</span><span id="line-209">    *</span>
 <span class="source-line-no">210</span><span id="line-210">    * @return The runtime-overridden mount paths in any accepted shape, or {@code null} to inherit the</span>
 <span class="source-line-no">211</span><span id="line-211">    *    annotation default.</span>
-<span class="source-line-no">212</span><span id="line-212">    * @since 10.0.0</span>
-<span class="source-line-no">213</span><span id="line-213">    */</span>
-<span class="source-line-no">214</span><span id="line-214">   public Object getPaths() { return null; }</span>
-<span class="source-line-no">215</span><span id="line-215"></span>
-<span class="source-line-no">216</span><span id="line-216">   /**</span>
-<span class="source-line-no">217</span><span id="line-217">    * Sets the context object for this servlet.</span>
-<span class="source-line-no">218</span><span id="line-218">    *</span>
-<span class="source-line-no">219</span><span id="line-219">    * @param context Sets the context object on this servlet.</span>
-<span class="source-line-no">220</span><span id="line-220">    * @throws ServletException If error occurred during post-initialiation.</span>
-<span class="source-line-no">221</span><span id="line-221">    */</span>
-<span class="source-line-no">222</span><span id="line-222">   protected void setContext(RestContext context) throws ServletException {</span>
-<span class="source-line-no">223</span><span id="line-223">      this.context.set(context);</span>
-<span class="source-line-no">224</span><span id="line-224">   }</span>
-<span class="source-line-no">225</span><span id="line-225"></span>
-<span class="source-line-no">226</span><span id="line-226">   /**</span>
-<span class="source-line-no">227</span><span id="line-227">    * Fluent builder for programmatically configuring a {@link RestResource} subclass.</span>
-<span class="source-line-no">228</span><span id="line-228">    *</span>
-<span class="source-line-no">229</span><span id="line-229">    * &lt;p&gt;</span>
-<span class="source-line-no">230</span><span id="line-230">    * Subclassable, self-typed (CRTP) flavor builder.  For the common (non-subclassed) case</span>
-<span class="source-line-no">231</span><span id="line-231">    * use {@link RestResource#builder(Class)} which returns the concrete {@link DefaultBuilder} leaf.</span>
-<span class="source-line-no">232</span><span id="line-232">    *</span>
-<span class="source-line-no">233</span><span id="line-233">    * @param &lt;R&gt; The resource type produced by {@link #build()}.</span>
-<span class="source-line-no">234</span><span id="line-234">    * @param &lt;SELF&gt; The concrete builder type (self type).</span>
-<span class="source-line-no">235</span><span id="line-235">    */</span>
-<span class="source-line-no">236</span><span id="line-236">   @SuppressWarnings({</span>
-<span class="source-line-no">237</span><span id="line-237">      "java:S119" // 'SELF' (CRTP self-type) is intentional and clearer than a single-letter name.</span>
-<span class="source-line-no">238</span><span id="line-238">   })</span>
-<span class="source-line-no">239</span><span id="line-239">   public static class Builder&lt;R extends RestResource,SELF extends Builder&lt;R,SELF&gt;&gt; extends AbstractRestBuilder&lt;R,SELF&gt; {</span>
-<span class="source-line-no">240</span><span id="line-240"></span>
-<span class="source-line-no">241</span><span id="line-241">      /**</span>
-<span class="source-line-no">242</span><span id="line-242">       * Constructor.</span>
-<span class="source-line-no">243</span><span id="line-243">       *</span>
-<span class="source-line-no">244</span><span id="line-244">       * @param type The resource type produced by {@link #build()}.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">245</span><span id="line-245">       */</span>
-<span class="source-line-no">246</span><span id="line-246">      protected Builder(Class&lt;R&gt; type) {</span>
-<span class="source-line-no">247</span><span id="line-247">         super(type);</span>
-<span class="source-line-no">248</span><span id="line-248">      }</span>
-<span class="source-line-no">249</span><span id="line-249"></span>
-<span class="source-line-no">250</span><span id="line-250">      @Override /* AbstractRestBuilder */</span>
-<span class="source-line-no">251</span><span id="line-251">      public R build() {</span>
-<span class="source-line-no">252</span><span id="line-252">         var r = createResource();</span>
-<span class="source-line-no">253</span><span id="line-253">         r.restBuilder = this;</span>
-<span class="source-line-no">254</span><span id="line-254">         return r;</span>
-<span class="source-line-no">255</span><span id="line-255">      }</span>
-<span class="source-line-no">256</span><span id="line-256">   }</span>
-<span class="source-line-no">257</span><span id="line-257"></span>
-<span class="source-line-no">258</span><span id="line-258">   /**</span>
-<span class="source-line-no">259</span><span id="line-259">    * Concrete default leaf builder returned by {@link RestResource#builder(Class)} for the common (non-subclassed)</span>
-<span class="source-line-no">260</span><span id="line-260">    * case.</span>
-<span class="source-line-no">261</span><span id="line-261">    *</span>
-<span class="source-line-no">262</span><span id="line-262">    * @param &lt;R&gt; The resource type produced by {@link #build()}.</span>
-<span class="source-line-no">263</span><span id="line-263">    */</span>
-<span class="source-line-no">264</span><span id="line-264">   public static final class DefaultBuilder&lt;R extends RestResource&gt; extends Builder&lt;R,DefaultBuilder&lt;R&gt;&gt; {</span>
-<span class="source-line-no">265</span><span id="line-265">      DefaultBuilder(Class&lt;R&gt; type) {</span>
-<span class="source-line-no">266</span><span id="line-266">         super(type);</span>
-<span class="source-line-no">267</span><span id="line-267">      }</span>
-<span class="source-line-no">268</span><span id="line-268">   }</span>
-<span class="source-line-no">269</span><span id="line-269">}</span>
+<span class="source-line-no">212</span><span id="line-212">    */</span>
+<span class="source-line-no">213</span><span id="line-213">   public Object getPaths() { return null; }</span>
+<span class="source-line-no">214</span><span id="line-214"></span>
+<span class="source-line-no">215</span><span id="line-215">   /**</span>
+<span class="source-line-no">216</span><span id="line-216">    * Sets the context object for this servlet.</span>
+<span class="source-line-no">217</span><span id="line-217">    *</span>
+<span class="source-line-no">218</span><span id="line-218">    * @param context Sets the context object on this servlet.</span>
+<span class="source-line-no">219</span><span id="line-219">    * @throws ServletException If error occurred during post-initialiation.</span>
+<span class="source-line-no">220</span><span id="line-220">    */</span>
+<span class="source-line-no">221</span><span id="line-221">   protected void setContext(RestContext context) throws ServletException {</span>
+<span class="source-line-no">222</span><span id="line-222">      this.context.set(context);</span>
+<span class="source-line-no">223</span><span id="line-223">   }</span>
+<span class="source-line-no">224</span><span id="line-224"></span>
+<span class="source-line-no">225</span><span id="line-225">   /**</span>
+<span class="source-line-no">226</span><span id="line-226">    * Fluent builder for programmatically configuring a {@link RestResource} subclass.</span>
+<span class="source-line-no">227</span><span id="line-227">    *</span>
+<span class="source-line-no">228</span><span id="line-228">    * &lt;p&gt;</span>
+<span class="source-line-no">229</span><span id="line-229">    * Subclassable, self-typed (CRTP) flavor builder.  For the common (non-subclassed) case</span>
+<span class="source-line-no">230</span><span id="line-230">    * use {@link RestResource#builder(Class)} which returns the concrete {@link DefaultBuilder} leaf.</span>
+<span class="source-line-no">231</span><span id="line-231">    *</span>
+<span class="source-line-no">232</span><span id="line-232">    * @param &lt;R&gt; The resource type produced by {@link #build()}.</span>
+<span class="source-line-no">233</span><span id="line-233">    * @param &lt;SELF&gt; The concrete builder type (self type).</span>
+<span class="source-line-no">234</span><span id="line-234">    */</span>
+<span class="source-line-no">235</span><span id="line-235">   @SuppressWarnings({</span>
+<span class="source-line-no">236</span><span id="line-236">      "java:S119" // 'SELF' (CRTP self-type) is intentional and clearer than a single-letter name.</span>
+<span class="source-line-no">237</span><span id="line-237">   })</span>
+<span class="source-line-no">238</span><span id="line-238">   public static class Builder&lt;R extends RestResource,SELF extends Builder&lt;R,SELF&gt;&gt; extends AbstractRestBuilder&lt;R,SELF&gt; {</span>
+<span class="source-line-no">239</span><span id="line-239"></span>
+<span class="source-line-no">240</span><span id="line-240">      /**</span>
+<span class="source-line-no">241</span><span id="line-241">       * Constructor.</span>
+<span class="source-line-no">242</span><span id="line-242">       *</span>
+<span class="source-line-no">243</span><span id="line-243">       * @param type The resource type produced by {@link #build()}.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">244</span><span id="line-244">       */</span>
+<span class="source-line-no">245</span><span id="line-245">      protected Builder(Class&lt;R&gt; type) {</span>
+<span class="source-line-no">246</span><span id="line-246">         super(type);</span>
+<span class="source-line-no">247</span><span id="line-247">      }</span>
+<span class="source-line-no">248</span><span id="line-248"></span>
+<span class="source-line-no">249</span><span id="line-249">      @Override /* AbstractRestBuilder */</span>
+<span class="source-line-no">250</span><span id="line-250">      public R build() {</span>
+<span class="source-line-no">251</span><span id="line-251">         var r = createResource();</span>
+<span class="source-line-no">252</span><span id="line-252">         r.restBuilder = this;</span>
+<span class="source-line-no">253</span><span id="line-253">         return r;</span>
+<span class="source-line-no">254</span><span id="line-254">      }</span>
+<span class="source-line-no">255</span><span id="line-255">   }</span>
+<span class="source-line-no">256</span><span id="line-256"></span>
+<span class="source-line-no">257</span><span id="line-257">   /**</span>
+<span class="source-line-no">258</span><span id="line-258">    * Concrete default leaf builder returned by {@link RestResource#builder(Class)} for the common (non-subclassed)</span>
+<span class="source-line-no">259</span><span id="line-259">    * case.</span>
+<span class="source-line-no">260</span><span id="line-260">    *</span>
+<span class="source-line-no">261</span><span id="line-261">    * @param &lt;R&gt; The resource type produced by {@link #build()}.</span>
+<span class="source-line-no">262</span><span id="line-262">    */</span>
+<span class="source-line-no">263</span><span id="line-263">   public static final class DefaultBuilder&lt;R extends RestResource&gt; extends Builder&lt;R,DefaultBuilder&lt;R&gt;&gt; {</span>
+<span class="source-line-no">264</span><span id="line-264">      DefaultBuilder(Class&lt;R&gt; type) {</span>
+<span class="source-line-no">265</span><span id="line-265">         super(type);</span>
+<span class="source-line-no">266</span><span id="line-266">      }</span>
+<span class="source-line-no">267</span><span id="line-267">   }</span>
+<span class="source-line-no">268</span><span id="line-268">}</span>
 
 
 

@@ -31,17 +31,15 @@
 <a class="jxr_linenumber" name="L23" href="#L23">23</a>  
 <a class="jxr_linenumber" name="L24" href="#L24">24</a>  <em class="jxr_javadoccomment">/**</em>
 <a class="jxr_linenumber" name="L25" href="#L25">25</a>  <em class="jxr_javadoccomment"> * Trivial test that {@link SamlBinding} enumerates the two HTTP bindings v1 ships.</em>
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">class</strong> <a name="SamlBinding_Test" href="../../../../../../../org/apache/juneau/rest/server/auth/saml/SamlBinding_Test.html#SamlBinding_Test">SamlBinding_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  	@Test <strong class="jxr_keyword">void</strong> a01_values_present() {
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  		assertEquals(2, SamlBinding.values().length);
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  		assertNotNull(SamlBinding.valueOf(<span class="jxr_string">"POST"</span>));
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  		assertNotNull(SamlBinding.valueOf(<span class="jxr_string">"REDIRECT"</span>));
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	}
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  }
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">class</strong> <a name="SamlBinding_Test" href="../../../../../../../org/apache/juneau/rest/server/auth/saml/SamlBinding_Test.html#SamlBinding_Test">SamlBinding_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  	@Test <strong class="jxr_keyword">void</strong> a01_values_present() {
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  		assertEquals(2, SamlBinding.values().length);
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  		assertNotNull(SamlBinding.valueOf(<span class="jxr_string">"POST"</span>));
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  		assertNotNull(SamlBinding.valueOf(<span class="jxr_string">"REDIRECT"</span>));
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  	}
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

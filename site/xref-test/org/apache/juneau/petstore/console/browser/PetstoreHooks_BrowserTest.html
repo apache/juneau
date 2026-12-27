@@ -113,7 +113,7 @@
 <a class="jxr_linenumber" name="L105" href="#L105">105</a> 		ids.sort(<strong class="jxr_keyword">null</strong>);
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 		cancelled = ids.get(0);
 <a class="jxr_linenumber" name="L107" href="#L107">107</a> 		deleted = ids.get(1);
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		report = run(<span class="jxr_string">"hooks"</span>, base, List.of(
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		report = runOnDefaultFilter(<span class="jxr_string">"hooks"</span>, base, List.of(
 <a class="jxr_linenumber" name="L109" href="#L109">109</a> 			Map.of(<span class="jxr_string">"name"</span>, <span class="jxr_string">"approve"</span>, <span class="jxr_string">"path"</span>, <span class="jxr_string">"/console/orders"</span>,
 <a class="jxr_linenumber" name="L110" href="#L110">110</a> 				<span class="jxr_string">"actions"</span>, concat(openMenu(approved),
 <a class="jxr_linenumber" name="L111" href="#L111">111</a> 					Map.of(<span class="jxr_string">"click"</span>, <span class="jxr_string">".juneau-view-action-item[data-action-id=approve]"</span>),
@@ -190,7 +190,7 @@
 <a class="jxr_linenumber" name="L182" href="#L182">182</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
 <a class="jxr_linenumber" name="L183" href="#L183">183</a> 
 <a class="jxr_linenumber" name="L184" href="#L184">184</a> 	@Test <strong class="jxr_keyword">void</strong> b01_cancelOpensTheServerForm() {
-<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		assertBean(query(assertClean(report, <span class="jxr_string">"cancel"</span>), <span class="jxr_string">"dialog"</span>), <span class="jxr_string">"title,fields"</span>, <span class="jxr_string">"Cancel order '"</span> + cancelled + <span class="jxr_string">"',[reason,notify]"</span>);
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		assertBean(query(assertClean(report, <span class="jxr_string">"cancel"</span>), <span class="jxr_string">"dialog"</span>), <span class="jxr_string">"title,fields"</span>, <span class="jxr_string">"Cancel order '"</span> + cancelled + <span class="jxr_string">"',[reason]"</span>);
 <a class="jxr_linenumber" name="L186" href="#L186">186</a> 	}
 <a class="jxr_linenumber" name="L187" href="#L187">187</a> 
 <a class="jxr_linenumber" name="L188" href="#L188">188</a> 	@Test <strong class="jxr_keyword">void</strong> b02_cancelSendsTheReason() <strong class="jxr_keyword">throws</strong> Exception {

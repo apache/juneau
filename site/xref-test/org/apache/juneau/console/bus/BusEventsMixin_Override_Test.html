@@ -131,7 +131,7 @@
 <a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertEquals(1, CALLS.get());
 <a class="jxr_linenumber" name="L124" href="#L124">124</a> 
 <a class="jxr_linenumber" name="L125" href="#L125">125</a> 		<strong class="jxr_keyword">var</strong> text = GUARDED.post(BusEventsMixin.SESSION_PATH).contentString(BODY).contentType(<span class="jxr_string">"application/json"</span>)
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 			.header(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>).header(<span class="jxr_string">"X-App-Guard"</span>, <span class="jxr_string">"yes"</span>).run().assertStatus(200).getContent().asString();
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 			.header(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>).header(<span class="jxr_string">"Host"</span>, <span class="jxr_string">"app.example"</span>).header(<span class="jxr_string">"Origin"</span>, <span class="jxr_string">"http://app.example"</span>).header(<span class="jxr_string">"X-App-Guard"</span>, <span class="jxr_string">"yes"</span>).run().assertStatus(200).getContent().asString();
 <a class="jxr_linenumber" name="L127" href="#L127">127</a> 		assertEquals(2, CALLS.get());
 <a class="jxr_linenumber" name="L128" href="#L128">128</a> 		assertTrue(text.contains(<span class="jxr_string">"sessionId"</span>), text);
 <a class="jxr_linenumber" name="L129" href="#L129">129</a> 	}
@@ -139,7 +139,7 @@
 <a class="jxr_linenumber" name="L131" href="#L131">131</a> 	@Test <strong class="jxr_keyword">void</strong> b01_anUnannotatedOverrideInheritsTheRoute() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L132" href="#L132">132</a> 		assertEquals(List.of(<span class="jxr_string">"Plain.openBusSession"</span>), sessionOps(PLAIN));
 <a class="jxr_linenumber" name="L133" href="#L133">133</a> 		PLAIN.post(BusEventsMixin.SESSION_PATH).contentString(BODY).contentType(<span class="jxr_string">"application/json"</span>)
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			.header(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			.header(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>).header(<span class="jxr_string">"Host"</span>, <span class="jxr_string">"app.example"</span>).header(<span class="jxr_string">"Origin"</span>, <span class="jxr_string">"http://app.example"</span>).run().assertStatus(200);
 <a class="jxr_linenumber" name="L135" href="#L135">135</a> 		assertEquals(1, CALLS.get());
 <a class="jxr_linenumber" name="L136" href="#L136">136</a> 	}
 <a class="jxr_linenumber" name="L137" href="#L137">137</a> }

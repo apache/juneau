@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="contractVersion,outcome,replay,refusalCode,message,row,resultForm")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-88">ActionResult</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-86">ActionResult</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.
 
@@ -142,10 +142,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../widgets/ModalDef.html" title="class in org.apache.juneau.console.widgets"><code>ModalDef</code></a>
    <li class='jc'><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views"><code>IdempotencyKey</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -322,7 +318,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-98">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-96">CONTRACT_VERSION</a></span></div>
 <div class="block">The frozen action-result contract version &mdash; its <b>own</b> discriminator, deliberately NOT aliased to
  <code>VIEW_META</code>.  Bumped only on a breaking wire change to this contract.</div>
 <dl class="notes">
@@ -338,21 +334,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contractVersion">
 <h3>contractVersion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-146">contractVersion</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-144">contractVersion</a></span></div>
 <div class="block">The frozen contract-version discriminator (always <a href="#CONTRACT_VERSION">"1"</a> for this contract).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="outcome">
 <h3>outcome</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-149">outcome</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-147">outcome</a></span></div>
 <div class="block">The outcome discriminator wire token (see <a href="ActionResult.Outcome.html#wire()"><code>ActionResult.Outcome.wire()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="replay">
 <h3>replay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-155">replay</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-153">replay</a></span></div>
 <div class="block">Whether this result is a recorded prior outcome replayed rather than re-executed; omitted from the wire when
  unset (the common, non-replay case).</div>
 </section>
@@ -360,7 +356,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="refusalCode">
 <h3>refusalCode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-163">refusalCode</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-161">refusalCode</a></span></div>
 <div class="block">The opaque, namespaced refusal code for a <a href="ActionResult.Outcome.html#REFUSAL"><code>refusal</code></a>; omitted from the wire for any other
  outcome.  Framework codes come from
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html#name()" title="class or interface in java.lang" class="external-link"><code>Enum.name()</code></a>; consumer codes are namespaced
@@ -370,14 +366,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="message">
 <h3>message</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-166">message</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-164">message</a></span></div>
 <div class="block">Optional human-readable supplementary message for any outcome; omitted from the wire when unset.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="row">
 <h3>row</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-172">row</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-170">row</a></span></div>
 <div class="block">The authoritative row payload the runtime re-renders the row from (the <code>MERGE_ROW</code> case); omitted from
  the wire when unset.  This is the row as the remote system actually reports it, not what the request asked for.</div>
 </section>
@@ -385,7 +381,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resultForm">
 <h3>resultForm</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-197">resultForm</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-195">resultForm</a></span></div>
 <div class="block">The follow-up <b>read-only</b> form-source URL a receipt is painted from; omitted from the wire when unset.
 
  <h4 class='section'>Honored on <a href="ActionResult.Outcome.html#SUCCESS"><code>success</code></a> only</h4>
@@ -420,7 +416,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ActionResult</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-92">ActionResult</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-90">ActionResult</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -434,7 +430,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="success(java.lang.Object)">
 <h3>success</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-206">success</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-204">success</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</span></div>
 <div class="block">Starts a <a href="ActionResult.Outcome.html#SUCCESS"><code>success</code></a> result carrying the authoritative row read back from the remote system.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -448,7 +444,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ok()">
 <h3>ok</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-225">ok</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-223">ok</a></span>()</div>
 <div class="block">Readability alias for <a href="#success(java.lang.Object)"><code>success(null)</code></a> &mdash; a <a href="ActionResult.Outcome.html#SUCCESS"><code>success</code></a> result
  that carries no row (e.g. a delete, or a navigate/redraw action).
 
@@ -466,7 +462,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ok(java.lang.Object)">
 <h3>ok</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-240">ok</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-238">ok</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</span></div>
 <div class="block">Readability alias for <a href="#success(java.lang.Object)"><code>success(Object)</code></a>.
 
  <h4 class='section'>Example:</h4>
@@ -484,7 +480,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="failure()">
 <h3>failure</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-249">failure</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-247">failure</a></span>()</div>
 <div class="block">Starts a <a href="ActionResult.Outcome.html#FAILURE"><code>failure</code></a> result.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -495,7 +491,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="refusal(java.lang.String)">
 <h3>refusal</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-263">refusal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;refusalCode)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-261">refusal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;refusalCode)</span></div>
 <div class="block">Starts a <a href="ActionResult.Outcome.html#REFUSAL"><code>refusal</code></a> result carrying the named, opaque refusal code.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -511,7 +507,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="unknown()">
 <h3>unknown</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-277">unknown</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-275">unknown</a></span>()</div>
 <div class="block">Starts an <a href="ActionResult.Outcome.html#UNKNOWN"><code>unknown</code></a> result &mdash; an honest, non-optimistic terminal state.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -522,7 +518,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="row(java.lang.Object)">
 <h3>row</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-289">row</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-287">row</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Sets the authoritative row payload to re-render from.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -535,7 +531,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="replay(java.lang.Boolean)">
 <h3>replay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-300">replay</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-298">replay</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;value)</span></div>
 <div class="block">Marks this result as a recorded prior outcome replayed rather than re-executed.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -548,7 +544,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="message(java.lang.String)">
 <h3>message</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-311">message</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-309">message</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the optional human-readable supplementary message.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -561,7 +557,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="refusalCode(java.lang.String)">
 <h3>refusalCode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-322">refusalCode</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-320">refusalCode</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the opaque, namespaced refusal code (see <a href="#refusalCode"><code>refusalCode</code></a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -574,7 +570,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resultForm(java.lang.String)">
 <h3>resultForm</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-333">resultForm</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/ActionResult.html#line-331">resultForm</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the follow-up read-only form-source URL a receipt is painted from (see <a href="#resultForm"><code>resultForm</code></a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>

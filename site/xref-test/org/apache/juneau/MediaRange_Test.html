@@ -124,7 +124,14 @@
 <a class="jxr_linenumber" name="L116" href="#L116">116</a> 		assertSame(x, result);
 <a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertInstanceOf(MediaRange.<strong class="jxr_keyword">class</strong>, result);
 <a class="jxr_linenumber" name="L118" href="#L118">118</a> 	}
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> }
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 	@Test <strong class="jxr_keyword">void</strong> a99_malformedQValue() {
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> q : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"abc"</span>, <span class="jxr_string">""</span>, <span class="jxr_string">"NaN"</span>, <span class="jxr_string">"Infinity"</span>, <span class="jxr_string">"1e999x"</span>}) {
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 			<strong class="jxr_keyword">var</strong> x = <strong class="jxr_keyword">new</strong> MediaRange(HeaderValueParser.readElements(<span class="jxr_string">"text/html;q="</span> + q)[0]);
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 			assertEquals(1f, x.getQValue(), 0.0001f, q);
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		}
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 	}
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

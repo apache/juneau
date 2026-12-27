@@ -77,9 +77,13 @@ loadScripts(document, 'script');</script>
 <div class="inheritance">org.apache.juneau.console.views.AsyncJobRef</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Direct Known Subclasses:</dt>
+<dd><code><a href="ExportJobRef.html" title="class in org.apache.juneau.console.views">ExportJobRef</a></code></dd>
+</dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="jobId,streamUrl,cancelUrl")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-52">AsyncJobRef</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-50">AsyncJobRef</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The "job accepted" envelope a row action's submit returns <b>instead of</b> a terminal <a href="ActionResult.html" title="class in org.apache.juneau.console.views"><code>ActionResult</code></a> when
  the write is asynchronous.
@@ -105,10 +109,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="AsyncJob.html" title="class in org.apache.juneau.console.views"><code>AsyncJob</code></a>
    <li class='jc'><a href="ActionResult.html" title="class in org.apache.juneau.console.views"><code>ActionResult</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -197,7 +197,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="jobId">
 <h3>jobId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-59">jobId</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-57">jobId</a></span></div>
 <div class="block">The job's unguessable capability id.</div>
 </section>
 </li>
@@ -205,7 +205,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="streamUrl">
 <h3>streamUrl</h3>
 <div class="member-signature"><span class="annotations"><a href="../../marshall/Uri.html" title="annotation interface in org.apache.juneau.marshall">@Uri</a>
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-62">streamUrl</a></span></div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-60">streamUrl</a></span></div>
 <div class="block">The URL of the SSE progress stream (a browser <code>EventSource</code> target); embeds <a href="#jobId"><code>jobId</code></a>.</div>
 </section>
 </li>
@@ -213,7 +213,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="cancelUrl">
 <h3>cancelUrl</h3>
 <div class="member-signature"><span class="annotations"><a href="../../marshall/Uri.html" title="annotation interface in org.apache.juneau.marshall">@Uri</a>
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-66">cancelUrl</a></span></div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-64">cancelUrl</a></span></div>
 <div class="block">The URL of the cancel endpoint (a non-safe POST); embeds <a href="#jobId"><code>jobId</code></a>.</div>
 </section>
 </li>
@@ -228,7 +228,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>AsyncJobRef</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-56">AsyncJobRef</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-54">AsyncJobRef</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -242,7 +242,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.console.views.AsyncJob)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="AsyncJobRef.html" title="class in org.apache.juneau.console.views">AsyncJobRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-82">of</a></span><wbr><span class="parameters">(<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&nbsp;job)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="AsyncJobRef.html" title="class in org.apache.juneau.console.views">AsyncJobRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-80">of</a></span><wbr><span class="parameters">(<a href="AsyncJob.html" title="class in org.apache.juneau.console.views">AsyncJob</a>&nbsp;job)</span></div>
 <div class="block">Builds a reference to the given job using <code>servlet:</code>-relative URLs against the <a href="AsyncJobsMixin.html" title="interface in org.apache.juneau.console.views"><code>AsyncJobsMixin</code></a>
  mount &mdash; the same <code>servlet:</code> convention <code>ViewsMixin</code> uses for its asset URLs. <a href="#streamUrl"><code>streamUrl</code></a>
  and <a href="#cancelUrl"><code>cancelUrl</code></a> are <a href="../../marshall/Uri.html" title="annotation interface in org.apache.juneau.marshall"><code>&#64;Uri</code></a>-annotated, which is what opts them into resolution: Juneau's
@@ -262,7 +262,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.lang.String,java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="AsyncJobRef.html" title="class in org.apache.juneau.console.views">AsyncJobRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-100">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jobId,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="AsyncJobRef.html" title="class in org.apache.juneau.console.views">AsyncJobRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/AsyncJobRef.html#line-98">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jobId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;streamUrl,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cancelUrl)</span></div>
 <div class="block">Builds a reference carrying explicit stream/cancel URLs (for a consumer that resolves URLs itself, e.g. a

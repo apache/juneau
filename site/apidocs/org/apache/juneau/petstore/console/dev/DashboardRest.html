@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code>jakarta.servlet.Servlet</code>, <code>jakarta.servlet.ServletConfig</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="../../../rest/server/config/BasicUniversalConfig.html" title="interface in org.apache.juneau.rest.server.config">BasicUniversalConfig</a></code>, <code><a href="../../../rest/server/config/DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></code>, <code><a href="../../../rest/server/config/DefaultHtmlConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultHtmlConfig</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-52">DashboardRest</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-54">DashboardRest</a></span>
 <span class="extends-implements">extends <a href="../PetstoreConsolePage.html" title="class in org.apache.juneau.petstore.console">PetstoreConsolePage</a></span></div>
 <div class="block">Dashboard: the dashboard-chrome demo page, built with <a href="../pages/DevPageBuilders.html#dashboard(java.lang.String,int)"><code>DevPageBuilders.dashboard(String, int)</code></a> only.
 
@@ -100,7 +100,8 @@ loadScripts(document, 'script');</script>
  <code>?variant=</code> picks how the <code>orders</code> source behaves (<code>ok</code>, <code>slow</code>, <code>truncated</code> or
  <code>error</code>; <code>right</code> behaves as <code>ok</code> and puts the rail on the right) and <code>?v=</code> sets the persist version.  <code>/series/&lt;variant&gt;</code> serves one CSV row per UTC day in
  <code>[start, end)</code>, filtered by <code>reasons</code>, <code>q</code> and <code>lateOnly</code>; <code>/requests</code> counts the series
- requests, so a test can see Refresh and Clear cache reach the server.
+ requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Orders per day chart
+ is required, so it cannot be hidden).
 
  <h2 class='section'>Example:</h2>
  <p class='bcode'>
@@ -206,7 +207,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.petstore.console.PetstoreConsolePage">Methods inherited from class&nbsp;org.apache.juneau.petstore.console.<a href="../PetstoreConsolePage.html" title="class in org.apache.juneau.petstore.console">PetstoreConsolePage</a></h3>
-<code><a href="../PetstoreConsolePage.html#builder(org.apache.juneau.rest.server.RestRequest)">builder</a>, <a href="../PetstoreConsolePage.html#freemarker()">freemarker</a>, <a href="../PetstoreConsolePage.html#store()">store</a>, <a href="../PetstoreConsolePage.html#twin(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.freemarker.PageSpec)">twin</a></code></div>
+<code><a href="../PetstoreConsolePage.html#builder(org.apache.juneau.rest.server.RestRequest)">builder</a>, <a href="../PetstoreConsolePage.html#freemarker()">freemarker</a>, <a href="../PetstoreConsolePage.html#messages()">messages</a>, <a href="../PetstoreConsolePage.html#store()">store</a>, <a href="../PetstoreConsolePage.html#twin(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.freemarker.PageSpec)">twin</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.rest.server.servlet.RestServlet">Methods inherited from class&nbsp;org.apache.juneau.rest.server.servlet.<a href="../../../rest/server/servlet/RestServlet.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet</a></h3>
 <code><a href="../../../rest/server/servlet/RestServlet.html#builder(java.lang.Class)">builder</a>, <a href="../../../rest/server/servlet/RestServlet.html#createAuthenticator(org.apache.juneau.commons.inject.BeanStore)">createAuthenticator</a>, <a href="../../../rest/server/servlet/RestServlet.html#destroy()">destroy</a>, <a href="../../../rest/server/servlet/RestServlet.html#doLog(java.util.logging.Level,java.lang.Throwable,java.util.function.Supplier)">doLog</a>, <a href="../../../rest/server/servlet/RestServlet.html#getContext()">getContext</a>, <a href="../../../rest/server/servlet/RestServlet.html#getPath()">getPath</a>, <a href="../../../rest/server/servlet/RestServlet.html#getPaths()">getPaths</a>, <a href="../../../rest/server/servlet/RestServlet.html#getRequest()">getRequest</a>, <a href="../../../rest/server/servlet/RestServlet.html#getResponse()">getResponse</a>, <a href="../../../rest/server/servlet/RestServlet.html#getRestBuilder()">getRestBuilder</a>, <a href="../../../rest/server/servlet/RestServlet.html#init(jakarta.servlet.ServletConfig)">init</a>, <a href="../../../rest/server/servlet/RestServlet.html#log(java.util.logging.Level,java.lang.String,java.lang.Object...)">log</a>, <a href="../../../rest/server/servlet/RestServlet.html#log(java.util.logging.Level,java.lang.Throwable,java.lang.String,java.lang.Object...)">log</a>, <a href="../../../rest/server/servlet/RestServlet.html#service(jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse)">service</a>, <a href="../../../rest/server/servlet/RestServlet.html#setContext(org.apache.juneau.rest.server.RestContext)">setContext</a></code></div>
@@ -233,7 +234,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>DashboardRest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-57">DashboardRest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-59">DashboardRest</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -247,7 +248,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="page(org.apache.juneau.rest.server.RestRequest,java.lang.String,java.lang.Integer)">
 <h3>page</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../rest/server/view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-81">page</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../rest/server/view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-83">page</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("variant")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;variant,
  <a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("v")
@@ -266,7 +267,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="series(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
 <h3>series</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-99">series</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-101">series</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res,
  <a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("variant")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;variant,
@@ -298,7 +299,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="reasons()">
 <h3>reasons</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-145">reasons</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-147">reasons</a></span>()</div>
 <div class="block">Orders by reason over a fixed 28 days, for the <code>by-reason</code> bar and the <code>share</code> donut.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -309,7 +310,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="weekdays()">
 <h3>weekdays</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-163">weekdays</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-165">weekdays</a></span>()</div>
 <div class="block">Orders by weekday over the same fixed 28 days, for the <code>by-weekday</code> bar.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -320,7 +321,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="requests()">
 <h3>requests</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-181">requests</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-183">requests</a></span>()</div>
 <div class="block">The series request counter.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -331,7 +332,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="script(org.apache.juneau.rest.server.RestResponse)">
 <h3>script</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-192">script</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/DashboardRest.html#line-194">script</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Serves the page-local script (the <code>petstore.late</code> rail section).</div>
 <dl class="notes">

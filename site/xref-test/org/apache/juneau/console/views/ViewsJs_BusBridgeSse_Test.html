@@ -73,7 +73,7 @@
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  		}
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  	}
 <a class="jxr_linenumber" name="L67" href="#L67">67</a>  
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	@Test <strong class="jxr_keyword">void</strong> a01_sessionPostCarriesCsrfAndTheRequestedGrant() {
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	@Test <strong class="jxr_keyword">void</strong> a01_sessionPostCarriesRequestTokenAndTheRequestedGrant() {
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  		assertJson(<span class="jxr_string">""</span><span class="jxr_string">"
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  			{
 <a class="jxr_linenumber" name="L71" href="#L71">71</a>  				<span class="jxr_string">"method"</span>:<span class="jxr_string">"POST"</span>,<span class="jxr_string">"url"</span>:<span class="jxr_string">"/rest/ops/juneau-bus/session"</span>,
@@ -160,8 +160,8 @@
 <a class="jxr_linenumber" name="L152" href="#L152">152</a> 			 <span class="jxr_string">"message"</span>:<span class="jxr_string">"bridge 's': transport 'sse' unavailable: server sent no same-origin sse path"</span>}<span class="jxr_string">""</span><span class="jxr_string">", r.get("</span>crossOriginStream<span class="jxr_string">"));
 <a class="jxr_linenumber" name="L153" href="#L153">153</a> 	}
 <a class="jxr_linenumber" name="L154" href="#L154">154</a> 
-<a class="jxr_linenumber" name="L155" href="#L155">155</a> 	@Test <strong class="jxr_keyword">void</strong> a08_csrfHeaderNameBlankTokenAndNoAttribute() {
-<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		<strong class="jxr_keyword">var</strong> r = section(<span class="jxr_string">"csrf"</span>);
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 	@Test <strong class="jxr_keyword">void</strong> a08_requestTokenHeaderNameBlankTokenAndNoAttribute() {
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		<strong class="jxr_keyword">var</strong> r = section(<span class="jxr_string">"requestToken"</span>);
 <a class="jxr_linenumber" name="L157" href="#L157">157</a> 		assertEquals(<span class="jxr_string">"tok-9"</span>, r.get(<span class="jxr_string">"customHeader"</span>));
 <a class="jxr_linenumber" name="L158" href="#L158">158</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"defaultAbsent"</span>));
 <a class="jxr_linenumber" name="L159" href="#L159">159</a> 		<em class="jxr_comment">// A stamped-but-blank token fails closed before any request.</em>
@@ -214,8 +214,8 @@
 <a class="jxr_linenumber" name="L206" href="#L206">206</a> 		assertJson(<span class="jxr_string">"{\&quot;cancelled\&quot;:true,\&quot;a\&quot;:null,\&quot;bridge\&quot;:null}"</span>, section(<span class="jxr_string">"detach"</span>));
 <a class="jxr_linenumber" name="L207" href="#L207">207</a> 	}
 <a class="jxr_linenumber" name="L208" href="#L208">208</a> 
-<a class="jxr_linenumber" name="L209" href="#L209">209</a> 	@Test <strong class="jxr_keyword">void</strong> a13_csrfFromOptionsAndBlankOptionToken() {
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 		<strong class="jxr_keyword">var</strong> r = section(<span class="jxr_string">"csrfOpts"</span>);
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 	@Test <strong class="jxr_keyword">void</strong> a13_requestTokenFromOptionsAndBlankOptionToken() {
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 		<strong class="jxr_keyword">var</strong> r = section(<span class="jxr_string">"requestTokenOpts"</span>);
 <a class="jxr_linenumber" name="L211" href="#L211">211</a> 		assertJson(<span class="jxr_string">"{\&quot;Accept\&quot;:\&quot;application/json\&quot;,\&quot;Content-Type\&quot;:\&quot;application/json\&quot;,\&quot;X-Own\&quot;:\&quot;tok-own\&quot;}"</span>, r.get(<span class="jxr_string">"headers"</span>));
 <a class="jxr_linenumber" name="L212" href="#L212">212</a> 		assertJson(<span class="jxr_string">"{\&quot;fetches\&quot;:0,\&quot;state\&quot;:\&quot;failed\&quot;,\&quot;codes\&quot;:[\&quot;E-JS-53\&quot;]}"</span>, r.get(<span class="jxr_string">"blank"</span>));
 <a class="jxr_linenumber" name="L213" href="#L213">213</a> 	}

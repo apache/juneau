@@ -66,42 +66,40 @@
 <span class="source-line-no">053</span><span id="line-53"> * &lt;ul&gt;</span>
 <span class="source-line-no">054</span><span id="line-54"> *    &lt;li class='jc'&gt;{@link CommonmarkMarkdownRenderer}</span>
 <span class="source-line-no">055</span><span id="line-55"> * &lt;/ul&gt;</span>
-<span class="source-line-no">056</span><span id="line-56"> *</span>
-<span class="source-line-no">057</span><span id="line-57"> * @since 10.0.0</span>
-<span class="source-line-no">058</span><span id="line-58"> */</span>
-<span class="source-line-no">059</span><span id="line-59">public interface MarkdownRenderer {</span>
-<span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">   /**</span>
-<span class="source-line-no">062</span><span id="line-62">    * Renders the specified markdown source to an HTML fragment.</span>
-<span class="source-line-no">063</span><span id="line-63">    *</span>
-<span class="source-line-no">064</span><span id="line-64">    * @param markdown The markdown source. Must not be &lt;jk&gt;null&lt;/jk&gt; (an empty string renders to an empty fragment).</span>
-<span class="source-line-no">065</span><span id="line-65">    * @return The rendered HTML fragment.</span>
-<span class="source-line-no">066</span><span id="line-66">    * @throws IllegalArgumentException If &lt;jv&gt;markdown&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">067</span><span id="line-67">    */</span>
-<span class="source-line-no">068</span><span id="line-68">   String toHtml(String markdown);</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   /**</span>
-<span class="source-line-no">071</span><span id="line-71">    * Resolves the active renderer: the first {@link ServiceLoader}-registered provider if one exists, otherwise the</span>
-<span class="source-line-no">072</span><span id="line-72">    * built-in commonmark-java default.</span>
-<span class="source-line-no">073</span><span id="line-73">    *</span>
-<span class="source-line-no">074</span><span id="line-74">    * @return The active renderer. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">075</span><span id="line-75">    */</span>
-<span class="source-line-no">076</span><span id="line-76">   static MarkdownRenderer resolve() {</span>
-<span class="source-line-no">077</span><span id="line-77">      return resolve(ServiceLoader.load(MarkdownRenderer.class));</span>
-<span class="source-line-no">078</span><span id="line-78">   }</span>
-<span class="source-line-no">079</span><span id="line-79"></span>
-<span class="source-line-no">080</span><span id="line-80">   /**</span>
-<span class="source-line-no">081</span><span id="line-81">    * Resolution seam used by {@link #resolve()}, exposed package-private so both the provider-found and</span>
-<span class="source-line-no">082</span><span id="line-82">    * default-fallback branches can be exercised without touching the JVM-wide {@link ServiceLoader} registry.</span>
-<span class="source-line-no">083</span><span id="line-83">    *</span>
-<span class="source-line-no">084</span><span id="line-84">    * @param providers The candidate providers (a live {@link ServiceLoader} in production).</span>
-<span class="source-line-no">085</span><span id="line-85">    * @return The first provider if any, otherwise a new {@link CommonmarkMarkdownRenderer}.</span>
-<span class="source-line-no">086</span><span id="line-86">    */</span>
-<span class="source-line-no">087</span><span id="line-87">   static MarkdownRenderer resolve(Iterable&lt;MarkdownRenderer&gt; providers) {</span>
-<span class="source-line-no">088</span><span id="line-88">      var i = providers.iterator();</span>
-<span class="source-line-no">089</span><span id="line-89">      return i.hasNext() ? i.next() : new CommonmarkMarkdownRenderer();</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91">}</span>
+<span class="source-line-no">056</span><span id="line-56"> */</span>
+<span class="source-line-no">057</span><span id="line-57">public interface MarkdownRenderer {</span>
+<span class="source-line-no">058</span><span id="line-58"></span>
+<span class="source-line-no">059</span><span id="line-59">   /**</span>
+<span class="source-line-no">060</span><span id="line-60">    * Renders the specified markdown source to an HTML fragment.</span>
+<span class="source-line-no">061</span><span id="line-61">    *</span>
+<span class="source-line-no">062</span><span id="line-62">    * @param markdown The markdown source. Must not be &lt;jk&gt;null&lt;/jk&gt; (an empty string renders to an empty fragment).</span>
+<span class="source-line-no">063</span><span id="line-63">    * @return The rendered HTML fragment.</span>
+<span class="source-line-no">064</span><span id="line-64">    * @throws IllegalArgumentException If &lt;jv&gt;markdown&lt;/jv&gt; is &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">065</span><span id="line-65">    */</span>
+<span class="source-line-no">066</span><span id="line-66">   String toHtml(String markdown);</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /**</span>
+<span class="source-line-no">069</span><span id="line-69">    * Resolves the active renderer: the first {@link ServiceLoader}-registered provider if one exists, otherwise the</span>
+<span class="source-line-no">070</span><span id="line-70">    * built-in commonmark-java default.</span>
+<span class="source-line-no">071</span><span id="line-71">    *</span>
+<span class="source-line-no">072</span><span id="line-72">    * @return The active renderer. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">073</span><span id="line-73">    */</span>
+<span class="source-line-no">074</span><span id="line-74">   static MarkdownRenderer resolve() {</span>
+<span class="source-line-no">075</span><span id="line-75">      return resolve(ServiceLoader.load(MarkdownRenderer.class));</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   /**</span>
+<span class="source-line-no">079</span><span id="line-79">    * Resolution seam used by {@link #resolve()}, exposed package-private so both the provider-found and</span>
+<span class="source-line-no">080</span><span id="line-80">    * default-fallback branches can be exercised without touching the JVM-wide {@link ServiceLoader} registry.</span>
+<span class="source-line-no">081</span><span id="line-81">    *</span>
+<span class="source-line-no">082</span><span id="line-82">    * @param providers The candidate providers (a live {@link ServiceLoader} in production).</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return The first provider if any, otherwise a new {@link CommonmarkMarkdownRenderer}.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   static MarkdownRenderer resolve(Iterable&lt;MarkdownRenderer&gt; providers) {</span>
+<span class="source-line-no">086</span><span id="line-86">      var i = providers.iterator();</span>
+<span class="source-line-no">087</span><span id="line-87">      return i.hasNext() ? i.next() : new CommonmarkMarkdownRenderer();</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89">}</span>
 
 
 

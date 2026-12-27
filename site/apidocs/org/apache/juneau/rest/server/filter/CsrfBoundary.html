@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter">RequestBoundary</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-242">CsrfBoundary</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-240">CsrfBoundary</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.rest.server.filter">RequestBoundary</a></span></div>
 <div class="block">The cross-site request forgery boundary for an application reachable from the network: decides whether a
@@ -291,10 +291,6 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
    <li class='jc'><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter"><code>CsrfTokens</code></a>
    <li class='jc'><a href="LoopbackBoundary.html" title="class in org.apache.juneau.rest.server.filter"><code>LoopbackBoundary</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -486,7 +482,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.filter.CsrfBoundary.Builder)">
 <h3>CsrfBoundary</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-335">CsrfBoundary</a></span><wbr><span class="parameters">(<a href="CsrfBoundary.Builder.html" title="class in org.apache.juneau.rest.server.filter">CsrfBoundary.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-333">CsrfBoundary</a></span><wbr><span class="parameters">(<a href="CsrfBoundary.Builder.html" title="class in org.apache.juneau.rest.server.filter">CsrfBoundary.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -505,7 +501,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.Builder.html" title="class in org.apache.juneau.rest.server.filter">CsrfBoundary.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-354">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.Builder.html" title="class in org.apache.juneau.rest.server.filter">CsrfBoundary.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-352">create</a></span>()</div>
 <div class="block">Creates a new builder.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -516,7 +512,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="check(jakarta.servlet.http.HttpServletRequest)">
 <h3>check</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-364">check</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-362">check</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req)</span></div>
 <div class="block">Applies the boundary to a request.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -531,7 +527,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="acceptsHandshakeOrigin(java.lang.String)">
 <h3>acceptsHandshakeOrigin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-463">acceptsHandshakeOrigin</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;origin)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-461">acceptsHandshakeOrigin</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;origin)</span></div>
 <div class="block">Whether a WebSocket handshake's <code>Origin</code> value is well-formed enough to be checked later, once the
  handshake's <code>Host</code> is visible.
 
@@ -552,7 +548,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="checkHandshake(java.lang.String,java.util.List,java.util.List,java.util.List)">
 <h3>checkHandshake</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-508">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-506">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;hosts,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;origins,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;fetchSites)</span></div>
@@ -603,7 +599,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="checkHandshake(java.lang.String,org.apache.juneau.rest.server.filter.HandshakeHosts,java.util.List,java.util.List)">
 <h3>checkHandshake</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-528">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-526">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
  <a href="HandshakeHosts.html" title="class in org.apache.juneau.rest.server.filter">HandshakeHosts</a>&nbsp;hosts,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;origins,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;fetchSites)</span></div>
@@ -628,7 +624,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="checkHandshake(java.lang.String,org.apache.juneau.rest.server.filter.HandshakeHosts,java.util.Map)">
 <h3>checkHandshake</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-551">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-549">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
  <a href="HandshakeHosts.html" title="class in org.apache.juneau.rest.server.filter">HandshakeHosts</a>&nbsp;hosts,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;&nbsp;headers)</span></div>
 <div class="block">Applies this boundary to a WebSocket handshake, reading every header it needs from the handshake's header map.
@@ -653,7 +649,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="checkHandshake(java.lang.String,org.apache.juneau.rest.server.filter.HandshakeHosts,java.util.Map,java.net.InetAddress)">
 <h3>checkHandshake</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-571">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoundaryResult.html" title="class in org.apache.juneau.rest.server.filter">BoundaryResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-569">checkHandshake</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scheme,
  <a href="HandshakeHosts.html" title="class in org.apache.juneau.rest.server.filter">HandshakeHosts</a>&nbsp;hosts,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;&nbsp;headers,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&nbsp;peer)</span></div>
@@ -679,7 +675,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="tokenFor(jakarta.servlet.http.HttpServletRequest)">
 <h3>tokenFor</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-917">tokenFor</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-915">tokenFor</a></span><wbr><span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;req)</span></div>
 <div class="block">A freshly masked token for the page being served to this request.
 
  <p>
@@ -698,7 +694,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="csrfHeader()">
 <h3>csrfHeader</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-923">csrfHeader</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-921">csrfHeader</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="RequestBoundary.html#csrfHeader()">RequestBoundary</a></code></span></div>
 <div class="block">The name of the header a state-changing request must carry the CSRF token in.</div>
 <dl class="notes">
@@ -712,7 +708,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="tokens()">
 <h3>tokens</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-931">tokens</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfTokens.html" title="class in org.apache.juneau.rest.server.filter">CsrfTokens</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-929">tokens</a></span>()</div>
 <div class="block">The token strategy.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -723,7 +719,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="nonBrowser()">
 <h3>nonBrowser</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.NonBrowser.html" title="enum class in org.apache.juneau.rest.server.filter">CsrfBoundary.NonBrowser</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-938">nonBrowser</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.NonBrowser.html" title="enum class in org.apache.juneau.rest.server.filter">CsrfBoundary.NonBrowser</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-936">nonBrowser</a></span>()</div>
 <div class="block">The policy for unsafe requests with neither <code>Origin</code> nor <code>Sec-Fetch-Site</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -734,7 +730,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="originSource()">
 <h3>originSource</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.OriginSource.html" title="enum class in org.apache.juneau.rest.server.filter">CsrfBoundary.OriginSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-945">originSource</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.OriginSource.html" title="enum class in org.apache.juneau.rest.server.filter">CsrfBoundary.OriginSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-943">originSource</a></span>()</div>
 <div class="block">Where the request's own origin comes from.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -745,7 +741,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="trustedForwarding()">
 <h3>trustedForwarding</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.ForwardedSource.html" title="enum class in org.apache.juneau.rest.server.filter">CsrfBoundary.ForwardedSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-952">trustedForwarding</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsrfBoundary.ForwardedSource.html" title="enum class in org.apache.juneau.rest.server.filter">CsrfBoundary.ForwardedSource</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-950">trustedForwarding</a></span>()</div>
 <div class="block">The header family whose forwarded origin is trusted.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -756,7 +752,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="trustedHops()">
 <h3>trustedHops</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-959">trustedHops</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-957">trustedHops</a></span>()</div>
 <div class="block">The number of trusted proxy entries; the one this far from the right of the forwarded header is used.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -767,7 +763,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="trustedProxies()">
 <h3>trustedProxies</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-967">trustedProxies</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-965">trustedProxies</a></span>()</div>
 <div class="block">The peer address ranges whose forwarded headers are believed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -779,7 +775,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="requireJson()">
 <h3>requireJson</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-974">requireJson</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-972">requireJson</a></span>()</div>
 <div class="block">Whether every admitted unsafe request must carry a single <code>application/json</code> content type.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -790,7 +786,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="allowedHosts()">
 <h3>allowedHosts</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-981">allowedHosts</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-979">allowedHosts</a></span>()</div>
 <div class="block">The host names every request's own host must be one of, lower-cased.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -801,7 +797,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="createSessions()">
 <h3>createSessions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-989">createSessions</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-987">createSessions</a></span>()</div>
 <div class="block">Whether <a href="RequestBoundaryFilter.html" title="class in org.apache.juneau.rest.server.filter"><code>RequestBoundaryFilter</code></a> may create a session so that a page it serves can carry a session-scoped
  token.</div>
 <dl class="notes">
@@ -813,7 +809,7 @@ implements <a href="RequestBoundary.html" title="interface in org.apache.juneau.
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-996">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/filter/CsrfBoundary.html#line-994">toString</a></span>()</div>
 <div class="block">Returns a description of the configuration that does <b>not</b> include any key or token.</div>
 <dl class="notes">
 <dt>Overrides:</dt>

@@ -76,10 +76,6 @@ loadScripts(document, 'script');</script>
  Depends on <code>juneau-console</code> + <code>juneau-rest-server-view-freemarker</code> only &mdash; never
  <code>juneau-console-datatables</code>. A consumer who wants only chrome pulls this module and does not drag in
  DataTables.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -177,220 +173,234 @@ loadScripts(document, 'script');</script>
 <div class="block">The capture-only console slot directives: <code>&lt;@head&gt;</code>, <code>&lt;@scripts&gt;</code>, <code>&lt;@brand&gt;</code>,
  <code>&lt;@actions&gt;</code>, <code>&lt;@title&gt;</code>, <code>&lt;@footer&gt;</code>, and <code>&lt;@body&gt;</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ConsoleTemplateValidator.html" title="class in org.apache.juneau.console.freemarker">ConsoleTemplateValidator</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ConsoleStringCatalog.html" title="class in org.apache.juneau.console.freemarker">ConsoleStringCatalog</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Builds the <code>strings</code> delta of a page contract: the client strings whose value for the page locale differs from
+ the bundled English text, limited to the ids the page's loaded packs (plus any adopter-declared prefixes) can ask for.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ConsoleTemplateValidator.html" title="class in org.apache.juneau.console.freemarker">ConsoleTemplateValidator</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Static lint for console FreeMarker templates.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab4"><a href="ConsoleTemplateValidator.Finding.html" title="class in org.apache.juneau.console.freemarker">ConsoleTemplateValidator.Finding</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="ConsoleTemplateValidator.Finding.html" title="class in org.apache.juneau.console.freemarker">ConsoleTemplateValidator.Finding</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab4">
 <div class="block">One lint finding.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">A dashboard: a rail of filter sections beside a grid of card panels, with a status header and optional persistence.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Declares a console data source: a browser loader that fetches rows from a same-origin URL, builds a columnar frame
  and publishes it on the topic <c>data:&lt;id&gt;</c>, which chart cards read with <code>ChartDef.source(...)</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DataSourceDef.Aggregate.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Aggregate</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DataSourceDef.Aggregate.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Aggregate</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The aggregate request: a bucket unit, up to 3 groupBy dims, and the measures.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DataSourceDef.Cache.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Cache</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DataSourceDef.Cache.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Cache</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Where closed chunks are kept.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DataSourceDef.Chunking.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Chunking</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DataSourceDef.Chunking.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Chunking</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">How the window is split into requests; UTC calendar units.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab3"><a href="DataSourceDef.Format.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Format</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="DataSourceDef.Format.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Format</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">
 <div class="block">The built-in parser for each wire format.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="DataSourceDef.Mode.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Mode</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="DataSourceDef.Mode.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Mode</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
 <div class="block">How the frame is produced.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DatatablesCardType.html" title="class in org.apache.juneau.console.freemarker">DatatablesCardType</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DatatablesCardType.html" title="class in org.apache.juneau.console.freemarker">DatatablesCardType</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The built-in <code>datatables</code> card type, registered through <code>META-INF/services</code>: validates the author
  catalog and resolves per-column search metadata, with no shape lift — the catalog stays in author shape
  (<code>key</code>/<code>label</code>, not VIEW_META's <code>data</code>/<code>title</code>); <code>NS.card.liftCatalog</code>
  (juneau-views.js) does the lift at mount time.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A chart decorator entry: one element of a chart card's <code>decorators[]</code>, run in the browser by the decorator
  registered under its <code>use</code> name (<code>JuneauCharts.decorator</code>).</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Declares a derived data source: transforms run in the browser on each new frame of another source, published on
  <c>data:&lt;as&gt;</c>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="FactsDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">FactsDirectiveModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="FactsDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">FactsDirectiveModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The <code>&lt;@facts&gt;</code> FreeMarker twin of the <code>&lt;@console facts=&gt;</code> attribute: a JSON5 object body, merged
  last-wins with any other chrome-side facts.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Fn.html" title="class in org.apache.juneau.console.freemarker">Fn</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Fn.html" title="class in org.apache.juneau.console.freemarker">Fn</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builds <code>$fn</code> markers: JSON values the chart glue replaces with a function from <code>JuneauCharts.fn</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="HasToolkitMethodModel.html" title="class in org.apache.juneau.console.freemarker">HasToolkitMethodModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="HasToolkitMethodModel.html" title="class in org.apache.juneau.console.freemarker">HasToolkitMethodModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The <code>jcHasToolkit(name)</code> FreeMarker method: whether the current <code>&lt;@page toolkit=…&gt;</code> lists
  <code>name</code>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JobLogCardType.html" title="class in org.apache.juneau.console.freemarker">JobLogCardType</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JobLogCardType.html" title="class in org.apache.juneau.console.freemarker">JobLogCardType</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The built-in <code>job-log</code> card type: a form that submits to an endpoint returning an <code>AsyncJobRef</code>, then
  streams the job's progress from <code>AsyncJobsMixin</code> into a log pane, with cancel and reload re-attach.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="MainDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">MainDirectiveModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="MainDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">MainDirectiveModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The <code>&lt;@main/&gt;</code> console FreeMarker directive: the positional placeholder that renders the captured page body
  inside exactly one <code>&lt;main class="jc-main"&gt;</code>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The built-in <code>markers</code> decorator: vertical mark lines at x values from a list, a same-origin <code>src</code>, a
  <code>data:</code> topic, or the current time.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="NavigationDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">NavigationDirectiveModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="NavigationDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">NavigationDirectiveModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The <code>&lt;@navigation&gt;</code> console FreeMarker directive: opens the nav tree on the <a href="PageCapture.html" title="class in org.apache.juneau.console.freemarker"><code>PageCapture</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="NavNode.html" title="class in org.apache.juneau.console.freemarker">NavNode</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="NavNode.html" title="class in org.apache.juneau.console.freemarker">NavNode</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">One node in the console navigation tree.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="NodeDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">NodeDirectiveModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="NodeDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">NodeDirectiveModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The recursive <code>&lt;@node&gt;</code> console FreeMarker directive: one entry in a <code>&lt;@navigation&gt;</code> tree, of any
  depth, or (with <code>under=</code>) a page-scoped addition appended under an existing chrome nav node.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PageCapture.html" title="class in org.apache.juneau.console.freemarker">PageCapture</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PageCapture.html" title="class in org.apache.juneau.console.freemarker">PageCapture</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Typed, per-render capture of one console page: theme, header, footer, nav tree, active nav, cards
  and slot templates, held as FreeMarker <code>Environment</code> custom state (see <a href="PageCapture.html#KEY"><code>PageCapture.KEY</code></a>) so every
  directive in the render shares one instance.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PageCapture.FooterSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.FooterSpec</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PageCapture.FooterSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.FooterSpec</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Mutable footer fields; mirrors <code>$defs/footer</code>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Mutable header fields; mirrors <code>$defs/header</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="PageCapture.NavAdder.html" title="interface in org.apache.juneau.console.freemarker">PageCapture.NavAdder</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="PageCapture.NavAdder.html" title="interface in org.apache.juneau.console.freemarker">PageCapture.NavAdder</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A nav-tree mutation deferred until the chrome's nav tree exists.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PageDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">PageDirectiveModel</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PageDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">PageDirectiveModel</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The <code>&lt;@page&gt;</code> shared FreeMarker directive: capture the nested body into <a href="PageCapture.html" title="class in org.apache.juneau.console.freemarker"><code>PageCapture</code></a>, resolve the
  <code>toolkit=</code> packs, then include the consumer chrome template.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Java description of one console page: the active tab, toolkits, page CSS and init scripts, per-request header
  fields, the stock theme by name, and the page's cards (tables, html and registered custom types) and body attributes.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PersistSpec.html" title="class in org.apache.juneau.console.freemarker">PersistSpec</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PersistSpec.html" title="class in org.apache.juneau.console.freemarker">PersistSpec</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Save and restore of a dashboard's state topics.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Rail.html" title="class in org.apache.juneau.console.freemarker">Rail</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Rail.html" title="class in org.apache.juneau.console.freemarker">Rail</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The rail of a dashboard: a column of <a href="Section.html" title="class in org.apache.juneau.console.freemarker"><code>Section</code></a>s beside the panel grid, with a splitter.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="RangeSection.html" title="class in org.apache.juneau.console.freemarker">RangeSection</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RangeSection.html" title="class in org.apache.juneau.console.freemarker">RangeSection</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">A rail section of quick time-range presets, with an optional custom from/to.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SearchSection.html" title="class in org.apache.juneau.console.freemarker">SearchSection</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SearchSection.html" title="class in org.apache.juneau.console.freemarker">SearchSection</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">A rail section with one text input.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Section.html" title="class in org.apache.juneau.console.freemarker">Section</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Section.html" title="class in org.apache.juneau.console.freemarker">Section</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">A section of a dashboard <a href="Rail.html" title="class in org.apache.juneau.console.freemarker"><code>Rail</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Section.Custom.html" title="class in org.apache.juneau.console.freemarker">Section.Custom</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Section.Custom.html" title="class in org.apache.juneau.console.freemarker">Section.Custom</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">A section implemented in JS.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SwitcherCardType.html" title="class in org.apache.juneau.console.freemarker">SwitcherCardType</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="StatCardType.html" title="class in org.apache.juneau.console.freemarker">StatCardType</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">The built-in <code>stat</code> card type: a JSON5 body holding one KPI trend (a <code>value</code>, a <code>series</code>, a
+ <code>prior</code>, a <code>polarity</code> and so on), or a <code>src</code> that supplies them.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="StatDef.html" title="class in org.apache.juneau.console.freemarker">StatDef</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Builder for a <code>stat</code> card: one KPI value with an optional sparkline and a delta against a prior value.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SwitcherCardType.html" title="class in org.apache.juneau.console.freemarker">SwitcherCardType</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The built-in <code>switcher</code> card type: a JSON5 body naming <code>views</code>, each holding one <code>card</code> or a list
  of <code>sections</code> that each hold a card.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SwitcherDef.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SwitcherDef.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Builder for a <code>switcher</code> card: one card slot that shows one of several named views, each holding one card or a
  strip of sections that each hold a card.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SwitcherDef.Section.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef.Section</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SwitcherDef.Section.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef.Section</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">One section of a switcher view.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SwitcherDef.View.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef.View</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SwitcherDef.View.html" title="class in org.apache.juneau.console.freemarker">SwitcherDef.View</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">One view of a switcher.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TerminalCardType.html" title="class in org.apache.juneau.console.freemarker">TerminalCardType</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TerminalCardType.html" title="class in org.apache.juneau.console.freemarker">TerminalCardType</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The built-in <code>terminal</code> card type: validates a <code>{contractVersion:'1', terminal:{...}}</code> body through
  <a href="../../terminal/region/TerminalDef.html" title="class in org.apache.juneau.terminal.region"><code>TerminalDef</code></a> and emits <code>{terminal: ...}</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ThemeDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">ThemeDirectiveModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ThemeDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">ThemeDirectiveModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The <code>&lt;@theme name="…"&gt;</code> chrome FreeMarker directive: names the active stock theme once, in the chrome,
  points the chrome at that theme's shipped stylesheet, and &mdash; when a nested <code>&lt;@token&gt;</code> body is present
  &mdash; builds a <a href="../Theme.html" title="class in org.apache.juneau.console"><code>Theme</code></a> of custom overrides on top of it.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Thresholds.html" title="class in org.apache.juneau.console.freemarker">Thresholds</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The built-in <code>thresholds</code> decorator: a horizontal mark line at a y value, on a carrier series
  <code>juneau-thresholds-&lt;n&gt;</code>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TokenDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">TokenDirectiveModel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TokenDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">TokenDirectiveModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The <code>&lt;@token name="--jc-…" value="…"/&gt;</code> / <code>&lt;@token name="--jc-…" alias="var(--jc-…)"/&gt;</code> chrome
  FreeMarker directive: one custom theme-token override authored inside a <code>&lt;@theme&gt;</code> element.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ToolkitPack.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ToolkitPack.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">One named toolkit pack: ordered CSS and JS asset paths, the packs it depends on, its <a href="ToolkitPack.Kind.html" title="enum class in org.apache.juneau.console.freemarker"><code>ToolkitPack.Kind</code></a>, and the
  resolver that turns each path into a URL.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ToolkitPack.Builder.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack.Builder</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ToolkitPack.Builder.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack.Builder</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Builder for <a href="ToolkitPack.html" title="class in org.apache.juneau.console.freemarker"><code>ToolkitPack</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab3"><a href="ToolkitPack.Kind.html" title="enum class in org.apache.juneau.console.freemarker">ToolkitPack.Kind</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="ToolkitPack.Kind.html" title="enum class in org.apache.juneau.console.freemarker">ToolkitPack.Kind</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">
 <div class="block">Where a pack's assets are emitted on the page.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Registry of named toolkit packs for the <code>&lt;@page toolkit=...&gt;</code> directive and for the packs cards require.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Resolves an asset path to an absolute, cache-busted URL against the in-flight request.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="ToolkitPackRegistry.Resolved.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry.Resolved</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab4">
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="ToolkitPackRegistry.Resolved.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry.Resolved</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
 <div class="block">Resolved absolute URLs, split by pack kind.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TopicDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">TopicDirectiveModel</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TopicDirectiveModel.html" title="class in org.apache.juneau.console.freemarker">TopicDirectiveModel</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block"><code>&lt;@topic name="..." retain=true|false publisher="script|server|ribbon"/&gt;</code>: declares a page-level custom topic
  in the contract's <code>topics</code> list.</div>
 </div>

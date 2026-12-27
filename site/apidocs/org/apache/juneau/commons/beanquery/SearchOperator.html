@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-61">SearchOperator</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-59">SearchOperator</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The immutable definition of a single <code>$</code>-search operator &mdash; its <code>$</code>-name, arity, the value types
  it applies to, and its popup help text.
@@ -114,10 +114,6 @@ loadScripts(document, 'script');</script>
    <jc>// A later consumer that knows about MySqlRenderer retrieves it back, type-safe, with no cast.</jc>
    Optional&lt;MySqlRenderer&gt; <jv>renderer</jv> = <jv>op</jv>.extension(MySqlRenderer.<jk>class</jk>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -250,7 +246,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String,java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchOperator.Builder.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-118">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchOperator.Builder.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-116">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;helpText)</span></div>
 <div class="block">Starts a new <b>custom</b> (application-defined) leaf operator.
 
@@ -275,7 +271,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperator.Builder.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-148">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchOperator.Builder.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-146">copy</a></span>()</div>
 <div class="block">Starts a <a href="SearchOperator.Builder.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperator.Builder</code></a> pre-filled with this operator's current state, for building a modified copy.
 
  <p>
@@ -299,7 +295,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="name()">
 <h3>name</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-170">name</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-168">name</a></span>()</div>
 <div class="block">The operator name, including the leading <code>$</code> (e.g. <code>"$eq"</code>).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -310,7 +306,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="help()">
 <h3>help</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-191">help</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-189">help</a></span>()</div>
 <div class="block">The human-readable help text for this operator, shown in the column-search popup.
 
  <p>
@@ -333,7 +329,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isCustom()">
 <h3>isCustom</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-200">isCustom</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-198">isCustom</a></span>()</div>
 <div class="block">Whether this is an application-defined custom operator (vs. a built-in).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -344,7 +340,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isCombinator()">
 <h3>isCombinator</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-209">isCombinator</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-207">isCombinator</a></span>()</div>
 <div class="block">Whether this is a combinator (<code>$and</code>/<code>$or</code>/<code>$not</code>) whose children are sub-expressions.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -355,7 +351,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="minArgs()">
 <h3>minArgs</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-218">minArgs</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-216">minArgs</a></span>()</div>
 <div class="block">The minimum argument count (inclusive).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -366,7 +362,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxArgs()">
 <h3>maxArgs</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-227">maxArgs</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-225">maxArgs</a></span>()</div>
 <div class="block">The maximum argument count (inclusive), or <code>-1</code> for unbounded.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -377,7 +373,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="predicate()">
 <h3>predicate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchPredicate.html" title="interface in org.apache.juneau.commons.beanquery">SearchPredicate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-236">predicate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SearchPredicate.html" title="interface in org.apache.juneau.commons.beanquery">SearchPredicate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-234">predicate</a></span>()</div>
 <div class="block">The in-memory evaluator for a custom operator, if one was supplied.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -388,7 +384,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="types()">
 <h3>types</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-245">types</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-243">types</a></span>()</div>
 <div class="block">The value types this operator applies to (combinators apply to all types regardless of this set).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -399,7 +395,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="appliesTo(org.apache.juneau.commons.beanquery.SearchType)">
 <h3>appliesTo</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-256">appliesTo</a></span><wbr><span class="parameters">(<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;type)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-254">appliesTo</a></span><wbr><span class="parameters">(<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;type)</span></div>
 <div class="block">Whether this operator applies to the specified value type.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -413,7 +409,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="acceptsArgCount(int)">
 <h3>acceptsArgCount</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-266">acceptsArgCount</a></span><wbr><span class="parameters">(int&nbsp;count)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-264">acceptsArgCount</a></span><wbr><span class="parameters">(int&nbsp;count)</span></div>
 <div class="block">Whether the specified argument count satisfies this operator's arity.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -426,7 +422,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="typedArgs()">
 <h3>typedArgs</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-277">typedArgs</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-275">typedArgs</a></span>()</div>
 <div class="block">Whether this operator's SQL renderer should be given <a href="SearchExpression.html#typedArgs()"><code>typed values</code></a> rather
  than <a href="SearchExpression.html#literalArgs()"><code>literal strings</code></a>.  Never affects the in-memory
  <a href="#predicate()"><code>predicate</code></a>, which always receives literal strings.</div>
@@ -439,7 +435,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="extension(java.lang.Class)">
 <h3>extension</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;X&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;X&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-293">extension</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;X&gt;&nbsp;type)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;X&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;X&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-291">extension</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;X&gt;&nbsp;type)</span></div>
 <div class="block">Looks up a typed extension previously attached with <a href="SearchOperator.Builder.html#extension(java.lang.Class,X)"><code>SearchOperator.Builder.extension(Class, Object)</code></a>.
 
  <p>
@@ -459,7 +455,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-298">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-296">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>
@@ -469,7 +465,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-309">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-307">hashCode</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>
@@ -479,7 +475,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-314">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchOperator.html#line-312">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

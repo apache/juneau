@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code>T</code> - The row (bean) type.</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-75">InMemoryBeanQueryContext</a>&lt;T&gt;</span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-74">InMemoryBeanQueryContext</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext</a>&lt;T&gt;</span></div>
 <div class="block">The in-memory <a href="BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQueryContext</code></a>: runs <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a>s against an in-JVM collection of beans or maps.
 
@@ -129,10 +129,6 @@ loadScripts(document, 'script');</script>
       .column(<js>"age"</js>, SearchType.<jsf>NUMERIC</jsf>)
       .build();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -224,7 +220,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="create(java.lang.Class)">
 <h3>create</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>
-<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-147">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;beanClass)</span></div>
+<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-146">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;beanClass)</span></div>
 <div class="block">Returns a builder whose columns are the bean's readable properties, per <a href="../bean/BeanConfigContext.html#DEFAULT"><code>BeanConfigContext.DEFAULT</code></a>.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -240,7 +236,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="create(java.lang.Class,org.apache.juneau.commons.bean.BeanConfigContext)">
 <h3>create</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>
-<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-162">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;beanClass,
+<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-161">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;beanClass,
  <a href="../bean/BeanConfigContext.html" title="class in org.apache.juneau.commons.bean">BeanConfigContext</a>&nbsp;config)</span></div>
 <div class="block">Returns a builder whose columns are the bean's readable properties under the given bean configuration.
 
@@ -261,7 +257,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="create(org.apache.juneau.commons.bean.BeanMeta)">
 <h3>create</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>
-<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-173">create</a></span><wbr><span class="parameters">(<a href="../bean/BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;T&gt;&nbsp;beanMeta)</span></div>
+<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-172">create</a></span><wbr><span class="parameters">(<a href="../bean/BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;T&gt;&nbsp;beanMeta)</span></div>
 <div class="block">Returns a builder whose columns are the readable properties of existing bean metadata.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -277,7 +273,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="create()">
 <h3>create</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>
-<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-183">create</a></span>()</div>
+<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-182">create</a></span>()</div>
 <div class="block">Returns a builder for <code>Map</code> rows.  It has no columns until you declare them.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
@@ -290,7 +286,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-245">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQueryContext.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext.Builder</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-244">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="BeanQueryContext.html#copy()">BeanQueryContext</a></code></span></div>
 <div class="block">Returns a builder initialized from this context.  Building it leaves this context unchanged.</div>
 <dl class="notes">
@@ -304,7 +300,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQuerySession.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQuerySession.Builder</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-250">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQuerySession.Builder.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQuerySession.Builder</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-249">createSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="BeanQueryContext.html#createSession()">BeanQueryContext</a></code></span></div>
 <div class="block">Returns a builder for a session over this context.</div>
 <dl class="notes">
@@ -318,7 +314,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSession(java.util.Collection)">
 <h3>getSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQuerySession</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-261">getSession</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;&nbsp;rows)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="InMemoryBeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQuerySession</a>&lt;<a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.html#line-260">getSession</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="InMemoryBeanQueryContext.html" title="type parameter in InMemoryBeanQueryContext">T</a>&gt;&nbsp;rows)</span></div>
 <div class="block">Opens a session over a collection with this context's settings as-is.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

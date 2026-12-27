@@ -44,64 +44,62 @@
 <span class="source-line-no">031</span><span id="line-31"> * transplant the DCR-issued credential material (and, for the acquirer, keep the loopback redirect &lt;em&gt;path and port&lt;/em&gt;</span>
 <span class="source-line-no">032</span><span id="line-32"> * consistent with what was registered, so a bind-first {@link LoopbackRedirectUris#forPort forPort} registration matches</span>
 <span class="source-line-no">033</span><span id="line-33"> * at a strict exact-match authorization server).</span>
-<span class="source-line-no">034</span><span id="line-34"> *</span>
-<span class="source-line-no">035</span><span id="line-35"> * @since 10.0.0</span>
-<span class="source-line-no">036</span><span id="line-36"> */</span>
-<span class="source-line-no">037</span><span id="line-37">public final class McpClientRegistrations {</span>
+<span class="source-line-no">034</span><span id="line-34"> */</span>
+<span class="source-line-no">035</span><span id="line-35">public final class McpClientRegistrations {</span>
+<span class="source-line-no">036</span><span id="line-36"></span>
+<span class="source-line-no">037</span><span id="line-37">   private McpClientRegistrations() {}</span>
 <span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">   private McpClientRegistrations() {}</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">   /**</span>
-<span class="source-line-no">042</span><span id="line-42">    * Applies a DCR-issued registration's {@code client_id}, optional {@code client_secret}, and registered loopback</span>
-<span class="source-line-no">043</span><span id="line-43">    * redirect path (and port, for a bind-first registration) onto an {@link McpAuthorizationCodeAcquirer.Builder}.</span>
-<span class="source-line-no">044</span><span id="line-44">    *</span>
-<span class="source-line-no">045</span><span id="line-45">    * &lt;p&gt;</span>
-<span class="source-line-no">046</span><span id="line-46">    * When the registration's first redirect URI carries an explicit port (a bind-first</span>
-<span class="source-line-no">047</span><span id="line-47">    * {@link LoopbackRedirectUris#forPort forPort} registration), that port is wired onto the builder via</span>
-<span class="source-line-no">048</span><span id="line-48">    * {@link McpAuthorizationCodeAcquirer.Builder#redirectPort(int) redirectPort} so the loopback receiver binds exactly</span>
-<span class="source-line-no">049</span><span id="line-49">    * the port the authorization server was told; a port-agnostic registration leaves the acquirer on its ephemeral-port</span>
-<span class="source-line-no">050</span><span id="line-50">    * default.</span>
-<span class="source-line-no">051</span><span id="line-51">    *</span>
-<span class="source-line-no">052</span><span id="line-52">    * @param builder The acquirer builder.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param registration The DCR-issued registration.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">054</span><span id="line-54">    * @return The same builder, for chaining.</span>
-<span class="source-line-no">055</span><span id="line-55">    */</span>
-<span class="source-line-no">056</span><span id="line-56">   public static McpAuthorizationCodeAcquirer.Builder configure(McpAuthorizationCodeAcquirer.Builder builder, McpClientRegistration registration) {</span>
-<span class="source-line-no">057</span><span id="line-57">      reqnn("builder", builder);</span>
-<span class="source-line-no">058</span><span id="line-58">      reqnn("registration", registration);</span>
-<span class="source-line-no">059</span><span id="line-59">      builder.clientId(registration.clientId());</span>
-<span class="source-line-no">060</span><span id="line-60">      registration.clientSecret().ifPresent(builder::clientSecret);</span>
-<span class="source-line-no">061</span><span id="line-61">      // Keep the loopback receiver's callback path AND port consistent with the redirect URI that was actually</span>
-<span class="source-line-no">062</span><span id="line-62">      // registered: a strict exact-match AS matches the redirect URI exactly, so a bind-first forPort(port,path)</span>
-<span class="source-line-no">063</span><span id="line-63">      // registration only works if the receiver binds the same path and the same port.</span>
-<span class="source-line-no">064</span><span id="line-64">      if (! registration.redirectUris().isEmpty()) {</span>
-<span class="source-line-no">065</span><span id="line-65">         var redirect = registration.redirectUris().get(0);</span>
-<span class="source-line-no">066</span><span id="line-66">         var path = redirect.getPath();</span>
-<span class="source-line-no">067</span><span id="line-67">         if (path != null &amp;&amp; path.startsWith("/"))</span>
-<span class="source-line-no">068</span><span id="line-68">            builder.redirectPath(path);</span>
-<span class="source-line-no">069</span><span id="line-69">         var port = redirect.getPort();</span>
-<span class="source-line-no">070</span><span id="line-70">         if (port &gt; 0)</span>
-<span class="source-line-no">071</span><span id="line-71">            builder.redirectPort(port);</span>
-<span class="source-line-no">072</span><span id="line-72">      }</span>
-<span class="source-line-no">073</span><span id="line-73">      return builder;</span>
-<span class="source-line-no">074</span><span id="line-74">   }</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">   /**</span>
-<span class="source-line-no">077</span><span id="line-77">    * Applies a DCR-issued registration's {@code client_id} and optional {@code client_secret} onto an</span>
-<span class="source-line-no">078</span><span id="line-78">    * {@link McpTokenProvider.Builder} (client-credentials / refresh modes).</span>
-<span class="source-line-no">079</span><span id="line-79">    *</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param builder The token-provider builder.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">081</span><span id="line-81">    * @param registration The DCR-issued registration.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">082</span><span id="line-82">    * @return The same builder, for chaining.</span>
-<span class="source-line-no">083</span><span id="line-83">    */</span>
-<span class="source-line-no">084</span><span id="line-84">   public static McpTokenProvider.Builder configure(McpTokenProvider.Builder builder, McpClientRegistration registration) {</span>
-<span class="source-line-no">085</span><span id="line-85">      reqnn("builder", builder);</span>
-<span class="source-line-no">086</span><span id="line-86">      reqnn("registration", registration);</span>
-<span class="source-line-no">087</span><span id="line-87">      builder.clientId(registration.clientId());</span>
-<span class="source-line-no">088</span><span id="line-88">      registration.clientSecret().ifPresent(builder::clientSecret);</span>
-<span class="source-line-no">089</span><span id="line-89">      return builder;</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91">}</span>
+<span class="source-line-no">039</span><span id="line-39">   /**</span>
+<span class="source-line-no">040</span><span id="line-40">    * Applies a DCR-issued registration's {@code client_id}, optional {@code client_secret}, and registered loopback</span>
+<span class="source-line-no">041</span><span id="line-41">    * redirect path (and port, for a bind-first registration) onto an {@link McpAuthorizationCodeAcquirer.Builder}.</span>
+<span class="source-line-no">042</span><span id="line-42">    *</span>
+<span class="source-line-no">043</span><span id="line-43">    * &lt;p&gt;</span>
+<span class="source-line-no">044</span><span id="line-44">    * When the registration's first redirect URI carries an explicit port (a bind-first</span>
+<span class="source-line-no">045</span><span id="line-45">    * {@link LoopbackRedirectUris#forPort forPort} registration), that port is wired onto the builder via</span>
+<span class="source-line-no">046</span><span id="line-46">    * {@link McpAuthorizationCodeAcquirer.Builder#redirectPort(int) redirectPort} so the loopback receiver binds exactly</span>
+<span class="source-line-no">047</span><span id="line-47">    * the port the authorization server was told; a port-agnostic registration leaves the acquirer on its ephemeral-port</span>
+<span class="source-line-no">048</span><span id="line-48">    * default.</span>
+<span class="source-line-no">049</span><span id="line-49">    *</span>
+<span class="source-line-no">050</span><span id="line-50">    * @param builder The acquirer builder.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">051</span><span id="line-51">    * @param registration The DCR-issued registration.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">052</span><span id="line-52">    * @return The same builder, for chaining.</span>
+<span class="source-line-no">053</span><span id="line-53">    */</span>
+<span class="source-line-no">054</span><span id="line-54">   public static McpAuthorizationCodeAcquirer.Builder configure(McpAuthorizationCodeAcquirer.Builder builder, McpClientRegistration registration) {</span>
+<span class="source-line-no">055</span><span id="line-55">      reqnn("builder", builder);</span>
+<span class="source-line-no">056</span><span id="line-56">      reqnn("registration", registration);</span>
+<span class="source-line-no">057</span><span id="line-57">      builder.clientId(registration.clientId());</span>
+<span class="source-line-no">058</span><span id="line-58">      registration.clientSecret().ifPresent(builder::clientSecret);</span>
+<span class="source-line-no">059</span><span id="line-59">      // Keep the loopback receiver's callback path AND port consistent with the redirect URI that was actually</span>
+<span class="source-line-no">060</span><span id="line-60">      // registered: a strict exact-match AS matches the redirect URI exactly, so a bind-first forPort(port,path)</span>
+<span class="source-line-no">061</span><span id="line-61">      // registration only works if the receiver binds the same path and the same port.</span>
+<span class="source-line-no">062</span><span id="line-62">      if (! registration.redirectUris().isEmpty()) {</span>
+<span class="source-line-no">063</span><span id="line-63">         var redirect = registration.redirectUris().get(0);</span>
+<span class="source-line-no">064</span><span id="line-64">         var path = redirect.getPath();</span>
+<span class="source-line-no">065</span><span id="line-65">         if (path != null &amp;&amp; path.startsWith("/"))</span>
+<span class="source-line-no">066</span><span id="line-66">            builder.redirectPath(path);</span>
+<span class="source-line-no">067</span><span id="line-67">         var port = redirect.getPort();</span>
+<span class="source-line-no">068</span><span id="line-68">         if (port &gt; 0)</span>
+<span class="source-line-no">069</span><span id="line-69">            builder.redirectPort(port);</span>
+<span class="source-line-no">070</span><span id="line-70">      }</span>
+<span class="source-line-no">071</span><span id="line-71">      return builder;</span>
+<span class="source-line-no">072</span><span id="line-72">   }</span>
+<span class="source-line-no">073</span><span id="line-73"></span>
+<span class="source-line-no">074</span><span id="line-74">   /**</span>
+<span class="source-line-no">075</span><span id="line-75">    * Applies a DCR-issued registration's {@code client_id} and optional {@code client_secret} onto an</span>
+<span class="source-line-no">076</span><span id="line-76">    * {@link McpTokenProvider.Builder} (client-credentials / refresh modes).</span>
+<span class="source-line-no">077</span><span id="line-77">    *</span>
+<span class="source-line-no">078</span><span id="line-78">    * @param builder The token-provider builder.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">079</span><span id="line-79">    * @param registration The DCR-issued registration.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">080</span><span id="line-80">    * @return The same builder, for chaining.</span>
+<span class="source-line-no">081</span><span id="line-81">    */</span>
+<span class="source-line-no">082</span><span id="line-82">   public static McpTokenProvider.Builder configure(McpTokenProvider.Builder builder, McpClientRegistration registration) {</span>
+<span class="source-line-no">083</span><span id="line-83">      reqnn("builder", builder);</span>
+<span class="source-line-no">084</span><span id="line-84">      reqnn("registration", registration);</span>
+<span class="source-line-no">085</span><span id="line-85">      builder.clientId(registration.clientId());</span>
+<span class="source-line-no">086</span><span id="line-86">      registration.clientSecret().ifPresent(builder::clientSecret);</span>
+<span class="source-line-no">087</span><span id="line-87">      return builder;</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89">}</span>
 
 
 

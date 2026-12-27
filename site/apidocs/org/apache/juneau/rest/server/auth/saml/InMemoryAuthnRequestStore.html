@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="AuthnRequestStore.html" title="interface in org.apache.juneau.rest.server.auth.saml">AuthnRequestStore</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-33">InMemoryAuthnRequestStore</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-31">InMemoryAuthnRequestStore</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="AuthnRequestStore.html" title="interface in org.apache.juneau.rest.server.auth.saml">AuthnRequestStore</a></span></div>
 <div class="block">Per-process, in-memory implementation of <a href="AuthnRequestStore.html" title="interface in org.apache.juneau.rest.server.auth.saml"><code>AuthnRequestStore</code></a>.
@@ -90,10 +90,6 @@ implements <a href="AuthnRequestStore.html" title="interface in org.apache.junea
  <p>
  Holds at most <a href="#DEFAULT_MAX_ENTRIES"><code>DEFAULT_MAX_ENTRIES</code></a> unexpired request IDs; each ID is accepted once.  Not shared
  between nodes.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -179,7 +175,7 @@ implements <a href="AuthnRequestStore.html" title="interface in org.apache.junea
 <li>
 <section class="detail" id="DEFAULT_MAX_ENTRIES">
 <h3>DEFAULT_MAX_ENTRIES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-36">DEFAULT_MAX_ENTRIES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-34">DEFAULT_MAX_ENTRIES</a></span></div>
 <div class="block">Default upper bound on outstanding request IDs.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -202,14 +198,14 @@ implements <a href="AuthnRequestStore.html" title="interface in org.apache.junea
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>InMemoryAuthnRequestStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-60">InMemoryAuthnRequestStore</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-58">InMemoryAuthnRequestStore</a></span>()</div>
 <div class="block">Constructor using <a href="#DEFAULT_MAX_ENTRIES"><code>DEFAULT_MAX_ENTRIES</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(int)">
 <h3>InMemoryAuthnRequestStore</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-69">InMemoryAuthnRequestStore</a></span><wbr><span class="parameters">(int&nbsp;maxEntries)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-67">InMemoryAuthnRequestStore</a></span><wbr><span class="parameters">(int&nbsp;maxEntries)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -228,7 +224,7 @@ implements <a href="AuthnRequestStore.html" title="interface in org.apache.junea
 <li>
 <section class="detail" id="remember(java.lang.String,byte[],long,long)">
 <h3>remember</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-75">remember</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-73">remember</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  byte[]&nbsp;bindingDigest,
  long&nbsp;expiresAtMs,
  long&nbsp;nowMs)</span></div>
@@ -248,7 +244,7 @@ implements <a href="AuthnRequestStore.html" title="interface in org.apache.junea
 <li>
 <section class="detail" id="consume(java.lang.String,byte[],long)">
 <h3>consume</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-88">consume</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/auth/saml/InMemoryAuthnRequestStore.html#line-86">consume</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  byte[]&nbsp;bindingDigest,
  long&nbsp;nowMs)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="AuthnRequestStore.html#consume(java.lang.String,byte%5B%5D,long)">AuthnRequestStore</a></code></span></div>

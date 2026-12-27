@@ -71,7 +71,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Target.html" title="class or interface in java.lang.annotation" class="external-link">@Target</a>({})
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Retention.html" title="class or interface in java.lang.annotation" class="external-link">@Retention</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME" title="class or interface in java.lang.annotation" class="external-link">RUNTIME</a>)
-</span><span class="modifiers">public @interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-91">Mixin</a></span></div>
+</span><span class="modifiers">public @interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-89">Mixin</a></span></div>
 <div class="block">Rich mixin definition for the <a href="Rest.html#mixinDefs()"><code>@Rest(mixinDefs=...)</code></a> attribute.
 
  <p>
@@ -128,10 +128,6 @@ loadScripts(document, 'script');</script>
    <li class='ja'><a href="Rest.html#mixinDefs()"><code>Rest.mixinDefs()</code></a>
    <li class='ja'><a href="Rest.html#mixins()"><code>Rest.mixins()</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -302,7 +298,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="type()">
 <h3>type</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-103">type</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-101">type</a></span></div>
 <div class="block">The mixin class to compose into the host resource.
 
  <p>
@@ -323,7 +319,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mergeIntoHost()">
 <h3>mergeIntoHost</h3>
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-142">mergeIntoHost</a></span></div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-139">mergeIntoHost</a></span></div>
 <div class="block">Opt-in directive: fold this mixin's <b>list-shaped</b> <code>@Rest</code> attributes into the <i>host</i>
  resource's own corresponding chains (not just the mixin's own endpoints).
 
@@ -359,8 +355,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The annotation value.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 <dl class="notes">
 <dt>Default:</dt>
@@ -371,7 +365,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="guards()">
 <h3>guards</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="guard/RestGuard.html" title="class in org.apache.juneau.rest.server.guard">RestGuard</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-153">guards</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="guard/RestGuard.html" title="class in org.apache.juneau.rest.server.guard">RestGuard</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-150">guards</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#guards()"><code>guards</code></a> override for this mixin's endpoints (appended after the host chain).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -386,7 +380,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="roleGuard()">
 <h3>roleGuard</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-160">roleGuard</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-157">roleGuard</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#roleGuard()"><code>roleGuard</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -401,7 +395,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rolesDeclared()">
 <h3>rolesDeclared</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-167">rolesDeclared</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-164">rolesDeclared</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#rolesDeclared()"><code>rolesDeclared</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -416,7 +410,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="converters()">
 <h3>converters</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="converter/RestConverter.html" title="interface in org.apache.juneau.rest.server.converter">RestConverter</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-174">converters</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="converter/RestConverter.html" title="interface in org.apache.juneau.rest.server.converter">RestConverter</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-171">converters</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#converters()"><code>converters</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -431,7 +425,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="encoders()">
 <h3>encoders</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/encoders/Encoder.html" title="class in org.apache.juneau.marshall.encoders">Encoder</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-181">encoders</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/encoders/Encoder.html" title="class in org.apache.juneau.marshall.encoders">Encoder</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-178">encoders</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#encoders()"><code>encoders</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -446,7 +440,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="serializers()">
 <h3>serializers</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/serializer/Serializer.html" title="class in org.apache.juneau.marshall.serializer">Serializer</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-188">serializers</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/serializer/Serializer.html" title="class in org.apache.juneau.marshall.serializer">Serializer</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-185">serializers</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#serializers()"><code>serializers</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -461,7 +455,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parsers()">
 <h3>parsers</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-195">parsers</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-192">parsers</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#parsers()"><code>parsers</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -476,7 +470,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="responseProcessors()">
 <h3>responseProcessors</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="processor/ResponseProcessor.html" title="interface in org.apache.juneau.rest.server.processor">ResponseProcessor</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-202">responseProcessors</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="processor/ResponseProcessor.html" title="interface in org.apache.juneau.rest.server.processor">ResponseProcessor</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-199">responseProcessors</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#responseProcessors()"><code>responseProcessors</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -491,7 +485,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="restOpArgs()">
 <h3>restOpArgs</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="arg/RestOpArg.html" title="interface in org.apache.juneau.rest.server.arg">RestOpArg</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-209">restOpArgs</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="arg/RestOpArg.html" title="interface in org.apache.juneau.rest.server.arg">RestOpArg</a>&gt;[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-206">restOpArgs</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#restOpArgs()"><code>restOpArgs</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -506,7 +500,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="partSerializer()">
 <h3>partSerializer</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartSerializer.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartSerializer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-216">partSerializer</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartSerializer.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartSerializer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-213">partSerializer</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#partSerializer()"><code>partSerializer</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -521,7 +515,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="partParser()">
 <h3>partParser</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartParser.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartParser</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-223">partParser</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartParser.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartParser</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-220">partParser</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#partParser()"><code>partParser</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -536,7 +530,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="messages()">
 <h3>messages</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-230">messages</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-227">messages</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#messages()"><code>messages</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -551,7 +545,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultRequestHeaders()">
 <h3>defaultRequestHeaders</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-237">defaultRequestHeaders</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-234">defaultRequestHeaders</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#defaultRequestHeaders()"><code>defaultRequestHeaders</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -566,7 +560,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultResponseHeaders()">
 <h3>defaultResponseHeaders</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-244">defaultResponseHeaders</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-241">defaultResponseHeaders</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#defaultResponseHeaders()"><code>defaultResponseHeaders</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -581,7 +575,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultRequestAttributes()">
 <h3>defaultRequestAttributes</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-251">defaultRequestAttributes</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-248">defaultRequestAttributes</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#defaultRequestAttributes()"><code>defaultRequestAttributes</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -596,7 +590,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="produces()">
 <h3>produces</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-258">produces</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-255">produces</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#produces()"><code>produces</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -611,7 +605,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="consumes()">
 <h3>consumes</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-265">consumes</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-262">consumes</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#consumes()"><code>consumes</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -626,7 +620,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultAccept()">
 <h3>defaultAccept</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-272">defaultAccept</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-269">defaultAccept</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#defaultAccept()"><code>defaultAccept</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -641,7 +635,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultContentType()">
 <h3>defaultContentType</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-279">defaultContentType</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-276">defaultContentType</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#defaultContentType()"><code>defaultContentType</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -656,7 +650,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultCharset()">
 <h3>defaultCharset</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-286">defaultCharset</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-283">defaultCharset</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#defaultCharset()"><code>defaultCharset</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -671,7 +665,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxInput()">
 <h3>maxInput</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-293">maxInput</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-290">maxInput</a></span></div>
 <div class="block">Host-declared <a href="Rest.html#maxInput()"><code>maxInput</code></a> override for this mixin's endpoints.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -686,7 +680,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="path()">
 <h3>path</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-300">path</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-297">path</a></span></div>
 <div class="block">Host-chosen single mount prefix for this mixin's endpoints (re-mount).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -701,7 +695,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="paths()">
 <h3>paths</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-307">paths</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-304">paths</a></span></div>
 <div class="block">Host-chosen multi-mount prefixes for this mixin's endpoints (re-mount).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -716,7 +710,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="noInherit()">
 <h3>noInherit</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-318">noInherit</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/Mixin.html#line-315">noInherit</a></span></div>
 <div class="block">Inheritance-cutoff list for this mixin's sub-context.
 
  <p>

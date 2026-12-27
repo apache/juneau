@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-42">Op</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-40">Op</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&gt;</span></div>
 <div class="block">The comparison operator of a declarative single-field rule.
 
@@ -105,10 +105,6 @@ loadScripts(document, 'script');</script>
 
  <p>
  Each constant also carries its lowercase wire token, for the hosts that do serialize a rule.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -216,42 +212,42 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="EQ">
 <h3>EQ</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-45">EQ</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-43">EQ</a></span></div>
 <div class="block">Matches when the tested field equals the rule value.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="NE">
 <h3>NE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-48">NE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-46">NE</a></span></div>
 <div class="block">Matches when the tested field does not equal the rule value.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="PRESENT">
 <h3>PRESENT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-51">PRESENT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-49">PRESENT</a></span></div>
 <div class="block">Matches when the tested field is non-null/non-empty (no value needed).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="ABSENT">
 <h3>ABSENT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-54">ABSENT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-52">ABSENT</a></span></div>
 <div class="block">Matches when the tested field is missing/null (no value needed).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="IN">
 <h3>IN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-57">IN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-55">IN</a></span></div>
 <div class="block">Matches when the tested field equals one of the values in the rule's value list (the value is a list).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CONTAINS">
 <h3>CONTAINS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-60">CONTAINS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-58">CONTAINS</a></span></div>
 <div class="block">Matches when the tested field (itself a list) contains the rule's value.</div>
 </section>
 </li>
@@ -266,7 +262,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-42">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-40">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -278,7 +274,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-42">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-40">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -297,7 +293,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-73">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-71">wire</a></span>()</div>
 <div class="block">Returns the lowercase wire token for this operator.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -308,7 +304,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="requiresValue()">
 <h3>requiresValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-83">requiresValue</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-81">requiresValue</a></span>()</div>
 <div class="block">Whether this operator requires a comparison value (<a href="#EQ"><code>EQ</code></a>/<a href="#NE"><code>NE</code></a>/<a href="#IN"><code>IN</code></a>/<a href="#CONTAINS"><code>CONTAINS</code></a>).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -320,7 +316,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="isCollectionOp()">
 <h3>isCollectionOp</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-95">isCollectionOp</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Op.html#line-93">isCollectionOp</a></span>()</div>
 <div class="block">Whether this operator is a collection operator (<a href="#IN"><code>IN</code></a>/<a href="#CONTAINS"><code>CONTAINS</code></a>).
 
  <p>

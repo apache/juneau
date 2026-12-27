@@ -93,7 +93,7 @@
 <span class="source-line-no">080</span><span id="line-80">               Column.create("submitted").label("Submitted").render("timestamp"),</span>
 <span class="source-line-no">081</span><span id="line-81">               Column.create("state").label("State").render(PillRenders.jobState()),</span>
 <span class="source-line-no">082</span><span id="line-82">               Column.create("result.message").label("Result"))</span>
-<span class="source-line-no">083</span><span id="line-83">            .ribbon(Ribbons.standard()</span>
+<span class="source-line-no">083</span><span id="line-83">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
 <span class="source-line-no">084</span><span id="line-84">               .create(RibbonItem.dialog("restock").title("Restock").endpoint("/console/ops/jobs/restock").method(Method.POST).form("/console/ops/jobs/restock-form"))</span>
 <span class="source-line-no">085</span><span id="line-85">               .build());</span>
 <span class="source-line-no">086</span><span id="line-86">   }</span>
@@ -113,7 +113,7 @@
 <span class="source-line-no">100</span><span id="line-100">               .detail(JobLogRegion.Detail.of("fieldGrid", RegionDef.Field.of("available").label("Available")))</span>
 <span class="source-line-no">101</span><span id="line-101">               .output(JobLogRegion.Output.field("available").from("row.available"))</span>
 <span class="source-line-no">102</span><span id="line-102">               .toRegion()))</span>
-<span class="source-line-no">103</span><span id="line-103">            .ribbon(Ribbons.standard().build());</span>
+<span class="source-line-no">103</span><span id="line-103">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build());</span>
 <span class="source-line-no">104</span><span id="line-104">   }</span>
 <span class="source-line-no">105</span><span id="line-105"></span>
 <span class="source-line-no">106</span><span id="line-106">   private static TableSpec groomRunsTable() {</span>
@@ -126,7 +126,7 @@
 <span class="source-line-no">113</span><span id="line-113">            .detail(RowDetail.create("/console/ops/jobs/groom-runs/{id}")</span>
 <span class="source-line-no">114</span><span id="line-114">               .region(RegionDef.create("regroom").type(RegionDef.TYPE_ROW_DETAIL).populate("petstore-regroom").allowPopulators("petstore-regroom")))</span>
 <span class="source-line-no">115</span><span id="line-115">            .columnConfig(true)</span>
-<span class="source-line-no">116</span><span id="line-116">            .ribbon(Ribbons.standard()</span>
+<span class="source-line-no">116</span><span id="line-116">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
 <span class="source-line-no">117</span><span id="line-117">               .create(RibbonItem.dialog("groom").title("Groom").endpoint("/console/ops/jobs/groom").method(Method.POST).form("/console/ops/jobs/groom-form"))</span>
 <span class="source-line-no">118</span><span id="line-118">               .refreshId("groom-refresh")</span>
 <span class="source-line-no">119</span><span id="line-119">               .build());</span>
@@ -140,21 +140,22 @@
 <span class="source-line-no">127</span><span id="line-127">   public static PageSpec audit() {</span>
 <span class="source-line-no">128</span><span id="line-128">      return PageSpec.create().tab("ops/audit").toolkit("views", "datatables-buttons")</span>
 <span class="source-line-no">129</span><span id="line-129">         .table(TableSpec.create("audit").dataMode(DataMode.SERVER).dataUrl("/console/ops/audit/query")</span>
-<span class="source-line-no">130</span><span id="line-130">            .operators(SearchOperatorSet.standard())</span>
-<span class="source-line-no">131</span><span id="line-131">            .defaultOrder("at", Sort.DESC)</span>
-<span class="source-line-no">132</span><span id="line-132">            .detail(RowDetails.audit())</span>
-<span class="source-line-no">133</span><span id="line-133">            .columns(</span>
-<span class="source-line-no">134</span><span id="line-134">               Column.create("id").label("Id").defaultVisible(false),</span>
-<span class="source-line-no">135</span><span id="line-135">               Column.create("at").label("When").render("timestamp").searchType(SearchType.TIMESTAMP),</span>
-<span class="source-line-no">136</span><span id="line-136">               Column.create("actor").label("Actor").searchType(SearchType.TEXT),</span>
-<span class="source-line-no">137</span><span id="line-137">               Column.create("action").label("Action").render(PillRenders.auditAction()).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">138</span><span id="line-138">               Column.create("entity").label("Entity").render(PillRenders.entity()).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">139</span><span id="line-139">               Column.create("entityId").label("Id").searchType(SearchType.TEXT),</span>
-<span class="source-line-no">140</span><span id="line-140">               Column.create("detail").label("Detail").searchType(SearchType.TEXT))</span>
-<span class="source-line-no">141</span><span id="line-141">            .columnConfig(true)</span>
-<span class="source-line-no">142</span><span id="line-142">            .ribbon(Ribbons.standard().build()));</span>
-<span class="source-line-no">143</span><span id="line-143">   }</span>
-<span class="source-line-no">144</span><span id="line-144">}</span>
+<span class="source-line-no">130</span><span id="line-130">            .stickyHeader("40vh")</span>
+<span class="source-line-no">131</span><span id="line-131">            .operators(SearchOperatorSet.standard())</span>
+<span class="source-line-no">132</span><span id="line-132">            .defaultOrder("at", Sort.DESC)</span>
+<span class="source-line-no">133</span><span id="line-133">            .detail(RowDetails.audit())</span>
+<span class="source-line-no">134</span><span id="line-134">            .columns(</span>
+<span class="source-line-no">135</span><span id="line-135">               Column.create("id").label("Id").defaultVisible(false),</span>
+<span class="source-line-no">136</span><span id="line-136">               Column.create("at").label("When").render("timestamp").searchType(SearchType.TIMESTAMP),</span>
+<span class="source-line-no">137</span><span id="line-137">               Column.create("actor").label("Actor").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">138</span><span id="line-138">               Column.create("action").label("Action").render(PillRenders.auditAction()).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">139</span><span id="line-139">               Column.create("entity").label("Entity").render(PillRenders.entity()).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">140</span><span id="line-140">               Column.create("entityId").label("Id").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">141</span><span id="line-141">               Column.create("detail").label("Detail").searchType(SearchType.TEXT))</span>
+<span class="source-line-no">142</span><span id="line-142">            .columnConfig(true)</span>
+<span class="source-line-no">143</span><span id="line-143">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build()));</span>
+<span class="source-line-no">144</span><span id="line-144">   }</span>
+<span class="source-line-no">145</span><span id="line-145">}</span>
 
 
 

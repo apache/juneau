@@ -29,80 +29,78 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.marshall.swap.spi;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import org.apache.juneau.marshall.*;</span>
-<span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">/**</span>
-<span class="source-line-no">022</span><span id="line-22"> * Identifies a class as being a surrogate class.</span>
-<span class="source-line-no">023</span><span id="line-23"> *</span>
-<span class="source-line-no">024</span><span id="line-24"> * &lt;p&gt;</span>
-<span class="source-line-no">025</span><span id="line-25"> * Surrogate classes are used in place of other classes during serialization.</span>
-<span class="source-line-no">026</span><span id="line-26"> * &lt;br&gt;For example, you may want to use a surrogate class to change the names or order of bean properties on a bean.</span>
-<span class="source-line-no">027</span><span id="line-27"> *</span>
-<span class="source-line-no">028</span><span id="line-28"> * &lt;p&gt;</span>
-<span class="source-line-no">029</span><span id="line-29"> * This interface has no methods to implement.</span>
-<span class="source-line-no">030</span><span id="line-30"> * &lt;br&gt;It's simply used by the framework to identify the class as a surrogate class when specified as a swap.</span>
-<span class="source-line-no">031</span><span id="line-31"> *</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;p&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> * The following is an example of a surrogate class change changes a property name:</span>
-<span class="source-line-no">034</span><span id="line-34"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> *    &lt;jk&gt;public class&lt;/jk&gt; MySurrogate &lt;jk&gt;implements&lt;/jk&gt; Surrogate {</span>
-<span class="source-line-no">036</span><span id="line-36"> *</span>
-<span class="source-line-no">037</span><span id="line-37"> *       &lt;jc&gt;// Public constructor that wraps the normal object during serialization.&lt;/jc&gt;</span>
-<span class="source-line-no">038</span><span id="line-38"> *       &lt;jk&gt;public&lt;/jk&gt; MySurrogate(NormalClass &lt;jv&gt;object&lt;/jv&gt;) {...}</span>
-<span class="source-line-no">039</span><span id="line-39"> *</span>
-<span class="source-line-no">040</span><span id="line-40"> *       &lt;jc&gt;// Public no-arg constructor using during parsing.&lt;/jc&gt;</span>
-<span class="source-line-no">041</span><span id="line-41"> *       &lt;jc&gt;// Not required if only used during serializing.&lt;/jc&gt;</span>
-<span class="source-line-no">042</span><span id="line-42"> *       &lt;jk&gt;public&lt;/jk&gt; MySurrogate() {...}</span>
-<span class="source-line-no">043</span><span id="line-43"> *</span>
-<span class="source-line-no">044</span><span id="line-44"> *       &lt;jc&gt;// Public method that converts surrogate back into normal object during parsing.&lt;/jc&gt;</span>
-<span class="source-line-no">045</span><span id="line-45"> *       &lt;jc&gt;// The method name can be anything (e.g. "build", "create", etc...).&lt;/jc&gt;</span>
-<span class="source-line-no">046</span><span id="line-46"> *       &lt;jc&gt;// Not required if only used during serializing.&lt;/jc&gt;</span>
-<span class="source-line-no">047</span><span id="line-47"> *       &lt;jk&gt;public&lt;/jk&gt; NormalClass unswap() {...}</span>
-<span class="source-line-no">048</span><span id="line-48"> *    }</span>
-<span class="source-line-no">049</span><span id="line-49"> * &lt;/p&gt;</span>
-<span class="source-line-no">050</span><span id="line-50"> *</span>
-<span class="source-line-no">051</span><span id="line-51"> * &lt;p&gt;</span>
-<span class="source-line-no">052</span><span id="line-52"> * Surrogate classes are associated with serializers and parsers using the {@link org.apache.juneau.marshall.MarshallingContext.Builder#swaps(Class...) MarshallingContext.Builder#swaps(Class...)}</span>
-<span class="source-line-no">053</span><span id="line-53"> * method.</span>
-<span class="source-line-no">054</span><span id="line-54"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">055</span><span id="line-55"> *    JsonSerializer &lt;jv&gt;serializer&lt;/jv&gt; = JsonSerializer</span>
-<span class="source-line-no">056</span><span id="line-56"> *       .&lt;jsm&gt;create&lt;/jsm&gt;()</span>
-<span class="source-line-no">057</span><span id="line-57"> *       .swaps(MySurrogate.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">058</span><span id="line-58"> *       .build();</span>
-<span class="source-line-no">059</span><span id="line-59"> *</span>
-<span class="source-line-no">060</span><span id="line-60"> *    JsonParser &lt;jv&gt;parser&lt;/jv&gt; = JsonParser</span>
-<span class="source-line-no">061</span><span id="line-61"> *       .&lt;jsm&gt;create&lt;/jsm&gt;()</span>
-<span class="source-line-no">062</span><span id="line-62"> *       .swaps(MySurrogate.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">063</span><span id="line-63"> *       .build();</span>
-<span class="source-line-no">064</span><span id="line-64"> * &lt;/p&gt;</span>
-<span class="source-line-no">065</span><span id="line-65"> *</span>
-<span class="source-line-no">066</span><span id="line-66"> * &lt;p&gt;</span>
-<span class="source-line-no">067</span><span id="line-67"> * Surrogates can also be associated using the {@link Swap @Swap} annotation.</span>
-<span class="source-line-no">068</span><span id="line-68"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">069</span><span id="line-69"> *    &lt;ja&gt;@Swap&lt;/ja&gt;(MySurrogate.&lt;jk&gt;class&lt;/jk&gt;)</span>
-<span class="source-line-no">070</span><span id="line-70"> *    &lt;jk&gt;public class&lt;/jk&gt; NormalClass {...}</span>
-<span class="source-line-no">071</span><span id="line-71"> * &lt;/p&gt;</span>
-<span class="source-line-no">072</span><span id="line-72"> *</span>
-<span class="source-line-no">073</span><span id="line-73"> * &lt;p&gt;</span>
-<span class="source-line-no">074</span><span id="line-74"> * On a side note, a surrogate class is functionally equivalent to the following {@link ObjectSwap}</span>
-<span class="source-line-no">075</span><span id="line-75"> * implementation:</span>
-<span class="source-line-no">076</span><span id="line-76"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">077</span><span id="line-77"> *    &lt;jk&gt;public class&lt;/jk&gt; MySurrogate &lt;jk&gt;extends&lt;/jk&gt; ObjectSwap&amp;lt;NormalClass,MySurrogate&amp;gt; {</span>
-<span class="source-line-no">078</span><span id="line-78"> *       &lt;jk&gt;public&lt;/jk&gt; MySurrogate swap(NormalClass &lt;jv&gt;object&lt;/jv&gt;) &lt;jk&gt;throws&lt;/jk&gt; SerializeException {</span>
-<span class="source-line-no">079</span><span id="line-79"> *          &lt;jk&gt;return new&lt;/jk&gt; MySurrogate(&lt;jv&gt;object&lt;/jv&gt;);</span>
-<span class="source-line-no">080</span><span id="line-80"> *       }</span>
-<span class="source-line-no">081</span><span id="line-81"> *       &lt;jk&gt;public&lt;/jk&gt; NormalClass unswap(MySurrogate &lt;jv&gt;surrogate&lt;/jv&gt;, ClassMeta&amp;lt;?&amp;gt; &lt;jv&gt;hint&lt;/jv&gt;) &lt;jk&gt;throws&lt;/jk&gt; ParseException {</span>
-<span class="source-line-no">082</span><span id="line-82"> *          &lt;jk&gt;return&lt;/jk&gt; &lt;jv&gt;surrogate&lt;/jv&gt;.unswap();</span>
-<span class="source-line-no">083</span><span id="line-83"> *       }</span>
-<span class="source-line-no">084</span><span id="line-84"> *    }</span>
-<span class="source-line-no">085</span><span id="line-85"> * &lt;/p&gt;</span>
-<span class="source-line-no">086</span><span id="line-86"> *</span>
-<span class="source-line-no">087</span><span id="line-87"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">088</span><span id="line-88"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SurrogateClasses"&gt;Surrogate Classes&lt;/a&gt;</span>
-<span class="source-line-no">089</span><span id="line-89"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/Swaps"&gt;Swap&lt;/a&gt;</span>
-<span class="source-line-no">090</span><span id="line-90"> * &lt;/ul&gt;</span>
-<span class="source-line-no">091</span><span id="line-91"> */</span>
-<span class="source-line-no">092</span><span id="line-92">public interface Surrogate {}</span>
+<span class="source-line-no">019</span><span id="line-19">/**</span>
+<span class="source-line-no">020</span><span id="line-20"> * Identifies a class as being a surrogate class.</span>
+<span class="source-line-no">021</span><span id="line-21"> *</span>
+<span class="source-line-no">022</span><span id="line-22"> * &lt;p&gt;</span>
+<span class="source-line-no">023</span><span id="line-23"> * Surrogate classes are used in place of other classes during serialization.</span>
+<span class="source-line-no">024</span><span id="line-24"> * &lt;br&gt;For example, you may want to use a surrogate class to change the names or order of bean properties on a bean.</span>
+<span class="source-line-no">025</span><span id="line-25"> *</span>
+<span class="source-line-no">026</span><span id="line-26"> * &lt;p&gt;</span>
+<span class="source-line-no">027</span><span id="line-27"> * This interface has no methods to implement.</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;br&gt;It's simply used by the framework to identify the class as a surrogate class when specified as a swap.</span>
+<span class="source-line-no">029</span><span id="line-29"> *</span>
+<span class="source-line-no">030</span><span id="line-30"> * &lt;p&gt;</span>
+<span class="source-line-no">031</span><span id="line-31"> * The following is an example of a surrogate class change changes a property name:</span>
+<span class="source-line-no">032</span><span id="line-32"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">033</span><span id="line-33"> *    &lt;jk&gt;public class&lt;/jk&gt; MySurrogate &lt;jk&gt;implements&lt;/jk&gt; Surrogate {</span>
+<span class="source-line-no">034</span><span id="line-34"> *</span>
+<span class="source-line-no">035</span><span id="line-35"> *       &lt;jc&gt;// Public constructor that wraps the normal object during serialization.&lt;/jc&gt;</span>
+<span class="source-line-no">036</span><span id="line-36"> *       &lt;jk&gt;public&lt;/jk&gt; MySurrogate(NormalClass &lt;jv&gt;object&lt;/jv&gt;) {...}</span>
+<span class="source-line-no">037</span><span id="line-37"> *</span>
+<span class="source-line-no">038</span><span id="line-38"> *       &lt;jc&gt;// Public no-arg constructor using during parsing.&lt;/jc&gt;</span>
+<span class="source-line-no">039</span><span id="line-39"> *       &lt;jc&gt;// Not required if only used during serializing.&lt;/jc&gt;</span>
+<span class="source-line-no">040</span><span id="line-40"> *       &lt;jk&gt;public&lt;/jk&gt; MySurrogate() {...}</span>
+<span class="source-line-no">041</span><span id="line-41"> *</span>
+<span class="source-line-no">042</span><span id="line-42"> *       &lt;jc&gt;// Public method that converts surrogate back into normal object during parsing.&lt;/jc&gt;</span>
+<span class="source-line-no">043</span><span id="line-43"> *       &lt;jc&gt;// The method name can be anything (e.g. "build", "create", etc...).&lt;/jc&gt;</span>
+<span class="source-line-no">044</span><span id="line-44"> *       &lt;jc&gt;// Not required if only used during serializing.&lt;/jc&gt;</span>
+<span class="source-line-no">045</span><span id="line-45"> *       &lt;jk&gt;public&lt;/jk&gt; NormalClass unswap() {...}</span>
+<span class="source-line-no">046</span><span id="line-46"> *    }</span>
+<span class="source-line-no">047</span><span id="line-47"> * &lt;/p&gt;</span>
+<span class="source-line-no">048</span><span id="line-48"> *</span>
+<span class="source-line-no">049</span><span id="line-49"> * &lt;p&gt;</span>
+<span class="source-line-no">050</span><span id="line-50"> * Surrogate classes are associated with serializers and parsers using the {@link org.apache.juneau.marshall.MarshallingContext.Builder#swaps(Class...) MarshallingContext.Builder#swaps(Class...)}</span>
+<span class="source-line-no">051</span><span id="line-51"> * method.</span>
+<span class="source-line-no">052</span><span id="line-52"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">053</span><span id="line-53"> *    JsonSerializer &lt;jv&gt;serializer&lt;/jv&gt; = JsonSerializer</span>
+<span class="source-line-no">054</span><span id="line-54"> *       .&lt;jsm&gt;create&lt;/jsm&gt;()</span>
+<span class="source-line-no">055</span><span id="line-55"> *       .swaps(MySurrogate.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">056</span><span id="line-56"> *       .build();</span>
+<span class="source-line-no">057</span><span id="line-57"> *</span>
+<span class="source-line-no">058</span><span id="line-58"> *    JsonParser &lt;jv&gt;parser&lt;/jv&gt; = JsonParser</span>
+<span class="source-line-no">059</span><span id="line-59"> *       .&lt;jsm&gt;create&lt;/jsm&gt;()</span>
+<span class="source-line-no">060</span><span id="line-60"> *       .swaps(MySurrogate.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">061</span><span id="line-61"> *       .build();</span>
+<span class="source-line-no">062</span><span id="line-62"> * &lt;/p&gt;</span>
+<span class="source-line-no">063</span><span id="line-63"> *</span>
+<span class="source-line-no">064</span><span id="line-64"> * &lt;p&gt;</span>
+<span class="source-line-no">065</span><span id="line-65"> * Surrogates can also be associated using the {@link org.apache.juneau.marshall.Swap @Swap} annotation.</span>
+<span class="source-line-no">066</span><span id="line-66"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">067</span><span id="line-67"> *    &lt;ja&gt;@Swap&lt;/ja&gt;(MySurrogate.&lt;jk&gt;class&lt;/jk&gt;)</span>
+<span class="source-line-no">068</span><span id="line-68"> *    &lt;jk&gt;public class&lt;/jk&gt; NormalClass {...}</span>
+<span class="source-line-no">069</span><span id="line-69"> * &lt;/p&gt;</span>
+<span class="source-line-no">070</span><span id="line-70"> *</span>
+<span class="source-line-no">071</span><span id="line-71"> * &lt;p&gt;</span>
+<span class="source-line-no">072</span><span id="line-72"> * On a side note, a surrogate class is functionally equivalent to the following {@link ObjectSwap}</span>
+<span class="source-line-no">073</span><span id="line-73"> * implementation:</span>
+<span class="source-line-no">074</span><span id="line-74"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">075</span><span id="line-75"> *    &lt;jk&gt;public class&lt;/jk&gt; MySurrogate &lt;jk&gt;extends&lt;/jk&gt; ObjectSwap&amp;lt;NormalClass,MySurrogate&amp;gt; {</span>
+<span class="source-line-no">076</span><span id="line-76"> *       &lt;jk&gt;public&lt;/jk&gt; MySurrogate swap(NormalClass &lt;jv&gt;object&lt;/jv&gt;) &lt;jk&gt;throws&lt;/jk&gt; SerializeException {</span>
+<span class="source-line-no">077</span><span id="line-77"> *          &lt;jk&gt;return new&lt;/jk&gt; MySurrogate(&lt;jv&gt;object&lt;/jv&gt;);</span>
+<span class="source-line-no">078</span><span id="line-78"> *       }</span>
+<span class="source-line-no">079</span><span id="line-79"> *       &lt;jk&gt;public&lt;/jk&gt; NormalClass unswap(MySurrogate &lt;jv&gt;surrogate&lt;/jv&gt;, ClassMeta&amp;lt;?&amp;gt; &lt;jv&gt;hint&lt;/jv&gt;) &lt;jk&gt;throws&lt;/jk&gt; ParseException {</span>
+<span class="source-line-no">080</span><span id="line-80"> *          &lt;jk&gt;return&lt;/jk&gt; &lt;jv&gt;surrogate&lt;/jv&gt;.unswap();</span>
+<span class="source-line-no">081</span><span id="line-81"> *       }</span>
+<span class="source-line-no">082</span><span id="line-82"> *    }</span>
+<span class="source-line-no">083</span><span id="line-83"> * &lt;/p&gt;</span>
+<span class="source-line-no">084</span><span id="line-84"> *</span>
+<span class="source-line-no">085</span><span id="line-85"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">086</span><span id="line-86"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/SurrogateClasses"&gt;Surrogate Classes&lt;/a&gt;</span>
+<span class="source-line-no">087</span><span id="line-87"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/Swaps"&gt;Swap&lt;/a&gt;</span>
+<span class="source-line-no">088</span><span id="line-88"> * &lt;/ul&gt;</span>
+<span class="source-line-no">089</span><span id="line-89"> */</span>
+<span class="source-line-no">090</span><span id="line-90">public interface Surrogate {}</span>
 
 
 

@@ -46,16 +46,16 @@
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> i(String k) { <strong class="jxr_keyword">return</strong> ((Number)r().get(k)).intValue(); }
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String s(String k) { <strong class="jxr_keyword">return</strong> (String)r().get(k); }
 <a class="jxr_linenumber" name="L40" href="#L40">40</a>  
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  	@Test <strong class="jxr_keyword">void</strong> a01_directPostSubstitutesRowAndSendsCsrf() {
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  	@Test <strong class="jxr_keyword">void</strong> a01_directPostSubstitutesRowAndSendsRequestToken() {
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  		assertEquals(1, i(<span class="jxr_string">"a01_calls"</span>));
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  		assertEquals(<span class="jxr_string">"/x/INC-7/ack"</span>, s(<span class="jxr_string">"a01_url"</span>));
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  		assertEquals(<span class="jxr_string">"POST"</span>, s(<span class="jxr_string">"a01_method"</span>));
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, r().get(<span class="jxr_string">"a01_csrf"</span>));
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, r().get(<span class="jxr_string">"a01_requestToken"</span>));
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  		assertEquals(<span class="jxr_string">"success"</span>, s(<span class="jxr_string">"a01_outcome"</span>));
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  		assertEquals(<span class="jxr_string">"done"</span>, s(<span class="jxr_string">"a01_message"</span>));
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  	}
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	@Test <strong class="jxr_keyword">void</strong> a02_csrfFallsBackToBodyAndFailsClosed() {
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	@Test <strong class="jxr_keyword">void</strong> a02_requestTokenFallsBackToBodyAndFailsClosed() {
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, r().get(<span class="jxr_string">"a02_bodyFallbackSent"</span>));
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  		assertEquals(0, i(<span class="jxr_string">"a02_missingSent"</span>));
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  		assertEquals(<span class="jxr_string">"refusal"</span>, s(<span class="jxr_string">"a02_missingOutcome"</span>));
@@ -210,7 +210,7 @@
 <a class="jxr_linenumber" name="L202" href="#L202">202</a> 	}
 <a class="jxr_linenumber" name="L203" href="#L203">203</a> 
 <a class="jxr_linenumber" name="L204" href="#L204">204</a> 	@Test <strong class="jxr_keyword">void</strong> i01_aResultFormUrlFromTheBodyMustBeTrusted() {
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> k : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"evil"</span>, <span class="jxr_string">"backslash"</span>, <span class="jxr_string">"lead"</span>, <span class="jxr_string">"trail"</span>, <span class="jxr_string">"proto"</span>}) {
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> k : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"other"</span>, <span class="jxr_string">"backslash"</span>, <span class="jxr_string">"lead"</span>, <span class="jxr_string">"trail"</span>, <span class="jxr_string">"proto"</span>}) {
 <a class="jxr_linenumber" name="L206" href="#L206">206</a> 			assertEquals(0, i(<span class="jxr_string">"i_"</span> + k + <span class="jxr_string">"_gets"</span>), k);
 <a class="jxr_linenumber" name="L207" href="#L207">207</a> 			assertEquals(<strong class="jxr_keyword">true</strong>, r().get(<span class="jxr_string">"i_"</span> + k + <span class="jxr_string">"_notice"</span>), k);
 <a class="jxr_linenumber" name="L208" href="#L208">208</a> 		}

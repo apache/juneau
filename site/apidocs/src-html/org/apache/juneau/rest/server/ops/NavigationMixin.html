@@ -71,31 +71,29 @@
 <span class="source-line-no">058</span><span id="line-58"> *    &lt;li class='jm'&gt;{@link RestMixin#getHostContext()}</span>
 <span class="source-line-no">059</span><span id="line-59"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition"&gt;REST Server — Mixins and Multi-Mount Paths&lt;/a&gt;</span>
 <span class="source-line-no">060</span><span id="line-60"> * &lt;/ul&gt;</span>
-<span class="source-line-no">061</span><span id="line-61"> *</span>
-<span class="source-line-no">062</span><span id="line-62"> * @since 10.0.0</span>
-<span class="source-line-no">063</span><span id="line-63"> */</span>
-<span class="source-line-no">064</span><span id="line-64">@Rest</span>
-<span class="source-line-no">065</span><span id="line-65">public class NavigationMixin extends RestMixin {</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   /** No-arg constructor &amp;mdash; navigation has no configurable state. */</span>
-<span class="source-line-no">068</span><span id="line-68">   public NavigationMixin() { /* intentionally empty */ }</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   /**</span>
-<span class="source-line-no">071</span><span id="line-71">    * [GET /] - Get child resources.</span>
-<span class="source-line-no">072</span><span id="line-72">    *</span>
-<span class="source-line-no">073</span><span id="line-73">    * &lt;p&gt;</span>
-<span class="source-line-no">074</span><span id="line-74">    * Returns a bean that lists and allows navigation to the host resource's child resources, resolved</span>
-<span class="source-line-no">075</span><span id="line-75">    * against the {@linkplain RestMixin#getHostContext() host context} so the listing reflects the host's</span>
-<span class="source-line-no">076</span><span id="line-76">    * children rather than the mixin's own (empty) sub-context.</span>
-<span class="source-line-no">077</span><span id="line-77">    *</span>
-<span class="source-line-no">078</span><span id="line-78">    * @param req The HTTP request.</span>
-<span class="source-line-no">079</span><span id="line-79">    * @return The bean containing links to the child resources.</span>
-<span class="source-line-no">080</span><span id="line-80">    */</span>
-<span class="source-line-no">081</span><span id="line-81">   @RestGet(path="/", summary="Navigation page")</span>
-<span class="source-line-no">082</span><span id="line-82">   public ChildResourceDescriptions getChildren(RestRequest req) {</span>
-<span class="source-line-no">083</span><span id="line-83">      return new ChildResourceDescriptions(getHostContext(), req);</span>
-<span class="source-line-no">084</span><span id="line-84">   }</span>
-<span class="source-line-no">085</span><span id="line-85">}</span>
+<span class="source-line-no">061</span><span id="line-61"> */</span>
+<span class="source-line-no">062</span><span id="line-62">@Rest</span>
+<span class="source-line-no">063</span><span id="line-63">public class NavigationMixin extends RestMixin {</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">   /** No-arg constructor &amp;mdash; navigation has no configurable state. */</span>
+<span class="source-line-no">066</span><span id="line-66">   public NavigationMixin() { /* intentionally empty */ }</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /**</span>
+<span class="source-line-no">069</span><span id="line-69">    * [GET /] - Get child resources.</span>
+<span class="source-line-no">070</span><span id="line-70">    *</span>
+<span class="source-line-no">071</span><span id="line-71">    * &lt;p&gt;</span>
+<span class="source-line-no">072</span><span id="line-72">    * Returns a bean that lists and allows navigation to the host resource's child resources, resolved</span>
+<span class="source-line-no">073</span><span id="line-73">    * against the {@linkplain RestMixin#getHostContext() host context} so the listing reflects the host's</span>
+<span class="source-line-no">074</span><span id="line-74">    * children rather than the mixin's own (empty) sub-context.</span>
+<span class="source-line-no">075</span><span id="line-75">    *</span>
+<span class="source-line-no">076</span><span id="line-76">    * @param req The HTTP request.</span>
+<span class="source-line-no">077</span><span id="line-77">    * @return The bean containing links to the child resources.</span>
+<span class="source-line-no">078</span><span id="line-78">    */</span>
+<span class="source-line-no">079</span><span id="line-79">   @RestGet(path="/", summary="Navigation page")</span>
+<span class="source-line-no">080</span><span id="line-80">   public ChildResourceDescriptions getChildren(RestRequest req) {</span>
+<span class="source-line-no">081</span><span id="line-81">      return new ChildResourceDescriptions(getHostContext(), req);</span>
+<span class="source-line-no">082</span><span id="line-82">   }</span>
+<span class="source-line-no">083</span><span id="line-83">}</span>
 
 
 

@@ -143,25 +143,23 @@
 <span class="source-line-no">130</span><span id="line-130"> *    &lt;li class='jc'&gt;{@link org.apache.juneau.rest.server.filter.LoopbackBoundary}</span>
 <span class="source-line-no">131</span><span id="line-131"> *    &lt;li class='jm'&gt;{@link MethodSafety#check(java.util.List)}</span>
 <span class="source-line-no">132</span><span id="line-132"> * &lt;/ul&gt;</span>
-<span class="source-line-no">133</span><span id="line-133"> *</span>
-<span class="source-line-no">134</span><span id="line-134"> * @since 10.0.0</span>
-<span class="source-line-no">135</span><span id="line-135"> */</span>
-<span class="source-line-no">136</span><span id="line-136">@Target(METHOD)</span>
-<span class="source-line-no">137</span><span id="line-137">@Retention(RUNTIME)</span>
-<span class="source-line-no">138</span><span id="line-138">@Inherited</span>
-<span class="source-line-no">139</span><span id="line-139">public @interface Mutating {</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">   /**</span>
-<span class="source-line-no">142</span><span id="line-142">    * Optional note describing what this operation changes.</span>
-<span class="source-line-no">143</span><span id="line-143">    *</span>
-<span class="source-line-no">144</span><span id="line-144">    * &lt;p&gt;</span>
-<span class="source-line-no">145</span><span id="line-145">    * Included in the startup failure message when this operation is bound to a safe method, so the error can say</span>
-<span class="source-line-no">146</span><span id="line-146">    * what is at stake rather than only which method is wrong.  Has no other effect.</span>
-<span class="source-line-no">147</span><span id="line-147">    *</span>
-<span class="source-line-no">148</span><span id="line-148">    * @return The description of what this operation changes.</span>
-<span class="source-line-no">149</span><span id="line-149">    */</span>
-<span class="source-line-no">150</span><span id="line-150">   String value() default "";</span>
-<span class="source-line-no">151</span><span id="line-151">}</span>
+<span class="source-line-no">133</span><span id="line-133"> */</span>
+<span class="source-line-no">134</span><span id="line-134">@Target(METHOD)</span>
+<span class="source-line-no">135</span><span id="line-135">@Retention(RUNTIME)</span>
+<span class="source-line-no">136</span><span id="line-136">@Inherited</span>
+<span class="source-line-no">137</span><span id="line-137">public @interface Mutating {</span>
+<span class="source-line-no">138</span><span id="line-138"></span>
+<span class="source-line-no">139</span><span id="line-139">   /**</span>
+<span class="source-line-no">140</span><span id="line-140">    * Optional note describing what this operation changes.</span>
+<span class="source-line-no">141</span><span id="line-141">    *</span>
+<span class="source-line-no">142</span><span id="line-142">    * &lt;p&gt;</span>
+<span class="source-line-no">143</span><span id="line-143">    * Included in the startup failure message when this operation is bound to a safe method, so the error can say</span>
+<span class="source-line-no">144</span><span id="line-144">    * what is at stake rather than only which method is wrong.  Has no other effect.</span>
+<span class="source-line-no">145</span><span id="line-145">    *</span>
+<span class="source-line-no">146</span><span id="line-146">    * @return The description of what this operation changes.</span>
+<span class="source-line-no">147</span><span id="line-147">    */</span>
+<span class="source-line-no">148</span><span id="line-148">   String value() default "";</span>
+<span class="source-line-no">149</span><span id="line-149">}</span>
 
 
 

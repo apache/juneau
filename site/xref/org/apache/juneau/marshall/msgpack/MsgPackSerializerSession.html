@@ -247,177 +247,178 @@
 <a class="jxr_linenumber" name="L239" href="#L239">239</a> 		aType = push2(attrName, o, eType);
 <a class="jxr_linenumber" name="L240" href="#L240">240</a> 
 <a class="jxr_linenumber" name="L241" href="#L241">241</a> 		<em class="jxr_comment">// Handle recursion</em>
-<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		<strong class="jxr_keyword">if</strong> (aType == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L243" href="#L243">243</a> 			<strong class="jxr_keyword">return</strong> out.appendNull();
-<a class="jxr_linenumber" name="L244" href="#L244">244</a> 
-<a class="jxr_linenumber" name="L245" href="#L245">245</a> 		<em class="jxr_comment">// Handle Optional&lt;X&gt;</em>
-<a class="jxr_linenumber" name="L246" href="#L246">246</a> 		<strong class="jxr_keyword">if</strong> (isOptional(aType)) {
-<a class="jxr_linenumber" name="L247" href="#L247">247</a> 			o = getOptionalValue(o);
-<a class="jxr_linenumber" name="L248" href="#L248">248</a> 			eType = getOptionalType(eType);
-<a class="jxr_linenumber" name="L249" href="#L249">249</a> 			aType = getClassMetaForObject(o, object());
-<a class="jxr_linenumber" name="L250" href="#L250">250</a> 		}
-<a class="jxr_linenumber" name="L251" href="#L251">251</a> 
-<a class="jxr_linenumber" name="L252" href="#L252">252</a> 		sType = aType;
-<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		String typeName = getBeanTypeName(<strong class="jxr_keyword">this</strong>, eType, aType, pMeta);
-<a class="jxr_linenumber" name="L254" href="#L254">254</a> 
-<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		<em class="jxr_comment">// Swap if necessary</em>
-<a class="jxr_linenumber" name="L256" href="#L256">256</a> 		<strong class="jxr_keyword">var</strong> swap = aType.getSwap(<strong class="jxr_keyword">this</strong>);
-<a class="jxr_linenumber" name="L257" href="#L257">257</a> 		<strong class="jxr_keyword">if</strong> (nn(swap)) {
-<a class="jxr_linenumber" name="L258" href="#L258">258</a> 			o = swap(swap, o);
-<a class="jxr_linenumber" name="L259" href="#L259">259</a> 			sType = swap.getSwapClassMeta(<strong class="jxr_keyword">this</strong>);
-<a class="jxr_linenumber" name="L260" href="#L260">260</a> 
-<a class="jxr_linenumber" name="L261" href="#L261">261</a> 			<em class="jxr_comment">// If the getSwapClass() method returns Object, we need to figure out</em>
-<a class="jxr_linenumber" name="L262" href="#L262">262</a> 			<em class="jxr_comment">// the actual type now.</em>
-<a class="jxr_linenumber" name="L263" href="#L263">263</a> 			<strong class="jxr_keyword">if</strong> (sType.isObject())
-<a class="jxr_linenumber" name="L264" href="#L264">264</a> 				sType = getClassMetaForObject(o);
-<a class="jxr_linenumber" name="L265" href="#L265">265</a> 		}
-<a class="jxr_linenumber" name="L266" href="#L266">266</a> 
-<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		<em class="jxr_comment">// '\0' characters are considered null.</em>
-<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		<strong class="jxr_keyword">if</strong> (o == <strong class="jxr_keyword">null</strong> || (sType.isChar() &amp;&amp; ((Character)o).charValue() == 0))
-<a class="jxr_linenumber" name="L269" href="#L269">269</a> 			out.appendNull();
-<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isBean())
-<a class="jxr_linenumber" name="L271" href="#L271">271</a> 			writeBeanMap(out, toBeanMap(o), typeName);
-<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isMap()) {
-<a class="jxr_linenumber" name="L273" href="#L273">273</a> 			<strong class="jxr_keyword">if</strong> (sType.isBeanMap())
-<a class="jxr_linenumber" name="L274" href="#L274">274</a> 				writeBeanMap(out, (BeanMap)o, typeName);
-<a class="jxr_linenumber" name="L275" href="#L275">275</a> 			<strong class="jxr_keyword">else</strong>
-<a class="jxr_linenumber" name="L276" href="#L276">276</a> 				writeMap(out, (Map)o, eType);
-<a class="jxr_linenumber" name="L277" href="#L277">277</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isCollection()) {
-<a class="jxr_linenumber" name="L278" href="#L278">278</a> 			writeCollection(out, (Collection)o, eType);
-<a class="jxr_linenumber" name="L279" href="#L279">279</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isByteArray()) {
-<a class="jxr_linenumber" name="L280" href="#L280">280</a> 			<strong class="jxr_keyword">var</strong> binaryFormat = getBinaryFormat();
-<a class="jxr_linenumber" name="L281" href="#L281">281</a> 			<strong class="jxr_keyword">if</strong> (binaryFormat == BinaryFormat.NOT_SET)
-<a class="jxr_linenumber" name="L282" href="#L282">282</a> 				out.appendBinary((byte[])o);
-<a class="jxr_linenumber" name="L283" href="#L283">283</a> 			<strong class="jxr_keyword">else</strong>
-<a class="jxr_linenumber" name="L284" href="#L284">284</a> 				out.appendString(binaryFormat.format((byte[])o));
-<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isArray()) {
-<a class="jxr_linenumber" name="L286" href="#L286">286</a> 			writeCollection(out, toList(sType.<strong class="jxr_keyword">inner</strong>(), o), eType);
-<a class="jxr_linenumber" name="L287" href="#L287">287</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isBoolean()) {
-<a class="jxr_linenumber" name="L288" href="#L288">288</a> 			out.appendBoolean((Boolean)o);
-<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isNumber()) {
-<a class="jxr_linenumber" name="L290" href="#L290">290</a> 			out.appendNumber((Number)o);
-<a class="jxr_linenumber" name="L291" href="#L291">291</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isUri() || (nn(pMeta) &amp;&amp; pMeta.isUri())) {
-<a class="jxr_linenumber" name="L292" href="#L292">292</a> 			out.appendString(resolveUri(o.toString()));
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isDate()) {
-<a class="jxr_linenumber" name="L294" href="#L294">294</a> 			out.appendString(writeDate((Date)o, sType));
-<a class="jxr_linenumber" name="L295" href="#L295">295</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isCalendar()) {
-<a class="jxr_linenumber" name="L296" href="#L296">296</a> 			out.appendString(writeCalendar(o, sType));
-<a class="jxr_linenumber" name="L297" href="#L297">297</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isTemporal()) {
-<a class="jxr_linenumber" name="L298" href="#L298">298</a> 			out.appendString(writeTemporal((TemporalAccessor)o, sType));
-<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isDuration()) {
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> 			appendDuration(out, (Duration)o);
-<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isPeriod()) {
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> 			out.appendString(writePeriod((Period)o));
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isStreamable()) {
-<a class="jxr_linenumber" name="L304" href="#L304">304</a> 			<em class="jxr_comment">// MsgPack protocol requires array size in header (startArray(size)), so materialization is unavoidable.</em>
-<a class="jxr_linenumber" name="L305" href="#L305">305</a> 			writeCollection(out, toListFromStreamable(o, sType), eType);
-<a class="jxr_linenumber" name="L306" href="#L306">306</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isReader()) {
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> 			pipe((Reader)o, out, SerializerSession::handleThrown);
-<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isInputStream()) {
-<a class="jxr_linenumber" name="L309" href="#L309">309</a> 			pipe((InputStream)o, out, SerializerSession::handleThrown);
-<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		} <strong class="jxr_keyword">else</strong>
-<a class="jxr_linenumber" name="L311" href="#L311">311</a> 			out.appendString(toString(o));
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		pop();
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">return</strong> out;
-<a class="jxr_linenumber" name="L315" href="#L315">315</a> 	}
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> 
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> writeBeanMap(MsgPackOutputStream out, BeanMap&lt;?&gt; m, String typeName) <strong class="jxr_keyword">throws</strong> SerializeException {
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		<strong class="jxr_keyword">if</strong> (aType == <strong class="jxr_keyword">null</strong>) {
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 			pop();   <em class="jxr_comment">// A push is always paired with a pop, even when it returns null.</em>
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 			<strong class="jxr_keyword">return</strong> out.appendNull();
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 		}
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 		<em class="jxr_comment">// Handle Optional&lt;X&gt;</em>
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 		<strong class="jxr_keyword">if</strong> (isOptional(aType)) {
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 			o = getOptionalValue(o);
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 			eType = getOptionalType(eType);
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 			aType = getClassMetaForObject(o, object());
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 		}
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		sType = aType;
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		String typeName = getBeanTypeName(<strong class="jxr_keyword">this</strong>, eType, aType, pMeta);
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 		<em class="jxr_comment">// Swap if necessary</em>
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 		<strong class="jxr_keyword">var</strong> swap = aType.getSwap(<strong class="jxr_keyword">this</strong>);
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		<strong class="jxr_keyword">if</strong> (nn(swap)) {
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 			o = swap(swap, o);
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 			sType = swap.getSwapClassMeta(<strong class="jxr_keyword">this</strong>);
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 			<em class="jxr_comment">// If the getSwapClass() method returns Object, we need to figure out</em>
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 			<em class="jxr_comment">// the actual type now.</em>
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 			<strong class="jxr_keyword">if</strong> (sType.isObject())
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 				sType = getClassMetaForObject(o);
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		}
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 		<em class="jxr_comment">// '\0' characters are considered null.</em>
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		<strong class="jxr_keyword">if</strong> (o == <strong class="jxr_keyword">null</strong> || (sType.isChar() &amp;&amp; ((Character)o).charValue() == 0))
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 			out.appendNull();
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isBean())
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 			writeBeanMap(out, toBeanMap(o), typeName);
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isMap()) {
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 			<strong class="jxr_keyword">if</strong> (sType.isBeanMap())
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 				writeBeanMap(out, (BeanMap)o, typeName);
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 			<strong class="jxr_keyword">else</strong>
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 				writeMap(out, (Map)o, eType);
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isCollection()) {
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 			writeCollection(out, (Collection)o, eType);
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isByteArray()) {
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 			<strong class="jxr_keyword">var</strong> binaryFormat = getBinaryFormat();
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 			<strong class="jxr_keyword">if</strong> (binaryFormat == BinaryFormat.NOT_SET)
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 				out.appendBinary((byte[])o);
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 			<strong class="jxr_keyword">else</strong>
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 				out.appendString(binaryFormat.format((byte[])o));
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isArray()) {
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 			writeCollection(out, toList(sType.<strong class="jxr_keyword">inner</strong>(), o), eType);
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isBoolean()) {
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> 			out.appendBoolean((Boolean)o);
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isNumber()) {
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 			out.appendNumber((Number)o);
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isUri() || (nn(pMeta) &amp;&amp; pMeta.isUri())) {
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 			out.appendString(resolveUri(o.toString()));
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isDate()) {
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 			out.appendString(writeDate((Date)o, sType));
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isCalendar()) {
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 			out.appendString(writeCalendar(o, sType));
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isTemporal()) {
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 			out.appendString(writeTemporal((TemporalAccessor)o, sType));
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isDuration()) {
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 			appendDuration(out, (Duration)o);
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isPeriod()) {
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 			out.appendString(writePeriod((Period)o));
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isStreamable()) {
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 			<em class="jxr_comment">// MsgPack protocol requires array size in header (startArray(size)), so materialization is unavoidable.</em>
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 			writeCollection(out, toListFromStreamable(o, sType), eType);
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isReader()) {
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 			pipe((Reader)o, out, SerializerSession::handleThrown);
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (sType.isInputStream()) {
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 			pipe((InputStream)o, out, SerializerSession::handleThrown);
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		} <strong class="jxr_keyword">else</strong>
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 			out.appendString(toString(o));
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		pop();
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		<strong class="jxr_keyword">return</strong> out;
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 	}
 <a class="jxr_linenumber" name="L318" href="#L318">318</a> 
-<a class="jxr_linenumber" name="L319" href="#L319">319</a> 		Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> writeBeanMap(MsgPackOutputStream out, BeanMap&lt;?&gt; m, String typeName) <strong class="jxr_keyword">throws</strong> SerializeException {
 <a class="jxr_linenumber" name="L320" href="#L320">320</a> 
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		<strong class="jxr_keyword">var</strong> values = <strong class="jxr_keyword">new</strong> ArrayList&lt;BeanPropertyValue&gt;();
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);
 <a class="jxr_linenumber" name="L322" href="#L322">322</a> 
-<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">if</strong> (nn(typeName)) {
-<a class="jxr_linenumber" name="L324" href="#L324">324</a> 			BeanPropertyMeta pm = m.getMeta().getTypeProperty();
-<a class="jxr_linenumber" name="L325" href="#L325">325</a> 			values.add(<strong class="jxr_keyword">new</strong> BeanPropertyValue(pm, pm.getName(), typeName, <strong class="jxr_keyword">null</strong>));
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		}
-<a class="jxr_linenumber" name="L327" href="#L327">327</a> 
-<a class="jxr_linenumber" name="L328" href="#L328">328</a> 		m.forEachValue(checkNull, (pMeta, key, value, thrown) -&gt; {
-<a class="jxr_linenumber" name="L329" href="#L329">329</a> 			<strong class="jxr_keyword">if</strong> (nn(thrown)) {
-<a class="jxr_linenumber" name="L330" href="#L330">330</a> 				onBeanGetterException(pMeta, thrown);
-<a class="jxr_linenumber" name="L331" href="#L331">331</a> 				<strong class="jxr_keyword">return</strong>;
-<a class="jxr_linenumber" name="L332" href="#L332">332</a> 			}
-<a class="jxr_linenumber" name="L333" href="#L333">333</a> 			<strong class="jxr_keyword">var</strong> p = <strong class="jxr_keyword">new</strong> BeanPropertyValue(pMeta, key, value, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L334" href="#L334">334</a> 
-<a class="jxr_linenumber" name="L335" href="#L335">335</a> 			<strong class="jxr_keyword">if</strong> ((! isKeepNullProperties()) &amp;&amp; willRecurse(p)) {
-<a class="jxr_linenumber" name="L336" href="#L336">336</a> 				<strong class="jxr_keyword">return</strong>; <em class="jxr_comment">// Must handle the case where recursion occurs and property is not serialized.</em>
-<a class="jxr_linenumber" name="L337" href="#L337">337</a> 			}
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 
-<a class="jxr_linenumber" name="L339" href="#L339">339</a> 			values.add(p);
-<a class="jxr_linenumber" name="L340" href="#L340">340</a> 		});
-<a class="jxr_linenumber" name="L341" href="#L341">341</a> 
-<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		out.startMap(values.size());
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">var</strong> values = <strong class="jxr_keyword">new</strong> ArrayList&lt;BeanPropertyValue&gt;();
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">if</strong> (nn(typeName)) {
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 			BeanPropertyMeta pm = m.getMeta().getTypeProperty();
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> 			values.add(<strong class="jxr_keyword">new</strong> BeanPropertyValue(pm, pm.getName(), typeName, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> 		}
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> 
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> 		m.forEachValue(checkNull, (pMeta, key, value, thrown) -&gt; {
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> 			<strong class="jxr_keyword">if</strong> (nn(thrown)) {
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> 				onBeanGetterException(pMeta, thrown);
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 				<strong class="jxr_keyword">return</strong>;
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 			}
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 			<strong class="jxr_keyword">var</strong> p = <strong class="jxr_keyword">new</strong> BeanPropertyValue(pMeta, key, value, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 			<strong class="jxr_keyword">if</strong> ((! isKeepNullProperties()) &amp;&amp; willRecurse(p)) {
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 				<strong class="jxr_keyword">return</strong>; <em class="jxr_comment">// Must handle the case where recursion occurs and property is not serialized.</em>
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 			}
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> 
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 			values.add(p);
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		});
 <a class="jxr_linenumber" name="L343" href="#L343">343</a> 
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> 		values.forEach(x -&gt; {
-<a class="jxr_linenumber" name="L345" href="#L345">345</a> 			BeanPropertyMeta pMeta = x.getMeta();
-<a class="jxr_linenumber" name="L346" href="#L346">346</a> 			<strong class="jxr_keyword">if</strong> (pMeta.canRead()) {
-<a class="jxr_linenumber" name="L347" href="#L347">347</a> 				ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) x.getBeanInfo();
-<a class="jxr_linenumber" name="L348" href="#L348">348</a> 				String key = x.getName();
-<a class="jxr_linenumber" name="L349" href="#L349">349</a> 				Object value = x.getValue();
-<a class="jxr_linenumber" name="L350" href="#L350">350</a> 				writeAnything(out, key, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L351" href="#L351">351</a> 				writeAnything(out, value, cMeta, key, pMeta);
-<a class="jxr_linenumber" name="L352" href="#L352">352</a> 			}
-<a class="jxr_linenumber" name="L353" href="#L353">353</a> 		});
-<a class="jxr_linenumber" name="L354" href="#L354">354</a> 	}
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> 
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> writeCollection(MsgPackOutputStream out, Collection c, ClassMeta&lt;?&gt; type) <strong class="jxr_keyword">throws</strong> SerializeException {
-<a class="jxr_linenumber" name="L357" href="#L357">357</a> 		<strong class="jxr_keyword">var</strong> elementType = type.getElementType();
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> 		List&lt;Object&gt; l = listOfSize(c.size());
-<a class="jxr_linenumber" name="L359" href="#L359">359</a> 		c = sort(c);
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		l.addAll(c);
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		out.startArray(l.size());
-<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		l.forEach(x -&gt; writeAnything(out, x, elementType, <span class="jxr_string">"&lt;iterator&gt;"</span>, <strong class="jxr_keyword">null</strong>));
-<a class="jxr_linenumber" name="L363" href="#L363">363</a> 	}
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> 
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> writeMap(MsgPackOutputStream out, Map m, ClassMeta&lt;?&gt; type) <strong class="jxr_keyword">throws</strong> SerializeException {
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> 		out.startMap(values.size());
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> 
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> 		values.forEach(x -&gt; {
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> 			BeanPropertyMeta pMeta = x.getMeta();
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> 			<strong class="jxr_keyword">if</strong> (pMeta.canRead()) {
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> 				ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) x.getBeanInfo();
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 				String key = x.getName();
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 				Object value = x.getValue();
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 				writeAnything(out, key, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> 				writeAnything(out, value, cMeta, key, pMeta);
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> 			}
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		});
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> 	}
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> 
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> writeCollection(MsgPackOutputStream out, Collection c, ClassMeta&lt;?&gt; type) <strong class="jxr_keyword">throws</strong> SerializeException {
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 		<strong class="jxr_keyword">var</strong> elementType = type.getElementType();
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		List&lt;Object&gt; l = listOfSize(c.size());
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		c = sort(c);
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		l.addAll(c);
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 		out.startArray(l.size());
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 		l.forEach(x -&gt; writeAnything(out, x, elementType, <span class="jxr_string">"&lt;iterator&gt;"</span>, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 	}
 <a class="jxr_linenumber" name="L366" href="#L366">366</a> 
-<a class="jxr_linenumber" name="L367" href="#L367">367</a> 		<strong class="jxr_keyword">var</strong> keyType = type.getKeyType();
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> 		<strong class="jxr_keyword">var</strong> valueType = type.getValueType();
-<a class="jxr_linenumber" name="L369" href="#L369">369</a> 
-<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		m = sort(m);
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> writeMap(MsgPackOutputStream out, Map m, ClassMeta&lt;?&gt; type) <strong class="jxr_keyword">throws</strong> SerializeException {
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> 
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> 		<strong class="jxr_keyword">var</strong> keyType = type.getKeyType();
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">var</strong> valueType = type.getValueType();
 <a class="jxr_linenumber" name="L371" href="#L371">371</a> 
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		<em class="jxr_comment">// The map size may change as we're iterating over it, so</em>
-<a class="jxr_linenumber" name="L373" href="#L373">373</a> 		<em class="jxr_comment">// grab a snapshot of the entries in a separate list.</em>
-<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		List&lt;SimpleMapEntry&gt; entries = listOfSize(m.size());
-<a class="jxr_linenumber" name="L375" href="#L375">375</a> 		m.forEach((k, v) -&gt; entries.add(<strong class="jxr_keyword">new</strong> SimpleMapEntry(k, v)));
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> 
-<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		out.startMap(entries.size());
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		m = sort(m);
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> 
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		<em class="jxr_comment">// The map size may change as we're iterating over it, so</em>
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 		<em class="jxr_comment">// grab a snapshot of the entries in a separate list.</em>
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 		List&lt;SimpleMapEntry&gt; entries = listOfSize(m.size());
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		m.forEach((k, v) -&gt; entries.add(<strong class="jxr_keyword">new</strong> SimpleMapEntry(k, v)));
 <a class="jxr_linenumber" name="L378" href="#L378">378</a> 
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		entries.forEach(x -&gt; {
-<a class="jxr_linenumber" name="L380" href="#L380">380</a> 			Object value = x.value();
-<a class="jxr_linenumber" name="L381" href="#L381">381</a> 			Object key = generalize(x.key(), keyType);
-<a class="jxr_linenumber" name="L382" href="#L382">382</a> 			writeAnything(out, key, keyType, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L383" href="#L383">383</a> 			writeAnything(out, value, valueType, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		});
-<a class="jxr_linenumber" name="L385" href="#L385">385</a> 	}
-<a class="jxr_linenumber" name="L386" href="#L386">386</a> 
-<a class="jxr_linenumber" name="L387" href="#L387">387</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">boolean</strong> willRecurse(BeanPropertyValue v) <strong class="jxr_keyword">throws</strong> SerializeException {
-<a class="jxr_linenumber" name="L388" href="#L388">388</a> 		<strong class="jxr_keyword">var</strong> aType = push2(v.getName(), v.getValue(), (ClassMeta&lt;?&gt;) v.getBeanInfo());
-<a class="jxr_linenumber" name="L389" href="#L389">389</a> 		<strong class="jxr_keyword">if</strong> (nn(aType))
-<a class="jxr_linenumber" name="L390" href="#L390">390</a> 			pop();
-<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		<strong class="jxr_keyword">return</strong> aType == <strong class="jxr_keyword">null</strong>;
-<a class="jxr_linenumber" name="L392" href="#L392">392</a> 	}
-<a class="jxr_linenumber" name="L393" href="#L393">393</a> 
-<a class="jxr_linenumber" name="L394" href="#L394">394</a> 	@Override <em class="jxr_comment">/* Overridden from SerializerSession */</em>
-<a class="jxr_linenumber" name="L395" href="#L395">395</a> 	<strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> doWrite(SerializerPipe out, Object o) <strong class="jxr_keyword">throws</strong> IOException, SerializeException {
-<a class="jxr_linenumber" name="L396" href="#L396">396</a> 		writeAnything(getMsgPackOutputStream(out), o, getExpectedRootType(o), <span class="jxr_string">"root"</span>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L397" href="#L397">397</a> 	}
-<a class="jxr_linenumber" name="L398" href="#L398">398</a> 
-<a class="jxr_linenumber" name="L399" href="#L399">399</a> 	@Override
-<a class="jxr_linenumber" name="L400" href="#L400">400</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">boolean</strong> isAddBeanTypes() { <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">super</strong>.isAddBeanTypes(); }
-<a class="jxr_linenumber" name="L401" href="#L401">401</a> 
-<a class="jxr_linenumber" name="L402" href="#L402">402</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> appendDuration(MsgPackOutputStream out, Duration value) {
-<a class="jxr_linenumber" name="L403" href="#L403">403</a> 		<strong class="jxr_keyword">var</strong> f = getDurationFormat();
-<a class="jxr_linenumber" name="L404" href="#L404">404</a> 		<strong class="jxr_keyword">var</strong> s = writeDuration(value);
-<a class="jxr_linenumber" name="L405" href="#L405">405</a> 		<strong class="jxr_keyword">if</strong> (f == DurationFormat.NANOS || f == DurationFormat.MILLIS)
-<a class="jxr_linenumber" name="L406" href="#L406">406</a> 			out.appendNumber(Long.parseLong(s));
-<a class="jxr_linenumber" name="L407" href="#L407">407</a> 		<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (f == DurationFormat.SECONDS)
-<a class="jxr_linenumber" name="L408" href="#L408">408</a> 			out.appendNumber(Double.parseDouble(s));
-<a class="jxr_linenumber" name="L409" href="#L409">409</a> 		<strong class="jxr_keyword">else</strong>
-<a class="jxr_linenumber" name="L410" href="#L410">410</a> 			out.appendString(s);
-<a class="jxr_linenumber" name="L411" href="#L411">411</a> 	}
-<a class="jxr_linenumber" name="L412" href="#L412">412</a> }
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		out.startMap(entries.size());
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		entries.forEach(x -&gt; {
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 			Object value = x.value();
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> 			Object key = generalize(x.key(), keyType);
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> 			writeAnything(out, key, keyType, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> 			writeAnything(out, value, valueType, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		});
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 	}
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> 
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">boolean</strong> willRecurse(BeanPropertyValue v) <strong class="jxr_keyword">throws</strong> SerializeException {
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> 		<strong class="jxr_keyword">var</strong> aType = push2(v.getName(), v.getValue(), (ClassMeta&lt;?&gt;) v.getBeanInfo());
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		pop();   <em class="jxr_comment">// A push is always paired with a pop, even when it returns null.</em>
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> 		<strong class="jxr_keyword">return</strong> aType == <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 	}
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 	@Override <em class="jxr_comment">/* Overridden from SerializerSession */</em>
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 	<strong class="jxr_keyword">protected</strong> <strong class="jxr_keyword">void</strong> doWrite(SerializerPipe out, Object o) <strong class="jxr_keyword">throws</strong> IOException, SerializeException {
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> 		writeAnything(getMsgPackOutputStream(out), o, getExpectedRootType(o), <span class="jxr_string">"root"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 	}
+<a class="jxr_linenumber" name="L399" href="#L399">399</a> 
+<a class="jxr_linenumber" name="L400" href="#L400">400</a> 	@Override
+<a class="jxr_linenumber" name="L401" href="#L401">401</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">boolean</strong> isAddBeanTypes() { <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">super</strong>.isAddBeanTypes(); }
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> 
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> appendDuration(MsgPackOutputStream out, Duration value) {
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 		<strong class="jxr_keyword">var</strong> f = getDurationFormat();
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 		<strong class="jxr_keyword">var</strong> s = writeDuration(value);
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 		<strong class="jxr_keyword">if</strong> (f == DurationFormat.NANOS || f == DurationFormat.MILLIS)
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 			out.appendNumber(Long.parseLong(s));
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 		<strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (f == DurationFormat.SECONDS)
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 			out.appendNumber(Double.parseDouble(s));
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 		<strong class="jxr_keyword">else</strong>
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 			out.appendString(s);
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 	}
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -66,7 +66,7 @@
 <span class="source-line-no">053</span><span id="line-53">      boolean foundQ = false;</span>
 <span class="source-line-no">054</span><span id="line-54">      for (var p : e.getParameters()) {</span>
 <span class="source-line-no">055</span><span id="line-55">         if (eq(p.getName(), "q")) {</span>
-<span class="source-line-no">056</span><span id="line-56">            qValue2 = Float.parseFloat(p.getValue());</span>
+<span class="source-line-no">056</span><span id="line-56">            qValue2 = parseQValue(p.getValue());</span>
 <span class="source-line-no">057</span><span id="line-57">            foundQ = true;</span>
 <span class="source-line-no">058</span><span id="line-58">         } else if (foundQ) {</span>
 <span class="source-line-no">059</span><span id="line-59">            extensions2.add(new BasicNameValuePair(p.getName(), p.getValue()));</span>
@@ -150,7 +150,17 @@
 <span class="source-line-no">137</span><span id="line-137">   public int hashCode() {</span>
 <span class="source-line-no">138</span><span id="line-138">      return Objects.hashCode(string);</span>
 <span class="source-line-no">139</span><span id="line-139">   }</span>
-<span class="source-line-no">140</span><span id="line-140">}</span>
+<span class="source-line-no">140</span><span id="line-140"></span>
+<span class="source-line-no">141</span><span id="line-141">   // Malformed or non-finite q values fall back to the default weight of 1.</span>
+<span class="source-line-no">142</span><span id="line-142">   private static float parseQValue(String value) {</span>
+<span class="source-line-no">143</span><span id="line-143">      try {</span>
+<span class="source-line-no">144</span><span id="line-144">         var f = Float.parseFloat(value);</span>
+<span class="source-line-no">145</span><span id="line-145">         return Float.isNaN(f) || Float.isInfinite(f) ? 1f : f;</span>
+<span class="source-line-no">146</span><span id="line-146">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
+<span class="source-line-no">147</span><span id="line-147">         return 1f;</span>
+<span class="source-line-no">148</span><span id="line-148">      }</span>
+<span class="source-line-no">149</span><span id="line-149">   }</span>
+<span class="source-line-no">150</span><span id="line-150">}</span>
 
 
 

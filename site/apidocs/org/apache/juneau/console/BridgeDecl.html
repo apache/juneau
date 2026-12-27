@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-39">BridgeDecl</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-37">BridgeDecl</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Declares one server bridge in the page contract's <code>bridges</code> list.
 
@@ -92,10 +92,6 @@ loadScripts(document, 'script');</script>
    BridgeDecl.<jsm>websocket</jsm>(<js>"ops"</js>, <js>"servlet:/juneau-bus/session"</js>)
      .downstream(<js>"ops.jobs"</js>).upstream(<js>"ops.cancel-all"</js>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -153,7 +149,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sse(java.lang.String,java.lang.String)">
 <h3>sse</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-59">sse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-57">sse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sessionUrl)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -164,7 +160,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="websocket(java.lang.String,java.lang.String)">
 <h3>websocket</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-64">websocket</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-62">websocket</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sessionUrl)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -175,7 +171,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="downstream(java.lang.String...)">
 <h3>downstream</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-69">downstream</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topicPatterns)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-67">downstream</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topicPatterns)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>topicPatterns</code> - Topics the page accepts from the server; appends. @return This object.</dd>
@@ -185,7 +181,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="upstream(java.lang.String...)">
 <h3>upstream</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-79">upstream</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topics)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-77">upstream</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;topics)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>topics</code> - Custom topics forwarded to the server; appends. WebSocket only. @return This object.</dd>
@@ -195,7 +191,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxAttempts(int)">
 <h3>maxAttempts</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-90">maxAttempts</a></span><wbr><span class="parameters">(int&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-88">maxAttempts</a></span><wbr><span class="parameters">(int&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - Give up after this many failed attempts (at least 1); unset retries while the page is open. @return This object.</dd>
@@ -205,7 +201,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-98">id</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-96">id</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The id.</dd>
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toMap()">
 <h3>toMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-103">toMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/org/apache/juneau/console/BridgeDecl.html#line-101">toMap</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The <code>$defs/bridgeDecl</code> entry, with <code>session</code> unresolved.</dd>

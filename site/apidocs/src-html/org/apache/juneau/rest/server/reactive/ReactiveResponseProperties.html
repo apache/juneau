@@ -51,33 +51,31 @@
 <span class="source-line-no">038</span><span id="line-38"> *    &lt;li&gt;{@code ReactiveResponse.maxBufferedElements} &amp;mdash; the maximum number of elements collected for a</span>
 <span class="source-line-no">039</span><span id="line-39"> *       buffered (non-streaming) response. Default {@code 10000}. A value less than {@code 1} selects the default.</span>
 <span class="source-line-no">040</span><span id="line-40"> * &lt;/ul&gt;</span>
-<span class="source-line-no">041</span><span id="line-41"> *</span>
-<span class="source-line-no">042</span><span id="line-42"> * @since 10.0.0</span>
-<span class="source-line-no">043</span><span id="line-43"> */</span>
-<span class="source-line-no">044</span><span id="line-44">@ConfigProperties(prefix = "ReactiveResponse")</span>
-<span class="source-line-no">045</span><span id="line-45">@SuppressWarnings({</span>
-<span class="source-line-no">046</span><span id="line-46">   "java:S9438" // Fields are bound reflectively from config sources by @ConfigProperties; making them final breaks binding.</span>
-<span class="source-line-no">047</span><span id="line-47">})</span>
-<span class="source-line-no">048</span><span id="line-48">public class ReactiveResponseProperties {</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /** The default value of {@link #getMaxBufferedElements()}. */</span>
-<span class="source-line-no">051</span><span id="line-51">   public static final int DEFAULT_MAX_BUFFERED_ELEMENTS = 10_000;</span>
+<span class="source-line-no">041</span><span id="line-41"> */</span>
+<span class="source-line-no">042</span><span id="line-42">@ConfigProperties(prefix = "ReactiveResponse")</span>
+<span class="source-line-no">043</span><span id="line-43">@SuppressWarnings({</span>
+<span class="source-line-no">044</span><span id="line-44">   "java:S9438" // Fields are bound reflectively from config sources by @ConfigProperties; making them final breaks binding.</span>
+<span class="source-line-no">045</span><span id="line-45">})</span>
+<span class="source-line-no">046</span><span id="line-46">public class ReactiveResponseProperties {</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   /** The default value of {@link #getMaxBufferedElements()}. */</span>
+<span class="source-line-no">049</span><span id="line-49">   public static final int DEFAULT_MAX_BUFFERED_ELEMENTS = 10_000;</span>
+<span class="source-line-no">050</span><span id="line-50"></span>
+<span class="source-line-no">051</span><span id="line-51">   private int maxBufferedElements = DEFAULT_MAX_BUFFERED_ELEMENTS;</span>
 <span class="source-line-no">052</span><span id="line-52"></span>
-<span class="source-line-no">053</span><span id="line-53">   private int maxBufferedElements = DEFAULT_MAX_BUFFERED_ELEMENTS;</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">   /**</span>
-<span class="source-line-no">056</span><span id="line-56">    * The maximum number of elements a buffered response may collect.</span>
-<span class="source-line-no">057</span><span id="line-57">    *</span>
-<span class="source-line-no">058</span><span id="line-58">    * &lt;p&gt;</span>
-<span class="source-line-no">059</span><span id="line-59">    * When a publisher emits more elements than this limit, its subscription is cancelled and the request fails with a</span>
-<span class="source-line-no">060</span><span id="line-60">    * {@code 500} response; the response is never silently truncated.</span>
-<span class="source-line-no">061</span><span id="line-61">    *</span>
-<span class="source-line-no">062</span><span id="line-62">    * @return The limit. Always at least {@code 1}.</span>
-<span class="source-line-no">063</span><span id="line-63">    */</span>
-<span class="source-line-no">064</span><span id="line-64">   public int getMaxBufferedElements() {</span>
-<span class="source-line-no">065</span><span id="line-65">      return maxBufferedElements &lt; 1 ? DEFAULT_MAX_BUFFERED_ELEMENTS : maxBufferedElements;</span>
-<span class="source-line-no">066</span><span id="line-66">   }</span>
-<span class="source-line-no">067</span><span id="line-67">}</span>
+<span class="source-line-no">053</span><span id="line-53">   /**</span>
+<span class="source-line-no">054</span><span id="line-54">    * The maximum number of elements a buffered response may collect.</span>
+<span class="source-line-no">055</span><span id="line-55">    *</span>
+<span class="source-line-no">056</span><span id="line-56">    * &lt;p&gt;</span>
+<span class="source-line-no">057</span><span id="line-57">    * When a publisher emits more elements than this limit, its subscription is cancelled and the request fails with a</span>
+<span class="source-line-no">058</span><span id="line-58">    * {@code 500} response; the response is never silently truncated.</span>
+<span class="source-line-no">059</span><span id="line-59">    *</span>
+<span class="source-line-no">060</span><span id="line-60">    * @return The limit. Always at least {@code 1}.</span>
+<span class="source-line-no">061</span><span id="line-61">    */</span>
+<span class="source-line-no">062</span><span id="line-62">   public int getMaxBufferedElements() {</span>
+<span class="source-line-no">063</span><span id="line-63">      return maxBufferedElements &lt; 1 ? DEFAULT_MAX_BUFFERED_ELEMENTS : maxBufferedElements;</span>
+<span class="source-line-no">064</span><span id="line-64">   }</span>
+<span class="source-line-no">065</span><span id="line-65">}</span>
 
 
 

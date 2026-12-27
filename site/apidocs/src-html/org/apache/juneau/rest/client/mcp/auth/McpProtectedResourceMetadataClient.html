@@ -69,327 +69,325 @@
 <span class="source-line-no">056</span><span id="line-56"> * loopback, private, link-local or metadata host; {@link Builder#allowPrivateUrls(boolean)} lifts the host restriction</span>
 <span class="source-line-no">057</span><span id="line-57"> * (and permits plain {@code http} for loopback hosts), and {@link Builder#allowInsecureHttp(boolean)} disables the</span>
 <span class="source-line-no">058</span><span id="line-58"> * scheme check.</span>
-<span class="source-line-no">059</span><span id="line-59"> *</span>
-<span class="source-line-no">060</span><span id="line-60"> * @since 10.0.0</span>
-<span class="source-line-no">061</span><span id="line-61"> */</span>
-<span class="source-line-no">062</span><span id="line-62">@SuppressWarnings({</span>
-<span class="source-line-no">063</span><span id="line-63">   "java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
-<span class="source-line-no">064</span><span id="line-64">})</span>
-<span class="source-line-no">065</span><span id="line-65">public class McpProtectedResourceMetadataClient {</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   /** Default connect/read timeout applied to a PRM fetch / AS discovery when the caller sets none. */</span>
-<span class="source-line-no">068</span><span id="line-68">   static final Duration DEFAULT_HTTP_TIMEOUT = Duration.ofSeconds(10);</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   /**</span>
-<span class="source-line-no">071</span><span id="line-71">    * Static creator.</span>
-<span class="source-line-no">072</span><span id="line-72">    *</span>
-<span class="source-line-no">073</span><span id="line-73">    * @return A new builder.</span>
-<span class="source-line-no">074</span><span id="line-74">    */</span>
-<span class="source-line-no">075</span><span id="line-75">   public static Builder create() {</span>
-<span class="source-line-no">076</span><span id="line-76">      return new Builder();</span>
-<span class="source-line-no">077</span><span id="line-77">   }</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   /**</span>
-<span class="source-line-no">080</span><span id="line-80">    * Builder.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   public static class Builder {</span>
-<span class="source-line-no">083</span><span id="line-83">      private URI expectedResource;</span>
-<span class="source-line-no">084</span><span id="line-84">      private Duration httpTimeout = DEFAULT_HTTP_TIMEOUT;</span>
-<span class="source-line-no">085</span><span id="line-85">      private boolean allowInsecureHttp;</span>
-<span class="source-line-no">086</span><span id="line-86">      private boolean allowPrivateUrls;</span>
-<span class="source-line-no">087</span><span id="line-87">      private boolean skipResourceValidation;</span>
-<span class="source-line-no">088</span><span id="line-88">      private Consumer&lt;HTTPRequest&gt; httpRequestConfigurator;</span>
-<span class="source-line-no">089</span><span id="line-89"></span>
-<span class="source-line-no">090</span><span id="line-90">      /** Constructor. */</span>
-<span class="source-line-no">091</span><span id="line-91">      protected Builder() {}</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">      /**</span>
-<span class="source-line-no">094</span><span id="line-94">       * Sets the expected {@code resource} identifier the PRM document's {@code resource} field is validated against</span>
-<span class="source-line-no">095</span><span id="line-95">       * (RFC 9728 &amp;sect;3.3).</span>
-<span class="source-line-no">096</span><span id="line-96">       *</span>
-<span class="source-line-no">097</span><span id="line-97">       * &lt;p&gt;</span>
-<span class="source-line-no">098</span><span id="line-98">       * This is the canonical URI of the MCP server the client was actually talking to.  A per-call value passed to</span>
-<span class="source-line-no">099</span><span id="line-99">       * {@link #fetch(URI, URI)} / {@link #parse(String, URI, URI)} overrides this.</span>
-<span class="source-line-no">100</span><span id="line-100">       *</span>
-<span class="source-line-no">101</span><span id="line-101">       * @param value The expected resource identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">102</span><span id="line-102">       * @return This object.</span>
-<span class="source-line-no">103</span><span id="line-103">       */</span>
-<span class="source-line-no">104</span><span id="line-104">      public Builder expectedResource(URI value) {</span>
-<span class="source-line-no">105</span><span id="line-105">         expectedResource = reqnn("value", value);</span>
-<span class="source-line-no">106</span><span id="line-106">         return this;</span>
-<span class="source-line-no">107</span><span id="line-107">      }</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">      /**</span>
-<span class="source-line-no">110</span><span id="line-110">       * Sets the connect/read timeout applied to the PRM fetch and AS discovery.  Default 10 seconds.</span>
-<span class="source-line-no">111</span><span id="line-111">       *</span>
-<span class="source-line-no">112</span><span id="line-112">       * @param value The timeout.  Must not be &lt;jk&gt;null&lt;/jk&gt; and must be positive.</span>
-<span class="source-line-no">113</span><span id="line-113">       * @return This object.</span>
-<span class="source-line-no">114</span><span id="line-114">       */</span>
-<span class="source-line-no">115</span><span id="line-115">      public Builder httpTimeout(Duration value) {</span>
-<span class="source-line-no">116</span><span id="line-116">         reqnn("value", value);</span>
-<span class="source-line-no">117</span><span id="line-117">         req(!value.isZero() &amp;&amp; !value.isNegative(), "httpTimeout must be positive (was %s)", value);</span>
-<span class="source-line-no">118</span><span id="line-118">         httpTimeout = value;</span>
-<span class="source-line-no">119</span><span id="line-119">         return this;</span>
-<span class="source-line-no">120</span><span id="line-120">      }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">      /**</span>
-<span class="source-line-no">123</span><span id="line-123">       * Allows PRM / authorization-server URLs that point at loopback, private, link-local or metadata hosts.</span>
-<span class="source-line-no">124</span><span id="line-124">       *</span>
-<span class="source-line-no">125</span><span id="line-125">       * &lt;p&gt;</span>
-<span class="source-line-no">126</span><span id="line-126">       * Intended for local development and testing.  Also permits plain {@code http} for loopback hosts.</span>
-<span class="source-line-no">127</span><span id="line-127">       *</span>
-<span class="source-line-no">128</span><span id="line-128">       * @param value &lt;jk&gt;true&lt;/jk&gt; to skip the host deny-list.</span>
-<span class="source-line-no">129</span><span id="line-129">       * @return This object.</span>
-<span class="source-line-no">130</span><span id="line-130">       */</span>
-<span class="source-line-no">131</span><span id="line-131">      public Builder allowPrivateUrls(boolean value) {</span>
-<span class="source-line-no">132</span><span id="line-132">         allowPrivateUrls = value;</span>
-<span class="source-line-no">133</span><span id="line-133">         return this;</span>
-<span class="source-line-no">134</span><span id="line-134">      }</span>
-<span class="source-line-no">135</span><span id="line-135"></span>
-<span class="source-line-no">136</span><span id="line-136">      /**</span>
-<span class="source-line-no">137</span><span id="line-137">       * Skips the check of the PRM {@code resource} field against an expected resource identifier.</span>
-<span class="source-line-no">138</span><span id="line-138">       *</span>
-<span class="source-line-no">139</span><span id="line-139">       * &lt;p&gt;</span>
-<span class="source-line-no">140</span><span id="line-140">       * By default an expected resource is required.</span>
-<span class="source-line-no">141</span><span id="line-141">       *</span>
-<span class="source-line-no">142</span><span id="line-142">       * @param value &lt;jk&gt;true&lt;/jk&gt; to skip the resource identity check.</span>
-<span class="source-line-no">143</span><span id="line-143">       * @return This object.</span>
-<span class="source-line-no">144</span><span id="line-144">       */</span>
-<span class="source-line-no">145</span><span id="line-145">      public Builder skipResourceValidation(boolean value) {</span>
-<span class="source-line-no">146</span><span id="line-146">         skipResourceValidation = value;</span>
-<span class="source-line-no">147</span><span id="line-147">         return this;</span>
-<span class="source-line-no">148</span><span id="line-148">      }</span>
-<span class="source-line-no">149</span><span id="line-149"></span>
-<span class="source-line-no">150</span><span id="line-150">      /**</span>
-<span class="source-line-no">151</span><span id="line-151">       * Allows plain {@code http} PRM / authorization-server URLs for non-loopback hosts.</span>
-<span class="source-line-no">152</span><span id="line-152">       *</span>
-<span class="source-line-no">153</span><span id="line-153">       * @param value &lt;jk&gt;true&lt;/jk&gt; to skip the {@code https} scheme check.</span>
-<span class="source-line-no">154</span><span id="line-154">       * @return This object.</span>
-<span class="source-line-no">155</span><span id="line-155">       */</span>
-<span class="source-line-no">156</span><span id="line-156">      public Builder allowInsecureHttp(boolean value) {</span>
-<span class="source-line-no">157</span><span id="line-157">         allowInsecureHttp = value;</span>
-<span class="source-line-no">158</span><span id="line-158">         return this;</span>
-<span class="source-line-no">159</span><span id="line-159">      }</span>
-<span class="source-line-no">160</span><span id="line-160"></span>
-<span class="source-line-no">161</span><span id="line-161">      /**</span>
-<span class="source-line-no">162</span><span id="line-162">       * Sets a callback that customizes the Nimbus {@link HTTPRequest} used for the PRM fetch and AS discovery.</span>
-<span class="source-line-no">163</span><span id="line-163">       *</span>
-<span class="source-line-no">164</span><span id="line-164">       * @param value The callback.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">165</span><span id="line-165">       * @return This object.</span>
-<span class="source-line-no">166</span><span id="line-166">       */</span>
-<span class="source-line-no">167</span><span id="line-167">      public Builder httpRequestConfigurator(Consumer&lt;HTTPRequest&gt; value) {</span>
-<span class="source-line-no">168</span><span id="line-168">         httpRequestConfigurator = reqnn("value", value);</span>
-<span class="source-line-no">169</span><span id="line-169">         return this;</span>
-<span class="source-line-no">170</span><span id="line-170">      }</span>
-<span class="source-line-no">171</span><span id="line-171"></span>
-<span class="source-line-no">172</span><span id="line-172">      /**</span>
-<span class="source-line-no">173</span><span id="line-173">       * Builds the client.</span>
-<span class="source-line-no">174</span><span id="line-174">       *</span>
-<span class="source-line-no">175</span><span id="line-175">       * @return A new {@link McpProtectedResourceMetadataClient}.</span>
-<span class="source-line-no">176</span><span id="line-176">       */</span>
-<span class="source-line-no">177</span><span id="line-177">      public McpProtectedResourceMetadataClient build() {</span>
-<span class="source-line-no">178</span><span id="line-178">         return new McpProtectedResourceMetadataClient(this);</span>
-<span class="source-line-no">179</span><span id="line-179">      }</span>
-<span class="source-line-no">180</span><span id="line-180">   }</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182">   private final URI expectedResource;</span>
-<span class="source-line-no">183</span><span id="line-183">   private final Duration httpTimeout;</span>
-<span class="source-line-no">184</span><span id="line-184">   private final boolean allowInsecureHttp;</span>
-<span class="source-line-no">185</span><span id="line-185">   private final boolean allowPrivateUrls;</span>
-<span class="source-line-no">186</span><span id="line-186">   private final boolean skipResourceValidation;</span>
-<span class="source-line-no">187</span><span id="line-187">   private final Consumer&lt;HTTPRequest&gt; httpRequestConfigurator;</span>
-<span class="source-line-no">188</span><span id="line-188"></span>
-<span class="source-line-no">189</span><span id="line-189">   /**</span>
-<span class="source-line-no">190</span><span id="line-190">    * Constructor.</span>
-<span class="source-line-no">191</span><span id="line-191">    *</span>
-<span class="source-line-no">192</span><span id="line-192">    * @param b The builder.</span>
-<span class="source-line-no">193</span><span id="line-193">    */</span>
-<span class="source-line-no">194</span><span id="line-194">   protected McpProtectedResourceMetadataClient(Builder b) {</span>
-<span class="source-line-no">195</span><span id="line-195">      this.expectedResource = b.expectedResource;</span>
-<span class="source-line-no">196</span><span id="line-196">      this.httpTimeout = b.httpTimeout;</span>
-<span class="source-line-no">197</span><span id="line-197">      this.allowInsecureHttp = b.allowInsecureHttp;</span>
-<span class="source-line-no">198</span><span id="line-198">      this.allowPrivateUrls = b.allowPrivateUrls;</span>
-<span class="source-line-no">199</span><span id="line-199">      this.skipResourceValidation = b.skipResourceValidation;</span>
-<span class="source-line-no">200</span><span id="line-200">      this.httpRequestConfigurator = b.httpRequestConfigurator;</span>
-<span class="source-line-no">201</span><span id="line-201">   }</span>
-<span class="source-line-no">202</span><span id="line-202"></span>
-<span class="source-line-no">203</span><span id="line-203">   /**</span>
-<span class="source-line-no">204</span><span id="line-204">    * Fetches and parses the PRM document at the supplied URL, validating its {@code resource} field against the</span>
-<span class="source-line-no">205</span><span id="line-205">    * builder-configured {@link Builder#expectedResource(URI)} (if any).</span>
-<span class="source-line-no">206</span><span id="line-206">    *</span>
-<span class="source-line-no">207</span><span id="line-207">    * @param prmUrl The PRM document URL (typically the {@code resource_metadata} pointer from a {@code 401}</span>
-<span class="source-line-no">208</span><span id="line-208">    *    challenge, or the well-known URL for the resource).  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">209</span><span id="line-209">    * @return The parsed metadata.</span>
-<span class="source-line-no">210</span><span id="line-210">    * @throws McpAuthException If the fetch fails, the document cannot be parsed, or the resource identity check fails.</span>
-<span class="source-line-no">211</span><span id="line-211">    */</span>
-<span class="source-line-no">212</span><span id="line-212">   public McpProtectedResourceMetadata fetch(URI prmUrl) {</span>
-<span class="source-line-no">213</span><span id="line-213">      return fetch(prmUrl, expectedResource);</span>
-<span class="source-line-no">214</span><span id="line-214">   }</span>
-<span class="source-line-no">215</span><span id="line-215"></span>
-<span class="source-line-no">216</span><span id="line-216">   /**</span>
-<span class="source-line-no">217</span><span id="line-217">    * Fetches and parses the PRM document at the supplied URL, validating its {@code resource} field against the</span>
-<span class="source-line-no">218</span><span id="line-218">    * supplied expected resource identifier (RFC 9728 &amp;sect;3.3).</span>
-<span class="source-line-no">219</span><span id="line-219">    *</span>
-<span class="source-line-no">220</span><span id="line-220">    * @param prmUrl The PRM document URL.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">221</span><span id="line-221">    * @param expectedResource The resource identifier the client was actually talking to.  May be &lt;jk&gt;null&lt;/jk&gt; only</span>
-<span class="source-line-no">222</span><span id="line-222">    *    when {@link Builder#skipResourceValidation(boolean)} is set.</span>
-<span class="source-line-no">223</span><span id="line-223">    * @return The parsed metadata.</span>
-<span class="source-line-no">224</span><span id="line-224">    * @throws McpAuthException If the fetch fails, the document cannot be parsed, or the resource identity check fails.</span>
-<span class="source-line-no">225</span><span id="line-225">    */</span>
-<span class="source-line-no">226</span><span id="line-226">   @SuppressWarnings({</span>
-<span class="source-line-no">227</span><span id="line-227">      "javabugs:S2259" // False positive: prmUrl is verified non-null by reqnn() on the first line of the method.</span>
-<span class="source-line-no">228</span><span id="line-228">   })</span>
-<span class="source-line-no">229</span><span id="line-229">   public McpProtectedResourceMetadata fetch(URI prmUrl, URI expectedResource) {</span>
-<span class="source-line-no">230</span><span id="line-230">      reqnn("prmUrl", prmUrl);</span>
-<span class="source-line-no">231</span><span id="line-231">      requireSecure(prmUrl, "Protected-resource-metadata URL");</span>
-<span class="source-line-no">232</span><span id="line-232">      HTTPResponse resp;</span>
-<span class="source-line-no">233</span><span id="line-233">      try {</span>
-<span class="source-line-no">234</span><span id="line-234">         var req = new HTTPRequest(HTTPRequest.Method.GET, prmUrl.toURL());</span>
-<span class="source-line-no">235</span><span id="line-235">         req.setConnectTimeout((int) httpTimeout.toMillis());</span>
-<span class="source-line-no">236</span><span id="line-236">         req.setReadTimeout((int) httpTimeout.toMillis());</span>
-<span class="source-line-no">237</span><span id="line-237">         req.setFollowRedirects(false);</span>
-<span class="source-line-no">238</span><span id="line-238">         req.setAccept("application/json");</span>
-<span class="source-line-no">239</span><span id="line-239">         if (httpRequestConfigurator != null)</span>
-<span class="source-line-no">240</span><span id="line-240">            httpRequestConfigurator.accept(req);</span>
-<span class="source-line-no">241</span><span id="line-241">         policy().apply(req);</span>
-<span class="source-line-no">242</span><span id="line-242">         resp = req.send();</span>
-<span class="source-line-no">243</span><span id="line-243">      } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">244</span><span id="line-244">         throw new McpAuthException("Protected-resource-metadata URL is not permitted (was '" + prmUrl + "'): " + e.getMessage(), e);</span>
-<span class="source-line-no">245</span><span id="line-245">      } catch (IOException e) {</span>
-<span class="source-line-no">246</span><span id="line-246">         throw new McpAuthException("Protected-resource-metadata fetch failed for " + prmUrl, e);</span>
-<span class="source-line-no">247</span><span id="line-247">      }</span>
-<span class="source-line-no">248</span><span id="line-248">      if (!resp.indicatesSuccess())</span>
-<span class="source-line-no">249</span><span id="line-249">         throw new McpAuthException("Protected-resource-metadata fetch returned HTTP " + resp.getStatusCode() + " for " + prmUrl);</span>
-<span class="source-line-no">250</span><span id="line-250">      return parse(resp.getBody(), prmUrl, expectedResource);</span>
-<span class="source-line-no">251</span><span id="line-251">   }</span>
-<span class="source-line-no">252</span><span id="line-252"></span>
-<span class="source-line-no">253</span><span id="line-253">   /**</span>
-<span class="source-line-no">254</span><span id="line-254">    * Parses a PRM JSON document body, validating its {@code resource} field against the builder-configured</span>
-<span class="source-line-no">255</span><span id="line-255">    * {@link Builder#expectedResource(URI)} (if any).</span>
-<span class="source-line-no">256</span><span id="line-256">    *</span>
-<span class="source-line-no">257</span><span id="line-257">    * @param json The JSON document body.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">258</span><span id="line-258">    * @param source The source URI, used only for error messages.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">259</span><span id="line-259">    * @return The parsed metadata.</span>
-<span class="source-line-no">260</span><span id="line-260">    * @throws McpAuthException If the document cannot be parsed, is missing the required {@code resource} field, or</span>
-<span class="source-line-no">261</span><span id="line-261">    *    fails the resource identity check.</span>
-<span class="source-line-no">262</span><span id="line-262">    */</span>
-<span class="source-line-no">263</span><span id="line-263">   public McpProtectedResourceMetadata parse(String json, URI source) {</span>
-<span class="source-line-no">264</span><span id="line-264">      return parse(json, source, expectedResource);</span>
-<span class="source-line-no">265</span><span id="line-265">   }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">   /**</span>
-<span class="source-line-no">268</span><span id="line-268">    * Parses a PRM JSON document body, validating its {@code resource} field against the supplied expected resource</span>
-<span class="source-line-no">269</span><span id="line-269">    * identifier (RFC 9728 &amp;sect;3.3).</span>
-<span class="source-line-no">270</span><span id="line-270">    *</span>
-<span class="source-line-no">271</span><span id="line-271">    * @param json The JSON document body.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">272</span><span id="line-272">    * @param source The source URI, used only for error messages.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">273</span><span id="line-273">    * @param expectedResource The resource identifier the client was actually talking to.  May be &lt;jk&gt;null&lt;/jk&gt; only</span>
-<span class="source-line-no">274</span><span id="line-274">    *    when {@link Builder#skipResourceValidation(boolean)} is set.</span>
-<span class="source-line-no">275</span><span id="line-275">    * @return The parsed metadata.</span>
-<span class="source-line-no">276</span><span id="line-276">    * @throws McpAuthException If the document cannot be parsed, is missing the required {@code resource} field, or</span>
-<span class="source-line-no">277</span><span id="line-277">    *    fails the resource identity check.</span>
-<span class="source-line-no">278</span><span id="line-278">    */</span>
-<span class="source-line-no">279</span><span id="line-279">   public McpProtectedResourceMetadata parse(String json, URI source, URI expectedResource) {</span>
-<span class="source-line-no">280</span><span id="line-280">      reqnn("json", json);</span>
-<span class="source-line-no">281</span><span id="line-281">      JSONObject o;</span>
-<span class="source-line-no">282</span><span id="line-282">      try {</span>
-<span class="source-line-no">283</span><span id="line-283">         o = JSONObjectUtils.parse(json);</span>
-<span class="source-line-no">284</span><span id="line-284">      } catch (ParseException e) {</span>
-<span class="source-line-no">285</span><span id="line-285">         throw new McpAuthException("Protected-resource-metadata document could not be parsed for " + source, e);</span>
-<span class="source-line-no">286</span><span id="line-286">      }</span>
-<span class="source-line-no">287</span><span id="line-287">      McpProtectedResourceMetadata prm;</span>
-<span class="source-line-no">288</span><span id="line-288">      try {</span>
-<span class="source-line-no">289</span><span id="line-289">         var resource = JSONObjectUtils.getURI(o, "resource");</span>
-<span class="source-line-no">290</span><span id="line-290">         var authServers = new ArrayList&lt;URI&gt;();</span>
-<span class="source-line-no">291</span><span id="line-291">         if (o.containsKey("authorization_servers"))</span>
-<span class="source-line-no">292</span><span id="line-292">            for (var v : JSONObjectUtils.getStringList(o, "authorization_servers"))</span>
-<span class="source-line-no">293</span><span id="line-293">               authServers.add(URI.create(v));</span>
-<span class="source-line-no">294</span><span id="line-294">         var scopes = new LinkedHashSet&lt;String&gt;();</span>
-<span class="source-line-no">295</span><span id="line-295">         if (o.containsKey("scopes_supported"))</span>
-<span class="source-line-no">296</span><span id="line-296">            scopes.addAll(JSONObjectUtils.getStringList(o, "scopes_supported"));</span>
-<span class="source-line-no">297</span><span id="line-297">         var extras = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">298</span><span id="line-298">         for (var e : o.entrySet())</span>
-<span class="source-line-no">299</span><span id="line-299">            if (!STANDARD_FIELDS.contains(e.getKey()))</span>
-<span class="source-line-no">300</span><span id="line-300">               extras.put(e.getKey(), e.getValue());</span>
-<span class="source-line-no">301</span><span id="line-301">         prm = new McpProtectedResourceMetadata(resource, authServers, scopes, extras);</span>
-<span class="source-line-no">302</span><span id="line-302">      } catch (ParseException | IllegalArgumentException e) {</span>
-<span class="source-line-no">303</span><span id="line-303">         throw new McpAuthException("Protected-resource-metadata document was malformed for " + source, e);</span>
-<span class="source-line-no">304</span><span id="line-304">      }</span>
-<span class="source-line-no">305</span><span id="line-305">      validateResourceIdentity(prm, expectedResource);</span>
-<span class="source-line-no">306</span><span id="line-306">      return prm;</span>
-<span class="source-line-no">307</span><span id="line-307">   }</span>
-<span class="source-line-no">308</span><span id="line-308"></span>
-<span class="source-line-no">309</span><span id="line-309">   /**</span>
-<span class="source-line-no">310</span><span id="line-310">    * Selects the first authorization server from the PRM document and validates its issuer identity via RFC 8414 /</span>
-<span class="source-line-no">311</span><span id="line-311">    * OIDC discovery.</span>
-<span class="source-line-no">312</span><span id="line-312">    *</span>
-<span class="source-line-no">313</span><span id="line-313">    * @param prm The parsed PRM document.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">314</span><span id="line-314">    * @return The discovered authorization-server metadata (issuer validated).</span>
-<span class="source-line-no">315</span><span id="line-315">    * @throws McpAuthException If no authorization server is advertised or discovery/issuer validation fails.</span>
-<span class="source-line-no">316</span><span id="line-316">    */</span>
-<span class="source-line-no">317</span><span id="line-317">   public OidcMetadata discoverAuthorizationServer(McpProtectedResourceMetadata prm) {</span>
-<span class="source-line-no">318</span><span id="line-318">      reqnn("prm", prm);</span>
-<span class="source-line-no">319</span><span id="line-319">      var as = prm.firstAuthorizationServer()</span>
-<span class="source-line-no">320</span><span id="line-320">         .orElseThrow(() -&gt; new McpAuthException("Protected-resource-metadata for " + prm.resource() + " advertised no authorization_servers"));</span>
-<span class="source-line-no">321</span><span id="line-321">      requireSecure(as, "Authorization-server URL");</span>
-<span class="source-line-no">322</span><span id="line-322">      try {</span>
-<span class="source-line-no">323</span><span id="line-323">         var md = OidcDiscoveryClient.create()</span>
-<span class="source-line-no">324</span><span id="line-324">            .issuer(as)</span>
-<span class="source-line-no">325</span><span id="line-325">            .httpTimeout(httpTimeout)</span>
-<span class="source-line-no">326</span><span id="line-326">            .httpRequestConfigurator(policy().wrap(httpRequestConfigurator))</span>
-<span class="source-line-no">327</span><span id="line-327">            .build()</span>
-<span class="source-line-no">328</span><span id="line-328">            .discover();</span>
-<span class="source-line-no">329</span><span id="line-329">         requireSecure(md.tokenEndpoint(), "Token endpoint");</span>
-<span class="source-line-no">330</span><span id="line-330">         requireSecure(md.authorizationEndpoint(), "Authorization endpoint");</span>
-<span class="source-line-no">331</span><span id="line-331">         var reg = md.extras().get("registration_endpoint");</span>
-<span class="source-line-no">332</span><span id="line-332">         if (reg != null)</span>
-<span class="source-line-no">333</span><span id="line-333">            requireSecure(URI.create(reg.toString()), "Registration endpoint");</span>
-<span class="source-line-no">334</span><span id="line-334">         requireSecure(md.jwksUri(), "JWKS URI");</span>
-<span class="source-line-no">335</span><span id="line-335">         requireSecure(md.introspectionEndpoint(), "Introspection endpoint");</span>
-<span class="source-line-no">336</span><span id="line-336">         requireSecure(md.userinfoEndpoint(), "Userinfo endpoint");</span>
-<span class="source-line-no">337</span><span id="line-337">         requireSecure(md.endSessionEndpoint(), "End-session endpoint");</span>
-<span class="source-line-no">338</span><span id="line-338">         var rev = md.extras().get("revocation_endpoint");</span>
-<span class="source-line-no">339</span><span id="line-339">         if (rev != null)</span>
-<span class="source-line-no">340</span><span id="line-340">            requireSecure(URI.create(rev.toString()), "Revocation endpoint");</span>
-<span class="source-line-no">341</span><span id="line-341">         return md;</span>
-<span class="source-line-no">342</span><span id="line-342">      } catch (IOException | OidcDiscoveryException | IllegalArgumentException e) {</span>
-<span class="source-line-no">343</span><span id="line-343">         throw new McpAuthException("Authorization-server discovery/issuer validation failed for " + as, e);</span>
-<span class="source-line-no">344</span><span id="line-344">      }</span>
-<span class="source-line-no">345</span><span id="line-345">   }</span>
-<span class="source-line-no">346</span><span id="line-346"></span>
-<span class="source-line-no">347</span><span id="line-347">   /**</span>
-<span class="source-line-no">348</span><span id="line-348">    * Validates the PRM {@code resource} field against the expected resource identifier (RFC 9728 &amp;sect;3.3), using a</span>
-<span class="source-line-no">349</span><span id="line-349">    * normalization-free exact string comparison to match the issuer-identity posture.</span>
-<span class="source-line-no">350</span><span id="line-350">    */</span>
-<span class="source-line-no">351</span><span id="line-351">   private void validateResourceIdentity(McpProtectedResourceMetadata prm, URI expectedResource) {</span>
-<span class="source-line-no">352</span><span id="line-352">      if (expectedResource == null) {</span>
-<span class="source-line-no">353</span><span id="line-353">         if (skipResourceValidation)</span>
-<span class="source-line-no">354</span><span id="line-354">            return;</span>
-<span class="source-line-no">355</span><span id="line-355">         throw new McpAuthException("Protected-resource-metadata validation requires an expected resource identifier (RFC 9728 3.3); call expectedResource(...)");</span>
-<span class="source-line-no">356</span><span id="line-356">      }</span>
-<span class="source-line-no">357</span><span id="line-357">      if (neq(expectedResource.toString(), prm.resource().toString()))</span>
-<span class="source-line-no">358</span><span id="line-358">         throw new McpAuthException("Protected-resource-metadata resource identity mismatch (RFC 9728 3.3): expected '"</span>
-<span class="source-line-no">359</span><span id="line-359">            + expectedResource + "' but document declared '" + prm.resource() + "'");</span>
-<span class="source-line-no">360</span><span id="line-360">   }</span>
-<span class="source-line-no">361</span><span id="line-361"></span>
-<span class="source-line-no">362</span><span id="line-362">   private OAuthHttpPolicy policy() {</span>
-<span class="source-line-no">363</span><span id="line-363">      return OAuthHttpPolicy.of(allowPrivateUrls, allowInsecureHttp);</span>
-<span class="source-line-no">364</span><span id="line-364">   }</span>
-<span class="source-line-no">365</span><span id="line-365"></span>
-<span class="source-line-no">366</span><span id="line-366">   private void requireSecure(URI uri, String what) {</span>
-<span class="source-line-no">367</span><span id="line-367">      if (uri == null)</span>
-<span class="source-line-no">368</span><span id="line-368">         return;</span>
-<span class="source-line-no">369</span><span id="line-369">      try {</span>
-<span class="source-line-no">370</span><span id="line-370">         policy().requireAllowed(uri);</span>
-<span class="source-line-no">371</span><span id="line-371">      } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">372</span><span id="line-372">         throw new McpAuthException(what + " is not permitted (was '" + uri + "'): " + e.getMessage(), e);</span>
-<span class="source-line-no">373</span><span id="line-373">      }</span>
-<span class="source-line-no">374</span><span id="line-374">   }</span>
-<span class="source-line-no">375</span><span id="line-375"></span>
-<span class="source-line-no">376</span><span id="line-376">   private static final Set&lt;String&gt; STANDARD_FIELDS = Set.of(</span>
-<span class="source-line-no">377</span><span id="line-377">      "resource", "authorization_servers", "scopes_supported"</span>
-<span class="source-line-no">378</span><span id="line-378">   );</span>
-<span class="source-line-no">379</span><span id="line-379">}</span>
+<span class="source-line-no">059</span><span id="line-59"> */</span>
+<span class="source-line-no">060</span><span id="line-60">@SuppressWarnings({</span>
+<span class="source-line-no">061</span><span id="line-61">   "java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
+<span class="source-line-no">062</span><span id="line-62">})</span>
+<span class="source-line-no">063</span><span id="line-63">public class McpProtectedResourceMetadataClient {</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">   /** Default connect/read timeout applied to a PRM fetch / AS discovery when the caller sets none. */</span>
+<span class="source-line-no">066</span><span id="line-66">   static final Duration DEFAULT_HTTP_TIMEOUT = Duration.ofSeconds(10);</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /**</span>
+<span class="source-line-no">069</span><span id="line-69">    * Static creator.</span>
+<span class="source-line-no">070</span><span id="line-70">    *</span>
+<span class="source-line-no">071</span><span id="line-71">    * @return A new builder.</span>
+<span class="source-line-no">072</span><span id="line-72">    */</span>
+<span class="source-line-no">073</span><span id="line-73">   public static Builder create() {</span>
+<span class="source-line-no">074</span><span id="line-74">      return new Builder();</span>
+<span class="source-line-no">075</span><span id="line-75">   }</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">   /**</span>
+<span class="source-line-no">078</span><span id="line-78">    * Builder.</span>
+<span class="source-line-no">079</span><span id="line-79">    */</span>
+<span class="source-line-no">080</span><span id="line-80">   public static class Builder {</span>
+<span class="source-line-no">081</span><span id="line-81">      private URI expectedResource;</span>
+<span class="source-line-no">082</span><span id="line-82">      private Duration httpTimeout = DEFAULT_HTTP_TIMEOUT;</span>
+<span class="source-line-no">083</span><span id="line-83">      private boolean allowInsecureHttp;</span>
+<span class="source-line-no">084</span><span id="line-84">      private boolean allowPrivateUrls;</span>
+<span class="source-line-no">085</span><span id="line-85">      private boolean skipResourceValidation;</span>
+<span class="source-line-no">086</span><span id="line-86">      private Consumer&lt;HTTPRequest&gt; httpRequestConfigurator;</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">      /** Constructor. */</span>
+<span class="source-line-no">089</span><span id="line-89">      protected Builder() {}</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">      /**</span>
+<span class="source-line-no">092</span><span id="line-92">       * Sets the expected {@code resource} identifier the PRM document's {@code resource} field is validated against</span>
+<span class="source-line-no">093</span><span id="line-93">       * (RFC 9728 &amp;sect;3.3).</span>
+<span class="source-line-no">094</span><span id="line-94">       *</span>
+<span class="source-line-no">095</span><span id="line-95">       * &lt;p&gt;</span>
+<span class="source-line-no">096</span><span id="line-96">       * This is the canonical URI of the MCP server the client was actually talking to.  A per-call value passed to</span>
+<span class="source-line-no">097</span><span id="line-97">       * {@link #fetch(URI, URI)} / {@link #parse(String, URI, URI)} overrides this.</span>
+<span class="source-line-no">098</span><span id="line-98">       *</span>
+<span class="source-line-no">099</span><span id="line-99">       * @param value The expected resource identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">100</span><span id="line-100">       * @return This object.</span>
+<span class="source-line-no">101</span><span id="line-101">       */</span>
+<span class="source-line-no">102</span><span id="line-102">      public Builder expectedResource(URI value) {</span>
+<span class="source-line-no">103</span><span id="line-103">         expectedResource = reqnn("value", value);</span>
+<span class="source-line-no">104</span><span id="line-104">         return this;</span>
+<span class="source-line-no">105</span><span id="line-105">      }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">      /**</span>
+<span class="source-line-no">108</span><span id="line-108">       * Sets the connect/read timeout applied to the PRM fetch and AS discovery.  Default 10 seconds.</span>
+<span class="source-line-no">109</span><span id="line-109">       *</span>
+<span class="source-line-no">110</span><span id="line-110">       * @param value The timeout.  Must not be &lt;jk&gt;null&lt;/jk&gt; and must be positive.</span>
+<span class="source-line-no">111</span><span id="line-111">       * @return This object.</span>
+<span class="source-line-no">112</span><span id="line-112">       */</span>
+<span class="source-line-no">113</span><span id="line-113">      public Builder httpTimeout(Duration value) {</span>
+<span class="source-line-no">114</span><span id="line-114">         reqnn("value", value);</span>
+<span class="source-line-no">115</span><span id="line-115">         req(!value.isZero() &amp;&amp; !value.isNegative(), "httpTimeout must be positive (was %s)", value);</span>
+<span class="source-line-no">116</span><span id="line-116">         httpTimeout = value;</span>
+<span class="source-line-no">117</span><span id="line-117">         return this;</span>
+<span class="source-line-no">118</span><span id="line-118">      }</span>
+<span class="source-line-no">119</span><span id="line-119"></span>
+<span class="source-line-no">120</span><span id="line-120">      /**</span>
+<span class="source-line-no">121</span><span id="line-121">       * Allows PRM / authorization-server URLs that point at loopback, private, link-local or metadata hosts.</span>
+<span class="source-line-no">122</span><span id="line-122">       *</span>
+<span class="source-line-no">123</span><span id="line-123">       * &lt;p&gt;</span>
+<span class="source-line-no">124</span><span id="line-124">       * Intended for local development and testing.  Also permits plain {@code http} for loopback hosts.</span>
+<span class="source-line-no">125</span><span id="line-125">       *</span>
+<span class="source-line-no">126</span><span id="line-126">       * @param value &lt;jk&gt;true&lt;/jk&gt; to skip the host deny-list.</span>
+<span class="source-line-no">127</span><span id="line-127">       * @return This object.</span>
+<span class="source-line-no">128</span><span id="line-128">       */</span>
+<span class="source-line-no">129</span><span id="line-129">      public Builder allowPrivateUrls(boolean value) {</span>
+<span class="source-line-no">130</span><span id="line-130">         allowPrivateUrls = value;</span>
+<span class="source-line-no">131</span><span id="line-131">         return this;</span>
+<span class="source-line-no">132</span><span id="line-132">      }</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">      /**</span>
+<span class="source-line-no">135</span><span id="line-135">       * Skips the check of the PRM {@code resource} field against an expected resource identifier.</span>
+<span class="source-line-no">136</span><span id="line-136">       *</span>
+<span class="source-line-no">137</span><span id="line-137">       * &lt;p&gt;</span>
+<span class="source-line-no">138</span><span id="line-138">       * By default an expected resource is required.</span>
+<span class="source-line-no">139</span><span id="line-139">       *</span>
+<span class="source-line-no">140</span><span id="line-140">       * @param value &lt;jk&gt;true&lt;/jk&gt; to skip the resource identity check.</span>
+<span class="source-line-no">141</span><span id="line-141">       * @return This object.</span>
+<span class="source-line-no">142</span><span id="line-142">       */</span>
+<span class="source-line-no">143</span><span id="line-143">      public Builder skipResourceValidation(boolean value) {</span>
+<span class="source-line-no">144</span><span id="line-144">         skipResourceValidation = value;</span>
+<span class="source-line-no">145</span><span id="line-145">         return this;</span>
+<span class="source-line-no">146</span><span id="line-146">      }</span>
+<span class="source-line-no">147</span><span id="line-147"></span>
+<span class="source-line-no">148</span><span id="line-148">      /**</span>
+<span class="source-line-no">149</span><span id="line-149">       * Allows plain {@code http} PRM / authorization-server URLs for non-loopback hosts.</span>
+<span class="source-line-no">150</span><span id="line-150">       *</span>
+<span class="source-line-no">151</span><span id="line-151">       * @param value &lt;jk&gt;true&lt;/jk&gt; to skip the {@code https} scheme check.</span>
+<span class="source-line-no">152</span><span id="line-152">       * @return This object.</span>
+<span class="source-line-no">153</span><span id="line-153">       */</span>
+<span class="source-line-no">154</span><span id="line-154">      public Builder allowInsecureHttp(boolean value) {</span>
+<span class="source-line-no">155</span><span id="line-155">         allowInsecureHttp = value;</span>
+<span class="source-line-no">156</span><span id="line-156">         return this;</span>
+<span class="source-line-no">157</span><span id="line-157">      }</span>
+<span class="source-line-no">158</span><span id="line-158"></span>
+<span class="source-line-no">159</span><span id="line-159">      /**</span>
+<span class="source-line-no">160</span><span id="line-160">       * Sets a callback that customizes the Nimbus {@link HTTPRequest} used for the PRM fetch and AS discovery.</span>
+<span class="source-line-no">161</span><span id="line-161">       *</span>
+<span class="source-line-no">162</span><span id="line-162">       * @param value The callback.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">163</span><span id="line-163">       * @return This object.</span>
+<span class="source-line-no">164</span><span id="line-164">       */</span>
+<span class="source-line-no">165</span><span id="line-165">      public Builder httpRequestConfigurator(Consumer&lt;HTTPRequest&gt; value) {</span>
+<span class="source-line-no">166</span><span id="line-166">         httpRequestConfigurator = reqnn("value", value);</span>
+<span class="source-line-no">167</span><span id="line-167">         return this;</span>
+<span class="source-line-no">168</span><span id="line-168">      }</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">      /**</span>
+<span class="source-line-no">171</span><span id="line-171">       * Builds the client.</span>
+<span class="source-line-no">172</span><span id="line-172">       *</span>
+<span class="source-line-no">173</span><span id="line-173">       * @return A new {@link McpProtectedResourceMetadataClient}.</span>
+<span class="source-line-no">174</span><span id="line-174">       */</span>
+<span class="source-line-no">175</span><span id="line-175">      public McpProtectedResourceMetadataClient build() {</span>
+<span class="source-line-no">176</span><span id="line-176">         return new McpProtectedResourceMetadataClient(this);</span>
+<span class="source-line-no">177</span><span id="line-177">      }</span>
+<span class="source-line-no">178</span><span id="line-178">   }</span>
+<span class="source-line-no">179</span><span id="line-179"></span>
+<span class="source-line-no">180</span><span id="line-180">   private final URI expectedResource;</span>
+<span class="source-line-no">181</span><span id="line-181">   private final Duration httpTimeout;</span>
+<span class="source-line-no">182</span><span id="line-182">   private final boolean allowInsecureHttp;</span>
+<span class="source-line-no">183</span><span id="line-183">   private final boolean allowPrivateUrls;</span>
+<span class="source-line-no">184</span><span id="line-184">   private final boolean skipResourceValidation;</span>
+<span class="source-line-no">185</span><span id="line-185">   private final Consumer&lt;HTTPRequest&gt; httpRequestConfigurator;</span>
+<span class="source-line-no">186</span><span id="line-186"></span>
+<span class="source-line-no">187</span><span id="line-187">   /**</span>
+<span class="source-line-no">188</span><span id="line-188">    * Constructor.</span>
+<span class="source-line-no">189</span><span id="line-189">    *</span>
+<span class="source-line-no">190</span><span id="line-190">    * @param b The builder.</span>
+<span class="source-line-no">191</span><span id="line-191">    */</span>
+<span class="source-line-no">192</span><span id="line-192">   protected McpProtectedResourceMetadataClient(Builder b) {</span>
+<span class="source-line-no">193</span><span id="line-193">      this.expectedResource = b.expectedResource;</span>
+<span class="source-line-no">194</span><span id="line-194">      this.httpTimeout = b.httpTimeout;</span>
+<span class="source-line-no">195</span><span id="line-195">      this.allowInsecureHttp = b.allowInsecureHttp;</span>
+<span class="source-line-no">196</span><span id="line-196">      this.allowPrivateUrls = b.allowPrivateUrls;</span>
+<span class="source-line-no">197</span><span id="line-197">      this.skipResourceValidation = b.skipResourceValidation;</span>
+<span class="source-line-no">198</span><span id="line-198">      this.httpRequestConfigurator = b.httpRequestConfigurator;</span>
+<span class="source-line-no">199</span><span id="line-199">   }</span>
+<span class="source-line-no">200</span><span id="line-200"></span>
+<span class="source-line-no">201</span><span id="line-201">   /**</span>
+<span class="source-line-no">202</span><span id="line-202">    * Fetches and parses the PRM document at the supplied URL, validating its {@code resource} field against the</span>
+<span class="source-line-no">203</span><span id="line-203">    * builder-configured {@link Builder#expectedResource(URI)} (if any).</span>
+<span class="source-line-no">204</span><span id="line-204">    *</span>
+<span class="source-line-no">205</span><span id="line-205">    * @param prmUrl The PRM document URL (typically the {@code resource_metadata} pointer from a {@code 401}</span>
+<span class="source-line-no">206</span><span id="line-206">    *    challenge, or the well-known URL for the resource).  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">207</span><span id="line-207">    * @return The parsed metadata.</span>
+<span class="source-line-no">208</span><span id="line-208">    * @throws McpAuthException If the fetch fails, the document cannot be parsed, or the resource identity check fails.</span>
+<span class="source-line-no">209</span><span id="line-209">    */</span>
+<span class="source-line-no">210</span><span id="line-210">   public McpProtectedResourceMetadata fetch(URI prmUrl) {</span>
+<span class="source-line-no">211</span><span id="line-211">      return fetch(prmUrl, expectedResource);</span>
+<span class="source-line-no">212</span><span id="line-212">   }</span>
+<span class="source-line-no">213</span><span id="line-213"></span>
+<span class="source-line-no">214</span><span id="line-214">   /**</span>
+<span class="source-line-no">215</span><span id="line-215">    * Fetches and parses the PRM document at the supplied URL, validating its {@code resource} field against the</span>
+<span class="source-line-no">216</span><span id="line-216">    * supplied expected resource identifier (RFC 9728 &amp;sect;3.3).</span>
+<span class="source-line-no">217</span><span id="line-217">    *</span>
+<span class="source-line-no">218</span><span id="line-218">    * @param prmUrl The PRM document URL.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">219</span><span id="line-219">    * @param expectedResource The resource identifier the client was actually talking to.  May be &lt;jk&gt;null&lt;/jk&gt; only</span>
+<span class="source-line-no">220</span><span id="line-220">    *    when {@link Builder#skipResourceValidation(boolean)} is set.</span>
+<span class="source-line-no">221</span><span id="line-221">    * @return The parsed metadata.</span>
+<span class="source-line-no">222</span><span id="line-222">    * @throws McpAuthException If the fetch fails, the document cannot be parsed, or the resource identity check fails.</span>
+<span class="source-line-no">223</span><span id="line-223">    */</span>
+<span class="source-line-no">224</span><span id="line-224">   @SuppressWarnings({</span>
+<span class="source-line-no">225</span><span id="line-225">      "javabugs:S2259" // False positive: prmUrl is verified non-null by reqnn() on the first line of the method.</span>
+<span class="source-line-no">226</span><span id="line-226">   })</span>
+<span class="source-line-no">227</span><span id="line-227">   public McpProtectedResourceMetadata fetch(URI prmUrl, URI expectedResource) {</span>
+<span class="source-line-no">228</span><span id="line-228">      reqnn("prmUrl", prmUrl);</span>
+<span class="source-line-no">229</span><span id="line-229">      requireSecure(prmUrl, "Protected-resource-metadata URL");</span>
+<span class="source-line-no">230</span><span id="line-230">      HTTPResponse resp;</span>
+<span class="source-line-no">231</span><span id="line-231">      try {</span>
+<span class="source-line-no">232</span><span id="line-232">         var req = new HTTPRequest(HTTPRequest.Method.GET, prmUrl.toURL());</span>
+<span class="source-line-no">233</span><span id="line-233">         req.setConnectTimeout((int) httpTimeout.toMillis());</span>
+<span class="source-line-no">234</span><span id="line-234">         req.setReadTimeout((int) httpTimeout.toMillis());</span>
+<span class="source-line-no">235</span><span id="line-235">         req.setFollowRedirects(false);</span>
+<span class="source-line-no">236</span><span id="line-236">         req.setAccept("application/json");</span>
+<span class="source-line-no">237</span><span id="line-237">         if (httpRequestConfigurator != null)</span>
+<span class="source-line-no">238</span><span id="line-238">            httpRequestConfigurator.accept(req);</span>
+<span class="source-line-no">239</span><span id="line-239">         policy().apply(req);</span>
+<span class="source-line-no">240</span><span id="line-240">         resp = req.send();</span>
+<span class="source-line-no">241</span><span id="line-241">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">242</span><span id="line-242">         throw new McpAuthException("Protected-resource-metadata URL is not permitted (was '" + prmUrl + "'): " + e.getMessage(), e);</span>
+<span class="source-line-no">243</span><span id="line-243">      } catch (IOException e) {</span>
+<span class="source-line-no">244</span><span id="line-244">         throw new McpAuthException("Protected-resource-metadata fetch failed for " + prmUrl, e);</span>
+<span class="source-line-no">245</span><span id="line-245">      }</span>
+<span class="source-line-no">246</span><span id="line-246">      if (!resp.indicatesSuccess())</span>
+<span class="source-line-no">247</span><span id="line-247">         throw new McpAuthException("Protected-resource-metadata fetch returned HTTP " + resp.getStatusCode() + " for " + prmUrl);</span>
+<span class="source-line-no">248</span><span id="line-248">      return parse(resp.getBody(), prmUrl, expectedResource);</span>
+<span class="source-line-no">249</span><span id="line-249">   }</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">   /**</span>
+<span class="source-line-no">252</span><span id="line-252">    * Parses a PRM JSON document body, validating its {@code resource} field against the builder-configured</span>
+<span class="source-line-no">253</span><span id="line-253">    * {@link Builder#expectedResource(URI)} (if any).</span>
+<span class="source-line-no">254</span><span id="line-254">    *</span>
+<span class="source-line-no">255</span><span id="line-255">    * @param json The JSON document body.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">256</span><span id="line-256">    * @param source The source URI, used only for error messages.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">257</span><span id="line-257">    * @return The parsed metadata.</span>
+<span class="source-line-no">258</span><span id="line-258">    * @throws McpAuthException If the document cannot be parsed, is missing the required {@code resource} field, or</span>
+<span class="source-line-no">259</span><span id="line-259">    *    fails the resource identity check.</span>
+<span class="source-line-no">260</span><span id="line-260">    */</span>
+<span class="source-line-no">261</span><span id="line-261">   public McpProtectedResourceMetadata parse(String json, URI source) {</span>
+<span class="source-line-no">262</span><span id="line-262">      return parse(json, source, expectedResource);</span>
+<span class="source-line-no">263</span><span id="line-263">   }</span>
+<span class="source-line-no">264</span><span id="line-264"></span>
+<span class="source-line-no">265</span><span id="line-265">   /**</span>
+<span class="source-line-no">266</span><span id="line-266">    * Parses a PRM JSON document body, validating its {@code resource} field against the supplied expected resource</span>
+<span class="source-line-no">267</span><span id="line-267">    * identifier (RFC 9728 &amp;sect;3.3).</span>
+<span class="source-line-no">268</span><span id="line-268">    *</span>
+<span class="source-line-no">269</span><span id="line-269">    * @param json The JSON document body.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">270</span><span id="line-270">    * @param source The source URI, used only for error messages.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">271</span><span id="line-271">    * @param expectedResource The resource identifier the client was actually talking to.  May be &lt;jk&gt;null&lt;/jk&gt; only</span>
+<span class="source-line-no">272</span><span id="line-272">    *    when {@link Builder#skipResourceValidation(boolean)} is set.</span>
+<span class="source-line-no">273</span><span id="line-273">    * @return The parsed metadata.</span>
+<span class="source-line-no">274</span><span id="line-274">    * @throws McpAuthException If the document cannot be parsed, is missing the required {@code resource} field, or</span>
+<span class="source-line-no">275</span><span id="line-275">    *    fails the resource identity check.</span>
+<span class="source-line-no">276</span><span id="line-276">    */</span>
+<span class="source-line-no">277</span><span id="line-277">   public McpProtectedResourceMetadata parse(String json, URI source, URI expectedResource) {</span>
+<span class="source-line-no">278</span><span id="line-278">      reqnn("json", json);</span>
+<span class="source-line-no">279</span><span id="line-279">      JSONObject o;</span>
+<span class="source-line-no">280</span><span id="line-280">      try {</span>
+<span class="source-line-no">281</span><span id="line-281">         o = JSONObjectUtils.parse(json);</span>
+<span class="source-line-no">282</span><span id="line-282">      } catch (ParseException e) {</span>
+<span class="source-line-no">283</span><span id="line-283">         throw new McpAuthException("Protected-resource-metadata document could not be parsed for " + source, e);</span>
+<span class="source-line-no">284</span><span id="line-284">      }</span>
+<span class="source-line-no">285</span><span id="line-285">      McpProtectedResourceMetadata prm;</span>
+<span class="source-line-no">286</span><span id="line-286">      try {</span>
+<span class="source-line-no">287</span><span id="line-287">         var resource = JSONObjectUtils.getURI(o, "resource");</span>
+<span class="source-line-no">288</span><span id="line-288">         var authServers = new ArrayList&lt;URI&gt;();</span>
+<span class="source-line-no">289</span><span id="line-289">         if (o.containsKey("authorization_servers"))</span>
+<span class="source-line-no">290</span><span id="line-290">            for (var v : JSONObjectUtils.getStringList(o, "authorization_servers"))</span>
+<span class="source-line-no">291</span><span id="line-291">               authServers.add(URI.create(v));</span>
+<span class="source-line-no">292</span><span id="line-292">         var scopes = new LinkedHashSet&lt;String&gt;();</span>
+<span class="source-line-no">293</span><span id="line-293">         if (o.containsKey("scopes_supported"))</span>
+<span class="source-line-no">294</span><span id="line-294">            scopes.addAll(JSONObjectUtils.getStringList(o, "scopes_supported"));</span>
+<span class="source-line-no">295</span><span id="line-295">         var extras = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">296</span><span id="line-296">         for (var e : o.entrySet())</span>
+<span class="source-line-no">297</span><span id="line-297">            if (!STANDARD_FIELDS.contains(e.getKey()))</span>
+<span class="source-line-no">298</span><span id="line-298">               extras.put(e.getKey(), e.getValue());</span>
+<span class="source-line-no">299</span><span id="line-299">         prm = new McpProtectedResourceMetadata(resource, authServers, scopes, extras);</span>
+<span class="source-line-no">300</span><span id="line-300">      } catch (ParseException | IllegalArgumentException e) {</span>
+<span class="source-line-no">301</span><span id="line-301">         throw new McpAuthException("Protected-resource-metadata document was malformed for " + source, e);</span>
+<span class="source-line-no">302</span><span id="line-302">      }</span>
+<span class="source-line-no">303</span><span id="line-303">      validateResourceIdentity(prm, expectedResource);</span>
+<span class="source-line-no">304</span><span id="line-304">      return prm;</span>
+<span class="source-line-no">305</span><span id="line-305">   }</span>
+<span class="source-line-no">306</span><span id="line-306"></span>
+<span class="source-line-no">307</span><span id="line-307">   /**</span>
+<span class="source-line-no">308</span><span id="line-308">    * Selects the first authorization server from the PRM document and validates its issuer identity via RFC 8414 /</span>
+<span class="source-line-no">309</span><span id="line-309">    * OIDC discovery.</span>
+<span class="source-line-no">310</span><span id="line-310">    *</span>
+<span class="source-line-no">311</span><span id="line-311">    * @param prm The parsed PRM document.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">312</span><span id="line-312">    * @return The discovered authorization-server metadata (issuer validated).</span>
+<span class="source-line-no">313</span><span id="line-313">    * @throws McpAuthException If no authorization server is advertised or discovery/issuer validation fails.</span>
+<span class="source-line-no">314</span><span id="line-314">    */</span>
+<span class="source-line-no">315</span><span id="line-315">   public OidcMetadata discoverAuthorizationServer(McpProtectedResourceMetadata prm) {</span>
+<span class="source-line-no">316</span><span id="line-316">      reqnn("prm", prm);</span>
+<span class="source-line-no">317</span><span id="line-317">      var as = prm.firstAuthorizationServer()</span>
+<span class="source-line-no">318</span><span id="line-318">         .orElseThrow(() -&gt; new McpAuthException("Protected-resource-metadata for " + prm.resource() + " advertised no authorization_servers"));</span>
+<span class="source-line-no">319</span><span id="line-319">      requireSecure(as, "Authorization-server URL");</span>
+<span class="source-line-no">320</span><span id="line-320">      try {</span>
+<span class="source-line-no">321</span><span id="line-321">         var md = OidcDiscoveryClient.create()</span>
+<span class="source-line-no">322</span><span id="line-322">            .issuer(as)</span>
+<span class="source-line-no">323</span><span id="line-323">            .httpTimeout(httpTimeout)</span>
+<span class="source-line-no">324</span><span id="line-324">            .httpRequestConfigurator(policy().wrap(httpRequestConfigurator))</span>
+<span class="source-line-no">325</span><span id="line-325">            .build()</span>
+<span class="source-line-no">326</span><span id="line-326">            .discover();</span>
+<span class="source-line-no">327</span><span id="line-327">         requireSecure(md.tokenEndpoint(), "Token endpoint");</span>
+<span class="source-line-no">328</span><span id="line-328">         requireSecure(md.authorizationEndpoint(), "Authorization endpoint");</span>
+<span class="source-line-no">329</span><span id="line-329">         var reg = md.extras().get("registration_endpoint");</span>
+<span class="source-line-no">330</span><span id="line-330">         if (reg != null)</span>
+<span class="source-line-no">331</span><span id="line-331">            requireSecure(URI.create(reg.toString()), "Registration endpoint");</span>
+<span class="source-line-no">332</span><span id="line-332">         requireSecure(md.jwksUri(), "JWKS URI");</span>
+<span class="source-line-no">333</span><span id="line-333">         requireSecure(md.introspectionEndpoint(), "Introspection endpoint");</span>
+<span class="source-line-no">334</span><span id="line-334">         requireSecure(md.userinfoEndpoint(), "Userinfo endpoint");</span>
+<span class="source-line-no">335</span><span id="line-335">         requireSecure(md.endSessionEndpoint(), "End-session endpoint");</span>
+<span class="source-line-no">336</span><span id="line-336">         var rev = md.extras().get("revocation_endpoint");</span>
+<span class="source-line-no">337</span><span id="line-337">         if (rev != null)</span>
+<span class="source-line-no">338</span><span id="line-338">            requireSecure(URI.create(rev.toString()), "Revocation endpoint");</span>
+<span class="source-line-no">339</span><span id="line-339">         return md;</span>
+<span class="source-line-no">340</span><span id="line-340">      } catch (IOException | OidcDiscoveryException | IllegalArgumentException e) {</span>
+<span class="source-line-no">341</span><span id="line-341">         throw new McpAuthException("Authorization-server discovery/issuer validation failed for " + as, e);</span>
+<span class="source-line-no">342</span><span id="line-342">      }</span>
+<span class="source-line-no">343</span><span id="line-343">   }</span>
+<span class="source-line-no">344</span><span id="line-344"></span>
+<span class="source-line-no">345</span><span id="line-345">   /**</span>
+<span class="source-line-no">346</span><span id="line-346">    * Validates the PRM {@code resource} field against the expected resource identifier (RFC 9728 &amp;sect;3.3), using a</span>
+<span class="source-line-no">347</span><span id="line-347">    * normalization-free exact string comparison to match the issuer-identity posture.</span>
+<span class="source-line-no">348</span><span id="line-348">    */</span>
+<span class="source-line-no">349</span><span id="line-349">   private void validateResourceIdentity(McpProtectedResourceMetadata prm, URI expectedResource) {</span>
+<span class="source-line-no">350</span><span id="line-350">      if (expectedResource == null) {</span>
+<span class="source-line-no">351</span><span id="line-351">         if (skipResourceValidation)</span>
+<span class="source-line-no">352</span><span id="line-352">            return;</span>
+<span class="source-line-no">353</span><span id="line-353">         throw new McpAuthException("Protected-resource-metadata validation requires an expected resource identifier (RFC 9728 3.3); call expectedResource(...)");</span>
+<span class="source-line-no">354</span><span id="line-354">      }</span>
+<span class="source-line-no">355</span><span id="line-355">      if (neq(expectedResource.toString(), prm.resource().toString()))</span>
+<span class="source-line-no">356</span><span id="line-356">         throw new McpAuthException("Protected-resource-metadata resource identity mismatch (RFC 9728 3.3): expected '"</span>
+<span class="source-line-no">357</span><span id="line-357">            + expectedResource + "' but document declared '" + prm.resource() + "'");</span>
+<span class="source-line-no">358</span><span id="line-358">   }</span>
+<span class="source-line-no">359</span><span id="line-359"></span>
+<span class="source-line-no">360</span><span id="line-360">   private OAuthHttpPolicy policy() {</span>
+<span class="source-line-no">361</span><span id="line-361">      return OAuthHttpPolicy.of(allowPrivateUrls, allowInsecureHttp);</span>
+<span class="source-line-no">362</span><span id="line-362">   }</span>
+<span class="source-line-no">363</span><span id="line-363"></span>
+<span class="source-line-no">364</span><span id="line-364">   private void requireSecure(URI uri, String what) {</span>
+<span class="source-line-no">365</span><span id="line-365">      if (uri == null)</span>
+<span class="source-line-no">366</span><span id="line-366">         return;</span>
+<span class="source-line-no">367</span><span id="line-367">      try {</span>
+<span class="source-line-no">368</span><span id="line-368">         policy().requireAllowed(uri);</span>
+<span class="source-line-no">369</span><span id="line-369">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">370</span><span id="line-370">         throw new McpAuthException(what + " is not permitted (was '" + uri + "'): " + e.getMessage(), e);</span>
+<span class="source-line-no">371</span><span id="line-371">      }</span>
+<span class="source-line-no">372</span><span id="line-372">   }</span>
+<span class="source-line-no">373</span><span id="line-373"></span>
+<span class="source-line-no">374</span><span id="line-374">   private static final Set&lt;String&gt; STANDARD_FIELDS = Set.of(</span>
+<span class="source-line-no">375</span><span id="line-375">      "resource", "authorization_servers", "scopes_supported"</span>
+<span class="source-line-no">376</span><span id="line-376">   );</span>
+<span class="source-line-no">377</span><span id="line-377">}</span>
 
 
 

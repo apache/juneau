@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>ViewsJs_TableGroup_Test xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../testapidocs/org/apache/juneau/console/views/ViewsJs_TableGroup_Test.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.console.views;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assertions.*;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assumptions.*;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> * Node behavioral checks for row grouping: the catalog config, the starting grouping, the header rows, collapse, the</em>
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> * "continued" mark, the server request and response, selecting a group, live patches, the saved-filter facet and the</em>
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> * address-bar directive.</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <strong class="jxr_keyword">class</strong> <a name="ViewsJs_TableGroup_Test" href="../../../../../org/apache/juneau/console/views/ViewsJs_TableGroup_Test.html#ViewsJs_TableGroup_Test">ViewsJs_TableGroup_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;?,?&gt; report() {
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  		<strong class="jxr_keyword">var</strong> r = NodeHarness.report(<span class="jxr_string">"table-group.cjs"</span>, ViewsMixin.RENDERS_JS_RESOURCE, ViewsMixin.VIEWS_JS_RESOURCE, ViewsMixin.SEARCH_JS_RESOURCE, ViewsMixin.URLSTATE_JS_RESOURCE);
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  		assumeTrue(r != <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"node (or table-group.cjs) not available - behavioral layer skipped"</span>);
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  		<strong class="jxr_keyword">return</strong> r;
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  	}
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;?,?&gt; map(Object o) { <strong class="jxr_keyword">return</strong> (Map&lt;?,?&gt;)o; }
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> List&lt;?&gt; list(Object o) { <strong class="jxr_keyword">return</strong> (List&lt;?&gt;)o; }
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;?,?&gt; m(String key) { <strong class="jxr_keyword">return</strong> map(report().get(key)); }
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	@Test <strong class="jxr_keyword">void</strong> a01_config() {
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b1"</span>);
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		assertNull(b.get(<span class="jxr_string">"none"</span>));
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  		assertEquals(List.of(<span class="jxr_string">"region"</span>, <span class="jxr_string">"status"</span>), b.get(<span class="jxr_string">"cols"</span>));
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		assertEquals(List.of(<span class="jxr_string">"status"</span>, <span class="jxr_string">"region"</span>), b.get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"collapsed"</span>));
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		assertEquals(false, b.get(<span class="jxr_string">"count"</span>));
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		assertEquals(40, ((Number)b.get(<span class="jxr_string">"maxGroups"</span>)).intValue());
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		assertEquals(List.of(0, false, <strong class="jxr_keyword">true</strong>, 500), list(b.get(<span class="jxr_string">"defaults"</span>)).stream().map(x -&gt; x instanceof Number n ? (Object)n.intValue() : x).toList());
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		<strong class="jxr_keyword">var</strong> clean = map(b.get(<span class="jxr_string">"clean"</span>));
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		assertEquals(List.of(<span class="jxr_string">"region"</span>, <span class="jxr_string">"status"</span>), clean.get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		assertEquals(List.of(<span class="jxr_string">"desc"</span>, <span class="jxr_string">"asc"</span>), clean.get(<span class="jxr_string">"dirs"</span>));
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	}
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	@Test <strong class="jxr_keyword">void</strong> a02_startingGrouping() {
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b2"</span>);
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		<strong class="jxr_keyword">var</strong> cat = map(b.get(<span class="jxr_string">"fromCatalog"</span>));
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		assertEquals(List.of(<span class="jxr_string">"region"</span>), cat.get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		assertEquals(<span class="jxr_string">"[[1,\&quot;asc\&quot;]]"</span>, String.valueOf(map(cat.get(<span class="jxr_string">"fixed"</span>)).get(<span class="jxr_string">"pre"</span>)));
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">var</strong> url = map(b.get(<span class="jxr_string">"urlWins"</span>));
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		assertEquals(List.of(<span class="jxr_string">"region"</span>, <span class="jxr_string">"status"</span>), url.get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertEquals(<span class="jxr_string">"[[1,\&quot;asc\&quot;],[2,\&quot;desc\&quot;]]"</span>, String.valueOf(map(url.get(<span class="jxr_string">"fixed"</span>)).get(<span class="jxr_string">"pre"</span>)));
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		assertEquals(List.of(<span class="jxr_string">"status"</span>), map(b.get(<span class="jxr_string">"filterWins"</span>)).get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		assertEquals(List.of(<span class="jxr_string">"desc"</span>), map(b.get(<span class="jxr_string">"filterWins"</span>)).get(<span class="jxr_string">"dirs"</span>));
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">var</strong> none = map(b.get(<span class="jxr_string">"noneByDefault"</span>));
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		assertEquals(List.of(), none.get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, none.get(<span class="jxr_string">"fixed"</span>));
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		assertEquals(Arrays.asList(<strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>), b.get(<span class="jxr_string">"released"</span>));
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	}
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	@Test <strong class="jxr_keyword">void</strong> a03_clientHeaders() {
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b3"</span>);
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		assertEquals(<span class="jxr_string">"HrrrHrHr"</span>, b.get(<span class="jxr_string">"shape"</span>));
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">var</strong> hs = list(b.get(<span class="jxr_string">"headers"</span>));
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		assertEquals(3, hs.size());
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">var</strong> east = map(hs.get(0));
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		assertEquals(<span class="jxr_string">"1"</span>, east.get(<span class="jxr_string">"level"</span>));
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		assertEquals(<span class="jxr_string">"[\&quot;east\&quot;]"</span>, east.get(<span class="jxr_string">"key"</span>));
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		assertTrue(String.valueOf(east.get(<span class="jxr_string">"text"</span>)).endsWith(<span class="jxr_string">"east (3 rows)"</span>));
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		assertEquals(<span class="jxr_string">"true"</span>, east.get(<span class="jxr_string">"expanded"</span>));
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		assertEquals(<span class="jxr_string">"Region: east, 3 rows, expanded"</span>, east.get(<span class="jxr_string">"label"</span>));
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		assertEquals(<span class="jxr_string">"Qty: 7"</span>, east.get(<span class="jxr_string">"aggs"</span>));
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		assertEquals(<span class="jxr_string">"4"</span>, east.get(<span class="jxr_string">"colspan"</span>));
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		assertEquals(<span class="jxr_string">"Region: (none), 1 row, expanded"</span>, map(hs.get(2)).get(<span class="jxr_string">"label"</span>));
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		assertEquals(<span class="jxr_string">"[null]"</span>, map(hs.get(2)).get(<span class="jxr_string">"key"</span>));
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	}
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  	@Test <strong class="jxr_keyword">void</strong> a04_collapse() {
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b4"</span>);
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		<strong class="jxr_keyword">var</strong> after = map(b.get(<span class="jxr_string">"afterCollapse"</span>));
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  		assertEquals(List.of(<span class="jxr_string">"1"</span>, <span class="jxr_string">"2"</span>, <span class="jxr_string">"3"</span>), after.get(<span class="jxr_string">"hiddenRows"</span>));
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		assertEquals(List.of(<span class="jxr_string">"[\&quot;east\&quot;]"</span>), after.get(<span class="jxr_string">"exceptions"</span>));
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  		assertEquals(<span class="jxr_string">"false"</span>, map(after.get(<span class="jxr_string">"east"</span>)).get(<span class="jxr_string">"expanded"</span>));
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		assertEquals(2, ((Number)b.get(<span class="jxr_string">"childHidden"</span>)).intValue());
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		assertEquals(0, ((Number)b.get(<span class="jxr_string">"reopened"</span>)).intValue());
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		assertEquals(5, ((Number)b.get(<span class="jxr_string">"allHidden"</span>)).intValue());
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		assertEquals(List.of(<span class="jxr_string">"false"</span>, <span class="jxr_string">"false"</span>, <span class="jxr_string">"false"</span>), b.get(<span class="jxr_string">"topExpanded"</span>));
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		assertEquals(0, ((Number)b.get(<span class="jxr_string">"afterExpandAll"</span>)).intValue());
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		assertEquals(<span class="jxr_string">"1221212"</span>, b.get(<span class="jxr_string">"levels"</span>));
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 	}
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 	@Test <strong class="jxr_keyword">void</strong> a05_continued() {
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		<strong class="jxr_keyword">var</strong> b = list(report().get(<span class="jxr_string">"b5"</span>));
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertEquals(2, b.size());
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, list(b.get(0)).get(1));
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		assertEquals(false, list(b.get(1)).get(1));
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 	}
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 	@Test <strong class="jxr_keyword">void</strong> a06_server() {
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b6"</span>);
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertEquals(List.of(<span class="jxr_string">"region"</span>, <span class="jxr_string">"status"</span>), b.get(<span class="jxr_string">"firstBy"</span>));
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 		assertEquals(<span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>, String.valueOf(b.get(<span class="jxr_string">"firstAgg"</span>)));
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertEquals(<span class="jxr_string">"1a,2a,3a"</span>, b.get(<span class="jxr_string">"orderSent"</span>));
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 		assertNotNull(b.get(<span class="jxr_string">"again"</span>));
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		assertNull(b.get(<span class="jxr_string">"afterResponse"</span>));
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 		assertNotNull(b.get(<span class="jxr_string">"changed"</span>));
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		assertNotNull(b.get(<span class="jxr_string">"forced"</span>));
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 		assertEquals(3, ((Number)b.get(<span class="jxr_string">"eastCount"</span>)).intValue());
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertEquals(3, ((Number)b.get(<span class="jxr_string">"eastNewQty"</span>)).intValue());
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		<strong class="jxr_keyword">var</strong> hs = list(b.get(<span class="jxr_string">"headers"</span>));
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		assertEquals(<span class="jxr_string">"[\&quot;1\&quot;,\&quot;\u25be"</span> + <span class="jxr_string">"east (3 rows)\&quot;,null]"</span>, String.valueOf(hs.get(0)));
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 		assertEquals(<span class="jxr_string">"[\&quot;2\&quot;,\&quot;\u25be"</span> + <span class="jxr_string">"new (2 rows)\&quot;,\&quot;Qty: 3\&quot;]"</span>, String.valueOf(hs.get(1)));
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		assertEquals(3, list(b.get(<span class="jxr_string">"overflow"</span>)).size());
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 		assertTrue(String.valueOf(list(b.get(<span class="jxr_string">"overflow"</span>)).get(0)).endsWith(<span class="jxr_string">"east"</span>));
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 		assertEquals(1, list(b.get(<span class="jxr_string">"tailKeys"</span>)).size());
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 	}
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 	@Test <strong class="jxr_keyword">void</strong> a07_selectGroup() {
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b7"</span>);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 		assertEquals(3, ((Number)b.get(<span class="jxr_string">"n"</span>)).intValue());
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"hasButton"</span>));
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 	}
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 	@Test <strong class="jxr_keyword">void</strong> a08_liveRows() {
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b8"</span>);
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"stale"</span>));
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		assertEquals(1, ((Number)b.get(<span class="jxr_string">"bumped"</span>)).intValue());
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"cacheCleared"</span>));
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 	}
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 	@Test <strong class="jxr_keyword">void</strong> a08b_overlappingRequestsApplyOnlyTheLatestDraw() {
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b8b"</span>);
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 		<strong class="jxr_keyword">var</strong> old = map(b.get(<span class="jxr_string">"afterOld"</span>));
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 		assertEquals(false, old.get(<span class="jxr_string">"have"</span>));
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, old.get(<span class="jxr_string">"asked"</span>));
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"have"</span>));
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertEquals(false, b.get(<span class="jxr_string">"asked"</span>));
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 	}
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 	@Test <strong class="jxr_keyword">void</strong> a09_savedFilterFacet() {
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b9"</span>);
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		assertNull(b.get(<span class="jxr_string">"before"</span>));
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 		assertEquals(List.of(<span class="jxr_string">"status"</span>), map(b.get(<span class="jxr_string">"after"</span>)).get(<span class="jxr_string">"by"</span>));
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 		assertEquals(<span class="jxr_string">"{\&quot;pre\&quot;:[[2,\&quot;desc\&quot;]]}"</span>, b.get(<span class="jxr_string">"orderCall"</span>));
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 		assertNull(b.get(<span class="jxr_string">"back"</span>));
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 		assertEquals(2, ((Number)b.get(<span class="jxr_string">"draws"</span>)).intValue());
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 	}
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 	@Test <strong class="jxr_keyword">void</strong> a10_directive() {
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b10"</span>);
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 		assertEquals(<span class="jxr_string">"region,we%3Aird%2Cname:desc"</span>, b.get(<span class="jxr_string">"enc"</span>));
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		assertEquals(<span class="jxr_string">"{\&quot;by\&quot;:[\&quot;region\&quot;,\&quot;we:ird,name\&quot;],\&quot;dirs\&quot;:[\&quot;asc\&quot;,\&quot;desc\&quot;]}"</span>, b.get(<span class="jxr_string">"round"</span>));
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 		assertEquals(<span class="jxr_string">"{\&quot;by\&quot;:[\&quot;a\&quot;,\&quot;b\&quot;],\&quot;dirs\&quot;:[\&quot;asc\&quot;,\&quot;asc\&quot;]}"</span>, b.get(<span class="jxr_string">"cap"</span>));
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 		assertEquals(<span class="jxr_string">"{\&quot;by\&quot;:[\&quot;a\&quot;],\&quot;dirs\&quot;:[\&quot;asc\&quot;]}"</span>, b.get(<span class="jxr_string">"dup"</span>));
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 		assertEquals(List.of(<strong class="jxr_keyword">true</strong>, <strong class="jxr_keyword">true</strong>, false), b.get(<span class="jxr_string">"empty"</span>));
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 	}
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 	@Test <strong class="jxr_keyword">void</strong> a08c_aPartialResponseIsNeverPaintedAsComplete() {
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 		<strong class="jxr_keyword">var</strong> b = m(<span class="jxr_string">"b8c"</span>);
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"partial"</span>));
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 		assertTrue(String.valueOf(b.get(<span class="jxr_string">"cls"</span>)).contains(<span class="jxr_string">"juneau-view-group--partial"</span>), String.valueOf(b.get(<span class="jxr_string">"cls"</span>)));
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 		assertTrue(String.valueOf(b.get(<span class="jxr_string">"count"</span>)).contains(<span class="jxr_string">"\u2265"</span>), String.valueOf(b.get(<span class="jxr_string">"count"</span>)));
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 		assertTrue(String.valueOf(b.get(<span class="jxr_string">"aggs"</span>)).startsWith(<span class="jxr_string">"\u2248"</span>), String.valueOf(b.get(<span class="jxr_string">"aggs"</span>)));
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, b.get(<span class="jxr_string">"note"</span>));
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 		assertEquals(false, b.get(<span class="jxr_string">"wholePartial"</span>));
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		assertFalse(String.valueOf(b.get(<span class="jxr_string">"wholeCls"</span>)).contains(<span class="jxr_string">"--partial"</span>), String.valueOf(b.get(<span class="jxr_string">"wholeCls"</span>)));
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 		assertFalse(String.valueOf(b.get(<span class="jxr_string">"wholeAggs"</span>)).startsWith(<span class="jxr_string">"\u2248"</span>), String.valueOf(b.get(<span class="jxr_string">"wholeAggs"</span>)));
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 	}
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

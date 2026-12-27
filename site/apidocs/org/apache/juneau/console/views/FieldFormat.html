@@ -84,17 +84,13 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-26">FieldFormat</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-24">FieldFormat</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a>&gt;</span></div>
 <div class="block">How a field-grid catalog entry (or a remaining declarative field) is painted.
 
  <p>
  Each constant carries the lowercase token emitted on <code>format</code> / <code>data-juneau-field-format</code>.
  <a href="#TEXT"><code>TEXT</code></a> is omitted from the wire (the default).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -182,14 +178,14 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="TEXT">
 <h3>TEXT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-29">TEXT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-27">TEXT</a></span></div>
 <div class="block">Paint with <code>textContent</code>.  The default.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="MARKDOWN">
 <h3>MARKDOWN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-35">MARKDOWN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-33">MARKDOWN</a></span></div>
 <div class="block">Treat the value as sanitizing-markdown HTML and copy allowlisted nodes into the slot.
  Never <code>innerHTML</code>.</div>
 </section>
@@ -197,7 +193,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="SANITIZED_HTML">
 <h3>SANITIZED_HTML</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-78">SANITIZED_HTML</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-76">SANITIZED_HTML</a></span></div>
 <div class="block">Treat the value as rich HTML the <b>caller has already sanitized server-side</b>, and paint it
  through this runtime's own second allowlist &mdash; a wider one than <a href="#MARKDOWN"><code>MARKDOWN</code></a>'s, admitting
  <code>&lt;img&gt;</code> and the remaining table/typographic tags a full-fidelity rich-text body needs.
@@ -250,7 +246,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-26">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-24">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -262,7 +258,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-26">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="FieldFormat.html" title="enum class in org.apache.juneau.console.views">FieldFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-24">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -281,7 +277,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-91">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/FieldFormat.html#line-89">wire</a></span>()</div>
 <div class="block">Returns the lowercase wire token for this format.</div>
 <dl class="notes">
 <dt>Returns:</dt>

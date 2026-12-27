@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../../petstore/console/orders/OrdersRest.html" title="class in org.apache.juneau.petstore.console.orders">OrdersRest</a></code>, <code><a href="../../petstore/console/pets/PetsRest.html" title="class in org.apache.juneau.petstore.console.pets">PetsRest</a></code>, <code><a href="../../petstore/console/users/UsersRest.html" title="class in org.apache.juneau.petstore.console.users">UsersRest</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-46">RowDetailMixin</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-44">RowDetailMixin</a></span></div>
 <div class="block">Mixin that serves the bean-backed row details of a resource.
 
  <p>
@@ -93,10 +93,6 @@ loadScripts(document, 'script');</script>
  served.  Every failure &mdash; an unknown key, tab or row, a null lookup result or a malformed id &mdash; answers
  the same empty <code>404</code> with <code>Cache-Control: no-store</code>, so nothing about what exists can be learned
  from the response.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -187,14 +183,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ROW_ID">
 <h3>ROW_ID</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-49">ROW_ID</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-47">ROW_ID</a></span></div>
 <div class="block">Grammar of a servable row id.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="SEGMENT">
 <h3>SEGMENT</h3>
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-52">SEGMENT</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-50">SEGMENT</a></span></div>
 <div class="block">Grammar of a servable detail key or tab id.</div>
 </section>
 </li>
@@ -209,7 +205,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rowDetails()">
 <h3>rowDetails</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-59">rowDetails</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-57">rowDetails</a></span>()</div>
 <div class="block">The bean-backed details this resource serves.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -220,7 +216,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validRowId(java.lang.String)">
 <h3>validRowId</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-67">validRowId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-65">validRowId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Whether <code>id</code> is a servable row id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -233,7 +229,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rowDetailIndex()">
 <h3>rowDetailIndex</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-77">rowDetailIndex</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-75">rowDetailIndex</a></span>()</div>
 <div class="block">Returns the details indexed by key.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -246,7 +242,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rowDetail(java.lang.String,java.lang.String,org.apache.juneau.rest.server.RestResponse)">
 <h3>rowDetail</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-100">rowDetail</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("key")
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-98">rowDetail</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("key")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
@@ -265,7 +261,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rowDetailTab(java.lang.String,java.lang.String,java.lang.String,org.apache.juneau.rest.server.RestResponse)">
 <h3>rowDetailTab</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-125">rowDetailTab</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("key")
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-123">rowDetailTab</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("key")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
@@ -287,7 +283,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rowDetailCounts(java.lang.String,java.lang.String,org.apache.juneau.rest.server.RestResponse)">
 <h3>rowDetailCounts</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-151">rowDetailCounts</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("key")
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowDetailMixin.html#line-149">rowDetailCounts</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("key")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,

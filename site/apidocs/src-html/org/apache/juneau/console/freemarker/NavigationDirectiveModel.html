@@ -45,54 +45,52 @@
 <span class="source-line-no">032</span><span id="line-32"> * {@code aria-current}. An omitted {@code layout=} leaves {@code navLayout} out of the contract (the shell defaults</span>
 <span class="source-line-no">033</span><span id="line-33"> * to horizontal). {@code format=}, any unknown attribute, and nesting inside another {@code &lt;@navigation&gt;} or outside</span>
 <span class="source-line-no">034</span><span id="line-34"> * {@code &lt;@console&gt;} are all rejected (fail closed).</span>
-<span class="source-line-no">035</span><span id="line-35"> *</span>
-<span class="source-line-no">036</span><span id="line-36"> * @since 10.0.0</span>
-<span class="source-line-no">037</span><span id="line-37"> */</span>
-<span class="source-line-no">038</span><span id="line-38">public final class NavigationDirectiveModel implements TemplateDirectiveModel {</span>
-<span class="source-line-no">039</span><span id="line-39"></span>
-<span class="source-line-no">040</span><span id="line-40">   /** The shared-variable name this directive registers under. */</span>
-<span class="source-line-no">041</span><span id="line-41">   public static final String NAME = "navigation";</span>
+<span class="source-line-no">035</span><span id="line-35"> */</span>
+<span class="source-line-no">036</span><span id="line-36">public final class NavigationDirectiveModel implements TemplateDirectiveModel {</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">   /** The shared-variable name this directive registers under. */</span>
+<span class="source-line-no">039</span><span id="line-39">   public static final String NAME = "navigation";</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">   static final Set&lt;String&gt; ATTRS = Set.of("layout");</span>
 <span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   static final Set&lt;String&gt; ATTRS = Set.of("layout");</span>
+<span class="source-line-no">043</span><span id="line-43">   NavigationDirectiveModel() {}</span>
 <span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   NavigationDirectiveModel() {}</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   @Override</span>
-<span class="source-line-no">048</span><span id="line-48">   @SuppressWarnings({</span>
-<span class="source-line-no">049</span><span id="line-49">      "unchecked" // FreeMarker's raw params Map is String-keyed by contract.</span>
-<span class="source-line-no">050</span><span id="line-50">   })</span>
-<span class="source-line-no">051</span><span id="line-51">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
-<span class="source-line-no">052</span><span id="line-52">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
-<span class="source-line-no">053</span><span id="line-53">      Map&lt;String, TemplateModel&gt; p = params;</span>
-<span class="source-line-no">054</span><span id="line-54">      if (p.containsKey("format"))</span>
-<span class="source-line-no">055</span><span id="line-55">         throw FtlAttrLists.reject("&lt;@navigation&gt; has no format= attribute.");</span>
-<span class="source-line-no">056</span><span id="line-56">      FtlAttrLists.rejectUnknown(p, NAME, ATTRS);</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">      var cap = PageCapture.get(env);</span>
-<span class="source-line-no">059</span><span id="line-59">      if (n(cap) || ! cap.consoleOpen)</span>
-<span class="source-line-no">060</span><span id="line-60">         throw FtlAttrLists.reject(f("&lt;@%s&gt; must be nested inside &lt;@console&gt;.", NAME));</span>
-<span class="source-line-no">061</span><span id="line-61">      if (cap.navOpen)</span>
-<span class="source-line-no">062</span><span id="line-62">         throw FtlAttrLists.reject("&lt;@navigation&gt; cannot be nested inside another &lt;@navigation&gt;.");</span>
-<span class="source-line-no">063</span><span id="line-63"></span>
-<span class="source-line-no">064</span><span id="line-64">      var layout = FtlAttrLists.scalar(p, "layout");</span>
-<span class="source-line-no">065</span><span id="line-65">      if (! layout.isEmpty()) {</span>
-<span class="source-line-no">066</span><span id="line-66">         if (! (eqa(layout, "horizontal", "vertical")))</span>
-<span class="source-line-no">067</span><span id="line-67">            throw FtlAttrLists.reject(f(</span>
-<span class="source-line-no">068</span><span id="line-68">               "&lt;@navigation&gt; layout= must be horizontal or vertical; got '%s'.", layout));</span>
-<span class="source-line-no">069</span><span id="line-69">         cap.navLayout(layout);</span>
-<span class="source-line-no">070</span><span id="line-70">      }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">      cap.navOpen = true;</span>
-<span class="source-line-no">073</span><span id="line-73">      cap.navCursor.push(cap.navRoot());</span>
-<span class="source-line-no">074</span><span id="line-74">      try (var sink = new StringWriter()) {</span>
-<span class="source-line-no">075</span><span id="line-75">         if (nn(body))</span>
-<span class="source-line-no">076</span><span id="line-76">            body.render(sink);</span>
-<span class="source-line-no">077</span><span id="line-77">      } finally {</span>
-<span class="source-line-no">078</span><span id="line-78">         cap.navCursor.pop();</span>
-<span class="source-line-no">079</span><span id="line-79">         cap.navOpen = false;</span>
-<span class="source-line-no">080</span><span id="line-80">      }</span>
-<span class="source-line-no">081</span><span id="line-81">   }</span>
-<span class="source-line-no">082</span><span id="line-82">}</span>
+<span class="source-line-no">045</span><span id="line-45">   @Override</span>
+<span class="source-line-no">046</span><span id="line-46">   @SuppressWarnings({</span>
+<span class="source-line-no">047</span><span id="line-47">      "unchecked" // FreeMarker's raw params Map is String-keyed by contract.</span>
+<span class="source-line-no">048</span><span id="line-48">   })</span>
+<span class="source-line-no">049</span><span id="line-49">   public void execute(Environment env, @SuppressWarnings("rawtypes") Map params, TemplateModel[] loopVars,</span>
+<span class="source-line-no">050</span><span id="line-50">         TemplateDirectiveBody body) throws TemplateException, IOException {</span>
+<span class="source-line-no">051</span><span id="line-51">      Map&lt;String, TemplateModel&gt; p = params;</span>
+<span class="source-line-no">052</span><span id="line-52">      if (p.containsKey("format"))</span>
+<span class="source-line-no">053</span><span id="line-53">         throw FtlAttrLists.reject("&lt;@navigation&gt; has no format= attribute.");</span>
+<span class="source-line-no">054</span><span id="line-54">      FtlAttrLists.rejectUnknown(p, NAME, ATTRS);</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">      var cap = PageCapture.get(env);</span>
+<span class="source-line-no">057</span><span id="line-57">      if (n(cap) || ! cap.consoleOpen)</span>
+<span class="source-line-no">058</span><span id="line-58">         throw FtlAttrLists.reject(f("&lt;@%s&gt; must be nested inside &lt;@console&gt;.", NAME));</span>
+<span class="source-line-no">059</span><span id="line-59">      if (cap.navOpen)</span>
+<span class="source-line-no">060</span><span id="line-60">         throw FtlAttrLists.reject("&lt;@navigation&gt; cannot be nested inside another &lt;@navigation&gt;.");</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">      var layout = FtlAttrLists.scalar(p, "layout");</span>
+<span class="source-line-no">063</span><span id="line-63">      if (! layout.isEmpty()) {</span>
+<span class="source-line-no">064</span><span id="line-64">         if (! (eqa(layout, "horizontal", "vertical")))</span>
+<span class="source-line-no">065</span><span id="line-65">            throw FtlAttrLists.reject(f(</span>
+<span class="source-line-no">066</span><span id="line-66">               "&lt;@navigation&gt; layout= must be horizontal or vertical; got '%s'.", layout));</span>
+<span class="source-line-no">067</span><span id="line-67">         cap.navLayout(layout);</span>
+<span class="source-line-no">068</span><span id="line-68">      }</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">      cap.navOpen = true;</span>
+<span class="source-line-no">071</span><span id="line-71">      cap.navCursor.push(cap.navRoot());</span>
+<span class="source-line-no">072</span><span id="line-72">      try (var sink = new StringWriter()) {</span>
+<span class="source-line-no">073</span><span id="line-73">         if (nn(body))</span>
+<span class="source-line-no">074</span><span id="line-74">            body.render(sink);</span>
+<span class="source-line-no">075</span><span id="line-75">      } finally {</span>
+<span class="source-line-no">076</span><span id="line-76">         cap.navCursor.pop();</span>
+<span class="source-line-no">077</span><span id="line-77">         cap.navOpen = false;</span>
+<span class="source-line-no">078</span><span id="line-78">      }</span>
+<span class="source-line-no">079</span><span id="line-79">   }</span>
+<span class="source-line-no">080</span><span id="line-80">}</span>
 
 
 

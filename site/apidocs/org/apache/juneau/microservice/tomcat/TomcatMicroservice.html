@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-58">TomcatMicroservice</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-56">TomcatMicroservice</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Zero-config convenience launcher for an embedded-Tomcat-backed Juneau microservice.
 
@@ -110,10 +110,6 @@ loadScripts(document, 'script');</script>
  at the path declared by its <a href="../../rest/server/Rest.html" title="annotation interface in org.apache.juneau.rest.server"><code>@Rest</code></a> annotation.  Consumers
  who want full control over the bean store / configuration classes / listener wiring should call
  <a href="../Microservice.html#create()"><code>Microservice.create()</code></a> directly &mdash; this facade is a thin convenience over that builder.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -171,7 +167,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="run(java.lang.String[],jakarta.servlet.Servlet)">
 <h3>run</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-79">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-77">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
  jakarta.servlet.Servlet&nbsp;rootServlet)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
 <div class="block">Boots a Tomcat microservice with the supplied root servlet and the bundled defaults,
@@ -194,7 +190,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="run(java.lang.String[],jakarta.servlet.Servlet,boolean)">
 <h3>run</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-101">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-99">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
  jakarta.servlet.Servlet&nbsp;rootServlet,
  boolean&nbsp;startConsole)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
@@ -223,7 +219,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="run(java.lang.String[],org.apache.juneau.commons.inject.WritableBeanStore,boolean,java.lang.Class...)">
 <h3>run</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-127">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/microservice/tomcat/TomcatMicroservice.html#line-125">run</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
  <a href="../../commons/inject/WritableBeanStore.html" title="interface in org.apache.juneau.commons.inject">WritableBeanStore</a>&nbsp;beanStore,
  boolean&nbsp;startConsole,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;configurations)</span>

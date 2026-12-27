@@ -79,14 +79,10 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Closeable.html" title="class or interface in java.io" class="external-link">Closeable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-27">McpSubscriptionHandle</a></span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-25">McpSubscriptionHandle</a></span><span class="extends-implements">
 extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Closeable.html" title="class or interface in java.io" class="external-link">Closeable</a></span></div>
 <div class="block">Closeable handle for a live <a href="McpClient.html#listen(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter,org.apache.juneau.rest.client.mcp.v20260728.McpSubscriptionListener)"><code>McpClient.listen(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter, McpSubscriptionListener)</code></a>
  subscription.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -139,7 +135,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-38">id</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-36">id</a></span>()</div>
 <div class="block">The client-generated JSON-RPC request id this subscription's opening
  <a href="McpClient.html#listen(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter,org.apache.juneau.rest.client.mcp.v20260728.McpSubscriptionListener)"><code>McpClient.listen(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter, McpSubscriptionListener)</code></a>
  call sent, and which the server echoes back as the <code>subscriptionId</code> on every frame of this stream
@@ -154,7 +150,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="cancel()">
 <h3>cancel</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-49">cancel</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-47">cancel</a></span>()</div>
 <div class="block">Cancels the subscription: signals the background pump to stop and closes the underlying stream. Idempotent.
 
  <p>
@@ -167,7 +163,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="close()">
 <h3>close</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-61">close</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-59">close</a></span>()</div>
 <div class="block">Alias for <a href="#cancel()"><code>cancel()</code></a>, satisfying <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Closeable.html" title="class or interface in java.io" class="external-link"><code>Closeable</code></a> for try-with-resources use.
 
  <p>
@@ -187,7 +183,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/ja
 <li>
 <section class="detail" id="isOpen()">
 <h3>isOpen</h3>
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-67">isOpen</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionHandle.html#line-65">isOpen</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><jk>true</jk> if the subscription is still open (not cancelled, errored, or gracefully completed).</dd>

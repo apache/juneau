@@ -76,15 +76,16 @@
 <span class="source-line-no">063</span><span id="line-63">            var or = PathTraversal.create(o, rp);</span>
 <span class="source-line-no">064</span><span id="line-64">            o = or.get(pathRemainder);</span>
 <span class="source-line-no">065</span><span id="line-65">         } catch (PathTraversalException e) {</span>
-<span class="source-line-no">066</span><span id="line-66">            throw new BasicHttpException(e.getStatus(), null, e);</span>
-<span class="source-line-no">067</span><span id="line-67">         } catch (Exception t) {</span>
-<span class="source-line-no">068</span><span id="line-68">            throw new InternalServerError(t);</span>
-<span class="source-line-no">069</span><span id="line-69">         }</span>
-<span class="source-line-no">070</span><span id="line-70">      }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">      return o;</span>
-<span class="source-line-no">073</span><span id="line-73">   }</span>
-<span class="source-line-no">074</span><span id="line-74">}</span>
+<span class="source-line-no">066</span><span id="line-66">            // Fixed text; the traversal detail stays on the cause for logging and is not echoed to the caller.</span>
+<span class="source-line-no">067</span><span id="line-67">            throw new BasicHttpException(e.getStatus(), null, e, "The requested path could not be resolved.");</span>
+<span class="source-line-no">068</span><span id="line-68">         } catch (Exception t) {</span>
+<span class="source-line-no">069</span><span id="line-69">            throw new InternalServerError(t, "Error occurred trying to traverse the object.");</span>
+<span class="source-line-no">070</span><span id="line-70">         }</span>
+<span class="source-line-no">071</span><span id="line-71">      }</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">      return o;</span>
+<span class="source-line-no">074</span><span id="line-74">   }</span>
+<span class="source-line-no">075</span><span id="line-75">}</span>
 
 
 

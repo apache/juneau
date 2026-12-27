@@ -137,95 +137,96 @@
 <a class="jxr_linenumber" name="L129" href="#L129">129</a> 			count++;
 <a class="jxr_linenumber" name="L130" href="#L130">130</a> 		assertEquals(1, count, <span class="jxr_string">"the only window.&lt;member&gt; = assignment allowed is the namespace bootstrap "</span>
 <a class="jxr_linenumber" name="L131" href="#L131">131</a> 			+ <span class="jxr_string">"(`window.JuneauViews = window.JuneauViews || {}`); found "</span> + count + <span class="jxr_string">":\n"</span> + src);
-<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		assertFalse(src.contains(<span class="jxr_string">"globalThis"</span>), src);
-<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		assertFalse(src.matches(<span class="jxr_string">"(?s).*&#92;&#92;bdocument&#92;&#92;.[A-Za-z_$][&#92;&#92;w$]*&#92;&#92;s*=(?!=).*"</span>),
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			<span class="jxr_string">"document.&lt;member&gt; = ASSIGNMENT is forbidden (document.createElement/createTextNode CALLS are fine and "</span>
-<a class="jxr_linenumber" name="L135" href="#L135">135</a> 				+ <span class="jxr_string">"are not this pattern - it requires an `=` after the member name): "</span> + src);
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> 	}
-<a class="jxr_linenumber" name="L137" href="#L137">137</a> 
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L139" href="#L139">139</a> <em class="jxr_javadoccomment">	 * {@code toast()} is the only helper allowed to write under {@code document.body}.  The hit is the</em>
-<a class="jxr_linenumber" name="L140" href="#L140">140</a> <em class="jxr_javadoccomment">	 * documented exception (one ephemeral {@code .jc-toast} found by class query, not a module registry);</em>
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> <em class="jxr_javadoccomment">	 * a second {@code document.body.appendChild} anywhere else is a free-for-all and must fail this scan.</em>
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> 	@Test <strong class="jxr_keyword">void</strong> a07_toast_isTheOnlyDocumentBodyAppend() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L145" href="#L145">145</a> 		assertTrue(src.contains(<span class="jxr_string">"document.querySelector(\&quot;.jc-toast\&quot;)"</span>), src);
-<a class="jxr_linenumber" name="L146" href="#L146">146</a> 		<strong class="jxr_keyword">var</strong> idx = 0;
-<a class="jxr_linenumber" name="L147" href="#L147">147</a> 		<strong class="jxr_keyword">var</strong> hits = 0;
-<a class="jxr_linenumber" name="L148" href="#L148">148</a> 		<strong class="jxr_keyword">while</strong> ((idx = src.indexOf(<span class="jxr_string">"document.body.appendChild"</span>, idx)) &gt;= 0) {
-<a class="jxr_linenumber" name="L149" href="#L149">149</a> 			hits++;
-<a class="jxr_linenumber" name="L150" href="#L150">150</a> 			idx++;
-<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		}
-<a class="jxr_linenumber" name="L152" href="#L152">152</a> 		assertEquals(1, hits, <span class="jxr_string">"document.body.appendChild must appear exactly once (inside toast): "</span> + hits);
-<a class="jxr_linenumber" name="L153" href="#L153">153</a> 		<strong class="jxr_keyword">var</strong> toastFn = src.indexOf(<span class="jxr_string">"function toast("</span>);
-<a class="jxr_linenumber" name="L154" href="#L154">154</a> 		<strong class="jxr_keyword">var</strong> appendAt = src.indexOf(<span class="jxr_string">"document.body.appendChild"</span>);
-<a class="jxr_linenumber" name="L155" href="#L155">155</a> 		<strong class="jxr_keyword">var</strong> nextFn = src.indexOf(<span class="jxr_string">"\n\tfunction "</span>, toastFn + 1);
-<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		assertTrue(toastFn &gt;= 0 &amp;&amp; appendAt &gt; toastFn &amp;&amp; appendAt &lt; nextFn,
-<a class="jxr_linenumber" name="L157" href="#L157">157</a> 			<span class="jxr_string">"document.body.appendChild must sit inside toast(), not a sibling helper"</span>);
-<a class="jxr_linenumber" name="L158" href="#L158">158</a> 	}
-<a class="jxr_linenumber" name="L159" href="#L159">159</a> 
-<a class="jxr_linenumber" name="L160" href="#L160">160</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L161" href="#L161">161</a> 	<em class="jxr_comment">// No fetch, no message-bus reference: this is a paint library, not a data layer.</em>
-<a class="jxr_linenumber" name="L162" href="#L162">162</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L163" href="#L163">163</a> 
-<a class="jxr_linenumber" name="L164" href="#L164">164</a> 	@Test <strong class="jxr_keyword">void</strong> b01_noFetchCall() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L165" href="#L165">165</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		assertFalse(src.contains(<span class="jxr_string">"fetch("</span>), <span class="jxr_string">"juneau-helpers.js must never call fetch itself - dataPane's `load` "</span>
-<a class="jxr_linenumber" name="L167" href="#L167">167</a> 			+ <span class="jxr_string">"is an author-supplied thunk: "</span> + src);
-<a class="jxr_linenumber" name="L168" href="#L168">168</a> 	}
-<a class="jxr_linenumber" name="L169" href="#L169">169</a> 
-<a class="jxr_linenumber" name="L170" href="#L170">170</a> 	@Test <strong class="jxr_keyword">void</strong> b02_noMessageBusReference() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L171" href="#L171">171</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L172" href="#L172">172</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> busTerm : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"ctx.on("</span>, <span class="jxr_string">"ctx.emit("</span>, <span class="jxr_string">"ctx.refresh("</span>, <span class="jxr_string">"postMessage"</span>, <span class="jxr_string">"BroadcastChannel"</span>})
-<a class="jxr_linenumber" name="L173" href="#L173">173</a> 			assertFalse(src.contains(busTerm), <span class="jxr_string">"juneau-helpers.js must not reference the message bus ("</span> + busTerm
-<a class="jxr_linenumber" name="L174" href="#L174">174</a> 				+ <span class="jxr_string">"): "</span> + src);
-<a class="jxr_linenumber" name="L175" href="#L175">175</a> 	}
-<a class="jxr_linenumber" name="L176" href="#L176">176</a> 
-<a class="jxr_linenumber" name="L177" href="#L177">177</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L178" href="#L178">178</a> 	<em class="jxr_comment">// Themable by class, not inline style - fieldGrid's `columns` stamps .juneau-view-detail-fields-cols-N</em>
-<a class="jxr_linenumber" name="L179" href="#L179">179</a> 	<em class="jxr_comment">// (what juneau-views.css keys off) and also a CSS custom property, never a `grid-template-columns` inline style.</em>
-<a class="jxr_linenumber" name="L180" href="#L180">180</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L181" href="#L181">181</a> 
-<a class="jxr_linenumber" name="L182" href="#L182">182</a> 	@Test <strong class="jxr_keyword">void</strong> c01_noStyleDisplayOrOtherInlineStyleAssignment() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L183" href="#L183">183</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L184" href="#L184">184</a> 		assertFalse(src.contains(<span class="jxr_string">".style.display"</span>), src);
-<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		assertFalse(src.contains(<span class="jxr_string">".style.gridTemplateColumns"</span>), <span class="jxr_string">"columns must be a CSS custom property, never an "</span>
-<a class="jxr_linenumber" name="L186" href="#L186">186</a> 			+ <span class="jxr_string">"inline grid-template-columns: "</span> + src);
-<a class="jxr_linenumber" name="L187" href="#L187">187</a> 	}
-<a class="jxr_linenumber" name="L188" href="#L188">188</a> 
-<a class="jxr_linenumber" name="L189" href="#L189">189</a> 	@Test <strong class="jxr_keyword">void</strong> c02_columnsIsACssCustomProperty() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L190" href="#L190">190</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		assertTrue(src.contains(<span class="jxr_string">"grid.style.setProperty(\&quot;--juneau-view-detail-columns\&quot;"</span>), src);
-<a class="jxr_linenumber" name="L192" href="#L192">192</a> 		assertTrue(src.contains(<span class="jxr_string">"juneau-view-detail-fields-cols-"</span>), src);
-<a class="jxr_linenumber" name="L193" href="#L193">193</a> 	}
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 
-<a class="jxr_linenumber" name="L195" href="#L195">195</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L196" href="#L196">196</a> 	<em class="jxr_comment">// Reuse, not reimplementation: fieldGrid paints through the SAME juneau-views.js copiers paintDetailFieldSlot</em>
-<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	<em class="jxr_comment">// uses, so an overridden or globally-registered renderer gets identical sanitize-and-copy discipline.</em>
-<a class="jxr_linenumber" name="L198" href="#L198">198</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L199" href="#L199">199</a> 
-<a class="jxr_linenumber" name="L200" href="#L200">200</a> 	@Test <strong class="jxr_keyword">void</strong> d01_fieldGrid_reusesExistingCopiers_doesNotReimplementThem() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L201" href="#L201">201</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		assertTrue(src.contains(<span class="jxr_string">"I.fillMarkdownSlot("</span>), src);
-<a class="jxr_linenumber" name="L203" href="#L203">203</a> 		assertTrue(src.contains(<span class="jxr_string">"I.fillSanitizedHtmlSlot("</span>), src);
-<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		assertTrue(src.contains(<span class="jxr_string">"I.fillRenderSlot("</span>), src);
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		assertTrue(src.contains(<span class="jxr_string">"I.scalarFieldValue("</span>), src);
-<a class="jxr_linenumber" name="L206" href="#L206">206</a> 		assertTrue(src.contains(<span class="jxr_string">"I.renderAsyncStatus("</span>), src);
-<a class="jxr_linenumber" name="L207" href="#L207">207</a> 		assertTrue(src.contains(<span class="jxr_string">"I.isSafeDetailUrl("</span>), src);
-<a class="jxr_linenumber" name="L208" href="#L208">208</a> 	}
-<a class="jxr_linenumber" name="L209" href="#L209">209</a> 
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L211" href="#L211">211</a> 	<em class="jxr_comment">// Loud rather than silent: the file refuses to load ahead of juneau-views.js, rather than building a</em>
-<a class="jxr_linenumber" name="L212" href="#L212">212</a> 	<em class="jxr_comment">// blank/broken helpers object.</em>
-<a class="jxr_linenumber" name="L213" href="#L213">213</a> 	<em class="jxr_comment">// =================================================================================================================</em>
-<a class="jxr_linenumber" name="L214" href="#L214">214</a> 
-<a class="jxr_linenumber" name="L215" href="#L215">215</a> 	@Test <strong class="jxr_keyword">void</strong> e01_refusesToLoadWithoutViewsJs() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">var</strong> src = source();
-<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		assertTrue(src.contains(<span class="jxr_string">"if (!NS.init)"</span>), src);
-<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		assertTrue(src.contains(<span class="jxr_string">"throw new Error("</span>), src);
-<a class="jxr_linenumber" name="L219" href="#L219">219</a> 	}
-<a class="jxr_linenumber" name="L220" href="#L220">220</a> }
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		<em class="jxr_comment">// the string-catalog shim legitimately reads (window or globalThis).JuneauStrings; nothing else may name globalThis</em>
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		assertFalse(src.replace(ShippedJs_StringLiteral_Test.SHIM, <span class="jxr_string">""</span>).replace(ShippedJs_StringLiteral_Test.SHIM_NO_TN, <span class="jxr_string">""</span>).contains(<span class="jxr_string">"globalThis"</span>), src);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 		assertFalse(src.matches(<span class="jxr_string">"(?s).*&#92;&#92;bdocument&#92;&#92;.[A-Za-z_$][&#92;&#92;w$]*&#92;&#92;s*=(?!=).*"</span>),
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 			<span class="jxr_string">"document.&lt;member&gt; = ASSIGNMENT is forbidden (document.createElement/createTextNode CALLS are fine and "</span>
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 				+ <span class="jxr_string">"are not this pattern - it requires an `=` after the member name): "</span> + src);
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 	}
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> <em class="jxr_javadoccomment">	 * {@code toast()} is the only helper allowed to write under {@code document.body}.  The hit is the</em>
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> <em class="jxr_javadoccomment">	 * documented exception (one ephemeral {@code .jc-toast} found by class query, not a module registry);</em>
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> <em class="jxr_javadoccomment">	 * a second {@code document.body.appendChild} anywhere else is a free-for-all and must fail this scan.</em>
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 	@Test <strong class="jxr_keyword">void</strong> a07_toast_isTheOnlyDocumentBodyAppend() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 		assertTrue(src.contains(<span class="jxr_string">"document.querySelector(\&quot;.jc-toast\&quot;)"</span>), src);
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 		<strong class="jxr_keyword">var</strong> idx = 0;
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 		<strong class="jxr_keyword">var</strong> hits = 0;
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 		<strong class="jxr_keyword">while</strong> ((idx = src.indexOf(<span class="jxr_string">"document.body.appendChild"</span>, idx)) &gt;= 0) {
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 			hits++;
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 			idx++;
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 		}
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 		assertEquals(1, hits, <span class="jxr_string">"document.body.appendChild must appear exactly once (inside toast): "</span> + hits);
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 		<strong class="jxr_keyword">var</strong> toastFn = src.indexOf(<span class="jxr_string">"function toast("</span>);
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 		<strong class="jxr_keyword">var</strong> appendAt = src.indexOf(<span class="jxr_string">"document.body.appendChild"</span>);
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		<strong class="jxr_keyword">var</strong> nextFn = src.indexOf(<span class="jxr_string">"\n\tfunction "</span>, toastFn + 1);
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 		assertTrue(toastFn &gt;= 0 &amp;&amp; appendAt &gt; toastFn &amp;&amp; appendAt &lt; nextFn,
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 			<span class="jxr_string">"document.body.appendChild must sit inside toast(), not a sibling helper"</span>);
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 	}
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 	<em class="jxr_comment">// No fetch, no message-bus reference: this is a paint library, not a data layer.</em>
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 	@Test <strong class="jxr_keyword">void</strong> b01_noFetchCall() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 		assertFalse(src.contains(<span class="jxr_string">"fetch("</span>), <span class="jxr_string">"juneau-helpers.js must never call fetch itself - dataPane's `load` "</span>
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 			+ <span class="jxr_string">"is an author-supplied thunk: "</span> + src);
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 	}
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 	@Test <strong class="jxr_keyword">void</strong> b02_noMessageBusReference() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> busTerm : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"ctx.on("</span>, <span class="jxr_string">"ctx.emit("</span>, <span class="jxr_string">"ctx.refresh("</span>, <span class="jxr_string">"postMessage"</span>, <span class="jxr_string">"BroadcastChannel"</span>})
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 			assertFalse(src.contains(busTerm), <span class="jxr_string">"juneau-helpers.js must not reference the message bus ("</span> + busTerm
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 				+ <span class="jxr_string">"): "</span> + src);
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 	}
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 	<em class="jxr_comment">// Themable by class, not inline style - fieldGrid's `columns` stamps .juneau-view-detail-fields-cols-N</em>
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 	<em class="jxr_comment">// (what juneau-views.css keys off) and also a CSS custom property, never a `grid-template-columns` inline style.</em>
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 	@Test <strong class="jxr_keyword">void</strong> c01_noStyleDisplayOrOtherInlineStyleAssignment() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		assertFalse(src.contains(<span class="jxr_string">".style.display"</span>), src);
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> 		assertFalse(src.contains(<span class="jxr_string">".style.gridTemplateColumns"</span>), <span class="jxr_string">"columns must be a CSS custom property, never an "</span>
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 			+ <span class="jxr_string">"inline grid-template-columns: "</span> + src);
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 	}
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 	@Test <strong class="jxr_keyword">void</strong> c02_columnsIsACssCustomProperty() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 		assertTrue(src.contains(<span class="jxr_string">"grid.style.setProperty(\&quot;--juneau-view-detail-columns\&quot;"</span>), src);
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 		assertTrue(src.contains(<span class="jxr_string">"juneau-view-detail-fields-cols-"</span>), src);
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 	}
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	<em class="jxr_comment">// Reuse, not reimplementation: fieldGrid paints through the SAME juneau-views.js copiers paintDetailFieldSlot</em>
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 	<em class="jxr_comment">// uses, so an overridden or globally-registered renderer gets identical sanitize-and-copy discipline.</em>
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 	@Test <strong class="jxr_keyword">void</strong> d01_fieldGrid_reusesExistingCopiers_doesNotReimplementThem() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 		assertTrue(src.contains(<span class="jxr_string">"I.fillMarkdownSlot("</span>), src);
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		assertTrue(src.contains(<span class="jxr_string">"I.fillSanitizedHtmlSlot("</span>), src);
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		assertTrue(src.contains(<span class="jxr_string">"I.fillRenderSlot("</span>), src);
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 		assertTrue(src.contains(<span class="jxr_string">"I.scalarFieldValue("</span>), src);
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 		assertTrue(src.contains(<span class="jxr_string">"I.renderAsyncStatus("</span>), src);
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 		assertTrue(src.contains(<span class="jxr_string">"I.isSafeDetailUrl("</span>), src);
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 	}
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 	<em class="jxr_comment">// Loud rather than silent: the file refuses to load ahead of juneau-views.js, rather than building a</em>
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 	<em class="jxr_comment">// blank/broken helpers object.</em>
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 	<em class="jxr_comment">// =================================================================================================================</em>
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 	@Test <strong class="jxr_keyword">void</strong> e01_refusesToLoadWithoutViewsJs() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		<strong class="jxr_keyword">var</strong> src = source();
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		assertTrue(src.contains(<span class="jxr_string">"if (!NS.init)"</span>), src);
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		assertTrue(src.contains(<span class="jxr_string">"throw new Error("</span>), src);
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 	}
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

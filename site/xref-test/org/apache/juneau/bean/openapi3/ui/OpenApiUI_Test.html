@@ -591,7 +591,15 @@
 <a class="jxr_linenumber" name="L583" href="#L583">583</a> 		<strong class="jxr_keyword">var</strong> result = UI.swap(SESSION, doc);
 <a class="jxr_linenumber" name="L584" href="#L584">584</a> 		assertNotNull(result);
 <a class="jxr_linenumber" name="L585" href="#L585">585</a> 	}
-<a class="jxr_linenumber" name="L586" href="#L586">586</a> }
+<a class="jxr_linenumber" name="L586" href="#L586">586</a> 
+<a class="jxr_linenumber" name="L587" href="#L587">587</a> 	<em class="jxr_comment">// Multi-line description without commas is rendered with line breaks.</em>
+<a class="jxr_linenumber" name="L588" href="#L588">588</a> 	@Test <strong class="jxr_keyword">void</strong> a99_swap_descriptionWithNewlinesNoComma_rendersLineBreaks() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L589" href="#L589">589</a> 		<strong class="jxr_keyword">var</strong> doc = openApi()
+<a class="jxr_linenumber" name="L590" href="#L590">590</a> 			.setInfo(info().setTitle(<span class="jxr_string">"Test"</span>).setVersion(<span class="jxr_string">"1.0"</span>).setDescription(<span class="jxr_string">"LineOne \nLineTwo"</span>));
+<a class="jxr_linenumber" name="L591" href="#L591">591</a> 		<strong class="jxr_keyword">var</strong> result = UI.swap(SESSION, doc).toString();
+<a class="jxr_linenumber" name="L592" href="#L592">592</a> 		assertTrue(result.matches(<span class="jxr_string">"(?s).*LineOne&lt;sp&gt; &lt;/sp&gt;&lt;br&#92;&#92;s*/&gt;LineTwo.*"</span>), result);
+<a class="jxr_linenumber" name="L593" href="#L593">593</a> 	}
+<a class="jxr_linenumber" name="L594" href="#L594">594</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

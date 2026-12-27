@@ -146,229 +146,227 @@
 <span class="source-line-no">133</span><span id="line-133"> *    &lt;li class='jic'&gt;{@link RequestBoundary}</span>
 <span class="source-line-no">134</span><span id="line-134"> *    &lt;li class='jc'&gt;{@link LoopbackBoundaryFilter}</span>
 <span class="source-line-no">135</span><span id="line-135"> * &lt;/ul&gt;</span>
-<span class="source-line-no">136</span><span id="line-136"> *</span>
-<span class="source-line-no">137</span><span id="line-137"> * @since 10.0.0</span>
-<span class="source-line-no">138</span><span id="line-138"> */</span>
-<span class="source-line-no">139</span><span id="line-139">public class RequestBoundaryFilter implements Filter {</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">   /** Request attribute under which an allowed request carries the CSRF token value a page embeds. */</span>
-<span class="source-line-no">142</span><span id="line-142">   public static final String TOKEN_ATTRIBUTE = "org.apache.juneau.rest.server.filter.csrfToken";</span>
-<span class="source-line-no">143</span><span id="line-143"></span>
-<span class="source-line-no">144</span><span id="line-144">   /**</span>
-<span class="source-line-no">145</span><span id="line-145">    * Request attribute under which an allowed request carries the boundary's CSRF &lt;b&gt;header name&lt;/b&gt;</span>
-<span class="source-line-no">146</span><span id="line-146">    * ({@link RequestBoundary#csrfHeader()}).</span>
-<span class="source-line-no">147</span><span id="line-147">    *</span>
-<span class="source-line-no">148</span><span id="line-148">    * &lt;p&gt;</span>
-<span class="source-line-no">149</span><span id="line-149">    * Published as a sibling of {@link #TOKEN_ATTRIBUTE} on the same allowed-request path so a page-rendering</span>
-<span class="source-line-no">150</span><span id="line-150">    * document shell (e.g. the console {@code &lt;@console&gt;} FTL directive) can emit both the {@code csrf-token} meta</span>
-<span class="source-line-no">151</span><span id="line-151">    * value &lt;b&gt;and&lt;/b&gt; the header name the client script must send it back under, without needing its own reference</span>
-<span class="source-line-no">152</span><span id="line-152">    * to the boundary.</span>
-<span class="source-line-no">153</span><span id="line-153">    */</span>
-<span class="source-line-no">154</span><span id="line-154">   public static final String HEADER_ATTRIBUTE = "org.apache.juneau.rest.server.filter.csrfHeader";</span>
-<span class="source-line-no">155</span><span id="line-155"></span>
-<span class="source-line-no">156</span><span id="line-156">   /**</span>
-<span class="source-line-no">157</span><span id="line-157">    * Request attribute under which an allowed request carries a {@code Supplier&lt;String&gt;} of CSRF token values, one</span>
-<span class="source-line-no">158</span><span id="line-158">    * per {@code get()}.</span>
-<span class="source-line-no">159</span><span id="line-159">    *</span>
-<span class="source-line-no">160</span><span id="line-160">    * &lt;p&gt;</span>
-<span class="source-line-no">161</span><span id="line-161">    * Each value is {@link RequestBoundary#tokenFor(HttpServletRequest)} called afresh, so a masking boundary gives every</span>
-<span class="source-line-no">162</span><span id="line-162">    * embed in a page its own pad.  Read the attribute from the servlet request and check it with</span>
-<span class="source-line-no">163</span><span id="line-163">    * {@code instanceof TokenSupplier}; never convert it to a string.</span>
-<span class="source-line-no">164</span><span id="line-164">    *</span>
-<span class="source-line-no">165</span><span id="line-165">    * &lt;p&gt;</span>
-<span class="source-line-no">166</span><span id="line-166">    * Request code can call {@code setAttribute} on this name, so a reader must trust the value only when it is a</span>
-<span class="source-line-no">167</span><span id="line-167">    * {@link TokenSupplier}, a type only this filter can create.  A value of any other type under this name was put</span>
-<span class="source-line-no">168</span><span id="line-168">    * there by someone else: treat it as "no token" and fail closed, rather than embed what it returns.</span>
-<span class="source-line-no">169</span><span id="line-169">    */</span>
-<span class="source-line-no">170</span><span id="line-170">   public static final String TOKEN_SUPPLIER_ATTRIBUTE = "org.apache.juneau.rest.server.filter.csrfTokenSupplier";</span>
-<span class="source-line-no">171</span><span id="line-171"></span>
-<span class="source-line-no">172</span><span id="line-172">   /**</span>
-<span class="source-line-no">173</span><span id="line-173">    * The {@code Supplier&lt;String&gt;} this filter publishes under {@link #TOKEN_SUPPLIER_ATTRIBUTE}.</span>
-<span class="source-line-no">174</span><span id="line-174">    *</span>
-<span class="source-line-no">175</span><span id="line-175">    * &lt;p&gt;</span>
-<span class="source-line-no">176</span><span id="line-176">    * It has no public constructor, so request code that overwrites the attribute cannot produce one; a reader that</span>
-<span class="source-line-no">177</span><span id="line-177">    * accepts only this type ignores any replacement.  Each {@link #get()} is the boundary's token for the request</span>
-<span class="source-line-no">178</span><span id="line-178">    * afresh.</span>
-<span class="source-line-no">179</span><span id="line-179">    */</span>
-<span class="source-line-no">180</span><span id="line-180">   public static final class TokenSupplier implements Supplier&lt;String&gt; {</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182">      private final RequestBoundary boundary;</span>
-<span class="source-line-no">183</span><span id="line-183">      private final HttpServletRequest req;</span>
-<span class="source-line-no">184</span><span id="line-184"></span>
-<span class="source-line-no">185</span><span id="line-185">      private TokenSupplier(RequestBoundary boundary, HttpServletRequest req) {</span>
-<span class="source-line-no">186</span><span id="line-186">         this.boundary = boundary;</span>
-<span class="source-line-no">187</span><span id="line-187">         this.req = req;</span>
-<span class="source-line-no">188</span><span id="line-188">      }</span>
-<span class="source-line-no">189</span><span id="line-189"></span>
-<span class="source-line-no">190</span><span id="line-190">      @Override /* Supplier */</span>
-<span class="source-line-no">191</span><span id="line-191">      public String get() {</span>
-<span class="source-line-no">192</span><span id="line-192">         return boundary.tokenFor(req);</span>
-<span class="source-line-no">193</span><span id="line-193">      }</span>
-<span class="source-line-no">194</span><span id="line-194">   }</span>
-<span class="source-line-no">195</span><span id="line-195"></span>
-<span class="source-line-no">196</span><span id="line-196">   /** Response header naming the {@link BoundaryReason} a request was rejected for. */</span>
-<span class="source-line-no">197</span><span id="line-197">   public static final String REJECTION_HEADER = "X-Request-Boundary";</span>
+<span class="source-line-no">136</span><span id="line-136"> */</span>
+<span class="source-line-no">137</span><span id="line-137">public class RequestBoundaryFilter implements Filter {</span>
+<span class="source-line-no">138</span><span id="line-138"></span>
+<span class="source-line-no">139</span><span id="line-139">   /** Request attribute under which an allowed request carries the CSRF token value a page embeds. */</span>
+<span class="source-line-no">140</span><span id="line-140">   public static final String TOKEN_ATTRIBUTE = "org.apache.juneau.rest.server.filter.csrfToken";</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   /**</span>
+<span class="source-line-no">143</span><span id="line-143">    * Request attribute under which an allowed request carries the boundary's CSRF &lt;b&gt;header name&lt;/b&gt;</span>
+<span class="source-line-no">144</span><span id="line-144">    * ({@link RequestBoundary#csrfHeader()}).</span>
+<span class="source-line-no">145</span><span id="line-145">    *</span>
+<span class="source-line-no">146</span><span id="line-146">    * &lt;p&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">    * Published as a sibling of {@link #TOKEN_ATTRIBUTE} on the same allowed-request path so a page-rendering</span>
+<span class="source-line-no">148</span><span id="line-148">    * document shell (e.g. the console {@code &lt;@console&gt;} FTL directive) can emit both the {@code csrf-token} meta</span>
+<span class="source-line-no">149</span><span id="line-149">    * value &lt;b&gt;and&lt;/b&gt; the header name the client script must send it back under, without needing its own reference</span>
+<span class="source-line-no">150</span><span id="line-150">    * to the boundary.</span>
+<span class="source-line-no">151</span><span id="line-151">    */</span>
+<span class="source-line-no">152</span><span id="line-152">   public static final String HEADER_ATTRIBUTE = "org.apache.juneau.rest.server.filter.csrfHeader";</span>
+<span class="source-line-no">153</span><span id="line-153"></span>
+<span class="source-line-no">154</span><span id="line-154">   /**</span>
+<span class="source-line-no">155</span><span id="line-155">    * Request attribute under which an allowed request carries a {@code Supplier&lt;String&gt;} of CSRF token values, one</span>
+<span class="source-line-no">156</span><span id="line-156">    * per {@code get()}.</span>
+<span class="source-line-no">157</span><span id="line-157">    *</span>
+<span class="source-line-no">158</span><span id="line-158">    * &lt;p&gt;</span>
+<span class="source-line-no">159</span><span id="line-159">    * Each value is {@link RequestBoundary#tokenFor(HttpServletRequest)} called afresh, so a masking boundary gives every</span>
+<span class="source-line-no">160</span><span id="line-160">    * embed in a page its own pad.  Read the attribute from the servlet request and check it with</span>
+<span class="source-line-no">161</span><span id="line-161">    * {@code instanceof TokenSupplier}; never convert it to a string.</span>
+<span class="source-line-no">162</span><span id="line-162">    *</span>
+<span class="source-line-no">163</span><span id="line-163">    * &lt;p&gt;</span>
+<span class="source-line-no">164</span><span id="line-164">    * Request code can call {@code setAttribute} on this name, so a reader must trust the value only when it is a</span>
+<span class="source-line-no">165</span><span id="line-165">    * {@link TokenSupplier}, a type only this filter can create.  A value of any other type under this name was put</span>
+<span class="source-line-no">166</span><span id="line-166">    * there by someone else: treat it as "no token" and fail closed, rather than embed what it returns.</span>
+<span class="source-line-no">167</span><span id="line-167">    */</span>
+<span class="source-line-no">168</span><span id="line-168">   public static final String TOKEN_SUPPLIER_ATTRIBUTE = "org.apache.juneau.rest.server.filter.csrfTokenSupplier";</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">   /**</span>
+<span class="source-line-no">171</span><span id="line-171">    * The {@code Supplier&lt;String&gt;} this filter publishes under {@link #TOKEN_SUPPLIER_ATTRIBUTE}.</span>
+<span class="source-line-no">172</span><span id="line-172">    *</span>
+<span class="source-line-no">173</span><span id="line-173">    * &lt;p&gt;</span>
+<span class="source-line-no">174</span><span id="line-174">    * It has no public constructor, so request code that overwrites the attribute cannot produce one; a reader that</span>
+<span class="source-line-no">175</span><span id="line-175">    * accepts only this type ignores any replacement.  Each {@link #get()} is the boundary's token for the request</span>
+<span class="source-line-no">176</span><span id="line-176">    * afresh.</span>
+<span class="source-line-no">177</span><span id="line-177">    */</span>
+<span class="source-line-no">178</span><span id="line-178">   public static final class TokenSupplier implements Supplier&lt;String&gt; {</span>
+<span class="source-line-no">179</span><span id="line-179"></span>
+<span class="source-line-no">180</span><span id="line-180">      private final RequestBoundary boundary;</span>
+<span class="source-line-no">181</span><span id="line-181">      private final HttpServletRequest req;</span>
+<span class="source-line-no">182</span><span id="line-182"></span>
+<span class="source-line-no">183</span><span id="line-183">      private TokenSupplier(RequestBoundary boundary, HttpServletRequest req) {</span>
+<span class="source-line-no">184</span><span id="line-184">         this.boundary = boundary;</span>
+<span class="source-line-no">185</span><span id="line-185">         this.req = req;</span>
+<span class="source-line-no">186</span><span id="line-186">      }</span>
+<span class="source-line-no">187</span><span id="line-187"></span>
+<span class="source-line-no">188</span><span id="line-188">      @Override /* Supplier */</span>
+<span class="source-line-no">189</span><span id="line-189">      public String get() {</span>
+<span class="source-line-no">190</span><span id="line-190">         return boundary.tokenFor(req);</span>
+<span class="source-line-no">191</span><span id="line-191">      }</span>
+<span class="source-line-no">192</span><span id="line-192">   }</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">   /** Response header naming the {@link BoundaryReason} a request was rejected for. */</span>
+<span class="source-line-no">195</span><span id="line-195">   public static final String REJECTION_HEADER = "X-Request-Boundary";</span>
+<span class="source-line-no">196</span><span id="line-196"></span>
+<span class="source-line-no">197</span><span id="line-197">   private final RequestBoundary boundary;</span>
 <span class="source-line-no">198</span><span id="line-198"></span>
-<span class="source-line-no">199</span><span id="line-199">   private final RequestBoundary boundary;</span>
-<span class="source-line-no">200</span><span id="line-200"></span>
-<span class="source-line-no">201</span><span id="line-201">   /**</span>
-<span class="source-line-no">202</span><span id="line-202">    * Constructor.</span>
-<span class="source-line-no">203</span><span id="line-203">    *</span>
-<span class="source-line-no">204</span><span id="line-204">    * @param boundary The boundary to apply to every request.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">205</span><span id="line-205">    */</span>
-<span class="source-line-no">206</span><span id="line-206">   public RequestBoundaryFilter(RequestBoundary boundary) {</span>
-<span class="source-line-no">207</span><span id="line-207">      this.boundary = reqnn("boundary", boundary);</span>
-<span class="source-line-no">208</span><span id="line-208">   }</span>
-<span class="source-line-no">209</span><span id="line-209"></span>
-<span class="source-line-no">210</span><span id="line-210">   /**</span>
-<span class="source-line-no">211</span><span id="line-211">    * The boundary this filter applies.</span>
-<span class="source-line-no">212</span><span id="line-212">    *</span>
-<span class="source-line-no">213</span><span id="line-213">    * @return The boundary.</span>
-<span class="source-line-no">214</span><span id="line-214">    */</span>
-<span class="source-line-no">215</span><span id="line-215">   public RequestBoundary boundary() { return boundary; }</span>
-<span class="source-line-no">216</span><span id="line-216"></span>
-<span class="source-line-no">217</span><span id="line-217">   /**</span>
-<span class="source-line-no">218</span><span id="line-218">    * Marks a response that embeds a CSRF token as one no cache may store.</span>
-<span class="source-line-no">219</span><span id="line-219">    *</span>
-<span class="source-line-no">220</span><span id="line-220">    * &lt;p&gt;</span>
-<span class="source-line-no">221</span><span id="line-221">    * Sets {@code Cache-Control: private, no-store}, replacing any value already set, so an earlier</span>
-<span class="source-line-no">222</span><span id="line-222">    * {@code public, max-age=...} cannot survive alongside it.  Call it before the first byte of the body is written:</span>
-<span class="source-line-no">223</span><span id="line-223">    * once the response is committed, headers can no longer change.</span>
-<span class="source-line-no">224</span><span id="line-224">    *</span>
-<span class="source-line-no">225</span><span id="line-225">    * @param res The response.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">226</span><span id="line-226">    */</span>
-<span class="source-line-no">227</span><span id="line-227">   public static void markTokenBearing(HttpServletResponse res) {</span>
-<span class="source-line-no">228</span><span id="line-228">      reqnn("res", res).setHeader("Cache-Control", "private, no-store");</span>
-<span class="source-line-no">229</span><span id="line-229">   }</span>
-<span class="source-line-no">230</span><span id="line-230"></span>
-<span class="source-line-no">231</span><span id="line-231">   @Override /* Filter */</span>
-<span class="source-line-no">232</span><span id="line-232">   public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {</span>
-<span class="source-line-no">233</span><span id="line-233">      if (! (req instanceof HttpServletRequest req2) || ! (res instanceof HttpServletResponse res2)) {</span>
-<span class="source-line-no">234</span><span id="line-234">         chain.doFilter(req, res);  // HTT: a non-HTTP servlet request cannot reach a filter mapped into an HTTP container.</span>
-<span class="source-line-no">235</span><span id="line-235">         return;</span>
-<span class="source-line-no">236</span><span id="line-236">      }</span>
-<span class="source-line-no">237</span><span id="line-237">      var result = boundary.check(req2);</span>
-<span class="source-line-no">238</span><span id="line-238">      if (! result.isAllowed()) {</span>
-<span class="source-line-no">239</span><span id="line-239">         reject(res2, result);</span>
-<span class="source-line-no">240</span><span id="line-240">         return;</span>
-<span class="source-line-no">241</span><span id="line-241">      }</span>
-<span class="source-line-no">242</span><span id="line-242">      if (mintsSessionFor(req2))</span>
-<span class="source-line-no">243</span><span id="line-243">         req2.getSession(true);</span>
-<span class="source-line-no">244</span><span id="line-244">      var tokens = new TokenSupplier(boundary, req2);</span>
-<span class="source-line-no">245</span><span id="line-245">      req2.setAttribute(TOKEN_ATTRIBUTE, tokens.get());</span>
-<span class="source-line-no">246</span><span id="line-246">      req2.setAttribute(TOKEN_SUPPLIER_ATTRIBUTE, tokens);</span>
-<span class="source-line-no">247</span><span id="line-247">      req2.setAttribute(HEADER_ATTRIBUTE, boundary.csrfHeader());</span>
-<span class="source-line-no">248</span><span id="line-248">      chain.doFilter(req, res);</span>
-<span class="source-line-no">249</span><span id="line-249">   }</span>
-<span class="source-line-no">250</span><span id="line-250"></span>
-<span class="source-line-no">251</span><span id="line-251">   /**</span>
-<span class="source-line-no">252</span><span id="line-252">    * Whether an allowed request should get a session before the page answering it embeds a token.</span>
-<span class="source-line-no">253</span><span id="line-253">    *</span>
-<span class="source-line-no">254</span><span id="line-254">    * &lt;p&gt;</span>
-<span class="source-line-no">255</span><span id="line-255">    * Only for a {@link CsrfBoundary} with a {@linkplain CsrfTokens#perSession() session-scoped} strategy and</span>
-<span class="source-line-no">256</span><span id="line-256">    * {@linkplain CsrfBoundary#createSessions() session creation} on, only on a safe request, and only when the request</span>
-<span class="source-line-no">257</span><span id="line-257">    * looks like a page load.  Never on a write: a write must already carry the token of a page that had a session.</span>
-<span class="source-line-no">258</span><span id="line-258">    */</span>
-<span class="source-line-no">259</span><span id="line-259">   private boolean mintsSessionFor(HttpServletRequest req) {</span>
-<span class="source-line-no">260</span><span id="line-260">      if (! (boundary instanceof CsrfBoundary b) || ! b.createSessions() || ! (b.tokens() instanceof CsrfTokens.PerSession))</span>
+<span class="source-line-no">199</span><span id="line-199">   /**</span>
+<span class="source-line-no">200</span><span id="line-200">    * Constructor.</span>
+<span class="source-line-no">201</span><span id="line-201">    *</span>
+<span class="source-line-no">202</span><span id="line-202">    * @param boundary The boundary to apply to every request.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">203</span><span id="line-203">    */</span>
+<span class="source-line-no">204</span><span id="line-204">   public RequestBoundaryFilter(RequestBoundary boundary) {</span>
+<span class="source-line-no">205</span><span id="line-205">      this.boundary = reqnn("boundary", boundary);</span>
+<span class="source-line-no">206</span><span id="line-206">   }</span>
+<span class="source-line-no">207</span><span id="line-207"></span>
+<span class="source-line-no">208</span><span id="line-208">   /**</span>
+<span class="source-line-no">209</span><span id="line-209">    * The boundary this filter applies.</span>
+<span class="source-line-no">210</span><span id="line-210">    *</span>
+<span class="source-line-no">211</span><span id="line-211">    * @return The boundary.</span>
+<span class="source-line-no">212</span><span id="line-212">    */</span>
+<span class="source-line-no">213</span><span id="line-213">   public RequestBoundary boundary() { return boundary; }</span>
+<span class="source-line-no">214</span><span id="line-214"></span>
+<span class="source-line-no">215</span><span id="line-215">   /**</span>
+<span class="source-line-no">216</span><span id="line-216">    * Marks a response that embeds a CSRF token as one no cache may store.</span>
+<span class="source-line-no">217</span><span id="line-217">    *</span>
+<span class="source-line-no">218</span><span id="line-218">    * &lt;p&gt;</span>
+<span class="source-line-no">219</span><span id="line-219">    * Sets {@code Cache-Control: private, no-store}, replacing any value already set, so an earlier</span>
+<span class="source-line-no">220</span><span id="line-220">    * {@code public, max-age=...} cannot survive alongside it.  Call it before the first byte of the body is written:</span>
+<span class="source-line-no">221</span><span id="line-221">    * once the response is committed, headers can no longer change.</span>
+<span class="source-line-no">222</span><span id="line-222">    *</span>
+<span class="source-line-no">223</span><span id="line-223">    * @param res The response.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">224</span><span id="line-224">    */</span>
+<span class="source-line-no">225</span><span id="line-225">   public static void markTokenBearing(HttpServletResponse res) {</span>
+<span class="source-line-no">226</span><span id="line-226">      reqnn("res", res).setHeader("Cache-Control", "private, no-store");</span>
+<span class="source-line-no">227</span><span id="line-227">   }</span>
+<span class="source-line-no">228</span><span id="line-228"></span>
+<span class="source-line-no">229</span><span id="line-229">   @Override /* Filter */</span>
+<span class="source-line-no">230</span><span id="line-230">   public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {</span>
+<span class="source-line-no">231</span><span id="line-231">      if (! (req instanceof HttpServletRequest req2) || ! (res instanceof HttpServletResponse res2)) {</span>
+<span class="source-line-no">232</span><span id="line-232">         chain.doFilter(req, res);  // HTT: a non-HTTP servlet request cannot reach a filter mapped into an HTTP container.</span>
+<span class="source-line-no">233</span><span id="line-233">         return;</span>
+<span class="source-line-no">234</span><span id="line-234">      }</span>
+<span class="source-line-no">235</span><span id="line-235">      var result = boundary.check(req2);</span>
+<span class="source-line-no">236</span><span id="line-236">      if (! result.isAllowed()) {</span>
+<span class="source-line-no">237</span><span id="line-237">         reject(res2, result);</span>
+<span class="source-line-no">238</span><span id="line-238">         return;</span>
+<span class="source-line-no">239</span><span id="line-239">      }</span>
+<span class="source-line-no">240</span><span id="line-240">      if (mintsSessionFor(req2))</span>
+<span class="source-line-no">241</span><span id="line-241">         req2.getSession(true);</span>
+<span class="source-line-no">242</span><span id="line-242">      var tokens = new TokenSupplier(boundary, req2);</span>
+<span class="source-line-no">243</span><span id="line-243">      req2.setAttribute(TOKEN_ATTRIBUTE, tokens.get());</span>
+<span class="source-line-no">244</span><span id="line-244">      req2.setAttribute(TOKEN_SUPPLIER_ATTRIBUTE, tokens);</span>
+<span class="source-line-no">245</span><span id="line-245">      req2.setAttribute(HEADER_ATTRIBUTE, boundary.csrfHeader());</span>
+<span class="source-line-no">246</span><span id="line-246">      chain.doFilter(req, res);</span>
+<span class="source-line-no">247</span><span id="line-247">   }</span>
+<span class="source-line-no">248</span><span id="line-248"></span>
+<span class="source-line-no">249</span><span id="line-249">   /**</span>
+<span class="source-line-no">250</span><span id="line-250">    * Whether an allowed request should get a session before the page answering it embeds a token.</span>
+<span class="source-line-no">251</span><span id="line-251">    *</span>
+<span class="source-line-no">252</span><span id="line-252">    * &lt;p&gt;</span>
+<span class="source-line-no">253</span><span id="line-253">    * Only for a {@link CsrfBoundary} with a {@linkplain CsrfTokens#perSession() session-scoped} strategy and</span>
+<span class="source-line-no">254</span><span id="line-254">    * {@linkplain CsrfBoundary#createSessions() session creation} on, only on a safe request, and only when the request</span>
+<span class="source-line-no">255</span><span id="line-255">    * looks like a page load.  Never on a write: a write must already carry the token of a page that had a session.</span>
+<span class="source-line-no">256</span><span id="line-256">    */</span>
+<span class="source-line-no">257</span><span id="line-257">   private boolean mintsSessionFor(HttpServletRequest req) {</span>
+<span class="source-line-no">258</span><span id="line-258">      if (! (boundary instanceof CsrfBoundary b) || ! b.createSessions() || ! (b.tokens() instanceof CsrfTokens.PerSession))</span>
+<span class="source-line-no">259</span><span id="line-259">         return false;</span>
+<span class="source-line-no">260</span><span id="line-260">      if (! MethodSafety.isSafe(MethodSafety.effectiveMethod(req.getMethod(), req.getQueryString(), req::getHeader)))</span>
 <span class="source-line-no">261</span><span id="line-261">         return false;</span>
-<span class="source-line-no">262</span><span id="line-262">      if (! MethodSafety.isSafe(MethodSafety.effectiveMethod(req.getMethod(), req.getQueryString(), req::getHeader)))</span>
-<span class="source-line-no">263</span><span id="line-263">         return false;</span>
-<span class="source-line-no">264</span><span id="line-264">      return looksLikePageLoad(req);</span>
-<span class="source-line-no">265</span><span id="line-265">   }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">   /**</span>
-<span class="source-line-no">268</span><span id="line-268">    * Whether a request looks like a browser loading a page, as opposed to a script's fetch or a command-line client.</span>
-<span class="source-line-no">269</span><span id="line-269">    *</span>
-<span class="source-line-no">270</span><span id="line-270">    * &lt;p&gt;</span>
-<span class="source-line-no">271</span><span id="line-271">    * With fetch metadata, only a navigation or a {@code document}/{@code iframe} destination counts.  Without it, an</span>
-<span class="source-line-no">272</span><span id="line-272">    * {@code Accept} header naming {@code text/html} does, so {@code curl -H 'Accept: text/html'} also counts, while</span>
-<span class="source-line-no">273</span><span id="line-273">    * {@code Accept: *}{@code /*} never does.</span>
-<span class="source-line-no">274</span><span id="line-274">    */</span>
-<span class="source-line-no">275</span><span id="line-275">   private static boolean looksLikePageLoad(HttpServletRequest req) {</span>
-<span class="source-line-no">276</span><span id="line-276">      var mode = req.getHeader("Sec-Fetch-Mode");</span>
-<span class="source-line-no">277</span><span id="line-277">      var dest = req.getHeader("Sec-Fetch-Dest");</span>
-<span class="source-line-no">278</span><span id="line-278">      if ("navigate".equalsIgnoreCase(trim(mode)) || "document".equalsIgnoreCase(trim(dest)) || "iframe".equalsIgnoreCase(trim(dest)))</span>
-<span class="source-line-no">279</span><span id="line-279">         return true;</span>
-<span class="source-line-no">280</span><span id="line-280">      if (mode != null || dest != null || req.getHeader("Sec-Fetch-Site") != null)</span>
-<span class="source-line-no">281</span><span id="line-281">         return false;</span>
-<span class="source-line-no">282</span><span id="line-282">      var accept = req.getHeader("Accept");</span>
-<span class="source-line-no">283</span><span id="line-283">      if (accept == null)</span>
-<span class="source-line-no">284</span><span id="line-284">         return false;</span>
-<span class="source-line-no">285</span><span id="line-285">      for (var range : accept.split(",")) {</span>
-<span class="source-line-no">286</span><span id="line-286">         var semi = range.indexOf(';');</span>
-<span class="source-line-no">287</span><span id="line-287">         if ("text/html".equalsIgnoreCase((semi &lt; 0 ? range : range.substring(0, semi)).trim()))</span>
-<span class="source-line-no">288</span><span id="line-288">            return true;</span>
-<span class="source-line-no">289</span><span id="line-289">      }</span>
-<span class="source-line-no">290</span><span id="line-290">      return false;</span>
-<span class="source-line-no">291</span><span id="line-291">   }</span>
-<span class="source-line-no">292</span><span id="line-292"></span>
-<span class="source-line-no">293</span><span id="line-293">   private static String trim(String s) {</span>
-<span class="source-line-no">294</span><span id="line-294">      return s == null ? null : s.trim();</span>
-<span class="source-line-no">295</span><span id="line-295">   }</span>
-<span class="source-line-no">296</span><span id="line-296"></span>
-<span class="source-line-no">297</span><span id="line-297">   /**</span>
-<span class="source-line-no">298</span><span id="line-298">    * Answers a rejected request directly, without invoking the chain, so it never reaches application code.</span>
-<span class="source-line-no">299</span><span id="line-299">    *</span>
-<span class="source-line-no">300</span><span id="line-300">    * &lt;p&gt;</span>
-<span class="source-line-no">301</span><span id="line-301">    * The refusal is marked {@code no-store} so neither a browser nor an intermediate cache replays it once the cause</span>
-<span class="source-line-no">302</span><span id="line-302">    * has been fixed.</span>
-<span class="source-line-no">303</span><span id="line-303">    *</span>
-<span class="source-line-no">304</span><span id="line-304">    * &lt;p&gt;</span>
-<span class="source-line-no">305</span><span id="line-305">    * The request body is never read, so the connection is marked {@code Connection: close}.  Without it, a client that has</span>
-<span class="source-line-no">306</span><span id="line-306">    * not yet finished sending the body reuses the connection while the container is closing it, and the next request</span>
-<span class="source-line-no">307</span><span id="line-307">    * on it fails with an empty response.</span>
-<span class="source-line-no">308</span><span id="line-308">    *</span>
-<span class="source-line-no">309</span><span id="line-309">    * &lt;p&gt;</span>
-<span class="source-line-no">310</span><span id="line-310">    * The stream is written to but deliberately not closed: it belongs to the container, which commits and</span>
-<span class="source-line-no">311</span><span id="line-311">    * releases it once the filter returns.  Closing it here would commit the response early and cut off any</span>
-<span class="source-line-no">312</span><span id="line-312">    * outer filter that wraps it.</span>
-<span class="source-line-no">313</span><span id="line-313">    */</span>
-<span class="source-line-no">314</span><span id="line-314">   @SuppressWarnings({</span>
-<span class="source-line-no">315</span><span id="line-315">      "resource" // getOutputStream() returns the container-owned response stream; the filter is not its owner and must not close it.</span>
-<span class="source-line-no">316</span><span id="line-316">   })</span>
-<span class="source-line-no">317</span><span id="line-317">   private static void reject(HttpServletResponse res, BoundaryResult result) throws IOException {</span>
-<span class="source-line-no">318</span><span id="line-318">      res.reset();</span>
-<span class="source-line-no">319</span><span id="line-319">      res.setStatus(result.status());</span>
-<span class="source-line-no">320</span><span id="line-320">      res.setHeader(REJECTION_HEADER, result.reason().name());</span>
-<span class="source-line-no">321</span><span id="line-321">      res.setHeader("Cache-Control", "no-store");</span>
-<span class="source-line-no">322</span><span id="line-322">      res.setHeader("Connection", "close");</span>
-<span class="source-line-no">323</span><span id="line-323">      res.setContentType("application/json;charset=utf-8");</span>
-<span class="source-line-no">324</span><span id="line-324">      var body = "{\"reason\":\"" + result.reason().name() + "\",\"message\":\"" + escape(result.message()) + "\"}";</span>
-<span class="source-line-no">325</span><span id="line-325">      var bytes = body.getBytes(StandardCharsets.UTF_8);</span>
-<span class="source-line-no">326</span><span id="line-326">      res.setContentLength(bytes.length);</span>
-<span class="source-line-no">327</span><span id="line-327">      res.getOutputStream().write(bytes);</span>
-<span class="source-line-no">328</span><span id="line-328">   }</span>
-<span class="source-line-no">329</span><span id="line-329"></span>
-<span class="source-line-no">330</span><span id="line-330">   /**</span>
-<span class="source-line-no">331</span><span id="line-331">    * Escapes a rejection message for a JSON string literal.</span>
-<span class="source-line-no">332</span><span id="line-332">    *</span>
-<span class="source-line-no">333</span><span id="line-333">    * &lt;p&gt;</span>
-<span class="source-line-no">334</span><span id="line-334">    * Written out rather than delegated to a serializer so the rejection path has no dependency on marshalling</span>
-<span class="source-line-no">335</span><span id="line-335">    * configuration: this response must be producible even when the application's serializers are misconfigured,</span>
-<span class="source-line-no">336</span><span id="line-336">    * because a boundary refusal that fails to render degrades into an opaque 500.</span>
-<span class="source-line-no">337</span><span id="line-337">    */</span>
-<span class="source-line-no">338</span><span id="line-338">   private static String escape(String s) {</span>
-<span class="source-line-no">339</span><span id="line-339">      var sb = new StringBuilder(s.length() + 16);</span>
-<span class="source-line-no">340</span><span id="line-340">      for (var i = 0; i &lt; s.length(); i++) {</span>
-<span class="source-line-no">341</span><span id="line-341">         var c = s.charAt(i);</span>
-<span class="source-line-no">342</span><span id="line-342">         switch (c) {</span>
-<span class="source-line-no">343</span><span id="line-343">            case '"' -&gt; sb.append("\\\"");</span>
-<span class="source-line-no">344</span><span id="line-344">            case '\\' -&gt; sb.append("\\\\");</span>
-<span class="source-line-no">345</span><span id="line-345">            case '\n' -&gt; sb.append("\\n");</span>
-<span class="source-line-no">346</span><span id="line-346">            case '\r' -&gt; sb.append("\\r");</span>
-<span class="source-line-no">347</span><span id="line-347">            case '\t' -&gt; sb.append("\\t");</span>
-<span class="source-line-no">348</span><span id="line-348">            default -&gt; {</span>
-<span class="source-line-no">349</span><span id="line-349">               if (c &lt; 0x20)</span>
-<span class="source-line-no">350</span><span id="line-350">                  sb.append(f("\\u%04x", (int)c));</span>
-<span class="source-line-no">351</span><span id="line-351">               else</span>
-<span class="source-line-no">352</span><span id="line-352">                  sb.append(c);</span>
-<span class="source-line-no">353</span><span id="line-353">            }</span>
-<span class="source-line-no">354</span><span id="line-354">         }</span>
-<span class="source-line-no">355</span><span id="line-355">      }</span>
-<span class="source-line-no">356</span><span id="line-356">      return sb.toString();</span>
-<span class="source-line-no">357</span><span id="line-357">   }</span>
-<span class="source-line-no">358</span><span id="line-358">}</span>
+<span class="source-line-no">262</span><span id="line-262">      return looksLikePageLoad(req);</span>
+<span class="source-line-no">263</span><span id="line-263">   }</span>
+<span class="source-line-no">264</span><span id="line-264"></span>
+<span class="source-line-no">265</span><span id="line-265">   /**</span>
+<span class="source-line-no">266</span><span id="line-266">    * Whether a request looks like a browser loading a page, as opposed to a script's fetch or a command-line client.</span>
+<span class="source-line-no">267</span><span id="line-267">    *</span>
+<span class="source-line-no">268</span><span id="line-268">    * &lt;p&gt;</span>
+<span class="source-line-no">269</span><span id="line-269">    * With fetch metadata, only a navigation or a {@code document}/{@code iframe} destination counts.  Without it, an</span>
+<span class="source-line-no">270</span><span id="line-270">    * {@code Accept} header naming {@code text/html} does, so {@code curl -H 'Accept: text/html'} also counts, while</span>
+<span class="source-line-no">271</span><span id="line-271">    * {@code Accept: *}{@code /*} never does.</span>
+<span class="source-line-no">272</span><span id="line-272">    */</span>
+<span class="source-line-no">273</span><span id="line-273">   private static boolean looksLikePageLoad(HttpServletRequest req) {</span>
+<span class="source-line-no">274</span><span id="line-274">      var mode = req.getHeader("Sec-Fetch-Mode");</span>
+<span class="source-line-no">275</span><span id="line-275">      var dest = req.getHeader("Sec-Fetch-Dest");</span>
+<span class="source-line-no">276</span><span id="line-276">      if ("navigate".equalsIgnoreCase(trim(mode)) || "document".equalsIgnoreCase(trim(dest)) || "iframe".equalsIgnoreCase(trim(dest)))</span>
+<span class="source-line-no">277</span><span id="line-277">         return true;</span>
+<span class="source-line-no">278</span><span id="line-278">      if (mode != null || dest != null || req.getHeader("Sec-Fetch-Site") != null)</span>
+<span class="source-line-no">279</span><span id="line-279">         return false;</span>
+<span class="source-line-no">280</span><span id="line-280">      var accept = req.getHeader("Accept");</span>
+<span class="source-line-no">281</span><span id="line-281">      if (accept == null)</span>
+<span class="source-line-no">282</span><span id="line-282">         return false;</span>
+<span class="source-line-no">283</span><span id="line-283">      for (var range : accept.split(",")) {</span>
+<span class="source-line-no">284</span><span id="line-284">         var semi = range.indexOf(';');</span>
+<span class="source-line-no">285</span><span id="line-285">         if ("text/html".equalsIgnoreCase((semi &lt; 0 ? range : range.substring(0, semi)).trim()))</span>
+<span class="source-line-no">286</span><span id="line-286">            return true;</span>
+<span class="source-line-no">287</span><span id="line-287">      }</span>
+<span class="source-line-no">288</span><span id="line-288">      return false;</span>
+<span class="source-line-no">289</span><span id="line-289">   }</span>
+<span class="source-line-no">290</span><span id="line-290"></span>
+<span class="source-line-no">291</span><span id="line-291">   private static String trim(String s) {</span>
+<span class="source-line-no">292</span><span id="line-292">      return s == null ? null : s.trim();</span>
+<span class="source-line-no">293</span><span id="line-293">   }</span>
+<span class="source-line-no">294</span><span id="line-294"></span>
+<span class="source-line-no">295</span><span id="line-295">   /**</span>
+<span class="source-line-no">296</span><span id="line-296">    * Answers a rejected request directly, without invoking the chain, so it never reaches application code.</span>
+<span class="source-line-no">297</span><span id="line-297">    *</span>
+<span class="source-line-no">298</span><span id="line-298">    * &lt;p&gt;</span>
+<span class="source-line-no">299</span><span id="line-299">    * The refusal is marked {@code no-store} so neither a browser nor an intermediate cache replays it once the cause</span>
+<span class="source-line-no">300</span><span id="line-300">    * has been fixed.</span>
+<span class="source-line-no">301</span><span id="line-301">    *</span>
+<span class="source-line-no">302</span><span id="line-302">    * &lt;p&gt;</span>
+<span class="source-line-no">303</span><span id="line-303">    * The request body is never read, so the connection is marked {@code Connection: close}.  Without it, a client that has</span>
+<span class="source-line-no">304</span><span id="line-304">    * not yet finished sending the body reuses the connection while the container is closing it, and the next request</span>
+<span class="source-line-no">305</span><span id="line-305">    * on it fails with an empty response.</span>
+<span class="source-line-no">306</span><span id="line-306">    *</span>
+<span class="source-line-no">307</span><span id="line-307">    * &lt;p&gt;</span>
+<span class="source-line-no">308</span><span id="line-308">    * The stream is written to but deliberately not closed: it belongs to the container, which commits and</span>
+<span class="source-line-no">309</span><span id="line-309">    * releases it once the filter returns.  Closing it here would commit the response early and cut off any</span>
+<span class="source-line-no">310</span><span id="line-310">    * outer filter that wraps it.</span>
+<span class="source-line-no">311</span><span id="line-311">    */</span>
+<span class="source-line-no">312</span><span id="line-312">   @SuppressWarnings({</span>
+<span class="source-line-no">313</span><span id="line-313">      "resource" // getOutputStream() returns the container-owned response stream; the filter is not its owner and must not close it.</span>
+<span class="source-line-no">314</span><span id="line-314">   })</span>
+<span class="source-line-no">315</span><span id="line-315">   private static void reject(HttpServletResponse res, BoundaryResult result) throws IOException {</span>
+<span class="source-line-no">316</span><span id="line-316">      res.reset();</span>
+<span class="source-line-no">317</span><span id="line-317">      res.setStatus(result.status());</span>
+<span class="source-line-no">318</span><span id="line-318">      res.setHeader(REJECTION_HEADER, result.reason().name());</span>
+<span class="source-line-no">319</span><span id="line-319">      res.setHeader("Cache-Control", "no-store");</span>
+<span class="source-line-no">320</span><span id="line-320">      res.setHeader("Connection", "close");</span>
+<span class="source-line-no">321</span><span id="line-321">      res.setContentType("application/json;charset=utf-8");</span>
+<span class="source-line-no">322</span><span id="line-322">      var body = "{\"reason\":\"" + result.reason().name() + "\",\"message\":\"" + escape(result.message()) + "\"}";</span>
+<span class="source-line-no">323</span><span id="line-323">      var bytes = body.getBytes(StandardCharsets.UTF_8);</span>
+<span class="source-line-no">324</span><span id="line-324">      res.setContentLength(bytes.length);</span>
+<span class="source-line-no">325</span><span id="line-325">      res.getOutputStream().write(bytes);</span>
+<span class="source-line-no">326</span><span id="line-326">   }</span>
+<span class="source-line-no">327</span><span id="line-327"></span>
+<span class="source-line-no">328</span><span id="line-328">   /**</span>
+<span class="source-line-no">329</span><span id="line-329">    * Escapes a rejection message for a JSON string literal.</span>
+<span class="source-line-no">330</span><span id="line-330">    *</span>
+<span class="source-line-no">331</span><span id="line-331">    * &lt;p&gt;</span>
+<span class="source-line-no">332</span><span id="line-332">    * Written out rather than delegated to a serializer so the rejection path has no dependency on marshalling</span>
+<span class="source-line-no">333</span><span id="line-333">    * configuration: this response must be producible even when the application's serializers are misconfigured,</span>
+<span class="source-line-no">334</span><span id="line-334">    * because a boundary refusal that fails to render degrades into an opaque 500.</span>
+<span class="source-line-no">335</span><span id="line-335">    */</span>
+<span class="source-line-no">336</span><span id="line-336">   private static String escape(String s) {</span>
+<span class="source-line-no">337</span><span id="line-337">      var sb = new StringBuilder(s.length() + 16);</span>
+<span class="source-line-no">338</span><span id="line-338">      for (var i = 0; i &lt; s.length(); i++) {</span>
+<span class="source-line-no">339</span><span id="line-339">         var c = s.charAt(i);</span>
+<span class="source-line-no">340</span><span id="line-340">         switch (c) {</span>
+<span class="source-line-no">341</span><span id="line-341">            case '"' -&gt; sb.append("\\\"");</span>
+<span class="source-line-no">342</span><span id="line-342">            case '\\' -&gt; sb.append("\\\\");</span>
+<span class="source-line-no">343</span><span id="line-343">            case '\n' -&gt; sb.append("\\n");</span>
+<span class="source-line-no">344</span><span id="line-344">            case '\r' -&gt; sb.append("\\r");</span>
+<span class="source-line-no">345</span><span id="line-345">            case '\t' -&gt; sb.append("\\t");</span>
+<span class="source-line-no">346</span><span id="line-346">            default -&gt; {</span>
+<span class="source-line-no">347</span><span id="line-347">               if (c &lt; 0x20)</span>
+<span class="source-line-no">348</span><span id="line-348">                  sb.append(f("\\u%04x", (int)c));</span>
+<span class="source-line-no">349</span><span id="line-349">               else</span>
+<span class="source-line-no">350</span><span id="line-350">                  sb.append(c);</span>
+<span class="source-line-no">351</span><span id="line-351">            }</span>
+<span class="source-line-no">352</span><span id="line-352">         }</span>
+<span class="source-line-no">353</span><span id="line-353">      }</span>
+<span class="source-line-no">354</span><span id="line-354">      return sb.toString();</span>
+<span class="source-line-no">355</span><span id="line-355">   }</span>
+<span class="source-line-no">356</span><span id="line-356">}</span>
 
 
 

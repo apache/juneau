@@ -402,7 +402,7 @@
 <span class="source-line-no">389</span><span id="line-389">   private static List&lt;Object&gt; toBRL(String s) {</span>
 <span class="source-line-no">390</span><span id="line-390">      if (s == null)</span>
 <span class="source-line-no">391</span><span id="line-391">         return emptyList();</span>
-<span class="source-line-no">392</span><span id="line-392">      if (s.indexOf(',') == -1)</span>
+<span class="source-line-no">392</span><span id="line-392">      if (s.indexOf('\n') == -1)</span>
 <span class="source-line-no">393</span><span id="line-393">         return singletonList(s);</span>
 <span class="source-line-no">394</span><span id="line-394">      var l = list();</span>
 <span class="source-line-no">395</span><span id="line-395">      var sa = s.split("\n");</span>

@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code>jakarta.servlet.Servlet</code>, <code>jakarta.servlet.ServletConfig</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="../../../rest/server/config/BasicUniversalConfig.html" title="interface in org.apache.juneau.rest.server.config">BasicUniversalConfig</a></code>, <code><a href="../../../rest/server/config/DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></code>, <code><a href="../../../rest/server/config/DefaultHtmlConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultHtmlConfig</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-53">ThemesRest</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-55">ThemesRest</a></span>
 <span class="extends-implements">extends <a href="../PetstoreConsolePage.html" title="class in org.apache.juneau.petstore.console">PetstoreConsolePage</a></span></div>
 <div class="block">Themes: the stock console themes and one custom token theme, switchable with <code>?theme=</code>.
 
@@ -203,7 +203,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.petstore.console.PetstoreConsolePage">Methods inherited from class&nbsp;org.apache.juneau.petstore.console.<a href="../PetstoreConsolePage.html" title="class in org.apache.juneau.petstore.console">PetstoreConsolePage</a></h3>
-<code><a href="../PetstoreConsolePage.html#builder(org.apache.juneau.rest.server.RestRequest)">builder</a>, <a href="../PetstoreConsolePage.html#freemarker()">freemarker</a>, <a href="../PetstoreConsolePage.html#store()">store</a>, <a href="../PetstoreConsolePage.html#twin(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.freemarker.PageSpec)">twin</a></code></div>
+<code><a href="../PetstoreConsolePage.html#builder(org.apache.juneau.rest.server.RestRequest)">builder</a>, <a href="../PetstoreConsolePage.html#freemarker()">freemarker</a>, <a href="../PetstoreConsolePage.html#messages()">messages</a>, <a href="../PetstoreConsolePage.html#store()">store</a>, <a href="../PetstoreConsolePage.html#twin(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.freemarker.PageSpec)">twin</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.rest.server.servlet.RestServlet">Methods inherited from class&nbsp;org.apache.juneau.rest.server.servlet.<a href="../../../rest/server/servlet/RestServlet.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet</a></h3>
 <code><a href="../../../rest/server/servlet/RestServlet.html#builder(java.lang.Class)">builder</a>, <a href="../../../rest/server/servlet/RestServlet.html#createAuthenticator(org.apache.juneau.commons.inject.BeanStore)">createAuthenticator</a>, <a href="../../../rest/server/servlet/RestServlet.html#destroy()">destroy</a>, <a href="../../../rest/server/servlet/RestServlet.html#doLog(java.util.logging.Level,java.lang.Throwable,java.util.function.Supplier)">doLog</a>, <a href="../../../rest/server/servlet/RestServlet.html#getContext()">getContext</a>, <a href="../../../rest/server/servlet/RestServlet.html#getPath()">getPath</a>, <a href="../../../rest/server/servlet/RestServlet.html#getPaths()">getPaths</a>, <a href="../../../rest/server/servlet/RestServlet.html#getRequest()">getRequest</a>, <a href="../../../rest/server/servlet/RestServlet.html#getResponse()">getResponse</a>, <a href="../../../rest/server/servlet/RestServlet.html#getRestBuilder()">getRestBuilder</a>, <a href="../../../rest/server/servlet/RestServlet.html#init(jakarta.servlet.ServletConfig)">init</a>, <a href="../../../rest/server/servlet/RestServlet.html#log(java.util.logging.Level,java.lang.String,java.lang.Object...)">log</a>, <a href="../../../rest/server/servlet/RestServlet.html#log(java.util.logging.Level,java.lang.Throwable,java.lang.String,java.lang.Object...)">log</a>, <a href="../../../rest/server/servlet/RestServlet.html#service(jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse)">service</a>, <a href="../../../rest/server/servlet/RestServlet.html#setContext(org.apache.juneau.rest.server.RestContext)">setContext</a></code></div>
@@ -230,7 +230,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CUSTOM">
 <h3>CUSTOM</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-63">CUSTOM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-65">CUSTOM</a></span></div>
 <div class="block">The name <code>?theme=</code> takes for the custom token theme.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -245,7 +245,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CUSTOM_SEED">
 <h3>CUSTOM_SEED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-66">CUSTOM_SEED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-68">CUSTOM_SEED</a></span></div>
 <div class="block">The custom theme's stock seed.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -260,7 +260,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CHOICES">
 <h3>CHOICES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-69">CHOICES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-71">CHOICES</a></span></div>
 <div class="block">Every name <code>?theme=</code> accepts, stock themes first.</div>
 </section>
 </li>
@@ -275,7 +275,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ThemesRest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-58">ThemesRest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-60">ThemesRest</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -289,7 +289,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="page(org.apache.juneau.rest.server.RestRequest,java.lang.String)">
 <h3>page</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../rest/server/view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-85">page</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../rest/server/view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/dev/ThemesRest.html#line-87">page</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("theme")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;theme)</span></div>
 <div class="block">Renders the Themes page.</div>

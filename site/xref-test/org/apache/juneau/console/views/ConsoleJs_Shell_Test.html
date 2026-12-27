@@ -295,7 +295,7 @@
 <a class="jxr_linenumber" name="L287" href="#L287">287</a> <em class="jxr_javadoccomment">	 * exercises them indirectly through nav-link rendering: {@code link()} appends NO element at all for a rejected</em>
 <a class="jxr_linenumber" name="L288" href="#L288">288</a> <em class="jxr_javadoccomment">	 * href (not even one with a missing/empty {@code href}) &amp;mdash; the harness mounts all 8 obfuscated-scheme and</em>
 <a class="jxr_linenumber" name="L289" href="#L289">289</a> <em class="jxr_javadoccomment">	 * protocol-relative reject strings (tab/newline/control-char-obfuscated {@code javascript:}, mixed-case</em>
-<a class="jxr_linenumber" name="L290" href="#L290">290</a> <em class="jxr_javadoccomment">	 * {@code JaVaScRiPt:}, {@code data:}, {@code vbscript:}, {@code //evil.example/x}, {@code /\evil.example/x}) as</em>
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> <em class="jxr_javadoccomment">	 * {@code JaVaScRiPt:}, {@code data:}, {@code vbscript:}, {@code //other.example/x}, {@code /\other.example/x}) as</em>
 <a class="jxr_linenumber" name="L291" href="#L291">291</a> <em class="jxr_javadoccomment">	 * nav items keyed {@code rej0}..{@code rej7} in {@code hrefSafety.nav}.</em>
 <a class="jxr_linenumber" name="L292" href="#L292">292</a> <em class="jxr_javadoccomment">	 */</em>
 <a class="jxr_linenumber" name="L293" href="#L293">293</a> 	@Test <strong class="jxr_keyword">void</strong> a08b_hrefSafety_rejectedHrefsRenderNoElementAtAll() {
@@ -360,7 +360,7 @@
 <a class="jxr_linenumber" name="L352" href="#L352">352</a> <em class="jxr_javadoccomment">	 */</em>
 <a class="jxr_linenumber" name="L353" href="#L353">353</a> 	@Test <strong class="jxr_keyword">void</strong> a08d_hrefSafety_htmlCardSrcGateUsesIsSafeHrefToo() {
 <a class="jxr_linenumber" name="L354" href="#L354">354</a> 		<strong class="jxr_keyword">var</strong> hcs = map(map(r().get(<span class="jxr_string">"hrefSafety"</span>)).get(<span class="jxr_string">"htmlCardSrc"</span>));
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> src : List.of(<span class="jxr_string">"javascript:alert(1)"</span>, <span class="jxr_string">"//evil.example/x"</span>)) {
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> src : List.of(<span class="jxr_string">"javascript:alert(1)"</span>, <span class="jxr_string">"//other.example/x"</span>)) {
 <a class="jxr_linenumber" name="L356" href="#L356">356</a> 			<strong class="jxr_keyword">var</strong> c = map(hcs.get(src));
 <a class="jxr_linenumber" name="L357" href="#L357">357</a> 			assertNotNull(c, () -&gt; <span class="jxr_string">"no htmlCardSrc case recorded for '"</span> + src + <span class="jxr_string">"'"</span>);
 <a class="jxr_linenumber" name="L358" href="#L358">358</a> 			<strong class="jxr_keyword">var</strong> errors = list(c.get(<span class="jxr_string">"errors"</span>));

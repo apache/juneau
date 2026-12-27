@@ -50,110 +50,123 @@
 <span class="source-line-no">037</span><span id="line-37"> *</span>
 <span class="source-line-no">038</span><span id="line-38"> * &lt;p&gt;</span>
 <span class="source-line-no">039</span><span id="line-39"> * The nested {@link SortKey} type is covered by this example.</span>
-<span class="source-line-no">040</span><span id="line-40"> *</span>
-<span class="source-line-no">041</span><span id="line-41"> * @since 10.0.0</span>
-<span class="source-line-no">042</span><span id="line-42"> */</span>
-<span class="source-line-no">043</span><span id="line-43">public final class ResolvedQuery {</span>
-<span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   /** One sort key: its column, the column's value type, and the direction. */</span>
-<span class="source-line-no">046</span><span id="line-46">   public static final class SortKey {</span>
-<span class="source-line-no">047</span><span id="line-47">      private final String column;</span>
-<span class="source-line-no">048</span><span id="line-48">      private final SearchType type;</span>
-<span class="source-line-no">049</span><span id="line-49">      private final boolean descending;</span>
-<span class="source-line-no">050</span><span id="line-50"></span>
-<span class="source-line-no">051</span><span id="line-51">      SortKey(String column, SearchType type, boolean descending) {</span>
-<span class="source-line-no">052</span><span id="line-52">         this.column = column;</span>
-<span class="source-line-no">053</span><span id="line-53">         this.type = type;</span>
-<span class="source-line-no">054</span><span id="line-54">         this.descending = descending;</span>
-<span class="source-line-no">055</span><span id="line-55">      }</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">      /** @return The column name. */</span>
-<span class="source-line-no">058</span><span id="line-58">      public String column() {</span>
-<span class="source-line-no">059</span><span id="line-59">         return column;</span>
-<span class="source-line-no">060</span><span id="line-60">      }</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">      /** @return The column's value type. */</span>
-<span class="source-line-no">063</span><span id="line-63">      public SearchType type() {</span>
-<span class="source-line-no">064</span><span id="line-64">         return type;</span>
-<span class="source-line-no">065</span><span id="line-65">      }</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">      /** @return &lt;jk&gt;true&lt;/jk&gt; for descending order. */</span>
-<span class="source-line-no">068</span><span id="line-68">      public boolean descending() {</span>
-<span class="source-line-no">069</span><span id="line-69">         return descending;</span>
-<span class="source-line-no">070</span><span id="line-70">      }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">      @Override /* Object */</span>
-<span class="source-line-no">073</span><span id="line-73">      public String toString() {</span>
-<span class="source-line-no">074</span><span id="line-74">         return column + (descending ? ":desc" : "");</span>
-<span class="source-line-no">075</span><span id="line-75">      }</span>
-<span class="source-line-no">076</span><span id="line-76">   }</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">   private final Filter filter;</span>
-<span class="source-line-no">079</span><span id="line-79">   private final List&lt;SortKey&gt; sort;</span>
-<span class="source-line-no">080</span><span id="line-80">   private final List&lt;String&gt; view;</span>
-<span class="source-line-no">081</span><span id="line-81">   private final int position;</span>
-<span class="source-line-no">082</span><span id="line-82">   private final Integer limit;</span>
-<span class="source-line-no">083</span><span id="line-83">   private final CountPolicy counts;</span>
-<span class="source-line-no">084</span><span id="line-84">   private final BeanQueryContext&lt;?&gt; origin;</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   ResolvedQuery(Filter filter, List&lt;SortKey&gt; sort, List&lt;String&gt; view, int position, Integer limit, CountPolicy counts, BeanQueryContext&lt;?&gt; origin) {</span>
-<span class="source-line-no">087</span><span id="line-87">      this.filter = filter;</span>
-<span class="source-line-no">088</span><span id="line-88">      this.sort = List.copyOf(sort);</span>
-<span class="source-line-no">089</span><span id="line-89">      this.view = List.copyOf(view);</span>
-<span class="source-line-no">090</span><span id="line-90">      this.position = position;</span>
-<span class="source-line-no">091</span><span id="line-91">      this.limit = limit;</span>
-<span class="source-line-no">092</span><span id="line-92">      this.counts = counts;</span>
-<span class="source-line-no">093</span><span id="line-93">      this.origin = origin;</span>
-<span class="source-line-no">094</span><span id="line-94">   }</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">   /**</span>
-<span class="source-line-no">097</span><span id="line-97">    * @return The resolved search tree, AND-ed and OR-ed across columns as the request's search expressed it;</span>
-<span class="source-line-no">098</span><span id="line-98">    *    never &lt;jk&gt;null&lt;/jk&gt; &amp;mdash; an empty search resolves to an empty {@link Filter.And}, which matches every row.</span>
-<span class="source-line-no">099</span><span id="line-99">    */</span>
-<span class="source-line-no">100</span><span id="line-100">   public Filter filter() {</span>
-<span class="source-line-no">101</span><span id="line-101">      return filter;</span>
-<span class="source-line-no">102</span><span id="line-102">   }</span>
-<span class="source-line-no">103</span><span id="line-103"></span>
-<span class="source-line-no">104</span><span id="line-104">   /** @return The sort keys, most significant first (empty for source order). */</span>
-<span class="source-line-no">105</span><span id="line-105">   public List&lt;SortKey&gt; sort() {</span>
-<span class="source-line-no">106</span><span id="line-106">      return sort;</span>
-<span class="source-line-no">107</span><span id="line-107">   }</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">   /** @return The view columns; never empty (defaults to every allowed column in declaration order). */</span>
-<span class="source-line-no">110</span><span id="line-110">   public List&lt;String&gt; view() {</span>
-<span class="source-line-no">111</span><span id="line-111">      return view;</span>
-<span class="source-line-no">112</span><span id="line-112">   }</span>
-<span class="source-line-no">113</span><span id="line-113"></span>
-<span class="source-line-no">114</span><span id="line-114">   /** @return The zero-based offset of the first row (never negative). */</span>
-<span class="source-line-no">115</span><span id="line-115">   public int position() {</span>
-<span class="source-line-no">116</span><span id="line-116">      return position;</span>
-<span class="source-line-no">117</span><span id="line-117">   }</span>
-<span class="source-line-no">118</span><span id="line-118"></span>
-<span class="source-line-no">119</span><span id="line-119">   /** @return The maximum number of rows, or &lt;jk&gt;null&lt;/jk&gt; for all rows (only when {@code maxLimit} is unset). */</span>
-<span class="source-line-no">120</span><span id="line-120">   public Integer limit() {</span>
-<span class="source-line-no">121</span><span id="line-121">      return limit;</span>
-<span class="source-line-no">122</span><span id="line-122">   }</span>
-<span class="source-line-no">123</span><span id="line-123"></span>
-<span class="source-line-no">124</span><span id="line-124">   /** @return The effective count policy: {@link CountPolicy#NONE}, {@link CountPolicy#MATCHED} or {@link CountPolicy#BOTH}. */</span>
-<span class="source-line-no">125</span><span id="line-125">   public CountPolicy counts() {</span>
-<span class="source-line-no">126</span><span id="line-126">      return counts;</span>
-<span class="source-line-no">127</span><span id="line-127">   }</span>
-<span class="source-line-no">128</span><span id="line-128"></span>
-<span class="source-line-no">129</span><span id="line-129">   @Override /* Object */</span>
-<span class="source-line-no">130</span><span id="line-130">   public String toString() {</span>
-<span class="source-line-no">131</span><span id="line-131">      return "ResolvedQuery(filter=" + filter + ", sort=" + sort + ", view=" + view + ", position=" + position + ", limit=" + limit + ", counts=" + counts + ")";</span>
-<span class="source-line-no">132</span><span id="line-132">   }</span>
-<span class="source-line-no">133</span><span id="line-133"></span>
-<span class="source-line-no">134</span><span id="line-134">   /**</span>
-<span class="source-line-no">135</span><span id="line-135">    * @param context The context to check.</span>
-<span class="source-line-no">136</span><span id="line-136">    * @return &lt;jk&gt;true&lt;/jk&gt; if the given context is the one that resolved this query (directly, or through a session built</span>
-<span class="source-line-no">137</span><span id="line-137">    *    from it).  Not public: an engine's rendering/execution code uses this only to confirm a caller-supplied query</span>
-<span class="source-line-no">138</span><span id="line-138">    *    matches the context it is about to be used against; it is not part of this type's engine-neutral public contract.</span>
-<span class="source-line-no">139</span><span id="line-139">    */</span>
-<span class="source-line-no">140</span><span id="line-140">   boolean isResolvedBy(BeanQueryContext&lt;?&gt; context) {</span>
-<span class="source-line-no">141</span><span id="line-141">      return origin == context;</span>
-<span class="source-line-no">142</span><span id="line-142">   }</span>
-<span class="source-line-no">143</span><span id="line-143">}</span>
+<span class="source-line-no">040</span><span id="line-40"> */</span>
+<span class="source-line-no">041</span><span id="line-41">public final class ResolvedQuery {</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">   /** One sort key: its column, the column's value type, and the direction. */</span>
+<span class="source-line-no">044</span><span id="line-44">   public static final class SortKey {</span>
+<span class="source-line-no">045</span><span id="line-45">      private final String column;</span>
+<span class="source-line-no">046</span><span id="line-46">      private final SearchType type;</span>
+<span class="source-line-no">047</span><span id="line-47">      private final boolean descending;</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">      SortKey(String column, SearchType type, boolean descending) {</span>
+<span class="source-line-no">050</span><span id="line-50">         this.column = column;</span>
+<span class="source-line-no">051</span><span id="line-51">         this.type = type;</span>
+<span class="source-line-no">052</span><span id="line-52">         this.descending = descending;</span>
+<span class="source-line-no">053</span><span id="line-53">      }</span>
+<span class="source-line-no">054</span><span id="line-54"></span>
+<span class="source-line-no">055</span><span id="line-55">      /** @return The column name. */</span>
+<span class="source-line-no">056</span><span id="line-56">      public String column() {</span>
+<span class="source-line-no">057</span><span id="line-57">         return column;</span>
+<span class="source-line-no">058</span><span id="line-58">      }</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">      /** @return The column's value type. */</span>
+<span class="source-line-no">061</span><span id="line-61">      public SearchType type() {</span>
+<span class="source-line-no">062</span><span id="line-62">         return type;</span>
+<span class="source-line-no">063</span><span id="line-63">      }</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">      /** @return &lt;jk&gt;true&lt;/jk&gt; for descending order. */</span>
+<span class="source-line-no">066</span><span id="line-66">      public boolean descending() {</span>
+<span class="source-line-no">067</span><span id="line-67">         return descending;</span>
+<span class="source-line-no">068</span><span id="line-68">      }</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">      @Override /* Object */</span>
+<span class="source-line-no">071</span><span id="line-71">      public String toString() {</span>
+<span class="source-line-no">072</span><span id="line-72">         return column + (descending ? ":desc" : "");</span>
+<span class="source-line-no">073</span><span id="line-73">      }</span>
+<span class="source-line-no">074</span><span id="line-74">   }</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   private final Filter filter;</span>
+<span class="source-line-no">077</span><span id="line-77">   private final List&lt;SortKey&gt; sort;</span>
+<span class="source-line-no">078</span><span id="line-78">   private final List&lt;String&gt; view;</span>
+<span class="source-line-no">079</span><span id="line-79">   private final int position;</span>
+<span class="source-line-no">080</span><span id="line-80">   private final Integer limit;</span>
+<span class="source-line-no">081</span><span id="line-81">   private final CountPolicy counts;</span>
+<span class="source-line-no">082</span><span id="line-82">   private final BeanQueryContext&lt;?&gt; origin;</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">   ResolvedQuery(Filter filter, List&lt;SortKey&gt; sort, List&lt;String&gt; view, int position, Integer limit, CountPolicy counts, BeanQueryContext&lt;?&gt; origin) {</span>
+<span class="source-line-no">085</span><span id="line-85">      this.filter = filter;</span>
+<span class="source-line-no">086</span><span id="line-86">      this.sort = List.copyOf(sort);</span>
+<span class="source-line-no">087</span><span id="line-87">      this.view = List.copyOf(view);</span>
+<span class="source-line-no">088</span><span id="line-88">      this.position = position;</span>
+<span class="source-line-no">089</span><span id="line-89">      this.limit = limit;</span>
+<span class="source-line-no">090</span><span id="line-90">      this.counts = counts;</span>
+<span class="source-line-no">091</span><span id="line-91">      this.origin = origin;</span>
+<span class="source-line-no">092</span><span id="line-92">   }</span>
+<span class="source-line-no">093</span><span id="line-93"></span>
+<span class="source-line-no">094</span><span id="line-94">   /**</span>
+<span class="source-line-no">095</span><span id="line-95">    * @return The resolved search tree, AND-ed and OR-ed across columns as the request's search expressed it;</span>
+<span class="source-line-no">096</span><span id="line-96">    *    never &lt;jk&gt;null&lt;/jk&gt; &amp;mdash; an empty search resolves to an empty {@link Filter.And}, which matches every row.</span>
+<span class="source-line-no">097</span><span id="line-97">    */</span>
+<span class="source-line-no">098</span><span id="line-98">   public Filter filter() {</span>
+<span class="source-line-no">099</span><span id="line-99">      return filter;</span>
+<span class="source-line-no">100</span><span id="line-100">   }</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">   /** @return The sort keys, most significant first (empty for source order). */</span>
+<span class="source-line-no">103</span><span id="line-103">   public List&lt;SortKey&gt; sort() {</span>
+<span class="source-line-no">104</span><span id="line-104">      return sort;</span>
+<span class="source-line-no">105</span><span id="line-105">   }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">   /** @return The view columns; never empty (defaults to every allowed column in declaration order). */</span>
+<span class="source-line-no">108</span><span id="line-108">   public List&lt;String&gt; view() {</span>
+<span class="source-line-no">109</span><span id="line-109">      return view;</span>
+<span class="source-line-no">110</span><span id="line-110">   }</span>
+<span class="source-line-no">111</span><span id="line-111"></span>
+<span class="source-line-no">112</span><span id="line-112">   /** @return The zero-based offset of the first row (never negative). */</span>
+<span class="source-line-no">113</span><span id="line-113">   public int position() {</span>
+<span class="source-line-no">114</span><span id="line-114">      return position;</span>
+<span class="source-line-no">115</span><span id="line-115">   }</span>
+<span class="source-line-no">116</span><span id="line-116"></span>
+<span class="source-line-no">117</span><span id="line-117">   /** @return The maximum number of rows, or &lt;jk&gt;null&lt;/jk&gt; for all rows (only when {@code maxLimit} is unset). */</span>
+<span class="source-line-no">118</span><span id="line-118">   public Integer limit() {</span>
+<span class="source-line-no">119</span><span id="line-119">      return limit;</span>
+<span class="source-line-no">120</span><span id="line-120">   }</span>
+<span class="source-line-no">121</span><span id="line-121"></span>
+<span class="source-line-no">122</span><span id="line-122">   /** @return The effective count policy: {@link CountPolicy#NONE}, {@link CountPolicy#MATCHED} or {@link CountPolicy#BOTH}. */</span>
+<span class="source-line-no">123</span><span id="line-123">   public CountPolicy counts() {</span>
+<span class="source-line-no">124</span><span id="line-124">      return counts;</span>
+<span class="source-line-no">125</span><span id="line-125">   }</span>
+<span class="source-line-no">126</span><span id="line-126"></span>
+<span class="source-line-no">127</span><span id="line-127">   /**</span>
+<span class="source-line-no">128</span><span id="line-128">    * Returns a copy of this query that reads one page: same filter, sort and view, no counts.</span>
+<span class="source-line-no">129</span><span id="line-129">    *</span>
+<span class="source-line-no">130</span><span id="line-130">    * &lt;p&gt;</span>
+<span class="source-line-no">131</span><span id="line-131">    * Not public: {@link BeanQuerySession} uses it to page one already-resolved query, so every page shares the instant</span>
+<span class="source-line-no">132</span><span id="line-132">    * the query's relative time literals were resolved against.</span>
+<span class="source-line-no">133</span><span id="line-133">    *</span>
+<span class="source-line-no">134</span><span id="line-134">    * @param newPosition The first row of the page.</span>
+<span class="source-line-no">135</span><span id="line-135">    * @param newLimit The page size.</span>
+<span class="source-line-no">136</span><span id="line-136">    * @return The page query.</span>
+<span class="source-line-no">137</span><span id="line-137">    */</span>
+<span class="source-line-no">138</span><span id="line-138">   ResolvedQuery pageAt(int newPosition, int newLimit) {</span>
+<span class="source-line-no">139</span><span id="line-139">      return new ResolvedQuery(filter, sort, view, newPosition, newLimit, CountPolicy.NONE, origin);</span>
+<span class="source-line-no">140</span><span id="line-140">   }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   @Override /* Object */</span>
+<span class="source-line-no">143</span><span id="line-143">   public String toString() {</span>
+<span class="source-line-no">144</span><span id="line-144">      return "ResolvedQuery(filter=" + filter + ", sort=" + sort + ", view=" + view + ", position=" + position + ", limit=" + limit + ", counts=" + counts + ")";</span>
+<span class="source-line-no">145</span><span id="line-145">   }</span>
+<span class="source-line-no">146</span><span id="line-146"></span>
+<span class="source-line-no">147</span><span id="line-147">   /**</span>
+<span class="source-line-no">148</span><span id="line-148">    * @param context The context to check.</span>
+<span class="source-line-no">149</span><span id="line-149">    * @return &lt;jk&gt;true&lt;/jk&gt; if the given context is the one that resolved this query (directly, or through a session built</span>
+<span class="source-line-no">150</span><span id="line-150">    *    from it).  Not public: an engine's rendering/execution code uses this only to confirm a caller-supplied query</span>
+<span class="source-line-no">151</span><span id="line-151">    *    matches the context it is about to be used against; it is not part of this type's engine-neutral public contract.</span>
+<span class="source-line-no">152</span><span id="line-152">    */</span>
+<span class="source-line-no">153</span><span id="line-153">   boolean isResolvedBy(BeanQueryContext&lt;?&gt; context) {</span>
+<span class="source-line-no">154</span><span id="line-154">      return origin == context;</span>
+<span class="source-line-no">155</span><span id="line-155">   }</span>
+<span class="source-line-no">156</span><span id="line-156">}</span>
 
 
 

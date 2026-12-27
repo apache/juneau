@@ -80,12 +80,8 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/HealthIndicator.html#line-28">HealthIndicator</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/HealthIndicator.html#line-26">HealthIndicator</a></span></div>
 <div class="block">Functional SPI for reporting health of one component.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -127,7 +123,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="check()">
 <h3>check</h3>
-<div class="member-signature"><span class="return-type"><a href="Health.html" title="class in org.apache.juneau.rest.server.health">Health</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/HealthIndicator.html#line-36">check</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="Health.html" title="class in org.apache.juneau.rest.server.health">Health</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/HealthIndicator.html#line-34">check</a></span>()</div>
 <div class="block">Performs the health check.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -138,7 +134,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="probes()">
 <h3>probes</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/EnumSet.html" title="class or interface in java.util" class="external-link">EnumSet</a>&lt;<a href="HealthProbe.html" title="enum class in org.apache.juneau.rest.server.health">HealthProbe</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/HealthIndicator.html#line-46">probes</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/EnumSet.html" title="class or interface in java.util" class="external-link">EnumSet</a>&lt;<a href="HealthProbe.html" title="enum class in org.apache.juneau.rest.server.health">HealthProbe</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/HealthIndicator.html#line-44">probes</a></span>()</div>
 <div class="block">Probe categories where this indicator should run.
 
  <p>

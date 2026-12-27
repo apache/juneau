@@ -219,105 +219,111 @@
 <span class="source-line-no">206</span><span id="line-206">         return false;</span>
 <span class="source-line-no">207</span><span id="line-207">      if (value.contains("\n") || value.contains("\r"))</span>
 <span class="source-line-no">208</span><span id="line-208">         return false;</span>
-<span class="source-line-no">209</span><span id="line-209">      for (var i = 0; i &lt; value.length(); i++) {</span>
-<span class="source-line-no">210</span><span id="line-210">         if (QUOTE_VALUE_CHARS.contains(value.charAt(i)))</span>
-<span class="source-line-no">211</span><span id="line-211">            return false;</span>
-<span class="source-line-no">212</span><span id="line-212">      }</span>
-<span class="source-line-no">213</span><span id="line-213">      if ("true".equals(value) || "false".equals(value) || "null".equals(value))</span>
-<span class="source-line-no">214</span><span id="line-214">         return false;</span>
-<span class="source-line-no">215</span><span id="line-215">      return !isNumber(value);</span>
-<span class="source-line-no">216</span><span id="line-216">   }</span>
-<span class="source-line-no">217</span><span id="line-217"></span>
-<span class="source-line-no">218</span><span id="line-218">   private static boolean isNumber(String s) {</span>
-<span class="source-line-no">219</span><span id="line-219">      if (isEmpty(s))</span>
-<span class="source-line-no">220</span><span id="line-220">         return false;</span>
-<span class="source-line-no">221</span><span id="line-221">      var i = s.startsWith("-") ? 1 : 0;</span>
-<span class="source-line-no">222</span><span id="line-222">      if (i &gt;= s.length())</span>
-<span class="source-line-no">223</span><span id="line-223">         return false;</span>
-<span class="source-line-no">224</span><span id="line-224">      if (s.charAt(i) == '0' &amp;&amp; s.length() &gt; i + 1 &amp;&amp; s.charAt(i + 1) != '.')</span>
+<span class="source-line-no">209</span><span id="line-209">      if (Character.isWhitespace(value.charAt(0)) || Character.isWhitespace(value.charAt(value.length() - 1)))</span>
+<span class="source-line-no">210</span><span id="line-210">         return false;</span>
+<span class="source-line-no">211</span><span id="line-211">      for (var i = 0; i &lt; value.length(); i++) {</span>
+<span class="source-line-no">212</span><span id="line-212">         if (QUOTE_VALUE_CHARS.contains(value.charAt(i)))</span>
+<span class="source-line-no">213</span><span id="line-213">            return false;</span>
+<span class="source-line-no">214</span><span id="line-214">      }</span>
+<span class="source-line-no">215</span><span id="line-215">      if ("true".equals(value) || "false".equals(value) || "null".equals(value))</span>
+<span class="source-line-no">216</span><span id="line-216">         return false;</span>
+<span class="source-line-no">217</span><span id="line-217">      return !isNumber(value);</span>
+<span class="source-line-no">218</span><span id="line-218">   }</span>
+<span class="source-line-no">219</span><span id="line-219"></span>
+<span class="source-line-no">220</span><span id="line-220">   private static boolean isNumber(String s) {</span>
+<span class="source-line-no">221</span><span id="line-221">      if (isEmpty(s))</span>
+<span class="source-line-no">222</span><span id="line-222">         return false;</span>
+<span class="source-line-no">223</span><span id="line-223">      var i = s.startsWith("-") ? 1 : 0;</span>
+<span class="source-line-no">224</span><span id="line-224">      if (i &gt;= s.length())</span>
 <span class="source-line-no">225</span><span id="line-225">         return false;</span>
-<span class="source-line-no">226</span><span id="line-226">      for (; i &lt; s.length(); i++) {</span>
-<span class="source-line-no">227</span><span id="line-227">         var c = s.charAt(i);</span>
-<span class="source-line-no">228</span><span id="line-228">         if (c &gt;= '0' &amp;&amp; c &lt;= '9')</span>
-<span class="source-line-no">229</span><span id="line-229">            continue;</span>
-<span class="source-line-no">230</span><span id="line-230">         if (c == '.' || c == 'e' || c == 'E' || c == '+' || c == '-')</span>
+<span class="source-line-no">226</span><span id="line-226">      if (s.charAt(i) == '0' &amp;&amp; s.length() &gt; i + 1 &amp;&amp; s.charAt(i + 1) != '.')</span>
+<span class="source-line-no">227</span><span id="line-227">         return false;</span>
+<span class="source-line-no">228</span><span id="line-228">      for (; i &lt; s.length(); i++) {</span>
+<span class="source-line-no">229</span><span id="line-229">         var c = s.charAt(i);</span>
+<span class="source-line-no">230</span><span id="line-230">         if (c &gt;= '0' &amp;&amp; c &lt;= '9')</span>
 <span class="source-line-no">231</span><span id="line-231">            continue;</span>
-<span class="source-line-no">232</span><span id="line-232">         return false;</span>
-<span class="source-line-no">233</span><span id="line-233">      }</span>
-<span class="source-line-no">234</span><span id="line-234">      try {</span>
-<span class="source-line-no">235</span><span id="line-235">         Double.parseDouble(s);</span>
-<span class="source-line-no">236</span><span id="line-236">         return true;</span>
-<span class="source-line-no">237</span><span id="line-237">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
-<span class="source-line-no">238</span><span id="line-238">         return false;</span>
-<span class="source-line-no">239</span><span id="line-239">      }</span>
-<span class="source-line-no">240</span><span id="line-240">   }</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">   /**</span>
-<span class="source-line-no">243</span><span id="line-243">    * Writes a quoteless string value.</span>
-<span class="source-line-no">244</span><span id="line-244">    *</span>
-<span class="source-line-no">245</span><span id="line-245">    * @param value The value to write.</span>
-<span class="source-line-no">246</span><span id="line-246">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (nothing is written).</span>
-<span class="source-line-no">247</span><span id="line-247">    * @return This object.</span>
-<span class="source-line-no">248</span><span id="line-248">    */</span>
-<span class="source-line-no">249</span><span id="line-249">   public HjsonWriter quotelessString(String value) {</span>
-<span class="source-line-no">250</span><span id="line-250">      if (value != null)</span>
-<span class="source-line-no">251</span><span id="line-251">         w(value);</span>
-<span class="source-line-no">252</span><span id="line-252">      return this;</span>
-<span class="source-line-no">253</span><span id="line-253">   }</span>
-<span class="source-line-no">254</span><span id="line-254"></span>
-<span class="source-line-no">255</span><span id="line-255">   /**</span>
-<span class="source-line-no">256</span><span id="line-256">    * Writes a quoted string with JSON escaping.</span>
-<span class="source-line-no">257</span><span id="line-257">    *</span>
-<span class="source-line-no">258</span><span id="line-258">    * @param value The value to write.</span>
-<span class="source-line-no">259</span><span id="line-259">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (emitted as the literal &lt;js&gt;"null"&lt;/js&gt;).</span>
-<span class="source-line-no">260</span><span id="line-260">    * @return This object.</span>
-<span class="source-line-no">261</span><span id="line-261">    */</span>
-<span class="source-line-no">262</span><span id="line-262">   public HjsonWriter quotedString(String value) {</span>
-<span class="source-line-no">263</span><span id="line-263">      if (value == null) {</span>
-<span class="source-line-no">264</span><span id="line-264">         w("null");</span>
-<span class="source-line-no">265</span><span id="line-265">         return this;</span>
-<span class="source-line-no">266</span><span id="line-266">      }</span>
-<span class="source-line-no">267</span><span id="line-267">      w('"');</span>
-<span class="source-line-no">268</span><span id="line-268">      for (var i = 0; i &lt; value.length(); i++) {</span>
-<span class="source-line-no">269</span><span id="line-269">         var c = value.charAt(i);</span>
-<span class="source-line-no">270</span><span id="line-270">         if (ENCODED_CHARS.contains(c)) {</span>
-<span class="source-line-no">271</span><span id="line-271">            w('\\');</span>
-<span class="source-line-no">272</span><span id="line-272">            w(switch (c) {</span>
-<span class="source-line-no">273</span><span id="line-273">               case '\n' -&gt; 'n';</span>
-<span class="source-line-no">274</span><span id="line-274">               case '\t' -&gt; 't';</span>
-<span class="source-line-no">275</span><span id="line-275">               case '\b' -&gt; 'b';</span>
-<span class="source-line-no">276</span><span id="line-276">               case '\f' -&gt; 'f';</span>
-<span class="source-line-no">277</span><span id="line-277">               case '\r' -&gt; 'r';</span>
-<span class="source-line-no">278</span><span id="line-278">               case '"' -&gt; '"';</span>
-<span class="source-line-no">279</span><span id="line-279">               case '\\' -&gt; '\\';</span>
-<span class="source-line-no">280</span><span id="line-280">               default -&gt; c;</span>
-<span class="source-line-no">281</span><span id="line-281">            });</span>
-<span class="source-line-no">282</span><span id="line-282">         } else {</span>
-<span class="source-line-no">283</span><span id="line-283">            w(c);</span>
-<span class="source-line-no">284</span><span id="line-284">         }</span>
-<span class="source-line-no">285</span><span id="line-285">      }</span>
-<span class="source-line-no">286</span><span id="line-286">      w('"');</span>
-<span class="source-line-no">287</span><span id="line-287">      return this;</span>
-<span class="source-line-no">288</span><span id="line-288">   }</span>
-<span class="source-line-no">289</span><span id="line-289"></span>
-<span class="source-line-no">290</span><span id="line-290">   /**</span>
-<span class="source-line-no">291</span><span id="line-291">    * Writes a multiline string using ''' syntax.</span>
-<span class="source-line-no">292</span><span id="line-292">    *</span>
-<span class="source-line-no">293</span><span id="line-293">    * @param value The value to write.</span>
-<span class="source-line-no">294</span><span id="line-294">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (emitted as the literal &lt;js&gt;"null"&lt;/js&gt;).</span>
-<span class="source-line-no">295</span><span id="line-295">    * @return This object.</span>
-<span class="source-line-no">296</span><span id="line-296">    */</span>
-<span class="source-line-no">297</span><span id="line-297">   public HjsonWriter multilineString(String value) {</span>
-<span class="source-line-no">298</span><span id="line-298">      if (value == null) {</span>
-<span class="source-line-no">299</span><span id="line-299">         w("null");</span>
-<span class="source-line-no">300</span><span id="line-300">         return this;</span>
-<span class="source-line-no">301</span><span id="line-301">      }</span>
-<span class="source-line-no">302</span><span id="line-302">      w("'''");</span>
-<span class="source-line-no">303</span><span id="line-303">      w(value.replace("\r\n", "\n").replace("\r", "\n"));</span>
-<span class="source-line-no">304</span><span id="line-304">      w("'''");</span>
-<span class="source-line-no">305</span><span id="line-305">      return this;</span>
-<span class="source-line-no">306</span><span id="line-306">   }</span>
-<span class="source-line-no">307</span><span id="line-307">}</span>
+<span class="source-line-no">232</span><span id="line-232">         if (c == '.' || c == 'e' || c == 'E' || c == '+' || c == '-')</span>
+<span class="source-line-no">233</span><span id="line-233">            continue;</span>
+<span class="source-line-no">234</span><span id="line-234">         return false;</span>
+<span class="source-line-no">235</span><span id="line-235">      }</span>
+<span class="source-line-no">236</span><span id="line-236">      try {</span>
+<span class="source-line-no">237</span><span id="line-237">         Double.parseDouble(s);</span>
+<span class="source-line-no">238</span><span id="line-238">         return true;</span>
+<span class="source-line-no">239</span><span id="line-239">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
+<span class="source-line-no">240</span><span id="line-240">         return false;</span>
+<span class="source-line-no">241</span><span id="line-241">      }</span>
+<span class="source-line-no">242</span><span id="line-242">   }</span>
+<span class="source-line-no">243</span><span id="line-243"></span>
+<span class="source-line-no">244</span><span id="line-244">   /**</span>
+<span class="source-line-no">245</span><span id="line-245">    * Writes a quoteless string value.</span>
+<span class="source-line-no">246</span><span id="line-246">    *</span>
+<span class="source-line-no">247</span><span id="line-247">    * @param value The value to write.</span>
+<span class="source-line-no">248</span><span id="line-248">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (nothing is written).</span>
+<span class="source-line-no">249</span><span id="line-249">    * @return This object.</span>
+<span class="source-line-no">250</span><span id="line-250">    */</span>
+<span class="source-line-no">251</span><span id="line-251">   public HjsonWriter quotelessString(String value) {</span>
+<span class="source-line-no">252</span><span id="line-252">      if (value != null)</span>
+<span class="source-line-no">253</span><span id="line-253">         w(value);</span>
+<span class="source-line-no">254</span><span id="line-254">      return this;</span>
+<span class="source-line-no">255</span><span id="line-255">   }</span>
+<span class="source-line-no">256</span><span id="line-256"></span>
+<span class="source-line-no">257</span><span id="line-257">   /**</span>
+<span class="source-line-no">258</span><span id="line-258">    * Writes a quoted string with JSON escaping.</span>
+<span class="source-line-no">259</span><span id="line-259">    *</span>
+<span class="source-line-no">260</span><span id="line-260">    * @param value The value to write.</span>
+<span class="source-line-no">261</span><span id="line-261">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (emitted as the literal &lt;js&gt;"null"&lt;/js&gt;).</span>
+<span class="source-line-no">262</span><span id="line-262">    * @return This object.</span>
+<span class="source-line-no">263</span><span id="line-263">    */</span>
+<span class="source-line-no">264</span><span id="line-264">   public HjsonWriter quotedString(String value) {</span>
+<span class="source-line-no">265</span><span id="line-265">      if (value == null) {</span>
+<span class="source-line-no">266</span><span id="line-266">         w("null");</span>
+<span class="source-line-no">267</span><span id="line-267">         return this;</span>
+<span class="source-line-no">268</span><span id="line-268">      }</span>
+<span class="source-line-no">269</span><span id="line-269">      w('"');</span>
+<span class="source-line-no">270</span><span id="line-270">      for (var i = 0; i &lt; value.length(); i++) {</span>
+<span class="source-line-no">271</span><span id="line-271">         var c = value.charAt(i);</span>
+<span class="source-line-no">272</span><span id="line-272">         if (ENCODED_CHARS.contains(c)) {</span>
+<span class="source-line-no">273</span><span id="line-273">            w('\\');</span>
+<span class="source-line-no">274</span><span id="line-274">            w(switch (c) {</span>
+<span class="source-line-no">275</span><span id="line-275">               case '\n' -&gt; 'n';</span>
+<span class="source-line-no">276</span><span id="line-276">               case '\t' -&gt; 't';</span>
+<span class="source-line-no">277</span><span id="line-277">               case '\b' -&gt; 'b';</span>
+<span class="source-line-no">278</span><span id="line-278">               case '\f' -&gt; 'f';</span>
+<span class="source-line-no">279</span><span id="line-279">               case '\r' -&gt; 'r';</span>
+<span class="source-line-no">280</span><span id="line-280">               case '"' -&gt; '"';</span>
+<span class="source-line-no">281</span><span id="line-281">               case '\\' -&gt; '\\';</span>
+<span class="source-line-no">282</span><span id="line-282">               default -&gt; c;</span>
+<span class="source-line-no">283</span><span id="line-283">            });</span>
+<span class="source-line-no">284</span><span id="line-284">         } else {</span>
+<span class="source-line-no">285</span><span id="line-285">            w(c);</span>
+<span class="source-line-no">286</span><span id="line-286">         }</span>
+<span class="source-line-no">287</span><span id="line-287">      }</span>
+<span class="source-line-no">288</span><span id="line-288">      w('"');</span>
+<span class="source-line-no">289</span><span id="line-289">      return this;</span>
+<span class="source-line-no">290</span><span id="line-290">   }</span>
+<span class="source-line-no">291</span><span id="line-291"></span>
+<span class="source-line-no">292</span><span id="line-292">   /**</span>
+<span class="source-line-no">293</span><span id="line-293">    * Writes a multiline string using ''' syntax.</span>
+<span class="source-line-no">294</span><span id="line-294">    *</span>
+<span class="source-line-no">295</span><span id="line-295">    * @param value The value to write.</span>
+<span class="source-line-no">296</span><span id="line-296">    *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; (emitted as the literal &lt;js&gt;"null"&lt;/js&gt;).</span>
+<span class="source-line-no">297</span><span id="line-297">    * @return This object.</span>
+<span class="source-line-no">298</span><span id="line-298">    */</span>
+<span class="source-line-no">299</span><span id="line-299">   public HjsonWriter multilineString(String value) {</span>
+<span class="source-line-no">300</span><span id="line-300">      if (value == null) {</span>
+<span class="source-line-no">301</span><span id="line-301">         w("null");</span>
+<span class="source-line-no">302</span><span id="line-302">         return this;</span>
+<span class="source-line-no">303</span><span id="line-303">      }</span>
+<span class="source-line-no">304</span><span id="line-304">      // Multiline text has no escapes, so a closing delimiter or a carriage return cannot be represented.</span>
+<span class="source-line-no">305</span><span id="line-305">      // Those values use the escaped form instead.</span>
+<span class="source-line-no">306</span><span id="line-306">      if (value.contains("'''") || value.indexOf('\r') &gt;= 0)</span>
+<span class="source-line-no">307</span><span id="line-307">         return quotedString(value);</span>
+<span class="source-line-no">308</span><span id="line-308">      w("'''");</span>
+<span class="source-line-no">309</span><span id="line-309">      w(value);</span>
+<span class="source-line-no">310</span><span id="line-310">      w("'''");</span>
+<span class="source-line-no">311</span><span id="line-311">      return this;</span>
+<span class="source-line-no">312</span><span id="line-312">   }</span>
+<span class="source-line-no">313</span><span id="line-313">}</span>
 
 
 

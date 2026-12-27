@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-74">TraceOperation</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-72">TraceOperation</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Immutable, low-cardinality description of the operation a <code>TracerHook</code> bridge should name a
  span after, supplied to <a href="TracerHook.html#startSpan(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.http.tracing.TraceContextCarrier,org.apache.juneau.rest.server.tracing.TraceOperation)"><code>TracerHook.startSpan(org.apache.juneau.rest.server.RestRequest, TraceContextCarrier, TraceOperation)</code></a>
@@ -125,10 +125,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://github.com/open-telemetry/semantic-conventions-genai/tree/c739977ae690961f36e435504e5c1febaef1f7f3">OpenTelemetry GenAI semantic conventions (pinned snapshot)</a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -246,7 +242,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_MCP_METHOD_NAME">
 <h3>ATTR_MCP_METHOD_NAME</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-77">ATTR_MCP_METHOD_NAME</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-75">ATTR_MCP_METHOD_NAME</a></span></div>
 <div class="block">Experimental span-attribute key: the exact MCP method name (e.g. <code>"tools/call"</code>).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -261,7 +257,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_MCP_PROTOCOL_VERSION">
 <h3>ATTR_MCP_PROTOCOL_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-80">ATTR_MCP_PROTOCOL_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-78">ATTR_MCP_PROTOCOL_VERSION</a></span></div>
 <div class="block">Experimental span-attribute key: the negotiated MCP protocol version (e.g. <code>"2026-07-28"</code>).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -276,7 +272,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_JSONRPC_REQUEST_ID">
 <h3>ATTR_JSONRPC_REQUEST_ID</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-83">ATTR_JSONRPC_REQUEST_ID</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-81">ATTR_JSONRPC_REQUEST_ID</a></span></div>
 <div class="block">Experimental span-attribute key: the JSON-RPC request id, in string form.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -291,7 +287,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_GEN_AI_TOOL_NAME">
 <h3>ATTR_GEN_AI_TOOL_NAME</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-86">ATTR_GEN_AI_TOOL_NAME</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-84">ATTR_GEN_AI_TOOL_NAME</a></span></div>
 <div class="block">Experimental span-attribute key: the <code>tools/call</code> target tool name.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -306,7 +302,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_GEN_AI_PROMPT_NAME">
 <h3>ATTR_GEN_AI_PROMPT_NAME</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-89">ATTR_GEN_AI_PROMPT_NAME</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-87">ATTR_GEN_AI_PROMPT_NAME</a></span></div>
 <div class="block">Experimental span-attribute key: the <code>prompts/get</code> target prompt name.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -321,7 +317,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_MCP_RESOURCE_URI">
 <h3>ATTR_MCP_RESOURCE_URI</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-92">ATTR_MCP_RESOURCE_URI</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-90">ATTR_MCP_RESOURCE_URI</a></span></div>
 <div class="block">Experimental span-attribute key: the <code>resources/read</code> target resource URI.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -336,7 +332,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_GEN_AI_OPERATION_NAME">
 <h3>ATTR_GEN_AI_OPERATION_NAME</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-95">ATTR_GEN_AI_OPERATION_NAME</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-93">ATTR_GEN_AI_OPERATION_NAME</a></span></div>
 <div class="block">Experimental span-attribute key: the GenAI operation name (e.g. <code>"execute_tool"</code>).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -351,7 +347,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_RPC_RESPONSE_STATUS_CODE">
 <h3>ATTR_RPC_RESPONSE_STATUS_CODE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-98">ATTR_RPC_RESPONSE_STATUS_CODE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-96">ATTR_RPC_RESPONSE_STATUS_CODE</a></span></div>
 <div class="block">Experimental span-attribute key: the JSON-RPC error response's numeric code, in string form.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -366,7 +362,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ATTR_ERROR_TYPE">
 <h3>ATTR_ERROR_TYPE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-101">ATTR_ERROR_TYPE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-99">ATTR_ERROR_TYPE</a></span></div>
 <div class="block">Experimental span-attribute key: the JSON-RPC error category or handler exception type.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -381,7 +377,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-109">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-107">DEFAULT</a></span></div>
 <div class="block">The default operation: no span name override, no attributes.
 
  <p>
@@ -399,7 +395,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-126">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spanName)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-124">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spanName)</span></div>
 <div class="block">Creates an operation with a span name and no attributes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -413,7 +409,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.util.Map)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-140">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spanName,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TraceOperation.html" title="class in org.apache.juneau.rest.server.tracing">TraceOperation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-138">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spanName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;attributes)</span></div>
 <div class="block">Creates an operation with a span name and attributes.</div>
 <dl class="notes">
@@ -431,7 +427,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSpanName()">
 <h3>getSpanName</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-152">getSpanName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-150">getSpanName</a></span>()</div>
 <div class="block">Returns the low-cardinality span name.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -443,7 +439,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getAttributes()">
 <h3>getAttributes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-162">getAttributes</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/tracing/TraceOperation.html#line-160">getAttributes</a></span>()</div>
 <div class="block">Returns the span attributes.</div>
 <dl class="notes">
 <dt>Returns:</dt>

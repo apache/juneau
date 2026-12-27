@@ -48,34 +48,32 @@
 <span class="source-line-no">035</span><span id="line-35"> * A store holds {@code clientSecret} / registration-access-token material (via {@link McpClientRegistration}).  The</span>
 <span class="source-line-no">036</span><span id="line-36"> * default {@link InMemoryMcpClientRegistrationStore} is process-scoped; a durable implementation a caller supplies is</span>
 <span class="source-line-no">037</span><span id="line-37"> * responsible for at-rest protection and MUST NOT log credential material.</span>
-<span class="source-line-no">038</span><span id="line-38"> *</span>
-<span class="source-line-no">039</span><span id="line-39"> * @since 10.0.0</span>
-<span class="source-line-no">040</span><span id="line-40"> */</span>
-<span class="source-line-no">041</span><span id="line-41">public interface McpClientRegistrationStore {</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   /**</span>
-<span class="source-line-no">044</span><span id="line-44">    * Returns the registration stored for the given AS issuer, if any.</span>
-<span class="source-line-no">045</span><span id="line-45">    *</span>
-<span class="source-line-no">046</span><span id="line-46">    * @param issuer The authorization server {@code issuer} identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">047</span><span id="line-47">    * @return The stored registration, or {@link Optional#empty()} if none is stored for that issuer.</span>
-<span class="source-line-no">048</span><span id="line-48">    */</span>
-<span class="source-line-no">049</span><span id="line-49">   Optional&lt;McpClientRegistration&gt; find(URI issuer);</span>
-<span class="source-line-no">050</span><span id="line-50"></span>
-<span class="source-line-no">051</span><span id="line-51">   /**</span>
-<span class="source-line-no">052</span><span id="line-52">    * Stores (or replaces) the registration for the given AS issuer.</span>
-<span class="source-line-no">053</span><span id="line-53">    *</span>
-<span class="source-line-no">054</span><span id="line-54">    * @param issuer The authorization server {@code issuer} identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">055</span><span id="line-55">    * @param registration The registration to store.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">056</span><span id="line-56">    */</span>
-<span class="source-line-no">057</span><span id="line-57">   void put(URI issuer, McpClientRegistration registration);</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   /**</span>
-<span class="source-line-no">060</span><span id="line-60">    * Removes any registration stored for the given AS issuer.</span>
-<span class="source-line-no">061</span><span id="line-61">    *</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param issuer The authorization server {@code issuer} identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">063</span><span id="line-63">    */</span>
-<span class="source-line-no">064</span><span id="line-64">   void remove(URI issuer);</span>
-<span class="source-line-no">065</span><span id="line-65">}</span>
+<span class="source-line-no">038</span><span id="line-38"> */</span>
+<span class="source-line-no">039</span><span id="line-39">public interface McpClientRegistrationStore {</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">   /**</span>
+<span class="source-line-no">042</span><span id="line-42">    * Returns the registration stored for the given AS issuer, if any.</span>
+<span class="source-line-no">043</span><span id="line-43">    *</span>
+<span class="source-line-no">044</span><span id="line-44">    * @param issuer The authorization server {@code issuer} identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">045</span><span id="line-45">    * @return The stored registration, or {@link Optional#empty()} if none is stored for that issuer.</span>
+<span class="source-line-no">046</span><span id="line-46">    */</span>
+<span class="source-line-no">047</span><span id="line-47">   Optional&lt;McpClientRegistration&gt; find(URI issuer);</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">   /**</span>
+<span class="source-line-no">050</span><span id="line-50">    * Stores (or replaces) the registration for the given AS issuer.</span>
+<span class="source-line-no">051</span><span id="line-51">    *</span>
+<span class="source-line-no">052</span><span id="line-52">    * @param issuer The authorization server {@code issuer} identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">053</span><span id="line-53">    * @param registration The registration to store.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">054</span><span id="line-54">    */</span>
+<span class="source-line-no">055</span><span id="line-55">   void put(URI issuer, McpClientRegistration registration);</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">   /**</span>
+<span class="source-line-no">058</span><span id="line-58">    * Removes any registration stored for the given AS issuer.</span>
+<span class="source-line-no">059</span><span id="line-59">    *</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param issuer The authorization server {@code issuer} identifier.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">061</span><span id="line-61">    */</span>
+<span class="source-line-no">062</span><span id="line-62">   void remove(URI issuer);</span>
+<span class="source-line-no">063</span><span id="line-63">}</span>
 
 
 

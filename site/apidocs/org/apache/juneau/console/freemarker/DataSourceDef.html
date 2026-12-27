@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-47">DataSourceDef</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-45">DataSourceDef</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Declares a console data source: a browser loader that fetches rows from a same-origin URL, builds a columnar frame
  and publishes it on the topic <c>data:&lt;id&gt;</c>, which chart cards read with <code>ChartDef.source(...)</code>.
@@ -95,10 +95,6 @@ loadScripts(document, 'script');</script>
          .map(<js>"start"</js>, <js>"start"</js>).map(<js>"end"</js>, <js>"end"</js>))
       .chunk(Chunking.<jsm>byDay</jsm>(<js>"start"</js>, <js>"end"</js>)).cache(Cache.<jsm>indexedDb</jsm>()));
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -227,7 +223,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-196">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-194">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - The source id; unique across cards, data sources and dashboard sections.  The topic is
@@ -242,7 +238,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-201">id</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-199">id</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The source id.</dd>
@@ -252,7 +248,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="url(java.lang.String)">
 <h3>url</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-221">url</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-219">url</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - A same-origin path; <c>{token}</c>s are filled from params. @return This object.</dd>
@@ -262,7 +258,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="format(org.apache.juneau.console.freemarker.DataSourceDef.Format)">
 <h3>format</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-224">format</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Format.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Format</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-222">format</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Format.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Format</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The wire format; sets the built-in parser. @return This object.</dd>
@@ -272,7 +268,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parser(java.lang.String)">
 <h3>parser</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-236">parser</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-234">parser</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - A registered parser: a bare built-in name or a dotted app name.  Only the name's shape is checked
@@ -286,7 +282,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="builder(java.lang.String)">
 <h3>builder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-244">builder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-242">builder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - A registered builder: a bare built-in name or a dotted app name.  Only the name's shape is checked
@@ -300,7 +296,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="columns(java.lang.String...)">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-253">columns</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;specs)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-251">columns</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;specs)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>specs</code> - Columns as <c>name:type</c>, type one of number, time, string, bool. @return This object.</dd>
@@ -310,7 +306,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="params(org.apache.juneau.console.Subscription...)">
 <h3>params</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-272">params</a></span><wbr><span class="parameters">(<a href="../Subscription.html" title="class in org.apache.juneau.console">Subscription</a>...&nbsp;subs)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-270">params</a></span><wbr><span class="parameters">(<a href="../Subscription.html" title="class in org.apache.juneau.console">Subscription</a>...&nbsp;subs)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>subs</code> - Subscriptions with role <c>params</c> or <c>refresh</c>. @return This object.</dd>
@@ -320,7 +316,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="chunk(org.apache.juneau.console.freemarker.DataSourceDef.Chunking)">
 <h3>chunk</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-290">chunk</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Chunking.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Chunking</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-288">chunk</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Chunking.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Chunking</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The chunking; <a href="DataSourceDef.Chunking.html#none()"><code>DataSourceDef.Chunking.none()</code></a> by default.</dd>
@@ -334,7 +330,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="concurrency(int)">
 <h3>concurrency</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-300">concurrency</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-298">concurrency</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - Parallel chunk requests, 1..6 (default 1). @return This object.</dd>
@@ -344,7 +340,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="debounceMs(int)">
 <h3>debounceMs</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-308">debounceMs</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-306">debounceMs</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The params-change debounce in ms (default 250). @return This object.</dd>
@@ -354,7 +350,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="cache(org.apache.juneau.console.freemarker.DataSourceDef.Cache)">
 <h3>cache</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-316">cache</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Cache.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Cache</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-314">cache</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Cache.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Cache</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The cache; <a href="DataSourceDef.Cache.html#memory()"><code>DataSourceDef.Cache.memory()</code></a> by default. @return This object.</dd>
@@ -364,7 +360,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="epoch(java.lang.String,java.lang.String)">
 <h3>epoch</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-323">epoch</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;epochUrl,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-321">epoch</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;epochUrl,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -378,7 +374,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mode(org.apache.juneau.console.freemarker.DataSourceDef.Mode)">
 <h3>mode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-333">mode</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Mode.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Mode</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-331">mode</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Mode.html" title="enum class in org.apache.juneau.console.freemarker">DataSourceDef.Mode</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The mode; <a href="DataSourceDef.Mode.html#RAW"><code>DataSourceDef.Mode.RAW</code></a> by default. @return This object.</dd>
@@ -388,7 +384,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxRows(long)">
 <h3>maxRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-336">maxRows</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-334">maxRows</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The row count past which AUTO switches to AGGREGATE. @return This object.</dd>
@@ -398,7 +394,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="aggregateUrl(java.lang.String)">
 <h3>aggregateUrl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-344">aggregateUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-342">aggregateUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - A same-origin path answering the aggregate request. @return This object.</dd>
@@ -408,7 +404,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="aggregate(org.apache.juneau.console.freemarker.DataSourceDef.Aggregate)">
 <h3>aggregate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-347">aggregate</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Aggregate.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Aggregate</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-345">aggregate</a></span><wbr><span class="parameters">(<a href="DataSourceDef.Aggregate.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef.Aggregate</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The aggregate request. @return This object.</dd>
@@ -418,7 +414,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toMap()">
 <h3>toMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-372">toMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/DataSourceDef.html#line-370">toMap</a></span>()</div>
 <div class="block">The <c>contract.dataSources[]</c> entry; checks the cross-field rules.</div>
 <dl class="notes">
 <dt>Returns:</dt>

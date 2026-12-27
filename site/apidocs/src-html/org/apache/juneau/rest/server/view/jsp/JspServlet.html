@@ -70,38 +70,37 @@
 <span class="source-line-no">057</span><span id="line-57"> * &lt;/ul&gt;</span>
 <span class="source-line-no">058</span><span id="line-58"> *</span>
 <span class="source-line-no">059</span><span id="line-59"> * @serial exclude</span>
-<span class="source-line-no">060</span><span id="line-60"> * @since 10.0.0</span>
-<span class="source-line-no">061</span><span id="line-61"> */</span>
-<span class="source-line-no">062</span><span id="line-62">@Rest(</span>
-<span class="source-line-no">063</span><span id="line-63">   paths="/jsp/*",</span>
-<span class="source-line-no">064</span><span id="line-64">   responseProcessors={JspViewRenderer.class}</span>
-<span class="source-line-no">065</span><span id="line-65">)</span>
-<span class="source-line-no">066</span><span id="line-66">public class JspServlet extends ViewServlet {</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   private static final long serialVersionUID = 1L;</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   private final transient JspDispatcher worker;</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">   /** No-arg constructor &amp;mdash; uses a default {@link JspDispatcher} worker. */</span>
-<span class="source-line-no">073</span><span id="line-73">   public JspServlet() {</span>
-<span class="source-line-no">074</span><span id="line-74">      this(JspDispatcher.create().build());</span>
-<span class="source-line-no">075</span><span id="line-75">   }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">   /**</span>
-<span class="source-line-no">078</span><span id="line-78">    * Worker constructor.</span>
-<span class="source-line-no">079</span><span id="line-79">    *</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param worker The shared flavor-neutral JSP dispatcher this servlet delegates raw dispatch</span>
-<span class="source-line-no">081</span><span id="line-81">    *    to. Must not be {@code null}.</span>
-<span class="source-line-no">082</span><span id="line-82">    */</span>
-<span class="source-line-no">083</span><span id="line-83">   protected JspServlet(JspDispatcher worker) {</span>
-<span class="source-line-no">084</span><span id="line-84">      this.worker = worker;</span>
-<span class="source-line-no">085</span><span id="line-85">   }</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   @Override /* ViewServlet */</span>
-<span class="source-line-no">088</span><span id="line-88">   protected RawTemplateDispatcher dispatcher() {</span>
-<span class="source-line-no">089</span><span id="line-89">      return worker;</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91">}</span>
+<span class="source-line-no">060</span><span id="line-60"> */</span>
+<span class="source-line-no">061</span><span id="line-61">@Rest(</span>
+<span class="source-line-no">062</span><span id="line-62">   paths="/jsp/*",</span>
+<span class="source-line-no">063</span><span id="line-63">   responseProcessors={JspViewRenderer.class}</span>
+<span class="source-line-no">064</span><span id="line-64">)</span>
+<span class="source-line-no">065</span><span id="line-65">public class JspServlet extends ViewServlet {</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   private static final long serialVersionUID = 1L;</span>
+<span class="source-line-no">068</span><span id="line-68"></span>
+<span class="source-line-no">069</span><span id="line-69">   private final transient JspDispatcher worker;</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">   /** No-arg constructor &amp;mdash; uses a default {@link JspDispatcher} worker. */</span>
+<span class="source-line-no">072</span><span id="line-72">   public JspServlet() {</span>
+<span class="source-line-no">073</span><span id="line-73">      this(JspDispatcher.create().build());</span>
+<span class="source-line-no">074</span><span id="line-74">   }</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * Worker constructor.</span>
+<span class="source-line-no">078</span><span id="line-78">    *</span>
+<span class="source-line-no">079</span><span id="line-79">    * @param worker The shared flavor-neutral JSP dispatcher this servlet delegates raw dispatch</span>
+<span class="source-line-no">080</span><span id="line-80">    *    to. Must not be {@code null}.</span>
+<span class="source-line-no">081</span><span id="line-81">    */</span>
+<span class="source-line-no">082</span><span id="line-82">   protected JspServlet(JspDispatcher worker) {</span>
+<span class="source-line-no">083</span><span id="line-83">      this.worker = worker;</span>
+<span class="source-line-no">084</span><span id="line-84">   }</span>
+<span class="source-line-no">085</span><span id="line-85"></span>
+<span class="source-line-no">086</span><span id="line-86">   @Override /* ViewServlet */</span>
+<span class="source-line-no">087</span><span id="line-87">   protected RawTemplateDispatcher dispatcher() {</span>
+<span class="source-line-no">088</span><span id="line-88">      return worker;</span>
+<span class="source-line-no">089</span><span id="line-89">   }</span>
+<span class="source-line-no">090</span><span id="line-90">}</span>
 
 
 

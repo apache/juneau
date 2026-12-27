@@ -2230,145 +2230,138 @@
 <a class="jxr_linenumber" name="L2222" href="#L2222">2222</a> 			assertEquals(<span class="jxr_string">"hi"</span>, result.getBean().getName());
 <a class="jxr_linenumber" name="L2223" href="#L2223">2223</a> 		}
 <a class="jxr_linenumber" name="L2224" href="#L2224">2224</a> 
-<a class="jxr_linenumber" name="L2225" href="#L2225">2225</a> 		@Test <strong class="jxr_keyword">void</strong> m29_readIntoMap_rootProperty_notActuallySkipped() {
-<a class="jxr_linenumber" name="L2226" href="#L2226">2226</a> 			<em class="jxr_comment">// SUSPECTED BUG (flagged, not fixed -- out of scope for this test-only pass; identical latent</em>
-<a class="jxr_linenumber" name="L2227" href="#L2227">2227</a> 			<em class="jxr_comment">// bug to the one already documented for the stream session in</em>
-<a class="jxr_linenumber" name="L2228" href="#L2228">2228</a> 			<em class="jxr_comment">// RdfParser_Test.L_streamSessionMoreCoverage#l27): readIntoMap's root-skip guard is</em>
-<a class="jxr_linenumber" name="L2229" href="#L2229">2229</a> 			<em class="jxr_comment">// `key.equals("root") &amp;&amp; p.getURI().equals(getJuneauNs().getUri())`, but p.getURI() is the</em>
-<a class="jxr_linenumber" name="L2230" href="#L2230">2230</a> 			<em class="jxr_comment">// property's FULL URI (namespace + "root"), never equal to just the bare namespace URI on the</em>
-<a class="jxr_linenumber" name="L2231" href="#L2231">2231</a> 			<em class="jxr_comment">// right-hand side. That sub-condition is therefore always false, so the negated "!(...)" is</em>
-<a class="jxr_linenumber" name="L2232" href="#L2232">2232</a> 			<em class="jxr_comment">// always true and the "root" key is NEVER actually filtered out of generic maps. This test</em>
-<a class="jxr_linenumber" name="L2233" href="#L2233">2233</a> 			<em class="jxr_comment">// pins the ACTUAL (buggy) behavior rather than the evidently-intended one.</em>
-<a class="jxr_linenumber" name="L2234" href="#L2234">2234</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
-<a class="jxr_linenumber" name="L2235" href="#L2235">2235</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
-<a class="jxr_linenumber" name="L2236" href="#L2236">2236</a> 			<strong class="jxr_keyword">var</strong> rootProp = m.createProperty(session.getJuneauNs().getUri(), <span class="jxr_string">"root"</span>);
-<a class="jxr_linenumber" name="L2237" href="#L2237">2237</a> 			<strong class="jxr_keyword">var</strong> r = m.createResource(<span class="jxr_string">"http://ex.org/m29"</span>);
-<a class="jxr_linenumber" name="L2238" href="#L2238">2238</a> 			r.addProperty(rootProp, <span class="jxr_string">"true"</span>);
-<a class="jxr_linenumber" name="L2239" href="#L2239">2239</a> 			r.addProperty(m.createProperty(<span class="jxr_string">"http://ex.org/k"</span>), <span class="jxr_string">"v"</span>);
-<a class="jxr_linenumber" name="L2240" href="#L2240">2240</a> 			Map&lt;String,Object&gt; map = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;();
-<a class="jxr_linenumber" name="L2241" href="#L2241">2241</a> 			<strong class="jxr_keyword">var</strong> result = session.readIntoMap(r, map, session.getClassMeta(String.<strong class="jxr_keyword">class</strong>), session.object(), <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L2242" href="#L2242">2242</a> 			assertTrue(result.containsKey(<span class="jxr_string">"root"</span>));
-<a class="jxr_linenumber" name="L2243" href="#L2243">2243</a> 			assertEquals(<span class="jxr_string">"v"</span>, result.get(<span class="jxr_string">"k"</span>));
-<a class="jxr_linenumber" name="L2244" href="#L2244">2244</a> 		}
-<a class="jxr_linenumber" name="L2245" href="#L2245">2245</a> 
-<a class="jxr_linenumber" name="L2246" href="#L2246">2246</a> 		@Test <strong class="jxr_keyword">void</strong> m30_getJenaSettings_getRdfBeanMeta_getRdfClassMeta_getXmlBeanPropertyMeta() {
-<a class="jxr_linenumber" name="L2247" href="#L2247">2247</a> 			<em class="jxr_comment">// Direct coverage of trivial protected getters that delegate to ctx -- never exercised via</em>
-<a class="jxr_linenumber" name="L2248" href="#L2248">2248</a> 			<em class="jxr_comment">// the public read() API since they aren't on any hot parsing path.</em>
-<a class="jxr_linenumber" name="L2249" href="#L2249">2249</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
-<a class="jxr_linenumber" name="L2250" href="#L2250">2250</a> 			assertNotNull(session.getJenaSettings());
-<a class="jxr_linenumber" name="L2251" href="#L2251">2251</a> 			<strong class="jxr_keyword">var</strong> bc = RdfParser.create().build().getMarshallingContext();
-<a class="jxr_linenumber" name="L2252" href="#L2252">2252</a> 			<strong class="jxr_keyword">var</strong> bm = bc.getBeanMeta(NamedBean.<strong class="jxr_keyword">class</strong>);
-<a class="jxr_linenumber" name="L2253" href="#L2253">2253</a> 			assertNotNull(session.getRdfBeanMeta(bm));
-<a class="jxr_linenumber" name="L2254" href="#L2254">2254</a> 			assertNotNull(session.getRdfClassMeta(bc.getClassMeta(NamedBean.<strong class="jxr_keyword">class</strong>)));
-<a class="jxr_linenumber" name="L2255" href="#L2255">2255</a> 			<strong class="jxr_keyword">var</strong> bpm = bm.getPropertyMeta(<span class="jxr_string">"name"</span>);
-<a class="jxr_linenumber" name="L2256" href="#L2256">2256</a> 			assertNotNull(session.getRdfBeanPropertyMeta(bpm));
-<a class="jxr_linenumber" name="L2257" href="#L2257">2257</a> 			assertNotNull(session.getXmlBeanPropertyMeta(bpm));
-<a class="jxr_linenumber" name="L2258" href="#L2258">2258</a> 		}
-<a class="jxr_linenumber" name="L2259" href="#L2259">2259</a> 
-<a class="jxr_linenumber" name="L2260" href="#L2260">2260</a> 		@Test <strong class="jxr_keyword">void</strong> m31_doRead_looseCollections_array() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L2261" href="#L2261">2261</a> 			<em class="jxr_comment">// isLooseCollections() &amp;&amp; type.isArray() -- the array-branch of the loose-collections special</em>
-<a class="jxr_linenumber" name="L2262" href="#L2262">2262</a> 			<em class="jxr_comment">// case in doRead(), distinct from f05 (which reads into a List, not an array). Uses bean</em>
-<a class="jxr_linenumber" name="L2263" href="#L2263">2263</a> 			<em class="jxr_comment">// (resource) elements rather than plain scalars: a loose collection of bare string literals</em>
-<a class="jxr_linenumber" name="L2264" href="#L2264">2264</a> 			<em class="jxr_comment">// has no discoverable root subjects at all (listSubjects() only yields resources), so it can</em>
-<a class="jxr_linenumber" name="L2265" href="#L2265">2265</a> 			<em class="jxr_comment">// never round-trip a non-empty result regardless of target type -- confirmed via a temporary</em>
-<a class="jxr_linenumber" name="L2266" href="#L2266">2266</a> 			<em class="jxr_comment">// debug probe on f05's result, which is silently empty for the same reason (its assertion</em>
-<a class="jxr_linenumber" name="L2267" href="#L2267">2267</a> 			<em class="jxr_comment">// only checks non-null, not contents).</em>
-<a class="jxr_linenumber" name="L2268" href="#L2268">2268</a> 			<strong class="jxr_keyword">var</strong> b1 = <strong class="jxr_keyword">new</strong> NamedBean();
-<a class="jxr_linenumber" name="L2269" href="#L2269">2269</a> 			b1.setName(<span class="jxr_string">"one"</span>);
-<a class="jxr_linenumber" name="L2270" href="#L2270">2270</a> 			<strong class="jxr_keyword">var</strong> b2 = <strong class="jxr_keyword">new</strong> NamedBean();
-<a class="jxr_linenumber" name="L2271" href="#L2271">2271</a> 			b2.setName(<span class="jxr_string">"two"</span>);
-<a class="jxr_linenumber" name="L2272" href="#L2272">2272</a> 			<strong class="jxr_keyword">var</strong> serialized = RdfSerializer.create().ntriple().looseCollections().build()
-<a class="jxr_linenumber" name="L2273" href="#L2273">2273</a> 				.write(<strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;(List.of(b1, b2)));
-<a class="jxr_linenumber" name="L2274" href="#L2274">2274</a> 			<strong class="jxr_keyword">var</strong> result = RdfParser.create().ntriple().looseCollections().build().read(serialized, NamedBean[].<strong class="jxr_keyword">class</strong>);
-<a class="jxr_linenumber" name="L2275" href="#L2275">2275</a> 			assertEquals(2, result.length);
-<a class="jxr_linenumber" name="L2276" href="#L2276">2276</a> 		}
-<a class="jxr_linenumber" name="L2277" href="#L2277">2277</a> 
-<a class="jxr_linenumber" name="L2278" href="#L2278">2278</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> M32_UriBean {
-<a class="jxr_linenumber" name="L2279" href="#L2279">2279</a> 			@Rdf(beanUri = <strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L2280" href="#L2280">2280</a> 			<strong class="jxr_keyword">public</strong> String uri;
-<a class="jxr_linenumber" name="L2281" href="#L2281">2281</a> 			<strong class="jxr_keyword">public</strong> String name = <span class="jxr_string">"x"</span>;
-<a class="jxr_linenumber" name="L2282" href="#L2282">2282</a> 		}
-<a class="jxr_linenumber" name="L2283" href="#L2283">2283</a> 
-<a class="jxr_linenumber" name="L2284" href="#L2284">2284</a> 		@Test <strong class="jxr_keyword">void</strong> m32_doRead_tooManyRoots_<strong class="jxr_keyword">throws</strong>() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L2285" href="#L2285">2285</a> 			<em class="jxr_comment">// roots.size() &gt; 1 -- two independent (unconnected) root resources marked via</em>
-<a class="jxr_linenumber" name="L2286" href="#L2286">2286</a> 			<em class="jxr_comment">// addRootProperty(), neither of which is anyone else's object -- covers the "Too many root</em>
-<a class="jxr_linenumber" name="L2287" href="#L2287">2287</a> 			<em class="jxr_comment">// nodes found" ParseException, never produced by any single-value round-trip test. Uses</em>
-<a class="jxr_linenumber" name="L2288" href="#L2288">2288</a> 			<em class="jxr_comment">// distinct @Rdf(beanUri=true) URIs (rather than blank nodes) so the two concatenated N-TRIPLE</em>
-<a class="jxr_linenumber" name="L2289" href="#L2289">2289</a> 			<em class="jxr_comment">// documents can't accidentally collide onto the SAME anonymous node identity.</em>
-<a class="jxr_linenumber" name="L2290" href="#L2290">2290</a> 			<strong class="jxr_keyword">var</strong> b1 = <strong class="jxr_keyword">new</strong> M32_UriBean();
-<a class="jxr_linenumber" name="L2291" href="#L2291">2291</a> 			b1.uri = <span class="jxr_string">"http://ex.org/m32-first"</span>;
-<a class="jxr_linenumber" name="L2292" href="#L2292">2292</a> 			<strong class="jxr_keyword">var</strong> b2 = <strong class="jxr_keyword">new</strong> M32_UriBean();
-<a class="jxr_linenumber" name="L2293" href="#L2293">2293</a> 			b2.uri = <span class="jxr_string">"http://ex.org/m32-second"</span>;
-<a class="jxr_linenumber" name="L2294" href="#L2294">2294</a> 			<strong class="jxr_keyword">var</strong> s = RdfSerializer.create().ntriple().addRootProperty().build();
-<a class="jxr_linenumber" name="L2295" href="#L2295">2295</a> 			<strong class="jxr_keyword">var</strong> combined = s.write(b1) + s.write(b2);
-<a class="jxr_linenumber" name="L2296" href="#L2296">2296</a> 			assertThrowsWithMessage(Exception.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Too many root nodes"</span>,
-<a class="jxr_linenumber" name="L2297" href="#L2297">2297</a> 				() -&gt; RdfParser.create().ntriple().build().read(combined, M32_UriBean.<strong class="jxr_keyword">class</strong>));
-<a class="jxr_linenumber" name="L2298" href="#L2298">2298</a> 		}
-<a class="jxr_linenumber" name="L2299" href="#L2299">2299</a> 
-<a class="jxr_linenumber" name="L2300" href="#L2300">2300</a> 		@Test <strong class="jxr_keyword">void</strong> m33_readAnything_builderSwap_cycle() {
-<a class="jxr_linenumber" name="L2301" href="#L2301">2301</a> 			<em class="jxr_comment">// The builder-swap dispatch (nn(builder)) visits the SAME resource twice -- covers the</em>
-<a class="jxr_linenumber" name="L2302" href="#L2302">2302</a> 			<em class="jxr_comment">// urisVisited cycle-detection null return in the nn(builder) branch, mirroring L_streamSessionMoreCoverage#l20</em>
-<a class="jxr_linenumber" name="L2303" href="#L2303">2303</a> 			<em class="jxr_comment">// but for the non-stream session (reuses the M11_Bean @Builder fixture from m11).</em>
-<a class="jxr_linenumber" name="L2304" href="#L2304">2304</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
-<a class="jxr_linenumber" name="L2305" href="#L2305">2305</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
-<a class="jxr_linenumber" name="L2306" href="#L2306">2306</a> 			<strong class="jxr_keyword">var</strong> r = m.createResource(<span class="jxr_string">"http://ex.org/m33"</span>);
-<a class="jxr_linenumber" name="L2307" href="#L2307">2307</a> 			r.addProperty(m.createProperty(session.getJuneauBpNs().getUri(), <span class="jxr_string">"x"</span>), <span class="jxr_string">"5"</span>);
-<a class="jxr_linenumber" name="L2308" href="#L2308">2308</a> 			<strong class="jxr_keyword">var</strong> type = session.getClassMeta(M11_Bean.<strong class="jxr_keyword">class</strong>);
-<a class="jxr_linenumber" name="L2309" href="#L2309">2309</a> 			<strong class="jxr_keyword">var</strong> first = session.readAnything(type, r, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L2310" href="#L2310">2310</a> 			assertNotNull(first);
-<a class="jxr_linenumber" name="L2311" href="#L2311">2311</a> 			<strong class="jxr_keyword">var</strong> second = session.readAnything(type, r, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L2312" href="#L2312">2312</a> 			assertNull(second);
-<a class="jxr_linenumber" name="L2313" href="#L2313">2313</a> 		}
-<a class="jxr_linenumber" name="L2314" href="#L2314">2314</a> 
-<a class="jxr_linenumber" name="L2315" href="#L2315">2315</a> 		@Test <strong class="jxr_keyword">void</strong> m34_readAnything_uriType_literalNode() {
-<a class="jxr_linenumber" name="L2316" href="#L2316">2316</a> 			<em class="jxr_comment">// sType.isUri() with a LITERAL node (not a resource) -- covers the n.isResource()==false side</em>
-<a class="jxr_linenumber" name="L2317" href="#L2317">2317</a> 			<em class="jxr_comment">// of that condition. As documented on L_streamSessionMoreCoverage#l22, java.net.URL never</em>
-<a class="jxr_linenumber" name="L2318" href="#L2318">2318</a> 			<em class="jxr_comment">// reaches this branch (a registered UrlSwap reclassifies it to STRING first); plain</em>
-<a class="jxr_linenumber" name="L2319" href="#L2319">2319</a> 			<em class="jxr_comment">// java.net.URI has no such swap, so sType stays URI-categorized and genuinely exercises the</em>
-<a class="jxr_linenumber" name="L2320" href="#L2320">2320</a> 			<em class="jxr_comment">// FALSE side, falling through to the later generic string-conversion fallback.</em>
-<a class="jxr_linenumber" name="L2321" href="#L2321">2321</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
-<a class="jxr_linenumber" name="L2322" href="#L2322">2322</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
-<a class="jxr_linenumber" name="L2323" href="#L2323">2323</a> 			<strong class="jxr_keyword">var</strong> lit = m.createLiteral(<span class="jxr_string">"http://example.org/m34"</span>);
-<a class="jxr_linenumber" name="L2324" href="#L2324">2324</a> 			<strong class="jxr_keyword">var</strong> result = session.readAnything(session.getClassMeta(java.net.URI.<strong class="jxr_keyword">class</strong>), lit, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L2325" href="#L2325">2325</a> 			assertEquals(java.net.URI.create(<span class="jxr_string">"http://example.org/m34"</span>), result);
-<a class="jxr_linenumber" name="L2326" href="#L2326">2326</a> 		}
-<a class="jxr_linenumber" name="L2327" href="#L2327">2327</a> 
-<a class="jxr_linenumber" name="L2328" href="#L2328">2328</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> M35_UriPropertyBean {
-<a class="jxr_linenumber" name="L2329" href="#L2329">2329</a> 			<strong class="jxr_keyword">public</strong> java.net.URI location = java.net.URI.create(<span class="jxr_string">"http://example.org/m35"</span>);
-<a class="jxr_linenumber" name="L2330" href="#L2330">2330</a> 			<strong class="jxr_keyword">public</strong> String name = <span class="jxr_string">"with-uri-prop"</span>;
-<a class="jxr_linenumber" name="L2331" href="#L2331">2331</a> 		}
-<a class="jxr_linenumber" name="L2332" href="#L2332">2332</a> 
-<a class="jxr_linenumber" name="L2333" href="#L2333">2333</a> 		@Test <strong class="jxr_keyword">void</strong> m35_readIntoBeanMap_uriType_resourceNode_roundtrip() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L2334" href="#L2334">2334</a> 			<em class="jxr_comment">// sType.isUri() &amp;&amp; n.isResource()==TRUE -- the URI value is a property (not the bean root),</em>
-<a class="jxr_linenumber" name="L2335" href="#L2335">2335</a> 			<em class="jxr_comment">// since a bare URI as the root object serializes to a Resource with no triples of its own</em>
-<a class="jxr_linenumber" name="L2336" href="#L2336">2336</a> 			<em class="jxr_comment">// and can never be discovered by getRoots(). Round-trips through the public API since plain</em>
-<a class="jxr_linenumber" name="L2337" href="#L2337">2337</a> 			<em class="jxr_comment">// java.net.URI (no registered swap) genuinely reaches this branch.</em>
-<a class="jxr_linenumber" name="L2338" href="#L2338">2338</a> 			<strong class="jxr_keyword">var</strong> serialized = RdfSerializer.create().ntriple().build().write(<strong class="jxr_keyword">new</strong> M35_UriPropertyBean());
-<a class="jxr_linenumber" name="L2339" href="#L2339">2339</a> 			<strong class="jxr_keyword">var</strong> result = RdfParser.create().ntriple().build().read(serialized, M35_UriPropertyBean.<strong class="jxr_keyword">class</strong>);
-<a class="jxr_linenumber" name="L2340" href="#L2340">2340</a> 			assertEquals(java.net.URI.create(<span class="jxr_string">"http://example.org/m35"</span>), result.location);
-<a class="jxr_linenumber" name="L2341" href="#L2341">2341</a> 		}
-<a class="jxr_linenumber" name="L2342" href="#L2342">2342</a> 
-<a class="jxr_linenumber" name="L2343" href="#L2343">2343</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> M36_EmptyInterface {
-<a class="jxr_linenumber" name="L2344" href="#L2344">2344</a> 			<em class="jxr_comment">// No bean properties at all, so the type cannot create a new instance and readAnything falls all</em>
-<a class="jxr_linenumber" name="L2345" href="#L2345">2345</a> 			<em class="jxr_comment">// the way through to the final resource branch that builds a generic map.</em>
-<a class="jxr_linenumber" name="L2346" href="#L2346">2346</a> 		}
-<a class="jxr_linenumber" name="L2347" href="#L2347">2347</a> 
-<a class="jxr_linenumber" name="L2348" href="#L2348">2348</a> 		@Test <strong class="jxr_keyword">void</strong> m36_readAnything_typeProperty_unresolvableName_genericMapCast() {
-<a class="jxr_linenumber" name="L2349" href="#L2349">2349</a> 			<em class="jxr_comment">// eType is a property-less interface (canCreateNewBean()==FALSE) with a "_type" property</em>
-<a class="jxr_linenumber" name="L2350" href="#L2350">2350</a> 			<em class="jxr_comment">// that does not resolve to any registered dictionary entry -- falls through to readIntoMap +</em>
-<a class="jxr_linenumber" name="L2351" href="#L2351">2351</a> 			<em class="jxr_comment">// the containsKey(getBeanTypePropertyName(eType)) TRUE branch (cast() call) at the bottom of</em>
-<a class="jxr_linenumber" name="L2352" href="#L2352">2352</a> 			<em class="jxr_comment">// readAnything, mirroring L_streamSessionMoreCoverage#l19b for the non-stream session.</em>
-<a class="jxr_linenumber" name="L2353" href="#L2353">2353</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
-<a class="jxr_linenumber" name="L2354" href="#L2354">2354</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
-<a class="jxr_linenumber" name="L2355" href="#L2355">2355</a> 			<strong class="jxr_keyword">var</strong> bpNs = session.getJuneauBpNs().getUri();
-<a class="jxr_linenumber" name="L2356" href="#L2356">2356</a> 			<strong class="jxr_keyword">var</strong> r = m.createResource(<span class="jxr_string">"http://ex.org/m36"</span>);
-<a class="jxr_linenumber" name="L2357" href="#L2357">2357</a> 			r.addProperty(m.createProperty(bpNs, <span class="jxr_string">"_type"</span>), <span class="jxr_string">"TotallyUnregisteredBogusTypeName"</span>);
-<a class="jxr_linenumber" name="L2358" href="#L2358">2358</a> 			r.addProperty(m.createProperty(bpNs, <span class="jxr_string">"x"</span>), <span class="jxr_string">"hello"</span>);
-<a class="jxr_linenumber" name="L2359" href="#L2359">2359</a> 			<strong class="jxr_keyword">var</strong> result = session.readAnything(session.getClassMeta(M36_EmptyInterface.<strong class="jxr_keyword">class</strong>), r, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L2360" href="#L2360">2360</a> 			assertNotNull(result);
-<a class="jxr_linenumber" name="L2361" href="#L2361">2361</a> 		}
-<a class="jxr_linenumber" name="L2362" href="#L2362">2362</a> 	}
-<a class="jxr_linenumber" name="L2363" href="#L2363">2363</a> }
+<a class="jxr_linenumber" name="L2225" href="#L2225">2225</a> 		@Test <strong class="jxr_keyword">void</strong> m29_readIntoMap_rootProperty_skipped() {
+<a class="jxr_linenumber" name="L2226" href="#L2226">2226</a> 			<em class="jxr_comment">// The "root" marker triple in the Juneau namespace is not exposed as a map entry.</em>
+<a class="jxr_linenumber" name="L2227" href="#L2227">2227</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
+<a class="jxr_linenumber" name="L2228" href="#L2228">2228</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
+<a class="jxr_linenumber" name="L2229" href="#L2229">2229</a> 			<strong class="jxr_keyword">var</strong> rootProp = m.createProperty(session.getJuneauNs().getUri(), <span class="jxr_string">"root"</span>);
+<a class="jxr_linenumber" name="L2230" href="#L2230">2230</a> 			<strong class="jxr_keyword">var</strong> r = m.createResource(<span class="jxr_string">"http://ex.org/m29"</span>);
+<a class="jxr_linenumber" name="L2231" href="#L2231">2231</a> 			r.addProperty(rootProp, <span class="jxr_string">"true"</span>);
+<a class="jxr_linenumber" name="L2232" href="#L2232">2232</a> 			r.addProperty(m.createProperty(<span class="jxr_string">"http://ex.org/k"</span>), <span class="jxr_string">"v"</span>);
+<a class="jxr_linenumber" name="L2233" href="#L2233">2233</a> 			Map&lt;String,Object&gt; map = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;();
+<a class="jxr_linenumber" name="L2234" href="#L2234">2234</a> 			<strong class="jxr_keyword">var</strong> result = session.readIntoMap(r, map, session.getClassMeta(String.<strong class="jxr_keyword">class</strong>), session.object(), <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L2235" href="#L2235">2235</a> 			assertFalse(result.containsKey(<span class="jxr_string">"root"</span>));
+<a class="jxr_linenumber" name="L2236" href="#L2236">2236</a> 			assertEquals(<span class="jxr_string">"v"</span>, result.get(<span class="jxr_string">"k"</span>));
+<a class="jxr_linenumber" name="L2237" href="#L2237">2237</a> 		}
+<a class="jxr_linenumber" name="L2238" href="#L2238">2238</a> 
+<a class="jxr_linenumber" name="L2239" href="#L2239">2239</a> 		@Test <strong class="jxr_keyword">void</strong> m30_getJenaSettings_getRdfBeanMeta_getRdfClassMeta_getXmlBeanPropertyMeta() {
+<a class="jxr_linenumber" name="L2240" href="#L2240">2240</a> 			<em class="jxr_comment">// Direct coverage of trivial protected getters that delegate to ctx -- never exercised via</em>
+<a class="jxr_linenumber" name="L2241" href="#L2241">2241</a> 			<em class="jxr_comment">// the public read() API since they aren't on any hot parsing path.</em>
+<a class="jxr_linenumber" name="L2242" href="#L2242">2242</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
+<a class="jxr_linenumber" name="L2243" href="#L2243">2243</a> 			assertNotNull(session.getJenaSettings());
+<a class="jxr_linenumber" name="L2244" href="#L2244">2244</a> 			<strong class="jxr_keyword">var</strong> bc = RdfParser.create().build().getMarshallingContext();
+<a class="jxr_linenumber" name="L2245" href="#L2245">2245</a> 			<strong class="jxr_keyword">var</strong> bm = bc.getBeanMeta(NamedBean.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L2246" href="#L2246">2246</a> 			assertNotNull(session.getRdfBeanMeta(bm));
+<a class="jxr_linenumber" name="L2247" href="#L2247">2247</a> 			assertNotNull(session.getRdfClassMeta(bc.getClassMeta(NamedBean.<strong class="jxr_keyword">class</strong>)));
+<a class="jxr_linenumber" name="L2248" href="#L2248">2248</a> 			<strong class="jxr_keyword">var</strong> bpm = bm.getPropertyMeta(<span class="jxr_string">"name"</span>);
+<a class="jxr_linenumber" name="L2249" href="#L2249">2249</a> 			assertNotNull(session.getRdfBeanPropertyMeta(bpm));
+<a class="jxr_linenumber" name="L2250" href="#L2250">2250</a> 			assertNotNull(session.getXmlBeanPropertyMeta(bpm));
+<a class="jxr_linenumber" name="L2251" href="#L2251">2251</a> 		}
+<a class="jxr_linenumber" name="L2252" href="#L2252">2252</a> 
+<a class="jxr_linenumber" name="L2253" href="#L2253">2253</a> 		@Test <strong class="jxr_keyword">void</strong> m31_doRead_looseCollections_array() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L2254" href="#L2254">2254</a> 			<em class="jxr_comment">// isLooseCollections() &amp;&amp; type.isArray() -- the array-branch of the loose-collections special</em>
+<a class="jxr_linenumber" name="L2255" href="#L2255">2255</a> 			<em class="jxr_comment">// case in doRead(), distinct from f05 (which reads into a List, not an array). Uses bean</em>
+<a class="jxr_linenumber" name="L2256" href="#L2256">2256</a> 			<em class="jxr_comment">// (resource) elements rather than plain scalars: a loose collection of bare string literals</em>
+<a class="jxr_linenumber" name="L2257" href="#L2257">2257</a> 			<em class="jxr_comment">// has no discoverable root subjects at all (listSubjects() only yields resources), so it can</em>
+<a class="jxr_linenumber" name="L2258" href="#L2258">2258</a> 			<em class="jxr_comment">// never round-trip a non-empty result regardless of target type -- confirmed via a temporary</em>
+<a class="jxr_linenumber" name="L2259" href="#L2259">2259</a> 			<em class="jxr_comment">// debug probe on f05's result, which is silently empty for the same reason (its assertion</em>
+<a class="jxr_linenumber" name="L2260" href="#L2260">2260</a> 			<em class="jxr_comment">// only checks non-null, not contents).</em>
+<a class="jxr_linenumber" name="L2261" href="#L2261">2261</a> 			<strong class="jxr_keyword">var</strong> b1 = <strong class="jxr_keyword">new</strong> NamedBean();
+<a class="jxr_linenumber" name="L2262" href="#L2262">2262</a> 			b1.setName(<span class="jxr_string">"one"</span>);
+<a class="jxr_linenumber" name="L2263" href="#L2263">2263</a> 			<strong class="jxr_keyword">var</strong> b2 = <strong class="jxr_keyword">new</strong> NamedBean();
+<a class="jxr_linenumber" name="L2264" href="#L2264">2264</a> 			b2.setName(<span class="jxr_string">"two"</span>);
+<a class="jxr_linenumber" name="L2265" href="#L2265">2265</a> 			<strong class="jxr_keyword">var</strong> serialized = RdfSerializer.create().ntriple().looseCollections().build()
+<a class="jxr_linenumber" name="L2266" href="#L2266">2266</a> 				.write(<strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;(List.of(b1, b2)));
+<a class="jxr_linenumber" name="L2267" href="#L2267">2267</a> 			<strong class="jxr_keyword">var</strong> result = RdfParser.create().ntriple().looseCollections().build().read(serialized, NamedBean[].<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L2268" href="#L2268">2268</a> 			assertEquals(2, result.length);
+<a class="jxr_linenumber" name="L2269" href="#L2269">2269</a> 		}
+<a class="jxr_linenumber" name="L2270" href="#L2270">2270</a> 
+<a class="jxr_linenumber" name="L2271" href="#L2271">2271</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> M32_UriBean {
+<a class="jxr_linenumber" name="L2272" href="#L2272">2272</a> 			@Rdf(beanUri = <strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L2273" href="#L2273">2273</a> 			<strong class="jxr_keyword">public</strong> String uri;
+<a class="jxr_linenumber" name="L2274" href="#L2274">2274</a> 			<strong class="jxr_keyword">public</strong> String name = <span class="jxr_string">"x"</span>;
+<a class="jxr_linenumber" name="L2275" href="#L2275">2275</a> 		}
+<a class="jxr_linenumber" name="L2276" href="#L2276">2276</a> 
+<a class="jxr_linenumber" name="L2277" href="#L2277">2277</a> 		@Test <strong class="jxr_keyword">void</strong> m32_doRead_tooManyRoots_<strong class="jxr_keyword">throws</strong>() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L2278" href="#L2278">2278</a> 			<em class="jxr_comment">// roots.size() &gt; 1 -- two independent (unconnected) root resources marked via</em>
+<a class="jxr_linenumber" name="L2279" href="#L2279">2279</a> 			<em class="jxr_comment">// addRootProperty(), neither of which is anyone else's object -- covers the "Too many root</em>
+<a class="jxr_linenumber" name="L2280" href="#L2280">2280</a> 			<em class="jxr_comment">// nodes found" ParseException, never produced by any single-value round-trip test. Uses</em>
+<a class="jxr_linenumber" name="L2281" href="#L2281">2281</a> 			<em class="jxr_comment">// distinct @Rdf(beanUri=true) URIs (rather than blank nodes) so the two concatenated N-TRIPLE</em>
+<a class="jxr_linenumber" name="L2282" href="#L2282">2282</a> 			<em class="jxr_comment">// documents can't accidentally collide onto the SAME anonymous node identity.</em>
+<a class="jxr_linenumber" name="L2283" href="#L2283">2283</a> 			<strong class="jxr_keyword">var</strong> b1 = <strong class="jxr_keyword">new</strong> M32_UriBean();
+<a class="jxr_linenumber" name="L2284" href="#L2284">2284</a> 			b1.uri = <span class="jxr_string">"http://ex.org/m32-first"</span>;
+<a class="jxr_linenumber" name="L2285" href="#L2285">2285</a> 			<strong class="jxr_keyword">var</strong> b2 = <strong class="jxr_keyword">new</strong> M32_UriBean();
+<a class="jxr_linenumber" name="L2286" href="#L2286">2286</a> 			b2.uri = <span class="jxr_string">"http://ex.org/m32-second"</span>;
+<a class="jxr_linenumber" name="L2287" href="#L2287">2287</a> 			<strong class="jxr_keyword">var</strong> s = RdfSerializer.create().ntriple().addRootProperty().build();
+<a class="jxr_linenumber" name="L2288" href="#L2288">2288</a> 			<strong class="jxr_keyword">var</strong> combined = s.write(b1) + s.write(b2);
+<a class="jxr_linenumber" name="L2289" href="#L2289">2289</a> 			assertThrowsWithMessage(Exception.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"Too many root nodes"</span>,
+<a class="jxr_linenumber" name="L2290" href="#L2290">2290</a> 				() -&gt; RdfParser.create().ntriple().build().read(combined, M32_UriBean.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L2291" href="#L2291">2291</a> 		}
+<a class="jxr_linenumber" name="L2292" href="#L2292">2292</a> 
+<a class="jxr_linenumber" name="L2293" href="#L2293">2293</a> 		@Test <strong class="jxr_keyword">void</strong> m33_readAnything_builderSwap_cycle() {
+<a class="jxr_linenumber" name="L2294" href="#L2294">2294</a> 			<em class="jxr_comment">// The builder-swap dispatch (nn(builder)) visits the SAME resource twice -- covers the</em>
+<a class="jxr_linenumber" name="L2295" href="#L2295">2295</a> 			<em class="jxr_comment">// urisVisited cycle-detection null return in the nn(builder) branch, mirroring L_streamSessionMoreCoverage#l20</em>
+<a class="jxr_linenumber" name="L2296" href="#L2296">2296</a> 			<em class="jxr_comment">// but for the non-stream session (reuses the M11_Bean @Builder fixture from m11).</em>
+<a class="jxr_linenumber" name="L2297" href="#L2297">2297</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
+<a class="jxr_linenumber" name="L2298" href="#L2298">2298</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
+<a class="jxr_linenumber" name="L2299" href="#L2299">2299</a> 			<strong class="jxr_keyword">var</strong> r = m.createResource(<span class="jxr_string">"http://ex.org/m33"</span>);
+<a class="jxr_linenumber" name="L2300" href="#L2300">2300</a> 			r.addProperty(m.createProperty(session.getJuneauBpNs().getUri(), <span class="jxr_string">"x"</span>), <span class="jxr_string">"5"</span>);
+<a class="jxr_linenumber" name="L2301" href="#L2301">2301</a> 			<strong class="jxr_keyword">var</strong> type = session.getClassMeta(M11_Bean.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L2302" href="#L2302">2302</a> 			<strong class="jxr_keyword">var</strong> first = session.readAnything(type, r, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L2303" href="#L2303">2303</a> 			assertNotNull(first);
+<a class="jxr_linenumber" name="L2304" href="#L2304">2304</a> 			<strong class="jxr_keyword">var</strong> second = session.readAnything(type, r, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L2305" href="#L2305">2305</a> 			assertNull(second);
+<a class="jxr_linenumber" name="L2306" href="#L2306">2306</a> 		}
+<a class="jxr_linenumber" name="L2307" href="#L2307">2307</a> 
+<a class="jxr_linenumber" name="L2308" href="#L2308">2308</a> 		@Test <strong class="jxr_keyword">void</strong> m34_readAnything_uriType_literalNode() {
+<a class="jxr_linenumber" name="L2309" href="#L2309">2309</a> 			<em class="jxr_comment">// sType.isUri() with a LITERAL node (not a resource) -- covers the n.isResource()==false side</em>
+<a class="jxr_linenumber" name="L2310" href="#L2310">2310</a> 			<em class="jxr_comment">// of that condition. As documented on L_streamSessionMoreCoverage#l22, java.net.URL never</em>
+<a class="jxr_linenumber" name="L2311" href="#L2311">2311</a> 			<em class="jxr_comment">// reaches this branch (a registered UrlSwap reclassifies it to STRING first); plain</em>
+<a class="jxr_linenumber" name="L2312" href="#L2312">2312</a> 			<em class="jxr_comment">// java.net.URI has no such swap, so sType stays URI-categorized and genuinely exercises the</em>
+<a class="jxr_linenumber" name="L2313" href="#L2313">2313</a> 			<em class="jxr_comment">// FALSE side, falling through to the later generic string-conversion fallback.</em>
+<a class="jxr_linenumber" name="L2314" href="#L2314">2314</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
+<a class="jxr_linenumber" name="L2315" href="#L2315">2315</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
+<a class="jxr_linenumber" name="L2316" href="#L2316">2316</a> 			<strong class="jxr_keyword">var</strong> lit = m.createLiteral(<span class="jxr_string">"http://example.org/m34"</span>);
+<a class="jxr_linenumber" name="L2317" href="#L2317">2317</a> 			<strong class="jxr_keyword">var</strong> result = session.readAnything(session.getClassMeta(java.net.URI.<strong class="jxr_keyword">class</strong>), lit, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L2318" href="#L2318">2318</a> 			assertEquals(java.net.URI.create(<span class="jxr_string">"http://example.org/m34"</span>), result);
+<a class="jxr_linenumber" name="L2319" href="#L2319">2319</a> 		}
+<a class="jxr_linenumber" name="L2320" href="#L2320">2320</a> 
+<a class="jxr_linenumber" name="L2321" href="#L2321">2321</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> M35_UriPropertyBean {
+<a class="jxr_linenumber" name="L2322" href="#L2322">2322</a> 			<strong class="jxr_keyword">public</strong> java.net.URI location = java.net.URI.create(<span class="jxr_string">"http://example.org/m35"</span>);
+<a class="jxr_linenumber" name="L2323" href="#L2323">2323</a> 			<strong class="jxr_keyword">public</strong> String name = <span class="jxr_string">"with-uri-prop"</span>;
+<a class="jxr_linenumber" name="L2324" href="#L2324">2324</a> 		}
+<a class="jxr_linenumber" name="L2325" href="#L2325">2325</a> 
+<a class="jxr_linenumber" name="L2326" href="#L2326">2326</a> 		@Test <strong class="jxr_keyword">void</strong> m35_readIntoBeanMap_uriType_resourceNode_roundtrip() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L2327" href="#L2327">2327</a> 			<em class="jxr_comment">// sType.isUri() &amp;&amp; n.isResource()==TRUE -- the URI value is a property (not the bean root),</em>
+<a class="jxr_linenumber" name="L2328" href="#L2328">2328</a> 			<em class="jxr_comment">// since a bare URI as the root object serializes to a Resource with no triples of its own</em>
+<a class="jxr_linenumber" name="L2329" href="#L2329">2329</a> 			<em class="jxr_comment">// and can never be discovered by getRoots(). Round-trips through the public API since plain</em>
+<a class="jxr_linenumber" name="L2330" href="#L2330">2330</a> 			<em class="jxr_comment">// java.net.URI (no registered swap) genuinely reaches this branch.</em>
+<a class="jxr_linenumber" name="L2331" href="#L2331">2331</a> 			<strong class="jxr_keyword">var</strong> serialized = RdfSerializer.create().ntriple().build().write(<strong class="jxr_keyword">new</strong> M35_UriPropertyBean());
+<a class="jxr_linenumber" name="L2332" href="#L2332">2332</a> 			<strong class="jxr_keyword">var</strong> result = RdfParser.create().ntriple().build().read(serialized, M35_UriPropertyBean.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L2333" href="#L2333">2333</a> 			assertEquals(java.net.URI.create(<span class="jxr_string">"http://example.org/m35"</span>), result.location);
+<a class="jxr_linenumber" name="L2334" href="#L2334">2334</a> 		}
+<a class="jxr_linenumber" name="L2335" href="#L2335">2335</a> 
+<a class="jxr_linenumber" name="L2336" href="#L2336">2336</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">interface</strong> M36_EmptyInterface {
+<a class="jxr_linenumber" name="L2337" href="#L2337">2337</a> 			<em class="jxr_comment">// No bean properties at all, so the type cannot create a new instance and readAnything falls all</em>
+<a class="jxr_linenumber" name="L2338" href="#L2338">2338</a> 			<em class="jxr_comment">// the way through to the final resource branch that builds a generic map.</em>
+<a class="jxr_linenumber" name="L2339" href="#L2339">2339</a> 		}
+<a class="jxr_linenumber" name="L2340" href="#L2340">2340</a> 
+<a class="jxr_linenumber" name="L2341" href="#L2341">2341</a> 		@Test <strong class="jxr_keyword">void</strong> m36_readAnything_typeProperty_unresolvableName_genericMapCast() {
+<a class="jxr_linenumber" name="L2342" href="#L2342">2342</a> 			<em class="jxr_comment">// eType is a property-less interface (canCreateNewBean()==FALSE) with a "_type" property</em>
+<a class="jxr_linenumber" name="L2343" href="#L2343">2343</a> 			<em class="jxr_comment">// that does not resolve to any registered dictionary entry -- falls through to readIntoMap +</em>
+<a class="jxr_linenumber" name="L2344" href="#L2344">2344</a> 			<em class="jxr_comment">// the containsKey(getBeanTypePropertyName(eType)) TRUE branch (cast() call) at the bottom of</em>
+<a class="jxr_linenumber" name="L2345" href="#L2345">2345</a> 			<em class="jxr_comment">// readAnything, mirroring L_streamSessionMoreCoverage#l19b for the non-stream session.</em>
+<a class="jxr_linenumber" name="L2346" href="#L2346">2346</a> 			<strong class="jxr_keyword">var</strong> session = newSession();
+<a class="jxr_linenumber" name="L2347" href="#L2347">2347</a> 			<strong class="jxr_keyword">var</strong> m = ModelFactory.createDefaultModel();
+<a class="jxr_linenumber" name="L2348" href="#L2348">2348</a> 			<strong class="jxr_keyword">var</strong> bpNs = session.getJuneauBpNs().getUri();
+<a class="jxr_linenumber" name="L2349" href="#L2349">2349</a> 			<strong class="jxr_keyword">var</strong> r = m.createResource(<span class="jxr_string">"http://ex.org/m36"</span>);
+<a class="jxr_linenumber" name="L2350" href="#L2350">2350</a> 			r.addProperty(m.createProperty(bpNs, <span class="jxr_string">"_type"</span>), <span class="jxr_string">"TotallyUnregisteredBogusTypeName"</span>);
+<a class="jxr_linenumber" name="L2351" href="#L2351">2351</a> 			r.addProperty(m.createProperty(bpNs, <span class="jxr_string">"x"</span>), <span class="jxr_string">"hello"</span>);
+<a class="jxr_linenumber" name="L2352" href="#L2352">2352</a> 			<strong class="jxr_keyword">var</strong> result = session.readAnything(session.getClassMeta(M36_EmptyInterface.<strong class="jxr_keyword">class</strong>), r, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L2353" href="#L2353">2353</a> 			assertNotNull(result);
+<a class="jxr_linenumber" name="L2354" href="#L2354">2354</a> 		}
+<a class="jxr_linenumber" name="L2355" href="#L2355">2355</a> 	}
+<a class="jxr_linenumber" name="L2356" href="#L2356">2356</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

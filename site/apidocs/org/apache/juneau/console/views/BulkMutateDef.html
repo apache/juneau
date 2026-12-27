@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="contractVersion,actions")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-88">BulkMutateDef</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-86">BulkMutateDef</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The bulk-mutate opt-in for a <a href="ViewTable.html" title="class in org.apache.juneau.console.views"><code>ViewTable</code></a> &mdash; the second, INDEPENDENT half of the row-selection /
  bulk-mutate separability guarantee.
@@ -139,10 +139,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="RowAction.html" title="class in org.apache.juneau.console.views"><code>RowAction</code></a>
    <li class='jc'><a href="ActionResult.html" title="class in org.apache.juneau.console.views"><code>ActionResult</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -227,7 +223,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-96">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-94">CONTRACT_VERSION</a></span></div>
 <div class="block">The frozen bulk-actions contract version &mdash; its <b>own</b> discriminator, deliberately NOT aliased to
  <code>VIEW_META</code> (see the class javadoc). Bumped only on a breaking wire change to this
  contract.</div>
@@ -244,14 +240,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contractVersion">
 <h3>contractVersion</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-99">contractVersion</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-97">contractVersion</a></span></div>
 <div class="block">The frozen contract-version discriminator (always <a href="#CONTRACT_VERSION">"2"</a> for this contract).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="actions">
 <h3>actions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-102">actions</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-100">actions</a></span></div>
 <div class="block">The declared bulk actions, in menu order. Each is an ordinary, unmodified <a href="RowAction.html" title="class in org.apache.juneau.console.views"><code>RowAction</code></a>.</div>
 </section>
 </li>
@@ -266,7 +262,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(org.apache.juneau.console.views.WritePermit,org.apache.juneau.console.views.SelectionDef)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-128">create</a></span><wbr><span class="parameters">(<a href="WritePermit.html" title="class in org.apache.juneau.console.views">WritePermit</a>&nbsp;permit,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-126">create</a></span><wbr><span class="parameters">(<a href="WritePermit.html" title="class in org.apache.juneau.console.views">WritePermit</a>&nbsp;permit,
  <a href="SelectionDef.html" title="class in org.apache.juneau.console.views">SelectionDef</a>&nbsp;selection)</span></div>
 <div class="block">Starts a new <a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views"><code>BulkMutateDef</code></a>, requiring proof that the caller's write-gate was consulted and the
  selection this bulk config will operate against.</div>
@@ -285,7 +281,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="actions(org.apache.juneau.console.views.RowAction...)">
 <h3>actions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-144">actions</a></span><wbr><span class="parameters">(<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views">BulkMutateDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-142">actions</a></span><wbr><span class="parameters">(<a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a>...&nbsp;value)</span></div>
 <div class="block">Declares the bulk actions.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -301,7 +297,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="permit()">
 <h3>permit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="WritePermit.html" title="class in org.apache.juneau.console.views">WritePermit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-162">permit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="WritePermit.html" title="class in org.apache.juneau.console.views">WritePermit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-160">permit</a></span>()</div>
 <div class="block">The permit proving the caller's write-gate was consulted before this config was built.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -312,7 +308,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="selection()">
 <h3>selection</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SelectionDef.html" title="class in org.apache.juneau.console.views">SelectionDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-171">selection</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SelectionDef.html" title="class in org.apache.juneau.console.views">SelectionDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/BulkMutateDef.html#line-169">selection</a></span>()</div>
 <div class="block">The selection this bulk config operates against.</div>
 <dl class="notes">
 <dt>Returns:</dt>

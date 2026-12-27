@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>IonVectors xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../testapidocs/org/apache/juneau/marshall/ion/IonVectors.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.marshall.ion;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.commons.utils.Shorts.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <em class="jxr_javadoccomment"> * Ion test vectors.</em>
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <em class="jxr_javadoccomment"> * Every constant is derived by hand from the Amazon Ion 1.0 specification (binary encoding: type descriptor byte, length</em>
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment"> * field, VarUInt/VarInt/Int/UInt fields) and kept as uppercase hex.  No library is used or required.</em>
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment"> * &lt;c&gt;BODY_*&lt;/c&gt; constants are the value bytes only; {@link #doc(String)} prepends the Ion 1.0 version marker</em>
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment"> * (&lt;c&gt;E0 01 00 EA&lt;/c&gt;).</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Regeneration recipe:&lt;/h2&gt;</em>
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * Per value: pick the type nibble (&lt;c&gt;0&lt;/c&gt; null/pad, &lt;c&gt;1&lt;/c&gt; bool, &lt;c&gt;2&lt;/c&gt; positive int, &lt;c&gt;3&lt;/c&gt; negative int,</em>
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * &lt;c&gt;4&lt;/c&gt; float, &lt;c&gt;5&lt;/c&gt; decimal, &lt;c&gt;6&lt;/c&gt; timestamp, &lt;c&gt;7&lt;/c&gt; symbol, &lt;c&gt;8&lt;/c&gt; string, &lt;c&gt;9&lt;/c&gt; clob, &lt;c&gt;A&lt;/c&gt; blob,</em>
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * &lt;c&gt;B&lt;/c&gt; list, &lt;c&gt;C&lt;/c&gt; sexp, &lt;c&gt;D&lt;/c&gt; struct, &lt;c&gt;E&lt;/c&gt; annotation) and the length nibble (&lt;c&gt;0-D&lt;/c&gt; inline, &lt;c&gt;E&lt;/c&gt;</em>
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * followed by a VarUInt length, &lt;c&gt;F&lt;/c&gt; null); append the body.  VarUInt writes seven bits per byte, most significant</em>
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * group first, with the high bit set on the last byte.  Decimals are a VarInt exponent followed by a sign-magnitude</em>
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * coefficient.  Floats are IEEE 754 big-endian (4 or 8 bytes).</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> <a name="IonVectors" href="../../../../../org/apache/juneau/marshall/ion/IonVectors.html#IonVectors">IonVectors</a> {
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  	<strong class="jxr_keyword">private</strong> <a name="IonVectors" href="../../../../../org/apache/juneau/marshall/ion/IonVectors.html#IonVectors">IonVectors</a>() {}
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	<em class="jxr_javadoccomment">/** Ion 1.0 binary version marker. */</em>
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String IVM = <span class="jxr_string">"E00100EA"</span>;
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_NULL = <span class="jxr_string">"0F"</span>;
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_FALSE = <span class="jxr_string">"10"</span>;
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_TRUE = <span class="jxr_string">"11"</span>;
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_INT_0 = <span class="jxr_string">"20"</span>;
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_INT_1 = <span class="jxr_string">"2101"</span>;
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_INT_NEG1 = <span class="jxr_string">"3101"</span>;
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_INT_255 = <span class="jxr_string">"21FF"</span>;
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_INT_256 = <span class="jxr_string">"220100"</span>;
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_INT_NEG300 = <span class="jxr_string">"32012C"</span>;
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_FLOAT_1_5 = <span class="jxr_string">"483FF8000000000000"</span>;
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_FLOAT_0 = <span class="jxr_string">"40"</span>;
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_DECIMAL_12345_6789 = <span class="jxr_string">"55C4075BCD15"</span>;
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_STR_EMPTY = <span class="jxr_string">"80"</span>;
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_STR_A = <span class="jxr_string">"8161"</span>;
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_STR_14 = <span class="jxr_string">"8E8E"</span> + <span class="jxr_string">"61"</span>.repeat(14);
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_BLOB_0102 = <span class="jxr_string">"A20102"</span>;
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_LIST_EMPTY = <span class="jxr_string">"B0"</span>;
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_LIST_1_2 = <span class="jxr_string">"B421012102"</span>;
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_STRUCT_EMPTY = <span class="jxr_string">"D0"</span>;
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  	<em class="jxr_javadoccomment">/** &lt;c&gt;{a:1}&lt;/c&gt; as a whole stream with a local symbol table declaring &lt;c&gt;a&lt;/c&gt; as symbol 10. */</em>
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String DOC_STRUCT_A_1 = <span class="jxr_string">"E00100EA"</span> + <span class="jxr_string">"E7"</span> + <span class="jxr_string">"81"</span> + <span class="jxr_string">"83"</span> + <span class="jxr_string">"D4"</span> + <span class="jxr_string">"87"</span> + <span class="jxr_string">"B2"</span> + <span class="jxr_string">"8161"</span> + <span class="jxr_string">"D3"</span> + <span class="jxr_string">"8A"</span> + <span class="jxr_string">"2101"</span>;
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	<em class="jxr_javadoccomment">/** A sorted struct (length nibble 1 means the VarUInt length follows): &lt;c&gt;{name:1}&lt;/c&gt; with symbol 4 (&lt;c&gt;name&lt;/c&gt;). */</em>
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_SORTED_STRUCT = <span class="jxr_string">"D1"</span> + <span class="jxr_string">"83"</span> + <span class="jxr_string">"84"</span> + <span class="jxr_string">"2101"</span>;
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  	<em class="jxr_javadoccomment">/** An annotated integer: annotation symbol 4 wrapping &lt;c&gt;1&lt;/c&gt;. */</em>
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String BODY_ANNOTATED_INT = <span class="jxr_string">"E4"</span> + <span class="jxr_string">"81"</span> + <span class="jxr_string">"84"</span> + <span class="jxr_string">"2101"</span>;
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	<em class="jxr_javadoccomment">/** Prepends the version marker. */</em>
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	<strong class="jxr_keyword">static</strong> String doc(String body) {
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">return</strong> IVM + body;
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  	}
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  	<em class="jxr_javadoccomment">/** Hex string to bytes. */</em>
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  	<strong class="jxr_keyword">static</strong> byte[] bytes(String hex) {
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">var</strong> h = hex.replace(<span class="jxr_string">" "</span>, <span class="jxr_string">""</span>);
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		<strong class="jxr_keyword">var</strong> b = <strong class="jxr_keyword">new</strong> byte[h.length() / 2];
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; b.length; i++)
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  			b[i] = (byte)Integer.parseInt(h.substring(i * 2, i * 2 + 2), 16);
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		<strong class="jxr_keyword">return</strong> b;
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	}
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  	<em class="jxr_javadoccomment">/** Bytes to uppercase hex. */</em>
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	<strong class="jxr_keyword">static</strong> String hex(byte[] b) {
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<strong class="jxr_keyword">var</strong> sb = <strong class="jxr_keyword">new</strong> StringBuilder();
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : b)
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  			sb.append(f(<span class="jxr_string">"%02X"</span>, x &amp; 0xFF));
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		<strong class="jxr_keyword">return</strong> sb.toString();
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  	}
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

@@ -83,11 +83,12 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Implemented Interfaces:</dt>
-<dd><code><a href="../config/BasicUniversalConfig.html" title="interface in org.apache.juneau.rest.server.config">BasicUniversalConfig</a></code>, <code><a href="../config/DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></code>, <code><a href="../config/DefaultHtmlConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultHtmlConfig</a></code></dd>
+<dd><code><a href="../config/BasicUniversalConfig.html" title="interface in org.apache.juneau.rest.server.config">BasicUniversalConfig</a></code>, <code><a href="../config/DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></code>, <code><a href="../config/DefaultHtmlConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultHtmlConfig</a></code>, <code><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-54">LoggersResource</a></span>
-<span class="extends-implements">extends <a href="../servlet/BasicRestResource.html" title="class in org.apache.juneau.rest.server.servlet">BasicRestResource</a></span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-52">LoggersResource</a></span>
+<span class="extends-implements">extends <a href="../servlet/BasicRestResource.html" title="class in org.apache.juneau.rest.server.servlet">BasicRestResource</a>
+implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></span></div>
 <div class="block">Child-resource flavor of the <code>/loggers</code> runtime log-level management endpoint.
 
  <p>
@@ -98,8 +99,8 @@ loadScripts(document, 'script');</script>
  (mirrors <code>HealthResource</code>).
 
  <p>
- As with the mixin flavor, every endpoint is denied (403) until the importer registers a
- <a href="../guard/RestGuardList.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuardList</code></a> bean. See <a href="LoggersMixin.html" title="class in org.apache.juneau.rest.server.management"><code>LoggersMixin</code></a> for details.
+ As with the mixin flavor, every endpoint is denied (403) until the host sets
+ <a href="../Rest.html#management()"><code>@Rest(management)</code></a>. See <a href="LoggersMixin.html" title="class in org.apache.juneau.rest.server.management"><code>LoggersMixin</code></a> for details.
 
  <h2 class='section'>Backend:</h2><ul>
    <li>Drives <a href="JulLogBackend.html" title="class in org.apache.juneau.rest.server.management"><code>java.util.logging</code></a> by default; declare a Logback / Log4j2 backend
@@ -111,10 +112,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="LoggersManager.html" title="class in org.apache.juneau.rest.server.management"><code>LoggersManager</code></a>
    <li class='jc'><a href="LogBackend.html" title="interface in org.apache.juneau.rest.server.management"><code>LogBackend</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -199,7 +196,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>LoggersResource</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-55">LoggersResource</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-53">LoggersResource</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -213,7 +210,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getLoggers(org.apache.juneau.rest.server.RestRequest)">
 <h3>getLoggers</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-64">getLoggers</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-62">getLoggers</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[GET /] - All loggers and their configured levels.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -224,7 +221,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getLogger(org.apache.juneau.rest.server.RestRequest,java.lang.String)">
 <h3>getLogger</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-81">getLogger</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-79">getLogger</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("name")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">[GET /{name}] - One logger's configured level.</div>
@@ -242,7 +239,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setLogger(org.apache.juneau.rest.server.RestRequest,java.lang.String,java.lang.String)">
 <h3>setLogger</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-106">setLogger</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-104">setLogger</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("name")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="../../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
@@ -267,7 +264,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="setLoggerPost(org.apache.juneau.rest.server.RestRequest,java.lang.String,java.lang.String)">
 <h3>setLoggerPost</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-128">setLoggerPost</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/LoggersResource.html#line-126">setLoggerPost</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("name")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="../../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>

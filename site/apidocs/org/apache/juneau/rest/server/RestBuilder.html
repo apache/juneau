@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="AbstractRestBuilder.html" title="class in org.apache.juneau.rest.server">AbstractRestBuilder</a></code>, <code><a href="convention/FaviconMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">FaviconMixin.Builder</a></code>, <code><a href="servlet/RestMixin.Builder.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin.Builder</a></code>, <code><a href="servlet/RestMixin.DefaultBuilder.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin.DefaultBuilder</a></code>, <code><a href="servlet/RestResource.Builder.html" title="class in org.apache.juneau.rest.server.servlet">RestResource.Builder</a></code>, <code><a href="servlet/RestResource.DefaultBuilder.html" title="class in org.apache.juneau.rest.server.servlet">RestResource.DefaultBuilder</a></code>, <code><a href="servlet/RestServlet.Builder.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet.Builder</a></code>, <code><a href="servlet/RestServlet.DefaultBuilder.html" title="class in org.apache.juneau.rest.server.servlet">RestServlet.DefaultBuilder</a></code>, <code><a href="convention/SeoMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">SeoMixin.Builder</a></code>, <code><a href="convention/VersionMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">VersionMixin.Builder</a></code>, <code><a href="convention/WellKnownMixin.Builder.html" title="class in org.apache.juneau.rest.server.convention">WellKnownMixin.Builder</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-64">RestBuilder</a>&lt;SELF extends RestBuilder&lt;SELF&gt;&gt;</span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-63">RestBuilder</a>&lt;SELF extends RestBuilder&lt;SELF&gt;&gt;</span></div>
 <div class="block">Public, fluent, self-typed configuration surface for programmatically configuring a <code>@Rest</code> resource,
  child resource, or mixin instead of (or in addition to) the <a href="Rest.html" title="annotation interface in org.apache.juneau.rest.server"><code>@Rest</code></a> annotation.
 
@@ -113,10 +113,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="servlet/RestMixin.Builder.html" title="class in org.apache.juneau.rest.server.servlet"><code>RestMixin.Builder</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestAnnotatedClasses">@Rest-Annotated Class</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -272,6 +268,16 @@ loadScripts(document, 'script');</script>
 <div class="block">Specifies the <a href="Rest.html#lazyChildren()"><code>lazyChildren</code></a> flag for this resource.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#management(java.lang.String)" class="member-name-link">management</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Specifies the <a href="Rest.html#management()"><code>management</code></a> level for this resource.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#managementRoles(java.lang.String...)" class="member-name-link">managementRoles</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Specifies the <a href="Rest.html#managementRoles()"><code>managementRoles</code></a> for this resource.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#maxInput(java.lang.String)" class="member-name-link">maxInput</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Specifies the <a href="Rest.html#maxInput()"><code>maxInput</code></a> for this resource.</div>
@@ -408,28 +414,33 @@ loadScripts(document, 'script');</script>
 <div class="block">Specifies the <a href="Rest.html#title()"><code>title</code></a> for this resource.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriAuthority(java.lang.String)" class="member-name-link">uriAuthority</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#trustForwardedHeaders(java.lang.String)" class="member-name-link">trustForwardedHeaders</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Specifies the <a href="Rest.html#trustForwardedHeaders()"><code>trustForwardedHeaders</code></a> flag for this resource.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriAuthority(java.lang.String)" class="member-name-link">uriAuthority</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Specifies the <a href="Rest.html#uriAuthority()"><code>uriAuthority</code></a> for this resource.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriContext(java.lang.String)" class="member-name-link">uriContext</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriContext(java.lang.String)" class="member-name-link">uriContext</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Specifies the <a href="Rest.html#uriContext()"><code>uriContext</code></a> for this resource.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriRelativity(java.lang.String)" class="member-name-link">uriRelativity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriRelativity(java.lang.String)" class="member-name-link">uriRelativity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Specifies the <a href="Rest.html#uriRelativity()"><code>uriRelativity</code></a> for this resource.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriResolution(java.lang.String)" class="member-name-link">uriResolution</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#uriResolution(java.lang.String)" class="member-name-link">uriResolution</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Specifies the <a href="Rest.html#uriResolution()"><code>uriResolution</code></a> for this resource.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#virtualThreads(java.lang.String)" class="member-name-link">virtualThreads</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#virtualThreads(java.lang.String)" class="member-name-link">virtualThreads</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Specifies the <a href="Rest.html#virtualThreads()"><code>virtualThreads</code></a> flag for this resource.</div>
 </div>
 </div>
@@ -449,7 +460,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="path(java.lang.String)">
 <h3>path</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-80">path</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-79">path</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#path()"><code>path</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -462,7 +473,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="paths(java.lang.String...)">
 <h3>paths</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-88">paths</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-87">paths</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#paths()"><code>top-level mount paths</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -475,7 +486,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="children(java.lang.Class...)">
 <h3>children</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-96">children</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-95">children</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#children()"><code>child resources</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -488,7 +499,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mixins(java.lang.Class...)">
 <h3>mixins</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-104">mixins</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-103">mixins</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#mixins()"><code>mixins</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -501,7 +512,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mixinDefs(org.apache.juneau.rest.server.Mixin...)">
 <h3>mixinDefs</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-112">mixinDefs</a></span><wbr><span class="parameters">(<a href="Mixin.html" title="annotation interface in org.apache.juneau.rest.server">Mixin</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-111">mixinDefs</a></span><wbr><span class="parameters">(<a href="Mixin.html" title="annotation interface in org.apache.juneau.rest.server">Mixin</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#mixinDefs()"><code>mixinDefs</code></a> (rich, host-overriding mixin definitions) for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -514,7 +525,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="uriAuthority(java.lang.String)">
 <h3>uriAuthority</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-120">uriAuthority</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-119">uriAuthority</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#uriAuthority()"><code>uriAuthority</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -527,7 +538,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="uriContext(java.lang.String)">
 <h3>uriContext</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-128">uriContext</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-127">uriContext</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#uriContext()"><code>uriContext</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -540,7 +551,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="uriRelativity(java.lang.String)">
 <h3>uriRelativity</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-136">uriRelativity</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-135">uriRelativity</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#uriRelativity()"><code>uriRelativity</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -553,7 +564,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="uriResolution(java.lang.String)">
 <h3>uriResolution</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-144">uriResolution</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-143">uriResolution</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#uriResolution()"><code>uriResolution</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -566,7 +577,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="serializers(java.lang.Class...)">
 <h3>serializers</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-156">serializers</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/serializer/Serializer.html" title="class in org.apache.juneau.marshall.serializer">Serializer</a>&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-155">serializers</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/serializer/Serializer.html" title="class in org.apache.juneau.marshall.serializer">Serializer</a>&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#serializers()"><code>serializers</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -579,7 +590,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parsers(java.lang.Class...)">
 <h3>parsers</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-164">parsers</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-163">parsers</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#parsers()"><code>parsers</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -592,7 +603,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="encoders(java.lang.Class...)">
 <h3>encoders</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-172">encoders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/encoders/Encoder.html" title="class in org.apache.juneau.marshall.encoders">Encoder</a>&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-171">encoders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/encoders/Encoder.html" title="class in org.apache.juneau.marshall.encoders">Encoder</a>&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#encoders()"><code>encoders</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -605,7 +616,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="partSerializer(java.lang.Class)">
 <h3>partSerializer</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-180">partSerializer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartSerializer.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartSerializer</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-179">partSerializer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartSerializer.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartSerializer</a>&gt;&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#partSerializer()"><code>partSerializer</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -618,7 +629,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="partParser(java.lang.Class)">
 <h3>partParser</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-188">partParser</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartParser.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartParser</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-187">partParser</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../../marshall/httppart/HttpPartParser.html" title="interface in org.apache.juneau.marshall.httppart">HttpPartParser</a>&gt;&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#partParser()"><code>partParser</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -631,7 +642,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="consumes(java.lang.String...)">
 <h3>consumes</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-196">consumes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-195">consumes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#consumes()"><code>consumes</code></a> media types for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -644,7 +655,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="produces(java.lang.String...)">
 <h3>produces</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-204">produces</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-203">produces</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#produces()"><code>produces</code></a> media types for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -657,7 +668,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="responseProcessors(java.lang.Class...)">
 <h3>responseProcessors</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-212">responseProcessors</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="processor/ResponseProcessor.html" title="interface in org.apache.juneau.rest.server.processor">ResponseProcessor</a>&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-211">responseProcessors</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="processor/ResponseProcessor.html" title="interface in org.apache.juneau.rest.server.processor">ResponseProcessor</a>&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#responseProcessors()"><code>responseProcessors</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -670,7 +681,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedSerializerOptions(java.lang.String...)">
 <h3>allowedSerializerOptions</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-220">allowedSerializerOptions</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-219">allowedSerializerOptions</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedSerializerOptions()"><code>allowedSerializerOptions</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -683,7 +694,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedParserOptions(java.lang.String...)">
 <h3>allowedParserOptions</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-228">allowedParserOptions</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-227">allowedParserOptions</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedParserOptions()"><code>allowedParserOptions</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -696,7 +707,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedHeaderParams(java.lang.String)">
 <h3>allowedHeaderParams</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-240">allowedHeaderParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-239">allowedHeaderParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedHeaderParams()"><code>allowedHeaderParams</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -709,7 +720,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedMethodHeaders(java.lang.String)">
 <h3>allowedMethodHeaders</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-248">allowedMethodHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-247">allowedMethodHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedMethodHeaders()"><code>allowedMethodHeaders</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -722,7 +733,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedResponseHeaders(java.lang.String)">
 <h3>allowedResponseHeaders</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-256">allowedResponseHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-255">allowedResponseHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedResponseHeaders()"><code>allowedResponseHeaders</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -735,7 +746,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowCrossSite(java.lang.String)">
 <h3>allowCrossSite</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-264">allowCrossSite</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-263">allowCrossSite</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowCrossSite()"><code>allowCrossSite</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -748,8 +759,47 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedOrigins(java.lang.String)">
 <h3>allowedOrigins</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-272">allowedOrigins</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-271">allowedOrigins</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedOrigins()"><code>allowedOrigins</code></a> for this resource.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The new value for this property.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="trustForwardedHeaders(java.lang.String)">
+<h3>trustForwardedHeaders</h3>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-279">trustForwardedHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Specifies the <a href="Rest.html#trustForwardedHeaders()"><code>trustForwardedHeaders</code></a> flag for this resource.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The new value for this property.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="management(java.lang.String)">
+<h3>management</h3>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-287">management</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Specifies the <a href="Rest.html#management()"><code>management</code></a> level for this resource.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The new value for this property.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="managementRoles(java.lang.String...)">
+<h3>managementRoles</h3>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-295">managementRoles</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="block">Specifies the <a href="Rest.html#managementRoles()"><code>managementRoles</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The new value for this property.</dd>
@@ -761,7 +811,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowedMethodParams(java.lang.String)">
 <h3>allowedMethodParams</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-280">allowedMethodParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-303">allowedMethodParams</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowedMethodParams()"><code>allowedMethodParams</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -774,7 +824,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="clientVersionHeader(java.lang.String)">
 <h3>clientVersionHeader</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-288">clientVersionHeader</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-311">clientVersionHeader</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#clientVersionHeader()"><code>clientVersionHeader</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -787,7 +837,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultAccept(java.lang.String)">
 <h3>defaultAccept</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-296">defaultAccept</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-319">defaultAccept</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#defaultAccept()"><code>defaultAccept</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -800,7 +850,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultContentType(java.lang.String)">
 <h3>defaultContentType</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-304">defaultContentType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-327">defaultContentType</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#defaultContentType()"><code>defaultContentType</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -813,7 +863,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultCharset(java.lang.String)">
 <h3>defaultCharset</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-312">defaultCharset</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-335">defaultCharset</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#defaultCharset()"><code>defaultCharset</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -826,7 +876,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultRequestAttributes(java.lang.String...)">
 <h3>defaultRequestAttributes</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-320">defaultRequestAttributes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-343">defaultRequestAttributes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#defaultRequestAttributes()"><code>defaultRequestAttributes</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -839,7 +889,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultRequestHeaders(java.lang.String...)">
 <h3>defaultRequestHeaders</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-328">defaultRequestHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-351">defaultRequestHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#defaultRequestHeaders()"><code>defaultRequestHeaders</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -852,7 +902,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultResponseHeaders(java.lang.String...)">
 <h3>defaultResponseHeaders</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-336">defaultResponseHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-359">defaultResponseHeaders</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#defaultResponseHeaders()"><code>defaultResponseHeaders</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -865,7 +915,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allowContentParam(java.lang.String)">
 <h3>allowContentParam</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-344">allowContentParam</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-367">allowContentParam</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#allowContentParam()"><code>allowContentParam</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -878,7 +928,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxInput(java.lang.String)">
 <h3>maxInput</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-352">maxInput</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-375">maxInput</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#maxInput()"><code>maxInput</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -891,7 +941,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="restOpArgs(java.lang.Class...)">
 <h3>restOpArgs</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-360">restOpArgs</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="arg/RestOpArg.html" title="interface in org.apache.juneau.rest.server.arg">RestOpArg</a>&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-383">restOpArgs</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="arg/RestOpArg.html" title="interface in org.apache.juneau.rest.server.arg">RestOpArg</a>&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#restOpArgs()"><code>restOpArgs</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -904,7 +954,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="guards(java.lang.Class...)">
 <h3>guards</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-372">guards</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="guard/RestGuard.html" title="class in org.apache.juneau.rest.server.guard">RestGuard</a>&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-395">guards</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="guard/RestGuard.html" title="class in org.apache.juneau.rest.server.guard">RestGuard</a>&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#guards()"><code>guards</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -917,7 +967,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="roleGuard(java.lang.String)">
 <h3>roleGuard</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-380">roleGuard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-403">roleGuard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#roleGuard()"><code>roleGuard</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -930,7 +980,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rolesDeclared(java.lang.String)">
 <h3>rolesDeclared</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-388">rolesDeclared</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-411">rolesDeclared</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#rolesDeclared()"><code>rolesDeclared</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -943,7 +993,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="converters(java.lang.Class...)">
 <h3>converters</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-396">converters</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="converter/RestConverter.html" title="interface in org.apache.juneau.rest.server.converter">RestConverter</a>&gt;...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-419">converters</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="converter/RestConverter.html" title="interface in org.apache.juneau.rest.server.converter">RestConverter</a>&gt;...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#converters()"><code>converters</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -956,7 +1006,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="eagerInit(java.lang.String)">
 <h3>eagerInit</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-408">eagerInit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-431">eagerInit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#eagerInit()"><code>eagerInit</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -969,7 +1019,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="lazyChildren(java.lang.String)">
 <h3>lazyChildren</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-416">lazyChildren</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-439">lazyChildren</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#lazyChildren()"><code>lazyChildren</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -982,7 +1032,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="virtualThreads(java.lang.String)">
 <h3>virtualThreads</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-424">virtualThreads</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-447">virtualThreads</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#virtualThreads()"><code>virtualThreads</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -995,7 +1045,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="asyncTimeoutMillis(java.lang.String)">
 <h3>asyncTimeoutMillis</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-432">asyncTimeoutMillis</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-455">asyncTimeoutMillis</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#asyncTimeoutMillis()"><code>asyncTimeoutMillis</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1008,7 +1058,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="asyncCompletionExecutor(java.lang.String)">
 <h3>asyncCompletionExecutor</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-440">asyncCompletionExecutor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-463">asyncCompletionExecutor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#asyncCompletionExecutor()"><code>asyncCompletionExecutor</code></a> bean name for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1021,7 +1071,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="observability(java.lang.String)">
 <h3>observability</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-452">observability</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-475">observability</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#observability()"><code>observability</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1034,7 +1084,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="renderResponseStackTraces(java.lang.String)">
 <h3>renderResponseStackTraces</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-460">renderResponseStackTraces</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-483">renderResponseStackTraces</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#renderResponseStackTraces()"><code>renderResponseStackTraces</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1047,7 +1097,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="problemDetails(java.lang.String)">
 <h3>problemDetails</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-468">problemDetails</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-491">problemDetails</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#problemDetails()"><code>problemDetails</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1060,7 +1110,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="showCauseMessages(java.lang.String)">
 <h3>showCauseMessages</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-479">showCauseMessages</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-502">showCauseMessages</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#showCauseMessages()"><code>showCauseMessages</code></a> flag for this resource.
 
  <p>
@@ -1076,7 +1126,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="debugMarshalling(java.lang.String)">
 <h3>debugMarshalling</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-487">debugMarshalling</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-510">debugMarshalling</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#debugMarshalling()"><code>debugMarshalling</code></a> flag for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1089,7 +1139,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title(java.lang.String...)">
 <h3>title</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-499">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-522">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#title()"><code>title</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1102,7 +1152,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="description(java.lang.String...)">
 <h3>description</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-507">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-530">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#description()"><code>description</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1115,7 +1165,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="siteName(java.lang.String)">
 <h3>siteName</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-515">siteName</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-538">siteName</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#siteName()"><code>siteName</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1128,7 +1178,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="swaggerProvider(java.lang.Class)">
 <h3>swaggerProvider</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-523">swaggerProvider</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="swagger/SwaggerProvider.html" title="interface in org.apache.juneau.rest.server.swagger">SwaggerProvider</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-546">swaggerProvider</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="swagger/SwaggerProvider.html" title="interface in org.apache.juneau.rest.server.swagger">SwaggerProvider</a>&gt;&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#swaggerProvider()"><code>swaggerProvider</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1141,7 +1191,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="openApiProvider(java.lang.Class)">
 <h3>openApiProvider</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-531">openApiProvider</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="openapi/OpenApiProvider.html" title="interface in org.apache.juneau.rest.server.openapi">OpenApiProvider</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-554">openApiProvider</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="openapi/OpenApiProvider.html" title="interface in org.apache.juneau.rest.server.openapi">OpenApiProvider</a>&gt;&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#openApiProvider()"><code>openApiProvider</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1154,7 +1204,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="messages(java.lang.String)">
 <h3>messages</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-539">messages</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-562">messages</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#messages()"><code>messages</code></a> bundle location for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1167,7 +1217,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="config(java.lang.String)">
 <h3>config</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-547">config</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-570">config</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#config()"><code>config</code></a> location for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1180,7 +1230,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="staticFiles(java.lang.Class)">
 <h3>staticFiles</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-555">staticFiles</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="staticfile/StaticFiles.html" title="interface in org.apache.juneau.rest.server.staticfile">StaticFiles</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-578">staticFiles</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="staticfile/StaticFiles.html" title="interface in org.apache.juneau.rest.server.staticfile">StaticFiles</a>&gt;&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#staticFiles()"><code>staticFiles</code></a> for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1193,7 +1243,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="noInherit(java.lang.String...)">
 <h3>noInherit</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-563">noInherit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-586">noInherit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;value)</span></div>
 <div class="block">Specifies the <a href="Rest.html#noInherit()"><code>noInherit</code></a> property names for this resource.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1206,7 +1256,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="mdcAsyncPropagation(boolean)">
 <h3>mdcAsyncPropagation</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-579">mdcAsyncPropagation</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-602">mdcAsyncPropagation</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Specifies whether MDC async propagation is enabled for this resource.
 
  <p>
@@ -1223,7 +1273,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="set(java.lang.String,java.lang.Object)">
 <h3>set</h3>
-<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-597">set</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+<div class="member-signature"><span class="return-type"><a href="RestBuilder.html" title="type parameter in RestBuilder">SELF</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestBuilder.html#line-620">set</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Generic forward-compatible override setter, keyed by the <code>@Rest</code> property name (e.g.
  <code>"allowContentParam"</code>, <code>"defaultRequestHeaders"</code>).

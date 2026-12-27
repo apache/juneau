@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="ActionBarItem.html" title="interface in org.apache.juneau.console.widgets">ActionBarItem</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-33">ActionRef</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-31">ActionRef</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.console.widgets">ActionBarItem</a></span></div>
 <div class="block">An opaque id naming a write action on the enclosing view.
@@ -91,10 +91,6 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
  This type deliberately does <b>not</b> import any views-module type.  Existence of the named action on the
  enclosing view's action catalog is checked in views (<code>RegionDef</code> / serving-path validation), never
  here.  The bar does not grow its own write protocol (no endpoint / method / csrf fields).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -216,21 +212,21 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-39">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-37">id</a></span></div>
 <div class="block">The opaque action id.  Must not be blank.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="emphasis">
 <h3>emphasis</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.Emphasis.html" title="enum class in org.apache.juneau.console.widgets">ActionRef.Emphasis</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-42">emphasis</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.Emphasis.html" title="enum class in org.apache.juneau.console.widgets">ActionRef.Emphasis</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-40">emphasis</a></span></div>
 <div class="block">The visual weight this bar paints for this action.  Defaults to <a href="ActionRef.Emphasis.html#SECONDARY"><code>ActionRef.Emphasis.SECONDARY</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="enabledWhen">
 <h3>enabledWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ActionRef.EnabledRule.html" title="class in org.apache.juneau.console.widgets">ActionRef.EnabledRule</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-52">enabledWhen</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ActionRef.EnabledRule.html" title="class in org.apache.juneau.console.widgets">ActionRef.EnabledRule</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-50">enabledWhen</a></span></div>
 <div class="block">The row-state rules that must all match for this action to be offered, in the author's declared order.
 
  <p>
@@ -250,7 +246,7 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ActionRef</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-36">ActionRef</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-34">ActionRef</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -264,7 +260,7 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
 <li>
 <section class="detail" id="of(java.lang.String)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-60">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-58">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Creates an action reference with the specified id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -277,7 +273,7 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
 <li>
 <section class="detail" id="emphasis(org.apache.juneau.console.widgets.ActionRef.Emphasis)">
 <h3>emphasis</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-79">emphasis</a></span><wbr><span class="parameters">(<a href="ActionRef.Emphasis.html" title="enum class in org.apache.juneau.console.widgets">ActionRef.Emphasis</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-77">emphasis</a></span><wbr><span class="parameters">(<a href="ActionRef.Emphasis.html" title="enum class in org.apache.juneau.console.widgets">ActionRef.Emphasis</a>&nbsp;value)</span></div>
 <div class="block">Sets the visual weight this bar paints for this action.
 
  <p>
@@ -295,7 +291,7 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
 <li>
 <section class="detail" id="enabledWhen(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.Object,java.lang.String)">
 <h3>enabledWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-132">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-130">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
  <a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&nbsp;op,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reason)</span></div>
@@ -353,7 +349,7 @@ implements <a href="ActionBarItem.html" title="interface in org.apache.juneau.co
 <li>
 <section class="detail" id="enabledWhen(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.String)">
 <h3>enabledWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-157">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ActionRef.html" title="class in org.apache.juneau.console.widgets">ActionRef</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/ActionRef.html#line-155">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
  <a href="Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&nbsp;op,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reason)</span></div>
 <div class="block">Gates this action on the presence or absence of a row field.

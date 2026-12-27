@@ -55,51 +55,49 @@
 <span class="source-line-no">042</span><span id="line-42"> *    &lt;li class='jc'&gt;{@link MicrometerMetricsRecorder}</span>
 <span class="source-line-no">043</span><span id="line-43"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface"&gt;Management Surface (Actuator-style endpoints)&lt;/a&gt;</span>
 <span class="source-line-no">044</span><span id="line-44"> * &lt;/ul&gt;</span>
-<span class="source-line-no">045</span><span id="line-45"> *</span>
-<span class="source-line-no">046</span><span id="line-46"> * @since 10.0.0</span>
-<span class="source-line-no">047</span><span id="line-47"> */</span>
-<span class="source-line-no">048</span><span id="line-48">public class MetricsManager {</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /**</span>
-<span class="source-line-no">051</span><span id="line-51">    * Resolves the consumer-provided {@link MeterRegistry} from the host context's bean store.</span>
-<span class="source-line-no">052</span><span id="line-52">    *</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param context The REST context whose bean store is searched.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">054</span><span id="line-54">    * @return The registry, or &lt;jk&gt;null&lt;/jk&gt; if none is registered (or the context is &lt;jk&gt;null&lt;/jk&gt;).</span>
-<span class="source-line-no">055</span><span id="line-55">    */</span>
-<span class="source-line-no">056</span><span id="line-56">   @SuppressWarnings({</span>
-<span class="source-line-no">057</span><span id="line-57">      "resource" // The MeterRegistry is a shared, consumer-owned bean borrowed from the bean store; this adapter must not close it.</span>
-<span class="source-line-no">058</span><span id="line-58">   })</span>
-<span class="source-line-no">059</span><span id="line-59">   public MeterRegistry resolveRegistry(RestContext context) {</span>
-<span class="source-line-no">060</span><span id="line-60">      if (context == null)</span>
-<span class="source-line-no">061</span><span id="line-61">         return null;</span>
-<span class="source-line-no">062</span><span id="line-62">      return context.getBeanStore().getBean(MeterRegistry.class).orElse(null);</span>
-<span class="source-line-no">063</span><span id="line-63">   }</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   /**</span>
-<span class="source-line-no">066</span><span id="line-66">    * Renders a Prometheus text scrape from the registry, if it is a {@code PrometheusMeterRegistry}.</span>
-<span class="source-line-no">067</span><span id="line-67">    *</span>
-<span class="source-line-no">068</span><span id="line-68">    * &lt;p&gt;</span>
-<span class="source-line-no">069</span><span id="line-69">    * Invoked reflectively to avoid a hard dependency on {@code micrometer-registry-prometheus}.  Returns</span>
-<span class="source-line-no">070</span><span id="line-70">    * &lt;jk&gt;null&lt;/jk&gt; when the registry is &lt;jk&gt;null&lt;/jk&gt;, is not a Prometheus registry, or does not expose a</span>
-<span class="source-line-no">071</span><span id="line-71">    * no-arg {@code scrape()} method &amp;mdash; the endpoints surface that as HTTP 501.</span>
-<span class="source-line-no">072</span><span id="line-72">    *</span>
-<span class="source-line-no">073</span><span id="line-73">    * @param registry The resolved registry, or &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">074</span><span id="line-74">    * @return The Prometheus exposition text, or &lt;jk&gt;null&lt;/jk&gt; if no scrape is available.</span>
-<span class="source-line-no">075</span><span id="line-75">    */</span>
-<span class="source-line-no">076</span><span id="line-76">   public String scrape(MeterRegistry registry) {</span>
-<span class="source-line-no">077</span><span id="line-77">      if (registry == null)</span>
-<span class="source-line-no">078</span><span id="line-78">         return null;</span>
-<span class="source-line-no">079</span><span id="line-79">      try {</span>
-<span class="source-line-no">080</span><span id="line-80">         var m = registry.getClass().getMethod("scrape");</span>
-<span class="source-line-no">081</span><span id="line-81">         var out = m.invoke(registry);</span>
-<span class="source-line-no">082</span><span id="line-82">         return out == null ? null : out.toString();</span>
-<span class="source-line-no">083</span><span id="line-83">      } catch (@SuppressWarnings("unused") NoSuchMethodException e) {</span>
-<span class="source-line-no">084</span><span id="line-84">         return null;  // Not a scrapeable (Prometheus) registry — caller degrades to 501.</span>
-<span class="source-line-no">085</span><span id="line-85">      } catch (ReflectiveOperationException e) {</span>
-<span class="source-line-no">086</span><span id="line-86">         throw rex(e, "Failed to scrape MeterRegistry %s", registry.getClass().getName());</span>
-<span class="source-line-no">087</span><span id="line-87">      }</span>
-<span class="source-line-no">088</span><span id="line-88">   }</span>
-<span class="source-line-no">089</span><span id="line-89">}</span>
+<span class="source-line-no">045</span><span id="line-45"> */</span>
+<span class="source-line-no">046</span><span id="line-46">public class MetricsManager {</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   /**</span>
+<span class="source-line-no">049</span><span id="line-49">    * Resolves the consumer-provided {@link MeterRegistry} from the host context's bean store.</span>
+<span class="source-line-no">050</span><span id="line-50">    *</span>
+<span class="source-line-no">051</span><span id="line-51">    * @param context The REST context whose bean store is searched.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">052</span><span id="line-52">    * @return The registry, or &lt;jk&gt;null&lt;/jk&gt; if none is registered (or the context is &lt;jk&gt;null&lt;/jk&gt;).</span>
+<span class="source-line-no">053</span><span id="line-53">    */</span>
+<span class="source-line-no">054</span><span id="line-54">   @SuppressWarnings({</span>
+<span class="source-line-no">055</span><span id="line-55">      "resource" // The MeterRegistry is a shared, consumer-owned bean borrowed from the bean store; this adapter must not close it.</span>
+<span class="source-line-no">056</span><span id="line-56">   })</span>
+<span class="source-line-no">057</span><span id="line-57">   public MeterRegistry resolveRegistry(RestContext context) {</span>
+<span class="source-line-no">058</span><span id="line-58">      if (context == null)</span>
+<span class="source-line-no">059</span><span id="line-59">         return null;</span>
+<span class="source-line-no">060</span><span id="line-60">      return context.getBeanStore().getBean(MeterRegistry.class).orElse(null);</span>
+<span class="source-line-no">061</span><span id="line-61">   }</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">   /**</span>
+<span class="source-line-no">064</span><span id="line-64">    * Renders a Prometheus text scrape from the registry, if it is a {@code PrometheusMeterRegistry}.</span>
+<span class="source-line-no">065</span><span id="line-65">    *</span>
+<span class="source-line-no">066</span><span id="line-66">    * &lt;p&gt;</span>
+<span class="source-line-no">067</span><span id="line-67">    * Invoked reflectively to avoid a hard dependency on {@code micrometer-registry-prometheus}.  Returns</span>
+<span class="source-line-no">068</span><span id="line-68">    * &lt;jk&gt;null&lt;/jk&gt; when the registry is &lt;jk&gt;null&lt;/jk&gt;, is not a Prometheus registry, or does not expose a</span>
+<span class="source-line-no">069</span><span id="line-69">    * no-arg {@code scrape()} method &amp;mdash; the endpoints surface that as HTTP 501.</span>
+<span class="source-line-no">070</span><span id="line-70">    *</span>
+<span class="source-line-no">071</span><span id="line-71">    * @param registry The resolved registry, or &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">072</span><span id="line-72">    * @return The Prometheus exposition text, or &lt;jk&gt;null&lt;/jk&gt; if no scrape is available.</span>
+<span class="source-line-no">073</span><span id="line-73">    */</span>
+<span class="source-line-no">074</span><span id="line-74">   public String scrape(MeterRegistry registry) {</span>
+<span class="source-line-no">075</span><span id="line-75">      if (registry == null)</span>
+<span class="source-line-no">076</span><span id="line-76">         return null;</span>
+<span class="source-line-no">077</span><span id="line-77">      try {</span>
+<span class="source-line-no">078</span><span id="line-78">         var m = registry.getClass().getMethod("scrape");</span>
+<span class="source-line-no">079</span><span id="line-79">         var out = m.invoke(registry);</span>
+<span class="source-line-no">080</span><span id="line-80">         return out == null ? null : out.toString();</span>
+<span class="source-line-no">081</span><span id="line-81">      } catch (@SuppressWarnings("unused") NoSuchMethodException e) {</span>
+<span class="source-line-no">082</span><span id="line-82">         return null;  // Not a scrapeable (Prometheus) registry — caller degrades to 501.</span>
+<span class="source-line-no">083</span><span id="line-83">      } catch (ReflectiveOperationException e) {</span>
+<span class="source-line-no">084</span><span id="line-84">         throw rex(e, "Failed to scrape MeterRegistry %s", registry.getClass().getName());</span>
+<span class="source-line-no">085</span><span id="line-85">      }</span>
+<span class="source-line-no">086</span><span id="line-86">   }</span>
+<span class="source-line-no">087</span><span id="line-87">}</span>
 
 
 

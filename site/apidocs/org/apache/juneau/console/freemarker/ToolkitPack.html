@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-43">ToolkitPack</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-41">ToolkitPack</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">One named toolkit pack: ordered CSS and JS asset paths, the packs it depends on, its <a href="ToolkitPack.Kind.html" title="enum class in org.apache.juneau.console.freemarker"><code>ToolkitPack.Kind</code></a>, and the
  resolver that turns each path into a URL.
@@ -96,10 +96,6 @@ loadScripts(document, 'script');</script>
       .resolver(<jv>myResolver</jv>)
       .build();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -191,7 +187,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ToolkitPack.Builder.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-82">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ToolkitPack.Builder.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-80">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Starts a pack.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -204,7 +200,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="name()">
 <h3>name</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-93">name</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-91">name</a></span>()</div>
 <div class="block">Returns the pack name.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -215,7 +211,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="cssPaths()">
 <h3>cssPaths</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-100">cssPaths</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-98">cssPaths</a></span>()</div>
 <div class="block">Returns the ordered CSS asset paths.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -226,7 +222,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="jsPaths()">
 <h3>jsPaths</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-107">jsPaths</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-105">jsPaths</a></span>()</div>
 <div class="block">Returns the ordered JS asset paths.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -237,7 +233,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="dependsOn()">
 <h3>dependsOn</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-114">dependsOn</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-112">dependsOn</a></span>()</div>
 <div class="block">Returns the names of the packs this one loads after, in order.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -248,7 +244,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="kind()">
 <h3>kind</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPack.Kind.html" title="enum class in org.apache.juneau.console.freemarker">ToolkitPack.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-121">kind</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPack.Kind.html" title="enum class in org.apache.juneau.console.freemarker">ToolkitPack.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-119">kind</a></span>()</div>
 <div class="block">Returns the pack kind.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -259,7 +255,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolver()">
 <h3>resolver</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-128">resolver</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPack.html#line-126">resolver</a></span>()</div>
 <div class="block">Returns the asset-URL resolver.</div>
 <dl class="notes">
 <dt>Returns:</dt>

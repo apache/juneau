@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/PolicyEnforcedRedirects.html#line-55">PolicyEnforcedRedirects</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/PolicyEnforcedRedirects.html#line-53">PolicyEnforcedRedirects</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Shared Juneau-controlled redirect loop for outbound-URL-guard-active (<a href="TransportRequest.html#isSsrfGuardActive()"><code>TransportRequest.isSsrfGuardActive()</code></a>)
  <code>@Remote</code> requests.
@@ -105,10 +105,6 @@ loadScripts(document, 'script');</script>
  &rarr; <code>http</code> downgrade (see <a href="RedirectSecurity.html#shouldStripCredentials(java.net.URI,java.net.URI)"><code>RedirectSecurity.shouldStripCredentials(URI, URI)</code></a>); otherwise they are
  dropped for that hop.  A hop that returns to the first origin gets them back, but only when its method is <code>GET</code> or <code>HEAD</code>
  (a <code>307</code>/<code>308</code> replay of a <code>POST</code> after leaving the first origin stays stripped).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -166,7 +162,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="execute(org.apache.juneau.rest.client.TransportRequest,org.apache.juneau.rest.client.PolicyEnforcedRedirects.HopExecutor)">
 <h3>execute</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TransportResponse.html" title="class in org.apache.juneau.rest.client">TransportResponse</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/PolicyEnforcedRedirects.html#line-91">execute</a></span><wbr><span class="parameters">(<a href="TransportRequest.html" title="class in org.apache.juneau.rest.client">TransportRequest</a>&nbsp;initial,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="TransportResponse.html" title="class in org.apache.juneau.rest.client">TransportResponse</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/client/PolicyEnforcedRedirects.html#line-89">execute</a></span><wbr><span class="parameters">(<a href="TransportRequest.html" title="class in org.apache.juneau.rest.client">TransportRequest</a>&nbsp;initial,
  <a href="PolicyEnforcedRedirects.HopExecutor.html" title="interface in org.apache.juneau.rest.client">PolicyEnforcedRedirects.HopExecutor</a>&nbsp;executor)</span>
                                  throws <span class="exceptions"><a href="TransportException.html" title="class in org.apache.juneau.rest.client">TransportException</a></span></div>
 <div class="block">Runs the redirect loop for a policy-covered <code>@Remote</code> request.</div>

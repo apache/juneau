@@ -40,41 +40,39 @@
 <span class="source-line-no">027</span><span id="line-27"> *</span>
 <span class="source-line-no">028</span><span id="line-28"> * &lt;p&gt;</span>
 <span class="source-line-no">029</span><span id="line-29"> * {@link #SIZE} is part of the colour contract: changing it recolours every categorical value.</span>
-<span class="source-line-no">030</span><span id="line-30"> *</span>
-<span class="source-line-no">031</span><span id="line-31"> * @since 10.0.0</span>
-<span class="source-line-no">032</span><span id="line-32"> */</span>
-<span class="source-line-no">033</span><span id="line-33">public final class PillPalette {</span>
-<span class="source-line-no">034</span><span id="line-34"></span>
-<span class="source-line-no">035</span><span id="line-35">   /** The number of palette slots (theme tokens {@code --jc-pill-cat-1-*} through {@code --jc-pill-cat-10-*}). */</span>
-<span class="source-line-no">036</span><span id="line-36">   public static final int SIZE = 10;</span>
-<span class="source-line-no">037</span><span id="line-37"></span>
-<span class="source-line-no">038</span><span id="line-38">   private static final int FNV_OFFSET = 0x811c9dc5;</span>
-<span class="source-line-no">039</span><span id="line-39">   private static final int FNV_PRIME = 0x01000193;</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">   /**</span>
-<span class="source-line-no">042</span><span id="line-42">    * Returns the palette slot for a value.</span>
-<span class="source-line-no">043</span><span id="line-43">    *</span>
-<span class="source-line-no">044</span><span id="line-44">    * &lt;p&gt;</span>
-<span class="source-line-no">045</span><span id="line-45">    * FNV-1a, 32-bit, over the UTF-16 code units of the exact string (no case folding, no trimming), then</span>
-<span class="source-line-no">046</span><span id="line-46">    * {@code (hash mod SIZE) + 1} with the hash treated as unsigned.  Matching is case-sensitive: {@code "Pet"} and</span>
-<span class="source-line-no">047</span><span id="line-47">    * {@code "PET"} are different values with independent slots.  A &lt;jk&gt;null&lt;/jk&gt; value hashes as the empty string.</span>
-<span class="source-line-no">048</span><span id="line-48">    *</span>
-<span class="source-line-no">049</span><span id="line-49">    * &lt;p&gt;</span>
-<span class="source-line-no">050</span><span id="line-50">    * Reports only the hash slot, never a slot pinned with {@link Render#category(String,int)}.</span>
-<span class="source-line-no">051</span><span id="line-51">    *</span>
-<span class="source-line-no">052</span><span id="line-52">    * @param value The cell value as displayed.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">053</span><span id="line-53">    * @return The slot, from 1 to {@link #SIZE} inclusive.</span>
-<span class="source-line-no">054</span><span id="line-54">    */</span>
-<span class="source-line-no">055</span><span id="line-55">   public static int slot(String value) {</span>
-<span class="source-line-no">056</span><span id="line-56">      var h = FNV_OFFSET;</span>
-<span class="source-line-no">057</span><span id="line-57">      if (value != null)</span>
-<span class="source-line-no">058</span><span id="line-58">         for (var i = 0; i &lt; value.length(); i++)</span>
-<span class="source-line-no">059</span><span id="line-59">            h = (h ^ value.charAt(i)) * FNV_PRIME;</span>
-<span class="source-line-no">060</span><span id="line-60">      return Integer.remainderUnsigned(h, SIZE) + 1;</span>
-<span class="source-line-no">061</span><span id="line-61">   }</span>
-<span class="source-line-no">062</span><span id="line-62"></span>
-<span class="source-line-no">063</span><span id="line-63">   private PillPalette() {}</span>
-<span class="source-line-no">064</span><span id="line-64">}</span>
+<span class="source-line-no">030</span><span id="line-30"> */</span>
+<span class="source-line-no">031</span><span id="line-31">public final class PillPalette {</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">   /** The number of palette slots (theme tokens {@code --jc-pill-cat-1-*} through {@code --jc-pill-cat-10-*}). */</span>
+<span class="source-line-no">034</span><span id="line-34">   public static final int SIZE = 10;</span>
+<span class="source-line-no">035</span><span id="line-35"></span>
+<span class="source-line-no">036</span><span id="line-36">   private static final int FNV_OFFSET = 0x811c9dc5;</span>
+<span class="source-line-no">037</span><span id="line-37">   private static final int FNV_PRIME = 0x01000193;</span>
+<span class="source-line-no">038</span><span id="line-38"></span>
+<span class="source-line-no">039</span><span id="line-39">   /**</span>
+<span class="source-line-no">040</span><span id="line-40">    * Returns the palette slot for a value.</span>
+<span class="source-line-no">041</span><span id="line-41">    *</span>
+<span class="source-line-no">042</span><span id="line-42">    * &lt;p&gt;</span>
+<span class="source-line-no">043</span><span id="line-43">    * FNV-1a, 32-bit, over the UTF-16 code units of the exact string (no case folding, no trimming), then</span>
+<span class="source-line-no">044</span><span id="line-44">    * {@code (hash mod SIZE) + 1} with the hash treated as unsigned.  Matching is case-sensitive: {@code "Pet"} and</span>
+<span class="source-line-no">045</span><span id="line-45">    * {@code "PET"} are different values with independent slots.  A &lt;jk&gt;null&lt;/jk&gt; value hashes as the empty string.</span>
+<span class="source-line-no">046</span><span id="line-46">    *</span>
+<span class="source-line-no">047</span><span id="line-47">    * &lt;p&gt;</span>
+<span class="source-line-no">048</span><span id="line-48">    * Reports only the hash slot, never a slot pinned with {@link Render#category(String,int)}.</span>
+<span class="source-line-no">049</span><span id="line-49">    *</span>
+<span class="source-line-no">050</span><span id="line-50">    * @param value The cell value as displayed.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">051</span><span id="line-51">    * @return The slot, from 1 to {@link #SIZE} inclusive.</span>
+<span class="source-line-no">052</span><span id="line-52">    */</span>
+<span class="source-line-no">053</span><span id="line-53">   public static int slot(String value) {</span>
+<span class="source-line-no">054</span><span id="line-54">      var h = FNV_OFFSET;</span>
+<span class="source-line-no">055</span><span id="line-55">      if (value != null)</span>
+<span class="source-line-no">056</span><span id="line-56">         for (var i = 0; i &lt; value.length(); i++)</span>
+<span class="source-line-no">057</span><span id="line-57">            h = (h ^ value.charAt(i)) * FNV_PRIME;</span>
+<span class="source-line-no">058</span><span id="line-58">      return Integer.remainderUnsigned(h, SIZE) + 1;</span>
+<span class="source-line-no">059</span><span id="line-59">   }</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">   private PillPalette() {}</span>
+<span class="source-line-no">062</span><span id="line-62">}</span>
 
 
 

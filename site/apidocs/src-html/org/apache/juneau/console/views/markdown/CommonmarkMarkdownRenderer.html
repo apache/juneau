@@ -64,71 +64,69 @@
 <span class="source-line-no">051</span><span id="line-51"> *    &lt;li class='jc'&gt;{@link MarkdownRenderer}</span>
 <span class="source-line-no">052</span><span id="line-52"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://github.github.com/gfm/#tables-extension-"&gt;GFM tables extension&lt;/a&gt;</span>
 <span class="source-line-no">053</span><span id="line-53"> * &lt;/ul&gt;</span>
-<span class="source-line-no">054</span><span id="line-54"> *</span>
-<span class="source-line-no">055</span><span id="line-55"> * @since 10.0.0</span>
-<span class="source-line-no">056</span><span id="line-56"> */</span>
-<span class="source-line-no">057</span><span id="line-57">public class CommonmarkMarkdownRenderer implements MarkdownRenderer {</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   private final Parser parser;</span>
-<span class="source-line-no">060</span><span id="line-60">   private final HtmlRenderer renderer;</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">   /**</span>
-<span class="source-line-no">063</span><span id="line-63">    * Constructor.</span>
-<span class="source-line-no">064</span><span id="line-64">    *</span>
-<span class="source-line-no">065</span><span id="line-65">    * &lt;p&gt;</span>
-<span class="source-line-no">066</span><span id="line-66">    * Builds a parser/renderer pair with the GFM tables extension enabled, raw HTML escaped, and unsafe URLs</span>
-<span class="source-line-no">067</span><span id="line-67">    * stripped.</span>
-<span class="source-line-no">068</span><span id="line-68">    */</span>
-<span class="source-line-no">069</span><span id="line-69">   public CommonmarkMarkdownRenderer() {</span>
-<span class="source-line-no">070</span><span id="line-70">      List&lt;Extension&gt; extensions = List.of(TablesExtension.create());</span>
-<span class="source-line-no">071</span><span id="line-71">      parser = Parser.builder().extensions(extensions).build();</span>
-<span class="source-line-no">072</span><span id="line-72">      renderer = HtmlRenderer.builder()</span>
-<span class="source-line-no">073</span><span id="line-73">         .extensions(extensions)</span>
-<span class="source-line-no">074</span><span id="line-74">         .escapeHtml(true)</span>
-<span class="source-line-no">075</span><span id="line-75">         .attributeProviderFactory(ctx -&gt; new SafeUrlAttributeProvider())</span>
-<span class="source-line-no">076</span><span id="line-76">         .build();</span>
-<span class="source-line-no">077</span><span id="line-77">   }</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   @Override /* MarkdownRenderer */</span>
-<span class="source-line-no">080</span><span id="line-80">   public String toHtml(String markdown) {</span>
-<span class="source-line-no">081</span><span id="line-81">      if (markdown == null)</span>
-<span class="source-line-no">082</span><span id="line-82">         throw iaex("Markdown source must not be null.");</span>
-<span class="source-line-no">083</span><span id="line-83">      return renderer.render(parser.parse(markdown));</span>
-<span class="source-line-no">084</span><span id="line-84">   }</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   /**</span>
-<span class="source-line-no">087</span><span id="line-87">    * Whether {@code url} is safe to emit as an {@code href} or {@code src}: {@code http}/{@code https}/</span>
-<span class="source-line-no">088</span><span id="line-88">    * {@code mailto}, a fragment, a same-origin path (not protocol-relative), or a scheme-less relative URL.</span>
-<span class="source-line-no">089</span><span id="line-89">    *</span>
-<span class="source-line-no">090</span><span id="line-90">    * @param url The candidate URL.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">091</span><span id="line-91">    * @return &lt;jk&gt;true&lt;/jk&gt; if the URL may be copied onto an element.</span>
-<span class="source-line-no">092</span><span id="line-92">    */</span>
-<span class="source-line-no">093</span><span id="line-93">   public static boolean isSafeUrl(String url) {</span>
-<span class="source-line-no">094</span><span id="line-94">      if (ib(url))</span>
-<span class="source-line-no">095</span><span id="line-95">         return false;</span>
-<span class="source-line-no">096</span><span id="line-96">      var t = url.trim();</span>
-<span class="source-line-no">097</span><span id="line-97">      var lower = t.toLowerCase(Locale.ROOT);</span>
-<span class="source-line-no">098</span><span id="line-98">      if (lower.startsWith("javascript:") || lower.startsWith("data:") || lower.startsWith("vbscript:"))</span>
-<span class="source-line-no">099</span><span id="line-99">         return false;</span>
-<span class="source-line-no">100</span><span id="line-100">      if (lower.startsWith("http://") || lower.startsWith("https://") || lower.startsWith("mailto:"))</span>
-<span class="source-line-no">101</span><span id="line-101">         return true;</span>
-<span class="source-line-no">102</span><span id="line-102">      if (t.startsWith("//") || t.startsWith("/\\"))</span>
-<span class="source-line-no">103</span><span id="line-103">         return false;</span>
-<span class="source-line-no">104</span><span id="line-104">      if (t.charAt(0) == '#' || t.charAt(0) == '/')</span>
-<span class="source-line-no">105</span><span id="line-105">         return true;</span>
-<span class="source-line-no">106</span><span id="line-106">      return lower.indexOf(':') &lt; 0;</span>
-<span class="source-line-no">107</span><span id="line-107">   }</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">   private static final class SafeUrlAttributeProvider implements AttributeProvider {</span>
-<span class="source-line-no">110</span><span id="line-110">      @Override</span>
-<span class="source-line-no">111</span><span id="line-111">      public void setAttributes(Node node, String tagName, Map&lt;String,String&gt; attributes) {</span>
-<span class="source-line-no">112</span><span id="line-112">         if (eq(tagName, "a") &amp;&amp; attributes.containsKey("href") &amp;&amp; ! isSafeUrl(attributes.get("href")))</span>
-<span class="source-line-no">113</span><span id="line-113">            attributes.remove("href");</span>
-<span class="source-line-no">114</span><span id="line-114">         if (eq(tagName, "img") &amp;&amp; attributes.containsKey("src") &amp;&amp; ! isSafeUrl(attributes.get("src")))</span>
-<span class="source-line-no">115</span><span id="line-115">            attributes.remove("src");</span>
-<span class="source-line-no">116</span><span id="line-116">      }</span>
-<span class="source-line-no">117</span><span id="line-117">   }</span>
-<span class="source-line-no">118</span><span id="line-118">}</span>
+<span class="source-line-no">054</span><span id="line-54"> */</span>
+<span class="source-line-no">055</span><span id="line-55">public class CommonmarkMarkdownRenderer implements MarkdownRenderer {</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">   private final Parser parser;</span>
+<span class="source-line-no">058</span><span id="line-58">   private final HtmlRenderer renderer;</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">   /**</span>
+<span class="source-line-no">061</span><span id="line-61">    * Constructor.</span>
+<span class="source-line-no">062</span><span id="line-62">    *</span>
+<span class="source-line-no">063</span><span id="line-63">    * &lt;p&gt;</span>
+<span class="source-line-no">064</span><span id="line-64">    * Builds a parser/renderer pair with the GFM tables extension enabled, raw HTML escaped, and unsafe URLs</span>
+<span class="source-line-no">065</span><span id="line-65">    * stripped.</span>
+<span class="source-line-no">066</span><span id="line-66">    */</span>
+<span class="source-line-no">067</span><span id="line-67">   public CommonmarkMarkdownRenderer() {</span>
+<span class="source-line-no">068</span><span id="line-68">      List&lt;Extension&gt; extensions = List.of(TablesExtension.create());</span>
+<span class="source-line-no">069</span><span id="line-69">      parser = Parser.builder().extensions(extensions).build();</span>
+<span class="source-line-no">070</span><span id="line-70">      renderer = HtmlRenderer.builder()</span>
+<span class="source-line-no">071</span><span id="line-71">         .extensions(extensions)</span>
+<span class="source-line-no">072</span><span id="line-72">         .escapeHtml(true)</span>
+<span class="source-line-no">073</span><span id="line-73">         .attributeProviderFactory(ctx -&gt; new SafeUrlAttributeProvider())</span>
+<span class="source-line-no">074</span><span id="line-74">         .build();</span>
+<span class="source-line-no">075</span><span id="line-75">   }</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">   @Override /* MarkdownRenderer */</span>
+<span class="source-line-no">078</span><span id="line-78">   public String toHtml(String markdown) {</span>
+<span class="source-line-no">079</span><span id="line-79">      if (markdown == null)</span>
+<span class="source-line-no">080</span><span id="line-80">         throw iaex("Markdown source must not be null.");</span>
+<span class="source-line-no">081</span><span id="line-81">      return renderer.render(parser.parse(markdown));</span>
+<span class="source-line-no">082</span><span id="line-82">   }</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">   /**</span>
+<span class="source-line-no">085</span><span id="line-85">    * Whether {@code url} is safe to emit as an {@code href} or {@code src}: {@code http}/{@code https}/</span>
+<span class="source-line-no">086</span><span id="line-86">    * {@code mailto}, a fragment, a same-origin path (not protocol-relative), or a scheme-less relative URL.</span>
+<span class="source-line-no">087</span><span id="line-87">    *</span>
+<span class="source-line-no">088</span><span id="line-88">    * @param url The candidate URL.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">089</span><span id="line-89">    * @return &lt;jk&gt;true&lt;/jk&gt; if the URL may be copied onto an element.</span>
+<span class="source-line-no">090</span><span id="line-90">    */</span>
+<span class="source-line-no">091</span><span id="line-91">   public static boolean isSafeUrl(String url) {</span>
+<span class="source-line-no">092</span><span id="line-92">      if (ib(url))</span>
+<span class="source-line-no">093</span><span id="line-93">         return false;</span>
+<span class="source-line-no">094</span><span id="line-94">      var t = url.trim();</span>
+<span class="source-line-no">095</span><span id="line-95">      var lower = t.toLowerCase(Locale.ROOT);</span>
+<span class="source-line-no">096</span><span id="line-96">      if (lower.startsWith("javascript:") || lower.startsWith("data:") || lower.startsWith("vbscript:"))</span>
+<span class="source-line-no">097</span><span id="line-97">         return false;</span>
+<span class="source-line-no">098</span><span id="line-98">      if (lower.startsWith("http://") || lower.startsWith("https://") || lower.startsWith("mailto:"))</span>
+<span class="source-line-no">099</span><span id="line-99">         return true;</span>
+<span class="source-line-no">100</span><span id="line-100">      if (t.startsWith("//") || t.startsWith("/\\"))</span>
+<span class="source-line-no">101</span><span id="line-101">         return false;</span>
+<span class="source-line-no">102</span><span id="line-102">      if (t.charAt(0) == '#' || t.charAt(0) == '/')</span>
+<span class="source-line-no">103</span><span id="line-103">         return true;</span>
+<span class="source-line-no">104</span><span id="line-104">      return lower.indexOf(':') &lt; 0;</span>
+<span class="source-line-no">105</span><span id="line-105">   }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">   private static final class SafeUrlAttributeProvider implements AttributeProvider {</span>
+<span class="source-line-no">108</span><span id="line-108">      @Override</span>
+<span class="source-line-no">109</span><span id="line-109">      public void setAttributes(Node node, String tagName, Map&lt;String,String&gt; attributes) {</span>
+<span class="source-line-no">110</span><span id="line-110">         if (eq(tagName, "a") &amp;&amp; attributes.containsKey("href") &amp;&amp; ! isSafeUrl(attributes.get("href")))</span>
+<span class="source-line-no">111</span><span id="line-111">            attributes.remove("href");</span>
+<span class="source-line-no">112</span><span id="line-112">         if (eq(tagName, "img") &amp;&amp; attributes.containsKey("src") &amp;&amp; ! isSafeUrl(attributes.get("src")))</span>
+<span class="source-line-no">113</span><span id="line-113">            attributes.remove("src");</span>
+<span class="source-line-no">114</span><span id="line-114">      }</span>
+<span class="source-line-no">115</span><span id="line-115">   }</span>
+<span class="source-line-no">116</span><span id="line-116">}</span>
 
 
 

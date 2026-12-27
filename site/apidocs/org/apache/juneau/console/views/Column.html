@@ -47,13 +47,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-75">Column</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-73">Column</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">One datatable column's search configuration &mdash; its value <a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery"><code>SearchType</code></a> and the optional
  per-column <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a>.
@@ -124,13 +124,26 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a>
    <li class='jc'><a href="ViewDef.html" title="class in org.apache.juneau.console.views"><code>ViewDef</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_MIN_WIDTH" class="member-name-link">DEFAULT_MIN_WIDTH</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The resize floor the client uses when <a href="#minWidth(java.lang.Integer)"><code>minWidth(Integer)</code></a> is unset, in pixels.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -142,6 +155,26 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Aggregate.html" title="enum class in org.apache.juneau.console.views">Aggregate</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregate()" class="member-name-link">aggregate</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the footer aggregate.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregate(org.apache.juneau.console.views.Aggregate)" class="member-name-link">aggregate</a><wbr>(<a href="Aggregate.html" title="enum class in org.apache.juneau.console.views">Aggregate</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the footer total this column shows.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregateFormat()" class="member-name-link">aggregateFormat</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the footer total's display format.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aggregateFormat(java.lang.String)" class="member-name-link">aggregateFormat</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the display format of this column's footer total, when it differs from the cells above it.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#className(java.lang.String)" class="member-name-link">className</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;css)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -178,6 +211,26 @@ loadScripts(document, 'script');</script>
 <div class="block">Resolves the effective operator set the header popup offers for this column, inheriting the
  specified table-level set when this column has none of its own.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ExportFormat.html" title="class in org.apache.juneau.console.views">ExportFormat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportFormat()" class="member-name-link">exportFormat</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the export format.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportFormat(org.apache.juneau.console.views.ExportFormat)" class="member-name-link">exportFormat</a><wbr>(<a href="ExportFormat.html" title="class in org.apache.juneau.console.views">ExportFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets how this column's value is written by a server export.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupable()" class="member-name-link">groupable</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether viewers can group by this column.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#groupable(boolean)" class="member-name-link">groupable</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether viewers can group the table's rows by this column.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#href(java.lang.String)" class="member-name-link">href</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -195,6 +248,22 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label(java.lang.String)" class="member-name-link">label</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the human-readable column label.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxWidth()" class="member-name-link">maxWidth</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxWidth(java.lang.Integer)" class="member-name-link">maxWidth</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the widest width, in pixels, a user can resize this column to.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minWidth()" class="member-name-link">minWidth</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minWidth(java.lang.Integer)" class="member-name-link">minWidth</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the narrowest width, in pixels, a user can resize this column to.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#name()" class="member-name-link">name</a>()</code></div>
@@ -216,6 +285,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Sets this column's own <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a> &mdash; it entirely replaces the table-level
  set for this column.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#priority()" class="member-name-link">priority</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#priority(java.lang.Integer)" class="member-name-link">priority</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the responsive priority of this column.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#render(java.lang.String)" class="member-name-link">render</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spec)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -225,6 +302,14 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#render(org.apache.juneau.console.views.Render)" class="member-name-link">render</a><wbr>(<a href="Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets this column's cell renderer.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resizable()" class="member-name-link">resizable</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resizable(boolean)" class="member-name-link">resizable</a><wbr>(boolean&nbsp;v)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether a user can resize this column.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#searchable()" class="member-name-link">searchable</a>()</code></div>
@@ -274,6 +359,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Builds this column's catalog entry like <a href="#toCatalogMap()"><code>toCatalogMap()</code></a>, but emits the column's <i>effective</i>
  operator set: its own set if it has one, else <code>tableDefault</code>.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#width()" class="member-name-link">width</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#width(java.lang.Integer)" class="member-name-link">width</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the initial width of this column, in pixels.</div>
+</div>
 </div>
 </div>
 </div>
@@ -286,6 +379,29 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="DEFAULT_MIN_WIDTH">
+<h3>DEFAULT_MIN_WIDTH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-80">DEFAULT_MIN_WIDTH</a></span></div>
+<div class="block">The resize floor the client uses when <a href="#minWidth(java.lang.Integer)"><code>minWidth(Integer)</code></a> is unset, in pixels.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.Column.DEFAULT_MIN_WIDTH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -294,7 +410,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-104">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-114">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Starts a new column definition.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -310,7 +426,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-115">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-125">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the human-readable column label.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -323,7 +439,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="description(java.lang.String)">
 <h3>description</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-127">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-137">description</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets optional help text for this column, shown in the View Settings dialog's detail strip when the column is
  selected.</div>
 <dl class="notes">
@@ -337,7 +453,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchType(org.apache.juneau.commons.beanquery.SearchType)">
 <h3>searchType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-139">searchType</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-149">searchType</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;value)</span></div>
 <div class="block">Sets the column's value type, which governs both leaf semantics and the offerable built-in operators.  A
  column with no search type is not searchable.</div>
 <dl class="notes">
@@ -351,7 +467,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operators(org.apache.juneau.commons.beanquery.SearchOperatorSet)">
 <h3>operators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-152">operators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-162">operators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;value)</span></div>
 <div class="block">Sets this column's own <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a> &mdash; it entirely replaces the table-level
  set for this column.</div>
 <dl class="notes">
@@ -366,7 +482,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(java.lang.String)">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-163">render</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spec)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-173">render</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;spec)</span></div>
 <div class="block">Sets this column's cell renderer from the compact <code>"id:field"</code> string sugar.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -379,7 +495,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(org.apache.juneau.console.views.Render)">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-174">render</a></span><wbr><span class="parameters">(<a href="Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-184">render</a></span><wbr><span class="parameters">(<a href="Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</span></div>
 <div class="block">Sets this column's cell renderer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -390,9 +506,38 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="exportFormat(org.apache.juneau.console.views.ExportFormat)">
+<h3>exportFormat</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-200">exportFormat</a></span><wbr><span class="parameters">(<a href="ExportFormat.html" title="class in org.apache.juneau.console.views">ExportFormat</a>&nbsp;value)</span></div>
+<div class="block">Sets how this column's value is written by a server export.
+
+ <p>
+ Only the format's id reaches the client column catalog (the conversion itself never does), so the browser's copy
+ and CSV download follow the same cell rules.  Unset means the server chooses from each value's type (see
+ <a href="ExportFormat.html#defaultFor(java.lang.Class)"><code>ExportFormat.defaultFor(Class)</code></a>) and the catalog carries no id.  Renderers and display templates never affect it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The export format.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportFormat()">
+<h3>exportFormat</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ExportFormat.html" title="class in org.apache.juneau.console.views">ExportFormat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-210">exportFormat</a></span>()</div>
+<div class="block">Returns the export format.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The export format, or <jk>null</jk> if unset (choose from the property type).</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="href(java.lang.String)">
 <h3>href</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-189">href</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-224">href</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template)</span></div>
 <div class="block">Sets the row-data interpolation template this column's rendered cell links to.
 
  <p>
@@ -409,7 +554,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="className(java.lang.String)">
 <h3>className</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-200">className</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;css)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-235">className</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;css)</span></div>
 <div class="block">Sets a CSS class applied to this column's cells.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -422,7 +567,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="html(boolean)">
 <h3>html</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-215">html</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-250">html</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether this column's cell values are rendered as raw HTML.
 
  <p>
@@ -439,7 +584,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="defaultVisible(boolean)">
 <h3>defaultVisible</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-233">defaultVisible</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-268">defaultVisible</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Sets whether this column starts visible.
 
  <p>
@@ -457,9 +602,181 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="width(java.lang.Integer)">
+<h3>width</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-283">width</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</span></div>
+<div class="block">Sets the initial width of this column, in pixels.
+
+ <p>
+ A width the user has stored through resizing wins over this value; this one is only the starting width.
+ Unset (the default) leaves the column at its natural width.  Checked by <a href="TableSpec.html#validate()"><code>TableSpec.validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>px</code> - The width in pixels.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="minWidth(java.lang.Integer)">
+<h3>minWidth</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-297">minWidth</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</span></div>
+<div class="block">Sets the narrowest width, in pixels, a user can resize this column to.
+
+ <p>
+ The client uses <a href="#DEFAULT_MIN_WIDTH">48</a> when unset.  Checked by <a href="TableSpec.html#validate()"><code>TableSpec.validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>px</code> - The minimum width in pixels.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="maxWidth(java.lang.Integer)">
+<h3>maxWidth</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-312">maxWidth</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;px)</span></div>
+<div class="block">Sets the widest width, in pixels, a user can resize this column to.
+
+ <p>
+ Unset (the default) leaves the width unbounded apart from the client's auto-fit ceiling.  Checked by
+ <a href="TableSpec.html#validate()"><code>TableSpec.validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>px</code> - The maximum width in pixels.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="resizable(boolean)">
+<h3>resizable</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-327">resizable</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="block">Sets whether a user can resize this column.
+
+ <p>
+ Defaults to <jk>true</jk>; only <code>false</code> is ever emitted by <a href="#toCatalogMap()"><code>toCatalogMap()</code></a>.  The table-level
+ <a href="TableSpec.html#columnResize(boolean)"><code>TableSpec.columnResize(boolean)</code></a> switch applies first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>v</code> - Whether the column can be resized.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="priority(java.lang.Integer)">
+<h3>priority</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-343">priority</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;value)</span></div>
+<div class="block">Sets the responsive priority of this column.
+
+ <p>
+ Only used when the table sets <a href="TableSpec.html#responsive(boolean)"><code>responsive</code></a>.  Priority 1 never folds into the
+ row detail; a higher number folds earlier when the table is too narrow.  Unset columns fold in reverse
+ declaration order, and the first column never folds.  Checked by <a href="TableSpec.html#validate()"><code>TableSpec.validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The priority, 1 or more.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregate(org.apache.juneau.console.views.Aggregate)">
+<h3>aggregate</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-360">aggregate</a></span><wbr><span class="parameters">(<a href="Aggregate.html" title="enum class in org.apache.juneau.console.views">Aggregate</a>&nbsp;value)</span></div>
+<div class="block">Sets the footer total this column shows.
+
+ <p>
+ Declaring one on any column gives the table a footer.  <a href="Aggregate.html#SUM"><code>Aggregate.SUM</code></a> and <a href="Aggregate.html#AVG"><code>Aggregate.AVG</code></a> need a
+ <a href="../../commons/beanquery/SearchType.html#NUMERIC"><code>SearchType.NUMERIC</code></a> column; <a href="Aggregate.html#MIN"><code>Aggregate.MIN</code></a> and <a href="Aggregate.html#MAX"><code>Aggregate.MAX</code></a> also take
+ <a href="../../commons/beanquery/SearchType.html#TIMESTAMP"><code>SearchType.TIMESTAMP</code></a> and <a href="../../commons/beanquery/SearchType.html#VERSION"><code>SearchType.VERSION</code></a>; <a href="Aggregate.html#COUNT"><code>Aggregate.COUNT</code></a> takes any type.  Checked by
+ <a href="TableSpec.html#validate()"><code>TableSpec.validate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The aggregate.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregate()">
+<h3>aggregate</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Aggregate.html" title="enum class in org.apache.juneau.console.views">Aggregate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-370">aggregate</a></span>()</div>
+<div class="block">Returns the footer aggregate.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The aggregate, or <jk>null</jk> if the column has no footer total.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregateFormat(java.lang.String)">
+<h3>aggregateFormat</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-385">aggregateFormat</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Sets the display format of this column's footer total, when it differs from the cells above it.
+
+ <p>
+ One of <js>"number"</js>, <js>"integer"</js>, <js>"percent"</js>, <js>"currency:CODE"</js> (for example
+ <js>"currency:USD"</js>), <js>"date"</js>, <js>"datetime"</js> or <js>"raw"</js>.  The browser formats it in the
+ reader's own locale; unset, a number shows with the locale's grouping.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The format token.  Can be <jk>null</jk> to unset.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="aggregateFormat()">
+<h3>aggregateFormat</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-395">aggregateFormat</a></span>()</div>
+<div class="block">Returns the footer total's display format.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The format token, or <jk>null</jk> if unset.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupable(boolean)">
+<h3>groupable</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Column.html" title="class in org.apache.juneau.console.views">Column</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-409">groupable</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block">Sets whether viewers can group the table's rows by this column.
+
+ <p>
+ A grouped table sorts by the group columns first, then by the viewer's own sort, and shows a collapsible header row
+ where the group value changes.  <a href="TableSpec.html#groupBy(java.lang.String...)"><code>TableSpec.groupBy(String...)</code></a> must name only groupable columns.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - <jk>true</jk> to allow grouping by this column.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="groupable()">
+<h3>groupable</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-419">groupable</a></span>()</div>
+<div class="block">Returns whether viewers can group by this column.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if the column is groupable.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="toCatalogMap()">
 <h3>toCatalogMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-257">toCatalogMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-442">toCatalogMap</a></span>()</div>
 <div class="block">Builds this column's catalog entry: <code>key</code> and <code>label</code> (and <code>description</code> when set) plus the display (<code>render</code>,
  <code>href</code>, <code>className</code>, <code>defaultVisible</code>) and search (<code>searchType</code>,
  <code>searchOperators</code>, <code>customOperators</code>) metadata, flattened onto one entry, in the form the
@@ -484,7 +801,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toCatalogMap(org.apache.juneau.commons.beanquery.SearchOperatorSet)">
 <h3>toCatalogMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-273">toCatalogMap</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;tableDefault)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-458">toCatalogMap</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;tableDefault)</span></div>
 <div class="block">Builds this column's catalog entry like <a href="#toCatalogMap()"><code>toCatalogMap()</code></a>, but emits the column's <i>effective</i>
  operator set: its own set if it has one, else <code>tableDefault</code>.
 
@@ -501,9 +818,59 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="width()">
+<h3>width</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-518">width</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The initial width in pixels, or <jk>null</jk> if unset.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="minWidth()">
+<h3>minWidth</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-523">minWidth</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The minimum resize width in pixels, or <jk>null</jk> if unset.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="maxWidth()">
+<h3>maxWidth</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-528">maxWidth</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The maximum resize width in pixels, or <jk>null</jk> if unset.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="resizable()">
+<h3>resizable</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-533">resizable</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Whether a user can resize this column.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="priority()">
+<h3>priority</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-538">priority</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The responsive priority, or <jk>null</jk> if unset.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="name()">
 <h3>name</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-315">name</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-543">name</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The column name.</dd>
@@ -513,7 +880,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="label()">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-320">label</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-548">label</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The column label, or <jk>null</jk>.</dd>
@@ -523,7 +890,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="description()">
 <h3>description</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-325">description</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-553">description</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The column help text, or <jk>null</jk>.</dd>
@@ -533,7 +900,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchType()">
 <h3>searchType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-330">searchType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-558">searchType</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The column value type, or <jk>null</jk> if the column is not searchable.</dd>
@@ -543,7 +910,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="operators()">
 <h3>operators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-339">operators</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-567">operators</a></span>()</div>
 <div class="block">This column's own operator set, or <jk>null</jk> if absent (inherit the table-level set).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -554,7 +921,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchable()">
 <h3>searchable</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-344">searchable</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-572">searchable</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><jk>true</jk> if this column has a search type (and is therefore searchable).</dd>
@@ -564,7 +931,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="effectiveOperators()">
 <h3>effectiveOperators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../commons/beanquery/SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-354">effectiveOperators</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../commons/beanquery/SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-582">effectiveOperators</a></span>()</div>
 <div class="block">Resolves the effective operator set the header popup offers for this column, against the
  built-in <a href="../../commons/beanquery/SearchOperatorSet.html#standard()"><code>standard</code></a> set as the fallback default.</div>
 <dl class="notes">
@@ -576,7 +943,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="effectiveOperators(org.apache.juneau.commons.beanquery.SearchOperatorSet)">
 <h3>effectiveOperators</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../commons/beanquery/SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-366">effectiveOperators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;tableDefault)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../commons/beanquery/SearchOperator.html" title="class in org.apache.juneau.commons.beanquery">SearchOperator</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-594">effectiveOperators</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;tableDefault)</span></div>
 <div class="block">Resolves the effective operator set the header popup offers for this column, inheriting the
  specified table-level set when this column has none of its own.</div>
 <dl class="notes">
@@ -591,7 +958,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="offers(java.lang.String)">
 <h3>offers</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-381">offers</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;opName)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-609">offers</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;opName)</span></div>
 <div class="block">Whether the named operator is on this column's effective set &mdash; i.e. whether the popup offers it (and
  accepts it rather than rejecting it as invalid).</div>
 <dl class="notes">
@@ -605,7 +972,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchMeta(java.lang.String,java.lang.String,java.util.List,java.util.List)">
 <h3>searchMeta</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-412">searchMeta</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-640">searchMeta</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;searchTypeWire,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;operatorAllowList,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;&nbsp;customOperators)</span></div>
@@ -637,7 +1004,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchMeta()">
 <h3>searchMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-453">searchMeta</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-681">searchMeta</a></span>()</div>
 <div class="block">Serializes this column's effective search configuration to the <code>VIEW_META</code> <code>search</code> block: the wire
  <a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery"><code>SearchType</code></a> token plus one entry per
  <a href="#effectiveOperators()"><code>effective operator</code></a>, each carrying the metadata the header popup renders.
@@ -654,7 +1021,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="searchMeta(org.apache.juneau.commons.beanquery.SearchOperatorSet)">
 <h3>searchMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-467">searchMeta</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;tableDefault)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Column.html#line-695">searchMeta</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery">SearchOperatorSet</a>&nbsp;tableDefault)</span></div>
 <div class="block">Serializes this column's effective search configuration to the <code>VIEW_META</code> <code>search</code> block, inheriting
  the specified table-level operator set when this column has none of its
  own.</div>

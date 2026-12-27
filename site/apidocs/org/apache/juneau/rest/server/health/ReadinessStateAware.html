@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../mcp/AbstractMcpRestServlet.html" title="class in org.apache.juneau.rest.server.mcp">AbstractMcpRestServlet</a></code>, <code><a href="../../../examples/mcp/ExampleMcpServer.html" title="class in org.apache.juneau.examples.mcp">ExampleMcpServer</a></code>, <code><a href="../mcp/v20250618/McpRestServlet.html" title="class in org.apache.juneau.rest.server.mcp.v20250618">McpRestServlet</a></code>, <code><a href="../mcp/v20260728/McpRestServlet.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">McpRestServlet</a></code>, <code><a href="../../../examples/mcp/secured/SecuredExampleMcpServer.html" title="class in org.apache.juneau.examples.mcp.secured">SecuredExampleMcpServer</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/ReadinessStateAware.html#line-48">ReadinessStateAware</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/ReadinessStateAware.html#line-46">ReadinessStateAware</a></span></div>
 <div class="block">Implemented by servlets that want to be told the embedded server's per-service <a href="ReadinessState.html" title="class in org.apache.juneau.rest.server.health"><code>ReadinessState</code></a>, so they
  can react when shutdown begins (see <a href="ReadinessState.html#onOutOfService(java.lang.Object,java.lang.Runnable)"><code>ReadinessState.onOutOfService(Object, Runnable)</code></a>).
 
@@ -105,10 +105,6 @@ loadScripts(document, 'script');</script>
       }
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -145,7 +141,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="acceptReadinessState(org.apache.juneau.rest.server.health.ReadinessState)">
 <h3>acceptReadinessState</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/ReadinessStateAware.html#line-59">acceptReadinessState</a></span><wbr><span class="parameters">(<a href="ReadinessState.html" title="class in org.apache.juneau.rest.server.health">ReadinessState</a>&nbsp;state)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/health/ReadinessStateAware.html#line-57">acceptReadinessState</a></span><wbr><span class="parameters">(<a href="ReadinessState.html" title="class in org.apache.juneau.rest.server.health">ReadinessState</a>&nbsp;state)</span></div>
 <div class="block">Receives the lifecycle-owned readiness state.
 
  <p>

@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-170">JspMixin</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-168">JspMixin</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Mixin that wires JSP view-rendering onto any Juneau REST resource.
 
@@ -218,10 +218,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JspViewSupport">JSP View Support</a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -339,7 +335,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_BASE_PATH">
 <h3>DEFAULT_BASE_PATH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-177">DEFAULT_BASE_PATH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-175">DEFAULT_BASE_PATH</a></span></div>
 <div class="block">Default base path applied when no <a href="JspMixin.Builder.html#basePath(java.lang.String)"><code>JspMixin.Builder.basePath(String)</code></a> call has been made.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -354,7 +350,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_CACHE_TEMPLATES">
 <h3>DEFAULT_CACHE_TEMPLATES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-183">DEFAULT_CACHE_TEMPLATES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-181">DEFAULT_CACHE_TEMPLATES</a></span></div>
 <div class="block">Default cache-templates setting &mdash; <code>true</code>. Reported for
  <a href="../ViewMixinBuilder.html" title="interface in org.apache.juneau.rest.server.view"><code>ViewMixinBuilder</code></a> conformance only; see <a href="JspMixin.Builder.html#cacheTemplates(boolean)"><code>JspMixin.Builder.cacheTemplates(boolean)</code></a>.</div>
 <dl class="notes">
@@ -378,7 +374,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>JspMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-204">JspMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-202">JspMixin</a></span>()</div>
 <div class="block">No-arg constructor &mdash; uses <a href="#DEFAULT_BASE_PATH"><code>DEFAULT_BASE_PATH</code></a> as the base path.
 
  <p>
@@ -388,7 +384,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.rest.server.view.jsp.JspMixin.Builder)">
 <h3>JspMixin</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-213">JspMixin</a></span><wbr><span class="parameters">(<a href="JspMixin.Builder.html" title="class in org.apache.juneau.rest.server.view.jsp">JspMixin.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-211">JspMixin</a></span><wbr><span class="parameters">(<a href="JspMixin.Builder.html" title="class in org.apache.juneau.rest.server.view.jsp">JspMixin.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Builder constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -407,7 +403,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JspMixin.Builder.html" title="class in org.apache.juneau.rest.server.view.jsp">JspMixin.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-193">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JspMixin.Builder.html" title="class in org.apache.juneau.rest.server.view.jsp">JspMixin.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-191">create</a></span>()</div>
 <div class="block">Creates a new builder.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -418,7 +414,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getBasePath()">
 <h3>getBasePath</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-228">getBasePath</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-226">getBasePath</a></span>()</div>
 <div class="block">Returns the base path under which <code>.jsp</code> resources are resolved.
 
  <p>
@@ -434,7 +430,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isCacheTemplates()">
 <h3>isCacheTemplates</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-242">isCacheTemplates</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-240">isCacheTemplates</a></span>()</div>
 <div class="block">Returns the configured cache-templates flag.
 
  <p>
@@ -450,7 +446,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="render(java.lang.String,org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>render</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-267">render</a></span><wbr><span class="parameters">(<a href="../../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("/*")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/view/jsp/JspMixin.html#line-265">render</a></span><wbr><span class="parameters">(<a href="../../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("/*")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
  <a href="../../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>

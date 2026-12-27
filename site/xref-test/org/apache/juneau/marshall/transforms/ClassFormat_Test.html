@@ -376,7 +376,60 @@
 <a class="jxr_linenumber" name="L368" href="#L368">368</a> 		<strong class="jxr_keyword">var</strong> p3 = p1.copy().classNameGuard(<strong class="jxr_keyword">null</strong>).build();
 <a class="jxr_linenumber" name="L369" href="#L369">369</a> 		assertEquals(Date.<strong class="jxr_keyword">class</strong>, p3.read(<span class="jxr_string">"\&quot;java.util.Date\&quot;"</span>, Class.<strong class="jxr_keyword">class</strong>));
 <a class="jxr_linenumber" name="L370" href="#L370">370</a> 	}
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> }
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 	@Test <strong class="jxr_keyword">void</strong> i01_defaultGuard_declinesRuntimeControlTypes() {
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(<span class="jxr_string">"java.lang.Runtime"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(<span class="jxr_string">"java.lang.reflect.Method"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(<span class="jxr_string">"java.lang.Runtime[]"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(<span class="jxr_string">"[Ljava.lang.ProcessBuilder;"</span>, ClassFormat.BINARY_NAME, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		assertEquals(String.<strong class="jxr_keyword">class</strong>, ClassFormat.parse(<span class="jxr_string">"java.lang.String"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 	}
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 	@Test <strong class="jxr_keyword">void</strong> i02_defaultGuard_explicitGuardReplacesDefault() {
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		assertEquals(Runtime.<strong class="jxr_keyword">class</strong>, ClassFormat.parse(<span class="jxr_string">"java.lang.Runtime"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>, n -&gt; <strong class="jxr_keyword">true</strong>));
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 	}
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> 
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> 	@Test <strong class="jxr_keyword">void</strong> i03_defaultGuard_appliesToClassTypedParse() {
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		assertThrows(Exception.<strong class="jxr_keyword">class</strong>, () -&gt; JsonParser.DEFAULT.read(<span class="jxr_string">"\&quot;java.lang.Runtime\&quot;"</span>, Class.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		assertTrue(MarshallingContext.DEFAULT.isClassNameAllowed(<span class="jxr_string">"java.util.Date"</span>));
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 		assertFalse(MarshallingContext.DEFAULT.isClassNameAllowed(<span class="jxr_string">"java.lang.Runtime"</span>));
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> 	}
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> 
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> 	@Test <strong class="jxr_keyword">void</strong> i04_arrayDimensions_areBounded() {
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		<strong class="jxr_keyword">var</strong> ok = <span class="jxr_string">"java.lang.String"</span> + <span class="jxr_string">"[]"</span>.repeat(ClassFormat.MAX_ARRAY_DIMENSIONS);
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> 		assertNotNull(ClassFormat.parse(ok, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 		<strong class="jxr_keyword">var</strong> tooMany = <span class="jxr_string">"java.lang.String"</span> + <span class="jxr_string">"[]"</span>.repeat(ClassFormat.MAX_ARRAY_DIMENSIONS + 1);
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(tooMany, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 	}
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> 	@Test <strong class="jxr_keyword">void</strong> i05_nameLength_isBounded() {
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 		<strong class="jxr_keyword">var</strong> longName = <span class="jxr_string">"a"</span>.repeat(ClassFormat.MAX_NAME_LENGTH + 1);
+<a class="jxr_linenumber" name="L399" href="#L399">399</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(longName, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L400" href="#L400">400</a> 	}
+<a class="jxr_linenumber" name="L401" href="#L401">401</a> 
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> 	@Test <strong class="jxr_keyword">void</strong> i06_nestedFallback_attemptsAreBounded() {
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 		<strong class="jxr_keyword">var</strong> counter = <strong class="jxr_keyword">new</strong> AtomicInteger();
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 		<strong class="jxr_keyword">var</strong> name = <span class="jxr_string">"x.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W"</span>;
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(name, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>, n -&gt; { counter.incrementAndGet(); <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">true</strong>; }));
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 		assertTrue(counter.get() &lt;= ClassFormat.MAX_NESTED_ATTEMPTS + 2, <span class="jxr_string">"guard calls: "</span> + counter.get());
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 	}
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 	@Test <strong class="jxr_keyword">void</strong> i07_defaultGuard_deniesLoaderModuleAndRemoteTypes() {
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> n : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"java.lang.Module"</span>, <span class="jxr_string">"java.lang.ModuleLayer"</span>, <span class="jxr_string">"java.security.SecureClassLoader"</span>, <span class="jxr_string">"java.rmi.Remote"</span>, <span class="jxr_string">"javax.naming.Context"</span>, <span class="jxr_string">"java.beans.Introspector"</span>})
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(n, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>), n);
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 		assertEquals(String.<strong class="jxr_keyword">class</strong>, ClassFormat.parse(<span class="jxr_string">"java.lang.String"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 	}
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 	@Test <strong class="jxr_keyword">void</strong> i08_defaultGuard_deniesLoaderSubtypesByType() {
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; ClassFormat.parse(<span class="jxr_string">"java.security.SecureClassLoader[]"</span>, ClassFormat.FQCN, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 	}
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> 	@Test <strong class="jxr_keyword">void</strong> i09_basicConverter_appliesDefaultGuardWithoutExplicitGuard() {
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> 		<strong class="jxr_keyword">var</strong> converter = MarshallingContext.create().build().getBasicConverter();
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 		assertEquals(String.<strong class="jxr_keyword">class</strong>, converter.to(<span class="jxr_string">"java.lang.String"</span>, Class.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; converter.to(<span class="jxr_string">"java.lang.ProcessBuilder"</span>, Class.<strong class="jxr_keyword">class</strong>));
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 	}
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

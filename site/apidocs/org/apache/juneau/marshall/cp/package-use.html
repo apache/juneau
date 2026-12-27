@@ -56,17 +56,28 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.cp">org.apache.juneau.marshall.cp</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.freemarker">org.apache.juneau.console.freemarker</a></div>
 <div class="col-last even-row-color">
+<div class="block">FreeMarker-only delivery of the admin-console chrome: the reserved-classpath <code>base.ftlh</code> template, the
+ <code>&lt;@tag&gt;</code> macro, and <a href="../../console/freemarker/ConsoleFreemarkerMixin.html" title="class in org.apache.juneau.console.freemarker"><code>ConsoleFreemarkerMixin</code></a>
+ (registers a reserved-path <code>ClassTemplateLoader</code> on top of the host's own <code>FreemarkerMixin</code>
+ configuration).</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.cp">org.apache.juneau.marshall.cp</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Classpath Utilities</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.httppart">org.apache.juneau.marshall.httppart</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.httppart">org.apache.juneau.marshall.httppart</a></div>
+<div class="col-last even-row-color">
 <div class="block">HTTP Part Marshalling Support</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.microservice">org.apache.juneau.microservice</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.microservice">org.apache.juneau.microservice</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Microservice API</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console">org.apache.juneau.petstore.console</a></div>
+<div class="col-last even-row-color">
+<div class="block">Petstore admin console: the <code>/console</code> page tree.</div>
 </div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
 <div class="col-last odd-row-color">
@@ -94,6 +105,19 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="package-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.console.freemarker">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.marshall.cp</a> used by <a href="../../console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Messages.html#org.apache.juneau.console.freemarker">Messages</a></div>
+<div class="col-last even-row-color">
+<div class="block">An enhanced <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ResourceBundle.html" title="class or interface in java.util" class="external-link"><code>ResourceBundle</code></a>.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.marshall.cp">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.marshall.cp</a> used by <a href="package-summary.html">org.apache.juneau.marshall.cp</a></span></div>
@@ -143,6 +167,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="class-use/Messages.html#org.apache.juneau.microservice">Messages</a></div>
+<div class="col-last even-row-color">
+<div class="block">An enhanced <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ResourceBundle.html" title="class or interface in java.util" class="external-link"><code>ResourceBundle</code></a>.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.marshall.cp</a> used by <a href="../../petstore/console/package-summary.html">org.apache.juneau.petstore.console</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Messages.html#org.apache.juneau.petstore.console">Messages</a></div>
 <div class="col-last even-row-color">
 <div class="block">An enhanced <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ResourceBundle.html" title="class or interface in java.util" class="external-link"><code>ResourceBundle</code></a>.</div>
 </div>

@@ -50,28 +50,28 @@
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  <strong class="jxr_keyword">import</strong> jakarta.servlet.http.*;
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * A {@link CsrfBoundary} behind a real {@link RequestBoundaryFilter}, attacked and used from a real headless browser.</em>
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * A {@link CsrfBoundary} behind a real {@link RequestBoundaryFilter}, exercised from a real headless browser.</em>
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment"> * The application is a Juneau {@link RestServlet} in a Jetty servlet container, with the boundary filter mapped at</em>
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  <em class="jxr_javadoccomment"> * {@code /*} in front of it.  Its pages embed the token the filter publishes, the way a page renderer does, and load</em>
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  <em class="jxr_javadoccomment"> * the real {@code juneau-views.js} and {@code juneau-console.js}.  A second Jetty server on another port plays the</em>
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  <em class="jxr_javadoccomment"> * attacker: its pages make the browser send forms and fetches to the application.  Every attack is made by the</em>
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  <em class="jxr_javadoccomment"> * other origin: its pages make the browser send forms and fetches to the application.  Every cross-origin request is made by the</em>
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  <em class="jxr_javadoccomment"> * browser itself, so the {@code Origin} and {@code Sec-Fetch-*} headers the boundary judges are the ones a browser</em>
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment"> * really sends.</em>
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment"> * Both servers listen on {@code 127.0.0.1}, so the attacker is a different origin (another port) but the same site:</em>
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment"> * the application's session cookie still rides on the attacker's requests, exactly as it would for a sibling</em>
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment"> * Both servers listen on {@code 127.0.0.1}, so the other origin is a different origin (another port) but the same site:</em>
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment"> * the application's session cookie still rides on the other origin's requests, exactly as it would for a sibling</em>
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment"> * application on the same host.  The resources the attacks target are plain counters that need no session, so the</em>
 <a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment"> * only thing standing between an attack and a changed counter is the boundary.  A recording filter in front of the</em>
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment"> * boundary notes every request and the answer it got, so an attack the browser never sent cannot pass as refused.</em>
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment"> * Loopback addresses are one site, so those attacks arrive as {@code same-site}.  For a {@code cross-site} attack the</em>
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment"> * browser is told to resolve two registrable names, {@value #SITE_HOST} and {@value #EVIL_HOST}, to {@code 127.0.0.1}:</em>
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment"> * browser is told to resolve two registrable names, {@value #SITE_HOST} and {@value #OTHER_HOST}, to {@code 127.0.0.1}:</em>
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  <em class="jxr_javadoccomment"> * a third Jetty server, behind a boundary that answers only to {@value #SITE_HOST}, is the application, and the</em>
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment"> * attacker's server is reached as {@value #EVIL_HOST}.  Nothing leaves the machine.  A browser sends</em>
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment"> * other origin's server is reached as {@value #OTHER_HOST}.  Nothing leaves the machine.  A browser sends</em>
 <a class="jxr_linenumber" name="L67" href="#L67">67</a>  <em class="jxr_javadoccomment"> * {@code Sec-Fetch-Site} only to a trustworthy origin, so that browser treats those two origins, and no others, as</em>
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  <em class="jxr_javadoccomment"> * secure, as it would over https.  Without that switch the browser sends no {@code Sec-Fetch-*} headers to a plain</em>
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  <em class="jxr_javadoccomment"> * http host name, and the headless shell a bare Playwright launch starts ignores it, so these rows need the full</em>
@@ -81,7 +81,7 @@
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment"> * &lt;h5 class='section'&gt;Off by default:&lt;/h5&gt;</em>
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment"> * Disabled unless the {@value #GATE} system property is set, which only the module's opt-in {@code js-tests} Maven</em>
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment"> * profile does.  The prober is {@code csrf-boundary.cjs}, next to the profile's harness.</em>
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment"> * profile does.  The prober is {@code request-token-boundary.cjs}, next to the profile's harness.</em>
 <a class="jxr_linenumber" name="L77" href="#L77">77</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L78" href="#L78">78</a>  @EnabledIfSystemProperty(named=CsrfBoundary_BrowserTest.GATE, matches=<span class="jxr_string">"true"</span>,
 <a class="jxr_linenumber" name="L79" href="#L79">79</a>  	disabledReason=<span class="jxr_string">"JS-execution harness is opt-in; run with `mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test`"</span>)
@@ -98,8 +98,8 @@
 <a class="jxr_linenumber" name="L90" href="#L90">90</a>  	<em class="jxr_javadoccomment">/** The application's public host name for the cross-site rows; the browser resolves it to {@code 127.0.0.1}. */</em>
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String SITE_HOST = <span class="jxr_string">"app.test"</span>;
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  	<em class="jxr_javadoccomment">/** The attacker's host name for the cross-site rows: another registrable domain, so another site. */</em>
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String EVIL_HOST = <span class="jxr_string">"evil.test"</span>;
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  	<em class="jxr_javadoccomment">/** The other origin's host name for the cross-site rows: another registrable domain, so another site. */</em>
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String OTHER_HOST = <span class="jxr_string">"other.test"</span>;
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>  
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  	<em class="jxr_comment">// Fixtures</em>
@@ -221,7 +221,7 @@
 <a class="jxr_linenumber" name="L213" href="#L213">213</a> 		}
 <a class="jxr_linenumber" name="L214" href="#L214">214</a> 	}
 <a class="jxr_linenumber" name="L215" href="#L215">215</a> 
-<a class="jxr_linenumber" name="L216" href="#L216">216</a> 	<em class="jxr_javadoccomment">/** The attacker's pages, each aimed at its own counter on the application. */</em>
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 	<em class="jxr_javadoccomment">/** The other origin's pages, each aimed at its own counter on the application. */</em>
 <a class="jxr_linenumber" name="L217" href="#L217">217</a> 	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> AttackServlet <strong class="jxr_keyword">extends</strong> HttpServlet {
 <a class="jxr_linenumber" name="L218" href="#L218">218</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
 <a class="jxr_linenumber" name="L219" href="#L219">219</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String app;
@@ -238,7 +238,7 @@
 <a class="jxr_linenumber" name="L230" href="#L230">230</a> 				<em class="jxr_comment">// The same form, aimed at the application on another site.</em>
 <a class="jxr_linenumber" name="L231" href="#L231">231</a> 				<strong class="jxr_keyword">case</strong> <span class="jxr_string">"/cross-site-form"</span> -&gt; <span class="jxr_string">"&lt;form id=\&quot;f\&quot; method=\&quot;post\&quot; action=\&quot;"</span> + site + <span class="jxr_string">"/count/a12\&quot;&gt;&lt;input name=\&quot;x\&quot; value=\&quot;1\&quot;&gt;&lt;/form&gt;"</span>
 <a class="jxr_linenumber" name="L232" href="#L232">232</a> 					+ <span class="jxr_string">"&lt;script&gt;document.getElementById('f').submit();&lt;/script&gt;"</span>;
-<a class="jxr_linenumber" name="L233" href="#L233">233</a> 				<em class="jxr_comment">// A fire-and-forget fetch: the response is opaque to the attacker, but the request is still sent.</em>
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 				<em class="jxr_comment">// A fire-and-forget fetch: the response is opaque to the calling page, but the request is still sent.</em>
 <a class="jxr_linenumber" name="L234" href="#L234">234</a> 				<strong class="jxr_keyword">case</strong> <span class="jxr_string">"/no-cors"</span> -&gt; <span class="jxr_string">"&lt;script&gt;fetch('"</span> + app + <span class="jxr_string">"/count/a04', { method: 'POST', mode: 'no-cors', credentials: 'include',"</span>
 <a class="jxr_linenumber" name="L235" href="#L235">235</a> 					+ <span class="jxr_string">" headers: { 'Content-Type': 'text/plain' }, body: 'x=1' })"</span>
 <a class="jxr_linenumber" name="L236" href="#L236">236</a> 					+ <span class="jxr_string">".then(function (r) { window.attackDone = 'sent:' + r.type; }, function (e) { window.attackDone = 'failed:' + e; });&lt;/script&gt;"</span>;
@@ -318,15 +318,15 @@
 <a class="jxr_linenumber" name="L310" href="#L310">310</a> 		site.setHandler(siteCtx);
 <a class="jxr_linenumber" name="L311" href="#L311">311</a> 		site.start();
 <a class="jxr_linenumber" name="L312" href="#L312">312</a> 
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">var</strong> attacker = <strong class="jxr_keyword">new</strong> Server();
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">var</strong> attackPort = listen(attacker).getLocalPort();
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">var</strong> otherOriginServer = <strong class="jxr_keyword">new</strong> Server();
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">var</strong> attackPort = listen(otherOriginServer).getLocalPort();
 <a class="jxr_linenumber" name="L315" href="#L315">315</a> 		attackOrigin = <span class="jxr_string">"http://127.0.0.1:"</span> + attackPort;
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		crossSiteAttackOrigin = <span class="jxr_string">"http://"</span> + EVIL_HOST + <span class="jxr_string">":"</span> + attackPort;
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		crossSiteAttackOrigin = <span class="jxr_string">"http://"</span> + OTHER_HOST + <span class="jxr_string">":"</span> + attackPort;
 <a class="jxr_linenumber" name="L317" href="#L317">317</a> 		<strong class="jxr_keyword">var</strong> attackCtx = <strong class="jxr_keyword">new</strong> ServletContextHandler(ServletContextHandler.NO_SESSIONS);
 <a class="jxr_linenumber" name="L318" href="#L318">318</a> 		attackCtx.setContextPath(<span class="jxr_string">"/"</span>);
 <a class="jxr_linenumber" name="L319" href="#L319">319</a> 		attackCtx.addServlet(<strong class="jxr_keyword">new</strong> ServletHolder(<strong class="jxr_keyword">new</strong> AttackServlet(appOrigin, siteOrigin)), <span class="jxr_string">"/attack/*"</span>);
-<a class="jxr_linenumber" name="L320" href="#L320">320</a> 		attacker.setHandler(attackCtx);
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		attacker.start();
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> 		otherOriginServer.setHandler(attackCtx);
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		otherOriginServer.start();
 <a class="jxr_linenumber" name="L322" href="#L322">322</a> 
 <a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<em class="jxr_comment">// The contrast for the host-name row: a loopback boundary that answers only to its own 127.0.0.1 authority.</em>
 <a class="jxr_linenumber" name="L324" href="#L324">324</a> 		<strong class="jxr_keyword">var</strong> loopback = <strong class="jxr_keyword">new</strong> Server();
@@ -366,11 +366,11 @@
 <a class="jxr_linenumber" name="L358" href="#L358">358</a> 	<em class="jxr_javadoccomment">/** Runs the prober, failing with its stderr attached (its exit code alone is not a diagnosis). */</em>
 <a class="jxr_linenumber" name="L359" href="#L359">359</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String runProber(String...args) <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L360" href="#L360">360</a> 		<strong class="jxr_keyword">var</strong> dir = Path.of(requiredProperty(<span class="jxr_string">"juneau.jsTests.dir"</span>));
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		<strong class="jxr_keyword">var</strong> harness = Path.of(requiredProperty(<span class="jxr_string">"juneau.jsTests.harness"</span>)).getParent().resolve(<span class="jxr_string">"csrf-boundary.cjs"</span>);
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		<strong class="jxr_keyword">var</strong> harness = Path.of(requiredProperty(<span class="jxr_string">"juneau.jsTests.harness"</span>)).getParent().resolve(<span class="jxr_string">"request-token-boundary.cjs"</span>);
 <a class="jxr_linenumber" name="L362" href="#L362">362</a> 		<strong class="jxr_keyword">var</strong> cmd = <strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;(List.of(System.getProperty(<span class="jxr_string">"juneau.jsTests.node"</span>, <span class="jxr_string">"node"</span>), harness.toString()));
 <a class="jxr_linenumber" name="L363" href="#L363">363</a> 		cmd.addAll(List.of(args));
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> 		<strong class="jxr_keyword">var</strong> stdout = dir.resolve(<span class="jxr_string">"csrf-boundary-stdout.json"</span>);
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> 		<strong class="jxr_keyword">var</strong> stderr = dir.resolve(<span class="jxr_string">"csrf-boundary-stderr.txt"</span>);
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 		<strong class="jxr_keyword">var</strong> stdout = dir.resolve(<span class="jxr_string">"request-token-boundary-stdout.json"</span>);
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 		<strong class="jxr_keyword">var</strong> stderr = dir.resolve(<span class="jxr_string">"request-token-boundary-stderr.txt"</span>);
 <a class="jxr_linenumber" name="L366" href="#L366">366</a> 		<strong class="jxr_keyword">var</strong> pb = <strong class="jxr_keyword">new</strong> ProcessBuilder(cmd).redirectOutput(stdout.toFile()).redirectError(stderr.toFile());
 <a class="jxr_linenumber" name="L367" href="#L367">367</a> 		pb.environment().put(<span class="jxr_string">"NODE_PATH"</span>, dir.resolve(<span class="jxr_string">"node_modules"</span>).toString());
 <a class="jxr_linenumber" name="L368" href="#L368">368</a> 		pb.environment().put(<span class="jxr_string">"PLAYWRIGHT_BROWSERS_PATH"</span>, requiredProperty(<span class="jxr_string">"juneau.jsTests.browsers"</span>));
@@ -472,7 +472,7 @@
 <a class="jxr_linenumber" name="L464" href="#L464">464</a> 	<em class="jxr_comment">// b) Another origin's pages cannot</em>
 <a class="jxr_linenumber" name="L465" href="#L465">465</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
 <a class="jxr_linenumber" name="L466" href="#L466">466</a> 
-<a class="jxr_linenumber" name="L467" href="#L467">467</a> 	@Test <strong class="jxr_keyword">void</strong> a03_attackerAutoSubmitFormDoesNotChangeState() {
+<a class="jxr_linenumber" name="L467" href="#L467">467</a> 	@Test <strong class="jxr_keyword">void</strong> a03_otherOriginAutoSubmitFormDoesNotChangeState() {
 <a class="jxr_linenumber" name="L468" href="#L468">468</a> 		<strong class="jxr_keyword">var</strong> r = row(<span class="jxr_string">"a03"</span>);
 <a class="jxr_linenumber" name="L469" href="#L469">469</a> 		assertEquals(403, num(r.get(<span class="jxr_string">"status"</span>)), r::toString);
 <a class="jxr_linenumber" name="L470" href="#L470">470</a> 		<strong class="jxr_keyword">var</strong> s = seenOnce(<span class="jxr_string">"POST"</span>, <span class="jxr_string">"/count/a03"</span>);
@@ -483,7 +483,7 @@
 <a class="jxr_linenumber" name="L475" href="#L475">475</a> 		assertEquals(0, count(<span class="jxr_string">"a03"</span>));
 <a class="jxr_linenumber" name="L476" href="#L476">476</a> 	}
 <a class="jxr_linenumber" name="L477" href="#L477">477</a> 
-<a class="jxr_linenumber" name="L478" href="#L478">478</a> 	@Test <strong class="jxr_keyword">void</strong> a04_attackerNoCorsFetchRefused() {
+<a class="jxr_linenumber" name="L478" href="#L478">478</a> 	@Test <strong class="jxr_keyword">void</strong> a04_otherOriginNoCorsFetchRefused() {
 <a class="jxr_linenumber" name="L479" href="#L479">479</a> 		<strong class="jxr_keyword">var</strong> r = row(<span class="jxr_string">"a04"</span>);
 <a class="jxr_linenumber" name="L480" href="#L480">480</a> 		assertEquals(<span class="jxr_string">"sent:opaque"</span>, r.get(<span class="jxr_string">"result"</span>), r::toString);
 <a class="jxr_linenumber" name="L481" href="#L481">481</a> 		<strong class="jxr_keyword">var</strong> s = seenOnce(<span class="jxr_string">"POST"</span>, <span class="jxr_string">"/count/a04"</span>);
@@ -493,7 +493,7 @@
 <a class="jxr_linenumber" name="L485" href="#L485">485</a> 		assertEquals(0, count(<span class="jxr_string">"a04"</span>));
 <a class="jxr_linenumber" name="L486" href="#L486">486</a> 	}
 <a class="jxr_linenumber" name="L487" href="#L487">487</a> 
-<a class="jxr_linenumber" name="L488" href="#L488">488</a> 	@Test <strong class="jxr_keyword">void</strong> a05_attackerSandboxedIframeOriginNullRefused() {
+<a class="jxr_linenumber" name="L488" href="#L488">488</a> 	@Test <strong class="jxr_keyword">void</strong> a05_otherOriginSandboxedIframeOriginNullRefused() {
 <a class="jxr_linenumber" name="L489" href="#L489">489</a> 		<strong class="jxr_keyword">var</strong> r = row(<span class="jxr_string">"a05"</span>);
 <a class="jxr_linenumber" name="L490" href="#L490">490</a> 		assertEquals(403, num(r.get(<span class="jxr_string">"status"</span>)), r::toString);
 <a class="jxr_linenumber" name="L491" href="#L491">491</a> 		<strong class="jxr_keyword">var</strong> s = seenOnce(<span class="jxr_string">"POST"</span>, <span class="jxr_string">"/count/a05"</span>);
@@ -503,7 +503,7 @@
 <a class="jxr_linenumber" name="L495" href="#L495">495</a> 		assertEquals(0, count(<span class="jxr_string">"a05"</span>));
 <a class="jxr_linenumber" name="L496" href="#L496">496</a> 	}
 <a class="jxr_linenumber" name="L497" href="#L497">497</a> 
-<a class="jxr_linenumber" name="L498" href="#L498">498</a> 	@Test <strong class="jxr_keyword">void</strong> a06_attackerJsonFetchPreflightedAndNeverAnswered() {
+<a class="jxr_linenumber" name="L498" href="#L498">498</a> 	@Test <strong class="jxr_keyword">void</strong> a06_otherOriginJsonFetchPreflightedAndNeverAnswered() {
 <a class="jxr_linenumber" name="L499" href="#L499">499</a> 		<strong class="jxr_keyword">var</strong> r = row(<span class="jxr_string">"a06"</span>);
 <a class="jxr_linenumber" name="L500" href="#L500">500</a> 		assertTrue(String.valueOf(r.get(<span class="jxr_string">"result"</span>)).startsWith(<span class="jxr_string">"failed:"</span>), r::toString);
 <a class="jxr_linenumber" name="L501" href="#L501">501</a> 		<em class="jxr_comment">// The browser asked first, was given no CORS permission, and so never sent the write.</em>
@@ -583,7 +583,7 @@
 <a class="jxr_linenumber" name="L575" href="#L575">575</a> 
 <a class="jxr_linenumber" name="L576" href="#L576">576</a> 	<em class="jxr_comment">// The Origin check refuses this before the fetch-site check runs; fetchSite proves the browser saw it as cross-site.</em>
 <a class="jxr_linenumber" name="L577" href="#L577">577</a> 	<em class="jxr_comment">// FETCH_SITE_NOT_SAME_ORIGIN itself is covered by CsrfBoundary_Test.</em>
-<a class="jxr_linenumber" name="L578" href="#L578">578</a> 	@Test <strong class="jxr_keyword">void</strong> a12_crossSiteAttackerFormRefused() {
+<a class="jxr_linenumber" name="L578" href="#L578">578</a> 	@Test <strong class="jxr_keyword">void</strong> a12_crossSiteOriginFormRefused() {
 <a class="jxr_linenumber" name="L579" href="#L579">579</a> 		<strong class="jxr_keyword">var</strong> r = row(<span class="jxr_string">"a12"</span>);
 <a class="jxr_linenumber" name="L580" href="#L580">580</a> 		assertEquals(403, num(r.get(<span class="jxr_string">"status"</span>)), r::toString);
 <a class="jxr_linenumber" name="L581" href="#L581">581</a> 		<strong class="jxr_keyword">var</strong> s = seenOnce(<span class="jxr_string">"POST"</span>, <span class="jxr_string">"/count/a12"</span>);

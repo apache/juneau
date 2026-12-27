@@ -137,49 +137,54 @@
 <span class="source-line-no">124</span><span id="line-124">    */</span>
 <span class="source-line-no">125</span><span id="line-125">   public String getValue() { return value; }</span>
 <span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">   @SuppressWarnings({</span>
-<span class="source-line-no">128</span><span id="line-128">      "java:S3776" // Cognitive complexity acceptable for config entry writer</span>
-<span class="source-line-no">129</span><span id="line-129">   })</span>
-<span class="source-line-no">130</span><span id="line-130">   Writer writeTo(Writer w) throws IOException {</span>
-<span class="source-line-no">131</span><span id="line-131">      if (value == null)</span>
-<span class="source-line-no">132</span><span id="line-132">         return w;</span>
-<span class="source-line-no">133</span><span id="line-133">      for (var pl : preLines)</span>
-<span class="source-line-no">134</span><span id="line-134">         w.append(pl).append('\n');</span>
-<span class="source-line-no">135</span><span id="line-135">      if (nn(rawLine)) {</span>
-<span class="source-line-no">136</span><span id="line-136">         for (var i = 0; i &lt; rawLine.length(); i++) {</span>
-<span class="source-line-no">137</span><span id="line-137">            var c = rawLine.charAt(i);</span>
-<span class="source-line-no">138</span><span id="line-138">            if (c == '\n')</span>
-<span class="source-line-no">139</span><span id="line-139">               w.append('\n').append('\t');</span>
-<span class="source-line-no">140</span><span id="line-140">            else if (c != '\r') // HTT - '\r' in raw line requires OS-level carriage return in stored config content</span>
-<span class="source-line-no">141</span><span id="line-141">               w.append(c);</span>
-<span class="source-line-no">142</span><span id="line-142">         }</span>
-<span class="source-line-no">143</span><span id="line-143">         w.append('\n');</span>
-<span class="source-line-no">144</span><span id="line-144">      } else {</span>
-<span class="source-line-no">145</span><span id="line-145">         w.append(key);</span>
-<span class="source-line-no">146</span><span id="line-146">         w.append(" = ");</span>
-<span class="source-line-no">147</span><span id="line-147"></span>
-<span class="source-line-no">148</span><span id="line-148">         var val = value;</span>
-<span class="source-line-no">149</span><span id="line-149">         for (var i = 0; i &lt; val.length(); i++) {</span>
-<span class="source-line-no">150</span><span id="line-150">            var c = val.charAt(i);</span>
-<span class="source-line-no">151</span><span id="line-151">            if (c == '\n')</span>
-<span class="source-line-no">152</span><span id="line-152">               w.append('\n').append('\t');</span>
-<span class="source-line-no">153</span><span id="line-153">            else if (c != '\r') { // HTT - '\r' in value requires OS-level carriage return injection</span>
-<span class="source-line-no">154</span><span id="line-154">               if (REPLACE_CHARS.contains(c) || (Character.isISOControl(c) &amp;&amp; c != '\t')) { // c is already known to be neither '\n' nor '\r' here</span>
-<span class="source-line-no">155</span><span id="line-155">                  w.append(unicodeSequence(c));</span>
-<span class="source-line-no">156</span><span id="line-156">               } else {</span>
-<span class="source-line-no">157</span><span id="line-157">                  w.append(c);</span>
-<span class="source-line-no">158</span><span id="line-158">               }</span>
-<span class="source-line-no">159</span><span id="line-159">            }</span>
-<span class="source-line-no">160</span><span id="line-160">         }</span>
-<span class="source-line-no">161</span><span id="line-161"></span>
-<span class="source-line-no">162</span><span id="line-162">         if (ine(comment))</span>
-<span class="source-line-no">163</span><span id="line-163">            w.append(" # ").append(comment);</span>
-<span class="source-line-no">164</span><span id="line-164"></span>
-<span class="source-line-no">165</span><span id="line-165">         w.append('\n');</span>
-<span class="source-line-no">166</span><span id="line-166">      }</span>
-<span class="source-line-no">167</span><span id="line-167">      return w;</span>
-<span class="source-line-no">168</span><span id="line-168">   }</span>
-<span class="source-line-no">169</span><span id="line-169">}</span>
+<span class="source-line-no">127</span><span id="line-127">   // Line breaks in a key, comment or pre-line would start a new config line when written, so they become spaces.</span>
+<span class="source-line-no">128</span><span id="line-128">   private static String oneLine(String s) {</span>
+<span class="source-line-no">129</span><span id="line-129">      return s == null ? null : s.replace('\r', ' ').replace('\n', ' ');</span>
+<span class="source-line-no">130</span><span id="line-130">   }</span>
+<span class="source-line-no">131</span><span id="line-131"></span>
+<span class="source-line-no">132</span><span id="line-132">   @SuppressWarnings({</span>
+<span class="source-line-no">133</span><span id="line-133">      "java:S3776" // Cognitive complexity acceptable for config entry writer</span>
+<span class="source-line-no">134</span><span id="line-134">   })</span>
+<span class="source-line-no">135</span><span id="line-135">   Writer writeTo(Writer w) throws IOException {</span>
+<span class="source-line-no">136</span><span id="line-136">      if (value == null)</span>
+<span class="source-line-no">137</span><span id="line-137">         return w;</span>
+<span class="source-line-no">138</span><span id="line-138">      for (var pl : preLines)</span>
+<span class="source-line-no">139</span><span id="line-139">         w.append(oneLine(pl)).append('\n');</span>
+<span class="source-line-no">140</span><span id="line-140">      if (nn(rawLine)) {</span>
+<span class="source-line-no">141</span><span id="line-141">         for (var i = 0; i &lt; rawLine.length(); i++) {</span>
+<span class="source-line-no">142</span><span id="line-142">            var c = rawLine.charAt(i);</span>
+<span class="source-line-no">143</span><span id="line-143">            if (c == '\n')</span>
+<span class="source-line-no">144</span><span id="line-144">               w.append('\n').append('\t');</span>
+<span class="source-line-no">145</span><span id="line-145">            else if (c != '\r') // HTT - '\r' in raw line requires OS-level carriage return in stored config content</span>
+<span class="source-line-no">146</span><span id="line-146">               w.append(c);</span>
+<span class="source-line-no">147</span><span id="line-147">         }</span>
+<span class="source-line-no">148</span><span id="line-148">         w.append('\n');</span>
+<span class="source-line-no">149</span><span id="line-149">      } else {</span>
+<span class="source-line-no">150</span><span id="line-150">         w.append(oneLine(key));</span>
+<span class="source-line-no">151</span><span id="line-151">         w.append(" = ");</span>
+<span class="source-line-no">152</span><span id="line-152"></span>
+<span class="source-line-no">153</span><span id="line-153">         var val = value;</span>
+<span class="source-line-no">154</span><span id="line-154">         for (var i = 0; i &lt; val.length(); i++) {</span>
+<span class="source-line-no">155</span><span id="line-155">            var c = val.charAt(i);</span>
+<span class="source-line-no">156</span><span id="line-156">            if (c == '\n')</span>
+<span class="source-line-no">157</span><span id="line-157">               w.append('\n').append('\t');</span>
+<span class="source-line-no">158</span><span id="line-158">            else if (c != '\r') { // HTT - '\r' in value requires OS-level carriage return injection</span>
+<span class="source-line-no">159</span><span id="line-159">               if (REPLACE_CHARS.contains(c) || (Character.isISOControl(c) &amp;&amp; c != '\t')) { // c is already known to be neither '\n' nor '\r' here</span>
+<span class="source-line-no">160</span><span id="line-160">                  w.append(unicodeSequence(c));</span>
+<span class="source-line-no">161</span><span id="line-161">               } else {</span>
+<span class="source-line-no">162</span><span id="line-162">                  w.append(c);</span>
+<span class="source-line-no">163</span><span id="line-163">               }</span>
+<span class="source-line-no">164</span><span id="line-164">            }</span>
+<span class="source-line-no">165</span><span id="line-165">         }</span>
+<span class="source-line-no">166</span><span id="line-166"></span>
+<span class="source-line-no">167</span><span id="line-167">         if (ine(comment))</span>
+<span class="source-line-no">168</span><span id="line-168">            w.append(" # ").append(oneLine(comment));</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">         w.append('\n');</span>
+<span class="source-line-no">171</span><span id="line-171">      }</span>
+<span class="source-line-no">172</span><span id="line-172">      return w;</span>
+<span class="source-line-no">173</span><span id="line-173">   }</span>
+<span class="source-line-no">174</span><span id="line-174">}</span>
 
 
 

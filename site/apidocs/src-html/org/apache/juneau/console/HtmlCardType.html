@@ -64,42 +64,40 @@
 <span class="source-line-no">051</span><span id="line-51"> *     .build();</span>
 <span class="source-line-no">052</span><span id="line-52"> *   JsonMap &lt;jv&gt;frag&lt;/jv&gt; = &lt;jk&gt;new&lt;/jk&gt; HtmlCardType().toFragment(&lt;jv&gt;s&lt;/jv&gt;);  &lt;jc&gt;// {"template":"welcome"}&lt;/jc&gt;</span>
 <span class="source-line-no">053</span><span id="line-53"> * &lt;/p&gt;</span>
-<span class="source-line-no">054</span><span id="line-54"> *</span>
-<span class="source-line-no">055</span><span id="line-55"> * @since 10.0.0</span>
-<span class="source-line-no">056</span><span id="line-56"> */</span>
-<span class="source-line-no">057</span><span id="line-57">public final class HtmlCardType implements CardTypeHandler {</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   @Override</span>
-<span class="source-line-no">060</span><span id="line-60">   public String type() {</span>
-<span class="source-line-no">061</span><span id="line-61">      return "html";</span>
-<span class="source-line-no">062</span><span id="line-62">   }</span>
-<span class="source-line-no">063</span><span id="line-63"></span>
-<span class="source-line-no">064</span><span id="line-64">   /** An html card is markup: it takes only the shell's {@code refresh} / {@code params} roles. */</span>
-<span class="source-line-no">065</span><span id="line-65">   @Override</span>
-<span class="source-line-no">066</span><span id="line-66">   public Set&lt;String&gt; acceptedRoles() {</span>
-<span class="source-line-no">067</span><span id="line-67">      return Set.of();</span>
-<span class="source-line-no">068</span><span id="line-68">   }</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   /** An html card handles only the shell's {@code refresh} op. */</span>
-<span class="source-line-no">071</span><span id="line-71">   @Override</span>
-<span class="source-line-no">072</span><span id="line-72">   public Set&lt;String&gt; acceptedOps() {</span>
-<span class="source-line-no">073</span><span id="line-73">      return Set.of();</span>
-<span class="source-line-no">074</span><span id="line-74">   }</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">   @Override</span>
-<span class="source-line-no">077</span><span id="line-77">   public JsonMap toFragment(CardSource source) {</span>
-<span class="source-line-no">078</span><span id="line-78">      if (source.hasJsonBody()) {</span>
-<span class="source-line-no">079</span><span id="line-79">         var body = source.body();</span>
-<span class="source-line-no">080</span><span id="line-80">         var shortBody = body != null &amp;&amp; body.length() &gt; 40 ? body.substring(0, 40) : body;</span>
-<span class="source-line-no">081</span><span id="line-81">         var preview = body == null ? "" : shortBody;</span>
-<span class="source-line-no">082</span><span id="line-82">         throw source.error("type='%s' requires a %s body; got '%s'.", "html", "markup", preview);</span>
-<span class="source-line-no">083</span><span id="line-83">      }</span>
-<span class="source-line-no">084</span><span id="line-84">      var frag = new JsonMap();</span>
-<span class="source-line-no">085</span><span id="line-85">      if (source.body() != null &amp;&amp; ! source.body().isEmpty())</span>
-<span class="source-line-no">086</span><span id="line-86">         frag.put("template", source.captureTemplate());</span>
-<span class="source-line-no">087</span><span id="line-87">      return frag;</span>
-<span class="source-line-no">088</span><span id="line-88">   }</span>
-<span class="source-line-no">089</span><span id="line-89">}</span>
+<span class="source-line-no">054</span><span id="line-54"> */</span>
+<span class="source-line-no">055</span><span id="line-55">public final class HtmlCardType implements CardTypeHandler {</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">   @Override</span>
+<span class="source-line-no">058</span><span id="line-58">   public String type() {</span>
+<span class="source-line-no">059</span><span id="line-59">      return "html";</span>
+<span class="source-line-no">060</span><span id="line-60">   }</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">   /** An html card is markup: it takes only the shell's {@code refresh} / {@code params} roles. */</span>
+<span class="source-line-no">063</span><span id="line-63">   @Override</span>
+<span class="source-line-no">064</span><span id="line-64">   public Set&lt;String&gt; acceptedRoles() {</span>
+<span class="source-line-no">065</span><span id="line-65">      return Set.of();</span>
+<span class="source-line-no">066</span><span id="line-66">   }</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">   /** An html card handles only the shell's {@code refresh} op. */</span>
+<span class="source-line-no">069</span><span id="line-69">   @Override</span>
+<span class="source-line-no">070</span><span id="line-70">   public Set&lt;String&gt; acceptedOps() {</span>
+<span class="source-line-no">071</span><span id="line-71">      return Set.of();</span>
+<span class="source-line-no">072</span><span id="line-72">   }</span>
+<span class="source-line-no">073</span><span id="line-73"></span>
+<span class="source-line-no">074</span><span id="line-74">   @Override</span>
+<span class="source-line-no">075</span><span id="line-75">   public JsonMap toFragment(CardSource source) {</span>
+<span class="source-line-no">076</span><span id="line-76">      if (source.hasJsonBody()) {</span>
+<span class="source-line-no">077</span><span id="line-77">         var body = source.body();</span>
+<span class="source-line-no">078</span><span id="line-78">         var shortBody = body != null &amp;&amp; body.length() &gt; 40 ? body.substring(0, 40) : body;</span>
+<span class="source-line-no">079</span><span id="line-79">         var preview = body == null ? "" : shortBody;</span>
+<span class="source-line-no">080</span><span id="line-80">         throw source.error("type='%s' requires a %s body; got '%s'.", "html", "markup", preview);</span>
+<span class="source-line-no">081</span><span id="line-81">      }</span>
+<span class="source-line-no">082</span><span id="line-82">      var frag = new JsonMap();</span>
+<span class="source-line-no">083</span><span id="line-83">      if (source.body() != null &amp;&amp; ! source.body().isEmpty())</span>
+<span class="source-line-no">084</span><span id="line-84">         frag.put("template", source.captureTemplate());</span>
+<span class="source-line-no">085</span><span id="line-85">      return frag;</span>
+<span class="source-line-no">086</span><span id="line-86">   }</span>
+<span class="source-line-no">087</span><span id="line-87">}</span>
 
 
 

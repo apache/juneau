@@ -85,418 +85,416 @@
 <span class="source-line-no">072</span><span id="line-72"> *    SqlFragment &lt;jv&gt;frag&lt;/jv&gt; = PostgresDialect.&lt;jsf&gt;INSTANCE&lt;/jsf&gt;.renderBare(&lt;js&gt;"\"age\""&lt;/js&gt;, SearchType.&lt;jsf&gt;NUMERIC&lt;/jsf&gt;, &lt;jk&gt;new&lt;/jk&gt; BigDecimal(&lt;js&gt;"30"&lt;/js&gt;), &lt;jk&gt;false&lt;/jk&gt;);</span>
 <span class="source-line-no">073</span><span id="line-73"> *    &lt;jc&gt;// frag.sql() == "\"age\" = ?", frag.binds() == [30]&lt;/jc&gt;</span>
 <span class="source-line-no">074</span><span id="line-74"> * &lt;/p&gt;</span>
-<span class="source-line-no">075</span><span id="line-75"> *</span>
-<span class="source-line-no">076</span><span id="line-76"> * @since 10.0.0</span>
-<span class="source-line-no">077</span><span id="line-77"> */</span>
-<span class="source-line-no">078</span><span id="line-78">@SuppressWarnings({</span>
-<span class="source-line-no">079</span><span id="line-79">   "java:S1192" // Duplicated SQL fragments read more clearly inline than as constants.</span>
-<span class="source-line-no">080</span><span id="line-80">})</span>
-<span class="source-line-no">081</span><span id="line-81">public final class PostgresDialect implements SqlDialect {</span>
-<span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">   /** The singleton instance. */</span>
-<span class="source-line-no">084</span><span id="line-84">   public static final PostgresDialect INSTANCE = new PostgresDialect();</span>
+<span class="source-line-no">075</span><span id="line-75"> */</span>
+<span class="source-line-no">076</span><span id="line-76">@SuppressWarnings({</span>
+<span class="source-line-no">077</span><span id="line-77">   "java:S1192" // Duplicated SQL fragments read more clearly inline than as constants.</span>
+<span class="source-line-no">078</span><span id="line-78">})</span>
+<span class="source-line-no">079</span><span id="line-79">public final class PostgresDialect implements SqlDialect {</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">   /** The singleton instance. */</span>
+<span class="source-line-no">082</span><span id="line-82">   public static final PostgresDialect INSTANCE = new PostgresDialect();</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">   private final Map&lt;String,SearchSqlRenderer&gt; builtins = new HashMap&lt;&gt;();</span>
 <span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   private final Map&lt;String,SearchSqlRenderer&gt; builtins = new HashMap&lt;&gt;();</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">   private PostgresDialect() {</span>
-<span class="source-line-no">089</span><span id="line-89">      builtins.put("$eq", (d, col, type, args) -&gt; eq(col, type, args.get(0)));</span>
-<span class="source-line-no">090</span><span id="line-90">      builtins.put("$eqic", (d, col, type, args) -&gt; eqicFrag(col, type, args.get(0)));</span>
-<span class="source-line-no">091</span><span id="line-91">      builtins.put("$ne", (d, col, type, args) -&gt; ne(col, type, args));</span>
-<span class="source-line-no">092</span><span id="line-92">      builtins.put("$in", (d, col, type, args) -&gt; in(col, type, args));</span>
-<span class="source-line-no">093</span><span id="line-93">      builtins.put("$contains", (d, col, type, args) -&gt; frag(col + " ILIKE ? ESCAPE '\\'", like("%", text(args.get(0)), "%")));</span>
-<span class="source-line-no">094</span><span id="line-94">      builtins.put("$prefix", (d, col, type, args) -&gt; prefix(col, type, args.get(0)));</span>
-<span class="source-line-no">095</span><span id="line-95">      builtins.put("$regex", (d, col, type, args) -&gt; regex(col, args));</span>
-<span class="source-line-no">096</span><span id="line-96">      builtins.put("$blank", (d, col, type, args) -&gt; SqlFragment.of(blank(col)));</span>
-<span class="source-line-no">097</span><span id="line-97">      builtins.put("$gt", (d, col, type, args) -&gt; cmp(col, " &gt; ", type, args.get(0)));</span>
-<span class="source-line-no">098</span><span id="line-98">      builtins.put("$gte", (d, col, type, args) -&gt; cmp(col, " &gt;= ", type, args.get(0)));</span>
-<span class="source-line-no">099</span><span id="line-99">      builtins.put("$lt", (d, col, type, args) -&gt; cmp(col, " &lt; ", type, args.get(0)));</span>
-<span class="source-line-no">100</span><span id="line-100">      builtins.put("$lte", (d, col, type, args) -&gt; cmp(col, " &lt;= ", type, args.get(0)));</span>
-<span class="source-line-no">101</span><span id="line-101">      builtins.put("$between", (d, col, type, args) -&gt; between(col, type, args.get(0), args.get(1)));</span>
-<span class="source-line-no">102</span><span id="line-102">   }</span>
-<span class="source-line-no">103</span><span id="line-103"></span>
-<span class="source-line-no">104</span><span id="line-104">   @Override /* SqlDialect */</span>
-<span class="source-line-no">105</span><span id="line-105">   public String id() {</span>
-<span class="source-line-no">106</span><span id="line-106">      return "postgres";</span>
-<span class="source-line-no">107</span><span id="line-107">   }</span>
-<span class="source-line-no">108</span><span id="line-108"></span>
-<span class="source-line-no">109</span><span id="line-109">   /** Postgres compares versions as {@code int[]} tuples (see {@link #versionArray}), matching the in-memory order. */</span>
-<span class="source-line-no">110</span><span id="line-110">   @Override /* SqlDialect */</span>
-<span class="source-line-no">111</span><span id="line-111">   public boolean supportsVersionOrdering() {</span>
-<span class="source-line-no">112</span><span id="line-112">      return true;</span>
-<span class="source-line-no">113</span><span id="line-113">   }</span>
-<span class="source-line-no">114</span><span id="line-114"></span>
-<span class="source-line-no">115</span><span id="line-115">   @Override /* SqlDialect */</span>
-<span class="source-line-no">116</span><span id="line-116">   public String quote(String identifier) {</span>
-<span class="source-line-no">117</span><span id="line-117">      return '"' + identifier.replace("\"", "\"\"") + '"';</span>
-<span class="source-line-no">118</span><span id="line-118">   }</span>
-<span class="source-line-no">119</span><span id="line-119"></span>
-<span class="source-line-no">120</span><span id="line-120">   @Override /* SqlDialect */</span>
-<span class="source-line-no">121</span><span id="line-121">   public SearchSqlRenderer builtinRenderer(String operatorName) {</span>
-<span class="source-line-no">122</span><span id="line-122">      return builtins.get(operatorName);</span>
-<span class="source-line-no">123</span><span id="line-123">   }</span>
-<span class="source-line-no">124</span><span id="line-124"></span>
-<span class="source-line-no">125</span><span id="line-125">   @Override /* SqlDialect */</span>
-<span class="source-line-no">126</span><span id="line-126">   public String renderLimitOffset(Long limit, Long offset) {</span>
-<span class="source-line-no">127</span><span id="line-127">      var sb = new StringBuilder();</span>
-<span class="source-line-no">128</span><span id="line-128">      if (limit != null)</span>
-<span class="source-line-no">129</span><span id="line-129">         sb.append(" LIMIT ").append(limit.longValue());</span>
-<span class="source-line-no">130</span><span id="line-130">      if (offset != null &amp;&amp; offset != 0L)</span>
-<span class="source-line-no">131</span><span id="line-131">         sb.append(" OFFSET ").append(offset.longValue());</span>
-<span class="source-line-no">132</span><span id="line-132">      return sb.toString();</span>
-<span class="source-line-no">133</span><span id="line-133">   }</span>
-<span class="source-line-no">134</span><span id="line-134"></span>
-<span class="source-line-no">135</span><span id="line-135">   @Override /* SqlDialect */</span>
-<span class="source-line-no">136</span><span id="line-136">   public SqlFragment renderBare(String columnSql, SearchType type, Object value, boolean quoted) {</span>
-<span class="source-line-no">137</span><span id="line-137">      switch (type) {</span>
-<span class="source-line-no">138</span><span id="line-138">         case TEXT, ID: {</span>
-<span class="source-line-no">139</span><span id="line-139">            var token = text(value);</span>
-<span class="source-line-no">140</span><span id="line-140">            if (quoted || ! hasWildcard(token))</span>
-<span class="source-line-no">141</span><span id="line-141">               return frag(columnSql + " ILIKE ? ESCAPE '\\'", like("%", token, "%"));</span>
-<span class="source-line-no">142</span><span id="line-142">            return frag(columnSql + " ILIKE ? ESCAPE '\\'", glob(token));</span>
-<span class="source-line-no">143</span><span id="line-143">         }</span>
-<span class="source-line-no">144</span><span id="line-144">         case ENUM: {</span>
-<span class="source-line-no">145</span><span id="line-145">            // Same rule as the in-memory engine: a wildcard pattern is a case-insensitive whole-string glob over the</span>
-<span class="source-line-no">146</span><span id="line-146">            // constant name; anything else (including a quoted literal) is case-insensitive equality.</span>
-<span class="source-line-no">147</span><span id="line-147">            var token = text(value);</span>
-<span class="source-line-no">148</span><span id="line-148">            if (quoted || ! hasWildcard(token))</span>
-<span class="source-line-no">149</span><span id="line-149">               return eqicFrag(columnSql, type, token);</span>
-<span class="source-line-no">150</span><span id="line-150">            return frag(textOf(columnSql, type) + " ILIKE ? ESCAPE '\\'", glob(token));</span>
-<span class="source-line-no">151</span><span id="line-151">         }</span>
-<span class="source-line-no">152</span><span id="line-152">         case VERSION:</span>
-<span class="source-line-no">153</span><span id="line-153">            return prefix(columnSql, type, value);</span>
-<span class="source-line-no">154</span><span id="line-154">         default:</span>
-<span class="source-line-no">155</span><span id="line-155">            return frag(columnSql + " = ?", value);  // NUMERIC / BOOLEAN / TIMESTAMP: typed-exact; quoting is a no-op.</span>
-<span class="source-line-no">156</span><span id="line-156">      }</span>
-<span class="source-line-no">157</span><span id="line-157">   }</span>
-<span class="source-line-no">158</span><span id="line-158"></span>
+<span class="source-line-no">086</span><span id="line-86">   private PostgresDialect() {</span>
+<span class="source-line-no">087</span><span id="line-87">      builtins.put("$eq", (d, col, type, args) -&gt; eq(col, type, args.get(0)));</span>
+<span class="source-line-no">088</span><span id="line-88">      builtins.put("$eqic", (d, col, type, args) -&gt; eqicFrag(col, type, args.get(0)));</span>
+<span class="source-line-no">089</span><span id="line-89">      builtins.put("$ne", (d, col, type, args) -&gt; ne(col, type, args));</span>
+<span class="source-line-no">090</span><span id="line-90">      builtins.put("$in", (d, col, type, args) -&gt; in(col, type, args));</span>
+<span class="source-line-no">091</span><span id="line-91">      builtins.put("$contains", (d, col, type, args) -&gt; frag(col + " ILIKE ? ESCAPE '\\'", like("%", text(args.get(0)), "%")));</span>
+<span class="source-line-no">092</span><span id="line-92">      builtins.put("$prefix", (d, col, type, args) -&gt; prefix(col, type, args.get(0)));</span>
+<span class="source-line-no">093</span><span id="line-93">      builtins.put("$regex", (d, col, type, args) -&gt; regex(col, args));</span>
+<span class="source-line-no">094</span><span id="line-94">      builtins.put("$blank", (d, col, type, args) -&gt; SqlFragment.of(blank(col)));</span>
+<span class="source-line-no">095</span><span id="line-95">      builtins.put("$gt", (d, col, type, args) -&gt; cmp(col, " &gt; ", type, args.get(0)));</span>
+<span class="source-line-no">096</span><span id="line-96">      builtins.put("$gte", (d, col, type, args) -&gt; cmp(col, " &gt;= ", type, args.get(0)));</span>
+<span class="source-line-no">097</span><span id="line-97">      builtins.put("$lt", (d, col, type, args) -&gt; cmp(col, " &lt; ", type, args.get(0)));</span>
+<span class="source-line-no">098</span><span id="line-98">      builtins.put("$lte", (d, col, type, args) -&gt; cmp(col, " &lt;= ", type, args.get(0)));</span>
+<span class="source-line-no">099</span><span id="line-99">      builtins.put("$between", (d, col, type, args) -&gt; between(col, type, args.get(0), args.get(1)));</span>
+<span class="source-line-no">100</span><span id="line-100">   }</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">   @Override /* SqlDialect */</span>
+<span class="source-line-no">103</span><span id="line-103">   public String id() {</span>
+<span class="source-line-no">104</span><span id="line-104">      return "postgres";</span>
+<span class="source-line-no">105</span><span id="line-105">   }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">   /** Postgres compares versions as {@code int[]} tuples (see {@link #versionArray}), matching the in-memory order. */</span>
+<span class="source-line-no">108</span><span id="line-108">   @Override /* SqlDialect */</span>
+<span class="source-line-no">109</span><span id="line-109">   public boolean supportsVersionOrdering() {</span>
+<span class="source-line-no">110</span><span id="line-110">      return true;</span>
+<span class="source-line-no">111</span><span id="line-111">   }</span>
+<span class="source-line-no">112</span><span id="line-112"></span>
+<span class="source-line-no">113</span><span id="line-113">   @Override /* SqlDialect */</span>
+<span class="source-line-no">114</span><span id="line-114">   public String quote(String identifier) {</span>
+<span class="source-line-no">115</span><span id="line-115">      return '"' + identifier.replace("\"", "\"\"") + '"';</span>
+<span class="source-line-no">116</span><span id="line-116">   }</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">   @Override /* SqlDialect */</span>
+<span class="source-line-no">119</span><span id="line-119">   public SearchSqlRenderer builtinRenderer(String operatorName) {</span>
+<span class="source-line-no">120</span><span id="line-120">      return builtins.get(operatorName);</span>
+<span class="source-line-no">121</span><span id="line-121">   }</span>
+<span class="source-line-no">122</span><span id="line-122"></span>
+<span class="source-line-no">123</span><span id="line-123">   @Override /* SqlDialect */</span>
+<span class="source-line-no">124</span><span id="line-124">   public String renderLimitOffset(Long limit, Long offset) {</span>
+<span class="source-line-no">125</span><span id="line-125">      var sb = new StringBuilder();</span>
+<span class="source-line-no">126</span><span id="line-126">      if (limit != null)</span>
+<span class="source-line-no">127</span><span id="line-127">         sb.append(" LIMIT ").append(limit.longValue());</span>
+<span class="source-line-no">128</span><span id="line-128">      if (offset != null &amp;&amp; offset != 0L)</span>
+<span class="source-line-no">129</span><span id="line-129">         sb.append(" OFFSET ").append(offset.longValue());</span>
+<span class="source-line-no">130</span><span id="line-130">      return sb.toString();</span>
+<span class="source-line-no">131</span><span id="line-131">   }</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">   @Override /* SqlDialect */</span>
+<span class="source-line-no">134</span><span id="line-134">   public SqlFragment renderBare(String columnSql, SearchType type, Object value, boolean quoted) {</span>
+<span class="source-line-no">135</span><span id="line-135">      switch (type) {</span>
+<span class="source-line-no">136</span><span id="line-136">         case TEXT, ID: {</span>
+<span class="source-line-no">137</span><span id="line-137">            var token = text(value);</span>
+<span class="source-line-no">138</span><span id="line-138">            if (quoted || ! hasWildcard(token))</span>
+<span class="source-line-no">139</span><span id="line-139">               return frag(columnSql + " ILIKE ? ESCAPE '\\'", like("%", token, "%"));</span>
+<span class="source-line-no">140</span><span id="line-140">            return frag(columnSql + " ILIKE ? ESCAPE '\\'", glob(token));</span>
+<span class="source-line-no">141</span><span id="line-141">         }</span>
+<span class="source-line-no">142</span><span id="line-142">         case ENUM: {</span>
+<span class="source-line-no">143</span><span id="line-143">            // Same rule as the in-memory engine: a wildcard pattern is a case-insensitive whole-string glob over the</span>
+<span class="source-line-no">144</span><span id="line-144">            // constant name; anything else (including a quoted literal) is case-insensitive equality.</span>
+<span class="source-line-no">145</span><span id="line-145">            var token = text(value);</span>
+<span class="source-line-no">146</span><span id="line-146">            if (quoted || ! hasWildcard(token))</span>
+<span class="source-line-no">147</span><span id="line-147">               return eqicFrag(columnSql, type, token);</span>
+<span class="source-line-no">148</span><span id="line-148">            return frag(textOf(columnSql, type) + " ILIKE ? ESCAPE '\\'", glob(token));</span>
+<span class="source-line-no">149</span><span id="line-149">         }</span>
+<span class="source-line-no">150</span><span id="line-150">         case VERSION:</span>
+<span class="source-line-no">151</span><span id="line-151">            return prefix(columnSql, type, value);</span>
+<span class="source-line-no">152</span><span id="line-152">         default:</span>
+<span class="source-line-no">153</span><span id="line-153">            return frag(columnSql + " = ?", value);  // NUMERIC / BOOLEAN / TIMESTAMP: typed-exact; quoting is a no-op.</span>
+<span class="source-line-no">154</span><span id="line-154">      }</span>
+<span class="source-line-no">155</span><span id="line-155">   }</span>
+<span class="source-line-no">156</span><span id="line-156"></span>
+<span class="source-line-no">157</span><span id="line-157">   // -----------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">158</span><span id="line-158">   // Built-in renderers</span>
 <span class="source-line-no">159</span><span id="line-159">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">160</span><span id="line-160">   // Built-in renderers</span>
-<span class="source-line-no">161</span><span id="line-161">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">162</span><span id="line-162"></span>
-<span class="source-line-no">163</span><span id="line-163">   /** Exact, case-sensitive equality (typed bind); used by {@code $eq}. */</span>
-<span class="source-line-no">164</span><span id="line-164">   private static SqlFragment eq(String col, SearchType type, Object arg) {</span>
-<span class="source-line-no">165</span><span id="line-165">      if (type == VERSION)</span>
-<span class="source-line-no">166</span><span id="line-166">         return versionIn(col, List.of(arg));</span>
-<span class="source-line-no">167</span><span id="line-167">      return frag(textOf(col, type) + " = ?", bind(type, arg));</span>
-<span class="source-line-no">168</span><span id="line-168">   }</span>
-<span class="source-line-no">169</span><span id="line-169"></span>
-<span class="source-line-no">170</span><span id="line-170">   /**</span>
-<span class="source-line-no">171</span><span id="line-171">    * Case-insensitive equality; used by {@code $eqic} and the bare-token default for enum.</span>
-<span class="source-line-no">172</span><span id="line-172">    *</span>
-<span class="source-line-no">173</span><span id="line-173">    * &lt;p&gt;</span>
-<span class="source-line-no">174</span><span id="line-174">    * Named {@code eqicFrag} (rather than {@code eqic}) to make clear that it renders a SQL fragment, as opposed to</span>
-<span class="source-line-no">175</span><span id="line-175">    * evaluating a boolean comparison like the in-memory engine's {@code eqic} helper.</span>
-<span class="source-line-no">176</span><span id="line-176">    */</span>
-<span class="source-line-no">177</span><span id="line-177">   private static SqlFragment eqicFrag(String col, SearchType type, Object arg) {</span>
-<span class="source-line-no">178</span><span id="line-178">      return frag("lower(" + textOf(col, type) + ") = lower(?)", text(arg));</span>
-<span class="source-line-no">179</span><span id="line-179">   }</span>
-<span class="source-line-no">180</span><span id="line-180"></span>
-<span class="source-line-no">181</span><span id="line-181">   private static SqlFragment ne(String col, SearchType type, List&lt;Object&gt; args) {</span>
-<span class="source-line-no">182</span><span id="line-182">      if (type == VERSION) {</span>
-<span class="source-line-no">183</span><span id="line-183">         // Mirrors InMemoryMatch: a blank cell matches; otherwise no listed version may equal the (parseable) cell.</span>
-<span class="source-line-no">184</span><span id="line-184">         var in = versionIn(col, args);</span>
-<span class="source-line-no">185</span><span id="line-185">         var sb = new StringBuilder(blankOr(col, col));</span>
-<span class="source-line-no">186</span><span id="line-186">         if (in.binds().isEmpty())</span>
-<span class="source-line-no">187</span><span id="line-187">            return SqlFragment.of(sb.append(" OR 1 = 1)").toString());</span>
-<span class="source-line-no">188</span><span id="line-188">         sb.append(" OR NOT COALESCE(").append(in.sql()).append(", FALSE))");</span>
-<span class="source-line-no">189</span><span id="line-189">         return SqlFragment.of(sb.toString(), in.binds());</span>
-<span class="source-line-no">190</span><span id="line-190">      }</span>
-<span class="source-line-no">191</span><span id="line-191">      var c = textOf(col, type);</span>
-<span class="source-line-no">192</span><span id="line-192">      var sb = new StringBuilder(isCiText(type) ? blankOr(col, c) : "(" + col + " IS NULL");</span>
-<span class="source-line-no">193</span><span id="line-193">      sb.append(" OR ").append(c).append(" NOT IN (");</span>
-<span class="source-line-no">194</span><span id="line-194">      appendPlaceholders(sb, args.size());</span>
-<span class="source-line-no">195</span><span id="line-195">      sb.append("))");</span>
-<span class="source-line-no">196</span><span id="line-196">      return SqlFragment.of(sb.toString(), binds(type, args));</span>
-<span class="source-line-no">197</span><span id="line-197">   }</span>
-<span class="source-line-no">198</span><span id="line-198"></span>
-<span class="source-line-no">199</span><span id="line-199">   private static SqlFragment in(String col, SearchType type, List&lt;Object&gt; args) {</span>
-<span class="source-line-no">200</span><span id="line-200">      if (type == VERSION)</span>
-<span class="source-line-no">201</span><span id="line-201">         return versionIn(col, args);</span>
-<span class="source-line-no">202</span><span id="line-202">      var sb = new StringBuilder(textOf(col, type)).append(" IN (");</span>
-<span class="source-line-no">203</span><span id="line-203">      appendPlaceholders(sb, args.size());</span>
-<span class="source-line-no">204</span><span id="line-204">      sb.append(')');</span>
-<span class="source-line-no">205</span><span id="line-205">      return SqlFragment.of(sb.toString(), binds(type, args));</span>
-<span class="source-line-no">206</span><span id="line-206">   }</span>
-<span class="source-line-no">207</span><span id="line-207"></span>
-<span class="source-line-no">208</span><span id="line-208">   private static SqlFragment prefix(String col, SearchType type, Object arg) {</span>
-<span class="source-line-no">209</span><span id="line-209">      if (type == VERSION) {</span>
-<span class="source-line-no">210</span><span id="line-210">         var v = versionArg(arg);</span>
-<span class="source-line-no">211</span><span id="line-211">         if (v == null)</span>
-<span class="source-line-no">212</span><span id="line-212">            return NEVER;</span>
-<span class="source-line-no">213</span><span id="line-213">         var n = v.split("\\.").length;</span>
-<span class="source-line-no">214</span><span id="line-214">         // Array slice: a stored version with fewer parts than the prefix yields a shorter array, which never equals it.</span>
-<span class="source-line-no">215</span><span id="line-215">         return frag(versionArray(col) + "[1:" + n + "] = " + "string_to_array(?, '.')::int[]", v);</span>
-<span class="source-line-no">216</span><span id="line-216">      }</span>
-<span class="source-line-no">217</span><span id="line-217">      return frag(col + " ILIKE ? ESCAPE '\\'", like("", text(arg), "%"));</span>
-<span class="source-line-no">218</span><span id="line-218">   }</span>
-<span class="source-line-no">219</span><span id="line-219"></span>
-<span class="source-line-no">220</span><span id="line-220">   /**</span>
-<span class="source-line-no">221</span><span id="line-221">    * {@code $regex}: a full-string match with the flags of {@code InMemoryMatch}/{@code java.util.regex}.</span>
-<span class="source-line-no">222</span><span id="line-222">    *</span>
-<span class="source-line-no">223</span><span id="line-223">    * &lt;p&gt;</span>
-<span class="source-line-no">224</span><span id="line-224">    * Case-insensitive unless a {@code flags=} argument is given without {@code i} (then {@code ~} instead of {@code ~*}).</span>
-<span class="source-line-no">225</span><span id="line-225">    * Java's {@code m} (multiline) and {@code s} (dotall) are mapped onto Postgres's embedded regex options, which bundle</span>
-<span class="source-line-no">226</span><span id="line-226">    * newline handling differently: neither flag &amp;rarr; {@code (?p)} ({@code .} does not match a newline, {@code ^}/{@code $}</span>
-<span class="source-line-no">227</span><span id="line-227">    * only at the string ends), {@code s} &amp;rarr; the default, {@code m} &amp;rarr; {@code (?n)} and both &amp;rarr; {@code (?w)}.</span>
-<span class="source-line-no">228</span><span id="line-228">    * The pattern is anchored with {@code \A...\Z} (string boundaries, unaffected by those options) rather than</span>
-<span class="source-line-no">229</span><span id="line-229">    * {@code ^...$}, so {@code m} cannot turn the full-string match into a per-line one.</span>
-<span class="source-line-no">230</span><span id="line-230">    *</span>
-<span class="source-line-no">231</span><span id="line-231">    * &lt;p&gt;</span>
-<span class="source-line-no">232</span><span id="line-232">    * The pattern is first compiled with {@link java.util.regex.Pattern} using the mapped flags; a pattern that is not a valid</span>
-<span class="source-line-no">233</span><span id="line-233">    * Java regex never matches (renders as an always-false predicate), exactly like the in-memory engine, and can</span>
-<span class="source-line-no">234</span><span id="line-234">    * therefore never break out of the surrounding {@code \A(?:...)\Z} anchors (for example {@code x)|(y}).</span>
-<span class="source-line-no">235</span><span id="line-235">    *</span>
-<span class="source-line-no">236</span><span id="line-236">    * &lt;p&gt;</span>
-<span class="source-line-no">237</span><span id="line-237">    * &lt;b&gt;Flavor differences:&lt;/b&gt; this uses PostgreSQL's POSIX {@code ~}/{@code ~*} operators (Advanced Regular</span>
-<span class="source-line-no">238</span><span id="line-238">    * Expressions), which are not Java regex.  Java and PostgreSQL (ARE) regex syntax are similar but not identical (for example Java</span>
-<span class="source-line-no">239</span><span id="line-239">    * possessive quantifiers and {@code \p{L}} classes are not supported by PostgreSQL, and a Java-valid pattern may be</span>
-<span class="source-line-no">240</span><span id="line-240">    * rejected by the server, failing the query).  A pathological pattern can also be slow on the server, so configure a</span>
-<span class="source-line-no">241</span><span id="line-241">    * {@code statement_timeout} for connections that run user-supplied patterns.  A pattern that uses the {@code (?x)}</span>
-<span class="source-line-no">242</span><span id="line-242">    * comment flag with a trailing {@code #} comment is passed through unchanged and will be rejected by the server.</span>
-<span class="source-line-no">243</span><span id="line-243">    */</span>
-<span class="source-line-no">244</span><span id="line-244">   private static SqlFragment regex(String col, List&lt;Object&gt; args) {</span>
-<span class="source-line-no">245</span><span id="line-245">      var ci = true;  // Case-insensitive by default (design §5.1).</span>
-<span class="source-line-no">246</span><span id="line-246">      var multiline = false;</span>
-<span class="source-line-no">247</span><span id="line-247">      var dotall = false;</span>
-<span class="source-line-no">248</span><span id="line-248">      for (var i = 1; i &lt; args.size(); i++) {</span>
-<span class="source-line-no">249</span><span id="line-249">         var a = text(args.get(i)).strip();</span>
-<span class="source-line-no">250</span><span id="line-250">         if (a.startsWith("flags=")) {</span>
-<span class="source-line-no">251</span><span id="line-251">            var f = a.substring(6);  // The last flags= argument wins, as in-memory.</span>
-<span class="source-line-no">252</span><span id="line-252">            ci = f.indexOf('i') &gt;= 0;</span>
-<span class="source-line-no">253</span><span id="line-253">            multiline = f.indexOf('m') &gt;= 0;</span>
-<span class="source-line-no">254</span><span id="line-254">            dotall = f.indexOf('s') &gt;= 0;</span>
-<span class="source-line-no">255</span><span id="line-255">         }</span>
-<span class="source-line-no">256</span><span id="line-256">      }</span>
-<span class="source-line-no">257</span><span id="line-257">      var pattern = text(args.get(0));</span>
-<span class="source-line-no">258</span><span id="line-258">      var javaFlags = 0;</span>
-<span class="source-line-no">259</span><span id="line-259">      if (ci)</span>
-<span class="source-line-no">260</span><span id="line-260">         javaFlags |= CASE_INSENSITIVE;</span>
-<span class="source-line-no">261</span><span id="line-261">      if (multiline)</span>
-<span class="source-line-no">262</span><span id="line-262">         javaFlags |= MULTILINE;</span>
-<span class="source-line-no">263</span><span id="line-263">      if (dotall)</span>
-<span class="source-line-no">264</span><span id="line-264">         javaFlags |= DOTALL;</span>
-<span class="source-line-no">265</span><span id="line-265">      try {</span>
-<span class="source-line-no">266</span><span id="line-266">         Pattern.compile(pattern, javaFlags);</span>
-<span class="source-line-no">267</span><span id="line-267">         if (! isPortable(pattern))</span>
-<span class="source-line-no">268</span><span id="line-268">            return NEVER;</span>
-<span class="source-line-no">269</span><span id="line-269">      } catch (PatternSyntaxException e) {</span>
-<span class="source-line-no">270</span><span id="line-270">         return NEVER;  // Invalid pattern = no match, like InMemoryMatch/RegexBudget; also keeps it from escaping the \A(?:...)\Z anchors.</span>
-<span class="source-line-no">271</span><span id="line-271">      }</span>
-<span class="source-line-no">272</span><span id="line-272">      String mods;</span>
-<span class="source-line-no">273</span><span id="line-273">      if (multiline)</span>
-<span class="source-line-no">274</span><span id="line-274">         mods = dotall ? "(?w)" : "(?n)";</span>
-<span class="source-line-no">275</span><span id="line-275">      else</span>
-<span class="source-line-no">276</span><span id="line-276">         mods = dotall ? "" : "(?p)";</span>
-<span class="source-line-no">277</span><span id="line-277">      return frag(col + (ci ? " ~* ?" : " ~ ?"), mods + "\\A(?:" + pattern + ")\\Z");</span>
-<span class="source-line-no">278</span><span id="line-278">   }</span>
-<span class="source-line-no">279</span><span id="line-279"></span>
-<span class="source-line-no">280</span><span id="line-280">   private static SqlFragment cmp(String col, String operator, SearchType type, Object arg) {</span>
-<span class="source-line-no">281</span><span id="line-281">      if (type == VERSION) {</span>
-<span class="source-line-no">282</span><span id="line-282">         var v = versionArg(arg);</span>
-<span class="source-line-no">283</span><span id="line-283">         return v == null ? NEVER : frag(versionArray(col) + operator + "string_to_array(?, '.')::int[]", v);</span>
-<span class="source-line-no">284</span><span id="line-284">      }</span>
-<span class="source-line-no">285</span><span id="line-285">      return frag(col + operator + "?", arg);</span>
-<span class="source-line-no">286</span><span id="line-286">   }</span>
-<span class="source-line-no">287</span><span id="line-287"></span>
-<span class="source-line-no">288</span><span id="line-288">   private static SqlFragment between(String col, SearchType type, Object lo, Object hi) {</span>
-<span class="source-line-no">289</span><span id="line-289">      if (type == VERSION) {</span>
-<span class="source-line-no">290</span><span id="line-290">         var l = versionArg(lo);</span>
-<span class="source-line-no">291</span><span id="line-291">         var h = versionArg(hi);</span>
-<span class="source-line-no">292</span><span id="line-292">         return (l == null || h == null) ? NEVER : frag(versionArray(col) + " BETWEEN " + "string_to_array(?, '.')::int[]" + " AND " + "string_to_array(?, '.')::int[]", l, h);</span>
-<span class="source-line-no">293</span><span id="line-293">      }</span>
-<span class="source-line-no">294</span><span id="line-294">      return frag(col + " BETWEEN ? AND ?", lo, hi);</span>
-<span class="source-line-no">295</span><span id="line-295">   }</span>
-<span class="source-line-no">296</span><span id="line-296"></span>
+<span class="source-line-no">160</span><span id="line-160"></span>
+<span class="source-line-no">161</span><span id="line-161">   /** Exact, case-sensitive equality (typed bind); used by {@code $eq}. */</span>
+<span class="source-line-no">162</span><span id="line-162">   private static SqlFragment eq(String col, SearchType type, Object arg) {</span>
+<span class="source-line-no">163</span><span id="line-163">      if (type == VERSION)</span>
+<span class="source-line-no">164</span><span id="line-164">         return versionIn(col, List.of(arg));</span>
+<span class="source-line-no">165</span><span id="line-165">      return frag(textOf(col, type) + " = ?", bind(type, arg));</span>
+<span class="source-line-no">166</span><span id="line-166">   }</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">   /**</span>
+<span class="source-line-no">169</span><span id="line-169">    * Case-insensitive equality; used by {@code $eqic} and the bare-token default for enum.</span>
+<span class="source-line-no">170</span><span id="line-170">    *</span>
+<span class="source-line-no">171</span><span id="line-171">    * &lt;p&gt;</span>
+<span class="source-line-no">172</span><span id="line-172">    * Named {@code eqicFrag} (rather than {@code eqic}) to make clear that it renders a SQL fragment, as opposed to</span>
+<span class="source-line-no">173</span><span id="line-173">    * evaluating a boolean comparison like the in-memory engine's {@code eqic} helper.</span>
+<span class="source-line-no">174</span><span id="line-174">    */</span>
+<span class="source-line-no">175</span><span id="line-175">   private static SqlFragment eqicFrag(String col, SearchType type, Object arg) {</span>
+<span class="source-line-no">176</span><span id="line-176">      return frag("lower(" + textOf(col, type) + ") = lower(?)", text(arg));</span>
+<span class="source-line-no">177</span><span id="line-177">   }</span>
+<span class="source-line-no">178</span><span id="line-178"></span>
+<span class="source-line-no">179</span><span id="line-179">   private static SqlFragment ne(String col, SearchType type, List&lt;Object&gt; args) {</span>
+<span class="source-line-no">180</span><span id="line-180">      if (type == VERSION) {</span>
+<span class="source-line-no">181</span><span id="line-181">         // Mirrors InMemoryMatch: a blank cell matches; otherwise no listed version may equal the (parseable) cell.</span>
+<span class="source-line-no">182</span><span id="line-182">         var in = versionIn(col, args);</span>
+<span class="source-line-no">183</span><span id="line-183">         var sb = new StringBuilder(blankOr(col, col));</span>
+<span class="source-line-no">184</span><span id="line-184">         if (in.binds().isEmpty())</span>
+<span class="source-line-no">185</span><span id="line-185">            return SqlFragment.of(sb.append(" OR 1 = 1)").toString());</span>
+<span class="source-line-no">186</span><span id="line-186">         sb.append(" OR NOT COALESCE(").append(in.sql()).append(", FALSE))");</span>
+<span class="source-line-no">187</span><span id="line-187">         return SqlFragment.of(sb.toString(), in.binds());</span>
+<span class="source-line-no">188</span><span id="line-188">      }</span>
+<span class="source-line-no">189</span><span id="line-189">      var c = textOf(col, type);</span>
+<span class="source-line-no">190</span><span id="line-190">      var sb = new StringBuilder(isCiText(type) ? blankOr(col, c) : "(" + col + " IS NULL");</span>
+<span class="source-line-no">191</span><span id="line-191">      sb.append(" OR ").append(c).append(" NOT IN (");</span>
+<span class="source-line-no">192</span><span id="line-192">      appendPlaceholders(sb, args.size());</span>
+<span class="source-line-no">193</span><span id="line-193">      sb.append("))");</span>
+<span class="source-line-no">194</span><span id="line-194">      return SqlFragment.of(sb.toString(), binds(type, args));</span>
+<span class="source-line-no">195</span><span id="line-195">   }</span>
+<span class="source-line-no">196</span><span id="line-196"></span>
+<span class="source-line-no">197</span><span id="line-197">   private static SqlFragment in(String col, SearchType type, List&lt;Object&gt; args) {</span>
+<span class="source-line-no">198</span><span id="line-198">      if (type == VERSION)</span>
+<span class="source-line-no">199</span><span id="line-199">         return versionIn(col, args);</span>
+<span class="source-line-no">200</span><span id="line-200">      var sb = new StringBuilder(textOf(col, type)).append(" IN (");</span>
+<span class="source-line-no">201</span><span id="line-201">      appendPlaceholders(sb, args.size());</span>
+<span class="source-line-no">202</span><span id="line-202">      sb.append(')');</span>
+<span class="source-line-no">203</span><span id="line-203">      return SqlFragment.of(sb.toString(), binds(type, args));</span>
+<span class="source-line-no">204</span><span id="line-204">   }</span>
+<span class="source-line-no">205</span><span id="line-205"></span>
+<span class="source-line-no">206</span><span id="line-206">   private static SqlFragment prefix(String col, SearchType type, Object arg) {</span>
+<span class="source-line-no">207</span><span id="line-207">      if (type == VERSION) {</span>
+<span class="source-line-no">208</span><span id="line-208">         var v = versionArg(arg);</span>
+<span class="source-line-no">209</span><span id="line-209">         if (v == null)</span>
+<span class="source-line-no">210</span><span id="line-210">            return NEVER;</span>
+<span class="source-line-no">211</span><span id="line-211">         var n = v.split("\\.").length;</span>
+<span class="source-line-no">212</span><span id="line-212">         // Array slice: a stored version with fewer parts than the prefix yields a shorter array, which never equals it.</span>
+<span class="source-line-no">213</span><span id="line-213">         return frag(versionArray(col) + "[1:" + n + "] = " + "string_to_array(?, '.')::int[]", v);</span>
+<span class="source-line-no">214</span><span id="line-214">      }</span>
+<span class="source-line-no">215</span><span id="line-215">      return frag(col + " ILIKE ? ESCAPE '\\'", like("", text(arg), "%"));</span>
+<span class="source-line-no">216</span><span id="line-216">   }</span>
+<span class="source-line-no">217</span><span id="line-217"></span>
+<span class="source-line-no">218</span><span id="line-218">   /**</span>
+<span class="source-line-no">219</span><span id="line-219">    * {@code $regex}: a full-string match with the flags of {@code InMemoryMatch}/{@code java.util.regex}.</span>
+<span class="source-line-no">220</span><span id="line-220">    *</span>
+<span class="source-line-no">221</span><span id="line-221">    * &lt;p&gt;</span>
+<span class="source-line-no">222</span><span id="line-222">    * Case-insensitive unless a {@code flags=} argument is given without {@code i} (then {@code ~} instead of {@code ~*}).</span>
+<span class="source-line-no">223</span><span id="line-223">    * Java's {@code m} (multiline) and {@code s} (dotall) are mapped onto Postgres's embedded regex options, which bundle</span>
+<span class="source-line-no">224</span><span id="line-224">    * newline handling differently: neither flag &amp;rarr; {@code (?p)} ({@code .} does not match a newline, {@code ^}/{@code $}</span>
+<span class="source-line-no">225</span><span id="line-225">    * only at the string ends), {@code s} &amp;rarr; the default, {@code m} &amp;rarr; {@code (?n)} and both &amp;rarr; {@code (?w)}.</span>
+<span class="source-line-no">226</span><span id="line-226">    * The pattern is anchored with {@code \A...\Z} (string boundaries, unaffected by those options) rather than</span>
+<span class="source-line-no">227</span><span id="line-227">    * {@code ^...$}, so {@code m} cannot turn the full-string match into a per-line one.</span>
+<span class="source-line-no">228</span><span id="line-228">    *</span>
+<span class="source-line-no">229</span><span id="line-229">    * &lt;p&gt;</span>
+<span class="source-line-no">230</span><span id="line-230">    * The pattern is first compiled with {@link java.util.regex.Pattern} using the mapped flags; a pattern that is not a valid</span>
+<span class="source-line-no">231</span><span id="line-231">    * Java regex never matches (renders as an always-false predicate), exactly like the in-memory engine, and can</span>
+<span class="source-line-no">232</span><span id="line-232">    * therefore never break out of the surrounding {@code \A(?:...)\Z} anchors (for example {@code x)|(y}).</span>
+<span class="source-line-no">233</span><span id="line-233">    *</span>
+<span class="source-line-no">234</span><span id="line-234">    * &lt;p&gt;</span>
+<span class="source-line-no">235</span><span id="line-235">    * &lt;b&gt;Flavor differences:&lt;/b&gt; this uses PostgreSQL's POSIX {@code ~}/{@code ~*} operators (Advanced Regular</span>
+<span class="source-line-no">236</span><span id="line-236">    * Expressions), which are not Java regex.  Java and PostgreSQL (ARE) regex syntax are similar but not identical (for example Java</span>
+<span class="source-line-no">237</span><span id="line-237">    * possessive quantifiers and {@code \p{L}} classes are not supported by PostgreSQL, and a Java-valid pattern may be</span>
+<span class="source-line-no">238</span><span id="line-238">    * rejected by the server, failing the query).  A pathological pattern can also be slow on the server, so configure a</span>
+<span class="source-line-no">239</span><span id="line-239">    * {@code statement_timeout} for connections that run user-supplied patterns.  A pattern that uses the {@code (?x)}</span>
+<span class="source-line-no">240</span><span id="line-240">    * comment flag with a trailing {@code #} comment is passed through unchanged and will be rejected by the server.</span>
+<span class="source-line-no">241</span><span id="line-241">    */</span>
+<span class="source-line-no">242</span><span id="line-242">   private static SqlFragment regex(String col, List&lt;Object&gt; args) {</span>
+<span class="source-line-no">243</span><span id="line-243">      var ci = true;  // Case-insensitive by default (design §5.1).</span>
+<span class="source-line-no">244</span><span id="line-244">      var multiline = false;</span>
+<span class="source-line-no">245</span><span id="line-245">      var dotall = false;</span>
+<span class="source-line-no">246</span><span id="line-246">      for (var i = 1; i &lt; args.size(); i++) {</span>
+<span class="source-line-no">247</span><span id="line-247">         var a = text(args.get(i)).strip();</span>
+<span class="source-line-no">248</span><span id="line-248">         if (a.startsWith("flags=")) {</span>
+<span class="source-line-no">249</span><span id="line-249">            var f = a.substring(6);  // The last flags= argument wins, as in-memory.</span>
+<span class="source-line-no">250</span><span id="line-250">            ci = f.indexOf('i') &gt;= 0;</span>
+<span class="source-line-no">251</span><span id="line-251">            multiline = f.indexOf('m') &gt;= 0;</span>
+<span class="source-line-no">252</span><span id="line-252">            dotall = f.indexOf('s') &gt;= 0;</span>
+<span class="source-line-no">253</span><span id="line-253">         }</span>
+<span class="source-line-no">254</span><span id="line-254">      }</span>
+<span class="source-line-no">255</span><span id="line-255">      var pattern = text(args.get(0));</span>
+<span class="source-line-no">256</span><span id="line-256">      var javaFlags = 0;</span>
+<span class="source-line-no">257</span><span id="line-257">      if (ci)</span>
+<span class="source-line-no">258</span><span id="line-258">         javaFlags |= CASE_INSENSITIVE;</span>
+<span class="source-line-no">259</span><span id="line-259">      if (multiline)</span>
+<span class="source-line-no">260</span><span id="line-260">         javaFlags |= MULTILINE;</span>
+<span class="source-line-no">261</span><span id="line-261">      if (dotall)</span>
+<span class="source-line-no">262</span><span id="line-262">         javaFlags |= DOTALL;</span>
+<span class="source-line-no">263</span><span id="line-263">      try {</span>
+<span class="source-line-no">264</span><span id="line-264">         Pattern.compile(pattern, javaFlags);</span>
+<span class="source-line-no">265</span><span id="line-265">         if (! isPortable(pattern))</span>
+<span class="source-line-no">266</span><span id="line-266">            return NEVER;</span>
+<span class="source-line-no">267</span><span id="line-267">      } catch (PatternSyntaxException e) {</span>
+<span class="source-line-no">268</span><span id="line-268">         return NEVER;  // Invalid pattern = no match, like InMemoryMatch/RegexBudget; also keeps it from escaping the \A(?:...)\Z anchors.</span>
+<span class="source-line-no">269</span><span id="line-269">      }</span>
+<span class="source-line-no">270</span><span id="line-270">      String mods;</span>
+<span class="source-line-no">271</span><span id="line-271">      if (multiline)</span>
+<span class="source-line-no">272</span><span id="line-272">         mods = dotall ? "(?w)" : "(?n)";</span>
+<span class="source-line-no">273</span><span id="line-273">      else</span>
+<span class="source-line-no">274</span><span id="line-274">         mods = dotall ? "" : "(?p)";</span>
+<span class="source-line-no">275</span><span id="line-275">      return frag(col + (ci ? " ~* ?" : " ~ ?"), mods + "\\A(?:" + pattern + ")\\Z");</span>
+<span class="source-line-no">276</span><span id="line-276">   }</span>
+<span class="source-line-no">277</span><span id="line-277"></span>
+<span class="source-line-no">278</span><span id="line-278">   private static SqlFragment cmp(String col, String operator, SearchType type, Object arg) {</span>
+<span class="source-line-no">279</span><span id="line-279">      if (type == VERSION) {</span>
+<span class="source-line-no">280</span><span id="line-280">         var v = versionArg(arg);</span>
+<span class="source-line-no">281</span><span id="line-281">         return v == null ? NEVER : frag(versionArray(col) + operator + "string_to_array(?, '.')::int[]", v);</span>
+<span class="source-line-no">282</span><span id="line-282">      }</span>
+<span class="source-line-no">283</span><span id="line-283">      return frag(col + operator + "?", arg);</span>
+<span class="source-line-no">284</span><span id="line-284">   }</span>
+<span class="source-line-no">285</span><span id="line-285"></span>
+<span class="source-line-no">286</span><span id="line-286">   private static SqlFragment between(String col, SearchType type, Object lo, Object hi) {</span>
+<span class="source-line-no">287</span><span id="line-287">      if (type == VERSION) {</span>
+<span class="source-line-no">288</span><span id="line-288">         var l = versionArg(lo);</span>
+<span class="source-line-no">289</span><span id="line-289">         var h = versionArg(hi);</span>
+<span class="source-line-no">290</span><span id="line-290">         return (l == null || h == null) ? NEVER : frag(versionArray(col) + " BETWEEN " + "string_to_array(?, '.')::int[]" + " AND " + "string_to_array(?, '.')::int[]", l, h);</span>
+<span class="source-line-no">291</span><span id="line-291">      }</span>
+<span class="source-line-no">292</span><span id="line-292">      return frag(col + " BETWEEN ? AND ?", lo, hi);</span>
+<span class="source-line-no">293</span><span id="line-293">   }</span>
+<span class="source-line-no">294</span><span id="line-294"></span>
+<span class="source-line-no">295</span><span id="line-295">   // -----------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">296</span><span id="line-296">   // VERSION (stored as dotted text; compared as a tuple of integers, like InMemoryMatch.cmpVersion)</span>
 <span class="source-line-no">297</span><span id="line-297">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">298</span><span id="line-298">   // VERSION (stored as dotted text; compared as a tuple of integers, like InMemoryMatch.cmpVersion)</span>
-<span class="source-line-no">299</span><span id="line-299">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">300</span><span id="line-300"></span>
-<span class="source-line-no">301</span><span id="line-301">   /** The predicate for a version that can never match (an unparseable argument, like in-memory). */</span>
-<span class="source-line-no">302</span><span id="line-302">   private static final SqlFragment NEVER = SqlFragment.of("(1 = 0)");</span>
-<span class="source-line-no">303</span><span id="line-303"></span>
-<span class="source-line-no">304</span><span id="line-304">   /**</span>
-<span class="source-line-no">305</span><span id="line-305">    * The column as an {@code int[]}, or {@code NULL} when the stored text is not a dotted sequence of integers.</span>
-<span class="source-line-no">306</span><span id="line-306">    * Postgres compares arrays element by element and then by length, which is exactly the in-memory dotted-tuple order.</span>
-<span class="source-line-no">307</span><span id="line-307">    *</span>
-<span class="source-line-no">308</span><span id="line-308">    * &lt;p&gt;</span>
-<span class="source-line-no">309</span><span id="line-309">    * The guard literal is an {@code E'...'} string with doubled backslashes, so its meaning does not depend on</span>
-<span class="source-line-no">310</span><span id="line-310">    * {@code standard_conforming_strings}, and it contains no {@code ?} that pgjdbc could mistake for a placeholder.</span>
-<span class="source-line-no">311</span><span id="line-311">    */</span>
-<span class="source-line-no">312</span><span id="line-312">   @SuppressWarnings({</span>
-<span class="source-line-no">313</span><span id="line-313">      "java:S6353" // Deliberately ASCII [0-9]: Postgres \\d may match non-ASCII digits in some locales, which would then fail the int cast.</span>
-<span class="source-line-no">314</span><span id="line-314">   })</span>
-<span class="source-line-no">315</span><span id="line-315">   private static String versionArray(String col) {</span>
-<span class="source-line-no">316</span><span id="line-316">      return "(CASE WHEN " + col + " ~ E'^\\\\s*[0-9]{1,9}(\\\\s*\\\\.\\\\s*[0-9]{1,9})*\\\\s*$' THEN string_to_array(" + col + ", '.')::int[] END)";</span>
-<span class="source-line-no">317</span><span id="line-317">   }</span>
-<span class="source-line-no">318</span><span id="line-318"></span>
-<span class="source-line-no">319</span><span id="line-319">   /** A version argument normalized for {@link #VERSION_BIND}, or &lt;jk&gt;null&lt;/jk&gt; if it is not a dotted sequence of integers. */</span>
-<span class="source-line-no">320</span><span id="line-320">   private static String versionArg(Object arg) {</span>
-<span class="source-line-no">321</span><span id="line-321">      // Hand-rolled scan of  ws* d{1,9} (ws* '.' ws* d{1,9})* ws*  (ASCII digits/whitespace), equivalent to that regex but</span>
-<span class="source-line-no">322</span><span id="line-322">      // without a backtracking group.  At most 9 digits per part, so every part fits a Postgres int (no 22003 overflow).</span>
-<span class="source-line-no">323</span><span id="line-323">      var s = text(arg);</span>
-<span class="source-line-no">324</span><span id="line-324">      var n = s.length();</span>
-<span class="source-line-no">325</span><span id="line-325">      var parts = new ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">326</span><span id="line-326">      var i = skipWs(s, 0);</span>
-<span class="source-line-no">327</span><span id="line-327">      while (true) {</span>
-<span class="source-line-no">328</span><span id="line-328">         var start = i;</span>
-<span class="source-line-no">329</span><span id="line-329">         while (i &lt; n &amp;&amp; s.charAt(i) &gt;= '0' &amp;&amp; s.charAt(i) &lt;= '9')</span>
-<span class="source-line-no">330</span><span id="line-330">            i++;</span>
-<span class="source-line-no">331</span><span id="line-331">         if (i == start || i - start &gt; 9)</span>
-<span class="source-line-no">332</span><span id="line-332">            return null;</span>
-<span class="source-line-no">333</span><span id="line-333">         parts.add(String.valueOf(Integer.parseInt(s.substring(start, i))));</span>
-<span class="source-line-no">334</span><span id="line-334">         i = skipWs(s, i);</span>
-<span class="source-line-no">335</span><span id="line-335">         if (i == n)</span>
-<span class="source-line-no">336</span><span id="line-336">            return String.join(".", parts);</span>
-<span class="source-line-no">337</span><span id="line-337">         if (s.charAt(i) != '.')</span>
-<span class="source-line-no">338</span><span id="line-338">            return null;</span>
-<span class="source-line-no">339</span><span id="line-339">         i = skipWs(s, i + 1);</span>
-<span class="source-line-no">340</span><span id="line-340">      }</span>
-<span class="source-line-no">341</span><span id="line-341">   }</span>
-<span class="source-line-no">342</span><span id="line-342"></span>
-<span class="source-line-no">343</span><span id="line-343">   /** Index of the first non-whitespace char at or after {@code i}; whitespace is the regex {@code \s} set (ASCII). */</span>
-<span class="source-line-no">344</span><span id="line-344">   private static int skipWs(String s, int i) {</span>
-<span class="source-line-no">345</span><span id="line-345">      while (i &lt; s.length() &amp;&amp; " \t\n\u000B\f\r".indexOf(s.charAt(i)) &gt;= 0)</span>
-<span class="source-line-no">346</span><span id="line-346">         i++;</span>
-<span class="source-line-no">347</span><span id="line-347">      return i;</span>
-<span class="source-line-no">348</span><span id="line-348">   }</span>
-<span class="source-line-no">349</span><span id="line-349"></span>
-<span class="source-line-no">350</span><span id="line-350">   /** Equality against any of the (parseable) versions; renders as never-true when none parses. */</span>
-<span class="source-line-no">351</span><span id="line-351">   private static SqlFragment versionIn(String col, List&lt;Object&gt; args) {</span>
-<span class="source-line-no">352</span><span id="line-352">      var sb = new StringBuilder();</span>
-<span class="source-line-no">353</span><span id="line-353">      var binds = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">354</span><span id="line-354">      for (var a : args) {</span>
-<span class="source-line-no">355</span><span id="line-355">         var v = versionArg(a);</span>
-<span class="source-line-no">356</span><span id="line-356">         if (v == null)</span>
-<span class="source-line-no">357</span><span id="line-357">            continue;</span>
-<span class="source-line-no">358</span><span id="line-358">         sb.append(binds.isEmpty() ? "" : " OR ").append(versionArray(col)).append(" = ").append("string_to_array(?, '.')::int[]");</span>
-<span class="source-line-no">359</span><span id="line-359">         binds.add(v);</span>
-<span class="source-line-no">360</span><span id="line-360">      }</span>
-<span class="source-line-no">361</span><span id="line-361">      if (binds.isEmpty())</span>
-<span class="source-line-no">362</span><span id="line-362">         return NEVER;</span>
-<span class="source-line-no">363</span><span id="line-363">      return SqlFragment.of(binds.size() &gt; 1 ? "(" + sb + ")" : sb.toString(), binds);</span>
-<span class="source-line-no">364</span><span id="line-364">   }</span>
-<span class="source-line-no">365</span><span id="line-365"></span>
+<span class="source-line-no">298</span><span id="line-298"></span>
+<span class="source-line-no">299</span><span id="line-299">   /** The predicate for a version that can never match (an unparseable argument, like in-memory). */</span>
+<span class="source-line-no">300</span><span id="line-300">   private static final SqlFragment NEVER = SqlFragment.of("(1 = 0)");</span>
+<span class="source-line-no">301</span><span id="line-301"></span>
+<span class="source-line-no">302</span><span id="line-302">   /**</span>
+<span class="source-line-no">303</span><span id="line-303">    * The column as an {@code int[]}, or {@code NULL} when the stored text is not a dotted sequence of integers.</span>
+<span class="source-line-no">304</span><span id="line-304">    * Postgres compares arrays element by element and then by length, which is exactly the in-memory dotted-tuple order.</span>
+<span class="source-line-no">305</span><span id="line-305">    *</span>
+<span class="source-line-no">306</span><span id="line-306">    * &lt;p&gt;</span>
+<span class="source-line-no">307</span><span id="line-307">    * The guard literal is an {@code E'...'} string with doubled backslashes, so its meaning does not depend on</span>
+<span class="source-line-no">308</span><span id="line-308">    * {@code standard_conforming_strings}, and it contains no {@code ?} that pgjdbc could mistake for a placeholder.</span>
+<span class="source-line-no">309</span><span id="line-309">    */</span>
+<span class="source-line-no">310</span><span id="line-310">   @SuppressWarnings({</span>
+<span class="source-line-no">311</span><span id="line-311">      "java:S6353" // Deliberately ASCII [0-9]: Postgres \\d may match non-ASCII digits in some locales, which would then fail the int cast.</span>
+<span class="source-line-no">312</span><span id="line-312">   })</span>
+<span class="source-line-no">313</span><span id="line-313">   private static String versionArray(String col) {</span>
+<span class="source-line-no">314</span><span id="line-314">      return "(CASE WHEN " + col + " ~ E'^\\\\s*[0-9]{1,9}(\\\\s*\\\\.\\\\s*[0-9]{1,9})*\\\\s*$' THEN string_to_array(" + col + ", '.')::int[] END)";</span>
+<span class="source-line-no">315</span><span id="line-315">   }</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">   /** A version argument normalized for {@link #VERSION_BIND}, or &lt;jk&gt;null&lt;/jk&gt; if it is not a dotted sequence of integers. */</span>
+<span class="source-line-no">318</span><span id="line-318">   private static String versionArg(Object arg) {</span>
+<span class="source-line-no">319</span><span id="line-319">      // Hand-rolled scan of  ws* d{1,9} (ws* '.' ws* d{1,9})* ws*  (ASCII digits/whitespace), equivalent to that regex but</span>
+<span class="source-line-no">320</span><span id="line-320">      // without a backtracking group.  At most 9 digits per part, so every part fits a Postgres int (no 22003 overflow).</span>
+<span class="source-line-no">321</span><span id="line-321">      var s = text(arg);</span>
+<span class="source-line-no">322</span><span id="line-322">      var n = s.length();</span>
+<span class="source-line-no">323</span><span id="line-323">      var parts = new ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">324</span><span id="line-324">      var i = skipWs(s, 0);</span>
+<span class="source-line-no">325</span><span id="line-325">      while (true) {</span>
+<span class="source-line-no">326</span><span id="line-326">         var start = i;</span>
+<span class="source-line-no">327</span><span id="line-327">         while (i &lt; n &amp;&amp; s.charAt(i) &gt;= '0' &amp;&amp; s.charAt(i) &lt;= '9')</span>
+<span class="source-line-no">328</span><span id="line-328">            i++;</span>
+<span class="source-line-no">329</span><span id="line-329">         if (i == start || i - start &gt; 9)</span>
+<span class="source-line-no">330</span><span id="line-330">            return null;</span>
+<span class="source-line-no">331</span><span id="line-331">         parts.add(String.valueOf(Integer.parseInt(s.substring(start, i))));</span>
+<span class="source-line-no">332</span><span id="line-332">         i = skipWs(s, i);</span>
+<span class="source-line-no">333</span><span id="line-333">         if (i == n)</span>
+<span class="source-line-no">334</span><span id="line-334">            return String.join(".", parts);</span>
+<span class="source-line-no">335</span><span id="line-335">         if (s.charAt(i) != '.')</span>
+<span class="source-line-no">336</span><span id="line-336">            return null;</span>
+<span class="source-line-no">337</span><span id="line-337">         i = skipWs(s, i + 1);</span>
+<span class="source-line-no">338</span><span id="line-338">      }</span>
+<span class="source-line-no">339</span><span id="line-339">   }</span>
+<span class="source-line-no">340</span><span id="line-340"></span>
+<span class="source-line-no">341</span><span id="line-341">   /** Index of the first non-whitespace char at or after {@code i}; whitespace is the regex {@code \s} set (ASCII). */</span>
+<span class="source-line-no">342</span><span id="line-342">   private static int skipWs(String s, int i) {</span>
+<span class="source-line-no">343</span><span id="line-343">      while (i &lt; s.length() &amp;&amp; " \t\n\u000B\f\r".indexOf(s.charAt(i)) &gt;= 0)</span>
+<span class="source-line-no">344</span><span id="line-344">         i++;</span>
+<span class="source-line-no">345</span><span id="line-345">      return i;</span>
+<span class="source-line-no">346</span><span id="line-346">   }</span>
+<span class="source-line-no">347</span><span id="line-347"></span>
+<span class="source-line-no">348</span><span id="line-348">   /** Equality against any of the (parseable) versions; renders as never-true when none parses. */</span>
+<span class="source-line-no">349</span><span id="line-349">   private static SqlFragment versionIn(String col, List&lt;Object&gt; args) {</span>
+<span class="source-line-no">350</span><span id="line-350">      var sb = new StringBuilder();</span>
+<span class="source-line-no">351</span><span id="line-351">      var binds = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">352</span><span id="line-352">      for (var a : args) {</span>
+<span class="source-line-no">353</span><span id="line-353">         var v = versionArg(a);</span>
+<span class="source-line-no">354</span><span id="line-354">         if (v == null)</span>
+<span class="source-line-no">355</span><span id="line-355">            continue;</span>
+<span class="source-line-no">356</span><span id="line-356">         sb.append(binds.isEmpty() ? "" : " OR ").append(versionArray(col)).append(" = ").append("string_to_array(?, '.')::int[]");</span>
+<span class="source-line-no">357</span><span id="line-357">         binds.add(v);</span>
+<span class="source-line-no">358</span><span id="line-358">      }</span>
+<span class="source-line-no">359</span><span id="line-359">      if (binds.isEmpty())</span>
+<span class="source-line-no">360</span><span id="line-360">         return NEVER;</span>
+<span class="source-line-no">361</span><span id="line-361">      return SqlFragment.of(binds.size() &gt; 1 ? "(" + sb + ")" : sb.toString(), binds);</span>
+<span class="source-line-no">362</span><span id="line-362">   }</span>
+<span class="source-line-no">363</span><span id="line-363"></span>
+<span class="source-line-no">364</span><span id="line-364">   // -----------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">365</span><span id="line-365">   // Helpers</span>
 <span class="source-line-no">366</span><span id="line-366">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">367</span><span id="line-367">   // Helpers</span>
-<span class="source-line-no">368</span><span id="line-368">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">369</span><span id="line-369"></span>
-<span class="source-line-no">370</span><span id="line-370">   /** The cell is {@code NULL} or ASCII-whitespace only, like the in-memory blank test. */</span>
-<span class="source-line-no">371</span><span id="line-371">   private static String blank(String col) {</span>
-<span class="source-line-no">372</span><span id="line-372">      return blankOr(col, col) + ")";</span>
-<span class="source-line-no">373</span><span id="line-373">   }</span>
-<span class="source-line-no">374</span><span id="line-374"></span>
-<span class="source-line-no">375</span><span id="line-375">   /** Opens a parenthesized disjunction with the blank test for {@code textExpr}; the caller appends the rest and closes it. */</span>
-<span class="source-line-no">376</span><span id="line-376">   private static String blankOr(String col, String textExpr) {</span>
-<span class="source-line-no">377</span><span id="line-377">      return "(" + col + " IS NULL OR btrim(" + textExpr + ", " + "E' \\t\\n\\x0B\\f\\r\\x1C\\x1D\\x1E\\x1F'" + ") = ''";</span>
-<span class="source-line-no">378</span><span id="line-378">   }</span>
-<span class="source-line-no">379</span><span id="line-379"></span>
-<span class="source-line-no">380</span><span id="line-380">   private static boolean isCiText(SearchType type) {</span>
-<span class="source-line-no">381</span><span id="line-381">      return type == TEXT || type == ID || type == ENUM;</span>
-<span class="source-line-no">382</span><span id="line-382">   }</span>
-<span class="source-line-no">383</span><span id="line-383"></span>
-<span class="source-line-no">384</span><span id="line-384">   private static boolean hasWildcard(String token) {</span>
-<span class="source-line-no">385</span><span id="line-385">      return token.indexOf('*') &gt;= 0 || token.indexOf('?') &gt;= 0;</span>
-<span class="source-line-no">386</span><span id="line-386">   }</span>
-<span class="source-line-no">387</span><span id="line-387"></span>
-<span class="source-line-no">388</span><span id="line-388">   /** A bare glob ({@code *} any run, {@code ?} one character) as a LIKE pattern, with LIKE metacharacters escaped first. */</span>
-<span class="source-line-no">389</span><span id="line-389">   private static String glob(String token) {</span>
-<span class="source-line-no">390</span><span id="line-390">      return escapeLike(token).replace("*", "%").replace("?", "_");</span>
-<span class="source-line-no">391</span><span id="line-391">   }</span>
-<span class="source-line-no">392</span><span id="line-392"></span>
-<span class="source-line-no">393</span><span id="line-393">   /** The column as text: an ENUM column may be a native Postgres enum, which has no text operators of its own. */</span>
-<span class="source-line-no">394</span><span id="line-394">   private static String textOf(String col, SearchType type) {</span>
-<span class="source-line-no">395</span><span id="line-395">      return type == ENUM ? col + "::text" : col;</span>
-<span class="source-line-no">396</span><span id="line-396">   }</span>
-<span class="source-line-no">397</span><span id="line-397"></span>
-<span class="source-line-no">398</span><span id="line-398">   /** Text-like columns bind strings; everything else binds the already-typed value. */</span>
-<span class="source-line-no">399</span><span id="line-399">   private static Object bind(SearchType type, Object arg) {</span>
-<span class="source-line-no">400</span><span id="line-400">      return isCiText(type) ? text(arg) : arg;</span>
-<span class="source-line-no">401</span><span id="line-401">   }</span>
-<span class="source-line-no">402</span><span id="line-402"></span>
-<span class="source-line-no">403</span><span id="line-403">   private static List&lt;Object&gt; binds(SearchType type, List&lt;Object&gt; args) {</span>
-<span class="source-line-no">404</span><span id="line-404">      return args.stream().map(a -&gt; bind(type, a)).toList();</span>
-<span class="source-line-no">405</span><span id="line-405">   }</span>
-<span class="source-line-no">406</span><span id="line-406"></span>
-<span class="source-line-no">407</span><span id="line-407">   private static void appendPlaceholders(StringBuilder sb, int count) {</span>
-<span class="source-line-no">408</span><span id="line-408">      for (var i = 0; i &lt; count; i++) {</span>
-<span class="source-line-no">409</span><span id="line-409">         if (i &gt; 0)</span>
-<span class="source-line-no">410</span><span id="line-410">            sb.append(", ");</span>
-<span class="source-line-no">411</span><span id="line-411">         sb.append('?');</span>
-<span class="source-line-no">412</span><span id="line-412">      }</span>
-<span class="source-line-no">413</span><span id="line-413">   }</span>
-<span class="source-line-no">414</span><span id="line-414"></span>
-<span class="source-line-no">415</span><span id="line-415">   /**</span>
-<span class="source-line-no">416</span><span id="line-416">    * Returns whether a regex uses only constructs with the same meaning in Java and PostgreSQL (ARE): literals, classes,</span>
-<span class="source-line-no">417</span><span id="line-417">    * groups, alternation, greedy/lazy quantifiers, anchors, back-references and the {@code \d \w \s} shorthands.</span>
-<span class="source-line-no">418</span><span id="line-418">    * Anything that differs between the flavors (possessive quantifiers, inline flags, lookbehind, named or atomic groups,</span>
-<span class="source-line-no">419</span><span id="line-419">    * {@code \p} classes, {@code \b}, {@code \Q...\E}, class intersections and POSIX bracket expressions) makes the</span>
-<span class="source-line-no">420</span><span id="line-420">    * pattern non-portable, so it matches nothing instead of being interpreted differently by the server.</span>
-<span class="source-line-no">421</span><span id="line-421">    */</span>
-<span class="source-line-no">422</span><span id="line-422">   @SuppressWarnings({</span>
-<span class="source-line-no">423</span><span id="line-423">      "java:S3776" // Branching is inherent to the regex scanner.</span>
-<span class="source-line-no">424</span><span id="line-424">   })</span>
-<span class="source-line-no">425</span><span id="line-425">   static boolean isPortable(String p) {</span>
-<span class="source-line-no">426</span><span id="line-426">      var inClass = false;</span>
-<span class="source-line-no">427</span><span id="line-427">      var n = p.length();</span>
-<span class="source-line-no">428</span><span id="line-428">      var i = 0;</span>
-<span class="source-line-no">429</span><span id="line-429">      while (i &lt; n) {</span>
-<span class="source-line-no">430</span><span id="line-430">         var c = p.charAt(i);</span>
-<span class="source-line-no">431</span><span id="line-431">         if (c == '\\') {</span>
-<span class="source-line-no">432</span><span id="line-432">            i++;</span>
-<span class="source-line-no">433</span><span id="line-433">            if (i &gt;= n || "pPbBQEhHRXGzZAkNvVuxc0".indexOf(p.charAt(i)) &gt;= 0)</span>
-<span class="source-line-no">434</span><span id="line-434">               return false;</span>
-<span class="source-line-no">435</span><span id="line-435">         } else if (inClass) {</span>
-<span class="source-line-no">436</span><span id="line-436">            if (c == ']')</span>
-<span class="source-line-no">437</span><span id="line-437">               inClass = false;</span>
-<span class="source-line-no">438</span><span id="line-438">            else if (c == '[' || (c == '&amp;' &amp;&amp; i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '&amp;'))</span>
-<span class="source-line-no">439</span><span id="line-439">               return false;</span>
-<span class="source-line-no">440</span><span id="line-440">         } else if (c == '[') {</span>
-<span class="source-line-no">441</span><span id="line-441">            inClass = true;</span>
-<span class="source-line-no">442</span><span id="line-442">            if (i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '^')</span>
+<span class="source-line-no">367</span><span id="line-367"></span>
+<span class="source-line-no">368</span><span id="line-368">   /** The cell is {@code NULL} or ASCII-whitespace only, like the in-memory blank test. */</span>
+<span class="source-line-no">369</span><span id="line-369">   private static String blank(String col) {</span>
+<span class="source-line-no">370</span><span id="line-370">      return blankOr(col, col) + ")";</span>
+<span class="source-line-no">371</span><span id="line-371">   }</span>
+<span class="source-line-no">372</span><span id="line-372"></span>
+<span class="source-line-no">373</span><span id="line-373">   /** Opens a parenthesized disjunction with the blank test for {@code textExpr}; the caller appends the rest and closes it. */</span>
+<span class="source-line-no">374</span><span id="line-374">   private static String blankOr(String col, String textExpr) {</span>
+<span class="source-line-no">375</span><span id="line-375">      return "(" + col + " IS NULL OR btrim(" + textExpr + ", " + "E' \\t\\n\\x0B\\f\\r\\x1C\\x1D\\x1E\\x1F'" + ") = ''";</span>
+<span class="source-line-no">376</span><span id="line-376">   }</span>
+<span class="source-line-no">377</span><span id="line-377"></span>
+<span class="source-line-no">378</span><span id="line-378">   private static boolean isCiText(SearchType type) {</span>
+<span class="source-line-no">379</span><span id="line-379">      return type == TEXT || type == ID || type == ENUM;</span>
+<span class="source-line-no">380</span><span id="line-380">   }</span>
+<span class="source-line-no">381</span><span id="line-381"></span>
+<span class="source-line-no">382</span><span id="line-382">   private static boolean hasWildcard(String token) {</span>
+<span class="source-line-no">383</span><span id="line-383">      return token.indexOf('*') &gt;= 0 || token.indexOf('?') &gt;= 0;</span>
+<span class="source-line-no">384</span><span id="line-384">   }</span>
+<span class="source-line-no">385</span><span id="line-385"></span>
+<span class="source-line-no">386</span><span id="line-386">   /** A bare glob ({@code *} any run, {@code ?} one character) as a LIKE pattern, with LIKE metacharacters escaped first. */</span>
+<span class="source-line-no">387</span><span id="line-387">   private static String glob(String token) {</span>
+<span class="source-line-no">388</span><span id="line-388">      return escapeLike(token).replace("*", "%").replace("?", "_");</span>
+<span class="source-line-no">389</span><span id="line-389">   }</span>
+<span class="source-line-no">390</span><span id="line-390"></span>
+<span class="source-line-no">391</span><span id="line-391">   /** The column as text: an ENUM column may be a native Postgres enum, which has no text operators of its own. */</span>
+<span class="source-line-no">392</span><span id="line-392">   private static String textOf(String col, SearchType type) {</span>
+<span class="source-line-no">393</span><span id="line-393">      return type == ENUM ? col + "::text" : col;</span>
+<span class="source-line-no">394</span><span id="line-394">   }</span>
+<span class="source-line-no">395</span><span id="line-395"></span>
+<span class="source-line-no">396</span><span id="line-396">   /** Text-like columns bind strings; everything else binds the already-typed value. */</span>
+<span class="source-line-no">397</span><span id="line-397">   private static Object bind(SearchType type, Object arg) {</span>
+<span class="source-line-no">398</span><span id="line-398">      return isCiText(type) ? text(arg) : arg;</span>
+<span class="source-line-no">399</span><span id="line-399">   }</span>
+<span class="source-line-no">400</span><span id="line-400"></span>
+<span class="source-line-no">401</span><span id="line-401">   private static List&lt;Object&gt; binds(SearchType type, List&lt;Object&gt; args) {</span>
+<span class="source-line-no">402</span><span id="line-402">      return args.stream().map(a -&gt; bind(type, a)).toList();</span>
+<span class="source-line-no">403</span><span id="line-403">   }</span>
+<span class="source-line-no">404</span><span id="line-404"></span>
+<span class="source-line-no">405</span><span id="line-405">   private static void appendPlaceholders(StringBuilder sb, int count) {</span>
+<span class="source-line-no">406</span><span id="line-406">      for (var i = 0; i &lt; count; i++) {</span>
+<span class="source-line-no">407</span><span id="line-407">         if (i &gt; 0)</span>
+<span class="source-line-no">408</span><span id="line-408">            sb.append(", ");</span>
+<span class="source-line-no">409</span><span id="line-409">         sb.append('?');</span>
+<span class="source-line-no">410</span><span id="line-410">      }</span>
+<span class="source-line-no">411</span><span id="line-411">   }</span>
+<span class="source-line-no">412</span><span id="line-412"></span>
+<span class="source-line-no">413</span><span id="line-413">   /**</span>
+<span class="source-line-no">414</span><span id="line-414">    * Returns whether a regex uses only constructs with the same meaning in Java and PostgreSQL (ARE): literals, classes,</span>
+<span class="source-line-no">415</span><span id="line-415">    * groups, alternation, greedy/lazy quantifiers, anchors, back-references and the {@code \d \w \s} shorthands.</span>
+<span class="source-line-no">416</span><span id="line-416">    * Anything that differs between the flavors (possessive quantifiers, inline flags, lookbehind, named or atomic groups,</span>
+<span class="source-line-no">417</span><span id="line-417">    * {@code \p} classes, {@code \b}, {@code \Q...\E}, class intersections and POSIX bracket expressions) makes the</span>
+<span class="source-line-no">418</span><span id="line-418">    * pattern non-portable, so it matches nothing instead of being interpreted differently by the server.</span>
+<span class="source-line-no">419</span><span id="line-419">    */</span>
+<span class="source-line-no">420</span><span id="line-420">   @SuppressWarnings({</span>
+<span class="source-line-no">421</span><span id="line-421">      "java:S3776" // Branching is inherent to the regex scanner.</span>
+<span class="source-line-no">422</span><span id="line-422">   })</span>
+<span class="source-line-no">423</span><span id="line-423">   static boolean isPortable(String p) {</span>
+<span class="source-line-no">424</span><span id="line-424">      var inClass = false;</span>
+<span class="source-line-no">425</span><span id="line-425">      var n = p.length();</span>
+<span class="source-line-no">426</span><span id="line-426">      var i = 0;</span>
+<span class="source-line-no">427</span><span id="line-427">      while (i &lt; n) {</span>
+<span class="source-line-no">428</span><span id="line-428">         var c = p.charAt(i);</span>
+<span class="source-line-no">429</span><span id="line-429">         if (c == '\\') {</span>
+<span class="source-line-no">430</span><span id="line-430">            i++;</span>
+<span class="source-line-no">431</span><span id="line-431">            if (i &gt;= n || "pPbBQEhHRXGzZAkNvVuxc0".indexOf(p.charAt(i)) &gt;= 0)</span>
+<span class="source-line-no">432</span><span id="line-432">               return false;</span>
+<span class="source-line-no">433</span><span id="line-433">         } else if (inClass) {</span>
+<span class="source-line-no">434</span><span id="line-434">            if (c == ']')</span>
+<span class="source-line-no">435</span><span id="line-435">               inClass = false;</span>
+<span class="source-line-no">436</span><span id="line-436">            else if (c == '[' || (c == '&amp;' &amp;&amp; i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '&amp;'))</span>
+<span class="source-line-no">437</span><span id="line-437">               return false;</span>
+<span class="source-line-no">438</span><span id="line-438">         } else if (c == '[') {</span>
+<span class="source-line-no">439</span><span id="line-439">            inClass = true;</span>
+<span class="source-line-no">440</span><span id="line-440">            if (i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '^')</span>
+<span class="source-line-no">441</span><span id="line-441">               i++;</span>
+<span class="source-line-no">442</span><span id="line-442">            if (i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == ']')</span>
 <span class="source-line-no">443</span><span id="line-443">               i++;</span>
-<span class="source-line-no">444</span><span id="line-444">            if (i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == ']')</span>
-<span class="source-line-no">445</span><span id="line-445">               i++;</span>
-<span class="source-line-no">446</span><span id="line-446">         } else if (c == '(' &amp;&amp; i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '?') {</span>
-<span class="source-line-no">447</span><span id="line-447">            if (i + 2 &gt;= n || ":=!".indexOf(p.charAt(i + 2)) &lt; 0)</span>
-<span class="source-line-no">448</span><span id="line-448">               return false;</span>
-<span class="source-line-no">449</span><span id="line-449">         } else if ("*+?}".indexOf(c) &gt;= 0 &amp;&amp; i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '+') {</span>
-<span class="source-line-no">450</span><span id="line-450">            return false;</span>
-<span class="source-line-no">451</span><span id="line-451">         }</span>
-<span class="source-line-no">452</span><span id="line-452">         i++;</span>
-<span class="source-line-no">453</span><span id="line-453">      }</span>
-<span class="source-line-no">454</span><span id="line-454">      return ! inClass;</span>
-<span class="source-line-no">455</span><span id="line-455">   }</span>
-<span class="source-line-no">456</span><span id="line-456"></span>
-<span class="source-line-no">457</span><span id="line-457">   /** Escapes LIKE/ILIKE metacharacters (backslash is the default Postgres LIKE escape). */</span>
-<span class="source-line-no">458</span><span id="line-458">   private static String escapeLike(String s) {</span>
-<span class="source-line-no">459</span><span id="line-459">      return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");</span>
-<span class="source-line-no">460</span><span id="line-460">   }</span>
-<span class="source-line-no">461</span><span id="line-461"></span>
-<span class="source-line-no">462</span><span id="line-462">   private static String like(String pre, String s, String post) {</span>
-<span class="source-line-no">463</span><span id="line-463">      return pre + escapeLike(s) + post;</span>
-<span class="source-line-no">464</span><span id="line-464">   }</span>
-<span class="source-line-no">465</span><span id="line-465"></span>
-<span class="source-line-no">466</span><span id="line-466">   /**</span>
-<span class="source-line-no">467</span><span id="line-467">    * Asserts that a value on a text-only path is a {@link String}.</span>
-<span class="source-line-no">468</span><span id="line-468">    *</span>
-<span class="source-line-no">469</span><span id="line-469">    * &lt;p&gt;</span>
-<span class="source-line-no">470</span><span id="line-470">    * Values for TEXT / ID / ENUM / VERSION columns are always {@link String}s (design #4 §4: {@link SearchType#parse}</span>
-<span class="source-line-no">471</span><span id="line-471">    * leaves them unchanged), so a non-string here is an engine bug, not a user error.</span>
-<span class="source-line-no">472</span><span id="line-472">    *</span>
-<span class="source-line-no">473</span><span id="line-473">    * @param o The value.</span>
-<span class="source-line-no">474</span><span id="line-474">    * @return The value as a string.</span>
-<span class="source-line-no">475</span><span id="line-475">    * @throws IllegalStateException If the value is not a {@link String}.</span>
-<span class="source-line-no">476</span><span id="line-476">    */</span>
-<span class="source-line-no">477</span><span id="line-477">   private static String text(Object o) {</span>
-<span class="source-line-no">478</span><span id="line-478">      if (o instanceof String s)</span>
-<span class="source-line-no">479</span><span id="line-479">         return s;</span>
-<span class="source-line-no">480</span><span id="line-480">      throw new IllegalStateException(f("Expected a String value for a text comparison but got '%s'.", o == null ? null : o.getClass().getName()));  // I believe we have a short for getting class name?</span>
-<span class="source-line-no">481</span><span id="line-481">   }</span>
-<span class="source-line-no">482</span><span id="line-482"></span>
-<span class="source-line-no">483</span><span id="line-483">   private static SqlFragment frag(String sql, Object...binds) {</span>
-<span class="source-line-no">484</span><span id="line-484">      return SqlFragment.of(sql, binds);</span>
-<span class="source-line-no">485</span><span id="line-485">   }</span>
-<span class="source-line-no">486</span><span id="line-486">}</span>
+<span class="source-line-no">444</span><span id="line-444">         } else if (c == '(' &amp;&amp; i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '?') {</span>
+<span class="source-line-no">445</span><span id="line-445">            if (i + 2 &gt;= n || ":=!".indexOf(p.charAt(i + 2)) &lt; 0)</span>
+<span class="source-line-no">446</span><span id="line-446">               return false;</span>
+<span class="source-line-no">447</span><span id="line-447">         } else if ("*+?}".indexOf(c) &gt;= 0 &amp;&amp; i + 1 &lt; n &amp;&amp; p.charAt(i + 1) == '+') {</span>
+<span class="source-line-no">448</span><span id="line-448">            return false;</span>
+<span class="source-line-no">449</span><span id="line-449">         }</span>
+<span class="source-line-no">450</span><span id="line-450">         i++;</span>
+<span class="source-line-no">451</span><span id="line-451">      }</span>
+<span class="source-line-no">452</span><span id="line-452">      return ! inClass;</span>
+<span class="source-line-no">453</span><span id="line-453">   }</span>
+<span class="source-line-no">454</span><span id="line-454"></span>
+<span class="source-line-no">455</span><span id="line-455">   /** Escapes LIKE/ILIKE metacharacters (backslash is the default Postgres LIKE escape). */</span>
+<span class="source-line-no">456</span><span id="line-456">   private static String escapeLike(String s) {</span>
+<span class="source-line-no">457</span><span id="line-457">      return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");</span>
+<span class="source-line-no">458</span><span id="line-458">   }</span>
+<span class="source-line-no">459</span><span id="line-459"></span>
+<span class="source-line-no">460</span><span id="line-460">   private static String like(String pre, String s, String post) {</span>
+<span class="source-line-no">461</span><span id="line-461">      return pre + escapeLike(s) + post;</span>
+<span class="source-line-no">462</span><span id="line-462">   }</span>
+<span class="source-line-no">463</span><span id="line-463"></span>
+<span class="source-line-no">464</span><span id="line-464">   /**</span>
+<span class="source-line-no">465</span><span id="line-465">    * Asserts that a value on a text-only path is a {@link String}.</span>
+<span class="source-line-no">466</span><span id="line-466">    *</span>
+<span class="source-line-no">467</span><span id="line-467">    * &lt;p&gt;</span>
+<span class="source-line-no">468</span><span id="line-468">    * Values for TEXT / ID / ENUM / VERSION columns are always {@link String}s (design #4 §4: {@link SearchType#parse}</span>
+<span class="source-line-no">469</span><span id="line-469">    * leaves them unchanged), so a non-string here is an engine bug, not a user error.</span>
+<span class="source-line-no">470</span><span id="line-470">    *</span>
+<span class="source-line-no">471</span><span id="line-471">    * @param o The value.</span>
+<span class="source-line-no">472</span><span id="line-472">    * @return The value as a string.</span>
+<span class="source-line-no">473</span><span id="line-473">    * @throws IllegalStateException If the value is not a {@link String}.</span>
+<span class="source-line-no">474</span><span id="line-474">    */</span>
+<span class="source-line-no">475</span><span id="line-475">   private static String text(Object o) {</span>
+<span class="source-line-no">476</span><span id="line-476">      if (o instanceof String s)</span>
+<span class="source-line-no">477</span><span id="line-477">         return s;</span>
+<span class="source-line-no">478</span><span id="line-478">      throw new IllegalStateException(f("Expected a String value for a text comparison but got '%s'.", o == null ? null : o.getClass().getName()));  // I believe we have a short for getting class name?</span>
+<span class="source-line-no">479</span><span id="line-479">   }</span>
+<span class="source-line-no">480</span><span id="line-480"></span>
+<span class="source-line-no">481</span><span id="line-481">   private static SqlFragment frag(String sql, Object...binds) {</span>
+<span class="source-line-no">482</span><span id="line-482">      return SqlFragment.of(sql, binds);</span>
+<span class="source-line-no">483</span><span id="line-483">   }</span>
+<span class="source-line-no">484</span><span id="line-484">}</span>
 
 
 

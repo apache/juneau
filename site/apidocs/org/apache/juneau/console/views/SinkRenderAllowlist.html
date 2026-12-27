@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-33">SinkRenderAllowlist</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-31">SinkRenderAllowlist</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Serving-path allowlist of renderer ids that may be <em>named</em> on a fill sink
  (a field-grid catalog <code>render</code> entry or <a href="PopoverField.html#render"><code>PopoverField.render</code></a>).
@@ -86,10 +86,6 @@ loadScripts(document, 'script');</script>
  <p>
  This does not freeze JavaScript functions; the client <code>resolveSinkRenderer</code> lookup owns that.  The
  table-cell render path does not call this helper (unknown ids still warn-and-fall-back).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -157,7 +153,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="BUILTIN_IDS">
 <h3>BUILTIN_IDS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-49">BUILTIN_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-50">BUILTIN_IDS</a></span></div>
 <div class="block">Built-in ids safe to name on a field-grid fill sink (and the JS frozen-builtin set).
 
  <p>
@@ -169,13 +165,16 @@ loadScripts(document, 'script');</script>
  <p>
  <code>code</code> is a minimal monospace,
  whitespace-preserving, HTML-escaped source-text renderer intended for a field-grid catalog entry inside a
- row-detail region &mdash; no language hint or syntax highlighting on this first pass.</div>
+ row-detail region &mdash; no language hint or syntax highlighting on this first pass.
+
+ <p>
+ <code>spark</code> draws a series as a sparkline with the SVG drawing kit; it renders to escaped, script-free markup.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="POPOVER_TEXT_IDS">
 <h3>POPOVER_TEXT_IDS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-58">POPOVER_TEXT_IDS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-59">POPOVER_TEXT_IDS</a></span></div>
 <div class="block">Text-shaped built-ins allowed on a <a href="PopoverField.html" title="class in org.apache.juneau.console.views"><code>PopoverField</code></a> (no tags in <code>display()</code> when popup is forced
  off).  A subset of <a href="#BUILTIN_IDS"><code>BUILTIN_IDS</code></a>.</div>
 </section>
@@ -191,7 +190,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="assertAllowed(java.lang.String)">
 <h3>assertAllowed</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-70">assertAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderId)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-71">assertAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderId)</span></div>
 <div class="block">Accepts a frozen built-in id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -204,7 +203,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="assertPopoverAllowed(java.lang.String)">
 <h3>assertPopoverAllowed</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-84">assertPopoverAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderId)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/SinkRenderAllowlist.html#line-85">assertPopoverAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderId)</span></div>
 <div class="block">Accepts only the text-shaped popover built-ins.  Custom ids are never allowed on a popover.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

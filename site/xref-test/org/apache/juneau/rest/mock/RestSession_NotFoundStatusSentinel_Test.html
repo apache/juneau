@@ -44,38 +44,36 @@
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * {@link MockServletResponse} now defaults to the same spec-correct {@code 200}, so the mis-mapping is reproducible</em>
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * in-process.  The fix keys off an explicit {@code statusExplicitlySet} flag instead, so a genuine</em>
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> * 404 stays a 404 regardless of the container's numeric default.</em>
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <strong class="jxr_keyword">class</strong> <a name="RestSession_NotFoundStatusSentinel_Test" href="../../../../../org/apache/juneau/rest/mock/RestSession_NotFoundStatusSentinel_Test.html#RestSession_NotFoundStatusSentinel_Test">RestSession_NotFoundStatusSentinel_Test</a> {
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	@Rest
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> A_Resource {
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		@RestGet(path=<span class="jxr_string">"/foo"</span>)
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		<strong class="jxr_keyword">public</strong> String foo() {
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  			<strong class="jxr_keyword">return</strong> <span class="jxr_string">"OK"</span>;
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		}
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	}
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> RestContext buildContext(Object resource) <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> RestContext(<strong class="jxr_keyword">new</strong> RestContext.Args(resource.getClass(), <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, () -&gt; resource, <span class="jxr_string">""</span>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, RestContext.ContextKind.ROOT))
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  			.postInit().postInitChildFirst();
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	}
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> dispatch() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> resource = <strong class="jxr_keyword">new</strong> A_Resource();
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">var</strong> ctx = buildContext(resource);
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">var</strong> res = <strong class="jxr_keyword">new</strong> MockServletResponse();
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		ctx.execute(resource, MockServletRequest.create(<span class="jxr_string">"GET"</span>, <span class="jxr_string">"/nonexistent"</span>).header(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>), res);
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		<strong class="jxr_keyword">return</strong> res.getStatus();
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	}
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	@Test <strong class="jxr_keyword">void</strong> a01_genuineNotFound_stays404() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		<em class="jxr_comment">// The mock now defaults to the servlet-spec 200 like a real container, so this is the real-container case:</em>
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<em class="jxr_comment">// the not-found sentinel must not depend on a coincidental 0 default.</em>
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		assertEquals(404, dispatch(), <span class="jxr_string">"A genuine unmatched-path 404 must stay 404 under a 200-default response"</span>);
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  }
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <strong class="jxr_keyword">class</strong> <a name="RestSession_NotFoundStatusSentinel_Test" href="../../../../../org/apache/juneau/rest/mock/RestSession_NotFoundStatusSentinel_Test.html#RestSession_NotFoundStatusSentinel_Test">RestSession_NotFoundStatusSentinel_Test</a> {
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	@Rest
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> A_Resource {
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		@RestGet(path=<span class="jxr_string">"/foo"</span>)
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		<strong class="jxr_keyword">public</strong> String foo() {
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  			<strong class="jxr_keyword">return</strong> <span class="jxr_string">"OK"</span>;
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		}
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	}
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> RestContext buildContext(Object resource) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> RestContext(<strong class="jxr_keyword">new</strong> RestContext.Args(resource.getClass(), <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, () -&gt; resource, <span class="jxr_string">""</span>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, RestContext.ContextKind.ROOT))
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  			.postInit().postInitChildFirst();
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	}
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> dispatch() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">var</strong> resource = <strong class="jxr_keyword">new</strong> A_Resource();
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">var</strong> ctx = buildContext(resource);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> res = <strong class="jxr_keyword">new</strong> MockServletResponse();
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		ctx.execute(resource, MockServletRequest.create(<span class="jxr_string">"GET"</span>, <span class="jxr_string">"/nonexistent"</span>).header(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>), res);
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">return</strong> res.getStatus();
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	}
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	@Test <strong class="jxr_keyword">void</strong> a01_genuineNotFound_stays404() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<em class="jxr_comment">// The mock now defaults to the servlet-spec 200 like a real container, so this is the real-container case:</em>
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<em class="jxr_comment">// the not-found sentinel must not depend on a coincidental 0 default.</em>
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertEquals(404, dispatch(), <span class="jxr_string">"A genuine unmatched-path 404 must stay 404 under a 200-default response"</span>);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	}
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Filter.And.html" title="class in org.apache.juneau.commons.beanquery">Filter.And</a></code>, <code><a href="Filter.Leaf.html" title="class in org.apache.juneau.commons.beanquery">Filter.Leaf</a></code>, <code><a href="Filter.Not.html" title="class in org.apache.juneau.commons.beanquery">Filter.Not</a></code>, <code><a href="Filter.Or.html" title="class in org.apache.juneau.commons.beanquery">Filter.Or</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/Filter.html#line-57">Filter</a></span>
+<div class="type-signature"><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/Filter.html#line-55">Filter</a></span>
 <span class="permits">permits <a href="Filter.Leaf.html" title="class in org.apache.juneau.commons.beanquery">Filter.Leaf</a>, <a href="Filter.And.html" title="class in org.apache.juneau.commons.beanquery">Filter.And</a>, <a href="Filter.Or.html" title="class in org.apache.juneau.commons.beanquery">Filter.Or</a>, <a href="Filter.Not.html" title="class in org.apache.juneau.commons.beanquery">Filter.Not</a></span></div>
 <div class="block">A resolved, engine-neutral search tree (design §7) &mdash; the <code>ResolvedQuery.filter()</code> replacement for
  the earlier flat <code>Term</code>/<code>terms()</code> list.
@@ -109,10 +109,6 @@ loadScripts(document, 'script');</script>
  Unlike the package-private <code>SearchItem</code> it mirrors, <code>Filter</code> is public: <code>SqlSearchCompiler</code>
  (above) lives in <code>juneau-beanquery-sql</code>, a separate module downstream of this one, and must be able to
  pattern-match over this tree directly.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">

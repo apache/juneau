@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/bus/UpstreamHandler.html#line-35">UpstreamHandler</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/bus/UpstreamHandler.html#line-33">UpstreamHandler</a></span></div>
 <div class="block">Handles one upstream topic (page → server, WebSocket bridges only).  Runs on the container's WebSocket thread;
  keep it short or hand off.  An exception is logged and answered with a generic <code>bus:upstream-failed</code> frame.
 
@@ -95,10 +95,6 @@ loadScripts(document, 'script');</script>
    };
    BusPolicy.<jsm>create</jsm>().upstream(<js>"ops.cancel-all"</js>, <jv>cancelAll</jv>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -137,7 +133,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="handle(org.apache.juneau.console.bus.BusSession,java.lang.String,org.apache.juneau.marshall.collections.JsonMap)">
 <h3>handle</h3>
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/bus/UpstreamHandler.html#line-46">handle</a></span><wbr><span class="parameters">(<a href="BusSession.html" title="interface in org.apache.juneau.console.bus">BusSession</a>&nbsp;session,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/bus/UpstreamHandler.html#line-44">handle</a></span><wbr><span class="parameters">(<a href="BusSession.html" title="interface in org.apache.juneau.console.bus">BusSession</a>&nbsp;session,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic,
  <a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;payload)</span>
      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>

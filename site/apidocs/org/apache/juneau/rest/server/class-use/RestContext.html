@@ -465,22 +465,17 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns a snapshot of all known loggers and their configured levels, for the backend resolved from the
  supplied context.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../management/DumpsSettings.html" title="class in org.apache.juneau.rest.server.management">DumpsSettings</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">DumpsManager.</span><code><a href="../management/DumpsManager.html#resolveSettings(org.apache.juneau.rest.server.RestContext)" class="member-name-link">resolveSettings</a><wbr>(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context)</code></div>
+<div class="col-first even-row-color"><code><a href="../management/LoggersSettings.html" title="class in org.apache.juneau.rest.server.management">LoggersSettings</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">LoggersManager.</span><code><a href="../management/LoggersManager.html#resolveSettings(org.apache.juneau.rest.server.RestContext)" class="member-name-link">resolveSettings</a><wbr>(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Resolves the <a href="../management/DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a> from the host context's bean store, falling back to the deny-all default.</div>
-</div>
-<div class="col-first odd-row-color"><code><a href="../management/LoggersSettings.html" title="class in org.apache.juneau.rest.server.management">LoggersSettings</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">LoggersManager.</span><code><a href="../management/LoggersManager.html#resolveSettings(org.apache.juneau.rest.server.RestContext)" class="member-name-link">resolveSettings</a><wbr>(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context)</code></div>
-<div class="col-last odd-row-color">
 <div class="block">Resolves the <a href="../management/LoggersSettings.html" title="class in org.apache.juneau.rest.server.management"><code>LoggersSettings</code></a> from the host context's bean store, falling back to the
  read-only (JUL-backed) default.</div>
 </div>
-<div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">LoggersManager.</span><code><a href="../management/LoggersManager.html#setLevel(org.apache.juneau.rest.server.RestContext,java.lang.String,java.lang.String)" class="member-name-link">setLevel</a><wbr>(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context,
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">LoggersManager.</span><code><a href="../management/LoggersManager.html#setLevel(org.apache.juneau.rest.server.RestContext,java.lang.String,java.lang.String)" class="member-name-link">setLevel</a><wbr>(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;level)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">Sets (or clears) the level of a single logger at runtime (process-lifetime-only), for the backend resolved
  from the supplied context.</div>
 </div>

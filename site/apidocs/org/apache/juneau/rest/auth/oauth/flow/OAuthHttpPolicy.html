@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-56">OAuthHttpPolicy</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-54">OAuthHttpPolicy</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">URL and connection policy for the HTTP calls an OAuth client makes to endpoints it did not choose itself
  (metadata documents, token endpoints, client-registration endpoints).
@@ -99,10 +99,6 @@ loadScripts(document, 'script');</script>
  Plain <c>http</c> is accepted only when explicitly allowed, or for loopback hosts when private targets are allowed.
  The connection-time address check applies to <c>https</c> only; for <c>http</c> only the resolve-time check applies.
  Neither check is applied when the request is routed through an explicit proxy.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -192,7 +188,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-59">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-57">DEFAULT</a></span></div>
 <div class="block">The default policy: <c>https</c> required except for literal loopback hosts; no other private or reserved targets.</div>
 </section>
 </li>
@@ -207,7 +203,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(boolean,boolean)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-83">of</a></span><wbr><span class="parameters">(boolean&nbsp;allowPrivateUrls,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-81">of</a></span><wbr><span class="parameters">(boolean&nbsp;allowPrivateUrls,
  boolean&nbsp;allowInsecureHttp)</span></div>
 <div class="block">Creates a policy.</div>
 <dl class="notes">
@@ -223,7 +219,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="withResolver(org.apache.juneau.http.remote.RemoteUrlPolicy.AddressResolver)">
 <h3>withResolver</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-93">withResolver</a></span><wbr><span class="parameters">(<a href="../../../../http/remote/RemoteUrlPolicy.AddressResolver.html" title="interface in org.apache.juneau.http.remote">RemoteUrlPolicy.AddressResolver</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-91">withResolver</a></span><wbr><span class="parameters">(<a href="../../../../http/remote/RemoteUrlPolicy.AddressResolver.html" title="interface in org.apache.juneau.http.remote">RemoteUrlPolicy.AddressResolver</a>&nbsp;value)</span></div>
 <div class="block">Returns a copy of this policy that resolves host names with the given resolver.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -236,7 +232,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="withLoopbackExempt()">
 <h3>withLoopbackExempt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-103">withLoopbackExempt</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="OAuthHttpPolicy.html" title="class in org.apache.juneau.rest.auth.oauth.flow">OAuthHttpPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-101">withLoopbackExempt</a></span>()</div>
 <div class="block">Returns a copy of this policy that always accepts literal loopback hosts (<c>localhost</c>, <c>127.0.0.1</c>,
  <c>[::1]</c>) over either scheme, without resolving them.</div>
 <dl class="notes">
@@ -248,7 +244,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="wrap(java.util.function.Consumer)">
 <h3>wrap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;com.nimbusds.oauth2.sdk.http.HTTPRequest&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-113">wrap</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;com.nimbusds.oauth2.sdk.http.HTTPRequest&gt;&nbsp;user)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;com.nimbusds.oauth2.sdk.http.HTTPRequest&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-111">wrap</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;com.nimbusds.oauth2.sdk.http.HTTPRequest&gt;&nbsp;user)</span></div>
 <div class="block">Returns a configurator that runs the given one (if any) and then applies this policy to the request.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -261,7 +257,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="isAllowPrivateUrls()">
 <h3>isAllowPrivateUrls</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-126">isAllowPrivateUrls</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-124">isAllowPrivateUrls</a></span>()</div>
 <div class="block">Returns whether this policy allows private and loopback targets.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -272,7 +268,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="requireAllowed(java.net.URI)">
 <h3>requireAllowed</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-137">requireAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&nbsp;uri)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-135">requireAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&nbsp;uri)</span></div>
 <div class="block">Checks a URL against this policy without resolving its host.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -287,7 +283,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="apply(com.nimbusds.oauth2.sdk.http.HTTPRequest)">
 <h3>apply</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-167">apply</a></span><wbr><span class="parameters">(com.nimbusds.oauth2.sdk.http.HTTPRequest&nbsp;http)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.html#line-165">apply</a></span><wbr><span class="parameters">(com.nimbusds.oauth2.sdk.http.HTTPRequest&nbsp;http)</span></div>
 <div class="block">Checks a request's URL against this policy, resolves its host, disables redirects and installs the
  connection-time address check.</div>
 <dl class="notes">

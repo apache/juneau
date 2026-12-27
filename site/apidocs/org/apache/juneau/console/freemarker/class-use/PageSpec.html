@@ -121,120 +121,131 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Adds a custom-type card that also takes inline markup.</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#create()" class="member-name-link">create</a>()</code></div>
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#connectionStatus(boolean)" class="member-name-link">connectionStatus</a><wbr>(boolean&nbsp;v)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Shows or hides the header connection-status chip and the per-card stale markers.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#create()" class="member-name-link">create</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a new, empty spec.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#csrf(java.lang.String,java.lang.String)" class="member-name-link">csrf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token,
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#csrf(java.lang.String,java.lang.String)" class="member-name-link">csrf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;headerName)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">Sets the request-token body attributes: <code>data-juneau-csrf</code> and, if <code>headerName</code> is non-blank,
  <code>data-juneau-csrf-header</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#css(java.lang.String...)" class="member-name-link">css</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#css(java.lang.String...)" class="member-name-link">css</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Adds page CSS URLs, appending any not already present.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#dashboard(org.apache.juneau.console.freemarker.DashboardSpec)" class="member-name-link">dashboard</a><wbr>(<a href="../DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a>&nbsp;dashboard)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#dashboard(org.apache.juneau.console.freemarker.DashboardSpec)" class="member-name-link">dashboard</a><wbr>(<a href="../DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a>&nbsp;dashboard)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Adds the page's dashboard: a rail of filter sections beside a grid of card panels.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#data(org.apache.juneau.console.freemarker.DataSourceDef)" class="member-name-link">data</a><wbr>(<a href="../DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a>&nbsp;def)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#data(org.apache.juneau.console.freemarker.DataSourceDef)" class="member-name-link">data</a><wbr>(<a href="../DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a>&nbsp;def)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Declares a data source, published on <code>data:&lt;id&gt;</code>; repeatable.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#data(org.apache.juneau.console.freemarker.Derived)" class="member-name-link">data</a><wbr>(<a href="../Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a>&nbsp;def)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#data(org.apache.juneau.console.freemarker.Derived)" class="member-name-link">data</a><wbr>(<a href="../Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a>&nbsp;def)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Declares a derived data source, published on <code>data:&lt;as&gt;</code>; repeatable.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#facts(java.util.Map)" class="member-name-link">facts</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;v)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#facts(java.util.Map)" class="member-name-link">facts</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;v)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Seeds page-level facts, which <code>visibleWhen</code> rules test on the client.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#header(java.lang.String,java.lang.String)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#header(java.lang.String,java.lang.String)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">Adds a passthrough HTTP response header, applied to the view this spec builds.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#header(java.util.function.Consumer)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a>&gt;&nbsp;c)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#header(java.util.function.Consumer)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a>&gt;&nbsp;c)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets the header's <code>subtitle</code> and/or <code>userMenu</code>.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#html(java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with no title.</div>
-</div>
 <div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#html(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#html(java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with a title.</div>
+<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with no title.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#html(java.lang.String,java.lang.String,java.util.function.Consumer)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#html(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with a title.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#html(java.lang.String,java.lang.String,java.util.function.Consumer)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, letting <code>card</code> adjust the card (title, CSS
  class, and so on).</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#htmlSrc(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#htmlSrc(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Adds an <code>html</code> card whose body is fetched from <code>src</code>, with a title, sanitized.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#htmlSrc(java.lang.String,java.lang.String,java.lang.String,boolean)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#htmlSrc(java.lang.String,java.lang.String,java.lang.String,boolean)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src,
  boolean&nbsp;sanitize)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">Adds an <code>html</code> card whose body is fetched from <code>src</code>, with a title, optionally rebuilt through the
  views attribute-allowlist sanitizer.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#init(java.lang.String...)" class="member-name-link">init</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#init(java.lang.String...)" class="member-name-link">init</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Adds page init-script URLs, appending any not already present.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#navUnder(java.lang.String,org.apache.juneau.console.freemarker.PageCapture.NavAdder)" class="member-name-link">navUnder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentIdPath,
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#navUnder(java.lang.String,org.apache.juneau.console.freemarker.PageCapture.NavAdder)" class="member-name-link">navUnder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentIdPath,
  <a href="../PageCapture.NavAdder.html" title="interface in org.apache.juneau.console.freemarker">PageCapture.NavAdder</a>&nbsp;adder)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">Queues a child to add under an existing chrome nav node, resolved once the chrome's own nav tree exists.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#scheme(java.lang.String)" class="member-name-link">scheme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#scheme(java.lang.String)" class="member-name-link">scheme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Pins the page's colour scheme.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#schemeToggle(boolean)" class="member-name-link">schemeToggle</a><wbr>(boolean&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#schemeToggle(boolean)" class="member-name-link">schemeToggle</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Lets the visitor override the page's colour scheme with a stored choice.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#script(java.lang.String...)" class="member-name-link">script</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#script(java.lang.String...)" class="member-name-link">script</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Adds page scripts; an alias of <a href="../PageSpec.html#init(java.lang.String...)"><code>init(String...)</code></a> with the same de-duplication.</div>
 </div>
+<div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#self()" class="member-name-link">self</a>()</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#self()" class="member-name-link">self</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#stringPrefixes(java.lang.String...)" class="member-name-link">stringPrefixes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;prefixes)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Declares the client string id prefixes the page's own scripts look up, so that translated values for them reach
+ the page in the contract's <code>strings</code> delta.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="../PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../PageSpec.html#tab(java.lang.String)" class="member-name-link">tab</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath)</code></div>
 <div class="col-last odd-row-color">

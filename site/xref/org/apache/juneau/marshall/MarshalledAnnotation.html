@@ -340,234 +340,233 @@
 <a class="jxr_linenumber" name="L332" href="#L332">332</a> <em class="jxr_javadoccomment">		 *</em>
 <a class="jxr_linenumber" name="L333" href="#L333">333</a> <em class="jxr_javadoccomment">		 * @param value The new value for this property.</em>
 <a class="jxr_linenumber" name="L334" href="#L334">334</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L335" href="#L335">335</a> <em class="jxr_javadoccomment">		 * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L336" href="#L336">336</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		<strong class="jxr_keyword">public</strong> Builder summary(String value) {
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 			summary = value;
-<a class="jxr_linenumber" name="L339" href="#L339">339</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L340" href="#L340">340</a> 		}
-<a class="jxr_linenumber" name="L341" href="#L341">341</a> 
-<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L343" href="#L343">343</a> <em class="jxr_javadoccomment">		 * Sets the {@link Marshalled#typeName()} property on this annotation.</em>
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L345" href="#L345">345</a> <em class="jxr_javadoccomment">		 * @param value The new value for this property.</em>
-<a class="jxr_linenumber" name="L346" href="#L346">346</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L347" href="#L347">347</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L348" href="#L348">348</a> 		<strong class="jxr_keyword">public</strong> Builder typeName(String value) {
-<a class="jxr_linenumber" name="L349" href="#L349">349</a> 			typeName = value;
-<a class="jxr_linenumber" name="L350" href="#L350">350</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L351" href="#L351">351</a> 		}
-<a class="jxr_linenumber" name="L352" href="#L352">352</a> 
-<a class="jxr_linenumber" name="L353" href="#L353">353</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L354" href="#L354">354</a> <em class="jxr_javadoccomment">		 * Sets the {@link Marshalled#typePropertyName()} property on this annotation.</em>
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> <em class="jxr_javadoccomment">		 * @param value The new value for this property.</em>
-<a class="jxr_linenumber" name="L357" href="#L357">357</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L359" href="#L359">359</a> 		<strong class="jxr_keyword">public</strong> Builder typePropertyName(String value) {
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> 			typePropertyName = value;
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		}
-<a class="jxr_linenumber" name="L363" href="#L363">363</a> 	}
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> 
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> 	@SuppressWarnings({
-<a class="jxr_linenumber" name="L366" href="#L366">366</a> 		<span class="jxr_string">"java:S2160"</span> <em class="jxr_comment">// equals() inherited from AnnotationObject compares all annotation interface methods; subclass fields are accessed via those methods</em>
-<a class="jxr_linenumber" name="L367" href="#L367">367</a> 	})
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Object <strong class="jxr_keyword">extends</strong> AnnotationObject <strong class="jxr_keyword">implements</strong> Marshalled {
-<a class="jxr_linenumber" name="L369" href="#L369">369</a> 
-<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="MarshalledAs" href="../../../../org/apache/juneau/marshall/MarshalledAs.html#MarshalledAs">MarshalledAs</a> as;
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String[] description;
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Class&lt;? <strong class="jxr_keyword">extends</strong> BeanInterceptor&lt;?&gt;&gt; interceptor;
-<a class="jxr_linenumber" name="L373" href="#L373">373</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Class&lt;?&gt; implClass;
-<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Class&lt;?&gt;[] dictionary;
-<a class="jxr_linenumber" name="L375" href="#L375">375</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String example;
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String summary;
-<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String typeName;
-<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String typePropertyName;
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="DurationFormat" href="../../../../org/apache/juneau/marshall/DurationFormat.html#DurationFormat">DurationFormat</a> durationFormat;
-<a class="jxr_linenumber" name="L380" href="#L380">380</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="PeriodFormat" href="../../../../org/apache/juneau/marshall/PeriodFormat.html#PeriodFormat">PeriodFormat</a> periodFormat;
-<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="CalendarFormat" href="../../../../org/apache/juneau/marshall/CalendarFormat.html#CalendarFormat">CalendarFormat</a> calendarFormat;
-<a class="jxr_linenumber" name="L382" href="#L382">382</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> DateFormat dateFormat;
-<a class="jxr_linenumber" name="L383" href="#L383">383</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> TemporalFormat temporalFormat;
-<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="TimeZoneFormat" href="../../../../org/apache/juneau/marshall/TimeZoneFormat.html#TimeZoneFormat">TimeZoneFormat</a> timeZoneFormat;
-<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="LocaleFormat" href="../../../../org/apache/juneau/marshall/LocaleFormat.html#LocaleFormat">LocaleFormat</a> localeFormat;
-<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BinaryFormat" href="../../../../org/apache/juneau/marshall/BinaryFormat.html#BinaryFormat">BinaryFormat</a> binaryFormat;
-<a class="jxr_linenumber" name="L387" href="#L387">387</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> EnumFormat enumFormat;
-<a class="jxr_linenumber" name="L388" href="#L388">388</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="UuidFormat" href="../../../../org/apache/juneau/marshall/UuidFormat.html#UuidFormat">UuidFormat</a> uuidFormat;
-<a class="jxr_linenumber" name="L389" href="#L389">389</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BitSetFormat" href="../../../../org/apache/juneau/marshall/BitSetFormat.html#BitSetFormat">BitSetFormat</a> bitSetFormat;
-<a class="jxr_linenumber" name="L390" href="#L390">390</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BigNumberFormat" href="../../../../org/apache/juneau/marshall/BigNumberFormat.html#BigNumberFormat">BigNumberFormat</a> bigNumberFormat;
-<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BooleanFormat" href="../../../../org/apache/juneau/marshall/BooleanFormat.html#BooleanFormat">BooleanFormat</a> booleanFormat;
-<a class="jxr_linenumber" name="L392" href="#L392">392</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> FloatFormat floatFormat;
-<a class="jxr_linenumber" name="L393" href="#L393">393</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="CurrencyFormat" href="../../../../org/apache/juneau/marshall/CurrencyFormat.html#CurrencyFormat">CurrencyFormat</a> currencyFormat;
-<a class="jxr_linenumber" name="L394" href="#L394">394</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="ClassFormat" href="../../../../org/apache/juneau/marshall/ClassFormat.html#ClassFormat">ClassFormat</a> classFormat;
-<a class="jxr_linenumber" name="L395" href="#L395">395</a> 
-<a class="jxr_linenumber" name="L396" href="#L396">396</a> 		Object(MarshalledAnnotation.Builder b) {
-<a class="jxr_linenumber" name="L397" href="#L397">397</a> 			<strong class="jxr_keyword">super</strong>(b);
-<a class="jxr_linenumber" name="L398" href="#L398">398</a> 			as = b.as;
-<a class="jxr_linenumber" name="L399" href="#L399">399</a> 			description = cp(b.description);
-<a class="jxr_linenumber" name="L400" href="#L400">400</a> 			dictionary = cp(b.dictionary);
-<a class="jxr_linenumber" name="L401" href="#L401">401</a> 			example = b.example;
-<a class="jxr_linenumber" name="L402" href="#L402">402</a> 			implClass = b.implClass;
-<a class="jxr_linenumber" name="L403" href="#L403">403</a> 			interceptor = b.interceptor;
-<a class="jxr_linenumber" name="L404" href="#L404">404</a> 			summary = b.summary;
-<a class="jxr_linenumber" name="L405" href="#L405">405</a> 			typeName = b.typeName;
-<a class="jxr_linenumber" name="L406" href="#L406">406</a> 			typePropertyName = b.typePropertyName;
-<a class="jxr_linenumber" name="L407" href="#L407">407</a> 			durationFormat = b.durationFormat;
-<a class="jxr_linenumber" name="L408" href="#L408">408</a> 			periodFormat = b.periodFormat;
-<a class="jxr_linenumber" name="L409" href="#L409">409</a> 			calendarFormat = b.calendarFormat;
-<a class="jxr_linenumber" name="L410" href="#L410">410</a> 			dateFormat = b.dateFormat;
-<a class="jxr_linenumber" name="L411" href="#L411">411</a> 			temporalFormat = b.temporalFormat;
-<a class="jxr_linenumber" name="L412" href="#L412">412</a> 			timeZoneFormat = b.timeZoneFormat;
-<a class="jxr_linenumber" name="L413" href="#L413">413</a> 			localeFormat = b.localeFormat;
-<a class="jxr_linenumber" name="L414" href="#L414">414</a> 			binaryFormat = b.binaryFormat;
-<a class="jxr_linenumber" name="L415" href="#L415">415</a> 			enumFormat = b.enumFormat;
-<a class="jxr_linenumber" name="L416" href="#L416">416</a> 			uuidFormat = b.uuidFormat;
-<a class="jxr_linenumber" name="L417" href="#L417">417</a> 			bitSetFormat = b.bitSetFormat;
-<a class="jxr_linenumber" name="L418" href="#L418">418</a> 			bigNumberFormat = b.bigNumberFormat;
-<a class="jxr_linenumber" name="L419" href="#L419">419</a> 			booleanFormat = b.booleanFormat;
-<a class="jxr_linenumber" name="L420" href="#L420">420</a> 			floatFormat = b.floatFormat;
-<a class="jxr_linenumber" name="L421" href="#L421">421</a> 			currencyFormat = b.currencyFormat;
-<a class="jxr_linenumber" name="L422" href="#L422">422</a> 			classFormat = b.classFormat;
-<a class="jxr_linenumber" name="L423" href="#L423">423</a> 		}
-<a class="jxr_linenumber" name="L424" href="#L424">424</a> 
-<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L426" href="#L426">426</a> 		<strong class="jxr_keyword">public</strong> <a name="MarshalledAs" href="../../../../org/apache/juneau/marshall/MarshalledAs.html#MarshalledAs">MarshalledAs</a> as() {
-<a class="jxr_linenumber" name="L427" href="#L427">427</a> 			<strong class="jxr_keyword">return</strong> as;
-<a class="jxr_linenumber" name="L428" href="#L428">428</a> 		}
-<a class="jxr_linenumber" name="L429" href="#L429">429</a> 
-<a class="jxr_linenumber" name="L430" href="#L430">430</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L431" href="#L431">431</a> 		<strong class="jxr_keyword">public</strong> Class&lt;?&gt;[] dictionary() {
-<a class="jxr_linenumber" name="L432" href="#L432">432</a> 			<strong class="jxr_keyword">return</strong> dictionary;
-<a class="jxr_linenumber" name="L433" href="#L433">433</a> 		}
-<a class="jxr_linenumber" name="L434" href="#L434">434</a> 
-<a class="jxr_linenumber" name="L435" href="#L435">435</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L436" href="#L436">436</a> 		<strong class="jxr_keyword">public</strong> <a name="DurationFormat" href="../../../../org/apache/juneau/marshall/DurationFormat.html#DurationFormat">DurationFormat</a> durationFormat() {
-<a class="jxr_linenumber" name="L437" href="#L437">437</a> 			<strong class="jxr_keyword">return</strong> durationFormat;
-<a class="jxr_linenumber" name="L438" href="#L438">438</a> 		}
-<a class="jxr_linenumber" name="L439" href="#L439">439</a> 
-<a class="jxr_linenumber" name="L440" href="#L440">440</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L441" href="#L441">441</a> 		<strong class="jxr_keyword">public</strong> String example() {
-<a class="jxr_linenumber" name="L442" href="#L442">442</a> 			<strong class="jxr_keyword">return</strong> example;
-<a class="jxr_linenumber" name="L443" href="#L443">443</a> 		}
-<a class="jxr_linenumber" name="L444" href="#L444">444</a> 
-<a class="jxr_linenumber" name="L445" href="#L445">445</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L446" href="#L446">446</a> 		<strong class="jxr_keyword">public</strong> <a name="PeriodFormat" href="../../../../org/apache/juneau/marshall/PeriodFormat.html#PeriodFormat">PeriodFormat</a> periodFormat() {
-<a class="jxr_linenumber" name="L447" href="#L447">447</a> 			<strong class="jxr_keyword">return</strong> periodFormat;
-<a class="jxr_linenumber" name="L448" href="#L448">448</a> 		}
-<a class="jxr_linenumber" name="L449" href="#L449">449</a> 
-<a class="jxr_linenumber" name="L450" href="#L450">450</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L451" href="#L451">451</a> 		<strong class="jxr_keyword">public</strong> <a name="CalendarFormat" href="../../../../org/apache/juneau/marshall/CalendarFormat.html#CalendarFormat">CalendarFormat</a> calendarFormat() {
-<a class="jxr_linenumber" name="L452" href="#L452">452</a> 			<strong class="jxr_keyword">return</strong> calendarFormat;
-<a class="jxr_linenumber" name="L453" href="#L453">453</a> 		}
-<a class="jxr_linenumber" name="L454" href="#L454">454</a> 
-<a class="jxr_linenumber" name="L455" href="#L455">455</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L456" href="#L456">456</a> 		<strong class="jxr_keyword">public</strong> DateFormat dateFormat() {
-<a class="jxr_linenumber" name="L457" href="#L457">457</a> 			<strong class="jxr_keyword">return</strong> dateFormat;
-<a class="jxr_linenumber" name="L458" href="#L458">458</a> 		}
-<a class="jxr_linenumber" name="L459" href="#L459">459</a> 
-<a class="jxr_linenumber" name="L460" href="#L460">460</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L461" href="#L461">461</a> 		<strong class="jxr_keyword">public</strong> TemporalFormat temporalFormat() {
-<a class="jxr_linenumber" name="L462" href="#L462">462</a> 			<strong class="jxr_keyword">return</strong> temporalFormat;
-<a class="jxr_linenumber" name="L463" href="#L463">463</a> 		}
-<a class="jxr_linenumber" name="L464" href="#L464">464</a> 
-<a class="jxr_linenumber" name="L465" href="#L465">465</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L466" href="#L466">466</a> 		<strong class="jxr_keyword">public</strong> <a name="TimeZoneFormat" href="../../../../org/apache/juneau/marshall/TimeZoneFormat.html#TimeZoneFormat">TimeZoneFormat</a> timeZoneFormat() {
-<a class="jxr_linenumber" name="L467" href="#L467">467</a> 			<strong class="jxr_keyword">return</strong> timeZoneFormat;
-<a class="jxr_linenumber" name="L468" href="#L468">468</a> 		}
-<a class="jxr_linenumber" name="L469" href="#L469">469</a> 
-<a class="jxr_linenumber" name="L470" href="#L470">470</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L471" href="#L471">471</a> 		<strong class="jxr_keyword">public</strong> <a name="LocaleFormat" href="../../../../org/apache/juneau/marshall/LocaleFormat.html#LocaleFormat">LocaleFormat</a> localeFormat() {
-<a class="jxr_linenumber" name="L472" href="#L472">472</a> 			<strong class="jxr_keyword">return</strong> localeFormat;
-<a class="jxr_linenumber" name="L473" href="#L473">473</a> 		}
-<a class="jxr_linenumber" name="L474" href="#L474">474</a> 
-<a class="jxr_linenumber" name="L475" href="#L475">475</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L476" href="#L476">476</a> 		<strong class="jxr_keyword">public</strong> <a name="BinaryFormat" href="../../../../org/apache/juneau/marshall/BinaryFormat.html#BinaryFormat">BinaryFormat</a> binaryFormat() {
-<a class="jxr_linenumber" name="L477" href="#L477">477</a> 			<strong class="jxr_keyword">return</strong> binaryFormat;
-<a class="jxr_linenumber" name="L478" href="#L478">478</a> 		}
-<a class="jxr_linenumber" name="L479" href="#L479">479</a> 
-<a class="jxr_linenumber" name="L480" href="#L480">480</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L481" href="#L481">481</a> 		<strong class="jxr_keyword">public</strong> EnumFormat enumFormat() {
-<a class="jxr_linenumber" name="L482" href="#L482">482</a> 			<strong class="jxr_keyword">return</strong> enumFormat;
-<a class="jxr_linenumber" name="L483" href="#L483">483</a> 		}
-<a class="jxr_linenumber" name="L484" href="#L484">484</a> 
-<a class="jxr_linenumber" name="L485" href="#L485">485</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L486" href="#L486">486</a> 		<strong class="jxr_keyword">public</strong> <a name="UuidFormat" href="../../../../org/apache/juneau/marshall/UuidFormat.html#UuidFormat">UuidFormat</a> uuidFormat() {
-<a class="jxr_linenumber" name="L487" href="#L487">487</a> 			<strong class="jxr_keyword">return</strong> uuidFormat;
-<a class="jxr_linenumber" name="L488" href="#L488">488</a> 		}
-<a class="jxr_linenumber" name="L489" href="#L489">489</a> 
-<a class="jxr_linenumber" name="L490" href="#L490">490</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L491" href="#L491">491</a> 		<strong class="jxr_keyword">public</strong> <a name="BitSetFormat" href="../../../../org/apache/juneau/marshall/BitSetFormat.html#BitSetFormat">BitSetFormat</a> bitSetFormat() {
-<a class="jxr_linenumber" name="L492" href="#L492">492</a> 			<strong class="jxr_keyword">return</strong> bitSetFormat;
-<a class="jxr_linenumber" name="L493" href="#L493">493</a> 		}
-<a class="jxr_linenumber" name="L494" href="#L494">494</a> 
-<a class="jxr_linenumber" name="L495" href="#L495">495</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L496" href="#L496">496</a> 		<strong class="jxr_keyword">public</strong> <a name="BigNumberFormat" href="../../../../org/apache/juneau/marshall/BigNumberFormat.html#BigNumberFormat">BigNumberFormat</a> bigNumberFormat() {
-<a class="jxr_linenumber" name="L497" href="#L497">497</a> 			<strong class="jxr_keyword">return</strong> bigNumberFormat;
-<a class="jxr_linenumber" name="L498" href="#L498">498</a> 		}
-<a class="jxr_linenumber" name="L499" href="#L499">499</a> 
-<a class="jxr_linenumber" name="L500" href="#L500">500</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L501" href="#L501">501</a> 		<strong class="jxr_keyword">public</strong> <a name="BooleanFormat" href="../../../../org/apache/juneau/marshall/BooleanFormat.html#BooleanFormat">BooleanFormat</a> booleanFormat() {
-<a class="jxr_linenumber" name="L502" href="#L502">502</a> 			<strong class="jxr_keyword">return</strong> booleanFormat;
-<a class="jxr_linenumber" name="L503" href="#L503">503</a> 		}
-<a class="jxr_linenumber" name="L504" href="#L504">504</a> 
-<a class="jxr_linenumber" name="L505" href="#L505">505</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L506" href="#L506">506</a> 		<strong class="jxr_keyword">public</strong> FloatFormat floatFormat() {
-<a class="jxr_linenumber" name="L507" href="#L507">507</a> 			<strong class="jxr_keyword">return</strong> floatFormat;
-<a class="jxr_linenumber" name="L508" href="#L508">508</a> 		}
-<a class="jxr_linenumber" name="L509" href="#L509">509</a> 
-<a class="jxr_linenumber" name="L510" href="#L510">510</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L511" href="#L511">511</a> 		<strong class="jxr_keyword">public</strong> <a name="CurrencyFormat" href="../../../../org/apache/juneau/marshall/CurrencyFormat.html#CurrencyFormat">CurrencyFormat</a> currencyFormat() {
-<a class="jxr_linenumber" name="L512" href="#L512">512</a> 			<strong class="jxr_keyword">return</strong> currencyFormat;
-<a class="jxr_linenumber" name="L513" href="#L513">513</a> 		}
-<a class="jxr_linenumber" name="L514" href="#L514">514</a> 
-<a class="jxr_linenumber" name="L515" href="#L515">515</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L516" href="#L516">516</a> 		<strong class="jxr_keyword">public</strong> <a name="ClassFormat" href="../../../../org/apache/juneau/marshall/ClassFormat.html#ClassFormat">ClassFormat</a> classFormat() {
-<a class="jxr_linenumber" name="L517" href="#L517">517</a> 			<strong class="jxr_keyword">return</strong> classFormat;
-<a class="jxr_linenumber" name="L518" href="#L518">518</a> 		}
-<a class="jxr_linenumber" name="L519" href="#L519">519</a> 
-<a class="jxr_linenumber" name="L520" href="#L520">520</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L521" href="#L521">521</a> 		<strong class="jxr_keyword">public</strong> Class&lt;?&gt; implClass() {
-<a class="jxr_linenumber" name="L522" href="#L522">522</a> 			<strong class="jxr_keyword">return</strong> implClass;
-<a class="jxr_linenumber" name="L523" href="#L523">523</a> 		}
-<a class="jxr_linenumber" name="L524" href="#L524">524</a> 
-<a class="jxr_linenumber" name="L525" href="#L525">525</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L526" href="#L526">526</a> 		<strong class="jxr_keyword">public</strong> Class&lt;? <strong class="jxr_keyword">extends</strong> BeanInterceptor&lt;?&gt;&gt; interceptor() {
-<a class="jxr_linenumber" name="L527" href="#L527">527</a> 			<strong class="jxr_keyword">return</strong> interceptor;
-<a class="jxr_linenumber" name="L528" href="#L528">528</a> 		}
-<a class="jxr_linenumber" name="L529" href="#L529">529</a> 
-<a class="jxr_linenumber" name="L530" href="#L530">530</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L531" href="#L531">531</a> 		<strong class="jxr_keyword">public</strong> String summary() {
-<a class="jxr_linenumber" name="L532" href="#L532">532</a> 			<strong class="jxr_keyword">return</strong> summary;
-<a class="jxr_linenumber" name="L533" href="#L533">533</a> 		}
-<a class="jxr_linenumber" name="L534" href="#L534">534</a> 
-<a class="jxr_linenumber" name="L535" href="#L535">535</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L536" href="#L536">536</a> 		<strong class="jxr_keyword">public</strong> String typeName() {
-<a class="jxr_linenumber" name="L537" href="#L537">537</a> 			<strong class="jxr_keyword">return</strong> typeName;
-<a class="jxr_linenumber" name="L538" href="#L538">538</a> 		}
-<a class="jxr_linenumber" name="L539" href="#L539">539</a> 
-<a class="jxr_linenumber" name="L540" href="#L540">540</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
-<a class="jxr_linenumber" name="L541" href="#L541">541</a> 		<strong class="jxr_keyword">public</strong> String typePropertyName() {
-<a class="jxr_linenumber" name="L542" href="#L542">542</a> 			<strong class="jxr_keyword">return</strong> typePropertyName;
-<a class="jxr_linenumber" name="L543" href="#L543">543</a> 		}
-<a class="jxr_linenumber" name="L544" href="#L544">544</a> 
-<a class="jxr_linenumber" name="L545" href="#L545">545</a> 		@Override <em class="jxr_comment">/* Overridden from annotation */</em>
-<a class="jxr_linenumber" name="L546" href="#L546">546</a> 		<strong class="jxr_keyword">public</strong> String[] description() {
-<a class="jxr_linenumber" name="L547" href="#L547">547</a> 			<strong class="jxr_keyword">return</strong> description;
-<a class="jxr_linenumber" name="L548" href="#L548">548</a> 		}
-<a class="jxr_linenumber" name="L549" href="#L549">549</a> 	}
-<a class="jxr_linenumber" name="L550" href="#L550">550</a> 
-<a class="jxr_linenumber" name="L551" href="#L551">551</a> 	<em class="jxr_javadoccomment">/** Default value */</em>
-<a class="jxr_linenumber" name="L552" href="#L552">552</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Marshalled DEFAULT = create().build();
-<a class="jxr_linenumber" name="L553" href="#L553">553</a> 
-<a class="jxr_linenumber" name="L554" href="#L554">554</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L555" href="#L555">555</a> <em class="jxr_javadoccomment">	 * Instantiates a new builder for this class.</em>
-<a class="jxr_linenumber" name="L556" href="#L556">556</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L557" href="#L557">557</a> <em class="jxr_javadoccomment">	 * @return A new builder object.</em>
-<a class="jxr_linenumber" name="L558" href="#L558">558</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L559" href="#L559">559</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Builder create() {
-<a class="jxr_linenumber" name="L560" href="#L560">560</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Builder();
-<a class="jxr_linenumber" name="L561" href="#L561">561</a> 	}
-<a class="jxr_linenumber" name="L562" href="#L562">562</a> }
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 		<strong class="jxr_keyword">public</strong> Builder summary(String value) {
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 			summary = value;
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 		}
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> 
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> <em class="jxr_javadoccomment">		 * Sets the {@link Marshalled#typeName()} property on this annotation.</em>
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> <em class="jxr_javadoccomment">		 * @param value The new value for this property.</em>
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> 		<strong class="jxr_keyword">public</strong> Builder typeName(String value) {
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> 			typeName = value;
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 		}
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> <em class="jxr_javadoccomment">		 * Sets the {@link Marshalled#typePropertyName()} property on this annotation.</em>
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> <em class="jxr_javadoccomment">		 * @param value The new value for this property.</em>
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> <em class="jxr_javadoccomment">		 * @return This object.</em>
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 		<strong class="jxr_keyword">public</strong> Builder typePropertyName(String value) {
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 			typePropertyName = value;
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		}
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> 	}
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 	@SuppressWarnings({
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 		<span class="jxr_string">"java:S2160"</span> <em class="jxr_comment">// equals() inherited from AnnotationObject compares all annotation interface methods; subclass fields are accessed via those methods</em>
+<a class="jxr_linenumber" name="L366" href="#L366">366</a> 	})
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Object <strong class="jxr_keyword">extends</strong> AnnotationObject <strong class="jxr_keyword">implements</strong> Marshalled {
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> 
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="MarshalledAs" href="../../../../org/apache/juneau/marshall/MarshalledAs.html#MarshalledAs">MarshalledAs</a> as;
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String[] description;
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Class&lt;? <strong class="jxr_keyword">extends</strong> BeanInterceptor&lt;?&gt;&gt; interceptor;
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Class&lt;?&gt; implClass;
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Class&lt;?&gt;[] dictionary;
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String example;
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String summary;
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String typeName;
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String typePropertyName;
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="DurationFormat" href="../../../../org/apache/juneau/marshall/DurationFormat.html#DurationFormat">DurationFormat</a> durationFormat;
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="PeriodFormat" href="../../../../org/apache/juneau/marshall/PeriodFormat.html#PeriodFormat">PeriodFormat</a> periodFormat;
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="CalendarFormat" href="../../../../org/apache/juneau/marshall/CalendarFormat.html#CalendarFormat">CalendarFormat</a> calendarFormat;
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> DateFormat dateFormat;
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> TemporalFormat temporalFormat;
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="TimeZoneFormat" href="../../../../org/apache/juneau/marshall/TimeZoneFormat.html#TimeZoneFormat">TimeZoneFormat</a> timeZoneFormat;
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="LocaleFormat" href="../../../../org/apache/juneau/marshall/LocaleFormat.html#LocaleFormat">LocaleFormat</a> localeFormat;
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BinaryFormat" href="../../../../org/apache/juneau/marshall/BinaryFormat.html#BinaryFormat">BinaryFormat</a> binaryFormat;
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> EnumFormat enumFormat;
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="UuidFormat" href="../../../../org/apache/juneau/marshall/UuidFormat.html#UuidFormat">UuidFormat</a> uuidFormat;
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BitSetFormat" href="../../../../org/apache/juneau/marshall/BitSetFormat.html#BitSetFormat">BitSetFormat</a> bitSetFormat;
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BigNumberFormat" href="../../../../org/apache/juneau/marshall/BigNumberFormat.html#BigNumberFormat">BigNumberFormat</a> bigNumberFormat;
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="BooleanFormat" href="../../../../org/apache/juneau/marshall/BooleanFormat.html#BooleanFormat">BooleanFormat</a> booleanFormat;
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> FloatFormat floatFormat;
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="CurrencyFormat" href="../../../../org/apache/juneau/marshall/CurrencyFormat.html#CurrencyFormat">CurrencyFormat</a> currencyFormat;
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <a name="ClassFormat" href="../../../../org/apache/juneau/marshall/ClassFormat.html#ClassFormat">ClassFormat</a> classFormat;
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 		Object(MarshalledAnnotation.Builder b) {
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 			<strong class="jxr_keyword">super</strong>(b);
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> 			as = b.as;
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 			description = cp(b.description);
+<a class="jxr_linenumber" name="L399" href="#L399">399</a> 			dictionary = cp(b.dictionary);
+<a class="jxr_linenumber" name="L400" href="#L400">400</a> 			example = b.example;
+<a class="jxr_linenumber" name="L401" href="#L401">401</a> 			implClass = b.implClass;
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> 			interceptor = b.interceptor;
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 			summary = b.summary;
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 			typeName = b.typeName;
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 			typePropertyName = b.typePropertyName;
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 			durationFormat = b.durationFormat;
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 			periodFormat = b.periodFormat;
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 			calendarFormat = b.calendarFormat;
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 			dateFormat = b.dateFormat;
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 			temporalFormat = b.temporalFormat;
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 			timeZoneFormat = b.timeZoneFormat;
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 			localeFormat = b.localeFormat;
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 			binaryFormat = b.binaryFormat;
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 			enumFormat = b.enumFormat;
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 			uuidFormat = b.uuidFormat;
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 			bitSetFormat = b.bitSetFormat;
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 			bigNumberFormat = b.bigNumberFormat;
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 			booleanFormat = b.booleanFormat;
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> 			floatFormat = b.floatFormat;
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> 			currencyFormat = b.currencyFormat;
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 			classFormat = b.classFormat;
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 		}
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		<strong class="jxr_keyword">public</strong> <a name="MarshalledAs" href="../../../../org/apache/juneau/marshall/MarshalledAs.html#MarshalledAs">MarshalledAs</a> as() {
+<a class="jxr_linenumber" name="L426" href="#L426">426</a> 			<strong class="jxr_keyword">return</strong> as;
+<a class="jxr_linenumber" name="L427" href="#L427">427</a> 		}
+<a class="jxr_linenumber" name="L428" href="#L428">428</a> 
+<a class="jxr_linenumber" name="L429" href="#L429">429</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L430" href="#L430">430</a> 		<strong class="jxr_keyword">public</strong> Class&lt;?&gt;[] dictionary() {
+<a class="jxr_linenumber" name="L431" href="#L431">431</a> 			<strong class="jxr_keyword">return</strong> dictionary;
+<a class="jxr_linenumber" name="L432" href="#L432">432</a> 		}
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> 
+<a class="jxr_linenumber" name="L434" href="#L434">434</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L435" href="#L435">435</a> 		<strong class="jxr_keyword">public</strong> <a name="DurationFormat" href="../../../../org/apache/juneau/marshall/DurationFormat.html#DurationFormat">DurationFormat</a> durationFormat() {
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> 			<strong class="jxr_keyword">return</strong> durationFormat;
+<a class="jxr_linenumber" name="L437" href="#L437">437</a> 		}
+<a class="jxr_linenumber" name="L438" href="#L438">438</a> 
+<a class="jxr_linenumber" name="L439" href="#L439">439</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L440" href="#L440">440</a> 		<strong class="jxr_keyword">public</strong> String example() {
+<a class="jxr_linenumber" name="L441" href="#L441">441</a> 			<strong class="jxr_keyword">return</strong> example;
+<a class="jxr_linenumber" name="L442" href="#L442">442</a> 		}
+<a class="jxr_linenumber" name="L443" href="#L443">443</a> 
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L445" href="#L445">445</a> 		<strong class="jxr_keyword">public</strong> <a name="PeriodFormat" href="../../../../org/apache/juneau/marshall/PeriodFormat.html#PeriodFormat">PeriodFormat</a> periodFormat() {
+<a class="jxr_linenumber" name="L446" href="#L446">446</a> 			<strong class="jxr_keyword">return</strong> periodFormat;
+<a class="jxr_linenumber" name="L447" href="#L447">447</a> 		}
+<a class="jxr_linenumber" name="L448" href="#L448">448</a> 
+<a class="jxr_linenumber" name="L449" href="#L449">449</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L450" href="#L450">450</a> 		<strong class="jxr_keyword">public</strong> <a name="CalendarFormat" href="../../../../org/apache/juneau/marshall/CalendarFormat.html#CalendarFormat">CalendarFormat</a> calendarFormat() {
+<a class="jxr_linenumber" name="L451" href="#L451">451</a> 			<strong class="jxr_keyword">return</strong> calendarFormat;
+<a class="jxr_linenumber" name="L452" href="#L452">452</a> 		}
+<a class="jxr_linenumber" name="L453" href="#L453">453</a> 
+<a class="jxr_linenumber" name="L454" href="#L454">454</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L455" href="#L455">455</a> 		<strong class="jxr_keyword">public</strong> DateFormat dateFormat() {
+<a class="jxr_linenumber" name="L456" href="#L456">456</a> 			<strong class="jxr_keyword">return</strong> dateFormat;
+<a class="jxr_linenumber" name="L457" href="#L457">457</a> 		}
+<a class="jxr_linenumber" name="L458" href="#L458">458</a> 
+<a class="jxr_linenumber" name="L459" href="#L459">459</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L460" href="#L460">460</a> 		<strong class="jxr_keyword">public</strong> TemporalFormat temporalFormat() {
+<a class="jxr_linenumber" name="L461" href="#L461">461</a> 			<strong class="jxr_keyword">return</strong> temporalFormat;
+<a class="jxr_linenumber" name="L462" href="#L462">462</a> 		}
+<a class="jxr_linenumber" name="L463" href="#L463">463</a> 
+<a class="jxr_linenumber" name="L464" href="#L464">464</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L465" href="#L465">465</a> 		<strong class="jxr_keyword">public</strong> <a name="TimeZoneFormat" href="../../../../org/apache/juneau/marshall/TimeZoneFormat.html#TimeZoneFormat">TimeZoneFormat</a> timeZoneFormat() {
+<a class="jxr_linenumber" name="L466" href="#L466">466</a> 			<strong class="jxr_keyword">return</strong> timeZoneFormat;
+<a class="jxr_linenumber" name="L467" href="#L467">467</a> 		}
+<a class="jxr_linenumber" name="L468" href="#L468">468</a> 
+<a class="jxr_linenumber" name="L469" href="#L469">469</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L470" href="#L470">470</a> 		<strong class="jxr_keyword">public</strong> <a name="LocaleFormat" href="../../../../org/apache/juneau/marshall/LocaleFormat.html#LocaleFormat">LocaleFormat</a> localeFormat() {
+<a class="jxr_linenumber" name="L471" href="#L471">471</a> 			<strong class="jxr_keyword">return</strong> localeFormat;
+<a class="jxr_linenumber" name="L472" href="#L472">472</a> 		}
+<a class="jxr_linenumber" name="L473" href="#L473">473</a> 
+<a class="jxr_linenumber" name="L474" href="#L474">474</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L475" href="#L475">475</a> 		<strong class="jxr_keyword">public</strong> <a name="BinaryFormat" href="../../../../org/apache/juneau/marshall/BinaryFormat.html#BinaryFormat">BinaryFormat</a> binaryFormat() {
+<a class="jxr_linenumber" name="L476" href="#L476">476</a> 			<strong class="jxr_keyword">return</strong> binaryFormat;
+<a class="jxr_linenumber" name="L477" href="#L477">477</a> 		}
+<a class="jxr_linenumber" name="L478" href="#L478">478</a> 
+<a class="jxr_linenumber" name="L479" href="#L479">479</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L480" href="#L480">480</a> 		<strong class="jxr_keyword">public</strong> EnumFormat enumFormat() {
+<a class="jxr_linenumber" name="L481" href="#L481">481</a> 			<strong class="jxr_keyword">return</strong> enumFormat;
+<a class="jxr_linenumber" name="L482" href="#L482">482</a> 		}
+<a class="jxr_linenumber" name="L483" href="#L483">483</a> 
+<a class="jxr_linenumber" name="L484" href="#L484">484</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L485" href="#L485">485</a> 		<strong class="jxr_keyword">public</strong> <a name="UuidFormat" href="../../../../org/apache/juneau/marshall/UuidFormat.html#UuidFormat">UuidFormat</a> uuidFormat() {
+<a class="jxr_linenumber" name="L486" href="#L486">486</a> 			<strong class="jxr_keyword">return</strong> uuidFormat;
+<a class="jxr_linenumber" name="L487" href="#L487">487</a> 		}
+<a class="jxr_linenumber" name="L488" href="#L488">488</a> 
+<a class="jxr_linenumber" name="L489" href="#L489">489</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L490" href="#L490">490</a> 		<strong class="jxr_keyword">public</strong> <a name="BitSetFormat" href="../../../../org/apache/juneau/marshall/BitSetFormat.html#BitSetFormat">BitSetFormat</a> bitSetFormat() {
+<a class="jxr_linenumber" name="L491" href="#L491">491</a> 			<strong class="jxr_keyword">return</strong> bitSetFormat;
+<a class="jxr_linenumber" name="L492" href="#L492">492</a> 		}
+<a class="jxr_linenumber" name="L493" href="#L493">493</a> 
+<a class="jxr_linenumber" name="L494" href="#L494">494</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L495" href="#L495">495</a> 		<strong class="jxr_keyword">public</strong> <a name="BigNumberFormat" href="../../../../org/apache/juneau/marshall/BigNumberFormat.html#BigNumberFormat">BigNumberFormat</a> bigNumberFormat() {
+<a class="jxr_linenumber" name="L496" href="#L496">496</a> 			<strong class="jxr_keyword">return</strong> bigNumberFormat;
+<a class="jxr_linenumber" name="L497" href="#L497">497</a> 		}
+<a class="jxr_linenumber" name="L498" href="#L498">498</a> 
+<a class="jxr_linenumber" name="L499" href="#L499">499</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L500" href="#L500">500</a> 		<strong class="jxr_keyword">public</strong> <a name="BooleanFormat" href="../../../../org/apache/juneau/marshall/BooleanFormat.html#BooleanFormat">BooleanFormat</a> booleanFormat() {
+<a class="jxr_linenumber" name="L501" href="#L501">501</a> 			<strong class="jxr_keyword">return</strong> booleanFormat;
+<a class="jxr_linenumber" name="L502" href="#L502">502</a> 		}
+<a class="jxr_linenumber" name="L503" href="#L503">503</a> 
+<a class="jxr_linenumber" name="L504" href="#L504">504</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L505" href="#L505">505</a> 		<strong class="jxr_keyword">public</strong> FloatFormat floatFormat() {
+<a class="jxr_linenumber" name="L506" href="#L506">506</a> 			<strong class="jxr_keyword">return</strong> floatFormat;
+<a class="jxr_linenumber" name="L507" href="#L507">507</a> 		}
+<a class="jxr_linenumber" name="L508" href="#L508">508</a> 
+<a class="jxr_linenumber" name="L509" href="#L509">509</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L510" href="#L510">510</a> 		<strong class="jxr_keyword">public</strong> <a name="CurrencyFormat" href="../../../../org/apache/juneau/marshall/CurrencyFormat.html#CurrencyFormat">CurrencyFormat</a> currencyFormat() {
+<a class="jxr_linenumber" name="L511" href="#L511">511</a> 			<strong class="jxr_keyword">return</strong> currencyFormat;
+<a class="jxr_linenumber" name="L512" href="#L512">512</a> 		}
+<a class="jxr_linenumber" name="L513" href="#L513">513</a> 
+<a class="jxr_linenumber" name="L514" href="#L514">514</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L515" href="#L515">515</a> 		<strong class="jxr_keyword">public</strong> <a name="ClassFormat" href="../../../../org/apache/juneau/marshall/ClassFormat.html#ClassFormat">ClassFormat</a> classFormat() {
+<a class="jxr_linenumber" name="L516" href="#L516">516</a> 			<strong class="jxr_keyword">return</strong> classFormat;
+<a class="jxr_linenumber" name="L517" href="#L517">517</a> 		}
+<a class="jxr_linenumber" name="L518" href="#L518">518</a> 
+<a class="jxr_linenumber" name="L519" href="#L519">519</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L520" href="#L520">520</a> 		<strong class="jxr_keyword">public</strong> Class&lt;?&gt; implClass() {
+<a class="jxr_linenumber" name="L521" href="#L521">521</a> 			<strong class="jxr_keyword">return</strong> implClass;
+<a class="jxr_linenumber" name="L522" href="#L522">522</a> 		}
+<a class="jxr_linenumber" name="L523" href="#L523">523</a> 
+<a class="jxr_linenumber" name="L524" href="#L524">524</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L525" href="#L525">525</a> 		<strong class="jxr_keyword">public</strong> Class&lt;? <strong class="jxr_keyword">extends</strong> BeanInterceptor&lt;?&gt;&gt; interceptor() {
+<a class="jxr_linenumber" name="L526" href="#L526">526</a> 			<strong class="jxr_keyword">return</strong> interceptor;
+<a class="jxr_linenumber" name="L527" href="#L527">527</a> 		}
+<a class="jxr_linenumber" name="L528" href="#L528">528</a> 
+<a class="jxr_linenumber" name="L529" href="#L529">529</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L530" href="#L530">530</a> 		<strong class="jxr_keyword">public</strong> String summary() {
+<a class="jxr_linenumber" name="L531" href="#L531">531</a> 			<strong class="jxr_keyword">return</strong> summary;
+<a class="jxr_linenumber" name="L532" href="#L532">532</a> 		}
+<a class="jxr_linenumber" name="L533" href="#L533">533</a> 
+<a class="jxr_linenumber" name="L534" href="#L534">534</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L535" href="#L535">535</a> 		<strong class="jxr_keyword">public</strong> String typeName() {
+<a class="jxr_linenumber" name="L536" href="#L536">536</a> 			<strong class="jxr_keyword">return</strong> typeName;
+<a class="jxr_linenumber" name="L537" href="#L537">537</a> 		}
+<a class="jxr_linenumber" name="L538" href="#L538">538</a> 
+<a class="jxr_linenumber" name="L539" href="#L539">539</a> 		@Override <em class="jxr_comment">/* Overridden from Marshalled */</em>
+<a class="jxr_linenumber" name="L540" href="#L540">540</a> 		<strong class="jxr_keyword">public</strong> String typePropertyName() {
+<a class="jxr_linenumber" name="L541" href="#L541">541</a> 			<strong class="jxr_keyword">return</strong> typePropertyName;
+<a class="jxr_linenumber" name="L542" href="#L542">542</a> 		}
+<a class="jxr_linenumber" name="L543" href="#L543">543</a> 
+<a class="jxr_linenumber" name="L544" href="#L544">544</a> 		@Override <em class="jxr_comment">/* Overridden from annotation */</em>
+<a class="jxr_linenumber" name="L545" href="#L545">545</a> 		<strong class="jxr_keyword">public</strong> String[] description() {
+<a class="jxr_linenumber" name="L546" href="#L546">546</a> 			<strong class="jxr_keyword">return</strong> description;
+<a class="jxr_linenumber" name="L547" href="#L547">547</a> 		}
+<a class="jxr_linenumber" name="L548" href="#L548">548</a> 	}
+<a class="jxr_linenumber" name="L549" href="#L549">549</a> 
+<a class="jxr_linenumber" name="L550" href="#L550">550</a> 	<em class="jxr_javadoccomment">/** Default value */</em>
+<a class="jxr_linenumber" name="L551" href="#L551">551</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Marshalled DEFAULT = create().build();
+<a class="jxr_linenumber" name="L552" href="#L552">552</a> 
+<a class="jxr_linenumber" name="L553" href="#L553">553</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L554" href="#L554">554</a> <em class="jxr_javadoccomment">	 * Instantiates a new builder for this class.</em>
+<a class="jxr_linenumber" name="L555" href="#L555">555</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L556" href="#L556">556</a> <em class="jxr_javadoccomment">	 * @return A new builder object.</em>
+<a class="jxr_linenumber" name="L557" href="#L557">557</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L558" href="#L558">558</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Builder create() {
+<a class="jxr_linenumber" name="L559" href="#L559">559</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Builder();
+<a class="jxr_linenumber" name="L560" href="#L560">560</a> 	}
+<a class="jxr_linenumber" name="L561" href="#L561">561</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -781,7 +781,7 @@
 <a class="jxr_linenumber" name="L773" href="#L773">773</a> 		<strong class="jxr_keyword">int</strong>[][][] in2 = {{{1,2},{3,4}},{{5,6},{7,8}}};
 <a class="jxr_linenumber" name="L774" href="#L774">774</a> 		in = in2;
 <a class="jxr_linenumber" name="L775" href="#L775">775</a> 		s = serialize(ps, in);
-<a class="jxr_linenumber" name="L776" href="#L776">776</a> 		assertEquals(<span class="jxr_string">"1&#92;&#92;,2,3&#92;&#92;,4\t5&#92;&#92;,6,7&#92;&#92;,8"</span>, s);
+<a class="jxr_linenumber" name="L776" href="#L776">776</a> 		assertEquals(<span class="jxr_string">"1&#92;&#92;&#92;&#92;,2,3&#92;&#92;&#92;&#92;,4\t5&#92;&#92;&#92;&#92;,6,7&#92;&#92;&#92;&#92;,8"</span>, s);
 <a class="jxr_linenumber" name="L777" href="#L777">777</a> 		r = parse(ps, s, <strong class="jxr_keyword">int</strong>[][][].<strong class="jxr_keyword">class</strong>);
 <a class="jxr_linenumber" name="L778" href="#L778">778</a> 		assertJson(json(in), r);
 <a class="jxr_linenumber" name="L779" href="#L779">779</a> 	}

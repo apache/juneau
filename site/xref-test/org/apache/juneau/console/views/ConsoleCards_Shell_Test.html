@@ -293,8 +293,8 @@
 <a class="jxr_linenumber" name="L285" href="#L285">285</a> 		assertEquals(Map.of(<span class="jxr_string">"v"</span>, <span class="jxr_string">"/b"</span>), c.get(<span class="jxr_string">"r2"</span>));
 <a class="jxr_linenumber" name="L286" href="#L286">286</a> 	}
 <a class="jxr_linenumber" name="L287" href="#L287">287</a> 
-<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	@Test <strong class="jxr_keyword">void</strong> b02_csrfHeaderOnNonGetOnly() {
-<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		<strong class="jxr_keyword">var</strong> calls = list(context(<span class="jxr_string">"csrf"</span>).get(<span class="jxr_string">"calls"</span>));
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	@Test <strong class="jxr_keyword">void</strong> b02_requestTokenHeaderOnNonGetOnly() {
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		<strong class="jxr_keyword">var</strong> calls = list(context(<span class="jxr_string">"requestToken"</span>).get(<span class="jxr_string">"calls"</span>));
 <a class="jxr_linenumber" name="L290" href="#L290">290</a> 		assertEquals(Map.of(<span class="jxr_string">"url"</span>, <span class="jxr_string">"/get"</span>, <span class="jxr_string">"method"</span>, <span class="jxr_string">"GET"</span>, <span class="jxr_string">"headers"</span>, Map.of(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>)), calls.get(0));
 <a class="jxr_linenumber" name="L291" href="#L291">291</a> 		assertEquals(Map.of(<span class="jxr_string">"url"</span>, <span class="jxr_string">"/post"</span>, <span class="jxr_string">"method"</span>, <span class="jxr_string">"POST"</span>, <span class="jxr_string">"headers"</span>, Map.of(<span class="jxr_string">"Accept"</span>, <span class="jxr_string">"application/json"</span>, <span class="jxr_string">"X-My-Csrf"</span>, <span class="jxr_string">"tok-123"</span>)), calls.get(1));
 <a class="jxr_linenumber" name="L292" href="#L292">292</a> 	}

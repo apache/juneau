@@ -134,7 +134,22 @@
 <a class="jxr_linenumber" name="L126" href="#L126">126</a> 		<strong class="jxr_keyword">var</strong> ns2 = Namespace.of(<span class="jxr_string">"foo"</span>, <span class="jxr_string">"http://foo"</span>);
 <a class="jxr_linenumber" name="L127" href="#L127">127</a> 		assertSame(ns1, ns2);
 <a class="jxr_linenumber" name="L128" href="#L128">128</a> 	}
-<a class="jxr_linenumber" name="L129" href="#L129">129</a> }
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 	@Test <strong class="jxr_keyword">void</strong> c06_of_cacheIsBounded() {
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; Namespace.MAX_CACHE_SIZE + 50; i++)
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 				Namespace.of(<span class="jxr_string">"bound"</span> + i, <span class="jxr_string">"http://bound/"</span> + i);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			<strong class="jxr_keyword">var</strong> late = Namespace.of(<span class="jxr_string">"bound-late"</span>, <span class="jxr_string">"http://bound/late"</span>);
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 			<strong class="jxr_keyword">var</strong> late2 = Namespace.of(<span class="jxr_string">"bound-late"</span>, <span class="jxr_string">"http://bound/late"</span>);
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 			assertNotSame(late, late2);
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 			assertEquals(late, late2);
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 			assertEquals(late.hashCode(), late2.hashCode());
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 			assertEquals(<span class="jxr_string">"http://bound/late"</span>, late2.getUri());
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 		} <strong class="jxr_keyword">finally</strong> {
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 			Namespace.clearCache();
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		}
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 	}
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

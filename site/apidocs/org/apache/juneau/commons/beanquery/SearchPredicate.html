@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchPredicate.html#line-33">SearchPredicate</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchPredicate.html#line-31">SearchPredicate</a></span></div>
 <div class="block">The leaf predicate an application supplies for a <b>custom</b> search operator so the in-memory context can evaluate
  it against a cell value (design §5.3).
 
@@ -89,10 +89,6 @@ loadScripts(document, 'script');</script>
  The predicate never receives a parsed tree: only the already-split literal string arguments the parser produced
  (for example, <code>$myOp(a,b)</code> yields <code>["a","b"]</code>).  This keeps the raw-string boundary intact &mdash; no
  parse tree crosses into caller code.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -130,7 +126,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="test(java.lang.Object,java.util.List)">
 <h3>test</h3>
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchPredicate.html#line-43">test</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;cellValue,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchPredicate.html#line-41">test</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;cellValue,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;args)</span></div>
 <div class="block">Tests whether a cell value matches this custom operator's arguments.</div>
 <dl class="notes">

@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 @ConditionalOnProperty(name="juneau.rest.auto-register",
                        havingValue="true",
                        matchIfMissing=false)
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauRestAutoConfiguration.html#line-73">JuneauRestAutoConfiguration</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauRestAutoConfiguration.html#line-71">JuneauRestAutoConfiguration</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Opt-in Spring Boot auto-configuration that mounts every <a href="../servlet/RestServlet.html" title="class in org.apache.juneau.rest.server.servlet"><code>RestServlet</code></a> bean at its
  self-declared top-level path without an explicit <code>ServletRegistrationBean</code> per servlet.
@@ -121,10 +121,6 @@ loadScripts(document, 'script');</script>
    <li class='jm'><a href="../RestContext.html#resolveTopLevelPaths(java.lang.Class,java.lang.Object,org.apache.juneau.commons.inject.BeanStore)"><code>RestContext.resolveTopLevelPaths(Class, Object, BeanStore)</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauRestServerSpringboot">juneau-rest-server-springboot</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -177,7 +173,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>JuneauRestAutoConfiguration</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauRestAutoConfiguration.html#line-75">JuneauRestAutoConfiguration</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauRestAutoConfiguration.html#line-73">JuneauRestAutoConfiguration</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -192,7 +188,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="juneauRestAutoRegistrar(org.springframework.context.ApplicationContext)">
 <h3>juneauRestAutoRegistrar</h3>
 <div class="member-signature"><span class="annotations">@Bean
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">org.springframework.boot.web.servlet.ServletContextInitializer</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauRestAutoConfiguration.html#line-84">juneauRestAutoRegistrar</a></span><wbr><span class="parameters">(org.springframework.context.ApplicationContext&nbsp;appContext)</span></div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">org.springframework.boot.web.servlet.ServletContextInitializer</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/springboot/JuneauRestAutoConfiguration.html#line-82">juneauRestAutoRegistrar</a></span><wbr><span class="parameters">(org.springframework.context.ApplicationContext&nbsp;appContext)</span></div>
 <div class="block">Contributes the auto-registration hook.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

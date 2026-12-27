@@ -99,167 +99,180 @@
 <span class="source-line-no">086</span><span id="line-86">      return this;</span>
 <span class="source-line-no">087</span><span id="line-87">   }</span>
 <span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">   private void writeKey(String key) {</span>
-<span class="source-line-no">090</span><span id="line-90">      if (isBareKey(key))</span>
-<span class="source-line-no">091</span><span id="line-91">         bareKey(key);</span>
-<span class="source-line-no">092</span><span id="line-92">      else</span>
-<span class="source-line-no">093</span><span id="line-93">         quotedKey(key);</span>
-<span class="source-line-no">094</span><span id="line-94">   }</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">   TomlWriter stringValue(String value) {</span>
-<span class="source-line-no">097</span><span id="line-97">      if (trimStrings)</span>
-<span class="source-line-no">098</span><span id="line-98">         value = trim(value);</span>
-<span class="source-line-no">099</span><span id="line-99">      w('"').w(escapeBasicString(value == null ? "" : value)).w('"');</span>
-<span class="source-line-no">100</span><span id="line-100">      return this;</span>
-<span class="source-line-no">101</span><span id="line-101">   }</span>
-<span class="source-line-no">102</span><span id="line-102"></span>
-<span class="source-line-no">103</span><span id="line-103">   TomlWriter literalString(String value) {</span>
-<span class="source-line-no">104</span><span id="line-104">      if (trimStrings)</span>
-<span class="source-line-no">105</span><span id="line-105">         value = trim(value);</span>
-<span class="source-line-no">106</span><span id="line-106">      w('\'').w(value == null ? "" : value.replace("'", "''")).w('\'');</span>
-<span class="source-line-no">107</span><span id="line-107">      return this;</span>
-<span class="source-line-no">108</span><span id="line-108">   }</span>
-<span class="source-line-no">109</span><span id="line-109"></span>
-<span class="source-line-no">110</span><span id="line-110">   TomlWriter multiLineString(String value) {</span>
-<span class="source-line-no">111</span><span id="line-111">      if (trimStrings)</span>
-<span class="source-line-no">112</span><span id="line-112">         value = trim(value);</span>
-<span class="source-line-no">113</span><span id="line-113">      w("\"\"\"").w('\n').w(value == null ? "" : value).w("\"\"\"");</span>
-<span class="source-line-no">114</span><span id="line-114">      return this;</span>
-<span class="source-line-no">115</span><span id="line-115">   }</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">   TomlWriter integerValue(long value) {</span>
-<span class="source-line-no">118</span><span id="line-118">      w(Long.toString(value));</span>
-<span class="source-line-no">119</span><span id="line-119">      return this;</span>
-<span class="source-line-no">120</span><span id="line-120">   }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">   TomlWriter floatValue(double value) {</span>
-<span class="source-line-no">123</span><span id="line-123">      if (Double.isNaN(value))</span>
-<span class="source-line-no">124</span><span id="line-124">         w("nan");</span>
-<span class="source-line-no">125</span><span id="line-125">      else if (value == Double.POSITIVE_INFINITY)</span>
-<span class="source-line-no">126</span><span id="line-126">         w("inf");</span>
-<span class="source-line-no">127</span><span id="line-127">      else if (value == Double.NEGATIVE_INFINITY)</span>
-<span class="source-line-no">128</span><span id="line-128">         w("-inf");</span>
-<span class="source-line-no">129</span><span id="line-129">      else {</span>
-<span class="source-line-no">130</span><span id="line-130">         String s = Double.toString(value);</span>
-<span class="source-line-no">131</span><span id="line-131">         if (s.endsWith(".0"))</span>
-<span class="source-line-no">132</span><span id="line-132">            s = s.substring(0, s.length() - 2);</span>
-<span class="source-line-no">133</span><span id="line-133">         w(s);</span>
-<span class="source-line-no">134</span><span id="line-134">      }</span>
-<span class="source-line-no">135</span><span id="line-135">      return this;</span>
-<span class="source-line-no">136</span><span id="line-136">   }</span>
-<span class="source-line-no">137</span><span id="line-137"></span>
-<span class="source-line-no">138</span><span id="line-138">   TomlWriter booleanValue(boolean value) {</span>
-<span class="source-line-no">139</span><span id="line-139">      w(value ? "true" : "false");</span>
-<span class="source-line-no">140</span><span id="line-140">      return this;</span>
-<span class="source-line-no">141</span><span id="line-141">   }</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">   TomlWriter dateTimeValue(Object value) {</span>
-<span class="source-line-no">144</span><span id="line-144">      if (value instanceof TemporalAccessor ta) {</span>
-<span class="source-line-no">145</span><span id="line-145">         if (ta instanceof Instant i)</span>
-<span class="source-line-no">146</span><span id="line-146">            w(OffsetDateTime.ofInstant(i, ZoneOffset.UTC).format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));</span>
-<span class="source-line-no">147</span><span id="line-147">         else if (ta instanceof OffsetDateTime odt)</span>
-<span class="source-line-no">148</span><span id="line-148">            w(odt.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));</span>
-<span class="source-line-no">149</span><span id="line-149">         else if (ta instanceof ZonedDateTime zdt)</span>
-<span class="source-line-no">150</span><span id="line-150">            w(zdt.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));</span>
-<span class="source-line-no">151</span><span id="line-151">         else if (ta instanceof LocalDateTime ldt)</span>
-<span class="source-line-no">152</span><span id="line-152">            w(ldt.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME));</span>
-<span class="source-line-no">153</span><span id="line-153">         else if (ta instanceof LocalDate ld)</span>
-<span class="source-line-no">154</span><span id="line-154">            w(ld.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE));</span>
-<span class="source-line-no">155</span><span id="line-155">         else if (ta instanceof LocalTime lt)</span>
-<span class="source-line-no">156</span><span id="line-156">            w(lt.format(java.time.format.DateTimeFormatter.ISO_LOCAL_TIME));</span>
-<span class="source-line-no">157</span><span id="line-157">         else</span>
-<span class="source-line-no">158</span><span id="line-158">            w(value.toString());</span>
-<span class="source-line-no">159</span><span id="line-159">      } else {</span>
-<span class="source-line-no">160</span><span id="line-160">         w(value.toString());</span>
-<span class="source-line-no">161</span><span id="line-161">      }</span>
-<span class="source-line-no">162</span><span id="line-162">      return this;</span>
-<span class="source-line-no">163</span><span id="line-163">   }</span>
-<span class="source-line-no">164</span><span id="line-164"></span>
-<span class="source-line-no">165</span><span id="line-165">   TomlWriter localDateTimeValue(Object value) {</span>
-<span class="source-line-no">166</span><span id="line-166">      if (value instanceof LocalDateTime value2)</span>
-<span class="source-line-no">167</span><span id="line-167">         w(value2.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME));</span>
-<span class="source-line-no">168</span><span id="line-168">      else</span>
-<span class="source-line-no">169</span><span id="line-169">         w(value.toString());</span>
-<span class="source-line-no">170</span><span id="line-170">      return this;</span>
-<span class="source-line-no">171</span><span id="line-171">   }</span>
-<span class="source-line-no">172</span><span id="line-172"></span>
-<span class="source-line-no">173</span><span id="line-173">   TomlWriter localDateValue(Object value) {</span>
-<span class="source-line-no">174</span><span id="line-174">      if (value instanceof LocalDate value2)</span>
-<span class="source-line-no">175</span><span id="line-175">         w(value2.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE));</span>
-<span class="source-line-no">176</span><span id="line-176">      else</span>
-<span class="source-line-no">177</span><span id="line-177">         w(value.toString());</span>
-<span class="source-line-no">178</span><span id="line-178">      return this;</span>
-<span class="source-line-no">179</span><span id="line-179">   }</span>
-<span class="source-line-no">180</span><span id="line-180"></span>
-<span class="source-line-no">181</span><span id="line-181">   TomlWriter localTimeValue(Object value) {</span>
-<span class="source-line-no">182</span><span id="line-182">      if (value instanceof LocalTime value2)</span>
-<span class="source-line-no">183</span><span id="line-183">         w(value2.format(java.time.format.DateTimeFormatter.ISO_LOCAL_TIME));</span>
-<span class="source-line-no">184</span><span id="line-184">      else</span>
-<span class="source-line-no">185</span><span id="line-185">         w(value.toString());</span>
-<span class="source-line-no">186</span><span id="line-186">      return this;</span>
-<span class="source-line-no">187</span><span id="line-187">   }</span>
-<span class="source-line-no">188</span><span id="line-188"></span>
-<span class="source-line-no">189</span><span id="line-189">   TomlWriter arrayStart() {</span>
-<span class="source-line-no">190</span><span id="line-190">      w('[');</span>
+<span class="source-line-no">089</span><span id="line-89">   /**</span>
+<span class="source-line-no">090</span><span id="line-90">    * Returns a key segment in the form it takes inside a dotted table path: bare when it only has bare-key</span>
+<span class="source-line-no">091</span><span id="line-91">    * characters, otherwise quoted and escaped.</span>
+<span class="source-line-no">092</span><span id="line-92">    */</span>
+<span class="source-line-no">093</span><span id="line-93">   String pathSegment(String key) {</span>
+<span class="source-line-no">094</span><span id="line-94">      if (isBareKey(key))</span>
+<span class="source-line-no">095</span><span id="line-95">         return key;</span>
+<span class="source-line-no">096</span><span id="line-96">      return "\"" + escapeBasicString(key == null ? "" : key) + "\"";</span>
+<span class="source-line-no">097</span><span id="line-97">   }</span>
+<span class="source-line-no">098</span><span id="line-98"></span>
+<span class="source-line-no">099</span><span id="line-99">   private void writeKey(String key) {</span>
+<span class="source-line-no">100</span><span id="line-100">      if (isBareKey(key))</span>
+<span class="source-line-no">101</span><span id="line-101">         bareKey(key);</span>
+<span class="source-line-no">102</span><span id="line-102">      else</span>
+<span class="source-line-no">103</span><span id="line-103">         quotedKey(key);</span>
+<span class="source-line-no">104</span><span id="line-104">   }</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">   TomlWriter stringValue(String value) {</span>
+<span class="source-line-no">107</span><span id="line-107">      if (trimStrings)</span>
+<span class="source-line-no">108</span><span id="line-108">         value = trim(value);</span>
+<span class="source-line-no">109</span><span id="line-109">      w('"').w(escapeBasicString(value == null ? "" : value)).w('"');</span>
+<span class="source-line-no">110</span><span id="line-110">      return this;</span>
+<span class="source-line-no">111</span><span id="line-111">   }</span>
+<span class="source-line-no">112</span><span id="line-112"></span>
+<span class="source-line-no">113</span><span id="line-113">   TomlWriter literalString(String value) {</span>
+<span class="source-line-no">114</span><span id="line-114">      if (trimStrings)</span>
+<span class="source-line-no">115</span><span id="line-115">         value = trim(value);</span>
+<span class="source-line-no">116</span><span id="line-116">      w('\'').w(value == null ? "" : value.replace("'", "''")).w('\'');</span>
+<span class="source-line-no">117</span><span id="line-117">      return this;</span>
+<span class="source-line-no">118</span><span id="line-118">   }</span>
+<span class="source-line-no">119</span><span id="line-119"></span>
+<span class="source-line-no">120</span><span id="line-120">   TomlWriter multiLineString(String value) {</span>
+<span class="source-line-no">121</span><span id="line-121">      if (trimStrings)</span>
+<span class="source-line-no">122</span><span id="line-122">         value = trim(value);</span>
+<span class="source-line-no">123</span><span id="line-123">      // Escape the content so a backslash, a quote run or a control character cannot change the structure;</span>
+<span class="source-line-no">124</span><span id="line-124">      // line feeds stay literal.</span>
+<span class="source-line-no">125</span><span id="line-125">      var escaped = escapeBasicString(value == null ? "" : value).replace("\\n", "\n");</span>
+<span class="source-line-no">126</span><span id="line-126">      w("\"\"\"").w('\n').w(escaped).w("\"\"\"");</span>
+<span class="source-line-no">127</span><span id="line-127">      return this;</span>
+<span class="source-line-no">128</span><span id="line-128">   }</span>
+<span class="source-line-no">129</span><span id="line-129"></span>
+<span class="source-line-no">130</span><span id="line-130">   TomlWriter integerValue(long value) {</span>
+<span class="source-line-no">131</span><span id="line-131">      w(Long.toString(value));</span>
+<span class="source-line-no">132</span><span id="line-132">      return this;</span>
+<span class="source-line-no">133</span><span id="line-133">   }</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">   TomlWriter floatValue(double value) {</span>
+<span class="source-line-no">136</span><span id="line-136">      if (Double.isNaN(value))</span>
+<span class="source-line-no">137</span><span id="line-137">         w("nan");</span>
+<span class="source-line-no">138</span><span id="line-138">      else if (value == Double.POSITIVE_INFINITY)</span>
+<span class="source-line-no">139</span><span id="line-139">         w("inf");</span>
+<span class="source-line-no">140</span><span id="line-140">      else if (value == Double.NEGATIVE_INFINITY)</span>
+<span class="source-line-no">141</span><span id="line-141">         w("-inf");</span>
+<span class="source-line-no">142</span><span id="line-142">      else {</span>
+<span class="source-line-no">143</span><span id="line-143">         String s = Double.toString(value);</span>
+<span class="source-line-no">144</span><span id="line-144">         if (s.endsWith(".0"))</span>
+<span class="source-line-no">145</span><span id="line-145">            s = s.substring(0, s.length() - 2);</span>
+<span class="source-line-no">146</span><span id="line-146">         w(s);</span>
+<span class="source-line-no">147</span><span id="line-147">      }</span>
+<span class="source-line-no">148</span><span id="line-148">      return this;</span>
+<span class="source-line-no">149</span><span id="line-149">   }</span>
+<span class="source-line-no">150</span><span id="line-150"></span>
+<span class="source-line-no">151</span><span id="line-151">   TomlWriter booleanValue(boolean value) {</span>
+<span class="source-line-no">152</span><span id="line-152">      w(value ? "true" : "false");</span>
+<span class="source-line-no">153</span><span id="line-153">      return this;</span>
+<span class="source-line-no">154</span><span id="line-154">   }</span>
+<span class="source-line-no">155</span><span id="line-155"></span>
+<span class="source-line-no">156</span><span id="line-156">   TomlWriter dateTimeValue(Object value) {</span>
+<span class="source-line-no">157</span><span id="line-157">      if (value instanceof TemporalAccessor ta) {</span>
+<span class="source-line-no">158</span><span id="line-158">         if (ta instanceof Instant i)</span>
+<span class="source-line-no">159</span><span id="line-159">            w(OffsetDateTime.ofInstant(i, ZoneOffset.UTC).format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));</span>
+<span class="source-line-no">160</span><span id="line-160">         else if (ta instanceof OffsetDateTime odt)</span>
+<span class="source-line-no">161</span><span id="line-161">            w(odt.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));</span>
+<span class="source-line-no">162</span><span id="line-162">         else if (ta instanceof ZonedDateTime zdt)</span>
+<span class="source-line-no">163</span><span id="line-163">            w(zdt.format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));</span>
+<span class="source-line-no">164</span><span id="line-164">         else if (ta instanceof LocalDateTime ldt)</span>
+<span class="source-line-no">165</span><span id="line-165">            w(ldt.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME));</span>
+<span class="source-line-no">166</span><span id="line-166">         else if (ta instanceof LocalDate ld)</span>
+<span class="source-line-no">167</span><span id="line-167">            w(ld.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE));</span>
+<span class="source-line-no">168</span><span id="line-168">         else if (ta instanceof LocalTime lt)</span>
+<span class="source-line-no">169</span><span id="line-169">            w(lt.format(java.time.format.DateTimeFormatter.ISO_LOCAL_TIME));</span>
+<span class="source-line-no">170</span><span id="line-170">         else</span>
+<span class="source-line-no">171</span><span id="line-171">            w(value.toString());</span>
+<span class="source-line-no">172</span><span id="line-172">      } else {</span>
+<span class="source-line-no">173</span><span id="line-173">         w(value.toString());</span>
+<span class="source-line-no">174</span><span id="line-174">      }</span>
+<span class="source-line-no">175</span><span id="line-175">      return this;</span>
+<span class="source-line-no">176</span><span id="line-176">   }</span>
+<span class="source-line-no">177</span><span id="line-177"></span>
+<span class="source-line-no">178</span><span id="line-178">   TomlWriter localDateTimeValue(Object value) {</span>
+<span class="source-line-no">179</span><span id="line-179">      if (value instanceof LocalDateTime value2)</span>
+<span class="source-line-no">180</span><span id="line-180">         w(value2.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME));</span>
+<span class="source-line-no">181</span><span id="line-181">      else</span>
+<span class="source-line-no">182</span><span id="line-182">         w(value.toString());</span>
+<span class="source-line-no">183</span><span id="line-183">      return this;</span>
+<span class="source-line-no">184</span><span id="line-184">   }</span>
+<span class="source-line-no">185</span><span id="line-185"></span>
+<span class="source-line-no">186</span><span id="line-186">   TomlWriter localDateValue(Object value) {</span>
+<span class="source-line-no">187</span><span id="line-187">      if (value instanceof LocalDate value2)</span>
+<span class="source-line-no">188</span><span id="line-188">         w(value2.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE));</span>
+<span class="source-line-no">189</span><span id="line-189">      else</span>
+<span class="source-line-no">190</span><span id="line-190">         w(value.toString());</span>
 <span class="source-line-no">191</span><span id="line-191">      return this;</span>
 <span class="source-line-no">192</span><span id="line-192">   }</span>
 <span class="source-line-no">193</span><span id="line-193"></span>
-<span class="source-line-no">194</span><span id="line-194">   TomlWriter arrayEnd() {</span>
-<span class="source-line-no">195</span><span id="line-195">      w(']');</span>
-<span class="source-line-no">196</span><span id="line-196">      return this;</span>
-<span class="source-line-no">197</span><span id="line-197">   }</span>
-<span class="source-line-no">198</span><span id="line-198"></span>
-<span class="source-line-no">199</span><span id="line-199">   TomlWriter inlineTableStart() {</span>
-<span class="source-line-no">200</span><span id="line-200">      w('{');</span>
-<span class="source-line-no">201</span><span id="line-201">      return this;</span>
-<span class="source-line-no">202</span><span id="line-202">   }</span>
-<span class="source-line-no">203</span><span id="line-203"></span>
-<span class="source-line-no">204</span><span id="line-204">   TomlWriter inlineTableEnd() {</span>
-<span class="source-line-no">205</span><span id="line-205">      w('}');</span>
-<span class="source-line-no">206</span><span id="line-206">      return this;</span>
-<span class="source-line-no">207</span><span id="line-207">   }</span>
-<span class="source-line-no">208</span><span id="line-208"></span>
-<span class="source-line-no">209</span><span id="line-209">   TomlWriter comment(String text) {</span>
-<span class="source-line-no">210</span><span id="line-210">      w("# ").w(text).w('\n');</span>
-<span class="source-line-no">211</span><span id="line-211">      return this;</span>
-<span class="source-line-no">212</span><span id="line-212">   }</span>
-<span class="source-line-no">213</span><span id="line-213"></span>
-<span class="source-line-no">214</span><span id="line-214">   TomlWriter blankLine() {</span>
-<span class="source-line-no">215</span><span id="line-215">      w('\n');</span>
-<span class="source-line-no">216</span><span id="line-216">      return this;</span>
-<span class="source-line-no">217</span><span id="line-217">   }</span>
-<span class="source-line-no">218</span><span id="line-218"></span>
-<span class="source-line-no">219</span><span id="line-219">   String escapeBasicString(String text) {</span>
-<span class="source-line-no">220</span><span id="line-220">      if (text == null)</span>
-<span class="source-line-no">221</span><span id="line-221">         return "";</span>
-<span class="source-line-no">222</span><span id="line-222">      var sb = new StringBuilder();</span>
-<span class="source-line-no">223</span><span id="line-223">      for (int i = 0; i &lt; text.length(); i++) {</span>
-<span class="source-line-no">224</span><span id="line-224">         char c = text.charAt(i);</span>
-<span class="source-line-no">225</span><span id="line-225">         switch (c) {</span>
-<span class="source-line-no">226</span><span id="line-226">            case '\\' -&gt; sb.append("\\\\");</span>
-<span class="source-line-no">227</span><span id="line-227">            case '"' -&gt; sb.append("\\\"");</span>
-<span class="source-line-no">228</span><span id="line-228">            case '\b' -&gt; sb.append("\\b");</span>
-<span class="source-line-no">229</span><span id="line-229">            case '\t' -&gt; sb.append("\\t");</span>
-<span class="source-line-no">230</span><span id="line-230">            case '\n' -&gt; sb.append("\\n");</span>
-<span class="source-line-no">231</span><span id="line-231">            case '\f' -&gt; sb.append("\\f");</span>
-<span class="source-line-no">232</span><span id="line-232">            case '\r' -&gt; sb.append("\\r");</span>
-<span class="source-line-no">233</span><span id="line-233">            default -&gt; sb.append(c);</span>
-<span class="source-line-no">234</span><span id="line-234">         }</span>
-<span class="source-line-no">235</span><span id="line-235">      }</span>
-<span class="source-line-no">236</span><span id="line-236">      return sb.toString();</span>
-<span class="source-line-no">237</span><span id="line-237">   }</span>
-<span class="source-line-no">238</span><span id="line-238"></span>
-<span class="source-line-no">239</span><span id="line-239">   boolean isBareKey(String key) {</span>
-<span class="source-line-no">240</span><span id="line-240">      if (isEmpty(key))</span>
-<span class="source-line-no">241</span><span id="line-241">         return false;</span>
-<span class="source-line-no">242</span><span id="line-242">      for (int i = 0; i &lt; key.length(); i++) {</span>
-<span class="source-line-no">243</span><span id="line-243">         char c = key.charAt(i);</span>
-<span class="source-line-no">244</span><span id="line-244">         if (!((c &gt;= 'A' &amp;&amp; c &lt;= 'Z') || (c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= '0' &amp;&amp; c &lt;= '9') || c == '_' || c == '-'))</span>
-<span class="source-line-no">245</span><span id="line-245">            return false;</span>
-<span class="source-line-no">246</span><span id="line-246">      }</span>
-<span class="source-line-no">247</span><span id="line-247">      return true;</span>
-<span class="source-line-no">248</span><span id="line-248">   }</span>
-<span class="source-line-no">249</span><span id="line-249">}</span>
+<span class="source-line-no">194</span><span id="line-194">   TomlWriter localTimeValue(Object value) {</span>
+<span class="source-line-no">195</span><span id="line-195">      if (value instanceof LocalTime value2)</span>
+<span class="source-line-no">196</span><span id="line-196">         w(value2.format(java.time.format.DateTimeFormatter.ISO_LOCAL_TIME));</span>
+<span class="source-line-no">197</span><span id="line-197">      else</span>
+<span class="source-line-no">198</span><span id="line-198">         w(value.toString());</span>
+<span class="source-line-no">199</span><span id="line-199">      return this;</span>
+<span class="source-line-no">200</span><span id="line-200">   }</span>
+<span class="source-line-no">201</span><span id="line-201"></span>
+<span class="source-line-no">202</span><span id="line-202">   TomlWriter arrayStart() {</span>
+<span class="source-line-no">203</span><span id="line-203">      w('[');</span>
+<span class="source-line-no">204</span><span id="line-204">      return this;</span>
+<span class="source-line-no">205</span><span id="line-205">   }</span>
+<span class="source-line-no">206</span><span id="line-206"></span>
+<span class="source-line-no">207</span><span id="line-207">   TomlWriter arrayEnd() {</span>
+<span class="source-line-no">208</span><span id="line-208">      w(']');</span>
+<span class="source-line-no">209</span><span id="line-209">      return this;</span>
+<span class="source-line-no">210</span><span id="line-210">   }</span>
+<span class="source-line-no">211</span><span id="line-211"></span>
+<span class="source-line-no">212</span><span id="line-212">   TomlWriter inlineTableStart() {</span>
+<span class="source-line-no">213</span><span id="line-213">      w('{');</span>
+<span class="source-line-no">214</span><span id="line-214">      return this;</span>
+<span class="source-line-no">215</span><span id="line-215">   }</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">   TomlWriter inlineTableEnd() {</span>
+<span class="source-line-no">218</span><span id="line-218">      w('}');</span>
+<span class="source-line-no">219</span><span id="line-219">      return this;</span>
+<span class="source-line-no">220</span><span id="line-220">   }</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">   TomlWriter comment(String text) {</span>
+<span class="source-line-no">223</span><span id="line-223">      w("# ").w(text == null ? "" : text.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')).w('\n');</span>
+<span class="source-line-no">224</span><span id="line-224">      return this;</span>
+<span class="source-line-no">225</span><span id="line-225">   }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">   TomlWriter blankLine() {</span>
+<span class="source-line-no">228</span><span id="line-228">      w('\n');</span>
+<span class="source-line-no">229</span><span id="line-229">      return this;</span>
+<span class="source-line-no">230</span><span id="line-230">   }</span>
+<span class="source-line-no">231</span><span id="line-231"></span>
+<span class="source-line-no">232</span><span id="line-232">   String escapeBasicString(String text) {</span>
+<span class="source-line-no">233</span><span id="line-233">      if (text == null)</span>
+<span class="source-line-no">234</span><span id="line-234">         return "";</span>
+<span class="source-line-no">235</span><span id="line-235">      var sb = new StringBuilder();</span>
+<span class="source-line-no">236</span><span id="line-236">      for (int i = 0; i &lt; text.length(); i++) {</span>
+<span class="source-line-no">237</span><span id="line-237">         char c = text.charAt(i);</span>
+<span class="source-line-no">238</span><span id="line-238">         switch (c) {</span>
+<span class="source-line-no">239</span><span id="line-239">            case '\\' -&gt; sb.append("\\\\");</span>
+<span class="source-line-no">240</span><span id="line-240">            case '"' -&gt; sb.append("\\\"");</span>
+<span class="source-line-no">241</span><span id="line-241">            case '\b' -&gt; sb.append("\\b");</span>
+<span class="source-line-no">242</span><span id="line-242">            case '\t' -&gt; sb.append("\\t");</span>
+<span class="source-line-no">243</span><span id="line-243">            case '\n' -&gt; sb.append("\\n");</span>
+<span class="source-line-no">244</span><span id="line-244">            case '\f' -&gt; sb.append("\\f");</span>
+<span class="source-line-no">245</span><span id="line-245">            case '\r' -&gt; sb.append("\\r");</span>
+<span class="source-line-no">246</span><span id="line-246">            default -&gt; sb.append(c);</span>
+<span class="source-line-no">247</span><span id="line-247">         }</span>
+<span class="source-line-no">248</span><span id="line-248">      }</span>
+<span class="source-line-no">249</span><span id="line-249">      return sb.toString();</span>
+<span class="source-line-no">250</span><span id="line-250">   }</span>
+<span class="source-line-no">251</span><span id="line-251"></span>
+<span class="source-line-no">252</span><span id="line-252">   boolean isBareKey(String key) {</span>
+<span class="source-line-no">253</span><span id="line-253">      if (isEmpty(key))</span>
+<span class="source-line-no">254</span><span id="line-254">         return false;</span>
+<span class="source-line-no">255</span><span id="line-255">      for (int i = 0; i &lt; key.length(); i++) {</span>
+<span class="source-line-no">256</span><span id="line-256">         char c = key.charAt(i);</span>
+<span class="source-line-no">257</span><span id="line-257">         if (!((c &gt;= 'A' &amp;&amp; c &lt;= 'Z') || (c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= '0' &amp;&amp; c &lt;= '9') || c == '_' || c == '-'))</span>
+<span class="source-line-no">258</span><span id="line-258">            return false;</span>
+<span class="source-line-no">259</span><span id="line-259">      }</span>
+<span class="source-line-no">260</span><span id="line-260">      return true;</span>
+<span class="source-line-no">261</span><span id="line-261">   }</span>
+<span class="source-line-no">262</span><span id="line-262">}</span>
 
 
 

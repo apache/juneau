@@ -1680,7 +1680,26 @@
 <a class="jxr_linenumber" name="L1672" href="#L1672">1672</a> 		<strong class="jxr_keyword">var</strong> ex = assertThrows(BeanCreationException.<strong class="jxr_keyword">class</strong>, () -&gt; store.registerConfiguration(Z06_UnresolvableConfig.<strong class="jxr_keyword">class</strong>));
 <a class="jxr_linenumber" name="L1673" href="#L1673">1673</a> 		assertTrue(ex.getMessage().contains(<span class="jxr_string">"Failed to register @Bean method"</span>), ex.getMessage());
 <a class="jxr_linenumber" name="L1674" href="#L1674">1674</a> 	}
-<a class="jxr_linenumber" name="L1675" href="#L1675">1675</a> }
+<a class="jxr_linenumber" name="L1675" href="#L1675">1675</a> 
+<a class="jxr_linenumber" name="L1676" href="#L1676">1676</a> 	@Test
+<a class="jxr_linenumber" name="L1677" href="#L1677">1677</a> 	<strong class="jxr_keyword">void</strong> z07_sharedInstance_rejectsMutators() {
+<a class="jxr_linenumber" name="L1678" href="#L1678">1678</a> 		<strong class="jxr_keyword">var</strong> shared = BasicBeanStore.INSTANCE;
+<a class="jxr_linenumber" name="L1679" href="#L1679">1679</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, () -&gt; shared.addBean(String.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L1680" href="#L1680">1680</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, () -&gt; shared.addSupplier(String.<strong class="jxr_keyword">class</strong>, () -&gt; <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L1681" href="#L1681">1681</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, () -&gt; shared.add(String.<strong class="jxr_keyword">class</strong>, <span class="jxr_string">"x"</span>));
+<a class="jxr_linenumber" name="L1682" href="#L1682">1682</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, shared::clear);
+<a class="jxr_linenumber" name="L1683" href="#L1683">1683</a> 		assertTrue(shared.getBean(BeanStore.<strong class="jxr_keyword">class</strong>).isPresent());
+<a class="jxr_linenumber" name="L1684" href="#L1684">1684</a> 	}
+<a class="jxr_linenumber" name="L1685" href="#L1685">1685</a> 
+<a class="jxr_linenumber" name="L1686" href="#L1686">1686</a> 	@Test
+<a class="jxr_linenumber" name="L1687" href="#L1687">1687</a> 	<strong class="jxr_keyword">void</strong> z08_resolvedBeansWithoutCallbacks_closeCleanly() {
+<a class="jxr_linenumber" name="L1688" href="#L1688">1688</a> 		<strong class="jxr_keyword">var</strong> store = <strong class="jxr_keyword">new</strong> BasicBeanStore();
+<a class="jxr_linenumber" name="L1689" href="#L1689">1689</a> 		store.addSupplier(Object.<strong class="jxr_keyword">class</strong>, Object::<strong class="jxr_keyword">new</strong>);
+<a class="jxr_linenumber" name="L1690" href="#L1690">1690</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; 100; i++)
+<a class="jxr_linenumber" name="L1691" href="#L1691">1691</a> 			assertTrue(store.getBean(Object.<strong class="jxr_keyword">class</strong>).isPresent());
+<a class="jxr_linenumber" name="L1692" href="#L1692">1692</a> 		assertDoesNotThrow(store::close);
+<a class="jxr_linenumber" name="L1693" href="#L1693">1693</a> 	}
+<a class="jxr_linenumber" name="L1694" href="#L1694">1694</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

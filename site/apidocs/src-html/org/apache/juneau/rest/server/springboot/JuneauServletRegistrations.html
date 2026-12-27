@@ -66,60 +66,58 @@
 <span class="source-line-no">053</span><span id="line-53"> *    &lt;li class='jm'&gt;{@link RestContext#resolveTopLevelPaths(Class, Object, BeanStore)}</span>
 <span class="source-line-no">054</span><span id="line-54"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauRestServerSpringboot"&gt;juneau-rest-server-springboot&lt;/a&gt;</span>
 <span class="source-line-no">055</span><span id="line-55"> * &lt;/ul&gt;</span>
-<span class="source-line-no">056</span><span id="line-56"> *</span>
-<span class="source-line-no">057</span><span id="line-57"> * @since 10.0.0</span>
-<span class="source-line-no">058</span><span id="line-58"> */</span>
-<span class="source-line-no">059</span><span id="line-59">public class JuneauServletRegistrations {</span>
+<span class="source-line-no">056</span><span id="line-56"> */</span>
+<span class="source-line-no">057</span><span id="line-57">public class JuneauServletRegistrations {</span>
+<span class="source-line-no">058</span><span id="line-58"></span>
+<span class="source-line-no">059</span><span id="line-59">   private JuneauServletRegistrations() {}</span>
 <span class="source-line-no">060</span><span id="line-60"></span>
-<span class="source-line-no">061</span><span id="line-61">   private JuneauServletRegistrations() {}</span>
-<span class="source-line-no">062</span><span id="line-62"></span>
-<span class="source-line-no">063</span><span id="line-63">   /**</span>
-<span class="source-line-no">064</span><span id="line-64">    * Builds a {@link ServletRegistrationBean} for the supplied Juneau servlet, mapping it at the</span>
-<span class="source-line-no">065</span><span id="line-65">    * top-level paths it self-declares.</span>
-<span class="source-line-no">066</span><span id="line-66">    *</span>
-<span class="source-line-no">067</span><span id="line-67">    * @param &lt;T&gt; The servlet type.</span>
-<span class="source-line-no">068</span><span id="line-68">    * @param servlet The Juneau REST servlet to register. Must not be {@code null} and must carry a</span>
-<span class="source-line-no">069</span><span id="line-69">    *    {@link Rest @Rest} annotation that resolves to at least one</span>
-<span class="source-line-no">070</span><span id="line-70">    *    top-level path (via {@code paths()} or a {@code getPaths()} override).</span>
-<span class="source-line-no">071</span><span id="line-71">    * @param beanStore The bean store used for SVL resolution of {@code @Rest(paths)} elements</span>
-<span class="source-line-no">072</span><span id="line-72">    *    (e.g. {@code ${C:key}} / {@code ${env}} templates). May be {@code null} (SVL is then skipped;</span>
-<span class="source-line-no">073</span><span id="line-73">    *    literal paths pass through unchanged).</span>
-<span class="source-line-no">074</span><span id="line-74">    * @return A registration bean mapping the servlet at its self-declared paths.</span>
-<span class="source-line-no">075</span><span id="line-75">    * @throws IllegalArgumentException If {@code servlet} is {@code null} or resolves to no</span>
-<span class="source-line-no">076</span><span id="line-76">    *    top-level paths.</span>
-<span class="source-line-no">077</span><span id="line-77">    */</span>
-<span class="source-line-no">078</span><span id="line-78">   public static &lt;T extends Servlet&gt; ServletRegistrationBean&lt;T&gt; forServlet(T servlet, BeanStore beanStore) {</span>
-<span class="source-line-no">079</span><span id="line-79">      if (servlet == null)</span>
-<span class="source-line-no">080</span><span id="line-80">         throw iaex("Argument 'servlet' must not be null");</span>
-<span class="source-line-no">081</span><span id="line-81">      var resolved = RestContext.resolveTopLevelPaths(servlet.getClass(), servlet, beanStore);</span>
-<span class="source-line-no">082</span><span id="line-82">      if (resolved.length == 0)</span>
-<span class="source-line-no">083</span><span id="line-83">         throw iaex("Servlet %s resolves to no top-level paths; declare @Rest(paths=...) or override getPaths().", cn(servlet));</span>
-<span class="source-line-no">084</span><span id="line-84">      var mappings = new String[resolved.length];</span>
-<span class="source-line-no">085</span><span id="line-85">      for (var i = 0; i &lt; resolved.length; i++)</span>
-<span class="source-line-no">086</span><span id="line-86">         mappings[i] = toUrlMapping(resolved[i]);</span>
-<span class="source-line-no">087</span><span id="line-87">      var bean = new ServletRegistrationBean&lt;&gt;(servlet, mappings);</span>
-<span class="source-line-no">088</span><span id="line-88">      bean.setName(cn(servlet));</span>
-<span class="source-line-no">089</span><span id="line-89">      return bean;</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">   /**</span>
-<span class="source-line-no">093</span><span id="line-93">    * Normalizes a resolved top-level path into a servlet URL mapping.</span>
-<span class="source-line-no">094</span><span id="line-94">    *</span>
-<span class="source-line-no">095</span><span id="line-95">    * &lt;p&gt;</span>
-<span class="source-line-no">096</span><span id="line-96">    * Mirrors the microservice {@code JettyServerComponent.normalizeExactPathSpec(...)} contract:</span>
-<span class="source-line-no">097</span><span id="line-97">    * trims trailing slashes, ensures a leading slash, and leaves any {@code /*} suffix intact (so a</span>
-<span class="source-line-no">098</span><span id="line-98">    * prefix mount like {@code /jsp/*} stays a prefix mapping while an exact mount like</span>
-<span class="source-line-no">099</span><span id="line-99">    * {@code /healthz} stays exact) &amp;mdash; cross-runtime parity with the Jetty mount path.</span>
-<span class="source-line-no">100</span><span id="line-100">    */</span>
-<span class="source-line-no">101</span><span id="line-101">   private static String toUrlMapping(String rawPath) {</span>
-<span class="source-line-no">102</span><span id="line-102">      var p = rawPath;</span>
-<span class="source-line-no">103</span><span id="line-103">      while (p.endsWith("/") &amp;&amp; p.length() &gt; 1)</span>
-<span class="source-line-no">104</span><span id="line-104">         p = p.substring(0, p.length() - 1);</span>
-<span class="source-line-no">105</span><span id="line-105">      if (! p.startsWith("/"))</span>
-<span class="source-line-no">106</span><span id="line-106">         p = "/" + p;</span>
-<span class="source-line-no">107</span><span id="line-107">      return p;</span>
-<span class="source-line-no">108</span><span id="line-108">   }</span>
-<span class="source-line-no">109</span><span id="line-109">}</span>
+<span class="source-line-no">061</span><span id="line-61">   /**</span>
+<span class="source-line-no">062</span><span id="line-62">    * Builds a {@link ServletRegistrationBean} for the supplied Juneau servlet, mapping it at the</span>
+<span class="source-line-no">063</span><span id="line-63">    * top-level paths it self-declares.</span>
+<span class="source-line-no">064</span><span id="line-64">    *</span>
+<span class="source-line-no">065</span><span id="line-65">    * @param &lt;T&gt; The servlet type.</span>
+<span class="source-line-no">066</span><span id="line-66">    * @param servlet The Juneau REST servlet to register. Must not be {@code null} and must carry a</span>
+<span class="source-line-no">067</span><span id="line-67">    *    {@link Rest @Rest} annotation that resolves to at least one</span>
+<span class="source-line-no">068</span><span id="line-68">    *    top-level path (via {@code paths()} or a {@code getPaths()} override).</span>
+<span class="source-line-no">069</span><span id="line-69">    * @param beanStore The bean store used for SVL resolution of {@code @Rest(paths)} elements</span>
+<span class="source-line-no">070</span><span id="line-70">    *    (e.g. {@code ${C:key}} / {@code ${env}} templates). May be {@code null} (SVL is then skipped;</span>
+<span class="source-line-no">071</span><span id="line-71">    *    literal paths pass through unchanged).</span>
+<span class="source-line-no">072</span><span id="line-72">    * @return A registration bean mapping the servlet at its self-declared paths.</span>
+<span class="source-line-no">073</span><span id="line-73">    * @throws IllegalArgumentException If {@code servlet} is {@code null} or resolves to no</span>
+<span class="source-line-no">074</span><span id="line-74">    *    top-level paths.</span>
+<span class="source-line-no">075</span><span id="line-75">    */</span>
+<span class="source-line-no">076</span><span id="line-76">   public static &lt;T extends Servlet&gt; ServletRegistrationBean&lt;T&gt; forServlet(T servlet, BeanStore beanStore) {</span>
+<span class="source-line-no">077</span><span id="line-77">      if (servlet == null)</span>
+<span class="source-line-no">078</span><span id="line-78">         throw iaex("Argument 'servlet' must not be null");</span>
+<span class="source-line-no">079</span><span id="line-79">      var resolved = RestContext.resolveTopLevelPaths(servlet.getClass(), servlet, beanStore);</span>
+<span class="source-line-no">080</span><span id="line-80">      if (resolved.length == 0)</span>
+<span class="source-line-no">081</span><span id="line-81">         throw iaex("Servlet %s resolves to no top-level paths; declare @Rest(paths=...) or override getPaths().", cn(servlet));</span>
+<span class="source-line-no">082</span><span id="line-82">      var mappings = new String[resolved.length];</span>
+<span class="source-line-no">083</span><span id="line-83">      for (var i = 0; i &lt; resolved.length; i++)</span>
+<span class="source-line-no">084</span><span id="line-84">         mappings[i] = toUrlMapping(resolved[i]);</span>
+<span class="source-line-no">085</span><span id="line-85">      var bean = new ServletRegistrationBean&lt;&gt;(servlet, mappings);</span>
+<span class="source-line-no">086</span><span id="line-86">      bean.setName(cn(servlet));</span>
+<span class="source-line-no">087</span><span id="line-87">      return bean;</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   /**</span>
+<span class="source-line-no">091</span><span id="line-91">    * Normalizes a resolved top-level path into a servlet URL mapping.</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * &lt;p&gt;</span>
+<span class="source-line-no">094</span><span id="line-94">    * Mirrors the microservice {@code JettyServerComponent.normalizeExactPathSpec(...)} contract:</span>
+<span class="source-line-no">095</span><span id="line-95">    * trims trailing slashes, ensures a leading slash, and leaves any {@code /*} suffix intact (so a</span>
+<span class="source-line-no">096</span><span id="line-96">    * prefix mount like {@code /jsp/*} stays a prefix mapping while an exact mount like</span>
+<span class="source-line-no">097</span><span id="line-97">    * {@code /healthz} stays exact) &amp;mdash; cross-runtime parity with the Jetty mount path.</span>
+<span class="source-line-no">098</span><span id="line-98">    */</span>
+<span class="source-line-no">099</span><span id="line-99">   private static String toUrlMapping(String rawPath) {</span>
+<span class="source-line-no">100</span><span id="line-100">      var p = rawPath;</span>
+<span class="source-line-no">101</span><span id="line-101">      while (p.endsWith("/") &amp;&amp; p.length() &gt; 1)</span>
+<span class="source-line-no">102</span><span id="line-102">         p = p.substring(0, p.length() - 1);</span>
+<span class="source-line-no">103</span><span id="line-103">      if (! p.startsWith("/"))</span>
+<span class="source-line-no">104</span><span id="line-104">         p = "/" + p;</span>
+<span class="source-line-no">105</span><span id="line-105">      return p;</span>
+<span class="source-line-no">106</span><span id="line-106">   }</span>
+<span class="source-line-no">107</span><span id="line-107">}</span>
 
 
 

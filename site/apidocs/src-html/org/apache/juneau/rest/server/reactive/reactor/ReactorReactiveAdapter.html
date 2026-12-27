@@ -47,24 +47,22 @@
 <span class="source-line-no">034</span><span id="line-34"> * &lt;p&gt;</span>
 <span class="source-line-no">035</span><span id="line-35"> * Registered ahead of {@link ReactiveStreamsPublisherAdapter} so a {@code Mono} (which also implements</span>
 <span class="source-line-no">036</span><span id="line-36"> * {@code org.reactivestreams.Publisher}) is treated as a single value rather than a one-element stream.</span>
-<span class="source-line-no">037</span><span id="line-37"> *</span>
-<span class="source-line-no">038</span><span id="line-38"> * @since 10.0.0</span>
-<span class="source-line-no">039</span><span id="line-39"> */</span>
-<span class="source-line-no">040</span><span id="line-40">public class ReactorReactiveAdapter implements ReactiveStreamsAdapter {</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   @Override /* Overridden from ReactiveStreamsAdapter */</span>
-<span class="source-line-no">043</span><span id="line-43">   public boolean canAdapt(Object value) {</span>
-<span class="source-line-no">044</span><span id="line-44">      return value instanceof Mono || value instanceof Flux;</span>
-<span class="source-line-no">045</span><span id="line-45">   }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   @Override /* Overridden from ReactiveStreamsAdapter */</span>
-<span class="source-line-no">048</span><span id="line-48">   public Adaptation adapt(Object value) {</span>
-<span class="source-line-no">049</span><span id="line-49">      if (value instanceof Mono&lt;?&gt; value2)</span>
-<span class="source-line-no">050</span><span id="line-50">         return Adaptation.single(value2.toFuture());</span>
-<span class="source-line-no">051</span><span id="line-51">      var f = (Flux&lt;?&gt;) value;</span>
-<span class="source-line-no">052</span><span id="line-52">      return Adaptation.stream(FlowAdapters.toFlowPublisher(f));</span>
-<span class="source-line-no">053</span><span id="line-53">   }</span>
-<span class="source-line-no">054</span><span id="line-54">}</span>
+<span class="source-line-no">037</span><span id="line-37"> */</span>
+<span class="source-line-no">038</span><span id="line-38">public class ReactorReactiveAdapter implements ReactiveStreamsAdapter {</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">   @Override /* Overridden from ReactiveStreamsAdapter */</span>
+<span class="source-line-no">041</span><span id="line-41">   public boolean canAdapt(Object value) {</span>
+<span class="source-line-no">042</span><span id="line-42">      return value instanceof Mono || value instanceof Flux;</span>
+<span class="source-line-no">043</span><span id="line-43">   }</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   @Override /* Overridden from ReactiveStreamsAdapter */</span>
+<span class="source-line-no">046</span><span id="line-46">   public Adaptation adapt(Object value) {</span>
+<span class="source-line-no">047</span><span id="line-47">      if (value instanceof Mono&lt;?&gt; value2)</span>
+<span class="source-line-no">048</span><span id="line-48">         return Adaptation.single(value2.toFuture());</span>
+<span class="source-line-no">049</span><span id="line-49">      var f = (Flux&lt;?&gt;) value;</span>
+<span class="source-line-no">050</span><span id="line-50">      return Adaptation.stream(FlowAdapters.toFlowPublisher(f));</span>
+<span class="source-line-no">051</span><span id="line-51">   }</span>
+<span class="source-line-no">052</span><span id="line-52">}</span>
 
 
 

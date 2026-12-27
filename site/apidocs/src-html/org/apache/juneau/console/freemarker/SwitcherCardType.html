@@ -29,97 +29,106 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.console.freemarker;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import java.util.*;</span>
+<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.utils.Shorts.*;</span>
 <span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">import org.apache.juneau.console.*;</span>
-<span class="source-line-no">022</span><span id="line-22">import org.apache.juneau.marshall.collections.*;</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">/**</span>
-<span class="source-line-no">025</span><span id="line-25"> * The built-in {@code switcher} card type: a JSON5 body naming {@code views}, each holding one {@code card} or a list</span>
-<span class="source-line-no">026</span><span id="line-26"> * of {@code sections} that each hold a card.  {@code juneau-switcher.js} renders it.  The body is validated by</span>
-<span class="source-line-no">027</span><span id="line-27"> * {@link SwitcherDef#validate(String, Map)}, the same check {@link SwitcherDef} runs, and every nested card is lifted</span>
-<span class="source-line-no">028</span><span id="line-28"> * through its own type's handler by the registry (see {@link CardTypeHandler#nestedCards(JsonMap)}).</span>
-<span class="source-line-no">029</span><span id="line-29"> *</span>
-<span class="source-line-no">030</span><span id="line-30"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">031</span><span id="line-31"> * &lt;p class='bcode'&gt;</span>
-<span class="source-line-no">032</span><span id="line-32"> *    &amp;lt;@card type="switcher" id="revenue-sw" title="Revenue"&amp;gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> *    { views: [ { id: 'chart', label: 'Chart', card: { id: 'rev', type: 'chart', src: '/s', kind: 'line', x: { field: 'd' }, series: [ 'n' ] } } ] }</span>
-<span class="source-line-no">034</span><span id="line-34"> *    &amp;lt;/@card&amp;gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> * &lt;/p&gt;</span>
-<span class="source-line-no">036</span><span id="line-36"> *</span>
-<span class="source-line-no">037</span><span id="line-37"> * @since 10.0.0</span>
+<span class="source-line-no">021</span><span id="line-21">import java.util.*;</span>
+<span class="source-line-no">022</span><span id="line-22"></span>
+<span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.console.*;</span>
+<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.marshall.collections.*;</span>
+<span class="source-line-no">025</span><span id="line-25"></span>
+<span class="source-line-no">026</span><span id="line-26">/**</span>
+<span class="source-line-no">027</span><span id="line-27"> * The built-in {@code switcher} card type: a JSON5 body naming {@code views}, each holding one {@code card} or a list</span>
+<span class="source-line-no">028</span><span id="line-28"> * of {@code sections} that each hold a card.  {@code juneau-switcher.js} renders it.  The body is validated by</span>
+<span class="source-line-no">029</span><span id="line-29"> * {@link SwitcherDef#validate(String, Map)}, the same check {@link SwitcherDef} runs, and every nested card is lifted</span>
+<span class="source-line-no">030</span><span id="line-30"> * through its own type's handler by the registry (see {@link CardTypeHandler#nestedCards(JsonMap)}).</span>
+<span class="source-line-no">031</span><span id="line-31"> *</span>
+<span class="source-line-no">032</span><span id="line-32"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">033</span><span id="line-33"> * &lt;p class='bcode'&gt;</span>
+<span class="source-line-no">034</span><span id="line-34"> *    &amp;lt;@card type="switcher" id="revenue-sw" title="Revenue"&amp;gt;</span>
+<span class="source-line-no">035</span><span id="line-35"> *    { views: [ { id: 'chart', label: 'Chart', card: { id: 'rev', type: 'chart', src: '/s', kind: 'line', x: { field: 'd' }, series: [ 'n' ] } } ] }</span>
+<span class="source-line-no">036</span><span id="line-36"> *    &amp;lt;/@card&amp;gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> * &lt;/p&gt;</span>
 <span class="source-line-no">038</span><span id="line-38"> */</span>
 <span class="source-line-no">039</span><span id="line-39">public final class SwitcherCardType implements CardTypeHandler {</span>
 <span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">   /** Public no-arg constructor, required by {@link java.util.ServiceLoader}. */</span>
-<span class="source-line-no">042</span><span id="line-42">   public SwitcherCardType() {</span>
-<span class="source-line-no">043</span><span id="line-43">      // No state; instantiated by ServiceLoader.</span>
-<span class="source-line-no">044</span><span id="line-44">   }</span>
-<span class="source-line-no">045</span><span id="line-45"></span>
-<span class="source-line-no">046</span><span id="line-46">   @Override</span>
-<span class="source-line-no">047</span><span id="line-47">   public String type() {</span>
-<span class="source-line-no">048</span><span id="line-48">      return "switcher";</span>
-<span class="source-line-no">049</span><span id="line-49">   }</span>
-<span class="source-line-no">050</span><span id="line-50"></span>
-<span class="source-line-no">051</span><span id="line-51">   @Override</span>
-<span class="source-line-no">052</span><span id="line-52">   public JsonMap toFragment(CardSource source) {</span>
-<span class="source-line-no">053</span><span id="line-53">      if (! source.hasJsonBody())</span>
-<span class="source-line-no">054</span><span id="line-54">         throw source.error("type='switcher' requires a JSON5 body.");</span>
-<span class="source-line-no">055</span><span id="line-55">      var body = source.json();</span>
-<span class="source-line-no">056</span><span id="line-56">      try {</span>
-<span class="source-line-no">057</span><span id="line-57">         SwitcherDef.validate(source.id(), body);</span>
-<span class="source-line-no">058</span><span id="line-58">      } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">059</span><span id="line-59">         throw source.error("%s", e.getMessage());</span>
-<span class="source-line-no">060</span><span id="line-60">      }</span>
-<span class="source-line-no">061</span><span id="line-61">      var frag = new JsonMap();</span>
-<span class="source-line-no">062</span><span id="line-62">      for (var e : body.entrySet())</span>
-<span class="source-line-no">063</span><span id="line-63">         if (! "visibleWhen".equals(e.getKey()))</span>
-<span class="source-line-no">064</span><span id="line-64">            frag.put(e.getKey(), copy(e.getValue()));</span>
-<span class="source-line-no">065</span><span id="line-65">      return frag;</span>
-<span class="source-line-no">066</span><span id="line-66">   }</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   @SuppressWarnings({</span>
-<span class="source-line-no">069</span><span id="line-69">      "java:S3776" // Branching is inherent to walking a switcher body's views and sections.</span>
-<span class="source-line-no">070</span><span id="line-70">   })</span>
-<span class="source-line-no">071</span><span id="line-71">   @Override</span>
-<span class="source-line-no">072</span><span id="line-72">   public List&lt;Map&lt;String,Object&gt;&gt; nestedCards(JsonMap body) {</span>
-<span class="source-line-no">073</span><span id="line-73">      var out = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
-<span class="source-line-no">074</span><span id="line-74">      if (body.get("views") instanceof List&lt;?&gt; views)</span>
-<span class="source-line-no">075</span><span id="line-75">         for (var v : views) {</span>
-<span class="source-line-no">076</span><span id="line-76">            if (! (v instanceof Map&lt;?,?&gt; vm))</span>
-<span class="source-line-no">077</span><span id="line-77">               continue;</span>
-<span class="source-line-no">078</span><span id="line-78">            add(out, vm.get("card"));</span>
-<span class="source-line-no">079</span><span id="line-79">            if (vm.get("cards") instanceof List&lt;?&gt; stacked)</span>
-<span class="source-line-no">080</span><span id="line-80">               for (var c : stacked)</span>
-<span class="source-line-no">081</span><span id="line-81">                  add(out, c);</span>
-<span class="source-line-no">082</span><span id="line-82">            if (vm.get("sections") instanceof List&lt;?&gt; secs)</span>
-<span class="source-line-no">083</span><span id="line-83">               for (var s : secs)</span>
-<span class="source-line-no">084</span><span id="line-84">                  if (s instanceof Map&lt;?,?&gt; sm)</span>
-<span class="source-line-no">085</span><span id="line-85">                     add(out, sm.get("card"));</span>
-<span class="source-line-no">086</span><span id="line-86">         }</span>
-<span class="source-line-no">087</span><span id="line-87">      return out;</span>
-<span class="source-line-no">088</span><span id="line-88">   }</span>
-<span class="source-line-no">089</span><span id="line-89"></span>
-<span class="source-line-no">090</span><span id="line-90">   @SuppressWarnings({</span>
-<span class="source-line-no">091</span><span id="line-91">      "unchecked" // Card maps are JSON objects, so their keys are strings.</span>
-<span class="source-line-no">092</span><span id="line-92">   })</span>
-<span class="source-line-no">093</span><span id="line-93">   private static void add(List&lt;Map&lt;String,Object&gt;&gt; out, Object card) {</span>
-<span class="source-line-no">094</span><span id="line-94">      if (card instanceof Map&lt;?,?&gt; m)</span>
-<span class="source-line-no">095</span><span id="line-95">         out.add((Map&lt;String,Object&gt;)m);</span>
-<span class="source-line-no">096</span><span id="line-96">   }</span>
-<span class="source-line-no">097</span><span id="line-97"></span>
-<span class="source-line-no">098</span><span id="line-98">   // A deep copy, so lifting a nested card never rewrites the authored body.</span>
-<span class="source-line-no">099</span><span id="line-99">   private static Object copy(Object o) {</span>
-<span class="source-line-no">100</span><span id="line-100">      if (o instanceof Map&lt;?,?&gt; m) {</span>
-<span class="source-line-no">101</span><span id="line-101">         var c = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">102</span><span id="line-102">         m.forEach((k, v) -&gt; c.put(String.valueOf(k), copy(v)));</span>
-<span class="source-line-no">103</span><span id="line-103">         return c;</span>
-<span class="source-line-no">104</span><span id="line-104">      }</span>
-<span class="source-line-no">105</span><span id="line-105">      if (o instanceof List&lt;?&gt; l)</span>
-<span class="source-line-no">106</span><span id="line-106">         return new ArrayList&lt;&gt;(l.stream().map(SwitcherCardType::copy).toList());</span>
-<span class="source-line-no">107</span><span id="line-107">      return o;</span>
-<span class="source-line-no">108</span><span id="line-108">   }</span>
-<span class="source-line-no">109</span><span id="line-109">}</span>
+<span class="source-line-no">041</span><span id="line-41">   // Deepest nesting of a switcher body that is copied.</span>
+<span class="source-line-no">042</span><span id="line-42">   private static final int MAX_DEPTH = 64;</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">   /** Public no-arg constructor, required by {@link java.util.ServiceLoader}. */</span>
+<span class="source-line-no">045</span><span id="line-45">   public SwitcherCardType() {</span>
+<span class="source-line-no">046</span><span id="line-46">      // No state; instantiated by ServiceLoader.</span>
+<span class="source-line-no">047</span><span id="line-47">   }</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">   @Override</span>
+<span class="source-line-no">050</span><span id="line-50">   public String type() {</span>
+<span class="source-line-no">051</span><span id="line-51">      return "switcher";</span>
+<span class="source-line-no">052</span><span id="line-52">   }</span>
+<span class="source-line-no">053</span><span id="line-53"></span>
+<span class="source-line-no">054</span><span id="line-54">   @Override</span>
+<span class="source-line-no">055</span><span id="line-55">   public JsonMap toFragment(CardSource source) {</span>
+<span class="source-line-no">056</span><span id="line-56">      if (! source.hasJsonBody())</span>
+<span class="source-line-no">057</span><span id="line-57">         throw source.error("type='switcher' requires a JSON5 body.");</span>
+<span class="source-line-no">058</span><span id="line-58">      var body = source.json();</span>
+<span class="source-line-no">059</span><span id="line-59">      try {</span>
+<span class="source-line-no">060</span><span id="line-60">         SwitcherDef.validate(source.id(), body);</span>
+<span class="source-line-no">061</span><span id="line-61">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">062</span><span id="line-62">         throw source.error("%s", e.getMessage());</span>
+<span class="source-line-no">063</span><span id="line-63">      }</span>
+<span class="source-line-no">064</span><span id="line-64">      var frag = new JsonMap();</span>
+<span class="source-line-no">065</span><span id="line-65">      try {</span>
+<span class="source-line-no">066</span><span id="line-66">         for (var e : body.entrySet())</span>
+<span class="source-line-no">067</span><span id="line-67">            if (! eq("visibleWhen", e.getKey()))</span>
+<span class="source-line-no">068</span><span id="line-68">               frag.put(e.getKey(), copy(e.getValue(), 0));</span>
+<span class="source-line-no">069</span><span id="line-69">      } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">070</span><span id="line-70">         throw source.error("%s", e.getMessage());</span>
+<span class="source-line-no">071</span><span id="line-71">      }</span>
+<span class="source-line-no">072</span><span id="line-72">      return frag;</span>
+<span class="source-line-no">073</span><span id="line-73">   }</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">   @SuppressWarnings({</span>
+<span class="source-line-no">076</span><span id="line-76">      "java:S3776" // Branching is inherent to walking a switcher body's views and sections.</span>
+<span class="source-line-no">077</span><span id="line-77">   })</span>
+<span class="source-line-no">078</span><span id="line-78">   @Override</span>
+<span class="source-line-no">079</span><span id="line-79">   public List&lt;Map&lt;String,Object&gt;&gt; nestedCards(JsonMap body) {</span>
+<span class="source-line-no">080</span><span id="line-80">      var out = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
+<span class="source-line-no">081</span><span id="line-81">      if (body.get("views") instanceof List&lt;?&gt; views)</span>
+<span class="source-line-no">082</span><span id="line-82">         for (var v : views) {</span>
+<span class="source-line-no">083</span><span id="line-83">            if (! (v instanceof Map&lt;?,?&gt; vm))</span>
+<span class="source-line-no">084</span><span id="line-84">               continue;</span>
+<span class="source-line-no">085</span><span id="line-85">            add(out, vm.get("card"));</span>
+<span class="source-line-no">086</span><span id="line-86">            if (vm.get("cards") instanceof List&lt;?&gt; stacked)</span>
+<span class="source-line-no">087</span><span id="line-87">               for (var c : stacked)</span>
+<span class="source-line-no">088</span><span id="line-88">                  add(out, c);</span>
+<span class="source-line-no">089</span><span id="line-89">            if (vm.get("sections") instanceof List&lt;?&gt; secs)</span>
+<span class="source-line-no">090</span><span id="line-90">               for (var s : secs)</span>
+<span class="source-line-no">091</span><span id="line-91">                  if (s instanceof Map&lt;?,?&gt; sm)</span>
+<span class="source-line-no">092</span><span id="line-92">                     add(out, sm.get("card"));</span>
+<span class="source-line-no">093</span><span id="line-93">         }</span>
+<span class="source-line-no">094</span><span id="line-94">      return out;</span>
+<span class="source-line-no">095</span><span id="line-95">   }</span>
+<span class="source-line-no">096</span><span id="line-96"></span>
+<span class="source-line-no">097</span><span id="line-97">   @SuppressWarnings({</span>
+<span class="source-line-no">098</span><span id="line-98">      "unchecked" // Card maps are JSON objects, so their keys are strings.</span>
+<span class="source-line-no">099</span><span id="line-99">   })</span>
+<span class="source-line-no">100</span><span id="line-100">   private static void add(List&lt;Map&lt;String,Object&gt;&gt; out, Object card) {</span>
+<span class="source-line-no">101</span><span id="line-101">      if (card instanceof Map&lt;?,?&gt; m)</span>
+<span class="source-line-no">102</span><span id="line-102">         out.add((Map&lt;String,Object&gt;)m);</span>
+<span class="source-line-no">103</span><span id="line-103">   }</span>
+<span class="source-line-no">104</span><span id="line-104"></span>
+<span class="source-line-no">105</span><span id="line-105">   // A deep copy, so lifting a nested card never rewrites the authored body.</span>
+<span class="source-line-no">106</span><span id="line-106">   private static Object copy(Object o, int depth) {</span>
+<span class="source-line-no">107</span><span id="line-107">      if (depth &gt; MAX_DEPTH)</span>
+<span class="source-line-no">108</span><span id="line-108">         throw iaex("type='switcher' body is nested deeper than %s levels.", MAX_DEPTH);</span>
+<span class="source-line-no">109</span><span id="line-109">      if (o instanceof Map&lt;?,?&gt; m) {</span>
+<span class="source-line-no">110</span><span id="line-110">         var c = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">111</span><span id="line-111">         m.forEach((k, v) -&gt; c.put(String.valueOf(k), copy(v, depth + 1)));</span>
+<span class="source-line-no">112</span><span id="line-112">         return c;</span>
+<span class="source-line-no">113</span><span id="line-113">      }</span>
+<span class="source-line-no">114</span><span id="line-114">      if (o instanceof List&lt;?&gt; l)</span>
+<span class="source-line-no">115</span><span id="line-115">         return new ArrayList&lt;&gt;(l.stream().map(x -&gt; copy(x, depth + 1)).toList());</span>
+<span class="source-line-no">116</span><span id="line-116">      return o;</span>
+<span class="source-line-no">117</span><span id="line-117">   }</span>
+<span class="source-line-no">118</span><span id="line-118">}</span>
 
 
 

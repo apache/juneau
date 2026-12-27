@@ -242,7 +242,7 @@
 <a class="jxr_linenumber" name="L234" href="#L234">234</a> 		<strong class="jxr_keyword">var</strong> empty = (Map&lt;?,?&gt;)s.get(<span class="jxr_string">"empty"</span>);
 <a class="jxr_linenumber" name="L235" href="#L235">235</a> 		assertEquals(List.of(), empty.get(<span class="jxr_string">"log"</span>), <span class="jxr_string">"an empty token fills '/{x}/y' to '//y': no render"</span>);
 <a class="jxr_linenumber" name="L236" href="#L236">236</a> 		assertEquals(List.of(<span class="jxr_string">"E-JS-83"</span>), empty.get(<span class="jxr_string">"codes"</span>));
-<a class="jxr_linenumber" name="L237" href="#L237">237</a> 		assertEquals(List.of(<span class="jxr_string">"render:/%2F%2Fevil.test/y"</span>), s.get(<span class="jxr_string">"encoded"</span>), <span class="jxr_string">"an encoded '//' is one path segment"</span>);
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 		assertEquals(List.of(<span class="jxr_string">"render:/%2F%2Fother.test/y"</span>), s.get(<span class="jxr_string">"encoded"</span>), <span class="jxr_string">"an encoded '//' is one path segment"</span>);
 <a class="jxr_linenumber" name="L238" href="#L238">238</a> 		assertEquals(List.of(<span class="jxr_string">"render:http://juneau.test/api/a"</span>), s.get(<span class="jxr_string">"absolute"</span>), <span class="jxr_string">"a filled absolute URL on this origin is rechecked with the fetchJson rule and passes"</span>);
 <a class="jxr_linenumber" name="L239" href="#L239">239</a> 		assertEquals(List.of(<span class="jxr_string">"E-JS-83"</span>), s.get(<span class="jxr_string">"farCodes"</span>), <span class="jxr_string">"a filled absolute URL on another origin is refused"</span>);
 <a class="jxr_linenumber" name="L240" href="#L240">240</a> 		assertTrue(String.valueOf(s.get(<span class="jxr_string">"fetchErr"</span>)).contains(<span class="jxr_string">"E-JS-84"</span>), String.valueOf(s.get(<span class="jxr_string">"fetchErr"</span>)));
@@ -326,7 +326,13 @@
 <a class="jxr_linenumber" name="L318" href="#L318">318</a> 		assertEquals(List.of(<span class="jxr_string">"Pick one."</span>, <span class="jxr_string">"two"</span>), s.get(<span class="jxr_string">"awaiting"</span>));
 <a class="jxr_linenumber" name="L319" href="#L319">319</a> 		assertEquals(List.of(<span class="jxr_string">"one"</span>, <span class="jxr_string">"two"</span>), s.get(<span class="jxr_string">"resolved"</span>));
 <a class="jxr_linenumber" name="L320" href="#L320">320</a> 	}
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> }
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> 	@Test <strong class="jxr_keyword">void</strong> a25_rowsRoleReachesTheCardAndAnUnsupportedTypeIsE47() {
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">var</strong> s = scenario(<span class="jxr_string">"s25"</span>);
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		assertEquals(List.of(<span class="jxr_string">"{\&quot;schemaVersion\&quot;:1,\&quot;op\&quot;:\&quot;upsert\&quot;,\&quot;key\&quot;:\&quot;7\&quot;,\&quot;row\&quot;:{\&quot;id\&quot;:7}}"</span>), s.get(<span class="jxr_string">"calls"</span>));
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		assertEquals(List.of(<span class="jxr_string">"E-JS-47"</span>), s.get(<span class="jxr_string">"plain"</span>), <span class="jxr_string">"painted inline on the card that cannot take rows"</span>);
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 	}
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

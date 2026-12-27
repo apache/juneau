@@ -135,7 +135,7 @@
 <span class="source-line-no">122</span><span id="line-122">    */</span>
 <span class="source-line-no">123</span><span id="line-123">   @Override /* Overridden from ParserSession */</span>
 <span class="source-line-no">124</span><span id="line-124">   public final ParserPipe createPipe(Object input) {</span>
-<span class="source-line-no">125</span><span id="line-125">      return setPipe(new ParserPipe(input, isDebug(), ctx.isAutoCloseStreams(), ctx.isUnbuffered(), getBinaryFormat()));</span>
+<span class="source-line-no">125</span><span id="line-125">      return setPipe(new ParserPipe(input, isDebug(), ctx.isAutoCloseStreams(), ctx.isUnbuffered(), getBinaryFormat()).setMaxInput(getMaxInput()));</span>
 <span class="source-line-no">126</span><span id="line-126">   }</span>
 <span class="source-line-no">127</span><span id="line-127"></span>
 <span class="source-line-no">128</span><span id="line-128">   @Override /* Overridden from ParserSession */</span>

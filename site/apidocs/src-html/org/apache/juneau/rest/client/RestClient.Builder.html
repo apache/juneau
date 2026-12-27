@@ -31,517 +31,517 @@
 <span class="source-line-no">018</span><span id="line-18"></span>
 <span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.utils.CollectionUtils.*;</span>
 <span class="source-line-no">020</span><span id="line-20">import static org.apache.juneau.commons.utils.Shorts.*;</span>
-<span class="source-line-no">021</span><span id="line-21"></span>
-<span class="source-line-no">022</span><span id="line-22">import java.io.*;</span>
-<span class="source-line-no">023</span><span id="line-23">import java.util.*;</span>
-<span class="source-line-no">024</span><span id="line-24">import java.util.function.*;</span>
-<span class="source-line-no">025</span><span id="line-25">import java.util.stream.*;</span>
-<span class="source-line-no">026</span><span id="line-26">import java.util.logging.*;</span>
-<span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.commons.logging.*;</span>
-<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.commons.http.*;</span>
-<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.http.*;</span>
-<span class="source-line-no">031</span><span id="line-31">import org.apache.juneau.http.entity.*;</span>
-<span class="source-line-no">032</span><span id="line-32">import org.apache.juneau.http.header.*;</span>
-<span class="source-line-no">033</span><span id="line-33">import org.apache.juneau.http.part.*;</span>
-<span class="source-line-no">034</span><span id="line-34">import org.apache.juneau.http.remote.*;</span>
-<span class="source-line-no">035</span><span id="line-35">import org.apache.juneau.marshall.parser.*;</span>
-<span class="source-line-no">036</span><span id="line-36">import org.apache.juneau.marshall.serializer.*;</span>
-<span class="source-line-no">037</span><span id="line-37">import org.apache.juneau.rest.client.remote.*;</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">/**</span>
-<span class="source-line-no">040</span><span id="line-40"> * Next-generation transport-agnostic REST client.</span>
-<span class="source-line-no">041</span><span id="line-41"> *</span>
-<span class="source-line-no">042</span><span id="line-42"> * &lt;p&gt;</span>
-<span class="source-line-no">043</span><span id="line-43"> * Create instances via {@link #create()} or {@link #builder()}:</span>
-<span class="source-line-no">044</span><span id="line-44"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">045</span><span id="line-45"> *    &lt;jc&gt;// Minimal — uses the built-in JDK HttpClient transport&lt;/jc&gt;</span>
-<span class="source-line-no">046</span><span id="line-46"> *    RestClient &lt;jv&gt;client&lt;/jv&gt; = RestClient.&lt;jsm&gt;create&lt;/jsm&gt;();</span>
-<span class="source-line-no">047</span><span id="line-47"> *</span>
-<span class="source-line-no">048</span><span id="line-48"> *    &lt;jc&gt;// Explicit transport (e.g. for tests)&lt;/jc&gt;</span>
-<span class="source-line-no">049</span><span id="line-49"> *    RestClient &lt;jv&gt;client&lt;/jv&gt; = RestClient.&lt;jsm&gt;builder&lt;/jsm&gt;()</span>
-<span class="source-line-no">050</span><span id="line-50"> *       .transport(&lt;jv&gt;mockTransport&lt;/jv&gt;)</span>
-<span class="source-line-no">051</span><span id="line-51"> *       .header(&lt;js&gt;"Accept"&lt;/js&gt;, &lt;js&gt;"application/json"&lt;/js&gt;)</span>
-<span class="source-line-no">052</span><span id="line-52"> *       .build();</span>
-<span class="source-line-no">053</span><span id="line-53"> * &lt;/p&gt;</span>
-<span class="source-line-no">054</span><span id="line-54"> *</span>
-<span class="source-line-no">055</span><span id="line-55"> * &lt;p&gt;</span>
-<span class="source-line-no">056</span><span id="line-56"> * By default, {@code RestClient} uses {@link JavaHttpTransport} (backed by the JDK's</span>
-<span class="source-line-no">057</span><span id="line-57"> * {@link java.net.http.HttpClient}), which ships built into the {@code juneau-rest-client} artifact and</span>
-<span class="source-line-no">058</span><span id="line-58"> * requires no extra dependencies on Java 11+.  Pulling in one of the optional transport modules</span>
-<span class="source-line-no">059</span><span id="line-59"> * ({@code juneau-rest-client-apache-httpclient-45}, {@code -apache-httpclient-50}, {@code -okhttp},</span>
-<span class="source-line-no">060</span><span id="line-60"> * {@code -jetty}) registers a higher-priority provider via {@link ServiceLoader} that takes</span>
-<span class="source-line-no">061</span><span id="line-61"> * over automatically.  An explicit {@link Builder#transport(HttpTransport)} call always wins.</span>
-<span class="source-line-no">062</span><span id="line-62"> *</span>
-<span class="source-line-no">063</span><span id="line-63"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">064</span><span id="line-64"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/NextGenRestClient"&gt;Next-Generation REST Client&lt;/a&gt;</span>
-<span class="source-line-no">065</span><span id="line-65"> * &lt;/ul&gt;</span>
-<span class="source-line-no">066</span><span id="line-66"> *</span>
-<span class="source-line-no">067</span><span id="line-67"> * @since 9.2.1</span>
-<span class="source-line-no">068</span><span id="line-68"> */</span>
-<span class="source-line-no">069</span><span id="line-69">@SuppressWarnings({</span>
-<span class="source-line-no">070</span><span id="line-70">   "java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
-<span class="source-line-no">071</span><span id="line-71">   "resource" // transport is closed in RestClient.close(); this class owns it</span>
-<span class="source-line-no">072</span><span id="line-72">})</span>
-<span class="source-line-no">073</span><span id="line-73">public final class RestClient implements Closeable {</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">   /**</span>
-<span class="source-line-no">076</span><span id="line-76">    * Default body converters applied in order when {@link RestRequest#body(Object)} is called.</span>
-<span class="source-line-no">077</span><span id="line-77">    *</span>
-<span class="source-line-no">078</span><span id="line-78">    * &lt;p&gt;</span>
-<span class="source-line-no">079</span><span id="line-79">    * Custom converters registered via {@link Builder#bodyConverter(BodyConverter[])} are prepended to this list.</span>
-<span class="source-line-no">080</span><span id="line-80">    * Call {@link Builder#bodyConverters(BodyConverter[])} to replace all defaults.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   public static final List&lt;BodyConverter&lt;?&gt;&gt; DEFAULT_BODY_CONVERTERS = List.of(</span>
-<span class="source-line-no">083</span><span id="line-83">      BodyConverter.of(HttpBody.class, TransportBody::of),</span>
-<span class="source-line-no">084</span><span id="line-84">      BodyConverter.of(InputStream.class, is -&gt; TransportBody.of(StreamBody.of(is))),</span>
-<span class="source-line-no">085</span><span id="line-85">      BodyConverter.of(byte[].class, bytes -&gt; TransportBody.of(ByteArrayBody.of(bytes))),</span>
-<span class="source-line-no">086</span><span id="line-86">      BodyConverter.of(File.class, file -&gt; TransportBody.of(FileBody.of(file)))</span>
-<span class="source-line-no">087</span><span id="line-87">   );</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">   final HttpTransport transport;</span>
-<span class="source-line-no">090</span><span id="line-90">   final List&lt;HttpHeader&gt; defaultHeaders;</span>
-<span class="source-line-no">091</span><span id="line-91">   final List&lt;HttpPart&gt; defaultQueryData;</span>
-<span class="source-line-no">092</span><span id="line-92">   final String rootUrl;</span>
-<span class="source-line-no">093</span><span id="line-93">   final List&lt;RestCallInterceptor&gt; interceptors;</span>
-<span class="source-line-no">094</span><span id="line-94">   final RichLogger debugLogger;</span>
-<span class="source-line-no">095</span><span id="line-95">   final RestClientDebugFormatter debugFormatter;</span>
-<span class="source-line-no">096</span><span id="line-96">   final List&lt;BodyConverter&lt;?&gt;&gt; bodyConverters;</span>
-<span class="source-line-no">097</span><span id="line-97">   final SerializerSet serializers;</span>
-<span class="source-line-no">098</span><span id="line-98">   final ParserSet parsers;</span>
-<span class="source-line-no">099</span><span id="line-99">   final Serializer defaultSerializer;</span>
-<span class="source-line-no">100</span><span id="line-100">   final Parser defaultParser;</span>
-<span class="source-line-no">101</span><span id="line-101">   final boolean allowPrivateUrls;</span>
-<span class="source-line-no">102</span><span id="line-102">   final RemoteUrlPolicy.AllowedRanges allowedAddressRanges;</span>
-<span class="source-line-no">103</span><span id="line-103">   final List&lt;String&gt; redirectForwardHeaders;</span>
-<span class="source-line-no">104</span><span id="line-104"></span>
-<span class="source-line-no">105</span><span id="line-105">   private RestClient(Builder builder) {</span>
-<span class="source-line-no">106</span><span id="line-106">      this.transport = reqnn("transport",</span>
-<span class="source-line-no">107</span><span id="line-107">         builder.transport != null ? builder.transport : discoverTransport());</span>
-<span class="source-line-no">108</span><span id="line-108">      this.defaultHeaders = List.copyOf(builder.defaultHeaders);</span>
-<span class="source-line-no">109</span><span id="line-109">      this.defaultQueryData = List.copyOf(builder.defaultQueryData);</span>
-<span class="source-line-no">110</span><span id="line-110">      this.rootUrl = builder.rootUrl;</span>
-<span class="source-line-no">111</span><span id="line-111">      this.interceptors = buildInterceptors(builder);</span>
-<span class="source-line-no">112</span><span id="line-112">      this.debugLogger = RichLogger.getLogger(builder.debugLoggerName != null ? builder.debugLoggerName : RestClient.class.getName());</span>
-<span class="source-line-no">113</span><span id="line-113">      this.debugFormatter = builder.debugFormatter != null ? builder.debugFormatter : new BasicRestClientDebugFormatter();</span>
-<span class="source-line-no">114</span><span id="line-114">      this.bodyConverters = List.copyOf(builder.bodyConverters);</span>
-<span class="source-line-no">115</span><span id="line-115">      this.serializers = builder.serializers;</span>
-<span class="source-line-no">116</span><span id="line-116">      this.parsers = builder.parsers;</span>
-<span class="source-line-no">117</span><span id="line-117">      this.defaultSerializer = builder.defaultSerializer;</span>
-<span class="source-line-no">118</span><span id="line-118">      this.defaultParser = builder.defaultParser;</span>
-<span class="source-line-no">119</span><span id="line-119">      this.allowPrivateUrls = builder.allowPrivateUrls || Boolean.getBoolean(RemoteUrlPolicy.ALLOW_PRIVATE_URLS_PROPERTY);</span>
-<span class="source-line-no">120</span><span id="line-120">      this.allowedAddressRanges = RemoteUrlPolicy.AllowedRanges.of(builder.allowedAddressRanges.toArray(new String[0]));</span>
-<span class="source-line-no">121</span><span id="line-121">      this.redirectForwardHeaders = List.copyOf(builder.redirectForwardHeaders);</span>
-<span class="source-line-no">122</span><span id="line-122">   }</span>
-<span class="source-line-no">123</span><span id="line-123"></span>
-<span class="source-line-no">124</span><span id="line-124">   /**</span>
-<span class="source-line-no">125</span><span id="line-125">    * Builds the effective interceptor list, prepending the built-in {@code X-Request-Id} auto-send interceptor when</span>
-<span class="source-line-no">126</span><span id="line-126">    * {@link Builder#sendRequestId(boolean)} is enabled (the default).</span>
-<span class="source-line-no">127</span><span id="line-127">    *</span>
-<span class="source-line-no">128</span><span id="line-128">    * &lt;p&gt;</span>
-<span class="source-line-no">129</span><span id="line-129">    * The built-in runs first so its {@code onInit} stamps the id before any caller interceptor observes the request,</span>
-<span class="source-line-no">130</span><span id="line-130">    * and it is additive with {@link Builder#interceptors(RestCallInterceptor...)} rather than replacing it.</span>
-<span class="source-line-no">131</span><span id="line-131">    */</span>
-<span class="source-line-no">132</span><span id="line-132">   private static List&lt;RestCallInterceptor&gt; buildInterceptors(Builder builder) {</span>
-<span class="source-line-no">133</span><span id="line-133">      if (! builder.sendRequestId)</span>
-<span class="source-line-no">134</span><span id="line-134">         return List.copyOf(builder.interceptors);</span>
-<span class="source-line-no">135</span><span id="line-135">      var l = new ArrayList&lt;RestCallInterceptor&gt;(builder.interceptors.size() + 1);</span>
-<span class="source-line-no">136</span><span id="line-136">      l.add(new RequestIdInterceptor());</span>
-<span class="source-line-no">137</span><span id="line-137">      l.addAll(builder.interceptors);</span>
-<span class="source-line-no">138</span><span id="line-138">      return List.copyOf(l);</span>
-<span class="source-line-no">139</span><span id="line-139">   }</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">   /**</span>
-<span class="source-line-no">142</span><span id="line-142">    * Returns the effective builder/settings-level {@code allowPrivateUrls} opt-in for this client (the logical OR</span>
-<span class="source-line-no">143</span><span id="line-143">    * of {@link Builder#allowPrivateUrls(boolean)} and the {@value RemoteUrlPolicy#ALLOW_PRIVATE_URLS_PROPERTY}</span>
-<span class="source-line-no">144</span><span id="line-144">    * system property).</span>
-<span class="source-line-no">145</span><span id="line-145">    *</span>
-<span class="source-line-no">146</span><span id="line-146">    * &lt;p&gt;</span>
-<span class="source-line-no">147</span><span id="line-147">    * The fully effective per-call value additionally ORs in the {@code @Remote}/{@code @RemoteOp}</span>
-<span class="source-line-no">148</span><span id="line-148">    * {@code allowPrivateUrls} annotation attribute (see {@link Remote#allowPrivateUrls()}).</span>
-<span class="source-line-no">149</span><span id="line-149">    *</span>
-<span class="source-line-no">150</span><span id="line-150">    * @return {@code true} if this client opts into allowing private/loopback/link-local/metadata {@code @Remote} targets.</span>
-<span class="source-line-no">151</span><span id="line-151">    */</span>
-<span class="source-line-no">152</span><span id="line-152">   public boolean isAllowPrivateUrls() {</span>
-<span class="source-line-no">153</span><span id="line-153">      return allowPrivateUrls;</span>
-<span class="source-line-no">154</span><span id="line-154">   }</span>
-<span class="source-line-no">155</span><span id="line-155"></span>
-<span class="source-line-no">156</span><span id="line-156">   /**</span>
-<span class="source-line-no">157</span><span id="line-157">    * Returns the per-client special-purpose address ranges this client re-permits in the SSRF guardrail (see</span>
-<span class="source-line-no">158</span><span id="line-158">    * {@link Builder#allowAddressRanges(String...)}).  They are unioned with the</span>
-<span class="source-line-no">159</span><span id="line-159">    * {@value RemoteUrlPolicy#ALLOW_ADDRESS_RANGES_PROPERTY} system property at each check.</span>
-<span class="source-line-no">160</span><span id="line-160">    *</span>
-<span class="source-line-no">161</span><span id="line-161">    * @return The allowed ranges. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">162</span><span id="line-162">    */</span>
-<span class="source-line-no">163</span><span id="line-163">   public RemoteUrlPolicy.AllowedRanges getAllowedAddressRanges() {</span>
-<span class="source-line-no">164</span><span id="line-164">      return allowedAddressRanges;</span>
-<span class="source-line-no">165</span><span id="line-165">   }</span>
-<span class="source-line-no">166</span><span id="line-166"></span>
-<span class="source-line-no">167</span><span id="line-167">   private static HttpTransport discoverTransport() {</span>
-<span class="source-line-no">168</span><span id="line-168">      // Lowest priority value wins; ties resolve to the first discovered provider.</span>
-<span class="source-line-no">169</span><span id="line-169">      return ServiceLoader.load(HttpTransportProvider.class).stream()</span>
-<span class="source-line-no">170</span><span id="line-170">         .map(ServiceLoader.Provider::get)</span>
-<span class="source-line-no">171</span><span id="line-171">         .filter(HttpTransportProvider::isAvailable)</span>
-<span class="source-line-no">172</span><span id="line-172">         .min(Comparator.comparingInt(HttpTransportProvider::getPriority))</span>
-<span class="source-line-no">173</span><span id="line-173">         .map(HttpTransportProvider::create)</span>
-<span class="source-line-no">174</span><span id="line-174">         .orElseGet(JavaHttpTransport::create);  // defensive fallback if META-INF/services was stripped (e.g. uber-jar shading)</span>
-<span class="source-line-no">175</span><span id="line-175">   }</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">   /**</span>
-<span class="source-line-no">178</span><span id="line-178">    * Creates a new {@link RestClient} using auto-discovered transport.</span>
-<span class="source-line-no">179</span><span id="line-179">    *</span>
-<span class="source-line-no">180</span><span id="line-180">    * @return A new instance. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">181</span><span id="line-181">    */</span>
-<span class="source-line-no">182</span><span id="line-182">   public static RestClient create() {</span>
-<span class="source-line-no">183</span><span id="line-183">      return builder().build();</span>
-<span class="source-line-no">184</span><span id="line-184">   }</span>
-<span class="source-line-no">185</span><span id="line-185"></span>
-<span class="source-line-no">186</span><span id="line-186">   /** Returns a new {@link Builder}. */</span>
-<span class="source-line-no">187</span><span id="line-187">   public static Builder builder() {</span>
-<span class="source-line-no">188</span><span id="line-188">      return new Builder();</span>
-<span class="source-line-no">189</span><span id="line-189">   }</span>
-<span class="source-line-no">190</span><span id="line-190"></span>
-<span class="source-line-no">191</span><span id="line-191">   /**</span>
-<span class="source-line-no">192</span><span id="line-192">    * Creates a GET request to the given URL.</span>
-<span class="source-line-no">193</span><span id="line-193">    *</span>
-<span class="source-line-no">194</span><span id="line-194">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">195</span><span id="line-195">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">196</span><span id="line-196">    */</span>
-<span class="source-line-no">197</span><span id="line-197">   public RestRequest get(String url) {</span>
-<span class="source-line-no">198</span><span id="line-198">      return request("GET", url);</span>
-<span class="source-line-no">199</span><span id="line-199">   }</span>
-<span class="source-line-no">200</span><span id="line-200"></span>
-<span class="source-line-no">201</span><span id="line-201">   /**</span>
-<span class="source-line-no">202</span><span id="line-202">    * Creates a POST request to the given URL.</span>
-<span class="source-line-no">203</span><span id="line-203">    *</span>
-<span class="source-line-no">204</span><span id="line-204">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">205</span><span id="line-205">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">206</span><span id="line-206">    */</span>
-<span class="source-line-no">207</span><span id="line-207">   public RestRequest post(String url) {</span>
-<span class="source-line-no">208</span><span id="line-208">      return request("POST", url);</span>
-<span class="source-line-no">209</span><span id="line-209">   }</span>
-<span class="source-line-no">210</span><span id="line-210"></span>
-<span class="source-line-no">211</span><span id="line-211">   /**</span>
-<span class="source-line-no">212</span><span id="line-212">    * Creates a PUT request to the given URL.</span>
-<span class="source-line-no">213</span><span id="line-213">    *</span>
-<span class="source-line-no">214</span><span id="line-214">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">215</span><span id="line-215">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">216</span><span id="line-216">    */</span>
-<span class="source-line-no">217</span><span id="line-217">   public RestRequest put(String url) {</span>
-<span class="source-line-no">218</span><span id="line-218">      return request("PUT", url);</span>
-<span class="source-line-no">219</span><span id="line-219">   }</span>
-<span class="source-line-no">220</span><span id="line-220"></span>
-<span class="source-line-no">221</span><span id="line-221">   /**</span>
-<span class="source-line-no">222</span><span id="line-222">    * Creates a PATCH request to the given URL.</span>
-<span class="source-line-no">223</span><span id="line-223">    *</span>
-<span class="source-line-no">224</span><span id="line-224">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">225</span><span id="line-225">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">226</span><span id="line-226">    */</span>
-<span class="source-line-no">227</span><span id="line-227">   public RestRequest patch(String url) {</span>
-<span class="source-line-no">228</span><span id="line-228">      return request("PATCH", url);</span>
-<span class="source-line-no">229</span><span id="line-229">   }</span>
-<span class="source-line-no">230</span><span id="line-230"></span>
-<span class="source-line-no">231</span><span id="line-231">   /**</span>
-<span class="source-line-no">232</span><span id="line-232">    * Creates a DELETE request to the given URL.</span>
-<span class="source-line-no">233</span><span id="line-233">    *</span>
-<span class="source-line-no">234</span><span id="line-234">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">235</span><span id="line-235">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">236</span><span id="line-236">    */</span>
-<span class="source-line-no">237</span><span id="line-237">   public RestRequest delete(String url) {</span>
-<span class="source-line-no">238</span><span id="line-238">      return request("DELETE", url);</span>
-<span class="source-line-no">239</span><span id="line-239">   }</span>
-<span class="source-line-no">240</span><span id="line-240"></span>
-<span class="source-line-no">241</span><span id="line-241">   /**</span>
-<span class="source-line-no">242</span><span id="line-242">    * Creates a HEAD request to the given URL.</span>
-<span class="source-line-no">243</span><span id="line-243">    *</span>
-<span class="source-line-no">244</span><span id="line-244">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">245</span><span id="line-245">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">246</span><span id="line-246">    */</span>
-<span class="source-line-no">247</span><span id="line-247">   public RestRequest head(String url) {</span>
-<span class="source-line-no">248</span><span id="line-248">      return request("HEAD", url);</span>
-<span class="source-line-no">249</span><span id="line-249">   }</span>
-<span class="source-line-no">250</span><span id="line-250"></span>
-<span class="source-line-no">251</span><span id="line-251">   /**</span>
-<span class="source-line-no">252</span><span id="line-252">    * Creates a request with the given HTTP method and URL.</span>
-<span class="source-line-no">253</span><span id="line-253">    *</span>
-<span class="source-line-no">254</span><span id="line-254">    * @param method The HTTP method. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">255</span><span id="line-255">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">256</span><span id="line-256">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">257</span><span id="line-257">    */</span>
-<span class="source-line-no">258</span><span id="line-258">   public RestRequest request(String method, String url) {</span>
-<span class="source-line-no">259</span><span id="line-259">      reqnn("method", method);</span>
-<span class="source-line-no">260</span><span id="line-260">      reqnn("url", url);</span>
-<span class="source-line-no">261</span><span id="line-261">      var resolvedUrl = rootUrl != null &amp;&amp; !url.contains("://") ? rootUrl + url : url;</span>
-<span class="source-line-no">262</span><span id="line-262">      return new RestRequest(this, method, resolvedUrl);</span>
-<span class="source-line-no">263</span><span id="line-263">   }</span>
-<span class="source-line-no">264</span><span id="line-264"></span>
-<span class="source-line-no">265</span><span id="line-265">   /**</span>
-<span class="source-line-no">266</span><span id="line-266">    * Returns the underlying transport used by this client.</span>
-<span class="source-line-no">267</span><span id="line-267">    *</span>
-<span class="source-line-no">268</span><span id="line-268">    * @return The transport. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">269</span><span id="line-269">    */</span>
-<span class="source-line-no">270</span><span id="line-270">   public HttpTransport getTransport() {</span>
-<span class="source-line-no">271</span><span id="line-271">      return transport;</span>
-<span class="source-line-no">272</span><span id="line-272">   }</span>
-<span class="source-line-no">273</span><span id="line-273"></span>
-<span class="source-line-no">274</span><span id="line-274">   /**</span>
-<span class="source-line-no">275</span><span id="line-275">    * Returns the explicitly-configured default serializer used for outbound bodies when the format is not otherwise</span>
-<span class="source-line-no">276</span><span id="line-276">    * discernable.</span>
-<span class="source-line-no">277</span><span id="line-277">    *</span>
-<span class="source-line-no">278</span><span id="line-278">    * &lt;p&gt;</span>
-<span class="source-line-no">279</span><span id="line-279">    * Only an explicit default set via {@link Builder#defaultSerializer(Serializer)} is honored — there is no implicit</span>
-<span class="source-line-no">280</span><span id="line-280">    * JSON fallback and no lone-registered-entry fallback.  A fully-unconfigured client returns {@link Optional#empty()}.</span>
-<span class="source-line-no">281</span><span id="line-281">    *</span>
-<span class="source-line-no">282</span><span id="line-282">    * @return The configured default serializer, or {@link Optional#empty()} if none was set.</span>
-<span class="source-line-no">283</span><span id="line-283">    */</span>
-<span class="source-line-no">284</span><span id="line-284">   public Optional&lt;Serializer&gt; getDefaultSerializer() {</span>
-<span class="source-line-no">285</span><span id="line-285">      return o(defaultSerializer);</span>
-<span class="source-line-no">286</span><span id="line-286">   }</span>
-<span class="source-line-no">287</span><span id="line-287"></span>
-<span class="source-line-no">288</span><span id="line-288">   /**</span>
-<span class="source-line-no">289</span><span id="line-289">    * Returns the parser matching the given response {@code Content-Type}, or the explicitly-configured default parser.</span>
-<span class="source-line-no">290</span><span id="line-290">    *</span>
-<span class="source-line-no">291</span><span id="line-291">    * &lt;p&gt;</span>
-<span class="source-line-no">292</span><span id="line-292">    * Resolution precedence: an exact media-type match against the client's {@link ParserSet} wins; otherwise the</span>
-<span class="source-line-no">293</span><span id="line-293">    * explicitly-configured {@link Builder#defaultParser(Parser) default parser} is used; otherwise</span>
-<span class="source-line-no">294</span><span id="line-294">    * {@link Optional#empty()} is returned.  There is no implicit JSON fallback and no lone-registered-entry fallback,</span>
-<span class="source-line-no">295</span><span id="line-295">    * so a fully-unconfigured client resolves to empty (callers throw &lt;c&gt;415 Unsupported Media Type&lt;/c&gt;).</span>
-<span class="source-line-no">296</span><span id="line-296">    *</span>
-<span class="source-line-no">297</span><span id="line-297">    * @param contentType The response {@code Content-Type} header value. May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">298</span><span id="line-298">    * @return The matching parser, or {@link Optional#empty()} if nothing matched and no default parser is configured.</span>
-<span class="source-line-no">299</span><span id="line-299">    */</span>
-<span class="source-line-no">300</span><span id="line-300">   public Optional&lt;Parser&gt; getMatchingParser(String contentType) {</span>
-<span class="source-line-no">301</span><span id="line-301">      if (parsers != null &amp;&amp; contentType != null) {</span>
-<span class="source-line-no">302</span><span id="line-302">         var p = parsers.getParser(contentType);</span>
-<span class="source-line-no">303</span><span id="line-303">         if (p.isPresent())</span>
-<span class="source-line-no">304</span><span id="line-304">            return p;</span>
-<span class="source-line-no">305</span><span id="line-305">      }</span>
-<span class="source-line-no">306</span><span id="line-306">      return o(defaultParser);</span>
-<span class="source-line-no">307</span><span id="line-307">   }</span>
-<span class="source-line-no">308</span><span id="line-308"></span>
-<span class="source-line-no">309</span><span id="line-309">   /**</span>
-<span class="source-line-no">310</span><span id="line-310">    * Returns the registered request serializer matching the given media type, or {@link Optional#empty()} if none matches.</span>
-<span class="source-line-no">311</span><span id="line-311">    *</span>
-<span class="source-line-no">312</span><span id="line-312">    * &lt;p&gt;</span>
-<span class="source-line-no">313</span><span id="line-313">    * Unlike {@link #getDefaultSerializer()}, this method performs media-type-driven &lt;i&gt;selection&lt;/i&gt; against the</span>
-<span class="source-line-no">314</span><span id="line-314">    * client's {@link SerializerSet} (via {@link SerializerSet#getSerializer(String)}) and returns</span>
-<span class="source-line-no">315</span><span id="line-315">    * {@link Optional#empty()} on no match so the caller can apply the locked no-match fallback (use the default</span>
-<span class="source-line-no">316</span><span id="line-316">    * serializer but still send the overridden {@code Content-Type} label).  An explicitly-configured single default</span>
-<span class="source-line-no">317</span><span id="line-317">    * serializer is also consulted when no set is registered.</span>
-<span class="source-line-no">318</span><span id="line-318">    *</span>
-<span class="source-line-no">319</span><span id="line-319">    * @param mediaType The desired request media type. May be &lt;jk&gt;null&lt;/jk&gt;/empty.</span>
-<span class="source-line-no">320</span><span id="line-320">    * @return The matching serializer, or {@link Optional#empty()} if no registered serializer matches.</span>
-<span class="source-line-no">321</span><span id="line-321">    */</span>
-<span class="source-line-no">322</span><span id="line-322">   public Optional&lt;Serializer&gt; getSerializerForMediaType(String mediaType) {</span>
-<span class="source-line-no">323</span><span id="line-323">      if (mediaType == null || mediaType.isEmpty() || serializers == null)</span>
-<span class="source-line-no">324</span><span id="line-324">         return oe();</span>
-<span class="source-line-no">325</span><span id="line-325">      return serializers.getSerializer(mediaType);</span>
-<span class="source-line-no">326</span><span id="line-326">   }</span>
-<span class="source-line-no">327</span><span id="line-327"></span>
-<span class="source-line-no">328</span><span id="line-328">   /**</span>
-<span class="source-line-no">329</span><span id="line-329">    * Returns the registered parser matching the given media type, or {@link Optional#empty()} if none matches.</span>
-<span class="source-line-no">330</span><span id="line-330">    *</span>
-<span class="source-line-no">331</span><span id="line-331">    * &lt;p&gt;</span>
-<span class="source-line-no">332</span><span id="line-332">    * Used by the next-gen {@code RemoteClient} as the {@code accept} fallback parser: it is consulted only when the</span>
-<span class="source-line-no">333</span><span id="line-333">    * response {@code Content-Type} matched no registered parser (or the response was unlabeled).  Returns</span>
-<span class="source-line-no">334</span><span id="line-334">    * {@link Optional#empty()} on no match so the caller can fall back to the default parser.</span>
-<span class="source-line-no">335</span><span id="line-335">    *</span>
-<span class="source-line-no">336</span><span id="line-336">    * @param mediaType The desired parse media type. May be &lt;jk&gt;null&lt;/jk&gt;/empty.</span>
-<span class="source-line-no">337</span><span id="line-337">    * @return The matching parser, or {@link Optional#empty()} if no registered parser matches.</span>
-<span class="source-line-no">338</span><span id="line-338">    */</span>
-<span class="source-line-no">339</span><span id="line-339">   public Optional&lt;Parser&gt; getParserForMediaType(String mediaType) {</span>
-<span class="source-line-no">340</span><span id="line-340">      if (mediaType == null || mediaType.isEmpty() || parsers == null)</span>
-<span class="source-line-no">341</span><span id="line-341">         return oe();</span>
-<span class="source-line-no">342</span><span id="line-342">      return parsers.getParser(mediaType);</span>
-<span class="source-line-no">343</span><span id="line-343">   }</span>
-<span class="source-line-no">344</span><span id="line-344"></span>
-<span class="source-line-no">345</span><span id="line-345">   /**</span>
-<span class="source-line-no">346</span><span id="line-346">    * Returns the default {@code Accept} header value advertising what this client can read.</span>
-<span class="source-line-no">347</span><span id="line-347">    *</span>
-<span class="source-line-no">348</span><span id="line-348">    * @return The default {@code Accept} header value, or &lt;jk&gt;null&lt;/jk&gt; if no parsers and no default parser are</span>
-<span class="source-line-no">349</span><span id="line-349">    *    configured (no implicit {@code application/json} fallback).</span>
-<span class="source-line-no">350</span><span id="line-350">    */</span>
-<span class="source-line-no">351</span><span id="line-351">   public String getDefaultAccept() {</span>
-<span class="source-line-no">352</span><span id="line-352">      if (parsers != null) {</span>
-<span class="source-line-no">353</span><span id="line-353">         var mts = parsers.getSupportedMediaTypes();</span>
-<span class="source-line-no">354</span><span id="line-354">         if (! mts.isEmpty())</span>
-<span class="source-line-no">355</span><span id="line-355">            return mts.stream().map(MediaType::toString).collect(Collectors.joining(", "));</span>
-<span class="source-line-no">356</span><span id="line-356">      }</span>
-<span class="source-line-no">357</span><span id="line-357">      if (defaultParser != null) {</span>
-<span class="source-line-no">358</span><span id="line-358">         var mts = defaultParser.getMediaTypes();</span>
-<span class="source-line-no">359</span><span id="line-359">         if (! mts.isEmpty())</span>
-<span class="source-line-no">360</span><span id="line-360">            return mts.stream().map(MediaType::toString).collect(Collectors.joining(", "));</span>
-<span class="source-line-no">361</span><span id="line-361">      }</span>
-<span class="source-line-no">362</span><span id="line-362">      return null;</span>
-<span class="source-line-no">363</span><span id="line-363">   }</span>
-<span class="source-line-no">364</span><span id="line-364"></span>
-<span class="source-line-no">365</span><span id="line-365">   /**</span>
-<span class="source-line-no">366</span><span id="line-366">    * Creates a Java proxy for the given {@link Remote}-annotated interface.</span>
-<span class="source-line-no">367</span><span id="line-367">    *</span>
-<span class="source-line-no">368</span><span id="line-368">    * &lt;p&gt;</span>
-<span class="source-line-no">369</span><span id="line-369">    * Each method call on the returned proxy will be translated into an HTTP request using this client.</span>
-<span class="source-line-no">370</span><span id="line-370">    *</span>
-<span class="source-line-no">371</span><span id="line-371">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">372</span><span id="line-372">    *    UserService &lt;jv&gt;svc&lt;/jv&gt; = client.remote(UserService.&lt;jk&gt;class&lt;/jk&gt;);</span>
-<span class="source-line-no">373</span><span id="line-373">    *    String &lt;jv&gt;user&lt;/jv&gt; = &lt;jv&gt;svc&lt;/jv&gt;.getUser(&lt;js&gt;"42"&lt;/js&gt;);</span>
-<span class="source-line-no">374</span><span id="line-374">    * &lt;/p&gt;</span>
-<span class="source-line-no">375</span><span id="line-375">    *</span>
-<span class="source-line-no">376</span><span id="line-376">    * @param &lt;T&gt; The interface type.</span>
-<span class="source-line-no">377</span><span id="line-377">    * @param iface The interface class. Must be annotated with {@link Remote}. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">378</span><span id="line-378">    * @return A proxy instance backed by this client. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">379</span><span id="line-379">    * @throws IllegalArgumentException If {@code iface} is not an interface or not annotated with {@code @Remote}.</span>
-<span class="source-line-no">380</span><span id="line-380">    */</span>
-<span class="source-line-no">381</span><span id="line-381">   public &lt;T&gt; T remote(Class&lt;T&gt; iface) {</span>
-<span class="source-line-no">382</span><span id="line-382">      return new RemoteClient(this).create(iface);</span>
-<span class="source-line-no">383</span><span id="line-383">   }</span>
-<span class="source-line-no">384</span><span id="line-384"></span>
-<span class="source-line-no">385</span><span id="line-385">   @Override /* Closeable */</span>
-<span class="source-line-no">386</span><span id="line-386">   public void close() throws IOException {</span>
-<span class="source-line-no">387</span><span id="line-387">      transport.close();</span>
-<span class="source-line-no">388</span><span id="line-388">   }</span>
-<span class="source-line-no">389</span><span id="line-389"></span>
-<span class="source-line-no">390</span><span id="line-390">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">391</span><span id="line-391">   // Builder</span>
-<span class="source-line-no">392</span><span id="line-392">   // -----------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">393</span><span id="line-393"></span>
-<span class="source-line-no">394</span><span id="line-394">   /**</span>
-<span class="source-line-no">395</span><span id="line-395">    * Fluent builder for {@link RestClient}.</span>
-<span class="source-line-no">396</span><span id="line-396">    *</span>
-<span class="source-line-no">397</span><span id="line-397">    * @since 9.2.1</span>
-<span class="source-line-no">398</span><span id="line-398">    */</span>
-<span class="source-line-no">399</span><span id="line-399">   public static final class Builder {</span>
-<span class="source-line-no">400</span><span id="line-400"></span>
-<span class="source-line-no">401</span><span id="line-401">      HttpTransport transport;</span>
-<span class="source-line-no">402</span><span id="line-402">      final List&lt;HttpHeader&gt; defaultHeaders = l();</span>
-<span class="source-line-no">403</span><span id="line-403">      final List&lt;HttpPart&gt; defaultQueryData = l();</span>
-<span class="source-line-no">404</span><span id="line-404">      String rootUrl;</span>
-<span class="source-line-no">405</span><span id="line-405">      final List&lt;RestCallInterceptor&gt; interceptors = l();</span>
-<span class="source-line-no">406</span><span id="line-406">      RestClientDebugFormatter debugFormatter;</span>
-<span class="source-line-no">407</span><span id="line-407">      String debugLoggerName;</span>
-<span class="source-line-no">408</span><span id="line-408">      List&lt;BodyConverter&lt;?&gt;&gt; bodyConverters = new ArrayList&lt;&gt;(DEFAULT_BODY_CONVERTERS);</span>
-<span class="source-line-no">409</span><span id="line-409">      SerializerSet serializers;</span>
-<span class="source-line-no">410</span><span id="line-410">      ParserSet parsers;</span>
-<span class="source-line-no">411</span><span id="line-411">      Serializer defaultSerializer;</span>
-<span class="source-line-no">412</span><span id="line-412">      Parser defaultParser;</span>
-<span class="source-line-no">413</span><span id="line-413">      final List&lt;Serializer&gt; serializerList = l();</span>
-<span class="source-line-no">414</span><span id="line-414">      final List&lt;Parser&gt; parserList = l();</span>
-<span class="source-line-no">415</span><span id="line-415">      boolean allowPrivateUrls;</span>
-<span class="source-line-no">416</span><span id="line-416">      final List&lt;String&gt; allowedAddressRanges = l();</span>
-<span class="source-line-no">417</span><span id="line-417">      final List&lt;String&gt; redirectForwardHeaders = l();</span>
-<span class="source-line-no">418</span><span id="line-418">      boolean sendRequestId = true;</span>
-<span class="source-line-no">419</span><span id="line-419"></span>
-<span class="source-line-no">420</span><span id="line-420">      private Builder() {}</span>
-<span class="source-line-no">421</span><span id="line-421"></span>
-<span class="source-line-no">422</span><span id="line-422">      /**</span>
-<span class="source-line-no">423</span><span id="line-423">       * Sets the HTTP transport to use.</span>
-<span class="source-line-no">424</span><span id="line-424">       *</span>
-<span class="source-line-no">425</span><span id="line-425">       * &lt;p&gt;</span>
-<span class="source-line-no">426</span><span id="line-426">       * If not set, {@link RestClient} discovers a transport via {@link ServiceLoader}.  When no</span>
-<span class="source-line-no">427</span><span id="line-427">       * sibling transport module is on the classpath, the built-in {@link JavaHttpTransport} (backed by the JDK's</span>
-<span class="source-line-no">428</span><span id="line-428">       * {@link java.net.http.HttpClient}) is used as the default.</span>
-<span class="source-line-no">429</span><span id="line-429">       *</span>
-<span class="source-line-no">430</span><span id="line-430">       * @param value The transport. Can be &lt;jk&gt;null&lt;/jk&gt; (a transport is auto-discovered via {@link ServiceLoader}).</span>
-<span class="source-line-no">431</span><span id="line-431">       * @return This object.</span>
-<span class="source-line-no">432</span><span id="line-432">       */</span>
-<span class="source-line-no">433</span><span id="line-433">      public Builder transport(HttpTransport value) {</span>
-<span class="source-line-no">434</span><span id="line-434">         transport = value;</span>
-<span class="source-line-no">435</span><span id="line-435">         return this;</span>
-<span class="source-line-no">436</span><span id="line-436">      }</span>
-<span class="source-line-no">437</span><span id="line-437"></span>
-<span class="source-line-no">438</span><span id="line-438">      /**</span>
-<span class="source-line-no">439</span><span id="line-439">       * Sets a root URL prefix applied to all relative request URLs (those without {@code ://}).</span>
-<span class="source-line-no">440</span><span id="line-440">       *</span>
-<span class="source-line-no">441</span><span id="line-441">       * @param value The root URL (e.g. {@code "https://api.example.com/v1"}). May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">442</span><span id="line-442">       * @return This object.</span>
-<span class="source-line-no">443</span><span id="line-443">       */</span>
-<span class="source-line-no">444</span><span id="line-444">      public Builder rootUrl(String value) {</span>
-<span class="source-line-no">445</span><span id="line-445">         rootUrl = value;</span>
-<span class="source-line-no">446</span><span id="line-446">         return this;</span>
-<span class="source-line-no">447</span><span id="line-447">      }</span>
-<span class="source-line-no">448</span><span id="line-448"></span>
-<span class="source-line-no">449</span><span id="line-449">      /**</span>
-<span class="source-line-no">450</span><span id="line-450">       * Opts every {@code @Remote}/{@code @Url} call made through this client out of the default deny-private SSRF</span>
-<span class="source-line-no">451</span><span id="line-451">       * guardrail (see {@code org.apache.juneau.http.remote.RemoteUrlPolicy}), for local-dev/intranet targets that</span>
-<span class="source-line-no">452</span><span id="line-452">       * are intentionally private.</span>
-<span class="source-line-no">453</span><span id="line-453">       *</span>
-<span class="source-line-no">454</span><span id="line-454">       * &lt;p&gt;</span>
-<span class="source-line-no">455</span><span id="line-455">       * The effective per-call value is the logical OR of this setting, the</span>
-<span class="source-line-no">456</span><span id="line-456">       * {@value RemoteUrlPolicy#ALLOW_PRIVATE_URLS_PROPERTY} system property, and the {@code @Remote}/{@code @RemoteOp}</span>
-<span class="source-line-no">457</span><span id="line-457">       * {@code allowPrivateUrls} annotation attribute: any one of the three opting in is sufficient. The {@code http}/</span>
-<span class="source-line-no">458</span><span id="line-458">       * {@code https} scheme requirement is unaffected.</span>
-<span class="source-line-no">459</span><span id="line-459">       *</span>
-<span class="source-line-no">460</span><span id="line-460">       * @param value {@code true} to allow private/loopback/link-local/metadata {@code @Remote} targets. Default {@code false}.</span>
-<span class="source-line-no">461</span><span id="line-461">       * @return This object.</span>
-<span class="source-line-no">462</span><span id="line-462">       */</span>
-<span class="source-line-no">463</span><span id="line-463">      public Builder allowPrivateUrls(boolean value) {</span>
-<span class="source-line-no">464</span><span id="line-464">         allowPrivateUrls = value;</span>
-<span class="source-line-no">465</span><span id="line-465">         return this;</span>
-<span class="source-line-no">466</span><span id="line-466">      }</span>
-<span class="source-line-no">467</span><span id="line-467"></span>
-<span class="source-line-no">468</span><span id="line-468">      /**</span>
-<span class="source-line-no">469</span><span id="line-469">       * Re-permits, for this client only, addresses that the default SSRF guardrail denies solely because they fall in</span>
-<span class="source-line-no">470</span><span id="line-470">       * one of the special-purpose ranges &lt;c&gt;192.0.0.0/24&lt;/c&gt;, &lt;c&gt;198.18.0.0/15&lt;/c&gt;, &lt;c&gt;224.0.0.0/4&lt;/c&gt;,</span>
-<span class="source-line-no">471</span><span id="line-471">       * &lt;c&gt;240.0.0.0/4&lt;/c&gt; or &lt;c&gt;ff00::/8&lt;/c&gt; (for example a lab or appliance network on &lt;c&gt;198.18.0.0/15&lt;/c&gt;).</span>
-<span class="source-line-no">472</span><span id="line-472">       *</span>
-<span class="source-line-no">473</span><span id="line-473">       * &lt;p&gt;</span>
-<span class="source-line-no">474</span><span id="line-474">       * This is the per-client counterpart of the {@value RemoteUrlPolicy#ALLOW_ADDRESS_RANGES_PROPERTY} system</span>
-<span class="source-line-no">475</span><span id="line-475">       * property and has exactly its narrow semantics: every entry (a CIDR range or a single address, parsed as a</span>
-<span class="source-line-no">476</span><span id="line-476">       * literal with no DNS lookup) must lie entirely inside one of those five ranges, and it never re-permits</span>
-<span class="source-line-no">477</span><span id="line-477">       * loopback, link-local/metadata (&lt;c&gt;169.254.169.254&lt;/c&gt;), private, CGNAT or any other denied address.  It applies</span>
-<span class="source-line-no">478</span><span id="line-478">       * to the literal-host check, the connect-time (DNS-pinned) address selection and every redirect hop of this</span>
-<span class="source-line-no">479</span><span id="line-479">       * client's {@code @Remote} calls, on every first-party transport.</span>
-<span class="source-line-no">480</span><span id="line-480">       *</span>
-<span class="source-line-no">481</span><span id="line-481">       * &lt;p&gt;</span>
-<span class="source-line-no">482</span><span id="line-482">       * The effective allow-list is the &lt;b&gt;union&lt;/b&gt; of these ranges and the system property's ranges (both are</span>
-<span class="source-line-no">483</span><span id="line-483">       * narrow, so the union is too).  Calls accumulate.  An invalid entry is reported by {@link #build()} as an</span>
-<span class="source-line-no">484</span><span id="line-484">       * {@link IllegalArgumentException}.</span>
-<span class="source-line-no">485</span><span id="line-485">       *</span>
-<span class="source-line-no">486</span><span id="line-486">       * @param value The CIDR ranges or single addresses to allow; each element may also hold several comma- or</span>
-<span class="source-line-no">487</span><span id="line-487">       *    whitespace-separated entries.  &lt;jk&gt;null&lt;/jk&gt; or empty adds nothing.</span>
-<span class="source-line-no">488</span><span id="line-488">       * @return This object.</span>
-<span class="source-line-no">489</span><span id="line-489">       */</span>
-<span class="source-line-no">490</span><span id="line-490">      public Builder allowAddressRanges(String...value) {</span>
-<span class="source-line-no">491</span><span id="line-491">         if (value != null)</span>
-<span class="source-line-no">492</span><span id="line-492">            allowedAddressRanges.addAll(Arrays.asList(value));</span>
-<span class="source-line-no">493</span><span id="line-493">         return this;</span>
-<span class="source-line-no">494</span><span id="line-494">      }</span>
-<span class="source-line-no">495</span><span id="line-495"></span>
-<span class="source-line-no">496</span><span id="line-496">      /**</span>
-<span class="source-line-no">497</span><span id="line-497">       * Adds header names that may be replayed against another origin by a redirect.</span>
-<span class="source-line-no">498</span><span id="line-498">       *</span>
-<span class="source-line-no">499</span><span id="line-499">       * &lt;p&gt;</span>
-<span class="source-line-no">500</span><span id="line-500">       * A request replayed against another origin (or across an {@code https} to {@code http} downgrade) keeps only the</span>
-<span class="source-line-no">501</span><span id="line-501">       * headers on {@link RedirectSecurity#forwardOnCrossOrigin()} (content negotiation and framing headers); every other</span>
-<span class="source-line-no">502</span><span id="line-502">       * caller-set header, including custom authentication headers, is removed.  Use this to forward an additional,</span>
-<span class="source-line-no">503</span><span id="line-503">       * non-sensitive header.  Calls accumulate.  Matching is case-insensitive.</span>
-<span class="source-line-no">504</span><span id="line-504">       *</span>
-<span class="source-line-no">505</span><span id="line-505">       * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
-<span class="source-line-no">506</span><span id="line-506">       *    &lt;li class='note'&gt;Applied by the Juneau-controlled redirect loop used for requests under the SSRF guardrail.  Redirect</span>
-<span class="source-line-no">507</span><span id="line-507">       *       guards that a transport installs on its own HTTP client use the built-in list only.</span>
-<span class="source-line-no">508</span><span id="line-508">       * &lt;/ul&gt;</span>
-<span class="source-line-no">509</span><span id="line-509">       *</span>
-<span class="source-line-no">510</span><span id="line-510">       * @param value The header names. &lt;jk&gt;null&lt;/jk&gt; or empty adds nothing.</span>
-<span class="source-line-no">511</span><span id="line-511">       * @return This object.</span>
-<span class="source-line-no">512</span><span id="line-512">       */</span>
-<span class="source-line-no">513</span><span id="line-513">      public Builder redirectForwardHeaders(String...value) {</span>
-<span class="source-line-no">514</span><span id="line-514">         if (value != null)</span>
-<span class="source-line-no">515</span><span id="line-515">            redirectForwardHeaders.addAll(Arrays.asList(value));</span>
-<span class="source-line-no">516</span><span id="line-516">         return this;</span>
-<span class="source-line-no">517</span><span id="line-517">      }</span>
-<span class="source-line-no">518</span><span id="line-518"></span>
-<span class="source-line-no">519</span><span id="line-519">      /**</span>
-<span class="source-line-no">520</span><span id="line-520">       * Controls the built-in {@code X-Request-Id} auto-send interceptor (enabled by default).</span>
-<span class="source-line-no">521</span><span id="line-521">       *</span>
-<span class="source-line-no">522</span><span id="line-522">       * &lt;p&gt;</span>
-<span class="source-line-no">523</span><span id="line-523">       * When enabled, every request that does not already carry an {@code X-Request-Id} header (case-insensitive) is</span>
-<span class="source-line-no">524</span><span id="line-524">       * stamped with a freshly minted version-7 UUID before it is sent, and the server's echoed id is captured on the</span>
-<span class="source-line-no">525</span><span id="line-525">       * response ({@link RestResponse#getRequestId()}).  Set to {@code false} to disable the interceptor entirely:</span>
-<span class="source-line-no">526</span><span id="line-526">       * no id is sent or captured, and a later {@link #interceptors(RestCallInterceptor...)} call does not resurrect</span>
-<span class="source-line-no">527</span><span id="line-527">       * it.  Callers can still set an id per request via {@link RestRequest#requestId(String)}.</span>
-<span class="source-line-no">528</span><span id="line-528">       *</span>
-<span class="source-line-no">529</span><span id="line-529">       * @param value {@code false} to disable the auto-send interceptor. Default {@code true}.</span>
-<span class="source-line-no">530</span><span id="line-530">       * @return This object.</span>
-<span class="source-line-no">531</span><span id="line-531">       * @since 10.0.0</span>
+<span class="source-line-no">021</span><span id="line-21">import static org.apache.juneau.commons.utils.StringUtils.*;</span>
+<span class="source-line-no">022</span><span id="line-22"></span>
+<span class="source-line-no">023</span><span id="line-23">import java.io.*;</span>
+<span class="source-line-no">024</span><span id="line-24">import java.util.*;</span>
+<span class="source-line-no">025</span><span id="line-25">import java.util.function.*;</span>
+<span class="source-line-no">026</span><span id="line-26">import java.util.stream.*;</span>
+<span class="source-line-no">027</span><span id="line-27">import java.util.logging.*;</span>
+<span class="source-line-no">028</span><span id="line-28"></span>
+<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.commons.logging.*;</span>
+<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.commons.http.*;</span>
+<span class="source-line-no">031</span><span id="line-31">import org.apache.juneau.http.*;</span>
+<span class="source-line-no">032</span><span id="line-32">import org.apache.juneau.http.entity.*;</span>
+<span class="source-line-no">033</span><span id="line-33">import org.apache.juneau.http.header.*;</span>
+<span class="source-line-no">034</span><span id="line-34">import org.apache.juneau.http.part.*;</span>
+<span class="source-line-no">035</span><span id="line-35">import org.apache.juneau.http.remote.*;</span>
+<span class="source-line-no">036</span><span id="line-36">import org.apache.juneau.marshall.parser.*;</span>
+<span class="source-line-no">037</span><span id="line-37">import org.apache.juneau.marshall.serializer.*;</span>
+<span class="source-line-no">038</span><span id="line-38">import org.apache.juneau.rest.client.remote.*;</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">/**</span>
+<span class="source-line-no">041</span><span id="line-41"> * Next-generation transport-agnostic REST client.</span>
+<span class="source-line-no">042</span><span id="line-42"> *</span>
+<span class="source-line-no">043</span><span id="line-43"> * &lt;p&gt;</span>
+<span class="source-line-no">044</span><span id="line-44"> * Create instances via {@link #create()} or {@link #builder()}:</span>
+<span class="source-line-no">045</span><span id="line-45"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">046</span><span id="line-46"> *    &lt;jc&gt;// Minimal — uses the built-in JDK HttpClient transport&lt;/jc&gt;</span>
+<span class="source-line-no">047</span><span id="line-47"> *    RestClient &lt;jv&gt;client&lt;/jv&gt; = RestClient.&lt;jsm&gt;create&lt;/jsm&gt;();</span>
+<span class="source-line-no">048</span><span id="line-48"> *</span>
+<span class="source-line-no">049</span><span id="line-49"> *    &lt;jc&gt;// Explicit transport (e.g. for tests)&lt;/jc&gt;</span>
+<span class="source-line-no">050</span><span id="line-50"> *    RestClient &lt;jv&gt;client&lt;/jv&gt; = RestClient.&lt;jsm&gt;builder&lt;/jsm&gt;()</span>
+<span class="source-line-no">051</span><span id="line-51"> *       .transport(&lt;jv&gt;mockTransport&lt;/jv&gt;)</span>
+<span class="source-line-no">052</span><span id="line-52"> *       .header(&lt;js&gt;"Accept"&lt;/js&gt;, &lt;js&gt;"application/json"&lt;/js&gt;)</span>
+<span class="source-line-no">053</span><span id="line-53"> *       .build();</span>
+<span class="source-line-no">054</span><span id="line-54"> * &lt;/p&gt;</span>
+<span class="source-line-no">055</span><span id="line-55"> *</span>
+<span class="source-line-no">056</span><span id="line-56"> * &lt;p&gt;</span>
+<span class="source-line-no">057</span><span id="line-57"> * By default, {@code RestClient} uses {@link JavaHttpTransport} (backed by the JDK's</span>
+<span class="source-line-no">058</span><span id="line-58"> * {@link java.net.http.HttpClient}), which ships built into the {@code juneau-rest-client} artifact and</span>
+<span class="source-line-no">059</span><span id="line-59"> * requires no extra dependencies on Java 11+.  Pulling in one of the optional transport modules</span>
+<span class="source-line-no">060</span><span id="line-60"> * ({@code juneau-rest-client-apache-httpclient-45}, {@code -apache-httpclient-50}, {@code -okhttp},</span>
+<span class="source-line-no">061</span><span id="line-61"> * {@code -jetty}) registers a higher-priority provider via {@link ServiceLoader} that takes</span>
+<span class="source-line-no">062</span><span id="line-62"> * over automatically.  An explicit {@link Builder#transport(HttpTransport)} call always wins.</span>
+<span class="source-line-no">063</span><span id="line-63"> *</span>
+<span class="source-line-no">064</span><span id="line-64"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">065</span><span id="line-65"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/NextGenRestClient"&gt;Next-Generation REST Client&lt;/a&gt;</span>
+<span class="source-line-no">066</span><span id="line-66"> * &lt;/ul&gt;</span>
+<span class="source-line-no">067</span><span id="line-67"> *</span>
+<span class="source-line-no">068</span><span id="line-68"> * @since 9.2.1</span>
+<span class="source-line-no">069</span><span id="line-69"> */</span>
+<span class="source-line-no">070</span><span id="line-70">@SuppressWarnings({</span>
+<span class="source-line-no">071</span><span id="line-71">   "java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants</span>
+<span class="source-line-no">072</span><span id="line-72">   "resource" // transport is closed in RestClient.close(); this class owns it</span>
+<span class="source-line-no">073</span><span id="line-73">})</span>
+<span class="source-line-no">074</span><span id="line-74">public final class RestClient implements Closeable {</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * Default body converters applied in order when {@link RestRequest#body(Object)} is called.</span>
+<span class="source-line-no">078</span><span id="line-78">    *</span>
+<span class="source-line-no">079</span><span id="line-79">    * &lt;p&gt;</span>
+<span class="source-line-no">080</span><span id="line-80">    * Custom converters registered via {@link Builder#bodyConverter(BodyConverter[])} are prepended to this list.</span>
+<span class="source-line-no">081</span><span id="line-81">    * Call {@link Builder#bodyConverters(BodyConverter[])} to replace all defaults.</span>
+<span class="source-line-no">082</span><span id="line-82">    */</span>
+<span class="source-line-no">083</span><span id="line-83">   public static final List&lt;BodyConverter&lt;?&gt;&gt; DEFAULT_BODY_CONVERTERS = List.of(</span>
+<span class="source-line-no">084</span><span id="line-84">      BodyConverter.of(HttpBody.class, TransportBody::of),</span>
+<span class="source-line-no">085</span><span id="line-85">      BodyConverter.of(InputStream.class, is -&gt; TransportBody.of(StreamBody.of(is))),</span>
+<span class="source-line-no">086</span><span id="line-86">      BodyConverter.of(byte[].class, bytes -&gt; TransportBody.of(ByteArrayBody.of(bytes))),</span>
+<span class="source-line-no">087</span><span id="line-87">      BodyConverter.of(File.class, file -&gt; TransportBody.of(FileBody.of(file)))</span>
+<span class="source-line-no">088</span><span id="line-88">   );</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   final HttpTransport transport;</span>
+<span class="source-line-no">091</span><span id="line-91">   final List&lt;HttpHeader&gt; defaultHeaders;</span>
+<span class="source-line-no">092</span><span id="line-92">   final List&lt;HttpPart&gt; defaultQueryData;</span>
+<span class="source-line-no">093</span><span id="line-93">   final String rootUrl;</span>
+<span class="source-line-no">094</span><span id="line-94">   final List&lt;RestCallInterceptor&gt; interceptors;</span>
+<span class="source-line-no">095</span><span id="line-95">   final RichLogger debugLogger;</span>
+<span class="source-line-no">096</span><span id="line-96">   final RestClientDebugFormatter debugFormatter;</span>
+<span class="source-line-no">097</span><span id="line-97">   final List&lt;BodyConverter&lt;?&gt;&gt; bodyConverters;</span>
+<span class="source-line-no">098</span><span id="line-98">   final SerializerSet serializers;</span>
+<span class="source-line-no">099</span><span id="line-99">   final ParserSet parsers;</span>
+<span class="source-line-no">100</span><span id="line-100">   final Serializer defaultSerializer;</span>
+<span class="source-line-no">101</span><span id="line-101">   final Parser defaultParser;</span>
+<span class="source-line-no">102</span><span id="line-102">   final boolean allowPrivateUrls;</span>
+<span class="source-line-no">103</span><span id="line-103">   final RemoteUrlPolicy.AllowedRanges allowedAddressRanges;</span>
+<span class="source-line-no">104</span><span id="line-104">   final List&lt;String&gt; redirectForwardHeaders;</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">   private RestClient(Builder builder) {</span>
+<span class="source-line-no">107</span><span id="line-107">      this.transport = reqnn("transport",</span>
+<span class="source-line-no">108</span><span id="line-108">         builder.transport != null ? builder.transport : discoverTransport());</span>
+<span class="source-line-no">109</span><span id="line-109">      this.defaultHeaders = List.copyOf(builder.defaultHeaders);</span>
+<span class="source-line-no">110</span><span id="line-110">      this.defaultQueryData = List.copyOf(builder.defaultQueryData);</span>
+<span class="source-line-no">111</span><span id="line-111">      this.rootUrl = builder.rootUrl;</span>
+<span class="source-line-no">112</span><span id="line-112">      this.interceptors = buildInterceptors(builder);</span>
+<span class="source-line-no">113</span><span id="line-113">      this.debugLogger = RichLogger.getLogger(builder.debugLoggerName != null ? builder.debugLoggerName : RestClient.class.getName());</span>
+<span class="source-line-no">114</span><span id="line-114">      this.debugFormatter = builder.debugFormatter != null ? builder.debugFormatter : new BasicRestClientDebugFormatter();</span>
+<span class="source-line-no">115</span><span id="line-115">      this.bodyConverters = List.copyOf(builder.bodyConverters);</span>
+<span class="source-line-no">116</span><span id="line-116">      this.serializers = builder.serializers;</span>
+<span class="source-line-no">117</span><span id="line-117">      this.parsers = builder.parsers;</span>
+<span class="source-line-no">118</span><span id="line-118">      this.defaultSerializer = builder.defaultSerializer;</span>
+<span class="source-line-no">119</span><span id="line-119">      this.defaultParser = builder.defaultParser;</span>
+<span class="source-line-no">120</span><span id="line-120">      this.allowPrivateUrls = builder.allowPrivateUrls || Boolean.getBoolean(RemoteUrlPolicy.ALLOW_PRIVATE_URLS_PROPERTY);</span>
+<span class="source-line-no">121</span><span id="line-121">      this.allowedAddressRanges = RemoteUrlPolicy.AllowedRanges.of(builder.allowedAddressRanges.toArray(new String[0]));</span>
+<span class="source-line-no">122</span><span id="line-122">      this.redirectForwardHeaders = List.copyOf(builder.redirectForwardHeaders);</span>
+<span class="source-line-no">123</span><span id="line-123">   }</span>
+<span class="source-line-no">124</span><span id="line-124"></span>
+<span class="source-line-no">125</span><span id="line-125">   /**</span>
+<span class="source-line-no">126</span><span id="line-126">    * Builds the effective interceptor list, prepending the built-in {@code X-Request-Id} auto-send interceptor when</span>
+<span class="source-line-no">127</span><span id="line-127">    * {@link Builder#sendRequestId(boolean)} is enabled (the default).</span>
+<span class="source-line-no">128</span><span id="line-128">    *</span>
+<span class="source-line-no">129</span><span id="line-129">    * &lt;p&gt;</span>
+<span class="source-line-no">130</span><span id="line-130">    * The built-in runs first so its {@code onInit} stamps the id before any caller interceptor observes the request,</span>
+<span class="source-line-no">131</span><span id="line-131">    * and it is additive with {@link Builder#interceptors(RestCallInterceptor...)} rather than replacing it.</span>
+<span class="source-line-no">132</span><span id="line-132">    */</span>
+<span class="source-line-no">133</span><span id="line-133">   private static List&lt;RestCallInterceptor&gt; buildInterceptors(Builder builder) {</span>
+<span class="source-line-no">134</span><span id="line-134">      if (! builder.sendRequestId)</span>
+<span class="source-line-no">135</span><span id="line-135">         return List.copyOf(builder.interceptors);</span>
+<span class="source-line-no">136</span><span id="line-136">      var l = new ArrayList&lt;RestCallInterceptor&gt;(builder.interceptors.size() + 1);</span>
+<span class="source-line-no">137</span><span id="line-137">      l.add(new RequestIdInterceptor());</span>
+<span class="source-line-no">138</span><span id="line-138">      l.addAll(builder.interceptors);</span>
+<span class="source-line-no">139</span><span id="line-139">      return List.copyOf(l);</span>
+<span class="source-line-no">140</span><span id="line-140">   }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   /**</span>
+<span class="source-line-no">143</span><span id="line-143">    * Returns the effective builder/settings-level {@code allowPrivateUrls} opt-in for this client (the logical OR</span>
+<span class="source-line-no">144</span><span id="line-144">    * of {@link Builder#allowPrivateUrls(boolean)} and the {@value RemoteUrlPolicy#ALLOW_PRIVATE_URLS_PROPERTY}</span>
+<span class="source-line-no">145</span><span id="line-145">    * system property).</span>
+<span class="source-line-no">146</span><span id="line-146">    *</span>
+<span class="source-line-no">147</span><span id="line-147">    * &lt;p&gt;</span>
+<span class="source-line-no">148</span><span id="line-148">    * The fully effective per-call value additionally ORs in the {@code @Remote}/{@code @RemoteOp}</span>
+<span class="source-line-no">149</span><span id="line-149">    * {@code allowPrivateUrls} annotation attribute (see {@link Remote#allowPrivateUrls()}).</span>
+<span class="source-line-no">150</span><span id="line-150">    *</span>
+<span class="source-line-no">151</span><span id="line-151">    * @return {@code true} if this client opts into allowing private/loopback/link-local/metadata {@code @Remote} targets.</span>
+<span class="source-line-no">152</span><span id="line-152">    */</span>
+<span class="source-line-no">153</span><span id="line-153">   public boolean isAllowPrivateUrls() {</span>
+<span class="source-line-no">154</span><span id="line-154">      return allowPrivateUrls;</span>
+<span class="source-line-no">155</span><span id="line-155">   }</span>
+<span class="source-line-no">156</span><span id="line-156"></span>
+<span class="source-line-no">157</span><span id="line-157">   /**</span>
+<span class="source-line-no">158</span><span id="line-158">    * Returns the per-client special-purpose address ranges this client re-permits in the SSRF guardrail (see</span>
+<span class="source-line-no">159</span><span id="line-159">    * {@link Builder#allowAddressRanges(String...)}).  They are unioned with the</span>
+<span class="source-line-no">160</span><span id="line-160">    * {@value RemoteUrlPolicy#ALLOW_ADDRESS_RANGES_PROPERTY} system property at each check.</span>
+<span class="source-line-no">161</span><span id="line-161">    *</span>
+<span class="source-line-no">162</span><span id="line-162">    * @return The allowed ranges. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">163</span><span id="line-163">    */</span>
+<span class="source-line-no">164</span><span id="line-164">   public RemoteUrlPolicy.AllowedRanges getAllowedAddressRanges() {</span>
+<span class="source-line-no">165</span><span id="line-165">      return allowedAddressRanges;</span>
+<span class="source-line-no">166</span><span id="line-166">   }</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">   private static HttpTransport discoverTransport() {</span>
+<span class="source-line-no">169</span><span id="line-169">      // Lowest priority value wins; ties resolve to the first discovered provider.</span>
+<span class="source-line-no">170</span><span id="line-170">      return ServiceLoader.load(HttpTransportProvider.class).stream()</span>
+<span class="source-line-no">171</span><span id="line-171">         .map(ServiceLoader.Provider::get)</span>
+<span class="source-line-no">172</span><span id="line-172">         .filter(HttpTransportProvider::isAvailable)</span>
+<span class="source-line-no">173</span><span id="line-173">         .min(Comparator.comparingInt(HttpTransportProvider::getPriority))</span>
+<span class="source-line-no">174</span><span id="line-174">         .map(HttpTransportProvider::create)</span>
+<span class="source-line-no">175</span><span id="line-175">         .orElseGet(JavaHttpTransport::create);  // defensive fallback if META-INF/services was stripped (e.g. uber-jar shading)</span>
+<span class="source-line-no">176</span><span id="line-176">   }</span>
+<span class="source-line-no">177</span><span id="line-177"></span>
+<span class="source-line-no">178</span><span id="line-178">   /**</span>
+<span class="source-line-no">179</span><span id="line-179">    * Creates a new {@link RestClient} using auto-discovered transport.</span>
+<span class="source-line-no">180</span><span id="line-180">    *</span>
+<span class="source-line-no">181</span><span id="line-181">    * @return A new instance. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">182</span><span id="line-182">    */</span>
+<span class="source-line-no">183</span><span id="line-183">   public static RestClient create() {</span>
+<span class="source-line-no">184</span><span id="line-184">      return builder().build();</span>
+<span class="source-line-no">185</span><span id="line-185">   }</span>
+<span class="source-line-no">186</span><span id="line-186"></span>
+<span class="source-line-no">187</span><span id="line-187">   /** Returns a new {@link Builder}. */</span>
+<span class="source-line-no">188</span><span id="line-188">   public static Builder builder() {</span>
+<span class="source-line-no">189</span><span id="line-189">      return new Builder();</span>
+<span class="source-line-no">190</span><span id="line-190">   }</span>
+<span class="source-line-no">191</span><span id="line-191"></span>
+<span class="source-line-no">192</span><span id="line-192">   /**</span>
+<span class="source-line-no">193</span><span id="line-193">    * Creates a GET request to the given URL.</span>
+<span class="source-line-no">194</span><span id="line-194">    *</span>
+<span class="source-line-no">195</span><span id="line-195">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">196</span><span id="line-196">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">197</span><span id="line-197">    */</span>
+<span class="source-line-no">198</span><span id="line-198">   public RestRequest get(String url) {</span>
+<span class="source-line-no">199</span><span id="line-199">      return request("GET", url);</span>
+<span class="source-line-no">200</span><span id="line-200">   }</span>
+<span class="source-line-no">201</span><span id="line-201"></span>
+<span class="source-line-no">202</span><span id="line-202">   /**</span>
+<span class="source-line-no">203</span><span id="line-203">    * Creates a POST request to the given URL.</span>
+<span class="source-line-no">204</span><span id="line-204">    *</span>
+<span class="source-line-no">205</span><span id="line-205">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">206</span><span id="line-206">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">207</span><span id="line-207">    */</span>
+<span class="source-line-no">208</span><span id="line-208">   public RestRequest post(String url) {</span>
+<span class="source-line-no">209</span><span id="line-209">      return request("POST", url);</span>
+<span class="source-line-no">210</span><span id="line-210">   }</span>
+<span class="source-line-no">211</span><span id="line-211"></span>
+<span class="source-line-no">212</span><span id="line-212">   /**</span>
+<span class="source-line-no">213</span><span id="line-213">    * Creates a PUT request to the given URL.</span>
+<span class="source-line-no">214</span><span id="line-214">    *</span>
+<span class="source-line-no">215</span><span id="line-215">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">216</span><span id="line-216">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">217</span><span id="line-217">    */</span>
+<span class="source-line-no">218</span><span id="line-218">   public RestRequest put(String url) {</span>
+<span class="source-line-no">219</span><span id="line-219">      return request("PUT", url);</span>
+<span class="source-line-no">220</span><span id="line-220">   }</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">   /**</span>
+<span class="source-line-no">223</span><span id="line-223">    * Creates a PATCH request to the given URL.</span>
+<span class="source-line-no">224</span><span id="line-224">    *</span>
+<span class="source-line-no">225</span><span id="line-225">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">226</span><span id="line-226">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">227</span><span id="line-227">    */</span>
+<span class="source-line-no">228</span><span id="line-228">   public RestRequest patch(String url) {</span>
+<span class="source-line-no">229</span><span id="line-229">      return request("PATCH", url);</span>
+<span class="source-line-no">230</span><span id="line-230">   }</span>
+<span class="source-line-no">231</span><span id="line-231"></span>
+<span class="source-line-no">232</span><span id="line-232">   /**</span>
+<span class="source-line-no">233</span><span id="line-233">    * Creates a DELETE request to the given URL.</span>
+<span class="source-line-no">234</span><span id="line-234">    *</span>
+<span class="source-line-no">235</span><span id="line-235">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">236</span><span id="line-236">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">237</span><span id="line-237">    */</span>
+<span class="source-line-no">238</span><span id="line-238">   public RestRequest delete(String url) {</span>
+<span class="source-line-no">239</span><span id="line-239">      return request("DELETE", url);</span>
+<span class="source-line-no">240</span><span id="line-240">   }</span>
+<span class="source-line-no">241</span><span id="line-241"></span>
+<span class="source-line-no">242</span><span id="line-242">   /**</span>
+<span class="source-line-no">243</span><span id="line-243">    * Creates a HEAD request to the given URL.</span>
+<span class="source-line-no">244</span><span id="line-244">    *</span>
+<span class="source-line-no">245</span><span id="line-245">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">246</span><span id="line-246">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">247</span><span id="line-247">    */</span>
+<span class="source-line-no">248</span><span id="line-248">   public RestRequest head(String url) {</span>
+<span class="source-line-no">249</span><span id="line-249">      return request("HEAD", url);</span>
+<span class="source-line-no">250</span><span id="line-250">   }</span>
+<span class="source-line-no">251</span><span id="line-251"></span>
+<span class="source-line-no">252</span><span id="line-252">   /**</span>
+<span class="source-line-no">253</span><span id="line-253">    * Creates a request with the given HTTP method and URL.</span>
+<span class="source-line-no">254</span><span id="line-254">    *</span>
+<span class="source-line-no">255</span><span id="line-255">    * @param method The HTTP method. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">256</span><span id="line-256">    * @param url The target URL. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">257</span><span id="line-257">    * @return A new {@link RestRequest}. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">258</span><span id="line-258">    */</span>
+<span class="source-line-no">259</span><span id="line-259">   public RestRequest request(String method, String url) {</span>
+<span class="source-line-no">260</span><span id="line-260">      reqnn("method", method);</span>
+<span class="source-line-no">261</span><span id="line-261">      reqnn("url", url);</span>
+<span class="source-line-no">262</span><span id="line-262">      var resolvedUrl = rootUrl != null &amp;&amp; !url.contains("://") ? rootUrl + url : url;</span>
+<span class="source-line-no">263</span><span id="line-263">      return new RestRequest(this, method, resolvedUrl);</span>
+<span class="source-line-no">264</span><span id="line-264">   }</span>
+<span class="source-line-no">265</span><span id="line-265"></span>
+<span class="source-line-no">266</span><span id="line-266">   /**</span>
+<span class="source-line-no">267</span><span id="line-267">    * Returns the underlying transport used by this client.</span>
+<span class="source-line-no">268</span><span id="line-268">    *</span>
+<span class="source-line-no">269</span><span id="line-269">    * @return The transport. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">270</span><span id="line-270">    */</span>
+<span class="source-line-no">271</span><span id="line-271">   public HttpTransport getTransport() {</span>
+<span class="source-line-no">272</span><span id="line-272">      return transport;</span>
+<span class="source-line-no">273</span><span id="line-273">   }</span>
+<span class="source-line-no">274</span><span id="line-274"></span>
+<span class="source-line-no">275</span><span id="line-275">   /**</span>
+<span class="source-line-no">276</span><span id="line-276">    * Returns the explicitly-configured default serializer used for outbound bodies when the format is not otherwise</span>
+<span class="source-line-no">277</span><span id="line-277">    * discernable.</span>
+<span class="source-line-no">278</span><span id="line-278">    *</span>
+<span class="source-line-no">279</span><span id="line-279">    * &lt;p&gt;</span>
+<span class="source-line-no">280</span><span id="line-280">    * Only an explicit default set via {@link Builder#defaultSerializer(Serializer)} is honored — there is no implicit</span>
+<span class="source-line-no">281</span><span id="line-281">    * JSON fallback and no lone-registered-entry fallback.  A fully-unconfigured client returns {@link Optional#empty()}.</span>
+<span class="source-line-no">282</span><span id="line-282">    *</span>
+<span class="source-line-no">283</span><span id="line-283">    * @return The configured default serializer, or {@link Optional#empty()} if none was set.</span>
+<span class="source-line-no">284</span><span id="line-284">    */</span>
+<span class="source-line-no">285</span><span id="line-285">   public Optional&lt;Serializer&gt; getDefaultSerializer() {</span>
+<span class="source-line-no">286</span><span id="line-286">      return o(defaultSerializer);</span>
+<span class="source-line-no">287</span><span id="line-287">   }</span>
+<span class="source-line-no">288</span><span id="line-288"></span>
+<span class="source-line-no">289</span><span id="line-289">   /**</span>
+<span class="source-line-no">290</span><span id="line-290">    * Returns the parser matching the given response {@code Content-Type}, or the explicitly-configured default parser.</span>
+<span class="source-line-no">291</span><span id="line-291">    *</span>
+<span class="source-line-no">292</span><span id="line-292">    * &lt;p&gt;</span>
+<span class="source-line-no">293</span><span id="line-293">    * Resolution precedence: an exact media-type match against the client's {@link ParserSet} wins; otherwise the</span>
+<span class="source-line-no">294</span><span id="line-294">    * explicitly-configured {@link Builder#defaultParser(Parser) default parser} is used; otherwise</span>
+<span class="source-line-no">295</span><span id="line-295">    * {@link Optional#empty()} is returned.  There is no implicit JSON fallback and no lone-registered-entry fallback,</span>
+<span class="source-line-no">296</span><span id="line-296">    * so a fully-unconfigured client resolves to empty (callers throw &lt;c&gt;415 Unsupported Media Type&lt;/c&gt;).</span>
+<span class="source-line-no">297</span><span id="line-297">    *</span>
+<span class="source-line-no">298</span><span id="line-298">    * @param contentType The response {@code Content-Type} header value. May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">299</span><span id="line-299">    * @return The matching parser, or {@link Optional#empty()} if nothing matched and no default parser is configured.</span>
+<span class="source-line-no">300</span><span id="line-300">    */</span>
+<span class="source-line-no">301</span><span id="line-301">   public Optional&lt;Parser&gt; getMatchingParser(String contentType) {</span>
+<span class="source-line-no">302</span><span id="line-302">      if (parsers != null &amp;&amp; contentType != null) {</span>
+<span class="source-line-no">303</span><span id="line-303">         var p = parsers.getParser(contentType);</span>
+<span class="source-line-no">304</span><span id="line-304">         if (p.isPresent())</span>
+<span class="source-line-no">305</span><span id="line-305">            return p;</span>
+<span class="source-line-no">306</span><span id="line-306">      }</span>
+<span class="source-line-no">307</span><span id="line-307">      return o(defaultParser);</span>
+<span class="source-line-no">308</span><span id="line-308">   }</span>
+<span class="source-line-no">309</span><span id="line-309"></span>
+<span class="source-line-no">310</span><span id="line-310">   /**</span>
+<span class="source-line-no">311</span><span id="line-311">    * Returns the registered request serializer matching the given media type, or {@link Optional#empty()} if none matches.</span>
+<span class="source-line-no">312</span><span id="line-312">    *</span>
+<span class="source-line-no">313</span><span id="line-313">    * &lt;p&gt;</span>
+<span class="source-line-no">314</span><span id="line-314">    * Unlike {@link #getDefaultSerializer()}, this method performs media-type-driven &lt;i&gt;selection&lt;/i&gt; against the</span>
+<span class="source-line-no">315</span><span id="line-315">    * client's {@link SerializerSet} (via {@link SerializerSet#getSerializer(String)}) and returns</span>
+<span class="source-line-no">316</span><span id="line-316">    * {@link Optional#empty()} on no match so the caller can apply the locked no-match fallback (use the default</span>
+<span class="source-line-no">317</span><span id="line-317">    * serializer but still send the overridden {@code Content-Type} label).  An explicitly-configured single default</span>
+<span class="source-line-no">318</span><span id="line-318">    * serializer is also consulted when no set is registered.</span>
+<span class="source-line-no">319</span><span id="line-319">    *</span>
+<span class="source-line-no">320</span><span id="line-320">    * @param mediaType The desired request media type. May be &lt;jk&gt;null&lt;/jk&gt;/empty.</span>
+<span class="source-line-no">321</span><span id="line-321">    * @return The matching serializer, or {@link Optional#empty()} if no registered serializer matches.</span>
+<span class="source-line-no">322</span><span id="line-322">    */</span>
+<span class="source-line-no">323</span><span id="line-323">   public Optional&lt;Serializer&gt; getSerializerForMediaType(String mediaType) {</span>
+<span class="source-line-no">324</span><span id="line-324">      if (isEmpty(mediaType) || serializers == null)</span>
+<span class="source-line-no">325</span><span id="line-325">         return oe();</span>
+<span class="source-line-no">326</span><span id="line-326">      return serializers.getSerializer(mediaType);</span>
+<span class="source-line-no">327</span><span id="line-327">   }</span>
+<span class="source-line-no">328</span><span id="line-328"></span>
+<span class="source-line-no">329</span><span id="line-329">   /**</span>
+<span class="source-line-no">330</span><span id="line-330">    * Returns the registered parser matching the given media type, or {@link Optional#empty()} if none matches.</span>
+<span class="source-line-no">331</span><span id="line-331">    *</span>
+<span class="source-line-no">332</span><span id="line-332">    * &lt;p&gt;</span>
+<span class="source-line-no">333</span><span id="line-333">    * Used by the next-gen {@code RemoteClient} as the {@code accept} fallback parser: it is consulted only when the</span>
+<span class="source-line-no">334</span><span id="line-334">    * response {@code Content-Type} matched no registered parser (or the response was unlabeled).  Returns</span>
+<span class="source-line-no">335</span><span id="line-335">    * {@link Optional#empty()} on no match so the caller can fall back to the default parser.</span>
+<span class="source-line-no">336</span><span id="line-336">    *</span>
+<span class="source-line-no">337</span><span id="line-337">    * @param mediaType The desired parse media type. May be &lt;jk&gt;null&lt;/jk&gt;/empty.</span>
+<span class="source-line-no">338</span><span id="line-338">    * @return The matching parser, or {@link Optional#empty()} if no registered parser matches.</span>
+<span class="source-line-no">339</span><span id="line-339">    */</span>
+<span class="source-line-no">340</span><span id="line-340">   public Optional&lt;Parser&gt; getParserForMediaType(String mediaType) {</span>
+<span class="source-line-no">341</span><span id="line-341">      if (isEmpty(mediaType) || parsers == null)</span>
+<span class="source-line-no">342</span><span id="line-342">         return oe();</span>
+<span class="source-line-no">343</span><span id="line-343">      return parsers.getParser(mediaType);</span>
+<span class="source-line-no">344</span><span id="line-344">   }</span>
+<span class="source-line-no">345</span><span id="line-345"></span>
+<span class="source-line-no">346</span><span id="line-346">   /**</span>
+<span class="source-line-no">347</span><span id="line-347">    * Returns the default {@code Accept} header value advertising what this client can read.</span>
+<span class="source-line-no">348</span><span id="line-348">    *</span>
+<span class="source-line-no">349</span><span id="line-349">    * @return The default {@code Accept} header value, or &lt;jk&gt;null&lt;/jk&gt; if no parsers and no default parser are</span>
+<span class="source-line-no">350</span><span id="line-350">    *    configured (no implicit {@code application/json} fallback).</span>
+<span class="source-line-no">351</span><span id="line-351">    */</span>
+<span class="source-line-no">352</span><span id="line-352">   public String getDefaultAccept() {</span>
+<span class="source-line-no">353</span><span id="line-353">      if (parsers != null) {</span>
+<span class="source-line-no">354</span><span id="line-354">         var mts = parsers.getSupportedMediaTypes();</span>
+<span class="source-line-no">355</span><span id="line-355">         if (! mts.isEmpty())</span>
+<span class="source-line-no">356</span><span id="line-356">            return mts.stream().map(MediaType::toString).collect(Collectors.joining(", "));</span>
+<span class="source-line-no">357</span><span id="line-357">      }</span>
+<span class="source-line-no">358</span><span id="line-358">      if (defaultParser != null) {</span>
+<span class="source-line-no">359</span><span id="line-359">         var mts = defaultParser.getMediaTypes();</span>
+<span class="source-line-no">360</span><span id="line-360">         if (! mts.isEmpty())</span>
+<span class="source-line-no">361</span><span id="line-361">            return mts.stream().map(MediaType::toString).collect(Collectors.joining(", "));</span>
+<span class="source-line-no">362</span><span id="line-362">      }</span>
+<span class="source-line-no">363</span><span id="line-363">      return null;</span>
+<span class="source-line-no">364</span><span id="line-364">   }</span>
+<span class="source-line-no">365</span><span id="line-365"></span>
+<span class="source-line-no">366</span><span id="line-366">   /**</span>
+<span class="source-line-no">367</span><span id="line-367">    * Creates a Java proxy for the given {@link Remote}-annotated interface.</span>
+<span class="source-line-no">368</span><span id="line-368">    *</span>
+<span class="source-line-no">369</span><span id="line-369">    * &lt;p&gt;</span>
+<span class="source-line-no">370</span><span id="line-370">    * Each method call on the returned proxy will be translated into an HTTP request using this client.</span>
+<span class="source-line-no">371</span><span id="line-371">    *</span>
+<span class="source-line-no">372</span><span id="line-372">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">373</span><span id="line-373">    *    UserService &lt;jv&gt;svc&lt;/jv&gt; = client.remote(UserService.&lt;jk&gt;class&lt;/jk&gt;);</span>
+<span class="source-line-no">374</span><span id="line-374">    *    String &lt;jv&gt;user&lt;/jv&gt; = &lt;jv&gt;svc&lt;/jv&gt;.getUser(&lt;js&gt;"42"&lt;/js&gt;);</span>
+<span class="source-line-no">375</span><span id="line-375">    * &lt;/p&gt;</span>
+<span class="source-line-no">376</span><span id="line-376">    *</span>
+<span class="source-line-no">377</span><span id="line-377">    * @param &lt;T&gt; The interface type.</span>
+<span class="source-line-no">378</span><span id="line-378">    * @param iface The interface class. Must be annotated with {@link Remote}. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">379</span><span id="line-379">    * @return A proxy instance backed by this client. Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">380</span><span id="line-380">    * @throws IllegalArgumentException If {@code iface} is not an interface or not annotated with {@code @Remote}.</span>
+<span class="source-line-no">381</span><span id="line-381">    */</span>
+<span class="source-line-no">382</span><span id="line-382">   public &lt;T&gt; T remote(Class&lt;T&gt; iface) {</span>
+<span class="source-line-no">383</span><span id="line-383">      return new RemoteClient(this).create(iface);</span>
+<span class="source-line-no">384</span><span id="line-384">   }</span>
+<span class="source-line-no">385</span><span id="line-385"></span>
+<span class="source-line-no">386</span><span id="line-386">   @Override /* Closeable */</span>
+<span class="source-line-no">387</span><span id="line-387">   public void close() throws IOException {</span>
+<span class="source-line-no">388</span><span id="line-388">      transport.close();</span>
+<span class="source-line-no">389</span><span id="line-389">   }</span>
+<span class="source-line-no">390</span><span id="line-390"></span>
+<span class="source-line-no">391</span><span id="line-391">   // -----------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">392</span><span id="line-392">   // Builder</span>
+<span class="source-line-no">393</span><span id="line-393">   // -----------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">394</span><span id="line-394"></span>
+<span class="source-line-no">395</span><span id="line-395">   /**</span>
+<span class="source-line-no">396</span><span id="line-396">    * Fluent builder for {@link RestClient}.</span>
+<span class="source-line-no">397</span><span id="line-397">    *</span>
+<span class="source-line-no">398</span><span id="line-398">    * @since 9.2.1</span>
+<span class="source-line-no">399</span><span id="line-399">    */</span>
+<span class="source-line-no">400</span><span id="line-400">   public static final class Builder {</span>
+<span class="source-line-no">401</span><span id="line-401"></span>
+<span class="source-line-no">402</span><span id="line-402">      HttpTransport transport;</span>
+<span class="source-line-no">403</span><span id="line-403">      final List&lt;HttpHeader&gt; defaultHeaders = l();</span>
+<span class="source-line-no">404</span><span id="line-404">      final List&lt;HttpPart&gt; defaultQueryData = l();</span>
+<span class="source-line-no">405</span><span id="line-405">      String rootUrl;</span>
+<span class="source-line-no">406</span><span id="line-406">      final List&lt;RestCallInterceptor&gt; interceptors = l();</span>
+<span class="source-line-no">407</span><span id="line-407">      RestClientDebugFormatter debugFormatter;</span>
+<span class="source-line-no">408</span><span id="line-408">      String debugLoggerName;</span>
+<span class="source-line-no">409</span><span id="line-409">      List&lt;BodyConverter&lt;?&gt;&gt; bodyConverters = new ArrayList&lt;&gt;(DEFAULT_BODY_CONVERTERS);</span>
+<span class="source-line-no">410</span><span id="line-410">      SerializerSet serializers;</span>
+<span class="source-line-no">411</span><span id="line-411">      ParserSet parsers;</span>
+<span class="source-line-no">412</span><span id="line-412">      Serializer defaultSerializer;</span>
+<span class="source-line-no">413</span><span id="line-413">      Parser defaultParser;</span>
+<span class="source-line-no">414</span><span id="line-414">      final List&lt;Serializer&gt; serializerList = l();</span>
+<span class="source-line-no">415</span><span id="line-415">      final List&lt;Parser&gt; parserList = l();</span>
+<span class="source-line-no">416</span><span id="line-416">      boolean allowPrivateUrls;</span>
+<span class="source-line-no">417</span><span id="line-417">      final List&lt;String&gt; allowedAddressRanges = l();</span>
+<span class="source-line-no">418</span><span id="line-418">      final List&lt;String&gt; redirectForwardHeaders = l();</span>
+<span class="source-line-no">419</span><span id="line-419">      boolean sendRequestId = true;</span>
+<span class="source-line-no">420</span><span id="line-420"></span>
+<span class="source-line-no">421</span><span id="line-421">      private Builder() {}</span>
+<span class="source-line-no">422</span><span id="line-422"></span>
+<span class="source-line-no">423</span><span id="line-423">      /**</span>
+<span class="source-line-no">424</span><span id="line-424">       * Sets the HTTP transport to use.</span>
+<span class="source-line-no">425</span><span id="line-425">       *</span>
+<span class="source-line-no">426</span><span id="line-426">       * &lt;p&gt;</span>
+<span class="source-line-no">427</span><span id="line-427">       * If not set, {@link RestClient} discovers a transport via {@link ServiceLoader}.  When no</span>
+<span class="source-line-no">428</span><span id="line-428">       * sibling transport module is on the classpath, the built-in {@link JavaHttpTransport} (backed by the JDK's</span>
+<span class="source-line-no">429</span><span id="line-429">       * {@link java.net.http.HttpClient}) is used as the default.</span>
+<span class="source-line-no">430</span><span id="line-430">       *</span>
+<span class="source-line-no">431</span><span id="line-431">       * @param value The transport. Can be &lt;jk&gt;null&lt;/jk&gt; (a transport is auto-discovered via {@link ServiceLoader}).</span>
+<span class="source-line-no">432</span><span id="line-432">       * @return This object.</span>
+<span class="source-line-no">433</span><span id="line-433">       */</span>
+<span class="source-line-no">434</span><span id="line-434">      public Builder transport(HttpTransport value) {</span>
+<span class="source-line-no">435</span><span id="line-435">         transport = value;</span>
+<span class="source-line-no">436</span><span id="line-436">         return this;</span>
+<span class="source-line-no">437</span><span id="line-437">      }</span>
+<span class="source-line-no">438</span><span id="line-438"></span>
+<span class="source-line-no">439</span><span id="line-439">      /**</span>
+<span class="source-line-no">440</span><span id="line-440">       * Sets a root URL prefix applied to all relative request URLs (those without {@code ://}).</span>
+<span class="source-line-no">441</span><span id="line-441">       *</span>
+<span class="source-line-no">442</span><span id="line-442">       * @param value The root URL (e.g. {@code "https://api.example.com/v1"}). May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">443</span><span id="line-443">       * @return This object.</span>
+<span class="source-line-no">444</span><span id="line-444">       */</span>
+<span class="source-line-no">445</span><span id="line-445">      public Builder rootUrl(String value) {</span>
+<span class="source-line-no">446</span><span id="line-446">         rootUrl = value;</span>
+<span class="source-line-no">447</span><span id="line-447">         return this;</span>
+<span class="source-line-no">448</span><span id="line-448">      }</span>
+<span class="source-line-no">449</span><span id="line-449"></span>
+<span class="source-line-no">450</span><span id="line-450">      /**</span>
+<span class="source-line-no">451</span><span id="line-451">       * Opts every {@code @Remote}/{@code @Url} call made through this client out of the default deny-private SSRF</span>
+<span class="source-line-no">452</span><span id="line-452">       * guardrail (see {@code org.apache.juneau.http.remote.RemoteUrlPolicy}), for local-dev/intranet targets that</span>
+<span class="source-line-no">453</span><span id="line-453">       * are intentionally private.</span>
+<span class="source-line-no">454</span><span id="line-454">       *</span>
+<span class="source-line-no">455</span><span id="line-455">       * &lt;p&gt;</span>
+<span class="source-line-no">456</span><span id="line-456">       * The effective per-call value is the logical OR of this setting, the</span>
+<span class="source-line-no">457</span><span id="line-457">       * {@value RemoteUrlPolicy#ALLOW_PRIVATE_URLS_PROPERTY} system property, and the {@code @Remote}/{@code @RemoteOp}</span>
+<span class="source-line-no">458</span><span id="line-458">       * {@code allowPrivateUrls} annotation attribute: any one of the three opting in is sufficient. The {@code http}/</span>
+<span class="source-line-no">459</span><span id="line-459">       * {@code https} scheme requirement is unaffected.</span>
+<span class="source-line-no">460</span><span id="line-460">       *</span>
+<span class="source-line-no">461</span><span id="line-461">       * @param value {@code true} to allow private/loopback/link-local/metadata {@code @Remote} targets. Default {@code false}.</span>
+<span class="source-line-no">462</span><span id="line-462">       * @return This object.</span>
+<span class="source-line-no">463</span><span id="line-463">       */</span>
+<span class="source-line-no">464</span><span id="line-464">      public Builder allowPrivateUrls(boolean value) {</span>
+<span class="source-line-no">465</span><span id="line-465">         allowPrivateUrls = value;</span>
+<span class="source-line-no">466</span><span id="line-466">         return this;</span>
+<span class="source-line-no">467</span><span id="line-467">      }</span>
+<span class="source-line-no">468</span><span id="line-468"></span>
+<span class="source-line-no">469</span><span id="line-469">      /**</span>
+<span class="source-line-no">470</span><span id="line-470">       * Re-permits, for this client only, addresses that the default SSRF guardrail denies solely because they fall in</span>
+<span class="source-line-no">471</span><span id="line-471">       * one of the special-purpose ranges &lt;c&gt;192.0.0.0/24&lt;/c&gt;, &lt;c&gt;198.18.0.0/15&lt;/c&gt;, &lt;c&gt;224.0.0.0/4&lt;/c&gt;,</span>
+<span class="source-line-no">472</span><span id="line-472">       * &lt;c&gt;240.0.0.0/4&lt;/c&gt; or &lt;c&gt;ff00::/8&lt;/c&gt; (for example a lab or appliance network on &lt;c&gt;198.18.0.0/15&lt;/c&gt;).</span>
+<span class="source-line-no">473</span><span id="line-473">       *</span>
+<span class="source-line-no">474</span><span id="line-474">       * &lt;p&gt;</span>
+<span class="source-line-no">475</span><span id="line-475">       * This is the per-client counterpart of the {@value RemoteUrlPolicy#ALLOW_ADDRESS_RANGES_PROPERTY} system</span>
+<span class="source-line-no">476</span><span id="line-476">       * property and has exactly its narrow semantics: every entry (a CIDR range or a single address, parsed as a</span>
+<span class="source-line-no">477</span><span id="line-477">       * literal with no DNS lookup) must lie entirely inside one of those five ranges, and it never re-permits</span>
+<span class="source-line-no">478</span><span id="line-478">       * loopback, link-local/metadata (&lt;c&gt;169.254.169.254&lt;/c&gt;), private, CGNAT or any other denied address.  It applies</span>
+<span class="source-line-no">479</span><span id="line-479">       * to the literal-host check, the connect-time (DNS-pinned) address selection and every redirect hop of this</span>
+<span class="source-line-no">480</span><span id="line-480">       * client's {@code @Remote} calls, on every first-party transport.</span>
+<span class="source-line-no">481</span><span id="line-481">       *</span>
+<span class="source-line-no">482</span><span id="line-482">       * &lt;p&gt;</span>
+<span class="source-line-no">483</span><span id="line-483">       * The effective allow-list is the &lt;b&gt;union&lt;/b&gt; of these ranges and the system property's ranges (both are</span>
+<span class="source-line-no">484</span><span id="line-484">       * narrow, so the union is too).  Calls accumulate.  An invalid entry is reported by {@link #build()} as an</span>
+<span class="source-line-no">485</span><span id="line-485">       * {@link IllegalArgumentException}.</span>
+<span class="source-line-no">486</span><span id="line-486">       *</span>
+<span class="source-line-no">487</span><span id="line-487">       * @param value The CIDR ranges or single addresses to allow; each element may also hold several comma- or</span>
+<span class="source-line-no">488</span><span id="line-488">       *    whitespace-separated entries.  &lt;jk&gt;null&lt;/jk&gt; or empty adds nothing.</span>
+<span class="source-line-no">489</span><span id="line-489">       * @return This object.</span>
+<span class="source-line-no">490</span><span id="line-490">       */</span>
+<span class="source-line-no">491</span><span id="line-491">      public Builder allowAddressRanges(String...value) {</span>
+<span class="source-line-no">492</span><span id="line-492">         if (value != null)</span>
+<span class="source-line-no">493</span><span id="line-493">            allowedAddressRanges.addAll(Arrays.asList(value));</span>
+<span class="source-line-no">494</span><span id="line-494">         return this;</span>
+<span class="source-line-no">495</span><span id="line-495">      }</span>
+<span class="source-line-no">496</span><span id="line-496"></span>
+<span class="source-line-no">497</span><span id="line-497">      /**</span>
+<span class="source-line-no">498</span><span id="line-498">       * Adds header names that may be replayed against another origin by a redirect.</span>
+<span class="source-line-no">499</span><span id="line-499">       *</span>
+<span class="source-line-no">500</span><span id="line-500">       * &lt;p&gt;</span>
+<span class="source-line-no">501</span><span id="line-501">       * A request replayed against another origin (or across an {@code https} to {@code http} downgrade) keeps only the</span>
+<span class="source-line-no">502</span><span id="line-502">       * headers on {@link RedirectSecurity#forwardOnCrossOrigin()} (content negotiation and framing headers); every other</span>
+<span class="source-line-no">503</span><span id="line-503">       * caller-set header, including custom authentication headers, is removed.  Use this to forward an additional,</span>
+<span class="source-line-no">504</span><span id="line-504">       * non-sensitive header.  Calls accumulate.  Matching is case-insensitive.</span>
+<span class="source-line-no">505</span><span id="line-505">       *</span>
+<span class="source-line-no">506</span><span id="line-506">       * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">507</span><span id="line-507">       *    &lt;li class='note'&gt;Applied by the Juneau-controlled redirect loop used for requests under the SSRF guardrail.  Redirect</span>
+<span class="source-line-no">508</span><span id="line-508">       *       guards that a transport installs on its own HTTP client use the built-in list only.</span>
+<span class="source-line-no">509</span><span id="line-509">       * &lt;/ul&gt;</span>
+<span class="source-line-no">510</span><span id="line-510">       *</span>
+<span class="source-line-no">511</span><span id="line-511">       * @param value The header names. &lt;jk&gt;null&lt;/jk&gt; or empty adds nothing.</span>
+<span class="source-line-no">512</span><span id="line-512">       * @return This object.</span>
+<span class="source-line-no">513</span><span id="line-513">       */</span>
+<span class="source-line-no">514</span><span id="line-514">      public Builder redirectForwardHeaders(String...value) {</span>
+<span class="source-line-no">515</span><span id="line-515">         if (value != null)</span>
+<span class="source-line-no">516</span><span id="line-516">            redirectForwardHeaders.addAll(Arrays.asList(value));</span>
+<span class="source-line-no">517</span><span id="line-517">         return this;</span>
+<span class="source-line-no">518</span><span id="line-518">      }</span>
+<span class="source-line-no">519</span><span id="line-519"></span>
+<span class="source-line-no">520</span><span id="line-520">      /**</span>
+<span class="source-line-no">521</span><span id="line-521">       * Controls the built-in {@code X-Request-Id} auto-send interceptor (enabled by default).</span>
+<span class="source-line-no">522</span><span id="line-522">       *</span>
+<span class="source-line-no">523</span><span id="line-523">       * &lt;p&gt;</span>
+<span class="source-line-no">524</span><span id="line-524">       * When enabled, every request that does not already carry an {@code X-Request-Id} header (case-insensitive) is</span>
+<span class="source-line-no">525</span><span id="line-525">       * stamped with a freshly minted version-7 UUID before it is sent, and the server's echoed id is captured on the</span>
+<span class="source-line-no">526</span><span id="line-526">       * response ({@link RestResponse#getRequestId()}).  Set to {@code false} to disable the interceptor entirely:</span>
+<span class="source-line-no">527</span><span id="line-527">       * no id is sent or captured, and a later {@link #interceptors(RestCallInterceptor...)} call does not resurrect</span>
+<span class="source-line-no">528</span><span id="line-528">       * it.  Callers can still set an id per request via {@link RestRequest#requestId(String)}.</span>
+<span class="source-line-no">529</span><span id="line-529">       *</span>
+<span class="source-line-no">530</span><span id="line-530">       * @param value {@code false} to disable the auto-send interceptor. Default {@code true}.</span>
+<span class="source-line-no">531</span><span id="line-531">       * @return This object.</span>
 <span class="source-line-no">532</span><span id="line-532">       */</span>
 <span class="source-line-no">533</span><span id="line-533">      public Builder sendRequestId(boolean value) {</span>
 <span class="source-line-no">534</span><span id="line-534">         sendRequestId = value;</span>

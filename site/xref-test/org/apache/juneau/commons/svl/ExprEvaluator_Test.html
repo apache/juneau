@@ -99,8 +99,8 @@
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  		@Override <strong class="jxr_keyword">public</strong> String resolve(VarResolverSession session, String key) { <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(<span class="jxr_string">"kaboom"</span>); }
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  	}
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver LENIENT = VarResolver.create().defaultVars().defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> Fall()).vars(<strong class="jxr_keyword">new</strong> Var_ResolveValue_Test.Multi(), <strong class="jxr_keyword">new</strong> BoomVar()).build();
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver STRICT = VarResolver.create().defaultVars().defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> Fall()).vars(<strong class="jxr_keyword">new</strong> Var_ResolveValue_Test.Multi(), <strong class="jxr_keyword">new</strong> BoomVar()).strict(<strong class="jxr_keyword">true</strong>).build();
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver LENIENT = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultVars().defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> Fall()).vars(<strong class="jxr_keyword">new</strong> Var_ResolveValue_Test.Multi(), <strong class="jxr_keyword">new</strong> BoomVar()).build();
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver STRICT = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultVars().defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> Fall()).vars(<strong class="jxr_keyword">new</strong> Var_ResolveValue_Test.Multi(), <strong class="jxr_keyword">new</strong> BoomVar()).strict(<strong class="jxr_keyword">true</strong>).build();
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; root() {
 <a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">var</strong> m = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
@@ -318,11 +318,11 @@
 <a class="jxr_linenumber" name="L310" href="#L310">310</a> 	}
 <a class="jxr_linenumber" name="L311" href="#L311">311</a> 
 <a class="jxr_linenumber" name="L312" href="#L312">312</a> 	@Test <strong class="jxr_keyword">void</strong> e05_limits() {
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">var</strong> small = VarResolver.create().defaultFunctions().maxCollectionSize(2).build();
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">var</strong> smallStrict = VarResolver.create().defaultFunctions().maxCollectionSize(2).strict(<strong class="jxr_keyword">true</strong>).build();
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">var</strong> small = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().maxCollectionSize(2).build();
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">var</strong> smallStrict = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().maxCollectionSize(2).strict(<strong class="jxr_keyword">true</strong>).build();
 <a class="jxr_linenumber" name="L315" href="#L315">315</a> 		assertEquals(List.of(1L, 2L), ev(small, <span class="jxr_string">"list.![this]"</span>));
 <a class="jxr_linenumber" name="L316" href="#L316">316</a> 		assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; ev(smallStrict, <span class="jxr_string">"list.![this]"</span>));
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		<strong class="jxr_keyword">var</strong> shallow = VarResolver.create().defaultFunctions().maxExprDepth(2).build();
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		<strong class="jxr_keyword">var</strong> shallow = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().maxExprDepth(2).build();
 <a class="jxr_linenumber" name="L318" href="#L318">318</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; ev(shallow, <span class="jxr_string">"people.![list.![list.![this]]]"</span>));
 <a class="jxr_linenumber" name="L319" href="#L319">319</a> 		assertTrue(e.getMessage().contains(<span class="jxr_string">"nested too deeply"</span>), e.getMessage());
 <a class="jxr_linenumber" name="L320" href="#L320">320</a> 	}
@@ -330,8 +330,8 @@
 <a class="jxr_linenumber" name="L322" href="#L322">322</a> 	@Test <strong class="jxr_keyword">void</strong> e06_selectProjectDeniedBeforeIteration() {
 <a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<em class="jxr_comment">// Only $op.project is registered, so $op.select is denied.</em>
 <a class="jxr_linenumber" name="L324" href="#L324">324</a> 		Cnt.N.set(0);
-<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">var</strong> noSelect = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> OpFunctions.Project()).strict(<strong class="jxr_keyword">true</strong>).build();
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		<strong class="jxr_keyword">var</strong> noSelectLenient = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> OpFunctions.Project()).build();
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">var</strong> noSelect = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> OpFunctions.Project()).strict(<strong class="jxr_keyword">true</strong>).build();
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		<strong class="jxr_keyword">var</strong> noSelectLenient = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> OpFunctions.Project()).build();
 <a class="jxr_linenumber" name="L327" href="#L327">327</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; ev(noSelect, <span class="jxr_string">"list.?[cnt(true)]"</span>));
 <a class="jxr_linenumber" name="L328" href="#L328">328</a> 		assertTrue(e.getMessage().contains(<span class="jxr_string">"$op.select"</span>), e.getMessage());
 <a class="jxr_linenumber" name="L329" href="#L329">329</a> 		assertThrows(ExprEvaluator.FallThrough.<strong class="jxr_keyword">class</strong>, () -&gt; ev(noSelectLenient, <span class="jxr_string">"list.?[cnt(true)]"</span>));
@@ -339,7 +339,7 @@
 <a class="jxr_linenumber" name="L331" href="#L331">331</a> 		assertEquals(List.of(1L, 1L, 1L, 1L), ev(noSelectLenient, <span class="jxr_string">"list.![cnt(1)]"</span>));
 <a class="jxr_linenumber" name="L332" href="#L332">332</a> 		assertEquals(4, Cnt.N.get());
 <a class="jxr_linenumber" name="L333" href="#L333">333</a> 		<em class="jxr_comment">// Only select registered: project denied.</em>
-<a class="jxr_linenumber" name="L334" href="#L334">334</a> 		<strong class="jxr_keyword">var</strong> noProject = VarResolver.create().functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> OpFunctions.Select()).build();
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 		<strong class="jxr_keyword">var</strong> noProject = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).functions(<strong class="jxr_keyword">new</strong> Cnt(), <strong class="jxr_keyword">new</strong> OpFunctions.Select()).build();
 <a class="jxr_linenumber" name="L335" href="#L335">335</a> 		Cnt.N.set(0);
 <a class="jxr_linenumber" name="L336" href="#L336">336</a> 		assertThrows(ExprEvaluator.FallThrough.<strong class="jxr_keyword">class</strong>, () -&gt; ev(noProject, <span class="jxr_string">"list.![cnt(1)]"</span>));
 <a class="jxr_linenumber" name="L337" href="#L337">337</a> 		assertEquals(0, Cnt.N.get());
@@ -376,8 +376,8 @@
 <a class="jxr_linenumber" name="L368" href="#L368">368</a> 	}
 <a class="jxr_linenumber" name="L369" href="#L369">369</a> 
 <a class="jxr_linenumber" name="L370" href="#L370">370</a> 	@Test <strong class="jxr_keyword">void</strong> f02_deniedOperator() {
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> 		<strong class="jxr_keyword">var</strong> bare = VarResolver.create().build();
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		<strong class="jxr_keyword">var</strong> bareStrict = VarResolver.create().strict(<strong class="jxr_keyword">true</strong>).build();
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 		<strong class="jxr_keyword">var</strong> bare = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).build();
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 		<strong class="jxr_keyword">var</strong> bareStrict = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).strict(<strong class="jxr_keyword">true</strong>).build();
 <a class="jxr_linenumber" name="L373" href="#L373">373</a> 		<strong class="jxr_keyword">var</strong> e = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; ev(bareStrict, <span class="jxr_string">"true and false"</span>));
 <a class="jxr_linenumber" name="L374" href="#L374">374</a> 		assertTrue(e.getMessage().contains(<span class="jxr_string">"operator '$op.and' is not available"</span>), e.getMessage());
 <a class="jxr_linenumber" name="L375" href="#L375">375</a> 		assertThrows(ExprEvaluator.FallThrough.<strong class="jxr_keyword">class</strong>, () -&gt; ev(bare, <span class="jxr_string">"true and false"</span>));
@@ -498,8 +498,8 @@
 <a class="jxr_linenumber" name="L490" href="#L490">490</a> 	}
 <a class="jxr_linenumber" name="L491" href="#L491">491</a> 
 <a class="jxr_linenumber" name="L492" href="#L492">492</a> 	@Test <strong class="jxr_keyword">void</strong> l01_deniedOperatorsAllFallThrough() {
-<a class="jxr_linenumber" name="L493" href="#L493">493</a> 		<strong class="jxr_keyword">var</strong> bare = VarResolver.create().build();
-<a class="jxr_linenumber" name="L494" href="#L494">494</a> 		<strong class="jxr_keyword">var</strong> bareStrict = VarResolver.create().strict(<strong class="jxr_keyword">true</strong>).build();
+<a class="jxr_linenumber" name="L493" href="#L493">493</a> 		<strong class="jxr_keyword">var</strong> bare = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).build();
+<a class="jxr_linenumber" name="L494" href="#L494">494</a> 		<strong class="jxr_keyword">var</strong> bareStrict = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).strict(<strong class="jxr_keyword">true</strong>).build();
 <a class="jxr_linenumber" name="L495" href="#L495">495</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> src : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"1 + 2"</span>, <span class="jxr_string">"1 - 2"</span>, <span class="jxr_string">"1 * 2"</span>, <span class="jxr_string">"1 / 2"</span>, <span class="jxr_string">"1 % 2"</span>, <span class="jxr_string">"1 == 2"</span>, <span class="jxr_string">"1 != 2"</span>, <span class="jxr_string">"1 &lt; 2"</span>, <span class="jxr_string">"1 &lt;= 2"</span>, <span class="jxr_string">"1 &gt; 2"</span>, <span class="jxr_string">"1 &gt;= 2"</span>,
 <a class="jxr_linenumber" name="L496" href="#L496">496</a> 				<span class="jxr_string">"'a' matches 'a'"</span>, <span class="jxr_string">"-1"</span>, <span class="jxr_string">"-a"</span>, <span class="jxr_string">"+a"</span>, <span class="jxr_string">"not true"</span>, <span class="jxr_string">"true and false"</span>, <span class="jxr_string">"true or false"</span>, <span class="jxr_string">"true ? 1 : 2"</span>, <span class="jxr_string">"nul ?: 2"</span>, <span class="jxr_string">"list.?[true]"</span>, <span class="jxr_string">"list.![1]"</span>}) {
 <a class="jxr_linenumber" name="L497" href="#L497">497</a> 			assertThrows(ExprEvaluator.FallThrough.<strong class="jxr_keyword">class</strong>, () -&gt; ev(bare, src), src);

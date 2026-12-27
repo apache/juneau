@@ -188,36 +188,38 @@
 <span class="source-line-no">175</span><span id="line-175">      for (long id = 104; id &lt;= 2100; id++)</span>
 <span class="source-line-no">176</span><span id="line-176">         orders.add(new Order().setId(id).setPetId(1L + r.nextInt(PETS))</span>
 <span class="source-line-no">177</span><span id="line-177">            .setShipDate(day.format(now.minus(Duration.ofDays(r.nextInt(90)))))</span>
-<span class="source-line-no">178</span><span id="line-178">            .setStatus(orderStatus[r.nextInt(orderStatus.length)]));</span>
-<span class="source-line-no">179</span><span id="line-179"></span>
-<span class="source-line-no">180</span><span id="line-180">      var stamps = new ArrayList&lt;Instant&gt;();</span>
-<span class="source-line-no">181</span><span id="line-181">      for (var i = 0; i &lt; AUDIT; i++)</span>
-<span class="source-line-no">182</span><span id="line-182">         stamps.add(now.minus(Duration.ofMinutes(1L + r.nextInt(90 * 24 * 60))));</span>
-<span class="source-line-no">183</span><span id="line-183">      stamps.sort(Comparator.naturalOrder());</span>
-<span class="source-line-no">184</span><span id="line-184">      var audit = new ArrayList&lt;AuditEntry&gt;();</span>
-<span class="source-line-no">185</span><span id="line-185">      for (var i = 0; i &lt; AUDIT; i++) {</span>
-<span class="source-line-no">186</span><span id="line-186">         var kind = r.nextInt(3);</span>
-<span class="source-line-no">187</span><span id="line-187">         var entity = ENTITIES[kind];</span>
-<span class="source-line-no">188</span><span id="line-188">         var entityId = switch (kind) {</span>
-<span class="source-line-no">189</span><span id="line-189">            case 0 -&gt; String.valueOf(1 + r.nextInt(PETS));</span>
-<span class="source-line-no">190</span><span id="line-190">            case 1 -&gt; String.valueOf(101 + r.nextInt(ORDERS));</span>
-<span class="source-line-no">191</span><span id="line-191">            default -&gt; f(USER_FMT, 4 + r.nextInt(USERS - 3));</span>
-<span class="source-line-no">192</span><span id="line-192">         };</span>
-<span class="source-line-no">193</span><span id="line-193">         var actor = r.nextInt(4) == 0 ? PetStore.ACTOR_API : "console:" + f(USER_FMT, 4 + r.nextInt(USERS - 3));</span>
-<span class="source-line-no">194</span><span id="line-194">         audit.add(new AuditEntry().setId(i + 1L).setAt(stamps.get(i)).setActor(actor)</span>
-<span class="source-line-no">195</span><span id="line-195">            .setEntity(entity).setEntityId(entityId).setAction(ACTIONS[r.nextInt(ACTIONS.length)]));</span>
-<span class="source-line-no">196</span><span id="line-196">      }</span>
-<span class="source-line-no">197</span><span id="line-197"></span>
-<span class="source-line-no">198</span><span id="line-198">      store.load(pets, orders, users, audit);</span>
-<span class="source-line-no">199</span><span id="line-199">      return store;</span>
-<span class="source-line-no">200</span><span id="line-200">   }</span>
-<span class="source-line-no">201</span><span id="line-201"></span>
-<span class="source-line-no">202</span><span id="line-202">   private static PetStatus petStatus(int roll) {</span>
-<span class="source-line-no">203</span><span id="line-203">      if (roll &lt; 6)</span>
-<span class="source-line-no">204</span><span id="line-204">         return PetStatus.AVAILABLE;</span>
-<span class="source-line-no">205</span><span id="line-205">      return roll &lt; 8 ? PetStatus.PENDING : PetStatus.SOLD;</span>
-<span class="source-line-no">206</span><span id="line-206">   }</span>
-<span class="source-line-no">207</span><span id="line-207">}</span>
+<span class="source-line-no">178</span><span id="line-178">            .setStatus(orderStatus[r.nextInt(orderStatus.length)])</span>
+<span class="source-line-no">179</span><span id="line-179">            .setTotal(5 + r.nextInt(49500) / 100.0)</span>
+<span class="source-line-no">180</span><span id="line-180">            .setExpedited(r.nextInt(5) == 0));</span>
+<span class="source-line-no">181</span><span id="line-181"></span>
+<span class="source-line-no">182</span><span id="line-182">      var stamps = new ArrayList&lt;Instant&gt;();</span>
+<span class="source-line-no">183</span><span id="line-183">      for (var i = 0; i &lt; AUDIT; i++)</span>
+<span class="source-line-no">184</span><span id="line-184">         stamps.add(now.minus(Duration.ofMinutes(1L + r.nextInt(90 * 24 * 60))));</span>
+<span class="source-line-no">185</span><span id="line-185">      stamps.sort(Comparator.naturalOrder());</span>
+<span class="source-line-no">186</span><span id="line-186">      var audit = new ArrayList&lt;AuditEntry&gt;();</span>
+<span class="source-line-no">187</span><span id="line-187">      for (var i = 0; i &lt; AUDIT; i++) {</span>
+<span class="source-line-no">188</span><span id="line-188">         var kind = r.nextInt(3);</span>
+<span class="source-line-no">189</span><span id="line-189">         var entity = ENTITIES[kind];</span>
+<span class="source-line-no">190</span><span id="line-190">         var entityId = switch (kind) {</span>
+<span class="source-line-no">191</span><span id="line-191">            case 0 -&gt; String.valueOf(1 + r.nextInt(PETS));</span>
+<span class="source-line-no">192</span><span id="line-192">            case 1 -&gt; String.valueOf(101 + r.nextInt(ORDERS));</span>
+<span class="source-line-no">193</span><span id="line-193">            default -&gt; f(USER_FMT, 4 + r.nextInt(USERS - 3));</span>
+<span class="source-line-no">194</span><span id="line-194">         };</span>
+<span class="source-line-no">195</span><span id="line-195">         var actor = r.nextInt(4) == 0 ? PetStore.ACTOR_API : "console:" + f(USER_FMT, 4 + r.nextInt(USERS - 3));</span>
+<span class="source-line-no">196</span><span id="line-196">         audit.add(new AuditEntry().setId(i + 1L).setAt(stamps.get(i)).setActor(actor)</span>
+<span class="source-line-no">197</span><span id="line-197">            .setEntity(entity).setEntityId(entityId).setAction(ACTIONS[r.nextInt(ACTIONS.length)]));</span>
+<span class="source-line-no">198</span><span id="line-198">      }</span>
+<span class="source-line-no">199</span><span id="line-199"></span>
+<span class="source-line-no">200</span><span id="line-200">      store.load(pets, orders, users, audit);</span>
+<span class="source-line-no">201</span><span id="line-201">      return store;</span>
+<span class="source-line-no">202</span><span id="line-202">   }</span>
+<span class="source-line-no">203</span><span id="line-203"></span>
+<span class="source-line-no">204</span><span id="line-204">   private static PetStatus petStatus(int roll) {</span>
+<span class="source-line-no">205</span><span id="line-205">      if (roll &lt; 6)</span>
+<span class="source-line-no">206</span><span id="line-206">         return PetStatus.AVAILABLE;</span>
+<span class="source-line-no">207</span><span id="line-207">      return roll &lt; 8 ? PetStatus.PENDING : PetStatus.SOLD;</span>
+<span class="source-line-no">208</span><span id="line-208">   }</span>
+<span class="source-line-no">209</span><span id="line-209">}</span>
 
 
 

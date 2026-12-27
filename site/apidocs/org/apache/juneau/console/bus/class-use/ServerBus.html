@@ -64,8 +64,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Jakarta WebSocket 2.2 transport for the console message bus.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.terminal.bus">org.apache.juneau.terminal.bus</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
 <div class="col-last even-row-color">
+<div class="block">Petstore console orders page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.terminal.bus">org.apache.juneau.terminal.bus</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Connects terminals to the Juneau server bus: the <code>term.input</code> upstream handler, and the <code>term.nudge:&lt;id&gt;</code>
  downstream nudges that tell a terminal card when new bytes are ready.</div>
 </div>
@@ -91,6 +95,18 @@ loadScripts(document, 'script');</script>
 <div class="block">The bus this resource serves.</div>
 </div>
 </div>
+<div class="caption"><span>Methods in <a href="../package-summary.html">org.apache.juneau.console.bus</a> with parameters of type <a href="../ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static <a href="../RowFrames.html" title="class in org.apache.juneau.console.bus">RowFrames</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">RowFrames.</span><code><a href="../RowFrames.html#create(org.apache.juneau.console.bus.ServerBus,java.lang.String)" class="member-name-link">create</a><wbr>(<a href="../ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a>&nbsp;bus,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a helper bound to one topic.</div>
+</div>
+</div>
 </section>
 </li>
 <li>
@@ -113,6 +129,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Registers the endpoint on a container.</div>
 </div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.orders">
+<h2>Uses of <a href="../ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a> in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> that return <a href="../ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ServerBus.html" title="class in org.apache.juneau.console.bus">ServerBus</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#serverBus()" class="member-name-link">serverBus</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>

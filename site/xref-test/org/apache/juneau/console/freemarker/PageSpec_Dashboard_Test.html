@@ -66,41 +66,50 @@
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  		assertEquals(List.of(<span class="jxr_string">"dashboard"</span>), again.toolkits);
 <a class="jxr_linenumber" name="L59" href="#L59">59</a>  	}
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	@Test <strong class="jxr_keyword">void</strong> a03_secondDashboard_isE77() {
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		<strong class="jxr_keyword">var</strong> spec = PageSpec.create().html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).dashboard(dash());
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		<strong class="jxr_keyword">var</strong> arg = DashboardSpec.create(<span class="jxr_string">"other"</span>);
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		assertEquals(<span class="jxr_string">"E-77: dashboard 'other': a page has at most one dashboard"</span>,
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; spec.dashboard(arg)).getMessage());
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  	}
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	@Test <strong class="jxr_keyword">void</strong> a04_byIdPanel_mustPrecedeDashboard() {
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">var</strong> target = PageSpec.create();
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		<strong class="jxr_keyword">var</strong> arg2 = dash();
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		assertEquals(<span class="jxr_string">"E-77: dashboard 'orders': panel 'notes' names no card on this page"</span>,
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; target.dashboard(arg2)).getMessage());
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	}
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	@Test <strong class="jxr_keyword">void</strong> a05_<strong class="jxr_keyword">null</strong>_rejected() {
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		<strong class="jxr_keyword">var</strong> target2 = PageSpec.create();
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		assertEquals(<span class="jxr_string">"PageSpec.dashboard requires a dashboard."</span>,
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; target2.dashboard(<strong class="jxr_keyword">null</strong>)).getMessage());
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  	}
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  	@Test <strong class="jxr_keyword">void</strong> a06_earlyWiring_seesDashboard() {
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<em class="jxr_comment">// The search section owns filter:search, so a card subscribing to it wires clean.</em>
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		<em class="jxr_comment">// The role is refresh: an html card accepts only params and refresh, so "filter" is E-44.</em>
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">var</strong> spec = PageSpec.create()
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  			.html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>, c -&gt; c.subscribes(Subscription.to(Topics.filter(<span class="jxr_string">"search"</span>)).as(<span class="jxr_string">"refresh"</span>)))
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  			.dashboard(dash());
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		assertDoesNotThrow(() -&gt; spec.checkWiringEarly(CardTypeRegistry.standard(), <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	@Test <strong class="jxr_keyword">void</strong> a02b_layoutPack_onlyForEditableDashboards_afterDashboard() {
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		<strong class="jxr_keyword">var</strong> plain = PageSpec.create().toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"charts"</span>).html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).dashboard(dash());
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		assertFalse(plain.toolkits.contains(ToolkitPackRegistry.PACK_DASHBOARD_LAYOUT));
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">var</strong> editable = PageSpec.create().toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"charts"</span>).html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).dashboard(dash().editableLayout());
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		assertEquals(List.of(<span class="jxr_string">"views"</span>, <span class="jxr_string">"dashboard"</span>, <span class="jxr_string">"dashboard-layout"</span>, <span class="jxr_string">"charts"</span>), editable.toolkits);
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		<strong class="jxr_keyword">var</strong> listed = PageSpec.create().toolkit(<span class="jxr_string">"dashboard"</span>).html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).dashboard(dash().editableLayout());
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		assertEquals(List.of(<span class="jxr_string">"dashboard"</span>, <span class="jxr_string">"dashboard-layout"</span>), listed.toolkits);
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	}
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  	@Test <strong class="jxr_keyword">void</strong> a03_secondDashboard_isE77() {
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<strong class="jxr_keyword">var</strong> spec = PageSpec.create().html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).dashboard(dash());
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		<strong class="jxr_keyword">var</strong> arg = DashboardSpec.create(<span class="jxr_string">"other"</span>);
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		assertEquals(<span class="jxr_string">"E-77: dashboard 'other': a page has at most one dashboard"</span>,
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; spec.dashboard(arg)).getMessage());
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	}
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  	@Test <strong class="jxr_keyword">void</strong> a04_byIdPanel_mustPrecedeDashboard() {
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">var</strong> target = PageSpec.create();
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">var</strong> arg2 = dash();
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		assertEquals(<span class="jxr_string">"E-77: dashboard 'orders': panel 'notes' names no card on this page"</span>,
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; target.dashboard(arg2)).getMessage());
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  	}
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  	@Test <strong class="jxr_keyword">void</strong> a05_<strong class="jxr_keyword">null</strong>_rejected() {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">var</strong> target2 = PageSpec.create();
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		assertEquals(<span class="jxr_string">"PageSpec.dashboard requires a dashboard."</span>,
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  			assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; target2.dashboard(<strong class="jxr_keyword">null</strong>)).getMessage());
 <a class="jxr_linenumber" name="L88" href="#L88">88</a>  	}
 <a class="jxr_linenumber" name="L89" href="#L89">89</a>  
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	@Test <strong class="jxr_keyword">void</strong> a07_noDashboard_noKey() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<strong class="jxr_keyword">var</strong> cap = <strong class="jxr_keyword">new</strong> PageCapture();
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		PageSpec.create().html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).applyTo(cap, MODEL);
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		assertFalse(JsonMap.ofString(cap.toContractJson()).containsKey(<span class="jxr_string">"dashboard"</span>));
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	}
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  }
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	@Test <strong class="jxr_keyword">void</strong> a06_earlyWiring_seesDashboard() {
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<em class="jxr_comment">// The search section owns filter:search, so a card subscribing to it wires clean.</em>
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		<em class="jxr_comment">// The role is refresh: an html card accepts only params and refresh, so "filter" is E-44.</em>
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		<strong class="jxr_keyword">var</strong> spec = PageSpec.create()
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  			.html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>, c -&gt; c.subscribes(Subscription.to(Topics.filter(<span class="jxr_string">"search"</span>)).as(<span class="jxr_string">"refresh"</span>)))
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			.dashboard(dash());
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		assertDoesNotThrow(() -&gt; spec.checkWiringEarly(CardTypeRegistry.standard(), <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  	}
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  	@Test <strong class="jxr_keyword">void</strong> a07_noDashboard_noKey() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		<strong class="jxr_keyword">var</strong> cap = <strong class="jxr_keyword">new</strong> PageCapture();
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		PageSpec.create().html(<span class="jxr_string">"notes"</span>, <span class="jxr_string">"&lt;p&gt;n&lt;/p&gt;"</span>).applyTo(cap, MODEL);
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		assertFalse(JsonMap.ofString(cap.toContractJson()).containsKey(<span class="jxr_string">"dashboard"</span>));
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 	}
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

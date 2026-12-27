@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-43">CountPolicy</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-41">CountPolicy</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a>&gt;</span></div>
 <div class="block">Which counts a <a href="BeanQuerySession.html#find(org.apache.juneau.commons.beanquery.BeanQuery)"><code>find</code></a> / <a href="BeanQuerySession.html#findValues(org.apache.juneau.commons.beanquery.BeanQuery)"><code>findValues</code></a> call computes alongside its page of rows.
 
@@ -105,10 +105,6 @@ loadScripts(document, 'script');</script>
       <jk>long</jk> <jv>matched</jv> = <jv>session</jv>.find(<jv>query</jv>).matched().getAsLong();
    }
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -194,28 +190,28 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="NONE">
 <h3>NONE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-46">NONE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-44">NONE</a></span></div>
 <div class="block">Never compute counts; <a href="Page.html#total()"><code>Page.total()</code></a> and <a href="Page.html#matched()"><code>Page.matched()</code></a> are empty.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="MATCHED">
 <h3>MATCHED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-49">MATCHED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-47">MATCHED</a></span></div>
 <div class="block">Compute only the matched count (rows that pass the guards and the search).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="BOTH">
 <h3>BOTH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-52">BOTH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-50">BOTH</a></span></div>
 <div class="block">Compute both the total count (rows that pass the guards) and the matched count.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="IF_REQUESTED">
 <h3>IF_REQUESTED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-62">IF_REQUESTED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-60">IF_REQUESTED</a></span></div>
 <div class="block">Let the query decide through its <code>opts</code>: <code>counts=matched</code> &rarr; <a href="#MATCHED"><code>MATCHED</code></a>;
  <code>counts=both</code> or <code>counts=true</code> &rarr; <a href="#BOTH"><code>BOTH</code></a>; anything else &rarr; <a href="#NONE"><code>NONE</code></a>.
 
@@ -235,7 +231,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-43">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-41">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -247,7 +243,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-43">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CountPolicy.html" title="enum class in org.apache.juneau.commons.beanquery">CountPolicy</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/CountPolicy.html#line-41">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 

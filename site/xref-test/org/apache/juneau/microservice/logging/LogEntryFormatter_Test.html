@@ -262,7 +262,14 @@
 <a class="jxr_linenumber" name="L254" href="#L254">254</a> 		<em class="jxr_comment">// format cannot inject regex syntax or break compilation of the log-parsing pattern.</em>
 <a class="jxr_linenumber" name="L255" href="#L255">255</a> 		assertDoesNotThrow(() -&gt; <strong class="jxr_keyword">new</strong> LogEntryFormatter(<span class="jxr_string">"(([{date}]{level})+ {msg}%n"</span>, DATE_FORMAT, false));
 <a class="jxr_linenumber" name="L256" href="#L256">256</a> 	}
-<a class="jxr_linenumber" name="L257" href="#L257">257</a> }
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 	@Test <strong class="jxr_keyword">void</strong> d01_threadId_parsedAsDigits() {
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		<strong class="jxr_keyword">var</strong> f = <strong class="jxr_keyword">new</strong> LogEntryFormatter(<span class="jxr_string">"[{threadid}] {msg}%n"</span>, DATE_FORMAT, false);
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		<strong class="jxr_keyword">var</strong> m = f.getLogEntryPattern().matcher(<span class="jxr_string">"[42] hello"</span>);
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		assertTrue(m.matches(), <span class="jxr_string">"Thread id field should match digits"</span>);
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		assertEquals(<span class="jxr_string">"42"</span>, f.getField(<span class="jxr_string">"threadid"</span>, m));
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 	}
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

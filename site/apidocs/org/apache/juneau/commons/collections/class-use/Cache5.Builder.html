@@ -77,60 +77,75 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Sets the caching mode for this cache.</div>
 </div>
-<div class="col-first odd-row-color"><code>static &lt;K1,<wbr>
+<div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#clock()" class="member-name-link">clock</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Shortcut for <c>eviction(CacheEviction.CLOCK)</c>.</div>
+</div>
+<div class="col-first even-row-color"><code>static &lt;K1,<wbr>
 K2,<wbr>
 K3,<wbr>
 K4,<wbr>
 K5,<wbr>
 V&gt;<br><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>K4,<wbr>K5,<wbr>V&gt;</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Cache5.</span><code><a href="../Cache5.html#create()" class="member-name-link">create</a>()</code></div>
-<div class="col-last odd-row-color">
+<div class="col-second even-row-color"><span class="type-name-label">Cache5.</span><code><a href="../Cache5.html#create()" class="member-name-link">create</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a new <a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections"><code>Cache5.Builder</code></a> for constructing a cache with explicit type parameters.</div>
 </div>
+<div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#eviction(org.apache.juneau.commons.collections.CacheEviction)" class="member-name-link">eviction</a><wbr>(<a href="../CacheEviction.html" title="enum class in org.apache.juneau.commons.collections">CacheEviction</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Specifies the policy used to make room when the cache is over its maximum size.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#logOnExit(boolean,java.lang.String)" class="member-name-link">logOnExit</a><wbr>(boolean&nbsp;value,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idValue)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#fifo()" class="member-name-link">fifo</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Conditionally enables logging of cache statistics when the JVM exits.</div>
+<div class="block">Shortcut for <c>eviction(CacheEviction.FIFO)</c>.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#logOnExit(java.lang.String)" class="member-name-link">logOnExit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#logOnExit(boolean,java.lang.String)" class="member-name-link">logOnExit</a><wbr>(boolean&nbsp;value,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idValue)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Enables logging of cache statistics when the JVM exits.</div>
+<div class="block">Conditionally enables logging of cache statistics when the JVM exits.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#maxSize(int)" class="member-name-link">maxSize</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#logOnExit(java.lang.String)" class="member-name-link">logOnExit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Enables logging of cache statistics when the JVM exits.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#maxSize(int)" class="member-name-link">maxSize</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Specifies the maximum number of entries allowed in this cache.</div>
 </div>
-<div class="col-first odd-row-color"><code>static &lt;K1,<wbr>
+<div class="col-first even-row-color"><code>static &lt;K1,<wbr>
 K2,<wbr>
 K3,<wbr>
 K4,<wbr>
 K5,<wbr>
 V&gt;<br><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>K4,<wbr>K5,<wbr>V&gt;</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Cache5.</span><code><a href="../Cache5.html#of(java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K1&gt;&nbsp;key1,
+<div class="col-second even-row-color"><span class="type-name-label">Cache5.</span><code><a href="../Cache5.html#of(java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K1&gt;&nbsp;key1,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K2&gt;&nbsp;key2,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K3&gt;&nbsp;key3,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K4&gt;&nbsp;key4,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K5&gt;&nbsp;key5,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;V&gt;&nbsp;type)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Creates a new <a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections"><code>Cache5.Builder</code></a> for constructing a cache.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#supplier(org.apache.juneau.commons.function.Function5)" class="member-name-link">supplier</a><wbr>(<a href="../../function/Function5.html" title="interface in org.apache.juneau.commons.function">Function5</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#supplier(org.apache.juneau.commons.function.Function5)" class="member-name-link">supplier</a><wbr>(<a href="../../function/Function5.html" title="interface in org.apache.juneau.commons.function">Function5</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Specifies the default supplier function for computing values when keys are not found.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#threadLocal()" class="member-name-link">threadLocal</a>()</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#threadLocal()" class="member-name-link">threadLocal</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">Enables thread-local caching.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#weak()" class="member-name-link">weak</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../Cache5.Builder.html" title="class in org.apache.juneau.commons.collections">Cache5.Builder</a>&lt;<a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K1</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K2</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K3</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K4</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">K5</a>,<wbr><a href="../Cache5.Builder.html" title="type parameter in Cache5.Builder">V</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cache5.Builder.</span><code><a href="../Cache5.Builder.html#weak()" class="member-name-link">weak</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the caching mode to <a href="../CacheMode.html#WEAK"><code>WEAK</code></a>.</div>
 </div>
 </div>

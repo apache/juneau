@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&gt;</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-54">SearchType</a></span>
+<div class="type-signature"><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-52">SearchType</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&gt;</span></div>
 <div class="block">The per-column value type that governs which search operators apply to a column and how a bare (no leading
  <code>$</code>) pattern token is interpreted.
@@ -113,10 +113,6 @@ loadScripts(document, 'script');</script>
    <jc>// Type a literal the same way for every engine, so a bad value is BAD_VALUE (400) everywhere.</jc>
    Object <jv>v</jv> = SearchType.<jsf>NUMERIC</jsf>.<jsm>parse</jsm>(<js>"42"</js>);  <jc>// BigDecimal("42")</jc>
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -241,35 +237,35 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="TEXT">
 <h3>TEXT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-57">TEXT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-55">TEXT</a></span></div>
 <div class="block">Free text.  Bare token is a case-insensitive substring match.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="ID">
 <h3>ID</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-60">ID</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-58">ID</a></span></div>
 <div class="block">An id-like string (identifiers, keys).  Bare token is a case-insensitive substring match, same as <a href="#TEXT"><code>TEXT</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="NUMERIC">
 <h3>NUMERIC</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-63">NUMERIC</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-61">NUMERIC</a></span></div>
 <div class="block">A number.  Bare token is exact equality; supports the ordered operators.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="VERSION">
 <h3>VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-66">VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-64">VERSION</a></span></div>
 <div class="block">A dotted version tuple (e.g. <code>10.0.0</code>).  Bare token is a dotted-tuple prefix; supports the ordered operators and <code>$prefix</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TIMESTAMP">
 <h3>TIMESTAMP</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-79">TIMESTAMP</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-77">TIMESTAMP</a></span></div>
 <div class="block">An instant/timestamp.  Bare token is exact equality; supports the ordered operators.
 
  <p>
@@ -284,14 +280,14 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="ENUM">
 <h3>ENUM</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-82">ENUM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-80">ENUM</a></span></div>
 <div class="block">A one-of enumerated value.  Bare token is a case-insensitive exact match.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="BOOLEAN">
 <h3>BOOLEAN</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-85">BOOLEAN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-83">BOOLEAN</a></span></div>
 <div class="block">A boolean.  Bare token is exact equality; supports only <code>$eq</code>/<code>$ne</code>.</div>
 </section>
 </li>
@@ -306,7 +302,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-54">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-52">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -318,7 +314,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-54">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-52">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -337,7 +333,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-100">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-98">wire</a></span>()</div>
 <div class="block">Returns the lowercase wire token for this type (e.g. <code>"text"</code>).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -348,7 +344,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="bareHelp()">
 <h3>bareHelp</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-110">bareHelp</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-108">bareHelp</a></span>()</div>
 <div class="block">Returns a fixed, one-sentence explanation of what a bare (no leading <code>$</code>) token means for a column of
  this type, intended for display in a search-bar popover.</div>
 <dl class="notes">
@@ -360,7 +356,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="fromWire(java.lang.String)">
 <h3>fromWire</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-120">fromWire</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;wire)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-118">fromWire</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;wire)</span></div>
 <div class="block">Resolves a wire token back to its <a href="SearchType.html" title="enum class in org.apache.juneau.commons.beanquery"><code>SearchType</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -373,7 +369,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="parse(java.lang.String)">
 <h3>parse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-153">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-150">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Parses a decoded literal (quotes stripped, escapes undone) into this type's Java representation.
 
  <p>
@@ -397,15 +393,13 @@ not permitted.)</div>
 <dt>Throws:</dt>
 <dd><code><a href="BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - (code <a href="BeanQuerySyntaxException.Code.html#BAD_VALUE"><code>BAD_VALUE</code></a>) If
    <code>value</code> does not parse for this type (<a href="#NUMERIC"><code>NUMERIC</code></a>, <a href="#BOOLEAN"><code>BOOLEAN</code></a> or <a href="#TIMESTAMP"><code>TIMESTAMP</code></a> only).</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="parse(java.lang.String,java.time.Instant)">
 <h3>parse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-188">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchType.html#line-184">parse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;requestTime)</span></div>
 <div class="block">Parses a decoded literal like <a href="#parse(java.lang.String)"><code>parse(String)</code></a>, resolving a relative-duration literal against
  <code>requestTime</code> instead of the current instant.
@@ -438,8 +432,6 @@ not permitted.)</div>
 <dt>Throws:</dt>
 <dd><code><a href="BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - (code <a href="BeanQuerySyntaxException.Code.html#BAD_VALUE"><code>BAD_VALUE</code></a>) If
    <code>value</code> does not parse for this type (<a href="#NUMERIC"><code>NUMERIC</code></a>, <a href="#BOOLEAN"><code>BOOLEAN</code></a> or <a href="#TIMESTAMP"><code>TIMESTAMP</code></a> only).</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>

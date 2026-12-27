@@ -72,88 +72,84 @@
 <span class="source-line-no">059</span><span id="line-59"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
 <span class="source-line-no">060</span><span id="line-60"> *    &lt;li class='jc'&gt;{@link InMemoryReplayCache}</span>
 <span class="source-line-no">061</span><span id="line-61"> * &lt;/ul&gt;</span>
-<span class="source-line-no">062</span><span id="line-62"> *</span>
-<span class="source-line-no">063</span><span id="line-63"> * @since 10.0.0</span>
-<span class="source-line-no">064</span><span id="line-64"> */</span>
-<span class="source-line-no">065</span><span id="line-65">public interface ReplayCache {</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">   /**</span>
-<span class="source-line-no">068</span><span id="line-68">    * The policy applied by {@link ReplayCache#checkAndRecord(String, long, FailMode, Consumer)} when</span>
-<span class="source-line-no">069</span><span id="line-69">    * {@link ReplayCache#checkAndRecord(String, long)} throws (the backing store could not answer).</span>
-<span class="source-line-no">070</span><span id="line-70">    *</span>
-<span class="source-line-no">071</span><span id="line-71">    * @since 10.0.0</span>
-<span class="source-line-no">072</span><span id="line-72">    */</span>
-<span class="source-line-no">073</span><span id="line-73">   enum FailMode {</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">      /** Treat a store failure as first-seen: allow the operation to proceed (multi-use-tolerant). */</span>
-<span class="source-line-no">076</span><span id="line-76">      FAIL_OPEN,</span>
+<span class="source-line-no">062</span><span id="line-62"> */</span>
+<span class="source-line-no">063</span><span id="line-63">public interface ReplayCache {</span>
+<span class="source-line-no">064</span><span id="line-64"></span>
+<span class="source-line-no">065</span><span id="line-65">   /**</span>
+<span class="source-line-no">066</span><span id="line-66">    * The policy applied by {@link ReplayCache#checkAndRecord(String, long, FailMode, Consumer)} when</span>
+<span class="source-line-no">067</span><span id="line-67">    * {@link ReplayCache#checkAndRecord(String, long)} throws (the backing store could not answer).</span>
+<span class="source-line-no">068</span><span id="line-68">    */</span>
+<span class="source-line-no">069</span><span id="line-69">   enum FailMode {</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">      /** Treat a store failure as first-seen: allow the operation to proceed (multi-use-tolerant). */</span>
+<span class="source-line-no">072</span><span id="line-72">      FAIL_OPEN,</span>
+<span class="source-line-no">073</span><span id="line-73"></span>
+<span class="source-line-no">074</span><span id="line-74">      /** Treat a store failure as a replay: reject the operation (the safe default). */</span>
+<span class="source-line-no">075</span><span id="line-75">      FAIL_CLOSED</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
 <span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">      /** Treat a store failure as a replay: reject the operation (the safe default). */</span>
-<span class="source-line-no">079</span><span id="line-79">      FAIL_CLOSED</span>
-<span class="source-line-no">080</span><span id="line-80">   }</span>
-<span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">   /**</span>
-<span class="source-line-no">083</span><span id="line-83">    * Atomically checks whether the specified identifier has been observed before and records it as seen if not.</span>
-<span class="source-line-no">084</span><span id="line-84">    *</span>
-<span class="source-line-no">085</span><span id="line-85">    * &lt;p&gt;</span>
-<span class="source-line-no">086</span><span id="line-86">    * &lt;b&gt;Implementations own their own timeout.&lt;/b&gt; A call that blocks indefinitely (for example a remote store</span>
-<span class="source-line-no">087</span><span id="line-87">    * with no client-side deadline) blocks the caller with it.  An implementation backed by a network store must</span>
-<span class="source-line-no">088</span><span id="line-88">    * bound its own call so a slow/unreachable backend surfaces promptly as a throw (which the caller resolves</span>
-<span class="source-line-no">089</span><span id="line-89">    * per its chosen {@link FailMode}) or a return, never an unbounded stall.</span>
-<span class="source-line-no">090</span><span id="line-90">    *</span>
-<span class="source-line-no">091</span><span id="line-91">    * @param id The identifier to check.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">092</span><span id="line-92">    * @param expiresAtMs The identifier's own absolute expiry, in epoch milliseconds.  An implementation may use</span>
-<span class="source-line-no">093</span><span id="line-93">    *    this to self-evict a record once it can no longer matter.</span>
-<span class="source-line-no">094</span><span id="line-94">    * @return &lt;jk&gt;true&lt;/jk&gt; if this is the first time the identifier has been observed (the caller should</span>
-<span class="source-line-no">095</span><span id="line-95">    *    proceed); &lt;jk&gt;false&lt;/jk&gt; if it has been observed before (the caller should reject the submission as a</span>
-<span class="source-line-no">096</span><span id="line-96">    *    replay).</span>
-<span class="source-line-no">097</span><span id="line-97">    */</span>
-<span class="source-line-no">098</span><span id="line-98">   boolean checkAndRecord(String id, long expiresAtMs);</span>
-<span class="source-line-no">099</span><span id="line-99"></span>
-<span class="source-line-no">100</span><span id="line-100">   /**</span>
-<span class="source-line-no">101</span><span id="line-101">    * Invokes {@link #checkAndRecord(String, long)} applying the specified fail-mode policy on a thrown failure.</span>
+<span class="source-line-no">078</span><span id="line-78">   /**</span>
+<span class="source-line-no">079</span><span id="line-79">    * Atomically checks whether the specified identifier has been observed before and records it as seen if not.</span>
+<span class="source-line-no">080</span><span id="line-80">    *</span>
+<span class="source-line-no">081</span><span id="line-81">    * &lt;p&gt;</span>
+<span class="source-line-no">082</span><span id="line-82">    * &lt;b&gt;Implementations own their own timeout.&lt;/b&gt; A call that blocks indefinitely (for example a remote store</span>
+<span class="source-line-no">083</span><span id="line-83">    * with no client-side deadline) blocks the caller with it.  An implementation backed by a network store must</span>
+<span class="source-line-no">084</span><span id="line-84">    * bound its own call so a slow/unreachable backend surfaces promptly as a throw (which the caller resolves</span>
+<span class="source-line-no">085</span><span id="line-85">    * per its chosen {@link FailMode}) or a return, never an unbounded stall.</span>
+<span class="source-line-no">086</span><span id="line-86">    *</span>
+<span class="source-line-no">087</span><span id="line-87">    * @param id The identifier to check.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">088</span><span id="line-88">    * @param expiresAtMs The identifier's own absolute expiry, in epoch milliseconds.  An implementation may use</span>
+<span class="source-line-no">089</span><span id="line-89">    *    this to self-evict a record once it can no longer matter.</span>
+<span class="source-line-no">090</span><span id="line-90">    * @return &lt;jk&gt;true&lt;/jk&gt; if this is the first time the identifier has been observed (the caller should</span>
+<span class="source-line-no">091</span><span id="line-91">    *    proceed); &lt;jk&gt;false&lt;/jk&gt; if it has been observed before (the caller should reject the submission as a</span>
+<span class="source-line-no">092</span><span id="line-92">    *    replay).</span>
+<span class="source-line-no">093</span><span id="line-93">    */</span>
+<span class="source-line-no">094</span><span id="line-94">   boolean checkAndRecord(String id, long expiresAtMs);</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96">   /**</span>
+<span class="source-line-no">097</span><span id="line-97">    * Invokes {@link #checkAndRecord(String, long)} applying the specified fail-mode policy on a thrown failure.</span>
+<span class="source-line-no">098</span><span id="line-98">    *</span>
+<span class="source-line-no">099</span><span id="line-99">    * &lt;p&gt;</span>
+<span class="source-line-no">100</span><span id="line-100">    * Equivalent to {@link #checkAndRecord(String, long, FailMode, Consumer) checkAndRecord(id, expiresAtMs,</span>
+<span class="source-line-no">101</span><span id="line-101">    * failMode, &lt;jk&gt;null&lt;/jk&gt;)}.</span>
 <span class="source-line-no">102</span><span id="line-102">    *</span>
-<span class="source-line-no">103</span><span id="line-103">    * &lt;p&gt;</span>
-<span class="source-line-no">104</span><span id="line-104">    * Equivalent to {@link #checkAndRecord(String, long, FailMode, Consumer) checkAndRecord(id, expiresAtMs,</span>
-<span class="source-line-no">105</span><span id="line-105">    * failMode, &lt;jk&gt;null&lt;/jk&gt;)}.</span>
-<span class="source-line-no">106</span><span id="line-106">    *</span>
-<span class="source-line-no">107</span><span id="line-107">    * @param id The identifier to check.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">108</span><span id="line-108">    * @param expiresAtMs The identifier's own absolute expiry, in epoch milliseconds.</span>
-<span class="source-line-no">109</span><span id="line-109">    * @param failMode The policy to apply if {@link #checkAndRecord(String, long)} throws.  Must not be</span>
-<span class="source-line-no">110</span><span id="line-110">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">111</span><span id="line-111">    * @return &lt;jk&gt;true&lt;/jk&gt; if the caller should proceed; &lt;jk&gt;false&lt;/jk&gt; if the submission should be rejected.</span>
-<span class="source-line-no">112</span><span id="line-112">    */</span>
-<span class="source-line-no">113</span><span id="line-113">   default boolean checkAndRecord(String id, long expiresAtMs, FailMode failMode) {</span>
-<span class="source-line-no">114</span><span id="line-114">      return checkAndRecord(id, expiresAtMs, failMode, null);</span>
-<span class="source-line-no">115</span><span id="line-115">   }</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">   /**</span>
-<span class="source-line-no">118</span><span id="line-118">    * Invokes {@link #checkAndRecord(String, long)} applying the specified fail-mode policy on a thrown failure.</span>
-<span class="source-line-no">119</span><span id="line-119">    *</span>
-<span class="source-line-no">120</span><span id="line-120">    * &lt;p&gt;</span>
-<span class="source-line-no">121</span><span id="line-121">    * If {@link #checkAndRecord(String, long)} throws, the exception is passed to &lt;jv&gt;onFailure&lt;/jv&gt; (when</span>
-<span class="source-line-no">122</span><span id="line-122">    * non-&lt;jk&gt;null&lt;/jk&gt;) and then resolved to &lt;jk&gt;true&lt;/jk&gt; for {@link FailMode#FAIL_OPEN} or &lt;jk&gt;false&lt;/jk&gt; for</span>
-<span class="source-line-no">123</span><span id="line-123">    * {@link FailMode#FAIL_CLOSED}.</span>
-<span class="source-line-no">124</span><span id="line-124">    *</span>
-<span class="source-line-no">125</span><span id="line-125">    * @param id The identifier to check.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">126</span><span id="line-126">    * @param expiresAtMs The identifier's own absolute expiry, in epoch milliseconds.</span>
-<span class="source-line-no">127</span><span id="line-127">    * @param failMode The policy to apply if {@link #checkAndRecord(String, long)} throws.  Must not be</span>
-<span class="source-line-no">128</span><span id="line-128">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">129</span><span id="line-129">    * @param onFailure A handler invoked with the thrown exception before the policy is applied.  Can be</span>
-<span class="source-line-no">130</span><span id="line-130">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">131</span><span id="line-131">    * @return &lt;jk&gt;true&lt;/jk&gt; if the caller should proceed; &lt;jk&gt;false&lt;/jk&gt; if the submission should be rejected.</span>
-<span class="source-line-no">132</span><span id="line-132">    */</span>
-<span class="source-line-no">133</span><span id="line-133">   default boolean checkAndRecord(String id, long expiresAtMs, FailMode failMode, Consumer&lt;Exception&gt; onFailure) {</span>
-<span class="source-line-no">134</span><span id="line-134">      reqnn("failMode", failMode);</span>
-<span class="source-line-no">135</span><span id="line-135">      try {</span>
-<span class="source-line-no">136</span><span id="line-136">         return checkAndRecord(id, expiresAtMs);</span>
-<span class="source-line-no">137</span><span id="line-137">      } catch (Exception e) {</span>
-<span class="source-line-no">138</span><span id="line-138">         if (onFailure != null)</span>
-<span class="source-line-no">139</span><span id="line-139">            onFailure.accept(e);</span>
-<span class="source-line-no">140</span><span id="line-140">         return failMode == FailMode.FAIL_OPEN;</span>
-<span class="source-line-no">141</span><span id="line-141">      }</span>
-<span class="source-line-no">142</span><span id="line-142">   }</span>
-<span class="source-line-no">143</span><span id="line-143">}</span>
+<span class="source-line-no">103</span><span id="line-103">    * @param id The identifier to check.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">104</span><span id="line-104">    * @param expiresAtMs The identifier's own absolute expiry, in epoch milliseconds.</span>
+<span class="source-line-no">105</span><span id="line-105">    * @param failMode The policy to apply if {@link #checkAndRecord(String, long)} throws.  Must not be</span>
+<span class="source-line-no">106</span><span id="line-106">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">107</span><span id="line-107">    * @return &lt;jk&gt;true&lt;/jk&gt; if the caller should proceed; &lt;jk&gt;false&lt;/jk&gt; if the submission should be rejected.</span>
+<span class="source-line-no">108</span><span id="line-108">    */</span>
+<span class="source-line-no">109</span><span id="line-109">   default boolean checkAndRecord(String id, long expiresAtMs, FailMode failMode) {</span>
+<span class="source-line-no">110</span><span id="line-110">      return checkAndRecord(id, expiresAtMs, failMode, null);</span>
+<span class="source-line-no">111</span><span id="line-111">   }</span>
+<span class="source-line-no">112</span><span id="line-112"></span>
+<span class="source-line-no">113</span><span id="line-113">   /**</span>
+<span class="source-line-no">114</span><span id="line-114">    * Invokes {@link #checkAndRecord(String, long)} applying the specified fail-mode policy on a thrown failure.</span>
+<span class="source-line-no">115</span><span id="line-115">    *</span>
+<span class="source-line-no">116</span><span id="line-116">    * &lt;p&gt;</span>
+<span class="source-line-no">117</span><span id="line-117">    * If {@link #checkAndRecord(String, long)} throws, the exception is passed to &lt;jv&gt;onFailure&lt;/jv&gt; (when</span>
+<span class="source-line-no">118</span><span id="line-118">    * non-&lt;jk&gt;null&lt;/jk&gt;) and then resolved to &lt;jk&gt;true&lt;/jk&gt; for {@link FailMode#FAIL_OPEN} or &lt;jk&gt;false&lt;/jk&gt; for</span>
+<span class="source-line-no">119</span><span id="line-119">    * {@link FailMode#FAIL_CLOSED}.</span>
+<span class="source-line-no">120</span><span id="line-120">    *</span>
+<span class="source-line-no">121</span><span id="line-121">    * @param id The identifier to check.  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">122</span><span id="line-122">    * @param expiresAtMs The identifier's own absolute expiry, in epoch milliseconds.</span>
+<span class="source-line-no">123</span><span id="line-123">    * @param failMode The policy to apply if {@link #checkAndRecord(String, long)} throws.  Must not be</span>
+<span class="source-line-no">124</span><span id="line-124">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">125</span><span id="line-125">    * @param onFailure A handler invoked with the thrown exception before the policy is applied.  Can be</span>
+<span class="source-line-no">126</span><span id="line-126">    *    &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">127</span><span id="line-127">    * @return &lt;jk&gt;true&lt;/jk&gt; if the caller should proceed; &lt;jk&gt;false&lt;/jk&gt; if the submission should be rejected.</span>
+<span class="source-line-no">128</span><span id="line-128">    */</span>
+<span class="source-line-no">129</span><span id="line-129">   default boolean checkAndRecord(String id, long expiresAtMs, FailMode failMode, Consumer&lt;Exception&gt; onFailure) {</span>
+<span class="source-line-no">130</span><span id="line-130">      reqnn("failMode", failMode);</span>
+<span class="source-line-no">131</span><span id="line-131">      try {</span>
+<span class="source-line-no">132</span><span id="line-132">         return checkAndRecord(id, expiresAtMs);</span>
+<span class="source-line-no">133</span><span id="line-133">      } catch (Exception e) {</span>
+<span class="source-line-no">134</span><span id="line-134">         if (onFailure != null)</span>
+<span class="source-line-no">135</span><span id="line-135">            onFailure.accept(e);</span>
+<span class="source-line-no">136</span><span id="line-136">         return failMode == FailMode.FAIL_OPEN;</span>
+<span class="source-line-no">137</span><span id="line-137">      }</span>
+<span class="source-line-no">138</span><span id="line-138">   }</span>
+<span class="source-line-no">139</span><span id="line-139">}</span>
 
 
 

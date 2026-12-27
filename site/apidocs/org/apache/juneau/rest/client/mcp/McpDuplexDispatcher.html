@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-38">McpDuplexDispatcher</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-36">McpDuplexDispatcher</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Dispatches server-initiated JSON-RPC requests delivered over an MCP client's duplex event-stream channel to a
  single registered <a href="McpServerRequestHandler.html" title="interface in org.apache.juneau.rest.client.mcp"><code>McpServerRequestHandler</code></a>.
@@ -88,10 +88,6 @@ loadScripts(document, 'script');</script>
  revision-neutral wire representation - never projected into a typed request bean - since the set of
  server-initiated methods (for example <code>sampling/createMessage</code>; illustrative only, as sampling is
  deprecated per SEP-2577) is revision- and deployment-specific and this dispatcher has no knowledge of it.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -150,7 +146,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>McpDuplexDispatcher</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-38">McpDuplexDispatcher</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-36">McpDuplexDispatcher</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -164,7 +160,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="register(org.apache.juneau.rest.client.mcp.McpServerRequestHandler)">
 <h3>register</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="McpDuplexDispatcher.html" title="class in org.apache.juneau.rest.client.mcp">McpDuplexDispatcher</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-50">register</a></span><wbr><span class="parameters">(<a href="McpServerRequestHandler.html" title="interface in org.apache.juneau.rest.client.mcp">McpServerRequestHandler</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="McpDuplexDispatcher.html" title="class in org.apache.juneau.rest.client.mcp">McpDuplexDispatcher</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-48">register</a></span><wbr><span class="parameters">(<a href="McpServerRequestHandler.html" title="interface in org.apache.juneau.rest.client.mcp">McpServerRequestHandler</a>&nbsp;value)</span></div>
 <div class="block">Registers (or de-registers) the handler invoked by <a href="#dispatch(org.apache.juneau.bean.jsonrpc.JsonRpcRequest,org.apache.juneau.commons.inject.BeanStore)"><code>dispatch(JsonRpcRequest, BeanStore)</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -179,7 +175,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="dispatch(org.apache.juneau.bean.jsonrpc.JsonRpcRequest,org.apache.juneau.commons.inject.BeanStore)">
 <h3>dispatch</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-71">dispatch</a></span><wbr><span class="parameters">(<a href="../../../bean/jsonrpc/JsonRpcRequest.html" title="class in org.apache.juneau.bean.jsonrpc">JsonRpcRequest</a>&nbsp;request,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.html#line-69">dispatch</a></span><wbr><span class="parameters">(<a href="../../../bean/jsonrpc/JsonRpcRequest.html" title="class in org.apache.juneau.bean.jsonrpc">JsonRpcRequest</a>&nbsp;request,
  <a href="../../../commons/inject/BeanStore.html" title="interface in org.apache.juneau.commons.inject">BeanStore</a>&nbsp;ctx)</span></div>
 <div class="block">Dispatches a single server-initiated request to the registered handler.
 

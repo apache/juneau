@@ -107,7 +107,9 @@ loadScripts(document, 'script');</script>
    <li>Each <code>order[i]</code> resolves through <code>columns[i]</code> to a <a href="../../../commons/beanquery/BeanQuery.Builder.html#sort(java.lang.String)"><code>sort</code></a> /
       <a href="../../../commons/beanquery/BeanQuery.Builder.html#sortDesc(java.lang.String)"><code>sortDesc</code></a> entry; duplicate keys keep the first occurrence.
    <li><code>start</code>/<code>length</code> become the <a href="../../../commons/beanquery/BeanQuery.Builder.html#page(int,int)"><code>page</code></a> window
-      (<code>length=-1</code> means all rows; a negative <code>start</code> is clamped to <code>0</code>).
+      (<code>length=-1</code> is passed through as an unbounded page request, which the session's <code>maxLimit</code> then
+      clamps &mdash; it never means "all rows" unless the row count is within that limit; a negative <code>start</code> is
+      clamped to <code>0</code>).
    <li>Counts are always requested (<a href="../../../commons/beanquery/CountRequest.html#BOTH"><code>CountRequest.BOTH</code></a>); the context's own <code>CountPolicy</code> still wins.
  </ul>
 
@@ -147,10 +149,6 @@ loadScripts(document, 'script');</script>
    var <jv>page</jv> = <jv>session</jv>.find(<jv>guarded</jv>);
    <jk>return</jk> DataTablesResults.&lt;Release&gt;create().setDraw(<jv>request</jv>.getDraw()).setData(<jv>page</jv>.rows());
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">

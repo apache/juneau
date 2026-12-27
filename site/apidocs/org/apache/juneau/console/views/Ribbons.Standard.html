@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="Ribbons.html" title="class in org.apache.juneau.console.views">Ribbons</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.html#line-83">Ribbons.Standard</a></span>
+<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.html#line-86">Ribbons.Standard</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builder for the standard table ribbon.</div>
 </section>
@@ -105,28 +105,44 @@ loadScripts(document, 'script');</script>
 <div class="block">Builds the items in slot order, each with its canonical group.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#create(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">create</a><wbr>(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copy(java.lang.String...)" class="member-name-link">copy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;formats)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds the copy item (item id <code>copy</code>, group <code>export</code>): copy rows as TSV or Markdown, or download CSV, in the browser.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#create(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">create</a><wbr>(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds items to the create slot (group <code>entity</code>); repeatable.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#export(java.lang.String...)" class="member-name-link">export</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;formats)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds the server export cluster (item id <code>export</code>, group <code>export</code>).</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#export(java.lang.String...)" class="member-name-link">export</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportButtons(java.lang.String...)" class="member-name-link">exportButtons</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds optional export buttons (for example <code>"excel"</code>, <code>"pdf"</code>) after copy and csv.</div>
+<div class="block">Adds the browser-side DataTables Buttons export cluster (item id <code>export-buttons</code>, group <code>export</code>).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#filter(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">filter</a><wbr>(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#exportOptional(java.lang.String...)" class="member-name-link">exportOptional</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds optional buttons (for example <code>"excel"</code>, <code>"pdf"</code>) to the <a href="#exportButtons(java.lang.String...)"><code>exportButtons(String...)</code></a>
+ cluster, which is added with its <code>export-copy</code> and <code>csv</code> buttons if it was not requested.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#filter(org.apache.juneau.console.views.RibbonItem...)" class="member-name-link">filter</a><wbr>(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds items to the filter slot (group <code>filter</code>); repeatable.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refreshId(java.lang.String)" class="member-name-link">refreshId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refreshId(java.lang.String)" class="member-name-link">refreshId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Renames the refresh item (default <code>"refresh"</code>).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#without(java.lang.String)" class="member-name-link">without</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#without(java.lang.String)" class="member-name-link">without</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Drops a preset item or export button by id.</div>
 </div>
 </div>
@@ -149,7 +165,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(org.apache.juneau.console.views.RibbonItem...)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-103">create</a></span><wbr><span class="parameters">(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-109">create</a></span><wbr><span class="parameters">(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</span></div>
 <div class="block">Adds items to the create slot (group <code>entity</code>); repeatable.
 
  <p>
@@ -166,7 +182,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="filter(org.apache.juneau.console.views.RibbonItem...)">
 <h3>filter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-114">filter</a></span><wbr><span class="parameters">(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-120">filter</a></span><wbr><span class="parameters">(<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>...&nbsp;items)</span></div>
 <div class="block">Adds items to the filter slot (group <code>filter</code>); repeatable.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -179,8 +195,62 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="export(java.lang.String...)">
 <h3>export</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-128">export</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</span></div>
-<div class="block">Adds optional export buttons (for example <code>"excel"</code>, <code>"pdf"</code>) after copy and csv.
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-136">export</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;formats)</span></div>
+<div class="block">Adds the server export cluster (item id <code>export</code>, group <code>export</code>).
+
+ <p>
+ The table needs <a href="TableSpec.html#exportUrl(java.lang.String)"><code>TableSpec.exportUrl(String)</code></a>, <code>dataMode</code> <code>server</code> and a row-id field;
+ <a href="TableSpec.html#validate()"><code>TableSpec.validate()</code></a> checks them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>formats</code> - Any of <code>csv</code>, <code>ndjson</code> or <code>json</code>.  No arguments means all three.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If a format is unknown or repeated.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="copy(java.lang.String...)">
+<h3>copy</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-149">copy</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;formats)</span></div>
+<div class="block">Adds the copy item (item id <code>copy</code>, group <code>export</code>): copy rows as TSV or Markdown, or download CSV, in the browser.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>formats</code> - Any of <code>tsv</code>, <code>markdown</code> or <code>csv</code>.  No arguments means all three.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If a format is unknown or repeated.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportButtons(java.lang.String...)">
+<h3>exportButtons</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-166">exportButtons</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</span></div>
+<div class="block">Adds the browser-side DataTables Buttons export cluster (item id <code>export-buttons</code>, group <code>export</code>).
+
+ <p>
+ This is an explicit opt-in; the page must list the <code>datatables-buttons</code> toolkit pack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>buttons</code> - Any of <code>export-copy</code>, <code>csv</code>, <code>print</code>, <code>excel</code> or <code>pdf</code>.  No arguments
+   means <code>export-copy</code> and <code>csv</code>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If a button is unknown.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="exportOptional(java.lang.String...)">
+<h3>exportOptional</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-182">exportOptional</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;buttons)</span></div>
+<div class="block">Adds optional buttons (for example <code>"excel"</code>, <code>"pdf"</code>) to the <a href="#exportButtons(java.lang.String...)"><code>exportButtons(String...)</code></a>
+ cluster, which is added with its <code>export-copy</code> and <code>csv</code> buttons if it was not requested.
 
  <p>
  An optional button is omitted at runtime when its library is missing.</div>
@@ -195,12 +265,15 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="without(java.lang.String)">
 <h3>without</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-144">without</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-203">without</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Drops a preset item or export button by id.
 
  <p>
- Valid ids are <code>search</code>, <code>export</code>, <code>copy</code>, <code>csv</code>, <code>excel</code>, <code>pdf</code>,
- <code>link</code>, <code>collapse</code>, <code>columns</code>, <code>reset</code>, <code>refresh</code>, and the id given to
+ <code>export</code> drops the server export, <code>export-buttons</code> the whole Buttons cluster, and
+ <code>export-copy</code>, <code>csv</code>, <code>print</code>, <code>excel</code> and <code>pdf</code> single buttons of that cluster.
+ The id <code>copy</code> names the browser copy group, never the Buttons copy button.
+ Valid ids are <code>search</code>, <code>export</code>, <code>export-buttons</code>, <code>copy</code>, <code>export-copy</code>, <code>csv</code>,
+ <code>print</code>, <code>excel</code>, <code>pdf</code>, <code>link</code>, <code>collapse</code>, <code>columns</code>, <code>reset</code>, <code>refresh</code>, and the id given to
  <a href="#refreshId(java.lang.String)"><code>refreshId(String)</code></a>.  An unknown id is rejected by <a href="#build()"><code>build()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -213,7 +286,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="refreshId(java.lang.String)">
 <h3>refreshId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-155">refreshId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Ribbons.Standard.html" title="class in org.apache.juneau.console.views">Ribbons.Standard</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-214">refreshId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Renames the refresh item (default <code>"refresh"</code>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -226,7 +299,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="build()">
 <h3>build</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-168">build</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Ribbons.Standard.html#line-227">build</a></span>()</div>
 <div class="block">Builds the items in slot order, each with its canonical group.</div>
 <dl class="notes">
 <dt>Returns:</dt>

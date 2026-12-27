@@ -59,21 +59,26 @@
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, iconOnly::toMap);
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  	}
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	@Test <strong class="jxr_keyword">void</strong> a05_rowMenu_ignoresLinkActions() {
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		<strong class="jxr_keyword">var</strong> t = TableSpec.create(<span class="jxr_string">"t"</span>).dataUrl(<span class="jxr_string">"/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>))
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  			.rowActions(RowAction.link(<span class="jxr_string">"o"</span>, <span class="jxr_string">"/a/{id}"</span>).label(<span class="jxr_string">"Open"</span>));
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		t.validate();
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		assertFalse(t.toCardBody().containsKey(<span class="jxr_string">"rowActions"</span>));
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	}
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	@Test <strong class="jxr_keyword">void</strong> a06_rowMenu_keepsSubmitActions() {
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		<strong class="jxr_keyword">var</strong> t = TableSpec.create(<span class="jxr_string">"t"</span>).dataUrl(<span class="jxr_string">"/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>))
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  			.rowActions(RowAction.link(<span class="jxr_string">"o"</span>, <span class="jxr_string">"/a/{id}"</span>).label(<span class="jxr_string">"Open"</span>),
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  				RowAction.create(<span class="jxr_string">"d"</span>).label(<span class="jxr_string">"Del"</span>).endpoint(<span class="jxr_string">"/a/{id}"</span>).method(RowAction.Method.DELETE));
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">var</strong> ra = (List&lt;?&gt;)t.toCardBody().get(<span class="jxr_string">"rowActions"</span>);
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		assertEquals(1, ra.size());
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	}
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  }
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	@Test <strong class="jxr_keyword">void</strong> a04b_hrefOnlyActionWithNoLabelOrIcon_needsLabel() {
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		<strong class="jxr_keyword">var</strong> nameless = RowDetail.inline().action(RowAction.link(<span class="jxr_string">"o"</span>,<span class="jxr_string">"/a"</span>));
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, nameless::toMap);
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	}
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	@Test <strong class="jxr_keyword">void</strong> a05_rowMenu_ignoresLinkActions() {
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">var</strong> t = TableSpec.create(<span class="jxr_string">"t"</span>).dataUrl(<span class="jxr_string">"/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>))
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  			.rowActions(RowAction.link(<span class="jxr_string">"o"</span>, <span class="jxr_string">"/a/{id}"</span>).label(<span class="jxr_string">"Open"</span>));
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		t.validate();
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		assertFalse(t.toCardBody().containsKey(<span class="jxr_string">"rowActions"</span>));
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  	}
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  	@Test <strong class="jxr_keyword">void</strong> a06_rowMenu_keepsSubmitActions() {
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">var</strong> t = TableSpec.create(<span class="jxr_string">"t"</span>).dataUrl(<span class="jxr_string">"/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>))
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  			.rowActions(RowAction.link(<span class="jxr_string">"o"</span>, <span class="jxr_string">"/a/{id}"</span>).label(<span class="jxr_string">"Open"</span>),
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  				RowAction.create(<span class="jxr_string">"d"</span>).label(<span class="jxr_string">"Del"</span>).endpoint(<span class="jxr_string">"/a/{id}"</span>).method(RowAction.Method.DELETE));
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		<strong class="jxr_keyword">var</strong> ra = (List&lt;?&gt;)t.toCardBody().get(<span class="jxr_string">"rowActions"</span>);
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		assertEquals(1, ra.size());
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  	}
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

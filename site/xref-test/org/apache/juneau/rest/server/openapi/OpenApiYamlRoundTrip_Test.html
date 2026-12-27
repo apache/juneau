@@ -99,7 +99,7 @@
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  	<em class="jxr_comment">// IOException: Buffer underflow; that latent ParserReader limitation was fixed by widening the</em>
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  	<em class="jxr_comment">// reader's no-mark unread-lookback window (see ParserReader.UNMARKED_LOOKBACK_CHARS), so c01</em>
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  	<em class="jxr_comment">// now asserts against the FULL mixin-pack mount surface.</em>
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	@Rest
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	@Rest(management=<span class="jxr_string">"DELEGATE"</span>)
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> B <strong class="jxr_keyword">extends</strong> BasicRestServlet {
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  		@RestGet(path=<span class="jxr_string">"/pet"</span>) <strong class="jxr_keyword">public</strong> Pet getPet() { <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> Pet(); }

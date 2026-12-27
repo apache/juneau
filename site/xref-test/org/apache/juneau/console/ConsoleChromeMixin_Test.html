@@ -656,7 +656,7 @@
 <a class="jxr_linenumber" name="L648" href="#L648">648</a> 		<strong class="jxr_keyword">var</strong> sharedBlock = navRules.substring(sharedStart, navRules.indexOf(<span class="jxr_string">"}"</span>, sharedStart));
 <a class="jxr_linenumber" name="L649" href="#L649">649</a> 		assertTrue(sharedBlock.contains(<span class="jxr_string">"display: inline-flex"</span>),
 <a class="jxr_linenumber" name="L650" href="#L650">650</a> 			() -&gt; <span class="jxr_string">"tab links must be inline-flex, block:\n"</span> + sharedBlock);
-<a class="jxr_linenumber" name="L651" href="#L651">651</a> 		assertTrue(sharedBlock.contains(<span class="jxr_string">"padding-left: var(--jc-nav-tab-padding-inline)"</span>),
+<a class="jxr_linenumber" name="L651" href="#L651">651</a> 		assertTrue(sharedBlock.contains(<span class="jxr_string">"padding-inline-start: var(--jc-nav-tab-padding-inline)"</span>),
 <a class="jxr_linenumber" name="L652" href="#L652">652</a> 			() -&gt; <span class="jxr_string">"tab links must have horizontal padding so labels do not run together, block:\n"</span> + sharedBlock);
 <a class="jxr_linenumber" name="L653" href="#L653">653</a> 		<strong class="jxr_keyword">var</strong> sectionTypeStart = navRules.indexOf(<span class="jxr_string">"\n.juneau-page-nav-section {"</span>);
 <a class="jxr_linenumber" name="L654" href="#L654">654</a> 		assertTrue(sectionTypeStart &gt;= 0, navRules);
@@ -763,9 +763,9 @@
 <a class="jxr_linenumber" name="L755" href="#L755">755</a> 			() -&gt; <span class="jxr_string">"pagingpill-btn hover must recolor top/bottom only, css:\n"</span> + css);
 <a class="jxr_linenumber" name="L756" href="#L756">756</a> 		assertFalse(css.contains(<span class="jxr_string">".juneau-view-pagingpill-btn:hover:not(:disabled) { background-color: var(--jc-accent-wash); color: var(--jc-link); border-color: var(--jc-accent); }"</span>),
 <a class="jxr_linenumber" name="L757" href="#L757">757</a> 			() -&gt; <span class="jxr_string">"shorthand border-color on hover invents chevron L/R, css:\n"</span> + css);
-<a class="jxr_linenumber" name="L758" href="#L758">758</a> 		assertTrue(css.contains(<span class="jxr_string">".juneau-view-pagingpill &gt; *:first-child:hover:not(:disabled) { border-left-color: var(--jc-accent); }"</span>),
+<a class="jxr_linenumber" name="L758" href="#L758">758</a> 		assertTrue(css.contains(<span class="jxr_string">".juneau-view-pagingpill &gt; *:first-child:hover:not(:disabled) { border-inline-start-color: var(--jc-accent); }"</span>),
 <a class="jxr_linenumber" name="L759" href="#L759">759</a> 			() -&gt; <span class="jxr_string">"missing first-child hover end-cap, css:\n"</span> + css);
-<a class="jxr_linenumber" name="L760" href="#L760">760</a> 		assertTrue(css.contains(<span class="jxr_string">".juneau-view-pagingpill &gt; *:last-child:hover:not(:disabled) { border-right-color: var(--jc-accent); }"</span>),
+<a class="jxr_linenumber" name="L760" href="#L760">760</a> 		assertTrue(css.contains(<span class="jxr_string">".juneau-view-pagingpill &gt; *:last-child:hover:not(:disabled) { border-inline-end-color: var(--jc-accent); }"</span>),
 <a class="jxr_linenumber" name="L761" href="#L761">761</a> 			() -&gt; <span class="jxr_string">"missing last-child hover end-cap, css:\n"</span> + css);
 <a class="jxr_linenumber" name="L762" href="#L762">762</a> 		assertTrue(css.contains(<span class="jxr_string">".juneau-view-pagingpill-menuwrap { border-color: var(--jc-control-border); }"</span>),
 <a class="jxr_linenumber" name="L763" href="#L763">763</a> 			() -&gt; <span class="jxr_string">"idle paging menuwrap edges are the pill outline, css:\n"</span> + css);

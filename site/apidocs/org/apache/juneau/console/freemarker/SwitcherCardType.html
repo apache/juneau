@@ -96,10 +96,6 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
    { views: [ { id: 'chart', label: 'Chart', card: { id: 'rev', type: 'chart', src: '/s', kind: 'line', x: { field: 'd' }, series: [ 'n' ] } } ] }
    &lt;/@card&gt;
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -167,7 +163,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>SwitcherCardType</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-42">SwitcherCardType</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-45">SwitcherCardType</a></span>()</div>
 <div class="block">Public no-arg constructor, required by <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ServiceLoader.html" title="class or interface in java.util" class="external-link"><code>ServiceLoader</code></a>.</div>
 </section>
 </li>
@@ -182,7 +178,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="type()">
 <h3>type</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-46">type</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-49">type</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../CardTypeHandler.html#type()">CardTypeHandler</a></code></span></div>
 <div class="block">The type name this handler serves.</div>
 <dl class="notes">
@@ -196,7 +192,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="toFragment(org.apache.juneau.console.CardSource)">
 <h3>toFragment</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-51">toFragment</a></span><wbr><span class="parameters">(<a href="../CardSource.html" title="class in org.apache.juneau.console">CardSource</a>&nbsp;source)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-54">toFragment</a></span><wbr><span class="parameters">(<a href="../CardSource.html" title="class in org.apache.juneau.console">CardSource</a>&nbsp;source)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../CardTypeHandler.html#toFragment(org.apache.juneau.console.CardSource)">CardTypeHandler</a></code></span></div>
 <div class="block">Validates the authored card and returns its contract fragment.</div>
 <dl class="notes">
@@ -212,7 +208,7 @@ implements <a href="../CardTypeHandler.html" title="interface in org.apache.june
 <li>
 <section class="detail" id="nestedCards(org.apache.juneau.marshall.collections.JsonMap)">
 <h3>nestedCards</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-68">nestedCards</a></span><wbr><span class="parameters">(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/SwitcherCardType.html#line-75">nestedCards</a></span><wbr><span class="parameters">(<a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../CardTypeHandler.html#nestedCards(org.apache.juneau.marshall.collections.JsonMap)">CardTypeHandler</a></code></span></div>
 <div class="block">The cards this card holds, for a container type such as a switcher.  The registry lifts each one through its own
  type's handler, and the page validators and pack requirements treat them as page cards.  Default: none.

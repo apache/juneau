@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.html#line-563">BeanQuery.Builder</a></span>
+<div class="type-signature"><span class="modifiers">public static final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.html#line-557">BeanQuery.Builder</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builds an immutable <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a>. Create with <a href="BeanQuery.html#create()"><code>BeanQuery.create()</code></a>; derive one from an existing
  query with <a href="BeanQuery.html#copy()"><code>BeanQuery.copy()</code></a>.
@@ -94,10 +94,6 @@ loadScripts(document, 'script');</script>
  <p class='bjava'>
    BeanQuery <jv>q</jv> = BeanQuery.<jsm>create</jsm>().eq(<js>"status"</js>, <js>"active"</js>).build();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -291,7 +287,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="eq(java.lang.String,java.lang.Object)">
 <h3>eq</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-575">eq</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-569">eq</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#eq(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.eq(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -299,7 +295,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ne(java.lang.String,java.lang.Object...)">
 <h3>ne</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-578">ne</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-572">ne</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;values)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#ne(java.lang.String,java.lang.Object...)"><code>BeanQuery.GroupBuilder.ne(String,Object...)</code></a>, adding a top-level condition. @param column The column name. @param values The values. @return This object.</div>
 </section>
@@ -307,7 +303,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="in(java.lang.String,java.lang.Object...)">
 <h3>in</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-581">in</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-575">in</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;values)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#in(java.lang.String,java.lang.Object...)"><code>BeanQuery.GroupBuilder.in(String,Object...)</code></a>, adding a top-level condition. @param column The column name. @param values The values. @return This object.</div>
 </section>
@@ -315,7 +311,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contains(java.lang.String,java.lang.Object)">
 <h3>contains</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-584">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-578">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#contains(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.contains(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -323,7 +319,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="prefix(java.lang.String,java.lang.Object)">
 <h3>prefix</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-587">prefix</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-581">prefix</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#prefix(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.prefix(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -331,21 +327,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="blank(java.lang.String)">
 <h3>blank</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-590">blank</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-584">blank</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#blank(java.lang.String)"><code>BeanQuery.GroupBuilder.blank(String)</code></a>, adding a top-level condition. @param column The column name. @return This object.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="notBlank(java.lang.String)">
 <h3>notBlank</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-593">notBlank</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-587">notBlank</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#notBlank(java.lang.String)"><code>BeanQuery.GroupBuilder.notBlank(String)</code></a>, adding a top-level condition. @param column The column name. @return This object.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="gt(java.lang.String,java.lang.Object)">
 <h3>gt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-596">gt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-590">gt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#gt(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.gt(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -353,7 +349,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="gte(java.lang.String,java.lang.Object)">
 <h3>gte</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-599">gte</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-593">gte</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#gte(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.gte(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -361,7 +357,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="lt(java.lang.String,java.lang.Object)">
 <h3>lt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-602">lt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-596">lt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#lt(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.lt(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -369,7 +365,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="lte(java.lang.String,java.lang.Object)">
 <h3>lte</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-605">lte</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-599">lte</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#lte(java.lang.String,java.lang.Object)"><code>BeanQuery.GroupBuilder.lte(String,Object)</code></a>, adding a top-level condition. @param column The column name. @param value The value. @return This object.</div>
 </section>
@@ -377,7 +373,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="between(java.lang.String,java.lang.Object,java.lang.Object)">
 <h3>between</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-608">between</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-602">between</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;lower,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;upper)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#between(java.lang.String,java.lang.Object,java.lang.Object)"><code>BeanQuery.GroupBuilder.between(String,Object,Object)</code></a>, adding a top-level condition. @param column The column name. @param lower The lower bound. @param upper The upper bound. @return This object.</div>
@@ -386,7 +382,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="regex(java.lang.String,java.lang.String)">
 <h3>regex</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-611">regex</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-605">regex</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#regex(java.lang.String,java.lang.String)"><code>BeanQuery.GroupBuilder.regex(String,String)</code></a>, adding a top-level condition. @param column The column name. @param pattern The regular expression. @return This object.</div>
 </section>
@@ -394,7 +390,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="regex(java.lang.String,java.lang.String,java.lang.String)">
 <h3>regex</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-614">regex</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-608">regex</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;flags)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#regex(java.lang.String,java.lang.String,java.lang.String)"><code>BeanQuery.GroupBuilder.regex(String,String,String)</code></a>, adding a top-level condition. @param column The column name. @param pattern The regular expression. @param flags The regex flags. @return This object.</div>
@@ -403,7 +399,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="op(java.lang.String,java.lang.String,java.lang.Object...)">
 <h3>op</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-617">op</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-611">op</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;values)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#op(java.lang.String,java.lang.String,java.lang.Object...)"><code>BeanQuery.GroupBuilder.op(String,String,Object...)</code></a>, adding a top-level condition. @param column The column name. @param name The operator name, starting with <code>"$"</code>. @param values The operator's arguments. @return This object.</div>
@@ -412,7 +408,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="search(java.lang.String,java.lang.String)">
 <h3>search</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-620">search</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-614">search</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#search(java.lang.String,java.lang.String)"><code>BeanQuery.GroupBuilder.search(String,String)</code></a>, adding a top-level condition. @param column The column name. @param expression The raw expression. @return This object.</div>
 </section>
@@ -420,28 +416,28 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="or(java.util.function.Consumer)">
 <h3>or</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-623">or</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="BeanQuery.GroupBuilder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.GroupBuilder</a>&gt;&nbsp;block)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-617">or</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="BeanQuery.GroupBuilder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.GroupBuilder</a>&gt;&nbsp;block)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#or(java.util.function.Consumer)"><code>BeanQuery.GroupBuilder.or(Consumer)</code></a>, adding a top-level group. @param block Populates the group. @return This object.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="and(java.util.function.Consumer)">
 <h3>and</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-626">and</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="BeanQuery.GroupBuilder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.GroupBuilder</a>&gt;&nbsp;block)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-620">and</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="BeanQuery.GroupBuilder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.GroupBuilder</a>&gt;&nbsp;block)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#and(java.util.function.Consumer)"><code>BeanQuery.GroupBuilder.and(Consumer)</code></a>, adding a top-level group. @param block Populates the group. @return This object.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="not(java.util.function.Consumer)">
 <h3>not</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-629">not</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="BeanQuery.GroupBuilder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.GroupBuilder</a>&gt;&nbsp;block)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-623">not</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="BeanQuery.GroupBuilder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.GroupBuilder</a>&gt;&nbsp;block)</span></div>
 <div class="block">Same as <a href="BeanQuery.GroupBuilder.html#not(java.util.function.Consumer)"><code>BeanQuery.GroupBuilder.not(Consumer)</code></a>, adding a top-level group. @param block Populates the negated condition. @return This object. @throws IllegalArgumentException If the block adds a number of items other than exactly one.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="view(java.lang.String...)">
 <h3>view</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-638">view</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;columns)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-632">view</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;columns)</span></div>
 <div class="block">Appends columns to the view list; does not replace columns already added.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -456,7 +452,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sort(java.lang.String)">
 <h3>sort</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-650">sort</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-644">sort</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
 <div class="block">Appends an ascending sort key; does not replace keys already added.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -469,7 +465,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="sortDesc(java.lang.String)">
 <h3>sortDesc</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-662">sortDesc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-656">sortDesc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
 <div class="block">Appends a descending sort key (<code>column + ":desc"</code>); does not replace keys already added.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -482,7 +478,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="position(int)">
 <h3>position</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-675">position</a></span><wbr><span class="parameters">(int&nbsp;position)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-669">position</a></span><wbr><span class="parameters">(int&nbsp;position)</span></div>
 <div class="block">Sets the zero-based row offset.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -497,7 +493,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="limit(int)">
 <h3>limit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-688">limit</a></span><wbr><span class="parameters">(int&nbsp;limit)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-682">limit</a></span><wbr><span class="parameters">(int&nbsp;limit)</span></div>
 <div class="block">Sets the maximum number of rows to return. A negative value is clamped to the literal <code>-1</code>
  (meaning "as many rows as the session allows"), never dropped to <code>null</code>.</div>
 <dl class="notes">
@@ -511,7 +507,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="page(int,int)">
 <h3>page</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-701">page</a></span><wbr><span class="parameters">(int&nbsp;start,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-695">page</a></span><wbr><span class="parameters">(int&nbsp;start,
  int&nbsp;length)</span></div>
 <div class="block">Sets <a href="#position(int)"><code>position(int)</code></a> and <a href="#limit(int)"><code>limit(int)</code></a> together.</div>
 <dl class="notes">
@@ -528,7 +524,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="opt(java.lang.String,java.lang.String)">
 <h3>opt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-714">opt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-708">opt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets a free-form option, overwriting any earlier value for the same key.</div>
 <dl class="notes">
@@ -545,7 +541,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="counts(org.apache.juneau.commons.beanquery.CountRequest)">
 <h3>counts</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-728">counts</a></span><wbr><span class="parameters">(<a href="CountRequest.html" title="enum class in org.apache.juneau.commons.beanquery">CountRequest</a>&nbsp;request)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-722">counts</a></span><wbr><span class="parameters">(<a href="CountRequest.html" title="enum class in org.apache.juneau.commons.beanquery">CountRequest</a>&nbsp;request)</span></div>
 <div class="block">Sets the <code>counts</code> option from a <a href="CountRequest.html" title="enum class in org.apache.juneau.commons.beanquery"><code>CountRequest</code></a>. <a href="CountRequest.html#NONE"><code>CountRequest.NONE</code></a> removes the
  <code>counts</code> option entirely (rather than writing a <code>"none"</code> value).</div>
 <dl class="notes">
@@ -559,7 +555,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="build()">
 <h3>build</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-743">build</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#line-737">build</a></span>()</div>
 <div class="block">Builds a new, immutable <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> from this builder's current state. The builder remains usable
  afterward; later calls do not affect the <a href="BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> already built.</div>
 <dl class="notes">

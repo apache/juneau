@@ -121,7 +121,7 @@
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 		<strong class="jxr_keyword">var</strong> r = report();
 <a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertEquals(Boolean.TRUE, r.get(<span class="jxr_string">"hookNamespacesFrozen"</span>), <span class="jxr_string">"HOOK_NAMESPACES must be a frozen array"</span>);
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertEquals(<strong class="jxr_keyword">new</strong> HashSet&lt;&gt;(List.of(<span class="jxr_string">"actions"</span>, <span class="jxr_string">"rowActions"</span>, <span class="jxr_string">"dialogs"</span>, <span class="jxr_string">"probeSelection"</span>, <span class="jxr_string">"tables"</span>, <span class="jxr_string">"status"</span>,
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 			<span class="jxr_string">"csrf"</span>, <span class="jxr_string">"rules"</span>, <span class="jxr_string">"details"</span>, <span class="jxr_string">"html"</span>, <span class="jxr_string">"jobs"</span>, <span class="jxr_string">"detail"</span>)), <strong class="jxr_keyword">new</strong> HashSet&lt;&gt;((Collection&lt;?&gt;)r.get(<span class="jxr_string">"hookNamespaces"</span>)));
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 			<span class="jxr_string">"csrf"</span>, <span class="jxr_string">"rules"</span>, <span class="jxr_string">"details"</span>, <span class="jxr_string">"html"</span>, <span class="jxr_string">"jobs"</span>, <span class="jxr_string">"detail"</span>, <span class="jxr_string">"trend"</span>)), <strong class="jxr_keyword">new</strong> HashSet&lt;&gt;((Collection&lt;?&gt;)r.get(<span class="jxr_string">"hookNamespaces"</span>)));
 <a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertEquals(<strong class="jxr_keyword">new</strong> HashSet&lt;&gt;((Collection&lt;?&gt;)r.get(<span class="jxr_string">"hookNamespaces"</span>)),
 <a class="jxr_linenumber" name="L118" href="#L118">118</a> 			<strong class="jxr_keyword">new</strong> HashSet&lt;&gt;((Collection&lt;?&gt;)r.get(<span class="jxr_string">"frozenNamespaces"</span>)),
 <a class="jxr_linenumber" name="L119" href="#L119">119</a> 			<span class="jxr_string">"every frozen top-level JuneauViews namespace must be listed in HOOK_NAMESPACES, and vice versa"</span>);
@@ -143,13 +143,13 @@
 <a class="jxr_linenumber" name="L135" href="#L135">135</a> 		assertEquals(<span class="jxr_string">"&amp;lt;a&amp;gt;&amp;amp;&amp;quot;&amp;#39;"</span>, report().get(<span class="jxr_string">"htmlEscOutput"</span>));
 <a class="jxr_linenumber" name="L136" href="#L136">136</a> 	}
 <a class="jxr_linenumber" name="L137" href="#L137">137</a> 
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 	@Test <strong class="jxr_keyword">void</strong> b04_csrfHeaders() {
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 	@Test <strong class="jxr_keyword">void</strong> b04_requestTokenHeaders() {
 <a class="jxr_linenumber" name="L139" href="#L139">139</a> 		<strong class="jxr_keyword">var</strong> r = report();
-<a class="jxr_linenumber" name="L140" href="#L140">140</a> 		assertEquals(Map.of(<span class="jxr_string">"X-Csrf-Token"</span>, <span class="jxr_string">"tok"</span>), r.get(<span class="jxr_string">"csrfHeadersWithToken"</span>));
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		assertEquals(Map.of(<span class="jxr_string">"X-Mine"</span>, <span class="jxr_string">"tok"</span>), r.get(<span class="jxr_string">"csrfHeadersCustomName"</span>));
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		assertEquals(Map.of(), r.get(<span class="jxr_string">"csrfHeadersBlank"</span>));
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		assertEquals(Map.of(), r.get(<span class="jxr_string">"csrfHeadersNoEl"</span>));
-<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		assertEquals(<span class="jxr_string">"tok"</span>, r.get(<span class="jxr_string">"csrfToken"</span>));
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 		assertEquals(Map.of(<span class="jxr_string">"X-Csrf-Token"</span>, <span class="jxr_string">"tok"</span>), r.get(<span class="jxr_string">"requestTokenHeadersWithToken"</span>));
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		assertEquals(Map.of(<span class="jxr_string">"X-Mine"</span>, <span class="jxr_string">"tok"</span>), r.get(<span class="jxr_string">"requestTokenHeadersCustomName"</span>));
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		assertEquals(Map.of(), r.get(<span class="jxr_string">"requestTokenHeadersBlank"</span>));
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		assertEquals(Map.of(), r.get(<span class="jxr_string">"requestTokenHeadersNoEl"</span>));
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		assertEquals(<span class="jxr_string">"tok"</span>, r.get(<span class="jxr_string">"requestTokenText"</span>));
 <a class="jxr_linenumber" name="L145" href="#L145">145</a> 	}
 <a class="jxr_linenumber" name="L146" href="#L146">146</a> 
 <a class="jxr_linenumber" name="L147" href="#L147">147</a> 	@Test <strong class="jxr_keyword">void</strong> b05_tablesHandleAndReload() {

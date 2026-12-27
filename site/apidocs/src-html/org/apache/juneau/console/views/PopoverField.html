@@ -40,71 +40,69 @@
 <span class="source-line-no">027</span><span id="line-27"> * Optional {@link #render} is restricted to the text-shaped built-ins ({@code date}, {@code bool},</span>
 <span class="source-line-no">028</span><span id="line-28"> * {@code decimal}, {@code datetime}, {@code ts-zulu}).  HTML-shaped renderers are rejected at</span>
 <span class="source-line-no">029</span><span id="line-29"> * {@link CellPopover#validate()}.</span>
-<span class="source-line-no">030</span><span id="line-30"> *</span>
-<span class="source-line-no">031</span><span id="line-31"> * @since 10.0.0</span>
-<span class="source-line-no">032</span><span id="line-32"> */</span>
-<span class="source-line-no">033</span><span id="line-33">@BeanType(properties="data,title,render")</span>
-<span class="source-line-no">034</span><span id="line-34">@SuppressWarnings({</span>
-<span class="source-line-no">035</span><span id="line-35">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
-<span class="source-line-no">036</span><span id="line-36">})</span>
-<span class="source-line-no">037</span><span id="line-37">public class PopoverField {</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">   /** The key into the DataTables row.  Must not be dotted. */</span>
-<span class="source-line-no">040</span><span id="line-40">   public String data;</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   /** Optional label shown beside the value. */</span>
-<span class="source-line-no">043</span><span id="line-43">   public String title;</span>
-<span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   /** Optional text-shaped renderer.  &lt;jk&gt;null&lt;/jk&gt; paints {@code String(value)} via {@code textContent}. */</span>
-<span class="source-line-no">046</span><span id="line-46">   public Render render;</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">   /**</span>
-<span class="source-line-no">049</span><span id="line-49">    * Creates a field bound to the specified row-data key.</span>
-<span class="source-line-no">050</span><span id="line-50">    *</span>
-<span class="source-line-no">051</span><span id="line-51">    * @param data The row key.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">052</span><span id="line-52">    * @return A new {@link PopoverField}.</span>
-<span class="source-line-no">053</span><span id="line-53">    */</span>
-<span class="source-line-no">054</span><span id="line-54">   public static PopoverField of(String data) {</span>
-<span class="source-line-no">055</span><span id="line-55">      if (ib(data))</span>
-<span class="source-line-no">056</span><span id="line-56">         throw iaex("PopoverField data must not be null or blank.");</span>
-<span class="source-line-no">057</span><span id="line-57">      var f = new PopoverField();</span>
-<span class="source-line-no">058</span><span id="line-58">      f.data = data;</span>
-<span class="source-line-no">059</span><span id="line-59">      return f;</span>
-<span class="source-line-no">060</span><span id="line-60">   }</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">   /**</span>
-<span class="source-line-no">063</span><span id="line-63">    * Sets the label shown beside the value.</span>
-<span class="source-line-no">064</span><span id="line-64">    *</span>
-<span class="source-line-no">065</span><span id="line-65">    * @param value The label.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">066</span><span id="line-66">    * @return This object.</span>
-<span class="source-line-no">067</span><span id="line-67">    */</span>
-<span class="source-line-no">068</span><span id="line-68">   public PopoverField title(String value) {</span>
-<span class="source-line-no">069</span><span id="line-69">      title = value;</span>
-<span class="source-line-no">070</span><span id="line-70">      return this;</span>
-<span class="source-line-no">071</span><span id="line-71">   }</span>
-<span class="source-line-no">072</span><span id="line-72"></span>
-<span class="source-line-no">073</span><span id="line-73">   /**</span>
-<span class="source-line-no">074</span><span id="line-74">    * Sets the named renderer using the &lt;c&gt;"id:field"&lt;/c&gt; string sugar (see {@link Render#parse(String)}).</span>
-<span class="source-line-no">075</span><span id="line-75">    *</span>
-<span class="source-line-no">076</span><span id="line-76">    * @param value The render-id string.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">077</span><span id="line-77">    * @return This object.</span>
-<span class="source-line-no">078</span><span id="line-78">    */</span>
-<span class="source-line-no">079</span><span id="line-79">   public PopoverField render(String value) {</span>
-<span class="source-line-no">080</span><span id="line-80">      render = Render.parse(value);</span>
-<span class="source-line-no">081</span><span id="line-81">      return this;</span>
-<span class="source-line-no">082</span><span id="line-82">   }</span>
-<span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">   /**</span>
-<span class="source-line-no">085</span><span id="line-85">    * Sets the named renderer to a pre-built {@link Render}.</span>
-<span class="source-line-no">086</span><span id="line-86">    *</span>
-<span class="source-line-no">087</span><span id="line-87">    * @param value The renderer reference.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
-<span class="source-line-no">088</span><span id="line-88">    * @return This object.</span>
-<span class="source-line-no">089</span><span id="line-89">    */</span>
-<span class="source-line-no">090</span><span id="line-90">   public PopoverField render(Render value) {</span>
-<span class="source-line-no">091</span><span id="line-91">      render = value;</span>
-<span class="source-line-no">092</span><span id="line-92">      return this;</span>
-<span class="source-line-no">093</span><span id="line-93">   }</span>
-<span class="source-line-no">094</span><span id="line-94">}</span>
+<span class="source-line-no">030</span><span id="line-30"> */</span>
+<span class="source-line-no">031</span><span id="line-31">@BeanType(properties="data,title,render")</span>
+<span class="source-line-no">032</span><span id="line-32">@SuppressWarnings({</span>
+<span class="source-line-no">033</span><span id="line-33">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
+<span class="source-line-no">034</span><span id="line-34">})</span>
+<span class="source-line-no">035</span><span id="line-35">public class PopoverField {</span>
+<span class="source-line-no">036</span><span id="line-36"></span>
+<span class="source-line-no">037</span><span id="line-37">   /** The key into the DataTables row.  Must not be dotted. */</span>
+<span class="source-line-no">038</span><span id="line-38">   public String data;</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">   /** Optional label shown beside the value. */</span>
+<span class="source-line-no">041</span><span id="line-41">   public String title;</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">   /** Optional text-shaped renderer.  &lt;jk&gt;null&lt;/jk&gt; paints {@code String(value)} via {@code textContent}. */</span>
+<span class="source-line-no">044</span><span id="line-44">   public Render render;</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   /**</span>
+<span class="source-line-no">047</span><span id="line-47">    * Creates a field bound to the specified row-data key.</span>
+<span class="source-line-no">048</span><span id="line-48">    *</span>
+<span class="source-line-no">049</span><span id="line-49">    * @param data The row key.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">050</span><span id="line-50">    * @return A new {@link PopoverField}.</span>
+<span class="source-line-no">051</span><span id="line-51">    */</span>
+<span class="source-line-no">052</span><span id="line-52">   public static PopoverField of(String data) {</span>
+<span class="source-line-no">053</span><span id="line-53">      if (ib(data))</span>
+<span class="source-line-no">054</span><span id="line-54">         throw iaex("PopoverField data must not be null or blank.");</span>
+<span class="source-line-no">055</span><span id="line-55">      var f = new PopoverField();</span>
+<span class="source-line-no">056</span><span id="line-56">      f.data = data;</span>
+<span class="source-line-no">057</span><span id="line-57">      return f;</span>
+<span class="source-line-no">058</span><span id="line-58">   }</span>
+<span class="source-line-no">059</span><span id="line-59"></span>
+<span class="source-line-no">060</span><span id="line-60">   /**</span>
+<span class="source-line-no">061</span><span id="line-61">    * Sets the label shown beside the value.</span>
+<span class="source-line-no">062</span><span id="line-62">    *</span>
+<span class="source-line-no">063</span><span id="line-63">    * @param value The label.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">064</span><span id="line-64">    * @return This object.</span>
+<span class="source-line-no">065</span><span id="line-65">    */</span>
+<span class="source-line-no">066</span><span id="line-66">   public PopoverField title(String value) {</span>
+<span class="source-line-no">067</span><span id="line-67">      title = value;</span>
+<span class="source-line-no">068</span><span id="line-68">      return this;</span>
+<span class="source-line-no">069</span><span id="line-69">   }</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">   /**</span>
+<span class="source-line-no">072</span><span id="line-72">    * Sets the named renderer using the &lt;c&gt;"id:field"&lt;/c&gt; string sugar (see {@link Render#parse(String)}).</span>
+<span class="source-line-no">073</span><span id="line-73">    *</span>
+<span class="source-line-no">074</span><span id="line-74">    * @param value The render-id string.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">075</span><span id="line-75">    * @return This object.</span>
+<span class="source-line-no">076</span><span id="line-76">    */</span>
+<span class="source-line-no">077</span><span id="line-77">   public PopoverField render(String value) {</span>
+<span class="source-line-no">078</span><span id="line-78">      render = Render.parse(value);</span>
+<span class="source-line-no">079</span><span id="line-79">      return this;</span>
+<span class="source-line-no">080</span><span id="line-80">   }</span>
+<span class="source-line-no">081</span><span id="line-81"></span>
+<span class="source-line-no">082</span><span id="line-82">   /**</span>
+<span class="source-line-no">083</span><span id="line-83">    * Sets the named renderer to a pre-built {@link Render}.</span>
+<span class="source-line-no">084</span><span id="line-84">    *</span>
+<span class="source-line-no">085</span><span id="line-85">    * @param value The renderer reference.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
+<span class="source-line-no">086</span><span id="line-86">    * @return This object.</span>
+<span class="source-line-no">087</span><span id="line-87">    */</span>
+<span class="source-line-no">088</span><span id="line-88">   public PopoverField render(Render value) {</span>
+<span class="source-line-no">089</span><span id="line-89">      render = value;</span>
+<span class="source-line-no">090</span><span id="line-90">      return this;</span>
+<span class="source-line-no">091</span><span id="line-91">   }</span>
+<span class="source-line-no">092</span><span id="line-92">}</span>
 
 
 

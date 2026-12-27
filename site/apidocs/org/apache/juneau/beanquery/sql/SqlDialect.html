@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../postgres/PostgresDialect.html" title="class in org.apache.juneau.beanquery.postgres">PostgresDialect</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-53">SqlDialect</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-51">SqlDialect</a></span></div>
 <div class="block">The SQL-generation strategy for a SQL <a href="../../commons/beanquery/BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQueryContext</code></a>: it quotes identifiers, renders each built-in
  <code>$</code>-operator into a dialect-correct predicate, and renders pagination.
 
@@ -108,10 +108,6 @@ loadScripts(document, 'script');</script>
    SqlFragment <jv>age</jv> = <jv>dialect</jv>.renderBare(<jv>dialect</jv>.quote(<js>"age"</js>), SearchType.<jsf>NUMERIC</jsf>, <jk>new</jk> BigDecimal(<js>"30"</js>), <jk>false</jk>);
    <jc>// age.sql() == "\"age\" = ?", age.binds() == [30]</jc>
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -180,7 +176,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id()">
 <h3>id</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-60">id</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-58">id</a></span>()</div>
 <div class="block">The stable lowercase dialect id (for example <code>"postgres"</code>).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -191,7 +187,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="quote(java.lang.String)">
 <h3>quote</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-68">quote</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-66">quote</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</span></div>
 <div class="block">Quotes a column or table identifier for this dialect (for example <code>age</code> &rarr; <code>"age"</code>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -204,7 +200,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="renderBare(java.lang.String,org.apache.juneau.commons.beanquery.SearchType,java.lang.Object,boolean)">
 <h3>renderBare</h3>
-<div class="member-signature"><span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-85">renderBare</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;columnSql,
+<div class="member-signature"><span class="return-type"><a href="SqlFragment.html" title="class in org.apache.juneau.beanquery.sql">SqlFragment</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-83">renderBare</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;columnSql,
  <a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery">SearchType</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  boolean&nbsp;quoted)</span></div>
@@ -229,7 +225,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="builtinRenderer(java.lang.String)">
 <h3>builtinRenderer</h3>
-<div class="member-signature"><span class="return-type"><a href="SearchSqlRenderer.html" title="interface in org.apache.juneau.beanquery.sql">SearchSqlRenderer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-98">builtinRenderer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;operatorName)</span></div>
+<div class="member-signature"><span class="return-type"><a href="SearchSqlRenderer.html" title="interface in org.apache.juneau.beanquery.sql">SearchSqlRenderer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-96">builtinRenderer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;operatorName)</span></div>
 <div class="block">The renderer for a built-in leaf operator (for example <code>"$eq"</code>), or <jk>null</jk> if this dialect cannot
  express it.
 
@@ -247,7 +243,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="supportsVersionOrdering()">
 <h3>supportsVersionOrdering</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-118">supportsVersionOrdering</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-116">supportsVersionOrdering</a></span>()</div>
 <div class="block">Whether this dialect orders <a href="../../commons/beanquery/SearchType.html#VERSION"><code>SearchType.VERSION</code></a> columns as dotted integer tuples, like the in-memory engine
  (so <code>9.10</code> is greater than <code>9.9</code>).
 
@@ -271,7 +267,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="renderLimitOffset(java.lang.Long,java.lang.Long)">
 <h3>renderLimitOffset</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-133">renderLimitOffset</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;limit,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlDialect.html#line-131">renderLimitOffset</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;limit,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;offset)</span></div>
 <div class="block">Renders the pagination clause appended to a <code>SELECT</code> (for example <code>" LIMIT 10 OFFSET 20"</code>).
 

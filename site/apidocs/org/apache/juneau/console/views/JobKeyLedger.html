@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-72">JobKeyLedger</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-70">JobKeyLedger</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The stock "record the minted key" store for row-bound job keys: issues an <a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views"><code>IdempotencyKey</code></a> bound to
  <code>(action, targetId[, principal])</code>, and verifies a submitted key value against that recorded binding.
@@ -124,10 +124,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="RowJobSubmit.html" title="class in org.apache.juneau.console.views"><code>RowJobSubmit</code></a>
    <li class='jc'><a href="AsyncJobRegistry.html" title="class in org.apache.juneau.console.views"><code>AsyncJobRegistry</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -285,7 +281,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="REFUSAL_CODE">
 <h3>REFUSAL_CODE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-75">REFUSAL_CODE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-73">REFUSAL_CODE</a></span></div>
 <div class="block">The refusal code for every failed verify; the code <a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views"><code>IdempotencyKey</code></a>'s Javadoc already uses.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -300,7 +296,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="SPENT_CODE">
 <h3>SPENT_CODE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-78">SPENT_CODE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-76">SPENT_CODE</a></span></div>
 <div class="block">The refusal code for a key that already started a job that is no longer in the registry.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -315,14 +311,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_TTL">
 <h3>DEFAULT_TTL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-81">DEFAULT_TTL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-79">DEFAULT_TTL</a></span></div>
 <div class="block">How long an issued key stays verifiable by default.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="DEFAULT_MAX_ENTRIES">
 <h3>DEFAULT_MAX_ENTRIES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-84">DEFAULT_MAX_ENTRIES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-82">DEFAULT_MAX_ENTRIES</a></span></div>
 <div class="block">The global entry cap by default.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -337,7 +333,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_MAX_PER_PRINCIPAL">
 <h3>DEFAULT_MAX_PER_PRINCIPAL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-87">DEFAULT_MAX_PER_PRINCIPAL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-85">DEFAULT_MAX_PER_PRINCIPAL</a></span></div>
 <div class="block">The per-principal, per-action cap on unspent keys by default.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -352,7 +348,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="CONTRACT_VERSION">
 <h3>CONTRACT_VERSION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-90">CONTRACT_VERSION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-88">CONTRACT_VERSION</a></span></div>
 <div class="block">The contract version of <a href="#response(org.apache.juneau.console.views.IdempotencyKey)"><code>response(IdempotencyKey)</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -375,7 +371,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-119">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-117">create</a></span>()</div>
 <div class="block">Creates a ledger with the default limits.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -386,7 +382,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ttl(java.time.Duration)">
 <h3>ttl</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-127">ttl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-125">ttl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - How long an issued key stays verifiable.  Must be positive.</dd>
@@ -398,7 +394,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxEntries(int)">
 <h3>maxEntries</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-138">maxEntries</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-136">maxEntries</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The global entry cap.  Must be positive.</dd>
@@ -410,7 +406,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxPerPrincipal(int)">
 <h3>maxPerPrincipal</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-149">maxPerPrincipal</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-147">maxPerPrincipal</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The per-principal, per-action cap on unspent keys.  Must be positive.</dd>
@@ -422,7 +418,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="clock(java.time.Clock)">
 <h3>clock</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-160">clock</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-158">clock</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The clock, for tests.</dd>
@@ -434,7 +430,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="issue(java.lang.String,java.lang.String)">
 <h3>issue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-173">issue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-171">issue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</span></div>
 <div class="block">Mints and records a key bound to <code>(action, targetId)</code> with no principal.</div>
 <dl class="notes">
@@ -451,7 +447,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="issue(java.lang.String,java.lang.String,java.lang.String)">
 <h3>issue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-186">issue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-184">issue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;principal)</span></div>
 <div class="block">Mints and records a key bound to <code>(action, targetId)</code> and to the actor.</div>
@@ -470,7 +466,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="verify(java.lang.String,java.lang.String,java.lang.String)">
 <h3>verify</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="JobKeyLedger.Grant.html" title="class in org.apache.juneau.console.views">JobKeyLedger.Grant</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-234">verify</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="JobKeyLedger.Grant.html" title="class in org.apache.juneau.console.views">JobKeyLedger.Grant</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-232">verify</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</span></div>
 <div class="block">Verifies a submitted key against a binding with no principal.</div>
@@ -487,7 +483,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="verify(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
 <h3>verify</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="JobKeyLedger.Grant.html" title="class in org.apache.juneau.console.views">JobKeyLedger.Grant</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-247">verify</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="JobKeyLedger.Grant.html" title="class in org.apache.juneau.console.views">JobKeyLedger.Grant</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-245">verify</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;principal)</span></div>
@@ -506,7 +502,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="claim(org.apache.juneau.console.views.IdempotencyKey,java.lang.String)">
 <h3>claim</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-279">claim</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-277">claim</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jobId)</span></div>
 <div class="block">Records the job a key started, so a later verify carries it and the key can never start a second one.
 
@@ -525,7 +521,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="size()">
 <h3>size</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-296">size</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-294">size</a></span>()</div>
 <div class="block">The number of recorded keys, for tests and diagnostics.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -536,7 +532,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="response(org.apache.juneau.console.views.IdempotencyKey)">
 <h3>response</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-307">response</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-305">response</a></span><wbr><span class="parameters">(<a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a>&nbsp;key)</span></div>
 <div class="block">The key endpoint's response body: <code>{contractVersion, action, targetId, idempotencyKey}</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -549,7 +545,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-317">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/JobKeyLedger.html#line-315">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>

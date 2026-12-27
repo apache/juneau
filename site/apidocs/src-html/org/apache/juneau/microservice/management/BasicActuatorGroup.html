@@ -42,7 +42,7 @@
 <span class="source-line-no">029</span><span id="line-29"> * {@link Rest#mixins() @Rest(mixins=...)} on top of {@link BasicRestServletGroup}:</span>
 <span class="source-line-no">030</span><span id="line-30"> * &lt;ul&gt;</span>
 <span class="source-line-no">031</span><span id="line-31"> *    &lt;li&gt;{@code /healthz}, {@code /readyz}, {@code /livez} &amp;mdash; {@link HealthMixin} (read-through health view)</span>
-<span class="source-line-no">032</span><span id="line-32"> *    &lt;li&gt;{@code /threaddump}, {@code /heapdump} &amp;mdash; {@link DumpsMixin} (deny-by-default diagnostics)</span>
+<span class="source-line-no">032</span><span id="line-32"> *    &lt;li&gt;{@code /threaddump}, {@code /heapdump} &amp;mdash; {@link DumpsMixin} (diagnostics, denied until {@code @Rest(management)} is set)</span>
 <span class="source-line-no">033</span><span id="line-33"> * &lt;/ul&gt;</span>
 <span class="source-line-no">034</span><span id="line-34"> *</span>
 <span class="source-line-no">035</span><span id="line-35"> * &lt;p&gt;</span>
@@ -73,7 +73,7 @@
 <span class="source-line-no">060</span><span id="line-60"> *</span>
 <span class="source-line-no">061</span><span id="line-61"> * &lt;p&gt;</span>
 <span class="source-line-no">062</span><span id="line-62"> * &lt;b&gt;Exposure policy:&lt;/b&gt; of the mounted endpoints, health is on; the mutating/sensitive ones</span>
-<span class="source-line-no">063</span><span id="line-63"> * ({@code /threaddump}, {@code /heapdump}) are deny-by-default via {@link DumpsSettings}.  No auth provider is</span>
+<span class="source-line-no">063</span><span id="line-63"> * ({@code /threaddump}, {@code /heapdump}) are deny-by-default via the management level ({@link Rest#management() @Rest(management)} on the group subclass).  No auth provider is</span>
 <span class="source-line-no">064</span><span id="line-64"> * auto-wired (explicit-over-magic).</span>
 <span class="source-line-no">065</span><span id="line-65"> *</span>
 <span class="source-line-no">066</span><span id="line-66"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
@@ -81,23 +81,22 @@
 <span class="source-line-no">068</span><span id="line-68"> * &lt;/ul&gt;</span>
 <span class="source-line-no">069</span><span id="line-69"> *</span>
 <span class="source-line-no">070</span><span id="line-70"> * @serial exclude</span>
-<span class="source-line-no">071</span><span id="line-71"> * @since 10.0.0</span>
-<span class="source-line-no">072</span><span id="line-72"> */</span>
-<span class="source-line-no">073</span><span id="line-73">@Rest(</span>
-<span class="source-line-no">074</span><span id="line-74">   path="${S:juneau.actuator.path:/actuator}",</span>
-<span class="source-line-no">075</span><span id="line-75">   title="Management",</span>
-<span class="source-line-no">076</span><span id="line-76">   description="Actuator-style management surface.",</span>
-<span class="source-line-no">077</span><span id="line-77">   mixins={</span>
-<span class="source-line-no">078</span><span id="line-78">      HealthMixin.class,</span>
-<span class="source-line-no">079</span><span id="line-79">      DumpsMixin.class</span>
-<span class="source-line-no">080</span><span id="line-80">   }</span>
-<span class="source-line-no">081</span><span id="line-81">)</span>
-<span class="source-line-no">082</span><span id="line-82">@SuppressWarnings({</span>
-<span class="source-line-no">083</span><span id="line-83">   "java:S110" // Inheritance depth acceptable for microservice hierarchy.</span>
-<span class="source-line-no">084</span><span id="line-84">})</span>
-<span class="source-line-no">085</span><span id="line-85">public class BasicActuatorGroup extends BasicRestServletGroup {</span>
-<span class="source-line-no">086</span><span id="line-86">   private static final long serialVersionUID = 1L;</span>
-<span class="source-line-no">087</span><span id="line-87">}</span>
+<span class="source-line-no">071</span><span id="line-71"> */</span>
+<span class="source-line-no">072</span><span id="line-72">@Rest(</span>
+<span class="source-line-no">073</span><span id="line-73">   path="${S:juneau.actuator.path:/actuator}",</span>
+<span class="source-line-no">074</span><span id="line-74">   title="Management",</span>
+<span class="source-line-no">075</span><span id="line-75">   description="Actuator-style management surface.",</span>
+<span class="source-line-no">076</span><span id="line-76">   mixins={</span>
+<span class="source-line-no">077</span><span id="line-77">      HealthMixin.class,</span>
+<span class="source-line-no">078</span><span id="line-78">      DumpsMixin.class</span>
+<span class="source-line-no">079</span><span id="line-79">   }</span>
+<span class="source-line-no">080</span><span id="line-80">)</span>
+<span class="source-line-no">081</span><span id="line-81">@SuppressWarnings({</span>
+<span class="source-line-no">082</span><span id="line-82">   "java:S110" // Inheritance depth acceptable for microservice hierarchy.</span>
+<span class="source-line-no">083</span><span id="line-83">})</span>
+<span class="source-line-no">084</span><span id="line-84">public class BasicActuatorGroup extends BasicRestServletGroup {</span>
+<span class="source-line-no">085</span><span id="line-85">   private static final long serialVersionUID = 1L;</span>
+<span class="source-line-no">086</span><span id="line-86">}</span>
 
 
 

@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidatorFactory.html#line-40">PropertyValidatorFactory</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidatorFactory.html#line-39">PropertyValidatorFactory</a></span></div>
 <div class="block">Builds <a href="PropertyValidator.html" title="interface in org.apache.juneau.commons.bean"><code>PropertyValidator</code></a> instances from a JSON-Schema-shaped map of constraints.
 
  <p>
@@ -99,8 +99,6 @@ loadScripts(document, 'script');</script>
  <h2 class='topic'>Thread safety</h2>
  Factory implementations must be safe to invoke from multiple threads concurrently.</div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -146,7 +144,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.util.Map,java.lang.Class)">
 <h3>create</h3>
-<div class="member-signature"><span class="return-type"><a href="PropertyValidator.html" title="interface in org.apache.juneau.commons.bean">PropertyValidator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidatorFactory.html#line-54">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;schemaMap,
+<div class="member-signature"><span class="return-type"><a href="PropertyValidator.html" title="interface in org.apache.juneau.commons.bean">PropertyValidator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/bean/PropertyValidatorFactory.html#line-53">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;schemaMap,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;propertyType)</span></div>
 <div class="block">Builds a validator from a JSON-Schema-shaped map of constraints.</div>
 <dl class="notes">

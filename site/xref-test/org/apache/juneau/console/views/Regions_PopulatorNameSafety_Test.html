@@ -165,7 +165,7 @@
 <a class="jxr_linenumber" name="L157" href="#L157">157</a> 
 <a class="jxr_linenumber" name="L158" href="#L158">158</a> 	@Test <strong class="jxr_keyword">void</strong> c01_theUnknownNameMessageIsRoutedThroughTheTextOnlyStatusRenderer() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L159" href="#L159">159</a> 		<strong class="jxr_keyword">var</strong> js = stripComments(regionsJs());
-<a class="jxr_linenumber" name="L160" href="#L160">160</a> 		assertTrue(js.contains(<span class="jxr_string">"no populator is registered under the name '\&quot; + name + \&quot;'."</span>),
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 		assertTrue(js.contains(<span class="jxr_string">"\&quot;no populator is registered under the name '{name}'.\&quot;, { name: name }"</span>),
 <a class="jxr_linenumber" name="L161" href="#L161">161</a> 			<span class="jxr_string">"the unknown-populator message changed shape; c02 pins how it is painted, so this is the flow it pins"</span>);
 <a class="jxr_linenumber" name="L162" href="#L162">162</a> 		assertTrue(js.contains(<span class="jxr_string">"setRegionState(region, \&quot;error\&quot;, message)"</span>),
 <a class="jxr_linenumber" name="L163" href="#L163">163</a> 			<span class="jxr_string">"the unknown-name message must go out through setRegionState, whose only paint route is "</span>

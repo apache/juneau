@@ -79,9 +79,14 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code><a href="../../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></code>, <code><a href="../../guard/ReadOnlyManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ReadOnlyManagementEndpoint</a></code></dd>
+</dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.html#line-41">MetricsMixin</a></span>
-<span class="extends-implements">extends <a href="../../servlet/RestMixin.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin</a></span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.html#line-49">MetricsMixin</a></span>
+<span class="extends-implements">extends <a href="../../servlet/RestMixin.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin</a>
+implements <a href="../../guard/ReadOnlyManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ReadOnlyManagementEndpoint</a></span></div>
 <div class="block">Mixin flavor of the <code>/metrics</code> endpoint:  renders a Prometheus scrape from a consumer-provided
  Micrometer <code>MeterRegistry</code> resolved from the host bean store.
 
@@ -95,11 +100,16 @@ loadScripts(document, 'script');</script>
  <h2 class='section'>See Also:</h2><ul>
    <li class='jc'><a href="MetricsManager.html" title="class in org.apache.juneau.rest.server.metrics.micrometer"><code>MetricsManager</code></a>
    <li class='jc'><a href="MicrometerMetricsRecorder.html" title="class in org.apache.juneau.rest.server.metrics.micrometer"><code>MicrometerMetricsRecorder</code></a>
- </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
+ </ul>
+
+ <h2 class='section'>Default-deny security posture:</h2>
+
+ <p>
+ This class implements <a href="../../guard/ReadOnlyManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ReadOnlyManagementEndpoint</code></a>, so it is reachable by default (the management level is
+ <code>DELEGATE</code>) and the application's own guards decide.  Set <a href="../../Rest.html#management()"><code>@Rest(management)</code></a> to
+ <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ <a href="../../guard/RestGuardList.html" title="class in org.apache.juneau.rest.server.guard"><code>RestGuardList</code></a> the application registers, and both must pass.  A refused request receives a bare
+ <code>403 Forbidden</code>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -164,7 +174,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>MetricsMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.html#line-42">MetricsMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.html#line-50">MetricsMixin</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -178,7 +188,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getMetrics(org.apache.juneau.rest.server.RestRequest)">
 <h3>getMetrics</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.html#line-53">getMetrics</a></span><wbr><span class="parameters">(<a href="../../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.html#line-61">getMetrics</a></span><wbr><span class="parameters">(<a href="../../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[GET /metrics] - Prometheus scrape of the consumer-provided MeterRegistry.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

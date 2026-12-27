@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-39">Markers</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-37">Markers</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></span></div>
 <div class="block">The built-in <code>markers</code> decorator: vertical mark lines at x values from a list, a same-origin <code>src</code>, a
@@ -93,10 +93,6 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
    Markers.<jsm>from</jsm>(<js>"/rest/releases"</js>).at(<js>"date"</js>).label(<js>"name"</js>).onClick(Topics.<jsm>custom</jsm>(<js>"app"</js>, <js>"release"</js>));
    Markers.<jsm>now</jsm>(<js>"Today"</js>);
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -158,7 +154,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="from(java.lang.String)">
 <h3>from</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-48">from</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-46">from</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>path</code> - A same-origin path returning rows. @return A new decorator.</dd>
@@ -168,7 +164,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="values(java.util.List)">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-57">values</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&gt;&nbsp;rows)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-55">values</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&gt;&nbsp;rows)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>rows</code> - Inline rows <code>{at, label?, meta?}</code>. @return A new decorator.</dd>
@@ -178,7 +174,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="source(java.lang.String)">
 <h3>source</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-64">source</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dataTopic)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-62">source</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dataTopic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dataTopic</code> - A <code>data:</code> topic (<code>Topics.data(...)</code>). @return A new decorator.</dd>
@@ -188,7 +184,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="now(java.lang.String)">
 <h3>now</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-71">now</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-69">now</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>label</code> - The label of a mark line at the current time. @return A new decorator.</dd>
@@ -198,7 +194,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="at(java.lang.String)">
 <h3>at</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-78">at</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-76">at</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>field</code> - The row field holding the x value. @return This object.</dd>
@@ -208,7 +204,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-81">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-79">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>field</code> - The row field holding the line label. @return This object.</dd>
@@ -218,7 +214,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="style(java.lang.String)">
 <h3>style</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-84">style</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-82">style</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>v</code> - <code>solid</code>, <code>dashed</code> or <code>dotted</code>. @return This object.</dd>
@@ -228,7 +224,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="onClick(java.lang.String)">
 <h3>onClick</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-92">onClick</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Markers.html" title="class in org.apache.juneau.console.freemarker">Markers</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-90">onClick</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;topic)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>topic</code> - A custom topic the card publishes a click on a line to. @return This object.</dd>
@@ -238,7 +234,7 @@ implements <a href="Decorator.html" title="interface in org.apache.juneau.consol
 <li>
 <section class="detail" id="toJson()">
 <h3>toJson</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-94">toJson</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/Markers.html#line-92">toJson</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Decorator.html#toJson()">toJson</a></code>&nbsp;in interface&nbsp;<code><a href="Decorator.html" title="interface in org.apache.juneau.console.freemarker">Decorator</a></code></dd>

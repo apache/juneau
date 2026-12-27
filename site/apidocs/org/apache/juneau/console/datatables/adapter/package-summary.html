@@ -15,7 +15,11 @@
 <script type="text/javascript" src="../../../../../../script-dir/jquery-ui.min.js"></script>
 </head>
 <body class="package-declaration-page">
-<script type="text/javascript">var pathtoroot = "../../../../../../";
+<script type="text/javascript">var evenRowColor = "even-row-color";
+var oddRowColor = "odd-row-color";
+var tableTab = "table-tab";
+var activeTableTab = "active-table-tab";
+var pathtoroot = "../../../../../../";
 loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
@@ -71,10 +75,6 @@ loadScripts(document, 'script');</script>
  <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables"><code>DataTablesRequest</code></a> onto a <code>BeanQuery</code>, runs it against a
  <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuerySession</code></a>, and populates a
  <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables"><code>DataTablesResults</code></a> envelope.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -95,14 +95,36 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Classes</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DataTablesQuery.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesQuery</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DataTablesAggregates.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Computes the footer totals a DataTables request asks for, over the whole filtered set.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DataTablesAggregates.Builder.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.Builder</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Builds a <a href="DataTablesAggregates.html" title="class in org.apache.juneau.console.datatables.adapter"><code>DataTablesAggregates</code></a>.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="DataTablesAggregates.GroupResult.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.GroupResult</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">The per-group counts and totals for one request, from a custom store.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="DataTablesAggregates.Result.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.Result</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab4">
+<div class="block">The totals for one request.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="DataTablesAggregates.Spec.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.Spec</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">One requested total.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DataTablesQuery.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesQuery</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Maps a DataTables <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables"><code>request bean</code></a> onto a <a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a>, runs it against a
  <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuerySession</code></a>, and copies the result onto a <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables"><code>DataTablesResults</code></a> response bean.</div>
+</div>
 </div>
 </div>
 </div>

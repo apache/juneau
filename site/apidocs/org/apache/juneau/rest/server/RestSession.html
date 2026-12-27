@@ -613,7 +613,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getOpSessionOrNull()">
 <h3>getOpSessionOrNull</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RestOpSession.html" title="class in org.apache.juneau.rest.server">RestOpSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-650">getOpSessionOrNull</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RestOpSession.html" title="class in org.apache.juneau.rest.server">RestOpSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-649">getOpSessionOrNull</a></span>()</div>
 <div class="block">Returns the <a href="RestOpSession.html" title="class in org.apache.juneau.rest.server"><code>RestOpSession</code></a> created during <a href="#run()"><code>run()</code></a> if one has been built, or <code>null</code> otherwise.
 
  <p>
@@ -623,15 +623,13 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The operation session, or <code>null</code> if one was never created (e.g. early routing failure).</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getPathInfo()">
 <h3>getPathInfo</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-657">getPathInfo</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-656">getPathInfo</a></span>()</div>
 <div class="block">Shortcut for calling <c>getRequest().getPathInfo()</c>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -642,7 +640,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getPathInfoUndecoded()">
 <h3>getPathInfoUndecoded</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-664">getPathInfoUndecoded</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-663">getPathInfoUndecoded</a></span>()</div>
 <div class="block">Same as <a href="#getPathInfo()"><code>getPathInfo()</code></a> but doesn't decode encoded characters.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -653,7 +651,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getPathVars()">
 <h3>getPathVars</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-675">getPathVars</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-674">getPathVars</a></span>()</div>
 <div class="block">Returns resolved <c><ja>@Resource</ja>(path)</c> variable values on this call.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -664,7 +662,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getQueryParams()">
 <h3>getQueryParams</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-688">getQueryParams</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-687">getQueryParams</a></span>()</div>
 <div class="block">Returns the query parameters on the request.
 
  <p>
@@ -678,7 +676,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getRequest()">
 <h3>getRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.http.HttpServletRequest</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-710">getRequest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.http.HttpServletRequest</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-709">getRequest</a></span>()</div>
 <div class="block">Returns the HTTP servlet request of this REST call.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -689,7 +687,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getResource()">
 <h3>getResource</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-717">getResource</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-716">getResource</a></span>()</div>
 <div class="block">Returns the REST object.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -700,7 +698,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getResponse()">
 <h3>getResponse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.http.HttpServletResponse</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-724">getResponse</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.http.HttpServletResponse</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-723">getResponse</a></span>()</div>
 <div class="block">Returns the HTTP servlet response of this REST call.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -711,7 +709,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getServletPath()">
 <h3>getServletPath</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-731">getServletPath</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-730">getServletPath</a></span>()</div>
 <div class="block">Shortcut for calling <c>getRequest().getServletPath()</c>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -722,7 +720,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getStatus()">
 <h3>getStatus</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-738">getStatus</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-737">getStatus</a></span>()</div>
 <div class="block">Shortcut for calling <c>getRequest().getStatus()</c>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -733,7 +731,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getUrlPath()">
 <h3>getUrlPath</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="util/UrlPath.html" title="class in org.apache.juneau.rest.server.util">UrlPath</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-745">getUrlPath</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="util/UrlPath.html" title="class in org.apache.juneau.rest.server.util">UrlPath</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-744">getUrlPath</a></span>()</div>
 <div class="block">Returns the request path info as a <a href="util/UrlPath.html" title="class in org.apache.juneau.rest.server.util"><code>UrlPath</code></a> bean.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -744,7 +742,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getUrlPathMatch()">
 <h3>getUrlPathMatch</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="util/UrlPathMatch.html" title="class in org.apache.juneau.rest.server.util">UrlPathMatch</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-756">getUrlPathMatch</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="util/UrlPathMatch.html" title="class in org.apache.juneau.rest.server.util">UrlPathMatch</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/rest/server/RestSession.html#line-755">getUrlPathMatch</a></span>()</div>
 <div class="block">Returns the URL path pattern match on this call.</div>
 <dl class="notes">
 <dt>Returns:</dt>

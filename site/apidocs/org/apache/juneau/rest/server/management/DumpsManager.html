@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-52">DumpsManager</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-51">DumpsManager</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Shared worker for the diagnostic dump endpoints (<code>/threaddump</code>, <code>/heapdump</code>).
 
@@ -94,17 +94,14 @@ loadScripts(document, 'script');</script>
  surface that as HTTP 501).
 
  <p>
- Exposure is governed by <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a> resolved from the bean store; both dumps are
- <b>deny-by-default</b> &mdash; see <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>.
+ Exposure is governed by the host's management level (the <code>*Mixin</code> and <code>*Resource</code> flavors implement
+ <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>); both dumps are
+ <b>deny-by-default</b>.
 
  <h2 class='section'>See Also:</h2><ul>
-   <li class='jc'><a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>
+   <li class='jc'><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface">Management Surface (Actuator-style endpoints)</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -143,14 +140,9 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Produces a heap dump and returns it as a self-deleting input stream.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management">DumpsSettings</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolveSettings(org.apache.juneau.rest.server.RestContext)" class="member-name-link">resolveSettings</a><wbr>(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#threadDump()" class="member-name-link">threadDump</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Resolves the <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a> from the host context's bean store, falling back to the deny-all default.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#threadDump()" class="member-name-link">threadDump</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Renders a full thread dump from the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ThreadMXBean.html" title="class or interface in java.lang.management" class="external-link"><code>ThreadMXBean</code></a>.</div>
 </div>
 </div>
@@ -173,7 +165,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>DumpsManager</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-52">DumpsManager</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-51">DumpsManager</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -185,22 +177,9 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="resolveSettings(org.apache.juneau.rest.server.RestContext)">
-<h3>resolveSettings</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management">DumpsSettings</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-60">resolveSettings</a></span><wbr><span class="parameters">(<a href="../RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a>&nbsp;context)</span></div>
-<div class="block">Resolves the <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a> from the host context's bean store, falling back to the deny-all default.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>context</code> - The REST context whose bean store is searched.  May be <jk>null</jk>.</dd>
-<dt>Returns:</dt>
-<dd>The registered settings, or <a href="DumpsSettings.html#DEFAULT"><code>DumpsSettings.DEFAULT</code></a> when none is registered.</dd>
-</dl>
-</section>
-</li>
-<li>
 <section class="detail" id="threadDump()">
 <h3>threadDump</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-74">threadDump</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-58">threadDump</a></span>()</div>
 <div class="block">Renders a full thread dump from the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ThreadMXBean.html" title="class or interface in java.lang.management" class="external-link"><code>ThreadMXBean</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -211,7 +190,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="heapDump(java.io.File,boolean)">
 <h3>heapDump</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-95">heapDump</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;target,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-79">heapDump</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;target,
  boolean&nbsp;live)</span></div>
 <div class="block">Writes a heap dump (hprof) to the supplied file via the HotSpot <code>HotSpotDiagnosticMXBean</code>.
 
@@ -231,7 +210,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="heapDumpStream(boolean)">
 <h3>heapDumpStream</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-126">heapDumpStream</a></span><wbr><span class="parameters">(boolean&nbsp;live)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsManager.html#line-110">heapDumpStream</a></span><wbr><span class="parameters">(boolean&nbsp;live)</span>
                            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Produces a heap dump and returns it as a self-deleting input stream.
 

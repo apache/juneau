@@ -79,9 +79,14 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></code></dd>
+</dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-45">DumpsMixin</a></span>
-<span class="extends-implements">extends <a href="../servlet/RestMixin.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin</a></span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-44">DumpsMixin</a></span>
+<span class="extends-implements">extends <a href="../servlet/RestMixin.html" title="class in org.apache.juneau.rest.server.servlet">RestMixin</a>
+implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></span></div>
 <div class="block">Mixin flavor of the diagnostic dump endpoints (<code>/threaddump</code>, <code>/heapdump</code>).
 
  <p>
@@ -89,19 +94,15 @@ loadScripts(document, 'script');</script>
  shared <a href="DumpsManager.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsManager</code></a> worker so the mixin and <a href="DumpsResource.html" title="class in org.apache.juneau.rest.server.management"><code>resource</code></a> flavors cannot drift.
 
  <p>
- <b>Both dumps are deny-by-default</b> &mdash; they respond <code>403 Forbidden</code> unless a
- <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a> bean enabling them is registered in the bean store.  <code>/heapdump</code> additionally
- degrades to <code>501 Not Implemented</code> on a JVM without HotSpot heap-dump support.
+ <b>Both dumps are deny-by-default.</b>  This class implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>, so both endpoints return
+ <code>403 Forbidden</code> until the host sets <a href="../Rest.html#management()"><code>@Rest(management)</code></a> (see <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>).
+ <code>/heapdump</code> additionally degrades to <code>501 Not Implemented</code> on a JVM without HotSpot heap-dump support.
 
  <h2 class='section'>See Also:</h2><ul>
    <li class='jc'><a href="DumpsResource.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsResource</code></a>
    <li class='jc'><a href="DumpsManager.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsManager</code></a>
-   <li class='jc'><a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>
+   <li class='jc'><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -178,7 +179,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>DumpsMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-49">DumpsMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-48">DumpsMixin</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -192,7 +193,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="manager(org.apache.juneau.rest.server.RestRequest)">
 <h3>manager</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="DumpsManager.html" title="class in org.apache.juneau.rest.server.management">DumpsManager</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-61">manager</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="DumpsManager.html" title="class in org.apache.juneau.rest.server.management">DumpsManager</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-60">manager</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">Returns the <a href="DumpsManager.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsManager</code></a> worker, resolved from the host bean store when a consumer registers one,
  else a built-in default.  Resolving through the bean store lets consumers (and tests) supply an alternate
  worker without subclassing.</div>
@@ -207,32 +208,26 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getThreadDump(org.apache.juneau.rest.server.RestRequest)">
 <h3>getThreadDump</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-75">getThreadDump</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
-<div class="block">[GET /threaddump] - Full thread dump from the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ThreadMXBean.html" title="class or interface in java.lang.management" class="external-link"><code>ThreadMXBean</code></a>.
-
- <p>
- <b>Deny-by-default:</b> responds <code>403</code> unless enabled via <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-70">getThreadDump</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="block">[GET /threaddump] - Full thread dump from the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.management/java/lang/management/ThreadMXBean.html" title="class or interface in java.lang.management" class="external-link"><code>ThreadMXBean</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>req</code> - The HTTP request.</dd>
 <dt>Returns:</dt>
 <dd>The thread dump text.</dd>
-<dt>Throws:</dt>
-<dd><code><a href="../../../http/response/Forbidden.html" title="class in org.apache.juneau.http.response">Forbidden</a></code> - If the thread-dump endpoint is not enabled.</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getHeapDump(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>getHeapDump</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-101">getHeapDump</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/InputStream.html" title="class or interface in java.io" class="external-link">InputStream</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/management/DumpsMixin.html#line-91">getHeapDump</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">[GET /heapdump] - HotSpot heap dump (hprof) stream.
 
  <p>
- <b>Deny-by-default:</b> responds <code>403</code> unless enabled via <a href="DumpsSettings.html" title="class in org.apache.juneau.rest.server.management"><code>DumpsSettings</code></a>; <code>501</code> on a
- JVM without HotSpot heap-dump support.</div>
+ Responds <code>501</code> on a JVM without HotSpot heap-dump support.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>req</code> - The HTTP request.</dd>
@@ -240,7 +235,6 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>A self-deleting stream over the hprof file.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="../../../http/response/Forbidden.html" title="class in org.apache.juneau.http.response">Forbidden</a></code> - If the heap-dump endpoint is not enabled.</dd>
 <dd><code><a href="../../../http/response/NotImplemented.html" title="class in org.apache.juneau.http.response">NotImplemented</a></code> - If this JVM has no HotSpot heap-dump support.</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - If the dump could not be produced.</dd>
 </dl>

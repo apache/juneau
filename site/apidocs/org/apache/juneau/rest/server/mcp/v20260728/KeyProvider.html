@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="EphemeralKeyProvider.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">EphemeralKeyProvider</a></code>, <code><a href="StaticKeyProvider.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">StaticKeyProvider</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.html#line-55">KeyProvider</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.html#line-53">KeyProvider</a></span></div>
 <div class="block">SPI for supplying the key(s) used to seal/unseal MCP MRTR <code>requestState</code> continuation tokens (see
  <code>AeadRequestStateCodec</code>).
 
@@ -108,10 +108,6 @@ loadScripts(document, 'script');</script>
    <li class='jc'><a href="EphemeralKeyProvider.html" title="class in org.apache.juneau.rest.server.mcp.v20260728"><code>EphemeralKeyProvider</code></a>
    <li class='jc'><a href="StaticKeyProvider.html" title="class in org.apache.juneau.rest.server.mcp.v20260728"><code>StaticKeyProvider</code></a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -153,7 +149,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="currentKey()">
 <h3>currentKey</h3>
-<div class="member-signature"><span class="return-type"><a href="KeyedSecret.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">KeyedSecret</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.html#line-67">currentKey</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="KeyedSecret.html" title="class in org.apache.juneau.rest.server.mcp.v20260728">KeyedSecret</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.html#line-65">currentKey</a></span>()</div>
 <div class="block">The key to seal new tokens with, together with its identifier.
 
  <p>
@@ -169,7 +165,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolveKey(java.lang.String)">
 <h3>resolveKey</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.html#line-77">resolveKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;keyId)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/javax/crypto/SecretKey.html" title="class or interface in javax.crypto" class="external-link">SecretKey</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.html#line-75">resolveKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;keyId)</span></div>
 <div class="block">Resolves a <code>keyId</code> seen on an incoming token to the key that sealed it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

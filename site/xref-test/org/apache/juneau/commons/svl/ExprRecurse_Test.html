@@ -38,7 +38,7 @@
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">class</strong> <a name="ExprRecurse_Test" href="../../../../../org/apache/juneau/commons/svl/ExprRecurse_Test.html#ExprRecurse_Test">ExprRecurse_Test</a> <strong class="jxr_keyword">extends</strong> <a name="TestBase" href="../../../../../org/apache/juneau/commons/TestBase.html#TestBase">TestBase</a> {
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  	<strong class="jxr_keyword">static</strong> VarResolver resolver(<strong class="jxr_keyword">boolean</strong> strict) {
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  		<strong class="jxr_keyword">return</strong> VarResolver.create().defaultFunctions().vars(SystemPropertiesVar.<strong class="jxr_keyword">class</strong>).strict(strict)
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  		<strong class="jxr_keyword">return</strong> VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().vars(SystemPropertiesVar.<strong class="jxr_keyword">class</strong>).strict(strict)
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  			.functions(ValueFormatter_Test.fn(<span class="jxr_string">"txt"</span>, () -&gt; <span class="jxr_string">"${S:x}"</span>))
 <a class="jxr_linenumber" name="L35" href="#L35">35</a>  			.functions(ValueFormatter_Test.fn(<span class="jxr_string">"st"</span>, () -&gt; Structure.ul(List.of(<span class="jxr_string">"${S:x}"</span>))))
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  			.functions(ValueFormatter_Test.fn(<span class="jxr_string">"lst"</span>, () -&gt; List.of(<span class="jxr_string">"${S:x}"</span>, <span class="jxr_string">"#{1+1}"</span>)))

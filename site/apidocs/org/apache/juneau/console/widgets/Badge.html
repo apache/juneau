@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../commons/bean/BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">@BeanType</a>(<a href="../../commons/bean/BeanType.html#properties()">properties</a>="count,dot,max,tone,label")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-52">Badge</a></span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-50">Badge</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">An overlay badge on a header action (a bell count, for example) or a <a href="BarBadge.html" title="class in org.apache.juneau.console.widgets"><code>BarBadge</code></a>.
 
@@ -106,10 +106,6 @@ loadScripts(document, 'script');</script>
    Badge <jv>badge</jv> = Badge.<jsm>count</jsm>(120).tone(StatusTone.<jsf>ERROR</jsf>).max(99).label(<js>"unread notifications"</js>);
    <jv>badge</jv>.validate();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -224,35 +220,35 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="count">
 <h3>count</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-59">count</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-57">count</a></span></div>
 <div class="block">A count badge value (mutually exclusive with <a href="#dot"><code>dot</code></a>); when set must be <code>&gt;= 0</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="dot">
 <h3>dot</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-62">dot</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-60">dot</a></span></div>
 <div class="block">A dot (presence) badge with no number (mutually exclusive with <a href="#count"><code>count</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="max">
 <h3>max</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-65">max</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-63">max</a></span></div>
 <div class="block">Optional display clamp; a count above this renders as <js>"&lt;max&gt;+"</js>.  When set must be <code>&gt;= 1</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="tone">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-68">tone</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-66">tone</a></span></div>
 <div class="block">Optional colour tone; <jk>null</jk> leaves the badge in its default colour.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="label">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-71">label</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-69">label</a></span></div>
 <div class="block">Optional visually-hidden context for screen readers, e.g. <js>"unread notifications"</js>.</div>
 </section>
 </li>
@@ -267,7 +263,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>Badge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-56">Badge</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-54">Badge</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -281,7 +277,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="count(int)">
 <h3>count</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-79">count</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-77">count</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Creates a count badge.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -294,7 +290,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="dot()">
 <h3>dot</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-90">dot</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-88">dot</a></span>()</div>
 <div class="block">Creates a dot (presence) badge with no number.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -305,7 +301,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tone(org.apache.juneau.console.widgets.StatusTone)">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-102">tone</a></span><wbr><span class="parameters">(<a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-100">tone</a></span><wbr><span class="parameters">(<a href="StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;value)</span></div>
 <div class="block">Sets the color tone.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -318,7 +314,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="max(int)">
 <h3>max</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-113">max</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-111">max</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Sets the display clamp.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -331,7 +327,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-124">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-122">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the visually-hidden screen-reader context.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -344,7 +340,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-134">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/Badge.html#line-132">validate</a></span>()</div>
 <div class="block">Fail-closed bean validation; called by the enclosing bean's <code>validate()</code>.</div>
 <dl class="notes">
 <dt>Throws:</dt>

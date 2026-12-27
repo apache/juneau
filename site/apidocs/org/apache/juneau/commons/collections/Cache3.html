@@ -85,7 +85,7 @@ loadScripts(document, 'script');</script>
 <dd><code>V</code> - The value type.</dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-90">Cache3</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-111">Cache3</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Simple in-memory cache for storing and retrieving objects by three-part keys.
 
@@ -117,6 +117,27 @@ loadScripts(document, 'script');</script>
  where WEAK mode keys directly on the caller's own key and therefore retains an entry for as long as that key
  remains strongly reachable elsewhere. If guaranteed retention is required, use <a href="CacheMode.html#FULL"><code>CacheMode.FULL</code></a> (the
  default mode) instead of WEAK. See <a href="CacheMode.html#WEAK"><code>CacheMode.WEAK</code></a> for details.
+
+ <h2 class='section'>Eviction:</h2>
+ <p>
+ The policy used to make room when the cache exceeds its maximum size is chosen with
+ <a href="Cache3.Builder.html#eviction(org.apache.juneau.commons.collections.CacheEviction)"><code>Cache3.Builder.eviction(CacheEviction)</code></a> (or the <c>fifo()</c> and <c>clock()</c> shortcuts):
+ <ul class='spaced-list'>
+   <li><a href="CacheEviction.html#CLEAR_ALL"><code>CacheEviction.CLEAR_ALL</code></a> (default) - the entire cache is cleared.  It may briefly hold <c>maxSize + 1</c> entries.
+   <li><a href="CacheEviction.html#FIFO"><code>CacheEviction.FIFO</code></a> - the oldest entry is evicted.  Removing an entry by key is O(n).
+   <li><a href="CacheEviction.html#CLOCK"><code>CacheEviction.CLOCK</code></a> - an entry that has not been read since the last sweep is evicted.
+ </ul>
+
+ <p>
+ Reads are lock-free under every policy.  A <c>put</c> is bounded under <c>FIFO</c> and <c>CLOCK</c> but not under
+ <c>CLEAR_ALL</c>, which only clears when a value is computed through <c>get</c>.  <c>FIFO</c> and <c>CLOCK</c> are rejected together with an
+ explicit <a href="CacheMode.html#WEAK"><code>CacheMode.WEAK</code></a> mode or a <c>maxSize</c> below 1, and fall back to <c>CLEAR_ALL</c> when the
+ conflict comes from a system property.  When a policy other than <c>CLEAR_ALL</c> is used, keys must not call back
+ into the cache from <c>hashCode</c> or <c>equals</c>.
+
+ <p>
+ The default policy can be set with the system property <c>juneau.cache.eviction</c> (<c>CLEAR_ALL</c>,
+ <c>FIFO</c> or <c>CLOCK</c>, case-insensitive; an invalid value falls back to <c>CLEAR_ALL</c>).
 
  <h2 class='section'>Usage:</h2>
  <p class='bjava'>
@@ -234,45 +255,50 @@ V&gt;<br><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Retrieves a cached value by key triplet, computing it if necessary using the provided supplier.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCacheHits()" class="member-name-link">getCacheHits</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCacheEvictions()" class="member-name-link">getCacheEvictions</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the number of entries removed by the eviction policy since this cache was created.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCacheHits()" class="member-name-link">getCacheHits</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the total number of cache hits since this cache was created.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty()" class="member-name-link">isEmpty</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty()" class="member-name-link">isEmpty</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns <jk>true</jk> if the cache contains no entries.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;K1,<wbr>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;K1,<wbr>
 K2,<wbr>
 K3,<wbr>
 V&gt;<br><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K1&gt;&nbsp;key1,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K1&gt;&nbsp;key1,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K2&gt;&nbsp;key2,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K3&gt;&nbsp;key3,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;V&gt;&nbsp;type)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a new <a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections"><code>Cache3.Builder</code></a> for constructing a cache.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.html" title="type parameter in Cache3">V</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#put(K1,K2,K3,V)" class="member-name-link">put</a><wbr>(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.html" title="type parameter in Cache3">V</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#put(K1,K2,K3,V)" class="member-name-link">put</a><wbr>(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3,
  <a href="Cache3.html" title="type parameter in Cache3">V</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Associates the specified value with the specified key triplet.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.html" title="type parameter in Cache3">V</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remove(K1,K2,K3)" class="member-name-link">remove</a><wbr>(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Cache3.html" title="type parameter in Cache3">V</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remove(K1,K2,K3)" class="member-name-link">remove</a><wbr>(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Removes the entry for the specified key triplet from the cache.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the number of entries in the cache.</div>
 </div>
 </div>
@@ -295,7 +321,7 @@ V&gt;<br><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.commons.collections.Cache3.Builder)">
 <h3>Cache3</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-306">Cache3</a></span><wbr><span class="parameters">(<a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.html" title="type parameter in Cache3">K1</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">K2</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">K3</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">V</a>&gt;&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-380">Cache3</a></span><wbr><span class="parameters">(<a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;<a href="Cache3.html" title="type parameter in Cache3">K1</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">K2</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">K3</a>,<wbr><a href="Cache3.html" title="type parameter in Cache3">V</a>&gt;&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -318,7 +344,7 @@ V&gt;<br><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons
 K2,<wbr>
 K3,<wbr>
 V&gt;</span>
-<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-261">create</a></span>()</div>
+<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-325">create</a></span>()</div>
 <div class="block">Creates a new <a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections"><code>Cache3.Builder</code></a> for constructing a cache with explicit type parameters.
 
  <p>
@@ -342,7 +368,7 @@ V&gt;</span>
 K2,<wbr>
 K3,<wbr>
 V&gt;</span>
-<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-278">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K1&gt;&nbsp;key1,
+<span class="return-type"><a href="Cache3.Builder.html" title="class in org.apache.juneau.commons.collections">Cache3.Builder</a>&lt;K1,<wbr>K2,<wbr>K3,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-342">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K1&gt;&nbsp;key1,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K2&gt;&nbsp;key2,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;K3&gt;&nbsp;key3,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;V&gt;&nbsp;type)</span></div>
@@ -366,14 +392,14 @@ V&gt;</span>
 <li>
 <section class="detail" id="clear()">
 <h3>clear</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-337">clear</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-424">clear</a></span>()</div>
 <div class="block">Removes all entries from the cache.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="cleanup()">
 <h3>cleanup</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-349">cleanup</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-440">cleanup</a></span>()</div>
 <div class="block">Cleans up thread-local storage for the current thread.
 
  <p>
@@ -385,7 +411,7 @@ V&gt;</span>
 <li>
 <section class="detail" id="containsKey(K1,K2,K3)">
 <h3 id="containsKey(java.lang.Object,java.lang.Object,java.lang.Object)">containsKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-363">containsKey</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-456">containsKey</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3)</span></div>
 <div class="block">Returns <jk>true</jk> if the cache contains a mapping for the specified key triplet.</div>
@@ -402,7 +428,7 @@ V&gt;</span>
 <li>
 <section class="detail" id="containsValue(V)">
 <h3 id="containsValue(java.lang.Object)">containsValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-373">containsValue</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">V</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-467">containsValue</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">V</a>&nbsp;value)</span></div>
 <div class="block">Returns <jk>true</jk> if the cache contains one or more entries with the specified value.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -415,7 +441,7 @@ V&gt;</span>
 <li>
 <section class="detail" id="get(K1,K2,K3)">
 <h3 id="get(java.lang.Object,java.lang.Object,java.lang.Object)">get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-389">get</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-483">get</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3)</span></div>
 <div class="block">Retrieves a cached value by key triplet using the default supplier.</div>
@@ -434,7 +460,7 @@ V&gt;</span>
 <li>
 <section class="detail" id="get(K1,K2,K3,java.util.function.Supplier)">
 <h3 id="get(java.lang.Object,java.lang.Object,java.lang.Object,java.util.function.Supplier)">get</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-402">get</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-496">get</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="Cache3.html" title="type parameter in Cache3">V</a>&gt;&nbsp;supplier)</span></div>
@@ -453,7 +479,7 @@ V&gt;</span>
 <li>
 <section class="detail" id="getCacheHits()">
 <h3>getCacheHits</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-428">getCacheHits</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-531">getCacheHits</a></span>()</div>
 <div class="block">Returns the total number of cache hits since this cache was created.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -462,9 +488,24 @@ V&gt;</span>
 </section>
 </li>
 <li>
+<section class="detail" id="getCacheEvictions()">
+<h3>getCacheEvictions</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-542">getCacheEvictions</a></span>()</div>
+<div class="block">Returns the number of entries removed by the eviction policy since this cache was created.
+
+ <p>
+ Under <a href="CacheEviction.html#CLEAR_ALL"><code>CacheEviction.CLEAR_ALL</code></a> this adds the number of entries cleared each time the cache is cleared for being over its maximum size (a best-effort count under concurrency).
+ Explicit <a href="#clear()"><code>clear()</code></a> and remove calls are not counted.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The eviction count.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="isEmpty()">
 <h3>isEmpty</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-435">isEmpty</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-555">isEmpty</a></span>()</div>
 <div class="block">Returns <jk>true</jk> if the cache contains no entries.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -475,11 +516,15 @@ V&gt;</span>
 <li>
 <section class="detail" id="put(K1,K2,K3,V)">
 <h3 id="put(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)">put</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-446">put</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-570">put</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3,
  <a href="Cache3.html" title="type parameter in Cache3">V</a>&nbsp;value)</span></div>
-<div class="block">Associates the specified value with the specified key triplet.</div>
+<div class="block">Associates the specified value with the specified key triplet.
+
+ <p>
+ Under <a href="CacheEviction.html#FIFO"><code>CacheEviction.FIFO</code></a> and <a href="CacheEviction.html#CLOCK"><code>CacheEviction.CLOCK</code></a> the cache stays within its maximum size, evicting another entry if needed.
+ Under <a href="CacheEviction.html#CLEAR_ALL"><code>CacheEviction.CLEAR_ALL</code></a> a <c>put</c> never clears the cache, so repeated puts can grow it past the maximum size.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key1</code> - The first key. Can be <jk>null</jk> (null keys are supported like any other key).</dd>
@@ -494,10 +539,13 @@ V&gt;</span>
 <li>
 <section class="detail" id="remove(K1,K2,K3)">
 <h3 id="remove(java.lang.Object,java.lang.Object,java.lang.Object)">remove</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-461">remove</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Cache3.html" title="type parameter in Cache3">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-596">remove</a></span><wbr><span class="parameters">(<a href="Cache3.html" title="type parameter in Cache3">K1</a>&nbsp;key1,
  <a href="Cache3.html" title="type parameter in Cache3">K2</a>&nbsp;key2,
  <a href="Cache3.html" title="type parameter in Cache3">K3</a>&nbsp;key3)</span></div>
-<div class="block">Removes the entry for the specified key triplet from the cache.</div>
+<div class="block">Removes the entry for the specified key triplet from the cache.
+
+ <p>
+ Under <a href="CacheEviction.html#FIFO"><code>CacheEviction.FIFO</code></a> this is O(n) in the number of cached entries.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key1</code> - The first key. Can be <jk>null</jk> (null keys are supported like any other key).</dd>
@@ -511,7 +559,7 @@ V&gt;</span>
 <li>
 <section class="detail" id="size()">
 <h3>size</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-470">size</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/collections/Cache3.html#line-611">size</a></span>()</div>
 <div class="block">Returns the number of entries in the cache.</div>
 <dl class="notes">
 <dt>Returns:</dt>

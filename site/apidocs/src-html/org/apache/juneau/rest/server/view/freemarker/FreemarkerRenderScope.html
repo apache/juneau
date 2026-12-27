@@ -40,32 +40,30 @@
 <span class="source-line-no">027</span><span id="line-27"> * always closes it in a {@code finally}, so directives such as {@code &lt;@page toolkit=...&gt;} can reach</span>
 <span class="source-line-no">028</span><span id="line-28"> * the in-flight {@link RestRequest} (e.g. to call {@code ViewsMixin.viewAssetUrl}) without threading</span>
 <span class="source-line-no">029</span><span id="line-29"> * it through every template model.</span>
-<span class="source-line-no">030</span><span id="line-30"> *</span>
-<span class="source-line-no">031</span><span id="line-31"> * @since 10.0.0</span>
-<span class="source-line-no">032</span><span id="line-32"> */</span>
-<span class="source-line-no">033</span><span id="line-33">public final class FreemarkerRenderScope {</span>
+<span class="source-line-no">030</span><span id="line-30"> */</span>
+<span class="source-line-no">031</span><span id="line-31">public final class FreemarkerRenderScope {</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">   private static final ThreadLocal&lt;RestRequest&gt; REQ = new ThreadLocal&lt;&gt;();</span>
 <span class="source-line-no">034</span><span id="line-34"></span>
-<span class="source-line-no">035</span><span id="line-35">   private static final ThreadLocal&lt;RestRequest&gt; REQ = new ThreadLocal&lt;&gt;();</span>
+<span class="source-line-no">035</span><span id="line-35">   private FreemarkerRenderScope() {}</span>
 <span class="source-line-no">036</span><span id="line-36"></span>
-<span class="source-line-no">037</span><span id="line-37">   private FreemarkerRenderScope() {}</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">   static void open(RestRequest req) {</span>
-<span class="source-line-no">040</span><span id="line-40">      REQ.set(req);</span>
-<span class="source-line-no">041</span><span id="line-41">   }</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   static void close() {</span>
-<span class="source-line-no">044</span><span id="line-44">      REQ.remove();</span>
-<span class="source-line-no">045</span><span id="line-45">   }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   /**</span>
-<span class="source-line-no">048</span><span id="line-48">    * Returns the request for the in-flight FreeMarker render.</span>
-<span class="source-line-no">049</span><span id="line-49">    *</span>
-<span class="source-line-no">050</span><span id="line-50">    * @return The {@link RestRequest} for the in-flight FreeMarker render, or {@code null} if none.</span>
-<span class="source-line-no">051</span><span id="line-51">    */</span>
-<span class="source-line-no">052</span><span id="line-52">   public static RestRequest request() {</span>
-<span class="source-line-no">053</span><span id="line-53">      return REQ.get();</span>
-<span class="source-line-no">054</span><span id="line-54">   }</span>
-<span class="source-line-no">055</span><span id="line-55">}</span>
+<span class="source-line-no">037</span><span id="line-37">   static void open(RestRequest req) {</span>
+<span class="source-line-no">038</span><span id="line-38">      REQ.set(req);</span>
+<span class="source-line-no">039</span><span id="line-39">   }</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">   static void close() {</span>
+<span class="source-line-no">042</span><span id="line-42">      REQ.remove();</span>
+<span class="source-line-no">043</span><span id="line-43">   }</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   /**</span>
+<span class="source-line-no">046</span><span id="line-46">    * Returns the request for the in-flight FreeMarker render.</span>
+<span class="source-line-no">047</span><span id="line-47">    *</span>
+<span class="source-line-no">048</span><span id="line-48">    * @return The {@link RestRequest} for the in-flight FreeMarker render, or {@code null} if none.</span>
+<span class="source-line-no">049</span><span id="line-49">    */</span>
+<span class="source-line-no">050</span><span id="line-50">   public static RestRequest request() {</span>
+<span class="source-line-no">051</span><span id="line-51">      return REQ.get();</span>
+<span class="source-line-no">052</span><span id="line-52">   }</span>
+<span class="source-line-no">053</span><span id="line-53">}</span>
 
 
 

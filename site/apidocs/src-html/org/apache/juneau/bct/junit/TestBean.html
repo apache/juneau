@@ -89,84 +89,78 @@
 <span class="source-line-no">076</span><span id="line-76"> *    &lt;li class='jc'&gt;{@link TestBeanStore} - The overlay builder the extension populates.</span>
 <span class="source-line-no">077</span><span id="line-77"> *    &lt;li class='je'&gt;{@link Scope} - Per-method vs per-class lifecycle selector.</span>
 <span class="source-line-no">078</span><span id="line-78"> * &lt;/ul&gt;</span>
-<span class="source-line-no">079</span><span id="line-79"> *</span>
-<span class="source-line-no">080</span><span id="line-80"> * @since 10.0.0</span>
-<span class="source-line-no">081</span><span id="line-81"> */</span>
-<span class="source-line-no">082</span><span id="line-82">@Documented</span>
-<span class="source-line-no">083</span><span id="line-83">@Retention(RUNTIME)</span>
-<span class="source-line-no">084</span><span id="line-84">@Target({ FIELD, METHOD })</span>
-<span class="source-line-no">085</span><span id="line-85">public @interface TestBean {</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   /**</span>
-<span class="source-line-no">088</span><span id="line-88">    * Qualifier name for the override.</span>
-<span class="source-line-no">089</span><span id="line-89">    *</span>
-<span class="source-line-no">090</span><span id="line-90">    * &lt;p&gt;</span>
-<span class="source-line-no">091</span><span id="line-91">    * Empty string (the default) means the override is registered as the &lt;i&gt;unnamed&lt;/i&gt; bean of its type, matching</span>
-<span class="source-line-no">092</span><span id="line-92">    * the behavior of {@link TestBeanStore#override(Class, Object)} without a name argument.</span>
-<span class="source-line-no">093</span><span id="line-93">    *</span>
-<span class="source-line-no">094</span><span id="line-94">    * &lt;p&gt;</span>
-<span class="source-line-no">095</span><span id="line-95">    * When non-empty, the override is registered under this qualifier so the framework's</span>
-<span class="source-line-no">096</span><span id="line-96">    * {@code @Bean(name = "...")} parameter resolution can find it.  Two {@code @TestBean}-declared overrides of</span>
-<span class="source-line-no">097</span><span id="line-97">    * the same type but different names are both picked up &amp;mdash; the qualifier is the disambiguator.</span>
-<span class="source-line-no">098</span><span id="line-98">    *</span>
-<span class="source-line-no">099</span><span id="line-99">    * @return The qualifier name.  Empty string means "unnamed".</span>
-<span class="source-line-no">100</span><span id="line-100">    * @since 10.0.0</span>
-<span class="source-line-no">101</span><span id="line-101">    */</span>
-<span class="source-line-no">102</span><span id="line-102">   String name() default "";</span>
-<span class="source-line-no">103</span><span id="line-103"></span>
-<span class="source-line-no">104</span><span id="line-104">   /**</span>
-<span class="source-line-no">105</span><span id="line-105">    * Explicit override target type.</span>
-<span class="source-line-no">106</span><span id="line-106">    *</span>
-<span class="source-line-no">107</span><span id="line-107">    * &lt;p&gt;</span>
-<span class="source-line-no">108</span><span id="line-108">    * {@code Object.class} (the default) is a sentinel meaning &lt;i&gt;"use the annotated member's declared type"&lt;/i&gt;</span>
-<span class="source-line-no">109</span><span id="line-109">    * &amp;mdash; the field's declared type for field overrides, the method's return type for method overrides.  This</span>
-<span class="source-line-no">110</span><span id="line-110">    * is the common case.</span>
-<span class="source-line-no">111</span><span id="line-111">    *</span>
-<span class="source-line-no">112</span><span id="line-112">    * &lt;p&gt;</span>
-<span class="source-line-no">113</span><span id="line-113">    * Set this explicitly when the member's declared type is a supertype of the intended registration type, for</span>
-<span class="source-line-no">114</span><span id="line-114">    * example an {@code Object} field carrying a {@code MyService} value, or a {@code @TestBean Supplier&lt;MyService&gt;}</span>
-<span class="source-line-no">115</span><span id="line-115">    * factory method whose semantic type is {@code MyService}.</span>
-<span class="source-line-no">116</span><span id="line-116">    *</span>
-<span class="source-line-no">117</span><span id="line-117">    * @return The override target type.  {@code Object.class} means "use the member's declared type".</span>
-<span class="source-line-no">118</span><span id="line-118">    * @since 10.0.0</span>
-<span class="source-line-no">119</span><span id="line-119">    */</span>
-<span class="source-line-no">120</span><span id="line-120">   Class&lt;?&gt; type() default Object.class;</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">   /**</span>
-<span class="source-line-no">123</span><span id="line-123">    * Lifecycle scope of the override.</span>
+<span class="source-line-no">079</span><span id="line-79"> */</span>
+<span class="source-line-no">080</span><span id="line-80">@Documented</span>
+<span class="source-line-no">081</span><span id="line-81">@Retention(RUNTIME)</span>
+<span class="source-line-no">082</span><span id="line-82">@Target({ FIELD, METHOD })</span>
+<span class="source-line-no">083</span><span id="line-83">public @interface TestBean {</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">   /**</span>
+<span class="source-line-no">086</span><span id="line-86">    * Qualifier name for the override.</span>
+<span class="source-line-no">087</span><span id="line-87">    *</span>
+<span class="source-line-no">088</span><span id="line-88">    * &lt;p&gt;</span>
+<span class="source-line-no">089</span><span id="line-89">    * Empty string (the default) means the override is registered as the &lt;i&gt;unnamed&lt;/i&gt; bean of its type, matching</span>
+<span class="source-line-no">090</span><span id="line-90">    * the behavior of {@link TestBeanStore#override(Class, Object)} without a name argument.</span>
+<span class="source-line-no">091</span><span id="line-91">    *</span>
+<span class="source-line-no">092</span><span id="line-92">    * &lt;p&gt;</span>
+<span class="source-line-no">093</span><span id="line-93">    * When non-empty, the override is registered under this qualifier so the framework's</span>
+<span class="source-line-no">094</span><span id="line-94">    * {@code @Bean(name = "...")} parameter resolution can find it.  Two {@code @TestBean}-declared overrides of</span>
+<span class="source-line-no">095</span><span id="line-95">    * the same type but different names are both picked up &amp;mdash; the qualifier is the disambiguator.</span>
+<span class="source-line-no">096</span><span id="line-96">    *</span>
+<span class="source-line-no">097</span><span id="line-97">    * @return The qualifier name.  Empty string means "unnamed".</span>
+<span class="source-line-no">098</span><span id="line-98">    */</span>
+<span class="source-line-no">099</span><span id="line-99">   String name() default "";</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">   /**</span>
+<span class="source-line-no">102</span><span id="line-102">    * Explicit override target type.</span>
+<span class="source-line-no">103</span><span id="line-103">    *</span>
+<span class="source-line-no">104</span><span id="line-104">    * &lt;p&gt;</span>
+<span class="source-line-no">105</span><span id="line-105">    * {@code Object.class} (the default) is a sentinel meaning &lt;i&gt;"use the annotated member's declared type"&lt;/i&gt;</span>
+<span class="source-line-no">106</span><span id="line-106">    * &amp;mdash; the field's declared type for field overrides, the method's return type for method overrides.  This</span>
+<span class="source-line-no">107</span><span id="line-107">    * is the common case.</span>
+<span class="source-line-no">108</span><span id="line-108">    *</span>
+<span class="source-line-no">109</span><span id="line-109">    * &lt;p&gt;</span>
+<span class="source-line-no">110</span><span id="line-110">    * Set this explicitly when the member's declared type is a supertype of the intended registration type, for</span>
+<span class="source-line-no">111</span><span id="line-111">    * example an {@code Object} field carrying a {@code MyService} value, or a {@code @TestBean Supplier&lt;MyService&gt;}</span>
+<span class="source-line-no">112</span><span id="line-112">    * factory method whose semantic type is {@code MyService}.</span>
+<span class="source-line-no">113</span><span id="line-113">    *</span>
+<span class="source-line-no">114</span><span id="line-114">    * @return The override target type.  {@code Object.class} means "use the member's declared type".</span>
+<span class="source-line-no">115</span><span id="line-115">    */</span>
+<span class="source-line-no">116</span><span id="line-116">   Class&lt;?&gt; type() default Object.class;</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">   /**</span>
+<span class="source-line-no">119</span><span id="line-119">    * Lifecycle scope of the override.</span>
+<span class="source-line-no">120</span><span id="line-120">    *</span>
+<span class="source-line-no">121</span><span id="line-121">    * &lt;p&gt;</span>
+<span class="source-line-no">122</span><span id="line-122">    * Defaults to {@link Scope#METHOD} &amp;mdash; the override is rebuilt for every test method.  Use</span>
+<span class="source-line-no">123</span><span id="line-123">    * {@link Scope#CLASS} to share the override across all test methods in the class.</span>
 <span class="source-line-no">124</span><span id="line-124">    *</span>
 <span class="source-line-no">125</span><span id="line-125">    * &lt;p&gt;</span>
-<span class="source-line-no">126</span><span id="line-126">    * Defaults to {@link Scope#METHOD} &amp;mdash; the override is rebuilt for every test method.  Use</span>
-<span class="source-line-no">127</span><span id="line-127">    * {@link Scope#CLASS} to share the override across all test methods in the class.</span>
+<span class="source-line-no">126</span><span id="line-126">    * {@code CLASS}-scope overrides may only be declared on {@code static} fields and {@code static} methods.</span>
+<span class="source-line-no">127</span><span id="line-127">    * Instance members are not visible at {@code beforeAll} time and will be rejected with an error.</span>
 <span class="source-line-no">128</span><span id="line-128">    *</span>
-<span class="source-line-no">129</span><span id="line-129">    * &lt;p&gt;</span>
-<span class="source-line-no">130</span><span id="line-130">    * {@code CLASS}-scope overrides may only be declared on {@code static} fields and {@code static} methods.</span>
-<span class="source-line-no">131</span><span id="line-131">    * Instance members are not visible at {@code beforeAll} time and will be rejected with an error.</span>
-<span class="source-line-no">132</span><span id="line-132">    *</span>
-<span class="source-line-no">133</span><span id="line-133">    * @return The lifecycle scope.</span>
-<span class="source-line-no">134</span><span id="line-134">    * @since 10.0.0</span>
-<span class="source-line-no">135</span><span id="line-135">    */</span>
-<span class="source-line-no">136</span><span id="line-136">   Scope scope() default Scope.METHOD;</span>
-<span class="source-line-no">137</span><span id="line-137"></span>
-<span class="source-line-no">138</span><span id="line-138">   /**</span>
-<span class="source-line-no">139</span><span id="line-139">    * Wiring mode for the override.</span>
-<span class="source-line-no">140</span><span id="line-140">    *</span>
-<span class="source-line-no">141</span><span id="line-141">    * &lt;p&gt;</span>
-<span class="source-line-no">142</span><span id="line-142">    * Defaults to {@link Mode#INJECT} &amp;mdash; the override is installed at SUT construction time via the SUT's</span>
-<span class="source-line-no">143</span><span id="line-143">    * {@code overridingBeanStore(...)} builder hook.  Use {@link Mode#OVERLAY} for push/pop overlays against a</span>
-<span class="source-line-no">144</span><span id="line-144">    * long-lived SUT that the test has</span>
-<span class="source-line-no">145</span><span id="line-145">    * {@linkplain JuneauBeanStoreExtension#attach(org.apache.juneau.commons.inject.WritableBeanStore) attach}-ed</span>
-<span class="source-line-no">146</span><span id="line-146">    * to the extension.</span>
-<span class="source-line-no">147</span><span id="line-147">    *</span>
-<span class="source-line-no">148</span><span id="line-148">    * &lt;p&gt;</span>
-<span class="source-line-no">149</span><span id="line-149">    * Mixing {@code Mode.INJECT} and {@code Mode.OVERLAY} annotations on the same scope is rejected at scope-build</span>
-<span class="source-line-no">150</span><span id="line-150">    * time with a clear {@link IllegalStateException}.</span>
-<span class="source-line-no">151</span><span id="line-151">    *</span>
-<span class="source-line-no">152</span><span id="line-152">    * @return The wiring mode.</span>
-<span class="source-line-no">153</span><span id="line-153">    * @since 10.0.0</span>
-<span class="source-line-no">154</span><span id="line-154">    */</span>
-<span class="source-line-no">155</span><span id="line-155">   Mode mode() default Mode.INJECT;</span>
-<span class="source-line-no">156</span><span id="line-156">}</span>
+<span class="source-line-no">129</span><span id="line-129">    * @return The lifecycle scope.</span>
+<span class="source-line-no">130</span><span id="line-130">    */</span>
+<span class="source-line-no">131</span><span id="line-131">   Scope scope() default Scope.METHOD;</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">   /**</span>
+<span class="source-line-no">134</span><span id="line-134">    * Wiring mode for the override.</span>
+<span class="source-line-no">135</span><span id="line-135">    *</span>
+<span class="source-line-no">136</span><span id="line-136">    * &lt;p&gt;</span>
+<span class="source-line-no">137</span><span id="line-137">    * Defaults to {@link Mode#INJECT} &amp;mdash; the override is installed at SUT construction time via the SUT's</span>
+<span class="source-line-no">138</span><span id="line-138">    * {@code overridingBeanStore(...)} builder hook.  Use {@link Mode#OVERLAY} for push/pop overlays against a</span>
+<span class="source-line-no">139</span><span id="line-139">    * long-lived SUT that the test has</span>
+<span class="source-line-no">140</span><span id="line-140">    * {@linkplain JuneauBeanStoreExtension#attach(org.apache.juneau.commons.inject.WritableBeanStore) attach}-ed</span>
+<span class="source-line-no">141</span><span id="line-141">    * to the extension.</span>
+<span class="source-line-no">142</span><span id="line-142">    *</span>
+<span class="source-line-no">143</span><span id="line-143">    * &lt;p&gt;</span>
+<span class="source-line-no">144</span><span id="line-144">    * Mixing {@code Mode.INJECT} and {@code Mode.OVERLAY} annotations on the same scope is rejected at scope-build</span>
+<span class="source-line-no">145</span><span id="line-145">    * time with a clear {@link IllegalStateException}.</span>
+<span class="source-line-no">146</span><span id="line-146">    *</span>
+<span class="source-line-no">147</span><span id="line-147">    * @return The wiring mode.</span>
+<span class="source-line-no">148</span><span id="line-148">    */</span>
+<span class="source-line-no">149</span><span id="line-149">   Mode mode() default Mode.INJECT;</span>
+<span class="source-line-no">150</span><span id="line-150">}</span>
 
 
 

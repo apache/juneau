@@ -52,54 +52,52 @@
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  <em class="jxr_javadoccomment"> * 		validator itself (e.g. {@code JwtTokenValidator} enforcing {@code aud} internally, or an introspection AS that</em>
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * 		legitimately omits {@code aud}).</em>
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment"> * &lt;/ul&gt;</em>
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> <a name="McpAudienceValidator" href="../../../../../../../org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#McpAudienceValidator">McpAudienceValidator</a> {
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> <a name="McpAudienceValidator" href="../../../../../../../org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#McpAudienceValidator">McpAudienceValidator</a> {
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">private</strong> <a name="McpAudienceValidator" href="../../../../../../../org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#McpAudienceValidator">McpAudienceValidator</a>() {}
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	<strong class="jxr_keyword">private</strong> <a name="McpAudienceValidator" href="../../../../../../../org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.html#McpAudienceValidator">McpAudienceValidator</a>() {}
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment">	 * Returns whether the principal's token audience matches the expected resource identifier.</em>
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment">	 * @param principal The authenticated principal.  May be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;false&lt;/jk&gt;).</em>
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 * @param expectedAudience The expected audience (this server's resource identifier).  Must not be &lt;jk&gt;null&lt;/jk&gt; or</em>
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment">	 * 	blank.</em>
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment">	 * @param requireAudienceClaim Whether a principal exposing no claims is rejected (fail-closed) rather than passed</em>
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment">	 * 	(see {@link McpResourceServerConfig#isRequireAudienceClaim()}).</em>
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment">	 * @return &lt;jk&gt;true&lt;/jk&gt; if the audience matches, or the principal exposes no claims and {@code requireAudienceClaim}</em>
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment">	 * 	is &lt;jk&gt;false&lt;/jk&gt;; &lt;jk&gt;false&lt;/jk&gt; if the principal is &lt;jk&gt;null&lt;/jk&gt;, exposes no claims while</em>
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment">	 * 	{@code requireAudienceClaim} is &lt;jk&gt;true&lt;/jk&gt;, or carries claims whose {@code aud}/{@code resource} do not include</em>
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  <em class="jxr_javadoccomment">	 * 	the expected audience.</em>
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> matches(Principal principal, String expectedAudience, <strong class="jxr_keyword">boolean</strong> requireAudienceClaim) {
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		reqnb(<span class="jxr_string">"expectedAudience"</span>, expectedAudience);
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">if</strong> (principal == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  			<strong class="jxr_keyword">return</strong> false;
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<strong class="jxr_keyword">if</strong> (!(principal instanceof <a name="ClaimsPrincipal" href="../../../../../../../org/apache/juneau/rest/server/auth/ClaimsPrincipal.html#ClaimsPrincipal">ClaimsPrincipal</a> cp))
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  			<strong class="jxr_keyword">return</strong> !requireAudienceClaim;
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		<strong class="jxr_keyword">return</strong> audienceValues(cp).contains(expectedAudience);
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	}
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Set&lt;String&gt; audienceValues(<a name="ClaimsPrincipal" href="../../../../../../../org/apache/juneau/rest/server/auth/ClaimsPrincipal.html#ClaimsPrincipal">ClaimsPrincipal</a> cp) {
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">var</strong> out = <strong class="jxr_keyword">new</strong> HashSet&lt;String&gt;();
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		addClaim(out, cp.getClaims().get(<span class="jxr_string">"aud"</span>));
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		addClaim(out, cp.getClaims().get(<span class="jxr_string">"resource"</span>));
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">return</strong> out;
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  	}
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> addClaim(Set&lt;String&gt; out, Object v) {
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">if</strong> (v == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  			<strong class="jxr_keyword">return</strong>;
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		<strong class="jxr_keyword">if</strong> (v instanceof Collection&lt;?&gt; c) {
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> o : c)
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  				<strong class="jxr_keyword">if</strong> (o != <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  					out.add(o.toString());
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		} <strong class="jxr_keyword">else</strong> {
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			out.add(v.toString());
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		}
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  	}
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  }
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment">	 * Returns whether the principal's token audience matches the expected resource identifier.</em>
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment">	 * @param principal The authenticated principal.  May be &lt;jk&gt;null&lt;/jk&gt; (returns &lt;jk&gt;false&lt;/jk&gt;).</em>
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment">	 * @param expectedAudience The expected audience (this server's resource identifier).  Must not be &lt;jk&gt;null&lt;/jk&gt; or</em>
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment">	 * 	blank.</em>
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 * @param requireAudienceClaim Whether a principal exposing no claims is rejected (fail-closed) rather than passed</em>
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment">	 * 	(see {@link McpResourceServerConfig#isRequireAudienceClaim()}).</em>
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment">	 * @return &lt;jk&gt;true&lt;/jk&gt; if the audience matches, or the principal exposes no claims and {@code requireAudienceClaim}</em>
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment">	 * 	is &lt;jk&gt;false&lt;/jk&gt;; &lt;jk&gt;false&lt;/jk&gt; if the principal is &lt;jk&gt;null&lt;/jk&gt;, exposes no claims while</em>
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment">	 * 	{@code requireAudienceClaim} is &lt;jk&gt;true&lt;/jk&gt;, or carries claims whose {@code aud}/{@code resource} do not include</em>
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment">	 * 	the expected audience.</em>
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">boolean</strong> matches(Principal principal, String expectedAudience, <strong class="jxr_keyword">boolean</strong> requireAudienceClaim) {
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		reqnb(<span class="jxr_string">"expectedAudience"</span>, expectedAudience);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">if</strong> (principal == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  			<strong class="jxr_keyword">return</strong> false;
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">if</strong> (!(principal instanceof <a name="ClaimsPrincipal" href="../../../../../../../org/apache/juneau/rest/server/auth/ClaimsPrincipal.html#ClaimsPrincipal">ClaimsPrincipal</a> cp))
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  			<strong class="jxr_keyword">return</strong> !requireAudienceClaim;
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<strong class="jxr_keyword">return</strong> audienceValues(cp).contains(expectedAudience);
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  	}
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Set&lt;String&gt; audienceValues(<a name="ClaimsPrincipal" href="../../../../../../../org/apache/juneau/rest/server/auth/ClaimsPrincipal.html#ClaimsPrincipal">ClaimsPrincipal</a> cp) {
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		<strong class="jxr_keyword">var</strong> out = <strong class="jxr_keyword">new</strong> HashSet&lt;String&gt;();
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		addClaim(out, cp.getClaims().get(<span class="jxr_string">"aud"</span>));
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		addClaim(out, cp.getClaims().get(<span class="jxr_string">"resource"</span>));
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">return</strong> out;
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  	}
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> addClaim(Set&lt;String&gt; out, Object v) {
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">if</strong> (v == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  			<strong class="jxr_keyword">return</strong>;
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">if</strong> (v instanceof Collection&lt;?&gt; c) {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> o : c)
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  				<strong class="jxr_keyword">if</strong> (o != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  					out.add(o.toString());
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		} <strong class="jxr_keyword">else</strong> {
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  			out.add(v.toString());
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		}
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  	}
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

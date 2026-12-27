@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="MarkdownRenderer.html" title="interface in org.apache.juneau.console.views.markdown">MarkdownRenderer</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-57">CommonmarkMarkdownRenderer</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-55">CommonmarkMarkdownRenderer</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="MarkdownRenderer.html" title="interface in org.apache.juneau.console.views.markdown">MarkdownRenderer</a></span></div>
 <div class="block">The default <a href="MarkdownRenderer.html" title="interface in org.apache.juneau.console.views.markdown"><code>MarkdownRenderer</code></a> implementation: a thin wrapper around
@@ -108,10 +108,6 @@ implements <a href="MarkdownRenderer.html" title="interface in org.apache.juneau
    <li class='jc'><a href="MarkdownRenderer.html" title="interface in org.apache.juneau.console.views.markdown"><code>MarkdownRenderer</code></a>
    <li class='link'><a class="doclink" href="https://github.github.com/gfm/#tables-extension-">GFM tables extension</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -172,7 +168,7 @@ implements <a href="MarkdownRenderer.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CommonmarkMarkdownRenderer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-69">CommonmarkMarkdownRenderer</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-67">CommonmarkMarkdownRenderer</a></span>()</div>
 <div class="block">Constructor.
 
  <p>
@@ -191,7 +187,7 @@ implements <a href="MarkdownRenderer.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="toHtml(java.lang.String)">
 <h3>toHtml</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-79">toHtml</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markdown)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-77">toHtml</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markdown)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="MarkdownRenderer.html#toHtml(java.lang.String)">MarkdownRenderer</a></code></span></div>
 <div class="block">Renders the specified markdown source to an HTML fragment.</div>
 <dl class="notes">
@@ -207,7 +203,7 @@ implements <a href="MarkdownRenderer.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="isSafeUrl(java.lang.String)">
 <h3>isSafeUrl</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-93">isSafeUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/views/markdown/CommonmarkMarkdownRenderer.html#line-91">isSafeUrl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</span></div>
 <div class="block">Whether <code>url</code> is safe to emit as an <code>href</code> or <code>src</code>: <code>http</code>/<code>https</code>/
  <code>mailto</code>, a fragment, a same-origin path (not protocol-relative), or a scheme-less relative URL.</div>
 <dl class="notes">

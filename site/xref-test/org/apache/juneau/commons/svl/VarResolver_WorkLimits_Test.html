@@ -35,7 +35,7 @@
 <a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">class</strong> <a name="VarResolver_WorkLimits_Test" href="../../../../../org/apache/juneau/commons/svl/VarResolver_WorkLimits_Test.html#VarResolver_WorkLimits_Test">VarResolver_WorkLimits_Test</a> <strong class="jxr_keyword">extends</strong> <a name="TestBase" href="../../../../../org/apache/juneau/commons/TestBase.html#TestBase">TestBase</a> {
 <a class="jxr_linenumber" name="L29" href="#L29">29</a>  
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver R = VarResolver.create().defaultVars().defaultFunctions().build();
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver R = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultVars().defaultFunctions().build();
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  	@Test <strong class="jxr_keyword">void</strong> a01_externalValuesAreNotReResolved() {
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  		System.setProperty(<span class="jxr_string">"svl.test.wl.a01"</span>, <span class="jxr_string">"${S:user.dir}"</span>);
@@ -58,7 +58,7 @@
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  		}
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  	}
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver RP = VarResolver.create().vars(PropVar.<strong class="jxr_keyword">class</strong>).defaultFunctions().build();
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> VarResolver RP = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).vars(PropVar.<strong class="jxr_keyword">class</strong>).defaultFunctions().build();
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  	@Test <strong class="jxr_keyword">void</strong> a02_substitutionCountIsCapped() {
 <a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">var</strong> sb = <strong class="jxr_keyword">new</strong> StringBuilder();

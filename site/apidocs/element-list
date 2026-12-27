@@ -93,6 +93,7 @@ org.apache.juneau.http.response
 org.apache.juneau.http.tracing
 org.apache.juneau.httppart.bean
 org.apache.juneau.marshall
+org.apache.juneau.marshall.avro
 org.apache.juneau.marshall.bson
 org.apache.juneau.marshall.cbor
 org.apache.juneau.marshall.collections
@@ -105,6 +106,8 @@ org.apache.juneau.marshall.html
 org.apache.juneau.marshall.httppart
 org.apache.juneau.marshall.ini
 org.apache.juneau.marshall.internal
+org.apache.juneau.marshall.ion
+org.apache.juneau.marshall.javaprops
 org.apache.juneau.marshall.jcs
 org.apache.juneau.marshall.jena
 org.apache.juneau.marshall.jena.marshaller
@@ -122,6 +125,7 @@ org.apache.juneau.marshall.parquet
 org.apache.juneau.marshall.parser
 org.apache.juneau.marshall.plaintext
 org.apache.juneau.marshall.serializer
+org.apache.juneau.marshall.smile
 org.apache.juneau.marshall.soap
 org.apache.juneau.marshall.sse
 org.apache.juneau.marshall.stream

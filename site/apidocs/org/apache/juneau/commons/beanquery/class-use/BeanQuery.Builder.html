@@ -60,6 +60,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">A protocol-agnostic query API for filtering, sorting, and paging collections of beans (design §5).</div>
 </div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.datatables.adapter">org.apache.juneau.console.datatables.adapter</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The DataTables &harr; <a href="../BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> adapter.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.views">org.apache.juneau.console.views</a></div>
+<div class="col-last even-row-color">
+<div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
+ contract consumed by the first-party client runtime.</div>
+</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
@@ -235,6 +244,43 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">BeanQuery.Builder.</span><code><a href="../BeanQuery.Builder.html#view(java.lang.String...)" class="member-name-link">view</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;columns)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Appends columns to the view list; does not replace columns already added.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.console.datatables.adapter">
+<h2>Uses of <a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a> in <a href="../../../console/datatables/adapter/package-summary.html">org.apache.juneau.console.datatables.adapter</a></h2>
+<div class="caption"><span>Method parameters in <a href="../../../console/datatables/adapter/package-summary.html">org.apache.juneau.console.datatables.adapter</a> with type arguments of type <a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../../console/datatables/adapter/DataTablesAggregates.Builder.html" title="class in org.apache.juneau.console.datatables.adapter">DataTablesAggregates.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DataTablesAggregates.Builder.</span><code><a href="../../../console/datatables/adapter/DataTablesAggregates.Builder.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Narrows every scan to the rows the caller may see, the same way the page query is narrowed.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.console.views">
+<h2>Uses of <a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a> in <a href="../../../console/views/package-summary.html">org.apache.juneau.console.views</a></h2>
+<div class="caption"><span>Method parameters in <a href="../../../console/views/package-summary.html">org.apache.juneau.console.views</a> with type arguments of type <a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../../console/views/CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../../../console/views/CachedRows.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Adds a condition every read must also satisfy (for example a tenant filter).</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../../console/views/TableExport.html" title="class in org.apache.juneau.console.views">TableExport</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">TableExport.</span><code><a href="../../../console/views/TableExport.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Adds a condition every export query must also satisfy, whatever the client sent (for example a tenant filter).</div>
 </div>
 </div>
 </section>

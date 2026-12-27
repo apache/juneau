@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../ReactiveStreamsAdapter.html" title="interface in org.apache.juneau.rest.server.reactive">ReactiveStreamsAdapter</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-36">ReactiveStreamsPublisherAdapter</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-34">ReactiveStreamsPublisherAdapter</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../ReactiveStreamsAdapter.html" title="interface in org.apache.juneau.rest.server.reactive">ReactiveStreamsAdapter</a></span></div>
 <div class="block">Catch-all <a href="../ReactiveStreamsAdapter.html" title="interface in org.apache.juneau.rest.server.reactive"><code>ReactiveStreamsAdapter</code></a> for any
@@ -95,10 +95,6 @@ implements <a href="../ReactiveStreamsAdapter.html" title="interface in org.apac
  <code>FlowAdapters.toFlowPublisher(Publisher)</code> and renders it as a stream.
  Registered <em>last</em> so library-specific single-value types (Reactor <code>Mono</code>, which also
  implements <code>Publisher</code>) are matched by their own adapter first.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -156,7 +152,7 @@ implements <a href="../ReactiveStreamsAdapter.html" title="interface in org.apac
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ReactiveStreamsPublisherAdapter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-36">ReactiveStreamsPublisherAdapter</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-34">ReactiveStreamsPublisherAdapter</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -170,7 +166,7 @@ implements <a href="../ReactiveStreamsAdapter.html" title="interface in org.apac
 <li>
 <section class="detail" id="canAdapt(java.lang.Object)">
 <h3>canAdapt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-38">canAdapt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-36">canAdapt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../ReactiveStreamsAdapter.html#canAdapt(java.lang.Object)">ReactiveStreamsAdapter</a></code></span></div>
 <div class="block">Returns whether this adapter recognizes the supplied return value.
 
@@ -191,7 +187,7 @@ implements <a href="../ReactiveStreamsAdapter.html" title="interface in org.apac
 <li>
 <section class="detail" id="adapt(java.lang.Object)">
 <h3>adapt</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../Adaptation.html" title="class in org.apache.juneau.rest.server.reactive">Adaptation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-43">adapt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../Adaptation.html" title="class in org.apache.juneau.rest.server.reactive">Adaptation</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/server/reactive/reactor/ReactiveStreamsPublisherAdapter.html#line-41">adapt</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../ReactiveStreamsAdapter.html#adapt(java.lang.Object)">ReactiveStreamsAdapter</a></code></span></div>
 <div class="block">Converts the supplied reactive value to a JDK-native <a href="../Adaptation.html" title="class in org.apache.juneau.rest.server.reactive"><code>Adaptation</code></a>.
 

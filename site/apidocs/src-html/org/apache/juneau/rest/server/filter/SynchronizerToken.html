@@ -79,93 +79,91 @@
 <span class="source-line-no">066</span><span id="line-66"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
 <span class="source-line-no">067</span><span id="line-67"> *    &lt;li class='jc'&gt;{@link LoopbackBoundary}</span>
 <span class="source-line-no">068</span><span id="line-68"> * &lt;/ul&gt;</span>
-<span class="source-line-no">069</span><span id="line-69"> *</span>
-<span class="source-line-no">070</span><span id="line-70"> * @since 10.0.0</span>
-<span class="source-line-no">071</span><span id="line-71"> */</span>
-<span class="source-line-no">072</span><span id="line-72">public final class SynchronizerToken {</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   /** Number of random bytes behind a generated token.  256 bits, well beyond guessing range. */</span>
-<span class="source-line-no">075</span><span id="line-75">   private static final int TOKEN_BYTES = 32;</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">   /** Shared CSPRNG reused across calls to {@link #generate()}; {@link SecureRandom} is thread-safe. */</span>
-<span class="source-line-no">078</span><span id="line-78">   private static final SecureRandom RANDOM = new SecureRandom();</span>
+<span class="source-line-no">069</span><span id="line-69"> */</span>
+<span class="source-line-no">070</span><span id="line-70">public final class SynchronizerToken {</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">   /** Number of random bytes behind a generated token.  256 bits, well beyond guessing range. */</span>
+<span class="source-line-no">073</span><span id="line-73">   private static final int TOKEN_BYTES = 32;</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">   /** Shared CSPRNG reused across calls to {@link #generate()}; {@link SecureRandom} is thread-safe. */</span>
+<span class="source-line-no">076</span><span id="line-76">   private static final SecureRandom RANDOM = new SecureRandom();</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   private final String value;</span>
 <span class="source-line-no">079</span><span id="line-79"></span>
-<span class="source-line-no">080</span><span id="line-80">   private final String value;</span>
-<span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">   /**</span>
-<span class="source-line-no">083</span><span id="line-83">    * Constructor.</span>
-<span class="source-line-no">084</span><span id="line-84">    *</span>
-<span class="source-line-no">085</span><span id="line-85">    * @param value The token value.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">086</span><span id="line-86">    */</span>
-<span class="source-line-no">087</span><span id="line-87">   private SynchronizerToken(String value) {</span>
-<span class="source-line-no">088</span><span id="line-88">      this.value = value;</span>
-<span class="source-line-no">089</span><span id="line-89">   }</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">   /**</span>
-<span class="source-line-no">092</span><span id="line-92">    * Mints a new token from {@link SecureRandom}.</span>
-<span class="source-line-no">093</span><span id="line-93">    *</span>
-<span class="source-line-no">094</span><span id="line-94">    * @return A new token holding a fresh 256-bit secret, hex-encoded.</span>
-<span class="source-line-no">095</span><span id="line-95">    */</span>
-<span class="source-line-no">096</span><span id="line-96">   public static SynchronizerToken generate() {</span>
-<span class="source-line-no">097</span><span id="line-97">      var bytes = new byte[TOKEN_BYTES];</span>
-<span class="source-line-no">098</span><span id="line-98">      RANDOM.nextBytes(bytes);</span>
-<span class="source-line-no">099</span><span id="line-99">      return new SynchronizerToken(HexFormat.of().formatHex(bytes));</span>
-<span class="source-line-no">100</span><span id="line-100">   }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   /**</span>
-<span class="source-line-no">103</span><span id="line-103">    * Wraps a caller-supplied token value.</span>
-<span class="source-line-no">104</span><span id="line-104">    *</span>
-<span class="source-line-no">105</span><span id="line-105">    * &lt;p&gt;</span>
-<span class="source-line-no">106</span><span id="line-106">    * Intended for tests and for an application that mints its secret elsewhere.  Prefer {@link #generate()},</span>
-<span class="source-line-no">107</span><span id="line-107">    * which cannot be given a weak value by accident.</span>
-<span class="source-line-no">108</span><span id="line-108">    *</span>
-<span class="source-line-no">109</span><span id="line-109">    * @param value The token value.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">110</span><span id="line-110">    * @return A token holding {@code value}.</span>
-<span class="source-line-no">111</span><span id="line-111">    * @throws IllegalArgumentException If {@code value} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">112</span><span id="line-112">    */</span>
-<span class="source-line-no">113</span><span id="line-113">   public static SynchronizerToken of(String value) {</span>
-<span class="source-line-no">114</span><span id="line-114">      reqnn("value", value);</span>
-<span class="source-line-no">115</span><span id="line-115">      if (value.isBlank())</span>
-<span class="source-line-no">116</span><span id="line-116">         throw iaex("Argument 'value' must not be blank.");</span>
-<span class="source-line-no">117</span><span id="line-117">      return new SynchronizerToken(value);</span>
-<span class="source-line-no">118</span><span id="line-118">   }</span>
-<span class="source-line-no">119</span><span id="line-119"></span>
-<span class="source-line-no">120</span><span id="line-120">   /**</span>
-<span class="source-line-no">121</span><span id="line-121">    * The token value, for embedding into a served page.</span>
-<span class="source-line-no">122</span><span id="line-122">    *</span>
-<span class="source-line-no">123</span><span id="line-123">    * @return The token value.  Never &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">124</span><span id="line-124">    */</span>
-<span class="source-line-no">125</span><span id="line-125">   public String value() { return value; }</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">   /**</span>
-<span class="source-line-no">128</span><span id="line-128">    * Whether {@code candidate} is this token.</span>
-<span class="source-line-no">129</span><span id="line-129">    *</span>
-<span class="source-line-no">130</span><span id="line-130">    * &lt;p&gt;</span>
-<span class="source-line-no">131</span><span id="line-131">    * Compares in time independent of how many leading characters match, so a caller cannot recover the token</span>
-<span class="source-line-no">132</span><span id="line-132">    * one character at a time by measuring how long a rejection takes.  A &lt;jk&gt;null&lt;/jk&gt; or blank candidate is</span>
-<span class="source-line-no">133</span><span id="line-133">    * not this token.</span>
-<span class="source-line-no">134</span><span id="line-134">    *</span>
-<span class="source-line-no">135</span><span id="line-135">    * @param candidate The value presented by the request.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">136</span><span id="line-136">    * @return &lt;jk&gt;true&lt;/jk&gt; if {@code candidate} equals this token's value.</span>
-<span class="source-line-no">137</span><span id="line-137">    */</span>
-<span class="source-line-no">138</span><span id="line-138">   public boolean matches(String candidate) {</span>
-<span class="source-line-no">139</span><span id="line-139">      if (ie(candidate))</span>
-<span class="source-line-no">140</span><span id="line-140">         return false;</span>
-<span class="source-line-no">141</span><span id="line-141">      return MessageDigest.isEqual(value.getBytes(StandardCharsets.UTF_8), candidate.getBytes(StandardCharsets.UTF_8));</span>
-<span class="source-line-no">142</span><span id="line-142">   }</span>
-<span class="source-line-no">143</span><span id="line-143"></span>
-<span class="source-line-no">144</span><span id="line-144">   /**</span>
-<span class="source-line-no">145</span><span id="line-145">    * Returns a description that does &lt;b&gt;not&lt;/b&gt; include the token value.</span>
-<span class="source-line-no">146</span><span id="line-146">    *</span>
-<span class="source-line-no">147</span><span id="line-147">    * &lt;p&gt;</span>
-<span class="source-line-no">148</span><span id="line-148">    * The value is a secret, and a bean-dumping logger or a debug view that stringifies its collaborators would</span>
-<span class="source-line-no">149</span><span id="line-149">    * otherwise write it somewhere it can be read back.</span>
-<span class="source-line-no">150</span><span id="line-150">    *</span>
-<span class="source-line-no">151</span><span id="line-151">    * @return A value-free description.</span>
-<span class="source-line-no">152</span><span id="line-152">    */</span>
-<span class="source-line-no">153</span><span id="line-153">   @Override /* Object */</span>
-<span class="source-line-no">154</span><span id="line-154">   public String toString() { return "SynchronizerToken(value=&lt;redacted&gt;)"; }</span>
-<span class="source-line-no">155</span><span id="line-155">}</span>
+<span class="source-line-no">080</span><span id="line-80">   /**</span>
+<span class="source-line-no">081</span><span id="line-81">    * Constructor.</span>
+<span class="source-line-no">082</span><span id="line-82">    *</span>
+<span class="source-line-no">083</span><span id="line-83">    * @param value The token value.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   private SynchronizerToken(String value) {</span>
+<span class="source-line-no">086</span><span id="line-86">      this.value = value;</span>
+<span class="source-line-no">087</span><span id="line-87">   }</span>
+<span class="source-line-no">088</span><span id="line-88"></span>
+<span class="source-line-no">089</span><span id="line-89">   /**</span>
+<span class="source-line-no">090</span><span id="line-90">    * Mints a new token from {@link SecureRandom}.</span>
+<span class="source-line-no">091</span><span id="line-91">    *</span>
+<span class="source-line-no">092</span><span id="line-92">    * @return A new token holding a fresh 256-bit secret, hex-encoded.</span>
+<span class="source-line-no">093</span><span id="line-93">    */</span>
+<span class="source-line-no">094</span><span id="line-94">   public static SynchronizerToken generate() {</span>
+<span class="source-line-no">095</span><span id="line-95">      var bytes = new byte[TOKEN_BYTES];</span>
+<span class="source-line-no">096</span><span id="line-96">      RANDOM.nextBytes(bytes);</span>
+<span class="source-line-no">097</span><span id="line-97">      return new SynchronizerToken(HexFormat.of().formatHex(bytes));</span>
+<span class="source-line-no">098</span><span id="line-98">   }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   /**</span>
+<span class="source-line-no">101</span><span id="line-101">    * Wraps a caller-supplied token value.</span>
+<span class="source-line-no">102</span><span id="line-102">    *</span>
+<span class="source-line-no">103</span><span id="line-103">    * &lt;p&gt;</span>
+<span class="source-line-no">104</span><span id="line-104">    * Intended for tests and for an application that mints its secret elsewhere.  Prefer {@link #generate()},</span>
+<span class="source-line-no">105</span><span id="line-105">    * which cannot be given a weak value by accident.</span>
+<span class="source-line-no">106</span><span id="line-106">    *</span>
+<span class="source-line-no">107</span><span id="line-107">    * @param value The token value.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">108</span><span id="line-108">    * @return A token holding {@code value}.</span>
+<span class="source-line-no">109</span><span id="line-109">    * @throws IllegalArgumentException If {@code value} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">110</span><span id="line-110">    */</span>
+<span class="source-line-no">111</span><span id="line-111">   public static SynchronizerToken of(String value) {</span>
+<span class="source-line-no">112</span><span id="line-112">      reqnn("value", value);</span>
+<span class="source-line-no">113</span><span id="line-113">      if (value.isBlank())</span>
+<span class="source-line-no">114</span><span id="line-114">         throw iaex("Argument 'value' must not be blank.");</span>
+<span class="source-line-no">115</span><span id="line-115">      return new SynchronizerToken(value);</span>
+<span class="source-line-no">116</span><span id="line-116">   }</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">   /**</span>
+<span class="source-line-no">119</span><span id="line-119">    * The token value, for embedding into a served page.</span>
+<span class="source-line-no">120</span><span id="line-120">    *</span>
+<span class="source-line-no">121</span><span id="line-121">    * @return The token value.  Never &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">122</span><span id="line-122">    */</span>
+<span class="source-line-no">123</span><span id="line-123">   public String value() { return value; }</span>
+<span class="source-line-no">124</span><span id="line-124"></span>
+<span class="source-line-no">125</span><span id="line-125">   /**</span>
+<span class="source-line-no">126</span><span id="line-126">    * Whether {@code candidate} is this token.</span>
+<span class="source-line-no">127</span><span id="line-127">    *</span>
+<span class="source-line-no">128</span><span id="line-128">    * &lt;p&gt;</span>
+<span class="source-line-no">129</span><span id="line-129">    * Compares in time independent of how many leading characters match, so a caller cannot recover the token</span>
+<span class="source-line-no">130</span><span id="line-130">    * one character at a time by measuring how long a rejection takes.  A &lt;jk&gt;null&lt;/jk&gt; or blank candidate is</span>
+<span class="source-line-no">131</span><span id="line-131">    * not this token.</span>
+<span class="source-line-no">132</span><span id="line-132">    *</span>
+<span class="source-line-no">133</span><span id="line-133">    * @param candidate The value presented by the request.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">134</span><span id="line-134">    * @return &lt;jk&gt;true&lt;/jk&gt; if {@code candidate} equals this token's value.</span>
+<span class="source-line-no">135</span><span id="line-135">    */</span>
+<span class="source-line-no">136</span><span id="line-136">   public boolean matches(String candidate) {</span>
+<span class="source-line-no">137</span><span id="line-137">      if (ie(candidate))</span>
+<span class="source-line-no">138</span><span id="line-138">         return false;</span>
+<span class="source-line-no">139</span><span id="line-139">      return MessageDigest.isEqual(value.getBytes(StandardCharsets.UTF_8), candidate.getBytes(StandardCharsets.UTF_8));</span>
+<span class="source-line-no">140</span><span id="line-140">   }</span>
+<span class="source-line-no">141</span><span id="line-141"></span>
+<span class="source-line-no">142</span><span id="line-142">   /**</span>
+<span class="source-line-no">143</span><span id="line-143">    * Returns a description that does &lt;b&gt;not&lt;/b&gt; include the token value.</span>
+<span class="source-line-no">144</span><span id="line-144">    *</span>
+<span class="source-line-no">145</span><span id="line-145">    * &lt;p&gt;</span>
+<span class="source-line-no">146</span><span id="line-146">    * The value is a secret, and a bean-dumping logger or a debug view that stringifies its collaborators would</span>
+<span class="source-line-no">147</span><span id="line-147">    * otherwise write it somewhere it can be read back.</span>
+<span class="source-line-no">148</span><span id="line-148">    *</span>
+<span class="source-line-no">149</span><span id="line-149">    * @return A value-free description.</span>
+<span class="source-line-no">150</span><span id="line-150">    */</span>
+<span class="source-line-no">151</span><span id="line-151">   @Override /* Object */</span>
+<span class="source-line-no">152</span><span id="line-152">   public String toString() { return "SynchronizerToken(value=&lt;redacted&gt;)"; }</span>
+<span class="source-line-no">153</span><span id="line-153">}</span>
 
 
 

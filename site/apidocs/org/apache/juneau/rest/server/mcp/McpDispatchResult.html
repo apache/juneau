@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="McpResponseResult.html" title="class in org.apache.juneau.rest.server.mcp">McpResponseResult</a></code>, <code><a href="McpStreamResult.html" title="class in org.apache.juneau.rest.server.mcp">McpStreamResult</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/mcp/McpDispatchResult.html#line-35">McpDispatchResult</a></span>
+<div class="type-signature"><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/mcp/McpDispatchResult.html#line-33">McpDispatchResult</a></span>
 <span class="permits">permits <a href="McpResponseResult.html" title="class in org.apache.juneau.rest.server.mcp">McpResponseResult</a>, <a href="McpStreamResult.html" title="class in org.apache.juneau.rest.server.mcp">McpStreamResult</a></span></div>
 <div class="block">The non-notification result of one <a href="McpRevision.html#dispatch(org.apache.juneau.rest.server.mcp.McpExchange,org.apache.juneau.rest.server.mcp.McpServerConfig,org.apache.juneau.commons.inject.BeanStore)"><code>McpRevision.dispatch(McpExchange, McpServerConfig, org.apache.juneau.commons.inject.BeanStore)</code></a>
  call: either a complete JSON-RPC response envelope (<a href="McpResponseResult.html" title="class in org.apache.juneau.rest.server.mcp"><code>McpResponseResult</code></a>) or a held-open streaming
@@ -89,10 +89,6 @@ loadScripts(document, 'script');</script>
  <p>
  Introduced so callers <code>switch</code>/<code>instanceof</code>-pattern-match over a closed, compiler-checked
  set of outcomes instead of casting the historical <code>Object</code>-typed return value.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <!-- ========= END OF CLASS DATA ========= -->
 </main>

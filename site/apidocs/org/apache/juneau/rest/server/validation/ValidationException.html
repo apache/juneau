@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="../../../http/response/HttpResponseMessage.html" title="interface in org.apache.juneau.http.response">HttpResponseMessage</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-55">ValidationException</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-53">ValidationException</a></span>
 <span class="extends-implements">extends <a href="../../../http/response/BadRequest.html" title="class in org.apache.juneau.http.response">BadRequest</a></span></div>
 <div class="block">Specialization of <a href="../../../http/response/BadRequest.html" title="class in org.apache.juneau.http.response"><code>BadRequest</code></a> thrown by <a href="BeanValidator.html" title="class in org.apache.juneau.rest.server.validation"><code>BeanValidator</code></a> when one or more Jakarta Bean Validation
  constraints on a <code>@Content</code>, <code>@FormData</code>, or <code>@Request</code>-bound parameter are violated.
@@ -121,8 +121,6 @@ loadScripts(document, 'script');</script>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerValidation">Jakarta Bean Validation</a>
  </ul></div>
 <dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
@@ -237,7 +235,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_MESSAGE">
 <h3>DEFAULT_MESSAGE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-64">DEFAULT_MESSAGE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-62">DEFAULT_MESSAGE</a></span></div>
 <div class="block">The default detail message used when constructed without an explicit message.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -260,7 +258,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.util.List)">
 <h3>ValidationException</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-74">ValidationException</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;&nbsp;violations)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-72">ValidationException</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;&nbsp;violations)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -272,7 +270,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(java.util.List,java.lang.String,java.lang.Object...)">
 <h3>ValidationException</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-87">ValidationException</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;&nbsp;violations,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-85">ValidationException</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;&nbsp;violations,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;msg,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</span></div>
 <div class="block">Constructor with a custom detail message.</div>
@@ -296,7 +294,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getViolations()">
 <h3>getViolations</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-97">getViolations</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-95">getViolations</a></span>()</div>
 <div class="block">Returns the immutable list of constraint violations that produced this exception.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -307,7 +305,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copyViolations()">
 <h3>copyViolations</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-107">copyViolations</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ValidationViolation.html" title="class in org.apache.juneau.rest.server.validation">ValidationViolation</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/validation/ValidationException.html#line-105">copyViolations</a></span>()</div>
 <div class="block">Returns a defensive, mutable copy of the violation list for callers that need to inspect / filter it
  without mutating the exception's own state.</div>
 <dl class="notes">

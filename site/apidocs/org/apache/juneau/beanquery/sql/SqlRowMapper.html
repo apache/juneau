@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-76">SqlRowMapper</a>&lt;T&gt;</span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-75">SqlRowMapper</a>&lt;T&gt;</span></div>
 <div class="block">Turns the current <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html" title="class or interface in java.sql" class="external-link"><code>ResultSet</code></a> row into a bean, for <a href="../../commons/beanquery/BeanQuerySession.html#find(org.apache.juneau.commons.beanquery.BeanQuery)"><code>BeanQuerySession.find(BeanQuery)</code></a> and
  <a href="../../commons/beanquery/BeanQuerySession.html#stream(org.apache.juneau.commons.beanquery.BeanQuery)"><code>BeanQuerySession.stream(BeanQuery)</code></a>.
 
@@ -94,7 +94,7 @@ loadScripts(document, 'script');</script>
  result set is <code>columns.get(i - 1)</code> and a mapper can skip columns the query did not select.
 
  <p>
- Two built-in mappers need no dependency beyond this module:
+ Three built-in mappers need no dependency beyond this module:
  <ul>
    <li><a href="#map()"><code>map()</code></a> &mdash; each row as a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link"><code>LinkedHashMap</code></a> keyed by column name in view order.
    <li><a href="#bean(java.lang.Class)"><code>bean(Class)</code></a> &mdash; each row as a <code>record</code> (canonical constructor) or as a class with a public
@@ -108,8 +108,8 @@ loadScripts(document, 'script');</script>
  <p>
  When no mapper is set on the <a href="SqlBeanQueryContext.Builder.html" title="class in org.apache.juneau.beanquery.sql"><code>SqlBeanQueryContext.Builder</code></a>, one is chosen from the row type: a <code>Map</code>
  type gets <a href="#map()"><code>map()</code></a>, and any other type that <a href="#bean(java.lang.Class)"><code>bean(Class)</code></a> can plan gets <a href="#bean(java.lang.Class)"><code>bean(Class)</code></a>.
- <code>Object</code>, <code>Map</code> types a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link"><code>LinkedHashMap</code></a> is not assignable to (such as <code>TreeMap</code>) and types
- that cannot be planned get none, and <code>find</code>/<code>stream</code> then throw <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>.
+ <code>Object</code>, a <code>Map</code> type that a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link"><code>LinkedHashMap</code></a> is not assignable to (such as <code>TreeMap</code>) and a type
+ that cannot be planned get no mapper, and <code>find</code>/<code>stream</code> then throw <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link"><code>IllegalStateException</code></a>.
 
  <h2 class='section'>Example:</h2>
  <p class='bjava'>
@@ -127,10 +127,6 @@ loadScripts(document, 'script');</script>
       <jc>// ...dialect, table, columns, connection source...</jc>
       .build();
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -189,7 +185,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="map(java.sql.ResultSet,java.util.List)">
 <h3>map</h3>
-<div class="member-signature"><span class="return-type"><a href="SqlRowMapper.html" title="type parameter in SqlRowMapper">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-87">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html" title="class or interface in java.sql" class="external-link">ResultSet</a>&nbsp;rs,
+<div class="member-signature"><span class="return-type"><a href="SqlRowMapper.html" title="type parameter in SqlRowMapper">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-86">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html" title="class or interface in java.sql" class="external-link">ResultSet</a>&nbsp;rs,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;columns)</span>
 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html" title="class or interface in java.sql" class="external-link">SQLException</a></span></div>
 <div class="block">Maps the current result-set row to a bean.</div>
@@ -207,7 +203,7 @@ throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/
 <li>
 <section class="detail" id="map()">
 <h3>map</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SqlRowMapper.html" title="interface in org.apache.juneau.beanquery.sql">SqlRowMapper</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-102">map</a></span>()</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SqlRowMapper.html" title="interface in org.apache.juneau.beanquery.sql">SqlRowMapper</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-100">map</a></span>()</div>
 <div class="block">A built-in row mapper that maps each row to a new <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link"><code>LinkedHashMap</code></a>, keyed by the logical column name in
  <code>SELECT</code> order, with each value read via <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html#getObject(int)" title="class or interface in java.sql" class="external-link"><code>ResultSet.getObject(int)</code></a> (the driver's natural type;
  <jk>null</jk> for SQL <code>NULL</code>).
@@ -219,15 +215,13 @@ throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A shared, stateless row mapper.  Always the same instance.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="bean(java.lang.Class)">
 <h3>bean</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SqlRowMapper.html" title="interface in org.apache.juneau.beanquery.sql">SqlRowMapper</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-135">bean</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SqlRowMapper.html" title="interface in org.apache.juneau.beanquery.sql">SqlRowMapper</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-132">bean</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
 <div class="block">A built-in row mapper that maps each row to a new instance of <code>type</code>: a <code>record</code> (via its
  canonical constructor) or a concrete class with a public no-arg constructor and public setters
  (<code>setX</code>/<code>withX</code> returning <code>void</code> or the bean type, so fluent setters work) or public non-final
@@ -258,15 +252,13 @@ throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>type</code> cannot be planned: an interface, abstract class, enum, array or
    primitive type, a class with no public no-arg constructor, or a setter bean with an ambiguous (overloaded) setter.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="bean(org.apache.juneau.commons.bean.BeanMeta)">
 <h3>bean</h3>
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SqlRowMapper.html" title="interface in org.apache.juneau.beanquery.sql">SqlRowMapper</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-159">bean</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;T&gt;&nbsp;beanMeta)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SqlRowMapper.html" title="interface in org.apache.juneau.beanquery.sql">SqlRowMapper</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/beanquery/sql/SqlRowMapper.html#line-155">bean</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanMeta.html" title="class in org.apache.juneau.commons.bean">BeanMeta</a>&lt;T&gt;&nbsp;beanMeta)</span></div>
 <div class="block">Same as <a href="#bean(java.lang.Class)"><code>bean(Class)</code></a>, but follows the bean rules of existing bean metadata, for example the metadata of
  the serializer that renders the rows, so column names match the property names it emits.
 
@@ -284,8 +276,6 @@ throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/
 <dd>A row mapper for the bean type.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - For the same reasons as <a href="#bean(java.lang.Class)"><code>bean(Class)</code></a>.</dd>
-<dt>Since:</dt>
-<dd>10.0.0</dd>
 </dl>
 </section>
 </li>

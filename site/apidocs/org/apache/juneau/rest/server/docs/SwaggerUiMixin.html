@@ -77,9 +77,14 @@ loadScripts(document, 'script');</script>
 <div class="inheritance">org.apache.juneau.rest.server.docs.SwaggerUiMixin</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code><a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></code></dd>
+</dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/SwaggerUiMixin.html#line-96">SwaggerUiMixin</a></span>
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/SwaggerUiMixin.html#line-102">SwaggerUiMixin</a></span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
+implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard">ManagementEndpoint</a></span></div>
 <div class="block">Mixin that publishes the Swagger-UI HTML view at <code>/swagger</code>.
 
  <p>
@@ -138,16 +143,19 @@ loadScripts(document, 'script');</script>
  mixin's endpoints — the host's other endpoints retain their own content-negotiation defaults.
  </p>
 
+ <h2 class='section'>Default-deny security posture:</h2>
+
+ <p>
+ This class implements <a href="../guard/ManagementEndpoint.html" title="interface in org.apache.juneau.rest.server.guard"><code>ManagementEndpoint</code></a> so the UI page follows the same <a href="../Rest.html#management()"><code>@Rest(management)</code></a>
+ level as the API document it loads: every request is refused with <code>403 Forbidden</code> until the host enables
+ management endpoints.
+
  <h2 class='section'>See Also:</h2><ul>
    <li class='jc'><a href="SwaggerMixin.html" title="class in org.apache.juneau.rest.server.docs"><code>SwaggerMixin</code></a>
    <li class='jc'><a href="OpenApiMixin.html" title="class in org.apache.juneau.rest.server.docs"><code>OpenApiMixin</code></a>
    <li class='jc'><a href="RedocMixin.html" title="class in org.apache.juneau.rest.server.docs"><code>RedocMixin</code></a>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  </ul></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -200,7 +208,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>SwaggerUiMixin</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/SwaggerUiMixin.html#line-106">SwaggerUiMixin</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/SwaggerUiMixin.html#line-112">SwaggerUiMixin</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -214,7 +222,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSwaggerUi(org.apache.juneau.rest.server.RestRequest)">
 <h3>getSwaggerUi</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../bean/swagger/Swagger.html" title="class in org.apache.juneau.bean.swagger">Swagger</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/SwaggerUiMixin.html#line-115">getSwaggerUi</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../bean/swagger/Swagger.html" title="class in org.apache.juneau.bean.swagger">Swagger</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/rest/server/docs/SwaggerUiMixin.html#line-121">getSwaggerUi</a></span><wbr><span class="parameters">(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">[GET /swagger] — render the Swagger-UI HTML view (or the spec, depending on <code>Accept</code>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>

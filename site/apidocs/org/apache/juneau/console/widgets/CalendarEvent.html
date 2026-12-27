@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-74">CalendarEvent</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-72">CalendarEvent</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A single calendar event &mdash; also the element type of the per-month event GET envelope's <code>events</code>.
 
@@ -123,10 +123,6 @@ loadScripts(document, 'script');</script>
  (<code>yyyy-MM-ddTHH:mm</code>).  A trailing offset or <code>Z</code> is <b>fail-soft ignored, never rejected</b> &mdash; a
  seeded <code>2026-03-02T09:00:00Z</code> keeps validating and keeps rendering at 09:00 in the server's injected clock
  zone.  The same parse applies on the seed path and on the per-month GET path.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -322,28 +318,28 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-80">id</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-78">id</a></span></div>
 <div class="block">Stable id; required, non-blank.  Used for de-duplication and coalesce keys.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="title">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-83">title</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-81">title</a></span></div>
 <div class="block">Required, non-blank display title; painted with <code>textContent</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="start">
 <h3>start</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-86">start</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-84">start</a></span></div>
 <div class="block">Required ISO-8601 date (<code>yyyy-MM-dd</code>) or date-time; the civil date drives chip placement.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="end">
 <h3>end</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-92">end</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-90">end</a></span></div>
 <div class="block">Optional ISO-8601 date/date-time bound.  Layout-significant: <b>inclusive</b> for an all-day (date-only)
  value, <b>exclusive</b> for a timed (date-time) value.  Omitting it is valid and means start-only.</div>
 </section>
@@ -351,28 +347,28 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allDay">
 <h3>allDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-95">allDay</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-93">allDay</a></span></div>
 <div class="block">Optional all-day flag; defaults to <jk>true</jk> when <code>start</code> is a date with no time (see <a href="#effectiveAllDay()"><code>effectiveAllDay()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="categoryId">
 <h3>categoryId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-98">categoryId</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-96">categoryId</a></span></div>
 <div class="block">Optional category id; must reference a declared <a href="EventCategory.html" title="class in org.apache.juneau.console.widgets"><code>EventCategory</code></a> for a seed event; unknown wire ids paint <code>NEUTRAL</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="href">
 <h3>href</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-101">href</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-99">href</a></span></div>
 <div class="block">Optional same-origin <b>document</b> URL (<a href="../../commons/http/SafePathTemplate.html#isSafeDocumentUrl(java.lang.String)"><code>SafePathTemplate.isSafeDocumentUrl(String)</code></a> semantics).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="tooltip">
 <h3>tooltip</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-104">tooltip</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-102">tooltip</a></span></div>
 <div class="block">Optional tooltip; painted with <code>textContent</code>.</div>
 </section>
 </li>
@@ -387,7 +383,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CalendarEvent</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-77">CalendarEvent</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-75">CalendarEvent</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -401,7 +397,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-111">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-109">create</a></span>()</div>
 <div class="block">Creates an empty event.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -412,7 +408,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="id(java.lang.String)">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-121">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-119">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the stable id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -425,7 +421,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="title(java.lang.String)">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-132">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-130">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the display title.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -438,7 +434,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="start(java.lang.String)">
 <h3>start</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-143">start</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-141">start</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the ISO-8601 start.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -451,7 +447,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="end(java.lang.String)">
 <h3>end</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-154">end</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-152">end</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the optional ISO-8601 end.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -464,7 +460,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="allDay(boolean)">
 <h3>allDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-165">allDay</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-163">allDay</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Sets the all-day flag.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -477,7 +473,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="categoryId(java.lang.String)">
 <h3>categoryId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-176">categoryId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-174">categoryId</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the category id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -490,7 +486,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="href(java.lang.String)">
 <h3>href</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-187">href</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-185">href</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the same-origin document href.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -503,7 +499,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tooltip(java.lang.String)">
 <h3>tooltip</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-198">tooltip</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-196">tooltip</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the tooltip.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -516,7 +512,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="effectiveAllDay()">
 <h3>effectiveAllDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-209">effectiveAllDay</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-207">effectiveAllDay</a></span>()</div>
 <div class="block">The effective all-day flag: the declared <a href="#allDay"><code>allDay</code></a> when set, otherwise <jk>true</jk> when <code>start</code>
  is a date with no time component.</div>
 <dl class="notes">
@@ -528,7 +524,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="civilStart()">
 <h3>civilStart</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-222">civilStart</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-220">civilStart</a></span>()</div>
 <div class="block">The civil date the chip paints on &mdash; the <code>yyyy-MM-dd</code> prefix of <code>start</code> (a date-time
  <code>start</code> is coerced to its leading civil date; a trailing offset is ignored).</div>
 <dl class="notes">
@@ -542,7 +538,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="civilEnd()">
 <h3>civilEnd</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-236">civilEnd</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-234">civilEnd</a></span>()</div>
 <div class="block">The civil date of <code>end</code>, or <jk>null</jk> when <code>end</code> is omitted.
 
  <p>
@@ -559,7 +555,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="lastDay()">
 <h3>lastDay</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-251">lastDay</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-249">lastDay</a></span>()</div>
 <div class="block">The last day cell this event occupies, applying the split inclusivity rule (see the class javadoc).
 
  <p>
@@ -577,7 +573,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="spanning()">
 <h3>spanning</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-270">spanning</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-268">spanning</a></span>()</div>
 <div class="block">Whether this event covers more than one day cell and therefore renders as a spanning bar rather than a chip.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -590,7 +586,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="startTimeLabel()">
 <h3>startTimeLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-280">startTimeLabel</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-278">startTimeLabel</a></span>()</div>
 <div class="block">The leading <code>HH:mm</code> time label a timed chip renders, or <jk>null</jk> for an all-day event or an
  unparseable time.</div>
 <dl class="notes">
@@ -602,7 +598,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="malformedReason()">
 <h3>malformedReason</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-299">malformedReason</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-297">malformedReason</a></span>()</div>
 <div class="block">The reason this event is malformed, or <jk>null</jk> when it is well-formed.
 
  <p>
@@ -620,7 +616,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="retainWellFormed(java.util.Collection)">
 <h3>retainWellFormed</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-332">retainWellFormed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;&nbsp;values)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-330">retainWellFormed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;&nbsp;values)</span></div>
 <div class="block">Returns the well-formed events of the given collection, dropping the malformed ones and continuing.
 
  <p>
@@ -637,7 +633,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validate(java.util.Set,java.lang.Integer,java.lang.Integer)">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-358">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;knownCategoryIds,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/widgets/CalendarEvent.html#line-356">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;knownCategoryIds,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;initialYear,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;initialMonth)</span></div>
 <div class="block">Fail-closed shape check for a seed event, reused by <a href="CalendarDef.html#validate()"><code>CalendarDef.validate()</code></a> and by an endpoint handler

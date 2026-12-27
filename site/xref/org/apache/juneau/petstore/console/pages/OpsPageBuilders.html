@@ -88,7 +88,7 @@
 <a class="jxr_linenumber" name="L80" href="#L80">80</a>  					Column.create(<span class="jxr_string">"submitted"</span>).label(<span class="jxr_string">"Submitted"</span>).render(<span class="jxr_string">"timestamp"</span>),
 <a class="jxr_linenumber" name="L81" href="#L81">81</a>  					Column.create(<span class="jxr_string">"state"</span>).label(<span class="jxr_string">"State"</span>).render(PillRenders.jobState()),
 <a class="jxr_linenumber" name="L82" href="#L82">82</a>  					Column.create(<span class="jxr_string">"result.message"</span>).label(<span class="jxr_string">"Result"</span>))
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  				.ribbon(Ribbons.standard()
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  				.ribbon(Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>)
 <a class="jxr_linenumber" name="L84" href="#L84">84</a>  					.create(RibbonItem.dialog(<span class="jxr_string">"restock"</span>).title(<span class="jxr_string">"Restock"</span>).endpoint(<span class="jxr_string">"/console/ops/jobs/restock"</span>).method(Method.POST).form(<span class="jxr_string">"/console/ops/jobs/restock-form"</span>))
 <a class="jxr_linenumber" name="L85" href="#L85">85</a>  					.build());
 <a class="jxr_linenumber" name="L86" href="#L86">86</a>  	}
@@ -108,7 +108,7 @@
 <a class="jxr_linenumber" name="L100" href="#L100">100</a> 					.detail(JobLogRegion.Detail.of(<span class="jxr_string">"fieldGrid"</span>, RegionDef.Field.of(<span class="jxr_string">"available"</span>).label(<span class="jxr_string">"Available"</span>)))
 <a class="jxr_linenumber" name="L101" href="#L101">101</a> 					.output(JobLogRegion.Output.field(<span class="jxr_string">"available"</span>).from(<span class="jxr_string">"row.available"</span>))
 <a class="jxr_linenumber" name="L102" href="#L102">102</a> 					.toRegion()))
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 				.ribbon(Ribbons.standard().build());
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 				.ribbon(Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>).build());
 <a class="jxr_linenumber" name="L104" href="#L104">104</a> 	}
 <a class="jxr_linenumber" name="L105" href="#L105">105</a> 
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> TableSpec groomRunsTable() {
@@ -121,7 +121,7 @@
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 				.detail(RowDetail.create(<span class="jxr_string">"/console/ops/jobs/groom-runs/{id}"</span>)
 <a class="jxr_linenumber" name="L114" href="#L114">114</a> 					.region(RegionDef.create(<span class="jxr_string">"regroom"</span>).type(RegionDef.TYPE_ROW_DETAIL).populate(<span class="jxr_string">"petstore-regroom"</span>).allowPopulators(<span class="jxr_string">"petstore-regroom"</span>)))
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 				.columnConfig(<strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 				.ribbon(Ribbons.standard()
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 				.ribbon(Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>)
 <a class="jxr_linenumber" name="L117" href="#L117">117</a> 					.create(RibbonItem.dialog(<span class="jxr_string">"groom"</span>).title(<span class="jxr_string">"Groom"</span>).endpoint(<span class="jxr_string">"/console/ops/jobs/groom"</span>).method(Method.POST).form(<span class="jxr_string">"/console/ops/jobs/groom-form"</span>))
 <a class="jxr_linenumber" name="L118" href="#L118">118</a> 					.refreshId(<span class="jxr_string">"groom-refresh"</span>)
 <a class="jxr_linenumber" name="L119" href="#L119">119</a> 					.build());
@@ -135,21 +135,22 @@
 <a class="jxr_linenumber" name="L127" href="#L127">127</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> PageSpec audit() {
 <a class="jxr_linenumber" name="L128" href="#L128">128</a> 		<strong class="jxr_keyword">return</strong> PageSpec.create().tab(<span class="jxr_string">"ops/audit"</span>).toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"datatables-buttons"</span>)
 <a class="jxr_linenumber" name="L129" href="#L129">129</a> 			.table(TableSpec.create(<span class="jxr_string">"audit"</span>).dataMode(DataMode.SERVER).dataUrl(<span class="jxr_string">"/console/ops/audit/query"</span>)
-<a class="jxr_linenumber" name="L130" href="#L130">130</a> 				.operators(SearchOperatorSet.standard())
-<a class="jxr_linenumber" name="L131" href="#L131">131</a> 				.defaultOrder(<span class="jxr_string">"at"</span>, Sort.DESC)
-<a class="jxr_linenumber" name="L132" href="#L132">132</a> 				.detail(RowDetails.audit())
-<a class="jxr_linenumber" name="L133" href="#L133">133</a> 				.columns(
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 					Column.create(<span class="jxr_string">"id"</span>).label(<span class="jxr_string">"Id"</span>).defaultVisible(false),
-<a class="jxr_linenumber" name="L135" href="#L135">135</a> 					Column.create(<span class="jxr_string">"at"</span>).label(<span class="jxr_string">"When"</span>).render(<span class="jxr_string">"timestamp"</span>).searchType(SearchType.TIMESTAMP),
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> 					Column.create(<span class="jxr_string">"actor"</span>).label(<span class="jxr_string">"Actor"</span>).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L137" href="#L137">137</a> 					Column.create(<span class="jxr_string">"action"</span>).label(<span class="jxr_string">"Action"</span>).render(PillRenders.auditAction()).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 					Column.create(<span class="jxr_string">"entity"</span>).label(<span class="jxr_string">"Entity"</span>).render(PillRenders.entity()).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L139" href="#L139">139</a> 					Column.create(<span class="jxr_string">"entityId"</span>).label(<span class="jxr_string">"Id"</span>).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L140" href="#L140">140</a> 					Column.create(<span class="jxr_string">"detail"</span>).label(<span class="jxr_string">"Detail"</span>).searchType(SearchType.TEXT))
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> 				.columnConfig(<strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> 				.ribbon(Ribbons.standard().build()));
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> 	}
-<a class="jxr_linenumber" name="L144" href="#L144">144</a> }
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 				.stickyHeader(<span class="jxr_string">"40vh"</span>)
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 				.operators(SearchOperatorSet.standard())
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 				.defaultOrder(<span class="jxr_string">"at"</span>, Sort.DESC)
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 				.detail(RowDetails.audit())
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 				.columns(
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 					Column.create(<span class="jxr_string">"id"</span>).label(<span class="jxr_string">"Id"</span>).defaultVisible(false),
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 					Column.create(<span class="jxr_string">"at"</span>).label(<span class="jxr_string">"When"</span>).render(<span class="jxr_string">"timestamp"</span>).searchType(SearchType.TIMESTAMP),
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 					Column.create(<span class="jxr_string">"actor"</span>).label(<span class="jxr_string">"Actor"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 					Column.create(<span class="jxr_string">"action"</span>).label(<span class="jxr_string">"Action"</span>).render(PillRenders.auditAction()).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 					Column.create(<span class="jxr_string">"entity"</span>).label(<span class="jxr_string">"Entity"</span>).render(PillRenders.entity()).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 					Column.create(<span class="jxr_string">"entityId"</span>).label(<span class="jxr_string">"Id"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 					Column.create(<span class="jxr_string">"detail"</span>).label(<span class="jxr_string">"Detail"</span>).searchType(SearchType.TEXT))
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 				.columnConfig(<strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 				.ribbon(Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>).build()));
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 	}
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

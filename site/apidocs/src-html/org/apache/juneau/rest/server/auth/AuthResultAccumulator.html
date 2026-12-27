@@ -53,60 +53,58 @@
 <span class="source-line-no">040</span><span id="line-40"> *    &lt;li class='jc'&gt;{@link AuthFilterChain}</span>
 <span class="source-line-no">041</span><span id="line-41"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthenticator"&gt;REST Authenticator — Resource-Level Authentication&lt;/a&gt;</span>
 <span class="source-line-no">042</span><span id="line-42"> * &lt;/ul&gt;</span>
-<span class="source-line-no">043</span><span id="line-43"> *</span>
-<span class="source-line-no">044</span><span id="line-44"> * @since 10.0.0</span>
-<span class="source-line-no">045</span><span id="line-45"> */</span>
-<span class="source-line-no">046</span><span id="line-46">public final class AuthResultAccumulator {</span>
+<span class="source-line-no">043</span><span id="line-43"> */</span>
+<span class="source-line-no">044</span><span id="line-44">public final class AuthResultAccumulator {</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   private static final Logger LOG = Logger.getLogger(AuthResultAccumulator.class.getName());</span>
 <span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">   private static final Logger LOG = Logger.getLogger(AuthResultAccumulator.class.getName());</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   private Principal principal;</span>
-<span class="source-line-no">051</span><span id="line-51">   private final Set&lt;String&gt; roles = new LinkedHashSet&lt;&gt;();</span>
-<span class="source-line-no">052</span><span id="line-52">   private boolean any;</span>
-<span class="source-line-no">053</span><span id="line-53"></span>
-<span class="source-line-no">054</span><span id="line-54">   /**</span>
-<span class="source-line-no">055</span><span id="line-55">    * Folds the next result into this accumulator.</span>
-<span class="source-line-no">056</span><span id="line-56">    *</span>
-<span class="source-line-no">057</span><span id="line-57">    * @param r The result to fold in. &lt;jk&gt;null&lt;/jk&gt; is ignored.</span>
-<span class="source-line-no">058</span><span id="line-58">    * @return This object.</span>
-<span class="source-line-no">059</span><span id="line-59">    */</span>
-<span class="source-line-no">060</span><span id="line-60">   public AuthResultAccumulator add(AuthResult r) {</span>
-<span class="source-line-no">061</span><span id="line-61">      if (r == null)</span>
-<span class="source-line-no">062</span><span id="line-62">         return this;</span>
-<span class="source-line-no">063</span><span id="line-63">      any = true;</span>
-<span class="source-line-no">064</span><span id="line-64">      if (r.getMode() == AuthResult.MergeMode.REPLACE) {</span>
-<span class="source-line-no">065</span><span id="line-65">         principal = r.getPrincipal();</span>
-<span class="source-line-no">066</span><span id="line-66">         roles.clear();</span>
-<span class="source-line-no">067</span><span id="line-67">         roles.addAll(r.getRoles());</span>
-<span class="source-line-no">068</span><span id="line-68">         return this;</span>
-<span class="source-line-no">069</span><span id="line-69">      }</span>
-<span class="source-line-no">070</span><span id="line-70">      if (principal == null) {</span>
-<span class="source-line-no">071</span><span id="line-71">         principal = r.getPrincipal();  // may still be null (roles-only)</span>
-<span class="source-line-no">072</span><span id="line-72">         roles.addAll(r.getRoles());</span>
-<span class="source-line-no">073</span><span id="line-73">         return this;</span>
-<span class="source-line-no">074</span><span id="line-74">      }</span>
-<span class="source-line-no">075</span><span id="line-75">      var otherPrincipal = r.getPrincipal();</span>
-<span class="source-line-no">076</span><span id="line-76">      if (otherPrincipal == null || eq(principal.getName(), otherPrincipal.getName())) {</span>
-<span class="source-line-no">077</span><span id="line-77">         roles.addAll(r.getRoles());</span>
-<span class="source-line-no">078</span><span id="line-78">      } else {</span>
-<span class="source-line-no">079</span><span id="line-79">         var establishedName = principal.getName();</span>
-<span class="source-line-no">080</span><span id="line-80">         LOG.log(Level.WARNING, () -&gt; "Ignoring roles from a distinct authenticated principal ('"</span>
-<span class="source-line-no">081</span><span id="line-81">            + otherPrincipal.getName() + "'); request identity remains '" + establishedName + "'.");</span>
-<span class="source-line-no">082</span><span id="line-82">      }</span>
-<span class="source-line-no">083</span><span id="line-83">      return this;</span>
-<span class="source-line-no">084</span><span id="line-84">   }</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   /**</span>
-<span class="source-line-no">087</span><span id="line-87">    * Returns the folded result.</span>
-<span class="source-line-no">088</span><span id="line-88">    *</span>
-<span class="source-line-no">089</span><span id="line-89">    * @return The folded result, or {@link Optional#empty()} if nothing was added or no principal was ever resolved.</span>
-<span class="source-line-no">090</span><span id="line-90">    */</span>
-<span class="source-line-no">091</span><span id="line-91">   public Optional&lt;AuthResult&gt; result() {</span>
-<span class="source-line-no">092</span><span id="line-92">      if (! any || principal == null)</span>
-<span class="source-line-no">093</span><span id="line-93">         return oe();</span>
-<span class="source-line-no">094</span><span id="line-94">      return o(AuthResult.of(principal, roles));</span>
-<span class="source-line-no">095</span><span id="line-95">   }</span>
-<span class="source-line-no">096</span><span id="line-96">}</span>
+<span class="source-line-no">048</span><span id="line-48">   private Principal principal;</span>
+<span class="source-line-no">049</span><span id="line-49">   private final Set&lt;String&gt; roles = new LinkedHashSet&lt;&gt;();</span>
+<span class="source-line-no">050</span><span id="line-50">   private boolean any;</span>
+<span class="source-line-no">051</span><span id="line-51"></span>
+<span class="source-line-no">052</span><span id="line-52">   /**</span>
+<span class="source-line-no">053</span><span id="line-53">    * Folds the next result into this accumulator.</span>
+<span class="source-line-no">054</span><span id="line-54">    *</span>
+<span class="source-line-no">055</span><span id="line-55">    * @param r The result to fold in. &lt;jk&gt;null&lt;/jk&gt; is ignored.</span>
+<span class="source-line-no">056</span><span id="line-56">    * @return This object.</span>
+<span class="source-line-no">057</span><span id="line-57">    */</span>
+<span class="source-line-no">058</span><span id="line-58">   public AuthResultAccumulator add(AuthResult r) {</span>
+<span class="source-line-no">059</span><span id="line-59">      if (r == null)</span>
+<span class="source-line-no">060</span><span id="line-60">         return this;</span>
+<span class="source-line-no">061</span><span id="line-61">      any = true;</span>
+<span class="source-line-no">062</span><span id="line-62">      if (r.getMode() == AuthResult.MergeMode.REPLACE) {</span>
+<span class="source-line-no">063</span><span id="line-63">         principal = r.getPrincipal();</span>
+<span class="source-line-no">064</span><span id="line-64">         roles.clear();</span>
+<span class="source-line-no">065</span><span id="line-65">         roles.addAll(r.getRoles());</span>
+<span class="source-line-no">066</span><span id="line-66">         return this;</span>
+<span class="source-line-no">067</span><span id="line-67">      }</span>
+<span class="source-line-no">068</span><span id="line-68">      if (principal == null) {</span>
+<span class="source-line-no">069</span><span id="line-69">         principal = r.getPrincipal();  // may still be null (roles-only)</span>
+<span class="source-line-no">070</span><span id="line-70">         roles.addAll(r.getRoles());</span>
+<span class="source-line-no">071</span><span id="line-71">         return this;</span>
+<span class="source-line-no">072</span><span id="line-72">      }</span>
+<span class="source-line-no">073</span><span id="line-73">      var otherPrincipal = r.getPrincipal();</span>
+<span class="source-line-no">074</span><span id="line-74">      if (otherPrincipal == null || eq(principal.getName(), otherPrincipal.getName())) {</span>
+<span class="source-line-no">075</span><span id="line-75">         roles.addAll(r.getRoles());</span>
+<span class="source-line-no">076</span><span id="line-76">      } else {</span>
+<span class="source-line-no">077</span><span id="line-77">         var establishedName = principal.getName();</span>
+<span class="source-line-no">078</span><span id="line-78">         LOG.log(Level.WARNING, () -&gt; "Ignoring roles from a distinct authenticated principal ('"</span>
+<span class="source-line-no">079</span><span id="line-79">            + otherPrincipal.getName() + "'); request identity remains '" + establishedName + "'.");</span>
+<span class="source-line-no">080</span><span id="line-80">      }</span>
+<span class="source-line-no">081</span><span id="line-81">      return this;</span>
+<span class="source-line-no">082</span><span id="line-82">   }</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">   /**</span>
+<span class="source-line-no">085</span><span id="line-85">    * Returns the folded result.</span>
+<span class="source-line-no">086</span><span id="line-86">    *</span>
+<span class="source-line-no">087</span><span id="line-87">    * @return The folded result, or {@link Optional#empty()} if nothing was added or no principal was ever resolved.</span>
+<span class="source-line-no">088</span><span id="line-88">    */</span>
+<span class="source-line-no">089</span><span id="line-89">   public Optional&lt;AuthResult&gt; result() {</span>
+<span class="source-line-no">090</span><span id="line-90">      if (! any || principal == null)</span>
+<span class="source-line-no">091</span><span id="line-91">         return oe();</span>
+<span class="source-line-no">092</span><span id="line-92">      return o(AuthResult.of(principal, roles));</span>
+<span class="source-line-no">093</span><span id="line-93">   }</span>
+<span class="source-line-no">094</span><span id="line-94">}</span>
 
 
 

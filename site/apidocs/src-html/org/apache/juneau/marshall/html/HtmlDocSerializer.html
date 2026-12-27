@@ -110,7 +110,7 @@
 <span class="source-line-no">097</span><span id="line-97">      private static final Pattern INDEXED_LINK_PATTERN = Pattern.compile("(?s)(\\S*)\\[(\\d+)\\]\\:(.*)");</span>
 <span class="source-line-no">098</span><span id="line-98"></span>
 <span class="source-line-no">099</span><span id="line-99">      private static &lt;T&gt; List&lt;T&gt; copy(List&lt;T&gt; s) {</span>
-<span class="source-line-no">100</span><span id="line-100">         return s == null || s.isEmpty() ? null : cp(s);</span>
+<span class="source-line-no">100</span><span id="line-100">         return isEmpty(s) ? null : cp(s);</span>
 <span class="source-line-no">101</span><span id="line-101">      }</span>
 <span class="source-line-no">102</span><span id="line-102"></span>
 <span class="source-line-no">103</span><span id="line-103">      private static &lt;T&gt; List&lt;T&gt; copy(T[] s) {</span>

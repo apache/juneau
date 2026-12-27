@@ -56,7 +56,7 @@
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  	}
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> VarResolver vr() {
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		<strong class="jxr_keyword">return</strong> VarResolver.create().defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Items(), <strong class="jxr_keyword">new</strong> Rows()).strict(<strong class="jxr_keyword">true</strong>).build();
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		<strong class="jxr_keyword">return</strong> VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Items(), <strong class="jxr_keyword">new</strong> Rows()).strict(<strong class="jxr_keyword">true</strong>).build();
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  	}
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Object val(String expr) {
@@ -132,7 +132,7 @@
 <a class="jxr_linenumber" name="L124" href="#L124">124</a> 	}
 <a class="jxr_linenumber" name="L125" href="#L125">125</a> 
 <a class="jxr_linenumber" name="L126" href="#L126">126</a> 	@Test <strong class="jxr_keyword">void</strong> c03_tableRowWidthMismatch() {
-<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().defaultFunctions().strict(<strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().strict(<strong class="jxr_keyword">true</strong>)
 <a class="jxr_linenumber" name="L128" href="#L128">128</a> 			.functions(<strong class="jxr_keyword">new</strong> Bad(<span class="jxr_string">"hdr"</span>, List.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>)), <strong class="jxr_keyword">new</strong> Bad(<span class="jxr_string">"badrows"</span>, List.of(List.of(<span class="jxr_string">"1"</span>, <span class="jxr_string">"2"</span>), List.of(<span class="jxr_string">"3"</span>))),
 <a class="jxr_linenumber" name="L129" href="#L129">129</a> 				<strong class="jxr_keyword">new</strong> Bad(<span class="jxr_string">"nullhdr"</span>, Arrays.asList(<span class="jxr_string">"a"</span>, <strong class="jxr_keyword">null</strong>)), <strong class="jxr_keyword">new</strong> Bad(<span class="jxr_string">"okrows"</span>, List.of(List.of(<span class="jxr_string">"1"</span>, <span class="jxr_string">"2"</span>)))).build();
 <a class="jxr_linenumber" name="L130" href="#L130">130</a> 		<strong class="jxr_keyword">var</strong> ex = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; vr.resolve(<span class="jxr_string">"#{table(hdr(), badrows())}"</span>));
@@ -154,8 +154,8 @@
 <a class="jxr_linenumber" name="L146" href="#L146">146</a> 		assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; vr.resolve(<span class="jxr_string">"#{table(items().![name], 'b')}"</span>));
 <a class="jxr_linenumber" name="L147" href="#L147">147</a> 	}
 <a class="jxr_linenumber" name="L148" href="#L148">148</a> 
-<a class="jxr_linenumber" name="L149" href="#L149">149</a> 	@Test <strong class="jxr_keyword">void</strong> d01_allowFunctionsDeniesStructure() {
-<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Items()).strict(<strong class="jxr_keyword">true</strong>).allowFunctions(<span class="jxr_string">"upper"</span>).build();
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 	@Test <strong class="jxr_keyword">void</strong> d01_allowOnlyFunctionsDeniesStructure() {
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		<strong class="jxr_keyword">var</strong> vr = VarResolver.create().allowFunctions(<span class="jxr_string">"*"</span>).defaultFunctions().functions(<strong class="jxr_keyword">new</strong> Items()).strict(<strong class="jxr_keyword">true</strong>).allowOnlyFunctions(<span class="jxr_string">"upper"</span>).build();
 <a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertEquals(<span class="jxr_string">"A"</span>, vr.resolve(<span class="jxr_string">"#{upper('a')}"</span>));
 <a class="jxr_linenumber" name="L152" href="#L152">152</a> 		<strong class="jxr_keyword">var</strong> ex = assertThrows(ExprException.<strong class="jxr_keyword">class</strong>, () -&gt; vr.resolve(<span class="jxr_string">"#{ul('a')}"</span>));
 <a class="jxr_linenumber" name="L153" href="#L153">153</a> 		assertTrue(ex.getMessage().contains(<span class="jxr_string">"not permitted"</span>), ex.getMessage());

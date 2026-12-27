@@ -78,22 +78,20 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-40">QuickStat</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-41">QuickStat</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">One item in a table's quick-stats strip (<code>quickStats.items[]</code>): a plain tile, a meter (one value against a
- maximum) or a segmented tile (a proportional bar of labelled counts).
+ maximum), a segmented tile (a proportional bar of labelled counts) or a trend tile (a KPI value with a delta
+ against a prior value and an optional sparkline).
 
  <h2 class='section'>Example:</h2>
  <p class='bjava'>
    <jv>table</jv>.quickStats(<js>"work-unavailable"</js>,
       QuickStat.<jsm>of</jsm>(<js>"unavailable"</js>, <js>"Work data"</js>, <js>"unavailable"</js>).tone(QuickStat.Tone.<jsf>ERROR</jsf>),
       QuickStat.<jsm>meter</jsm>(<js>"inventory"</js>, <js>"Inventory"</js>, 12, 40).text(<js>"12 of 40"</js>).statusTone(StatusTone.<jsf>SUCCESS</jsf>),
-      QuickStat.<jsm>segmented</jsm>(<js>"orders"</js>, <js>"Orders"</js>).segment(<js>"Placed"</js>, 3).segment(<js>"Delivered"</js>, 9, StatusTone.<jsf>SUCCESS</jsf>));
+      QuickStat.<jsm>segmented</jsm>(<js>"orders"</js>, <js>"Orders"</js>).segment(<js>"Placed"</js>, 3).segment(<js>"Delivered"</js>, 9, StatusTone.<jsf>SUCCESS</jsf>),
+      QuickStat.<jsm>trend</jsm>(<js>"rev"</js>, <js>"Revenue"</js>).value(1280).series(1100, 1140, 1180, 1250, 1280));
  </p></div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -107,8 +105,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Class</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="QuickStat.Tone.html" class="type-name-link" title="enum class in org.apache.juneau.console.views">QuickStat.Tone</a></code></div>
+<div class="col-second even-row-color"><code><a href="QuickStat.Polarity.html" class="type-name-link" title="enum class in org.apache.juneau.console.views">QuickStat.Polarity</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">How a rise or fall of a trend value is judged.</div>
+</div>
+<div class="col-first odd-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="QuickStat.Tone.html" class="type-name-link" title="enum class in org.apache.juneau.console.views">QuickStat.Tone</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The tile's visual tone.</div>
 </div>
 </div>
@@ -127,6 +130,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="#MAX_SEGMENTS" class="member-name-link">MAX_SEGMENTS</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The most segments one segmented item may carry (one per chart palette colour).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_SERIES_POINTS" class="member-name-link">MAX_SERIES_POINTS</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The most points one trend series may carry.</div>
 </div>
 </div>
 </section>
@@ -150,12 +158,33 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a meter item: one value drawn against a maximum.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.String,java.lang.String,java.lang.Object)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#noPrior()" class="member-name-link">noPrior</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Declares that a trend has no prior, so it shows no delta even when it has a series.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.String,java.lang.String,java.lang.Object)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a quick-stat tile.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#point(java.time.Instant,java.lang.Number)" class="member-name-link">point</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;t,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;v)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Appends one time-stamped point to a trend's series.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#polarity(org.apache.juneau.console.views.QuickStat.Polarity)" class="member-name-link">polarity</a><wbr>(<a href="QuickStat.Polarity.html" title="enum class in org.apache.juneau.console.views">QuickStat.Polarity</a>&nbsp;polarity)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets how a trend's rise or fall is judged (default <a href="QuickStat.Polarity.html#HIGHER_IS_BETTER"><code>QuickStat.Polarity.HIGHER_IS_BETTER</code></a>).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prior(java.lang.Number)" class="member-name-link">prior</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;prior)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the prior value the trend's delta is measured against, overriding the series.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#segment(java.lang.String,long)" class="member-name-link">segment</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
@@ -177,24 +206,56 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a segmented item: a proportional bar plus a legend of labelled counts.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#statusTone(org.apache.juneau.console.widgets.StatusTone)" class="member-name-link">statusTone</a><wbr>(<a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;t)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#series(java.lang.Number...)" class="member-name-link">series</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>...&nbsp;values)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets a trend's series of plain values, replacing any earlier series.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#series(java.util.List)" class="member-name-link">series</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;values)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets a trend's series of plain values, replacing any earlier series.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sparkline(boolean)" class="member-name-link">sparkline</a><wbr>(boolean&nbsp;show)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Shows or hides a trend's sparkline (default: shown when the series has two or more valid points).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#statusTone(org.apache.juneau.console.widgets.StatusTone)" class="member-name-link">statusTone</a><wbr>(<a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;t)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the tone of a tile or meter.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#text(java.lang.String)" class="member-name-link">text</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets a meter's display text, which replaces the default "value / max".</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toMap()" class="member-name-link">toMap</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#text(java.lang.String)" class="member-name-link">text</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets a meter's or trend's display text, which replaces the default formatted value ("value / max" for a meter).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toMap()" class="member-name-link">toMap</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Builds this item's <code>quickStats.items[]</code> entry.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tone(org.apache.juneau.console.views.QuickStat.Tone)" class="member-name-link">tone</a><wbr>(<a href="QuickStat.Tone.html" title="enum class in org.apache.juneau.console.views">QuickStat.Tone</a>&nbsp;t)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tone(org.apache.juneau.console.views.QuickStat.Tone)" class="member-name-link">tone</a><wbr>(<a href="QuickStat.Tone.html" title="enum class in org.apache.juneau.console.views">QuickStat.Tone</a>&nbsp;t)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets this tile's visual tone.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toTrendBody()" class="member-name-link">toTrendBody</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Builds the value-model fields of a trend item: <code>value</code>, <code>series</code>, <code>prior</code>, <code>polarity</code>,
+ <code>text</code>, <code>sparkline</code> and <code>tone</code>, without <code>id</code>, <code>type</code> or <code>label</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#trend(java.lang.String,java.lang.String)" class="member-name-link">trend</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a trend item: a KPI value with a delta against a prior value and an optional sparkline.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#value(java.lang.Number)" class="member-name-link">value</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets a trend's current value.</div>
 </div>
 </div>
 </div>
@@ -216,13 +277,28 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="MAX_SEGMENTS">
 <h3>MAX_SEGMENTS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-69">MAX_SEGMENTS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-70">MAX_SEGMENTS</a></span></div>
 <div class="block">The most segments one segmented item may carry (one per chart palette colour).</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list">
 <li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.QuickStat.MAX_SEGMENTS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="MAX_SERIES_POINTS">
+<h3>MAX_SERIES_POINTS</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-73">MAX_SERIES_POINTS</a></span></div>
+<div class="block">The most points one trend series may carry.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.console.views.QuickStat.MAX_SERIES_POINTS">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -239,7 +315,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(java.lang.String,java.lang.String,java.lang.Object)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-115">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-150">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Creates a quick-stat tile.</div>
@@ -258,7 +334,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="meter(java.lang.String,java.lang.String,java.lang.Number,java.lang.Number)">
 <h3>meter</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-132">meter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-167">meter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;max)</span></div>
@@ -282,7 +358,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="segmented(java.lang.String,java.lang.String)">
 <h3>segmented</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-158">segmented</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-193">segmented</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</span></div>
 <div class="block">Creates a segmented item: a proportional bar plus a legend of labelled counts.
 
@@ -300,9 +376,30 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="trend(java.lang.String,java.lang.String)">
+<h3>trend</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-211">trend</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label)</span></div>
+<div class="block">Creates a trend item: a KPI value with a delta against a prior value and an optional sparkline.
+
+ <p>
+ Add the data with <a href="#value(java.lang.Number)"><code>value(Number)</code></a> and/or <a href="#series(java.lang.Number...)"><code>series(Number...)</code></a>; at least one is required by the time
+ the item is built.  With no <a href="#prior(java.lang.Number)"><code>prior(Number)</code></a> the delta is taken against the first valid point of the series.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - This item's own id, unique within its table.  Must not be <jk>null</jk> or blank.</dd>
+<dd><code>label</code> - The item's label text; it names the tile for assistive technology.  Must not be <jk>null</jk> or blank.</dd>
+<dt>Returns:</dt>
+<dd>A new <a href="QuickStat.html" title="class in org.apache.juneau.console.views"><code>QuickStat</code></a>.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>id</code> or <code>label</code> is <jk>null</jk> or blank.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="segment(java.lang.String,long)">
 <h3>segment</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-178">segment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-231">segment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
  long&nbsp;count)</span></div>
 <div class="block">Adds an untoned segment to a segmented item.</div>
 <dl class="notes">
@@ -320,7 +417,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="segment(java.lang.String,long,org.apache.juneau.console.widgets.StatusTone)">
 <h3>segment</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-192">segment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-245">segment</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
  long&nbsp;count,
  <a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;tone)</span></div>
 <div class="block">Adds a segment to a segmented item.</div>
@@ -340,22 +437,22 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="text(java.lang.String)">
 <h3>text</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-211">text</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
-<div class="block">Sets a meter's display text, which replaces the default "value / max".</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-264">text</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Sets a meter's or trend's display text, which replaces the default formatted value ("value / max" for a meter).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>text</code> - The text.  Must not be <jk>null</jk>; blank means the default text is used.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a meter item, or <code>text</code> is <jk>null</jk>.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a meter or trend item, or <code>text</code> is <jk>null</jk>.</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="statusTone(org.apache.juneau.console.widgets.StatusTone)">
 <h3>statusTone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-229">statusTone</a></span><wbr><span class="parameters">(<a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;t)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-283">statusTone</a></span><wbr><span class="parameters">(<a href="../widgets/StatusTone.html" title="enum class in org.apache.juneau.console.widgets">StatusTone</a>&nbsp;t)</span></div>
 <div class="block">Sets the tone of a tile or meter.
 
  <p>
@@ -373,7 +470,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tone(org.apache.juneau.console.views.QuickStat.Tone)">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-243">tone</a></span><wbr><span class="parameters">(<a href="QuickStat.Tone.html" title="enum class in org.apache.juneau.console.views">QuickStat.Tone</a>&nbsp;t)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-297">tone</a></span><wbr><span class="parameters">(<a href="QuickStat.Tone.html" title="enum class in org.apache.juneau.console.views">QuickStat.Tone</a>&nbsp;t)</span></div>
 <div class="block">Sets this tile's visual tone.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -386,17 +483,160 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="value(java.lang.Number)">
+<h3>value</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-311">value</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;value)</span></div>
+<div class="block">Sets a trend's current value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The value.  Must be finite.  Without it the last valid series point is the value.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item, or <code>value</code> is <jk>null</jk>, NaN or infinite.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="series(java.lang.Number...)">
+<h3>series</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-327">series</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>...&nbsp;values)</span></div>
+<div class="block">Sets a trend's series of plain values, replacing any earlier series.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - The values, oldest first.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item, a value is NaN or infinite, or there are more
+   than <a href="#MAX_SERIES_POINTS"><code>MAX_SERIES_POINTS</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="series(java.util.List)">
+<h3>series</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-339">series</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;values)</span></div>
+<div class="block">Sets a trend's series of plain values, replacing any earlier series.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - The values, oldest first.  A <jk>null</jk> element is a missing value (a gap in the sparkline).</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item, a value is NaN or infinite, or there are more
+   than <a href="#MAX_SERIES_POINTS"><code>MAX_SERIES_POINTS</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="point(java.time.Instant,java.lang.Number)">
+<h3>point</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-363">point</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;t,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;v)</span></div>
+<div class="block">Appends one time-stamped point to a trend's series.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>t</code> - The point's time.  Must not be <jk>null</jk>.</dd>
+<dd><code>v</code> - The value, or <jk>null</jk> for a missing value (a gap).</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item, <code>t</code> is <jk>null</jk>, <code>v</code> is NaN or
+   infinite, the series already holds untimed values, or it already has <a href="#MAX_SERIES_POINTS"><code>MAX_SERIES_POINTS</code></a> points.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="prior(java.lang.Number)">
+<h3>prior</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-388">prior</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;prior)</span></div>
+<div class="block">Sets the prior value the trend's delta is measured against, overriding the series.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>prior</code> - The prior value.  Must be finite; use <a href="#noPrior()"><code>noPrior()</code></a> for no delta.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item, or <code>prior</code> is <jk>null</jk>, NaN or infinite.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="noPrior()">
+<h3>noPrior</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-403">noPrior</a></span>()</div>
+<div class="block">Declares that a trend has no prior, so it shows no delta even when it has a series.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="polarity(org.apache.juneau.console.views.QuickStat.Polarity)">
+<h3>polarity</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-417">polarity</a></span><wbr><span class="parameters">(<a href="QuickStat.Polarity.html" title="enum class in org.apache.juneau.console.views">QuickStat.Polarity</a>&nbsp;polarity)</span></div>
+<div class="block">Sets how a trend's rise or fall is judged (default <a href="QuickStat.Polarity.html#HIGHER_IS_BETTER"><code>QuickStat.Polarity.HIGHER_IS_BETTER</code></a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>polarity</code> - The polarity.  Must not be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item, or <code>polarity</code> is <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="sparkline(boolean)">
+<h3>sparkline</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-432">sparkline</a></span><wbr><span class="parameters">(boolean&nbsp;show)</span></div>
+<div class="block">Shows or hides a trend's sparkline (default: shown when the series has two or more valid points).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>show</code> - Whether to draw the sparkline.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="toTrendBody()">
+<h3>toTrendBody</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-449">toTrendBody</a></span>()</div>
+<div class="block">Builds the value-model fields of a trend item: <code>value</code>, <code>series</code>, <code>prior</code>, <code>polarity</code>,
+ <code>text</code>, <code>sparkline</code> and <code>tone</code>, without <code>id</code>, <code>type</code> or <code>label</code>.
+
+ <p>
+ Unlike <a href="#toMap()"><code>toMap()</code></a> this does not require a value or series, so a dashboard card whose data arrives later
+ can reuse it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The fields that were set, in wire order.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is not a trend item.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="toMap()">
 <h3>toMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-258">toMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/QuickStat.html#line-484">toMap</a></span>()</div>
 <div class="block">Builds this item's <code>quickStats.items[]</code> entry.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A tile <code>{id, label, value, tone?}</code> (no <code>type</code>); a meter
    <code>{id, type, label, value, max, text?, tone?}</code>; or a segmented item
-   <code>{id, type, label, segments[{label, count, tone?}]}</code>.</dd>
+   <code>{id, type, label, segments[{label, count, tone?}]}</code>; or a trend item
+   <code>{id, type, label, value?, series?, prior?, polarity?, text?, sparkline?, tone?}</code>.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If this is a segmented item with no segments.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is a trend item with neither a value nor a series.</dd>
 </dl>
 </section>
 </li>

@@ -75,15 +75,11 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-29">McpSubscriptionListener</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-27">McpSubscriptionListener</a></span></div>
 <div class="block">Typed callback sink for <a href="McpClient.html#listen(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter,org.apache.juneau.rest.client.mcp.v20260728.McpSubscriptionListener)"><code>McpClient.listen(SubscriptionFilter, McpSubscriptionListener)</code></a> frames.
 
  <p>
  Every method is a no-op <code>default</code> so a caller only overrides the callbacks it cares about.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -142,7 +138,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onAcknowledged(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter)">
 <h3>onAcknowledged</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-36">onAcknowledged</a></span><wbr><span class="parameters">(<a href="../../../../bean/mcp/v20260728/SubscriptionFilter.html" title="class in org.apache.juneau.bean.mcp.v20260728">SubscriptionFilter</a>&nbsp;honoredFilter)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-34">onAcknowledged</a></span><wbr><span class="parameters">(<a href="../../../../bean/mcp/v20260728/SubscriptionFilter.html" title="class in org.apache.juneau.bean.mcp.v20260728">SubscriptionFilter</a>&nbsp;honoredFilter)</span></div>
 <div class="block">First frame, always: echoes the server-honored (capability-gated) subset of the requested filter.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -153,7 +149,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onResourceUpdated(java.lang.String)">
 <h3>onResourceUpdated</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-43">onResourceUpdated</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uri)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-41">onResourceUpdated</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uri)</span></div>
 <div class="block"><code>notifications/resources/updated</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -164,7 +160,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onListChanged(org.apache.juneau.rest.client.mcp.v20260728.McpListChangedKind)">
 <h3>onListChanged</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-51">onListChanged</a></span><wbr><span class="parameters">(<a href="McpListChangedKind.html" title="enum class in org.apache.juneau.rest.client.mcp.v20260728">McpListChangedKind</a>&nbsp;kind)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-49">onListChanged</a></span><wbr><span class="parameters">(<a href="McpListChangedKind.html" title="enum class in org.apache.juneau.rest.client.mcp.v20260728">McpListChangedKind</a>&nbsp;kind)</span></div>
 <div class="block"><code>notifications/resources/list_changed</code> / <code>notifications/tools/list_changed</code> /
  <code>notifications/prompts/list_changed</code> — <code>kind</code> discriminates which.</div>
 <dl class="notes">
@@ -176,7 +172,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onComplete()">
 <h3>onComplete</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-57">onComplete</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-55">onComplete</a></span>()</div>
 <div class="block">Graceful server close: the terminal <code>SubscriptionsListenResult</code> (<code>resultType:"complete"</code>) was
  received.</div>
 </section>
@@ -184,7 +180,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onError(java.lang.Throwable)">
 <h3>onError</h3>
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-64">onError</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;t)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/McpSubscriptionListener.html#line-62">onError</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;t)</span></div>
 <div class="block">Abrupt drop, decode failure, or transport error.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

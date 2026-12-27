@@ -52,148 +52,146 @@
 <span class="source-line-no">039</span><span id="line-39"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
 <span class="source-line-no">040</span><span id="line-40"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauMicroserviceTomcat"&gt;juneau-microservice-tomcat&lt;/a&gt;</span>
 <span class="source-line-no">041</span><span id="line-41"> * &lt;/ul&gt;</span>
-<span class="source-line-no">042</span><span id="line-42"> *</span>
-<span class="source-line-no">043</span><span id="line-43"> * @since 10.0.0</span>
-<span class="source-line-no">044</span><span id="line-44"> */</span>
-<span class="source-line-no">045</span><span id="line-45">public class TomcatLogger implements Log {</span>
+<span class="source-line-no">042</span><span id="line-42"> */</span>
+<span class="source-line-no">043</span><span id="line-43">public class TomcatLogger implements Log {</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   private final Logger logger;</span>
 <span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   private final Logger logger;</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">   /**</span>
-<span class="source-line-no">050</span><span id="line-50">    * Default constructor.</span>
-<span class="source-line-no">051</span><span id="line-51">    *</span>
-<span class="source-line-no">052</span><span id="line-52">    * &lt;p&gt;</span>
-<span class="source-line-no">053</span><span id="line-53">    * Returns the logger with name &lt;js&gt;"org.apache.juneau.marshall.microservice.tomcat"&lt;/js&gt;.</span>
-<span class="source-line-no">054</span><span id="line-54">    */</span>
-<span class="source-line-no">055</span><span id="line-55">   public TomcatLogger() {</span>
-<span class="source-line-no">056</span><span id="line-56">      this("org.apache.juneau.marshall.microservice.tomcat");</span>
-<span class="source-line-no">057</span><span id="line-57">   }</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   /**</span>
-<span class="source-line-no">060</span><span id="line-60">    * Normal constructor.</span>
-<span class="source-line-no">061</span><span id="line-61">    *</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param name The logger name.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">063</span><span id="line-63">    */</span>
-<span class="source-line-no">064</span><span id="line-64">   public TomcatLogger(String name) {</span>
-<span class="source-line-no">065</span><span id="line-65">      logger = Logger.getLogger(name);</span>
-<span class="source-line-no">066</span><span id="line-66">   }</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   /**</span>
-<span class="source-line-no">069</span><span id="line-69">    * Returns the name of the underlying Java Util logger.</span>
-<span class="source-line-no">070</span><span id="line-70">    *</span>
-<span class="source-line-no">071</span><span id="line-71">    * @return The logger name.</span>
-<span class="source-line-no">072</span><span id="line-72">    */</span>
-<span class="source-line-no">073</span><span id="line-73">   public String getName() {</span>
-<span class="source-line-no">074</span><span id="line-74">      return logger.getName();</span>
-<span class="source-line-no">075</span><span id="line-75">   }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">078</span><span id="line-78">   public boolean isTraceEnabled() {</span>
-<span class="source-line-no">079</span><span id="line-79">      return logger.isLoggable(FINEST);</span>
-<span class="source-line-no">080</span><span id="line-80">   }</span>
-<span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">083</span><span id="line-83">   public boolean isDebugEnabled() {</span>
-<span class="source-line-no">084</span><span id="line-84">      return logger.isLoggable(FINE);</span>
-<span class="source-line-no">085</span><span id="line-85">   }</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">088</span><span id="line-88">   public boolean isInfoEnabled() {</span>
-<span class="source-line-no">089</span><span id="line-89">      return logger.isLoggable(INFO);</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">093</span><span id="line-93">   public boolean isWarnEnabled() {</span>
-<span class="source-line-no">094</span><span id="line-94">      return logger.isLoggable(WARNING);</span>
-<span class="source-line-no">095</span><span id="line-95">   }</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">098</span><span id="line-98">   public boolean isErrorEnabled() {</span>
-<span class="source-line-no">099</span><span id="line-99">      return logger.isLoggable(SEVERE);</span>
-<span class="source-line-no">100</span><span id="line-100">   }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">103</span><span id="line-103">   public boolean isFatalEnabled() {</span>
-<span class="source-line-no">104</span><span id="line-104">      return logger.isLoggable(SEVERE);</span>
-<span class="source-line-no">105</span><span id="line-105">   }</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">108</span><span id="line-108">   public void trace(Object message) {</span>
-<span class="source-line-no">109</span><span id="line-109">      log(FINEST, message, null);</span>
-<span class="source-line-no">110</span><span id="line-110">   }</span>
-<span class="source-line-no">111</span><span id="line-111"></span>
-<span class="source-line-no">112</span><span id="line-112">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">113</span><span id="line-113">   public void trace(Object message, Throwable t) {</span>
-<span class="source-line-no">114</span><span id="line-114">      log(FINEST, message, t);</span>
-<span class="source-line-no">115</span><span id="line-115">   }</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">118</span><span id="line-118">   public void debug(Object message) {</span>
-<span class="source-line-no">119</span><span id="line-119">      log(FINE, message, null);</span>
-<span class="source-line-no">120</span><span id="line-120">   }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">123</span><span id="line-123">   public void debug(Object message, Throwable t) {</span>
-<span class="source-line-no">124</span><span id="line-124">      log(FINE, message, t);</span>
-<span class="source-line-no">125</span><span id="line-125">   }</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">128</span><span id="line-128">   public void info(Object message) {</span>
-<span class="source-line-no">129</span><span id="line-129">      log(INFO, message, null);</span>
-<span class="source-line-no">130</span><span id="line-130">   }</span>
-<span class="source-line-no">131</span><span id="line-131"></span>
-<span class="source-line-no">132</span><span id="line-132">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">133</span><span id="line-133">   public void info(Object message, Throwable t) {</span>
-<span class="source-line-no">134</span><span id="line-134">      log(INFO, message, t);</span>
-<span class="source-line-no">135</span><span id="line-135">   }</span>
-<span class="source-line-no">136</span><span id="line-136"></span>
-<span class="source-line-no">137</span><span id="line-137">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">138</span><span id="line-138">   public void warn(Object message) {</span>
-<span class="source-line-no">139</span><span id="line-139">      log(WARNING, message, null);</span>
-<span class="source-line-no">140</span><span id="line-140">   }</span>
-<span class="source-line-no">141</span><span id="line-141"></span>
-<span class="source-line-no">142</span><span id="line-142">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">143</span><span id="line-143">   public void warn(Object message, Throwable t) {</span>
-<span class="source-line-no">144</span><span id="line-144">      log(WARNING, message, t);</span>
-<span class="source-line-no">145</span><span id="line-145">   }</span>
-<span class="source-line-no">146</span><span id="line-146"></span>
-<span class="source-line-no">147</span><span id="line-147">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">148</span><span id="line-148">   public void error(Object message) {</span>
-<span class="source-line-no">149</span><span id="line-149">      log(SEVERE, message, null);</span>
-<span class="source-line-no">150</span><span id="line-150">   }</span>
-<span class="source-line-no">151</span><span id="line-151"></span>
-<span class="source-line-no">152</span><span id="line-152">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">153</span><span id="line-153">   public void error(Object message, Throwable t) {</span>
-<span class="source-line-no">154</span><span id="line-154">      log(SEVERE, message, t);</span>
-<span class="source-line-no">155</span><span id="line-155">   }</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">158</span><span id="line-158">   public void fatal(Object message) {</span>
-<span class="source-line-no">159</span><span id="line-159">      log(SEVERE, message, null);</span>
-<span class="source-line-no">160</span><span id="line-160">   }</span>
-<span class="source-line-no">161</span><span id="line-161"></span>
-<span class="source-line-no">162</span><span id="line-162">   @Override /* Overridden from Log */</span>
-<span class="source-line-no">163</span><span id="line-163">   public void fatal(Object message, Throwable t) {</span>
-<span class="source-line-no">164</span><span id="line-164">      log(SEVERE, message, t);</span>
-<span class="source-line-no">165</span><span id="line-165">   }</span>
-<span class="source-line-no">166</span><span id="line-166"></span>
-<span class="source-line-no">167</span><span id="line-167">   /**</span>
-<span class="source-line-no">168</span><span id="line-168">    * Internal log method that creates a {@link LogRecord} and logs it through the underlying Java Util logger.</span>
-<span class="source-line-no">169</span><span id="line-169">    *</span>
-<span class="source-line-no">170</span><span id="line-170">    * @param level The log level.</span>
-<span class="source-line-no">171</span><span id="line-171">    * @param message The log message (its {@code toString()} is used; {@code null} is rendered as an empty string).</span>
-<span class="source-line-no">172</span><span id="line-172">    * @param thrown The throwable to log, or &lt;jk&gt;null&lt;/jk&gt; if none.</span>
-<span class="source-line-no">173</span><span id="line-173">    */</span>
-<span class="source-line-no">174</span><span id="line-174">   private void log(Level level, Object message, Throwable thrown) {</span>
-<span class="source-line-no">175</span><span id="line-175">      if (! logger.isLoggable(level))</span>
-<span class="source-line-no">176</span><span id="line-176">         return;</span>
-<span class="source-line-no">177</span><span id="line-177">      var r = new LogRecord(level, message == null ? "" : message.toString());</span>
-<span class="source-line-no">178</span><span id="line-178">      if (nn(thrown))</span>
-<span class="source-line-no">179</span><span id="line-179">         r.setThrown(thrown);</span>
-<span class="source-line-no">180</span><span id="line-180">      r.setLoggerName(logger.getName());</span>
-<span class="source-line-no">181</span><span id="line-181">      logger.log(r);</span>
-<span class="source-line-no">182</span><span id="line-182">   }</span>
-<span class="source-line-no">183</span><span id="line-183">}</span>
+<span class="source-line-no">047</span><span id="line-47">   /**</span>
+<span class="source-line-no">048</span><span id="line-48">    * Default constructor.</span>
+<span class="source-line-no">049</span><span id="line-49">    *</span>
+<span class="source-line-no">050</span><span id="line-50">    * &lt;p&gt;</span>
+<span class="source-line-no">051</span><span id="line-51">    * Returns the logger with name &lt;js&gt;"org.apache.juneau.marshall.microservice.tomcat"&lt;/js&gt;.</span>
+<span class="source-line-no">052</span><span id="line-52">    */</span>
+<span class="source-line-no">053</span><span id="line-53">   public TomcatLogger() {</span>
+<span class="source-line-no">054</span><span id="line-54">      this("org.apache.juneau.marshall.microservice.tomcat");</span>
+<span class="source-line-no">055</span><span id="line-55">   }</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">   /**</span>
+<span class="source-line-no">058</span><span id="line-58">    * Normal constructor.</span>
+<span class="source-line-no">059</span><span id="line-59">    *</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param name The logger name.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">061</span><span id="line-61">    */</span>
+<span class="source-line-no">062</span><span id="line-62">   public TomcatLogger(String name) {</span>
+<span class="source-line-no">063</span><span id="line-63">      logger = Logger.getLogger(name);</span>
+<span class="source-line-no">064</span><span id="line-64">   }</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">   /**</span>
+<span class="source-line-no">067</span><span id="line-67">    * Returns the name of the underlying Java Util logger.</span>
+<span class="source-line-no">068</span><span id="line-68">    *</span>
+<span class="source-line-no">069</span><span id="line-69">    * @return The logger name.</span>
+<span class="source-line-no">070</span><span id="line-70">    */</span>
+<span class="source-line-no">071</span><span id="line-71">   public String getName() {</span>
+<span class="source-line-no">072</span><span id="line-72">      return logger.getName();</span>
+<span class="source-line-no">073</span><span id="line-73">   }</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">076</span><span id="line-76">   public boolean isTraceEnabled() {</span>
+<span class="source-line-no">077</span><span id="line-77">      return logger.isLoggable(FINEST);</span>
+<span class="source-line-no">078</span><span id="line-78">   }</span>
+<span class="source-line-no">079</span><span id="line-79"></span>
+<span class="source-line-no">080</span><span id="line-80">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">081</span><span id="line-81">   public boolean isDebugEnabled() {</span>
+<span class="source-line-no">082</span><span id="line-82">      return logger.isLoggable(FINE);</span>
+<span class="source-line-no">083</span><span id="line-83">   }</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">086</span><span id="line-86">   public boolean isInfoEnabled() {</span>
+<span class="source-line-no">087</span><span id="line-87">      return logger.isLoggable(INFO);</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">091</span><span id="line-91">   public boolean isWarnEnabled() {</span>
+<span class="source-line-no">092</span><span id="line-92">      return logger.isLoggable(WARNING);</span>
+<span class="source-line-no">093</span><span id="line-93">   }</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">096</span><span id="line-96">   public boolean isErrorEnabled() {</span>
+<span class="source-line-no">097</span><span id="line-97">      return logger.isLoggable(SEVERE);</span>
+<span class="source-line-no">098</span><span id="line-98">   }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">101</span><span id="line-101">   public boolean isFatalEnabled() {</span>
+<span class="source-line-no">102</span><span id="line-102">      return logger.isLoggable(SEVERE);</span>
+<span class="source-line-no">103</span><span id="line-103">   }</span>
+<span class="source-line-no">104</span><span id="line-104"></span>
+<span class="source-line-no">105</span><span id="line-105">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">106</span><span id="line-106">   public void trace(Object message) {</span>
+<span class="source-line-no">107</span><span id="line-107">      log(FINEST, message, null);</span>
+<span class="source-line-no">108</span><span id="line-108">   }</span>
+<span class="source-line-no">109</span><span id="line-109"></span>
+<span class="source-line-no">110</span><span id="line-110">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">111</span><span id="line-111">   public void trace(Object message, Throwable t) {</span>
+<span class="source-line-no">112</span><span id="line-112">      log(FINEST, message, t);</span>
+<span class="source-line-no">113</span><span id="line-113">   }</span>
+<span class="source-line-no">114</span><span id="line-114"></span>
+<span class="source-line-no">115</span><span id="line-115">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">116</span><span id="line-116">   public void debug(Object message) {</span>
+<span class="source-line-no">117</span><span id="line-117">      log(FINE, message, null);</span>
+<span class="source-line-no">118</span><span id="line-118">   }</span>
+<span class="source-line-no">119</span><span id="line-119"></span>
+<span class="source-line-no">120</span><span id="line-120">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">121</span><span id="line-121">   public void debug(Object message, Throwable t) {</span>
+<span class="source-line-no">122</span><span id="line-122">      log(FINE, message, t);</span>
+<span class="source-line-no">123</span><span id="line-123">   }</span>
+<span class="source-line-no">124</span><span id="line-124"></span>
+<span class="source-line-no">125</span><span id="line-125">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">126</span><span id="line-126">   public void info(Object message) {</span>
+<span class="source-line-no">127</span><span id="line-127">      log(INFO, message, null);</span>
+<span class="source-line-no">128</span><span id="line-128">   }</span>
+<span class="source-line-no">129</span><span id="line-129"></span>
+<span class="source-line-no">130</span><span id="line-130">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">131</span><span id="line-131">   public void info(Object message, Throwable t) {</span>
+<span class="source-line-no">132</span><span id="line-132">      log(INFO, message, t);</span>
+<span class="source-line-no">133</span><span id="line-133">   }</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">136</span><span id="line-136">   public void warn(Object message) {</span>
+<span class="source-line-no">137</span><span id="line-137">      log(WARNING, message, null);</span>
+<span class="source-line-no">138</span><span id="line-138">   }</span>
+<span class="source-line-no">139</span><span id="line-139"></span>
+<span class="source-line-no">140</span><span id="line-140">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">141</span><span id="line-141">   public void warn(Object message, Throwable t) {</span>
+<span class="source-line-no">142</span><span id="line-142">      log(WARNING, message, t);</span>
+<span class="source-line-no">143</span><span id="line-143">   }</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">146</span><span id="line-146">   public void error(Object message) {</span>
+<span class="source-line-no">147</span><span id="line-147">      log(SEVERE, message, null);</span>
+<span class="source-line-no">148</span><span id="line-148">   }</span>
+<span class="source-line-no">149</span><span id="line-149"></span>
+<span class="source-line-no">150</span><span id="line-150">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">151</span><span id="line-151">   public void error(Object message, Throwable t) {</span>
+<span class="source-line-no">152</span><span id="line-152">      log(SEVERE, message, t);</span>
+<span class="source-line-no">153</span><span id="line-153">   }</span>
+<span class="source-line-no">154</span><span id="line-154"></span>
+<span class="source-line-no">155</span><span id="line-155">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">156</span><span id="line-156">   public void fatal(Object message) {</span>
+<span class="source-line-no">157</span><span id="line-157">      log(SEVERE, message, null);</span>
+<span class="source-line-no">158</span><span id="line-158">   }</span>
+<span class="source-line-no">159</span><span id="line-159"></span>
+<span class="source-line-no">160</span><span id="line-160">   @Override /* Overridden from Log */</span>
+<span class="source-line-no">161</span><span id="line-161">   public void fatal(Object message, Throwable t) {</span>
+<span class="source-line-no">162</span><span id="line-162">      log(SEVERE, message, t);</span>
+<span class="source-line-no">163</span><span id="line-163">   }</span>
+<span class="source-line-no">164</span><span id="line-164"></span>
+<span class="source-line-no">165</span><span id="line-165">   /**</span>
+<span class="source-line-no">166</span><span id="line-166">    * Internal log method that creates a {@link LogRecord} and logs it through the underlying Java Util logger.</span>
+<span class="source-line-no">167</span><span id="line-167">    *</span>
+<span class="source-line-no">168</span><span id="line-168">    * @param level The log level.</span>
+<span class="source-line-no">169</span><span id="line-169">    * @param message The log message (its {@code toString()} is used; {@code null} is rendered as an empty string).</span>
+<span class="source-line-no">170</span><span id="line-170">    * @param thrown The throwable to log, or &lt;jk&gt;null&lt;/jk&gt; if none.</span>
+<span class="source-line-no">171</span><span id="line-171">    */</span>
+<span class="source-line-no">172</span><span id="line-172">   private void log(Level level, Object message, Throwable thrown) {</span>
+<span class="source-line-no">173</span><span id="line-173">      if (! logger.isLoggable(level))</span>
+<span class="source-line-no">174</span><span id="line-174">         return;</span>
+<span class="source-line-no">175</span><span id="line-175">      var r = new LogRecord(level, message == null ? "" : message.toString());</span>
+<span class="source-line-no">176</span><span id="line-176">      if (nn(thrown))</span>
+<span class="source-line-no">177</span><span id="line-177">         r.setThrown(thrown);</span>
+<span class="source-line-no">178</span><span id="line-178">      r.setLoggerName(logger.getName());</span>
+<span class="source-line-no">179</span><span id="line-179">      logger.log(r);</span>
+<span class="source-line-no">180</span><span id="line-180">   }</span>
+<span class="source-line-no">181</span><span id="line-181">}</span>
 
 
 

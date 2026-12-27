@@ -200,7 +200,7 @@
 <a class="jxr_linenumber" name="L192" href="#L192">192</a> 			Object value = e.getValue();
 <a class="jxr_linenumber" name="L193" href="#L193">193</a> 			BeanPropertyMeta pMeta = e.getKey();
 <a class="jxr_linenumber" name="L194" href="#L194">194</a> 			ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();
-<a class="jxr_linenumber" name="L195" href="#L195">195</a> 			String newPath = tablePath.isEmpty() ? key : tablePath + <span class="jxr_string">"."</span> + key;
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 			String newPath = tablePath.isEmpty() ? w.pathSegment(key) : tablePath + <span class="jxr_string">"."</span> + w.pathSegment(key);
 <a class="jxr_linenumber" name="L196" href="#L196">196</a> 
 <a class="jxr_linenumber" name="L197" href="#L197">197</a> 			<strong class="jxr_keyword">if</strong> (nn(value)) {
 <a class="jxr_linenumber" name="L198" href="#L198">198</a> 				w.blankLine();
@@ -438,7 +438,7 @@
 <a class="jxr_linenumber" name="L430" href="#L430">430</a> 			Object v = e.getValue();
 <a class="jxr_linenumber" name="L431" href="#L431">431</a> 			<strong class="jxr_keyword">if</strong> (!checkNull.test(v))
 <a class="jxr_linenumber" name="L432" href="#L432">432</a> 				<strong class="jxr_keyword">return</strong>;
-<a class="jxr_linenumber" name="L433" href="#L433">433</a> 			writeMapEntry(w, path.isEmpty() ? k : path + <span class="jxr_string">"."</span> + k, k, v, type);
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> 			writeMapEntry(w, path.isEmpty() ? w.pathSegment(k) : path + <span class="jxr_string">"."</span> + w.pathSegment(k), k, v, type);
 <a class="jxr_linenumber" name="L434" href="#L434">434</a> 		});
 <a class="jxr_linenumber" name="L435" href="#L435">435</a> 	}
 <a class="jxr_linenumber" name="L436" href="#L436">436</a> 

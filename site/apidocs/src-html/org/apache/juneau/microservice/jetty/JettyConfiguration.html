@@ -70,60 +70,58 @@
 <span class="source-line-no">057</span><span id="line-57"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
 <span class="source-line-no">058</span><span id="line-58"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauMicroserviceJetty"&gt;juneau-microservice-jetty&lt;/a&gt;</span>
 <span class="source-line-no">059</span><span id="line-59"> * &lt;/ul&gt;</span>
-<span class="source-line-no">060</span><span id="line-60"> *</span>
-<span class="source-line-no">061</span><span id="line-61"> * @since 10.0.0</span>
-<span class="source-line-no">062</span><span id="line-62"> */</span>
-<span class="source-line-no">063</span><span id="line-63">@Configuration</span>
-<span class="source-line-no">064</span><span id="line-64">public class JettyConfiguration {</span>
+<span class="source-line-no">060</span><span id="line-60"> */</span>
+<span class="source-line-no">061</span><span id="line-61">@Configuration</span>
+<span class="source-line-no">062</span><span id="line-62">public class JettyConfiguration {</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">   private final JettyServerComponent component = new JettyServerComponent();</span>
 <span class="source-line-no">065</span><span id="line-65"></span>
-<span class="source-line-no">066</span><span id="line-66">   private final JettyServerComponent component = new JettyServerComponent();</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   /**</span>
-<span class="source-line-no">069</span><span id="line-69">    * Contributes the default Jetty server factory used to build the {@link org.eclipse.jetty.server.Server Server}</span>
-<span class="source-line-no">070</span><span id="line-70">    * from a &lt;c&gt;jetty.xml&lt;/c&gt; file.</span>
-<span class="source-line-no">071</span><span id="line-71">    *</span>
-<span class="source-line-no">072</span><span id="line-72">    * @return The default factory.</span>
-<span class="source-line-no">073</span><span id="line-73">    */</span>
-<span class="source-line-no">074</span><span id="line-74">   @Bean</span>
-<span class="source-line-no">075</span><span id="line-75">   @ConditionalOnMissingBean(JettyServerFactory.class)</span>
-<span class="source-line-no">076</span><span id="line-76">   public JettyServerFactory jettyServerFactory() {</span>
-<span class="source-line-no">077</span><span id="line-77">      return new BasicJettyServerFactory();</span>
-<span class="source-line-no">078</span><span id="line-78">   }</span>
-<span class="source-line-no">079</span><span id="line-79"></span>
-<span class="source-line-no">080</span><span id="line-80">   /**</span>
-<span class="source-line-no">081</span><span id="line-81">    * Contributes an empty default {@link JettySettings} so {@link JettyServerComponent} always finds one in the</span>
-<span class="source-line-no">082</span><span id="line-82">    * store.  Users who need programmatic overrides supply their own &lt;c&gt;@Bean JettySettings&lt;/c&gt;.</span>
-<span class="source-line-no">083</span><span id="line-83">    *</span>
-<span class="source-line-no">084</span><span id="line-84">    * @return The default empty settings.</span>
-<span class="source-line-no">085</span><span id="line-85">    */</span>
-<span class="source-line-no">086</span><span id="line-86">   @Bean</span>
-<span class="source-line-no">087</span><span id="line-87">   @ConditionalOnMissingBean(JettySettings.class)</span>
-<span class="source-line-no">088</span><span id="line-88">   public JettySettings jettySettings() {</span>
-<span class="source-line-no">089</span><span id="line-89">      return JettySettings.create().build();</span>
-<span class="source-line-no">090</span><span id="line-90">   }</span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">   /**</span>
-<span class="source-line-no">093</span><span id="line-93">    * Contributes the {@link JettyServerComponent} bean under its own type for direct lookup by external callers.</span>
-<span class="source-line-no">094</span><span id="line-94">    *</span>
-<span class="source-line-no">095</span><span id="line-95">    * @return The component instance.</span>
-<span class="source-line-no">096</span><span id="line-96">    */</span>
-<span class="source-line-no">097</span><span id="line-97">   @Bean</span>
-<span class="source-line-no">098</span><span id="line-98">   public JettyServerComponent jettyServerComponent() {</span>
-<span class="source-line-no">099</span><span id="line-99">      return component;</span>
-<span class="source-line-no">100</span><span id="line-100">   }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   /**</span>
-<span class="source-line-no">103</span><span id="line-103">    * Contributes the same {@link JettyServerComponent} instance under {@link MicroserviceListener} (named</span>
-<span class="source-line-no">104</span><span id="line-104">    * &lt;c&gt;jettyServerListener&lt;/c&gt;) so it participates in the {@link Microservice#start()} / {@link Microservice#stop()}</span>
-<span class="source-line-no">105</span><span id="line-105">    * fan-out without clobbering any user-supplied unnamed {@code MicroserviceListener}.</span>
-<span class="source-line-no">106</span><span id="line-106">    *</span>
-<span class="source-line-no">107</span><span id="line-107">    * @return The component instance.</span>
-<span class="source-line-no">108</span><span id="line-108">    */</span>
-<span class="source-line-no">109</span><span id="line-109">   @Bean(name = "jettyServerListener")</span>
-<span class="source-line-no">110</span><span id="line-110">   public MicroserviceListener jettyServerListener() {</span>
-<span class="source-line-no">111</span><span id="line-111">      return component;</span>
-<span class="source-line-no">112</span><span id="line-112">   }</span>
-<span class="source-line-no">113</span><span id="line-113">}</span>
+<span class="source-line-no">066</span><span id="line-66">   /**</span>
+<span class="source-line-no">067</span><span id="line-67">    * Contributes the default Jetty server factory used to build the {@link org.eclipse.jetty.server.Server Server}</span>
+<span class="source-line-no">068</span><span id="line-68">    * from a &lt;c&gt;jetty.xml&lt;/c&gt; file.</span>
+<span class="source-line-no">069</span><span id="line-69">    *</span>
+<span class="source-line-no">070</span><span id="line-70">    * @return The default factory.</span>
+<span class="source-line-no">071</span><span id="line-71">    */</span>
+<span class="source-line-no">072</span><span id="line-72">   @Bean</span>
+<span class="source-line-no">073</span><span id="line-73">   @ConditionalOnMissingBean(JettyServerFactory.class)</span>
+<span class="source-line-no">074</span><span id="line-74">   public JettyServerFactory jettyServerFactory() {</span>
+<span class="source-line-no">075</span><span id="line-75">      return new BasicJettyServerFactory();</span>
+<span class="source-line-no">076</span><span id="line-76">   }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">   /**</span>
+<span class="source-line-no">079</span><span id="line-79">    * Contributes an empty default {@link JettySettings} so {@link JettyServerComponent} always finds one in the</span>
+<span class="source-line-no">080</span><span id="line-80">    * store.  Users who need programmatic overrides supply their own &lt;c&gt;@Bean JettySettings&lt;/c&gt;.</span>
+<span class="source-line-no">081</span><span id="line-81">    *</span>
+<span class="source-line-no">082</span><span id="line-82">    * @return The default empty settings.</span>
+<span class="source-line-no">083</span><span id="line-83">    */</span>
+<span class="source-line-no">084</span><span id="line-84">   @Bean</span>
+<span class="source-line-no">085</span><span id="line-85">   @ConditionalOnMissingBean(JettySettings.class)</span>
+<span class="source-line-no">086</span><span id="line-86">   public JettySettings jettySettings() {</span>
+<span class="source-line-no">087</span><span id="line-87">      return JettySettings.create().build();</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   /**</span>
+<span class="source-line-no">091</span><span id="line-91">    * Contributes the {@link JettyServerComponent} bean under its own type for direct lookup by external callers.</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * @return The component instance.</span>
+<span class="source-line-no">094</span><span id="line-94">    */</span>
+<span class="source-line-no">095</span><span id="line-95">   @Bean</span>
+<span class="source-line-no">096</span><span id="line-96">   public JettyServerComponent jettyServerComponent() {</span>
+<span class="source-line-no">097</span><span id="line-97">      return component;</span>
+<span class="source-line-no">098</span><span id="line-98">   }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   /**</span>
+<span class="source-line-no">101</span><span id="line-101">    * Contributes the same {@link JettyServerComponent} instance under {@link MicroserviceListener} (named</span>
+<span class="source-line-no">102</span><span id="line-102">    * &lt;c&gt;jettyServerListener&lt;/c&gt;) so it participates in the {@link Microservice#start()} / {@link Microservice#stop()}</span>
+<span class="source-line-no">103</span><span id="line-103">    * fan-out without clobbering any user-supplied unnamed {@code MicroserviceListener}.</span>
+<span class="source-line-no">104</span><span id="line-104">    *</span>
+<span class="source-line-no">105</span><span id="line-105">    * @return The component instance.</span>
+<span class="source-line-no">106</span><span id="line-106">    */</span>
+<span class="source-line-no">107</span><span id="line-107">   @Bean(name = "jettyServerListener")</span>
+<span class="source-line-no">108</span><span id="line-108">   public MicroserviceListener jettyServerListener() {</span>
+<span class="source-line-no">109</span><span id="line-109">      return component;</span>
+<span class="source-line-no">110</span><span id="line-110">   }</span>
+<span class="source-line-no">111</span><span id="line-111">}</span>
 
 
 

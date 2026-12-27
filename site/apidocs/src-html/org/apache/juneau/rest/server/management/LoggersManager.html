@@ -53,65 +53,63 @@
 <span class="source-line-no">040</span><span id="line-40"> *    &lt;li class='jc'&gt;{@link LogBackend}</span>
 <span class="source-line-no">041</span><span id="line-41"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface"&gt;Management Surface (Actuator-style endpoints)&lt;/a&gt;</span>
 <span class="source-line-no">042</span><span id="line-42"> * &lt;/ul&gt;</span>
-<span class="source-line-no">043</span><span id="line-43"> *</span>
-<span class="source-line-no">044</span><span id="line-44"> * @since 10.0.0</span>
-<span class="source-line-no">045</span><span id="line-45"> */</span>
-<span class="source-line-no">046</span><span id="line-46">public class LoggersManager {</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">   /**</span>
-<span class="source-line-no">049</span><span id="line-49">    * Returns a snapshot of all known loggers and their configured levels, for the backend resolved from the</span>
-<span class="source-line-no">050</span><span id="line-50">    * supplied context.</span>
-<span class="source-line-no">051</span><span id="line-51">    *</span>
-<span class="source-line-no">052</span><span id="line-52">    * @param context The REST context whose bean store supplies the {@link LoggersSettings} / {@link LogBackend}.</span>
-<span class="source-line-no">053</span><span id="line-53">    *    May be &lt;jk&gt;null&lt;/jk&gt; (uses the JUL default).</span>
-<span class="source-line-no">054</span><span id="line-54">    * @return A sorted map of logger name &amp;rarr; configured level name (empty string = inherited).  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">055</span><span id="line-55">    */</span>
-<span class="source-line-no">056</span><span id="line-56">   public Map&lt;String,String&gt; getLevels(RestContext context) {</span>
-<span class="source-line-no">057</span><span id="line-57">      return resolveSettings(context).getBackend().getLevels();</span>
-<span class="source-line-no">058</span><span id="line-58">   }</span>
-<span class="source-line-no">059</span><span id="line-59"></span>
-<span class="source-line-no">060</span><span id="line-60">   /**</span>
-<span class="source-line-no">061</span><span id="line-61">    * Returns the configured level of a single logger, for the backend resolved from the supplied context.</span>
-<span class="source-line-no">062</span><span id="line-62">    *</span>
-<span class="source-line-no">063</span><span id="line-63">    * @param context The REST context whose bean store supplies the backend.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">064</span><span id="line-64">    * @param name The logger name ({@code "ROOT"} or empty for the root logger).</span>
-<span class="source-line-no">065</span><span id="line-65">    * @return The configured level name, the empty string if the level is inherited, or &lt;jk&gt;null&lt;/jk&gt; if no</span>
-<span class="source-line-no">066</span><span id="line-66">    *    such logger is currently registered.</span>
-<span class="source-line-no">067</span><span id="line-67">    */</span>
-<span class="source-line-no">068</span><span id="line-68">   public String getLevel(RestContext context, String name) {</span>
-<span class="source-line-no">069</span><span id="line-69">      return resolveSettings(context).getBackend().getLevel(name);</span>
-<span class="source-line-no">070</span><span id="line-70">   }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">   /**</span>
-<span class="source-line-no">073</span><span id="line-73">    * Sets (or clears) the level of a single logger at runtime (process-lifetime-only), for the backend resolved</span>
-<span class="source-line-no">074</span><span id="line-74">    * from the supplied context.</span>
-<span class="source-line-no">075</span><span id="line-75">    *</span>
-<span class="source-line-no">076</span><span id="line-76">    * @param context The REST context whose bean store supplies the backend.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">077</span><span id="line-77">    * @param name The logger name ({@code "ROOT"} or empty for the root logger).</span>
-<span class="source-line-no">078</span><span id="line-78">    * @param level The backend-native level name (e.g. {@code "FINE"}/{@code "INFO"} for JUL,</span>
-<span class="source-line-no">079</span><span id="line-79">    *    {@code "DEBUG"}/{@code "INFO"} for Logback/Log4j2), or &lt;jk&gt;null&lt;/jk&gt;/blank to inherit.</span>
-<span class="source-line-no">080</span><span id="line-80">    * @throws IllegalArgumentException If {@code level} is non-blank but not a valid level name for the backend.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   public void setLevel(RestContext context, String name, String level) {</span>
-<span class="source-line-no">083</span><span id="line-83">      resolveSettings(context).getBackend().setLevel(name, level);</span>
-<span class="source-line-no">084</span><span id="line-84">   }</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   /**</span>
-<span class="source-line-no">087</span><span id="line-87">    * Resolves the {@link LoggersSettings} from the host context's bean store, falling back to the</span>
-<span class="source-line-no">088</span><span id="line-88">    * read-only (JUL-backed) default.</span>
-<span class="source-line-no">089</span><span id="line-89">    *</span>
-<span class="source-line-no">090</span><span id="line-90">    * @param context The REST context whose bean store is searched.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">091</span><span id="line-91">    * @return The registered settings, or {@link LoggersSettings#DEFAULT} when none is registered.</span>
-<span class="source-line-no">092</span><span id="line-92">    */</span>
-<span class="source-line-no">093</span><span id="line-93">   @SuppressWarnings({</span>
-<span class="source-line-no">094</span><span id="line-94">      "resource" // The bean store is owned by the RestContext; this adapter only borrows beans and must not close it.</span>
-<span class="source-line-no">095</span><span id="line-95">   })</span>
-<span class="source-line-no">096</span><span id="line-96">   public LoggersSettings resolveSettings(RestContext context) {</span>
-<span class="source-line-no">097</span><span id="line-97">      if (context == null)</span>
-<span class="source-line-no">098</span><span id="line-98">         return LoggersSettings.DEFAULT;</span>
-<span class="source-line-no">099</span><span id="line-99">      return context.getBeanStore().getBean(LoggersSettings.class).orElse(LoggersSettings.DEFAULT);</span>
-<span class="source-line-no">100</span><span id="line-100">   }</span>
-<span class="source-line-no">101</span><span id="line-101">}</span>
+<span class="source-line-no">043</span><span id="line-43"> */</span>
+<span class="source-line-no">044</span><span id="line-44">public class LoggersManager {</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   /**</span>
+<span class="source-line-no">047</span><span id="line-47">    * Returns a snapshot of all known loggers and their configured levels, for the backend resolved from the</span>
+<span class="source-line-no">048</span><span id="line-48">    * supplied context.</span>
+<span class="source-line-no">049</span><span id="line-49">    *</span>
+<span class="source-line-no">050</span><span id="line-50">    * @param context The REST context whose bean store supplies the {@link LoggersSettings} / {@link LogBackend}.</span>
+<span class="source-line-no">051</span><span id="line-51">    *    May be &lt;jk&gt;null&lt;/jk&gt; (uses the JUL default).</span>
+<span class="source-line-no">052</span><span id="line-52">    * @return A sorted map of logger name &amp;rarr; configured level name (empty string = inherited).  Never &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">053</span><span id="line-53">    */</span>
+<span class="source-line-no">054</span><span id="line-54">   public Map&lt;String,String&gt; getLevels(RestContext context) {</span>
+<span class="source-line-no">055</span><span id="line-55">      return resolveSettings(context).getBackend().getLevels();</span>
+<span class="source-line-no">056</span><span id="line-56">   }</span>
+<span class="source-line-no">057</span><span id="line-57"></span>
+<span class="source-line-no">058</span><span id="line-58">   /**</span>
+<span class="source-line-no">059</span><span id="line-59">    * Returns the configured level of a single logger, for the backend resolved from the supplied context.</span>
+<span class="source-line-no">060</span><span id="line-60">    *</span>
+<span class="source-line-no">061</span><span id="line-61">    * @param context The REST context whose bean store supplies the backend.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">062</span><span id="line-62">    * @param name The logger name ({@code "ROOT"} or empty for the root logger).</span>
+<span class="source-line-no">063</span><span id="line-63">    * @return The configured level name, the empty string if the level is inherited, or &lt;jk&gt;null&lt;/jk&gt; if no</span>
+<span class="source-line-no">064</span><span id="line-64">    *    such logger is currently registered.</span>
+<span class="source-line-no">065</span><span id="line-65">    */</span>
+<span class="source-line-no">066</span><span id="line-66">   public String getLevel(RestContext context, String name) {</span>
+<span class="source-line-no">067</span><span id="line-67">      return resolveSettings(context).getBackend().getLevel(name);</span>
+<span class="source-line-no">068</span><span id="line-68">   }</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">   /**</span>
+<span class="source-line-no">071</span><span id="line-71">    * Sets (or clears) the level of a single logger at runtime (process-lifetime-only), for the backend resolved</span>
+<span class="source-line-no">072</span><span id="line-72">    * from the supplied context.</span>
+<span class="source-line-no">073</span><span id="line-73">    *</span>
+<span class="source-line-no">074</span><span id="line-74">    * @param context The REST context whose bean store supplies the backend.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">075</span><span id="line-75">    * @param name The logger name ({@code "ROOT"} or empty for the root logger).</span>
+<span class="source-line-no">076</span><span id="line-76">    * @param level The backend-native level name (e.g. {@code "FINE"}/{@code "INFO"} for JUL,</span>
+<span class="source-line-no">077</span><span id="line-77">    *    {@code "DEBUG"}/{@code "INFO"} for Logback/Log4j2), or &lt;jk&gt;null&lt;/jk&gt;/blank to inherit.</span>
+<span class="source-line-no">078</span><span id="line-78">    * @throws IllegalArgumentException If {@code level} is non-blank but not a valid level name for the backend.</span>
+<span class="source-line-no">079</span><span id="line-79">    */</span>
+<span class="source-line-no">080</span><span id="line-80">   public void setLevel(RestContext context, String name, String level) {</span>
+<span class="source-line-no">081</span><span id="line-81">      resolveSettings(context).getBackend().setLevel(name, level);</span>
+<span class="source-line-no">082</span><span id="line-82">   }</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">   /**</span>
+<span class="source-line-no">085</span><span id="line-85">    * Resolves the {@link LoggersSettings} from the host context's bean store, falling back to the</span>
+<span class="source-line-no">086</span><span id="line-86">    * read-only (JUL-backed) default.</span>
+<span class="source-line-no">087</span><span id="line-87">    *</span>
+<span class="source-line-no">088</span><span id="line-88">    * @param context The REST context whose bean store is searched.  May be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">089</span><span id="line-89">    * @return The registered settings, or {@link LoggersSettings#DEFAULT} when none is registered.</span>
+<span class="source-line-no">090</span><span id="line-90">    */</span>
+<span class="source-line-no">091</span><span id="line-91">   @SuppressWarnings({</span>
+<span class="source-line-no">092</span><span id="line-92">      "resource" // The bean store is owned by the RestContext; this adapter only borrows beans and must not close it.</span>
+<span class="source-line-no">093</span><span id="line-93">   })</span>
+<span class="source-line-no">094</span><span id="line-94">   public LoggersSettings resolveSettings(RestContext context) {</span>
+<span class="source-line-no">095</span><span id="line-95">      if (context == null)</span>
+<span class="source-line-no">096</span><span id="line-96">         return LoggersSettings.DEFAULT;</span>
+<span class="source-line-no">097</span><span id="line-97">      return context.getBeanStore().getBean(LoggersSettings.class).orElse(LoggersSettings.DEFAULT);</span>
+<span class="source-line-no">098</span><span id="line-98">   }</span>
+<span class="source-line-no">099</span><span id="line-99">}</span>
 
 
 

@@ -1,0 +1,457 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>DataTablesAggregates_Test xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../../testapidocs/org/apache/juneau/console/datatables/adapter/DataTablesAggregates_Test.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.console.datatables.adapter;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assertions.*;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.math.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> java.time.*;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.beanquery.*;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.datatables.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.marshall.marshaller.*;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * Footer totals engine: the five functions, null and blank handling, unreadable values, the row cap, filter parity with</em>
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * the page query, the result cache, the tenant guard and the allow list.</em>
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Column names and fixture values repeat across the cases; constants would obscure each scenario.</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  })
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <strong class="jxr_keyword">class</strong> DataTablesAggregates_Test <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Rec {
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> id;
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String name;
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String qty;
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String when;
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> String tenant;
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  		Rec(<strong class="jxr_keyword">int</strong> id, String name, String qty, String when, String tenant) {
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  			<strong class="jxr_keyword">this</strong>.id = id;
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  			<strong class="jxr_keyword">this</strong>.name = name;
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  			<strong class="jxr_keyword">this</strong>.qty = qty;
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  			<strong class="jxr_keyword">this</strong>.when = when;
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  			<strong class="jxr_keyword">this</strong>.tenant = tenant;
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		}
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">int</strong> getId() { <strong class="jxr_keyword">return</strong> id; }
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">public</strong> String getName() { <strong class="jxr_keyword">return</strong> name; }
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">public</strong> String getQty() { <strong class="jxr_keyword">return</strong> qty; }
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">public</strong> String getWhen() { <strong class="jxr_keyword">return</strong> when; }
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">public</strong> String getTenant() { <strong class="jxr_keyword">return</strong> tenant; }
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	}
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> List&lt;Rec&gt; ROWS = List.of(
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">new</strong> Rec(1, <span class="jxr_string">"Ann"</span>, <span class="jxr_string">"5"</span>, <span class="jxr_string">"2026-12-01T10:00:00Z"</span>, <span class="jxr_string">"t1"</span>),
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		<strong class="jxr_keyword">new</strong> Rec(2, <span class="jxr_string">"Bob"</span>, <span class="jxr_string">"7.25"</span>, <span class="jxr_string">"2026-12-03T10:00:00Z"</span>, <span class="jxr_string">"t1"</span>),
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		<strong class="jxr_keyword">new</strong> Rec(3, <span class="jxr_string">"Cy"</span>, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"t2"</span>),
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">new</strong> Rec(4, <span class="jxr_string">"Di"</span>, <span class="jxr_string">"  "</span>, <span class="jxr_string">""</span>, <span class="jxr_string">"t2"</span>),
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		<strong class="jxr_keyword">new</strong> Rec(5, <span class="jxr_string">"Ed"</span>, <span class="jxr_string">"x"</span>, <span class="jxr_string">"2026-12-02T10:00:00Z"</span>, <span class="jxr_string">"t2"</span>));
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  	@SuppressWarnings({
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<span class="jxr_string">"resource"</span> <em class="jxr_comment">// The in-memory session is returned to the caller and holds nothing to release.</em>
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  	})
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> BeanQuerySession&lt;Rec&gt; session() {
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  		<strong class="jxr_keyword">return</strong> InMemoryBeanQueryContext.create(Rec.<strong class="jxr_keyword">class</strong>).columns(<span class="jxr_string">"id"</span>, <span class="jxr_string">"name"</span>, <span class="jxr_string">"qty"</span>, <span class="jxr_string">"when"</span>, <span class="jxr_string">"tenant"</span>).build().getSession(ROWS);
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	}
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> DataTablesRequest request(String search, String aggregates) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">var</strong> json = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:10,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;"</span> + search + <span class="jxr_string">"\&quot;},"</span>
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  			+ <span class="jxr_string">"\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;id\&quot;},{\&quot;data\&quot;:\&quot;name\&quot;},{\&quot;data\&quot;:\&quot;qty\&quot;},{\&quot;data\&quot;:\&quot;when\&quot;},{\&quot;data\&quot;:\&quot;tenant\&quot;}],"</span>
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			+ <span class="jxr_string">"\&quot;juneau\&quot;:{\&quot;aggregates\&quot;:"</span> + aggregates + <span class="jxr_string">"}}"</span>;
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		<strong class="jxr_keyword">return</strong> Json5.to(json, DataTablesRequest.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  	}
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> DataTablesAggregates.Builder engine() {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">return</strong> DataTablesAggregates.create().rowIdField(<span class="jxr_string">"id"</span>).cacheTtl(Duration.ZERO)
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  			.allow(<span class="jxr_string">"qty"</span>, <span class="jxr_string">"sum"</span>).allow(<span class="jxr_string">"qty"</span>, <span class="jxr_string">"avg"</span>).allow(<span class="jxr_string">"qty"</span>, <span class="jxr_string">"min"</span>, <span class="jxr_string">"numeric"</span>).allow(<span class="jxr_string">"qty"</span>, <span class="jxr_string">"max"</span>, <span class="jxr_string">"numeric"</span>).allow(<span class="jxr_string">"qty"</span>, <span class="jxr_string">"count"</span>)
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  			.allow(<span class="jxr_string">"when"</span>, <span class="jxr_string">"max"</span>, <span class="jxr_string">"timestamp"</span>).allow(<span class="jxr_string">"name"</span>, <span class="jxr_string">"count"</span>);
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  	}
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; totals(DataTablesAggregates e, String search, String aggregates) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  			<strong class="jxr_keyword">var</strong> req = request(search, aggregates);
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  			<strong class="jxr_keyword">return</strong> e.attach(req, s, DataTablesQuery.run(req, s), <span class="jxr_string">"p"</span>).getAggregates();
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		}
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  	}
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  	@Test <strong class="jxr_keyword">void</strong> a01_sumSkipsNullBlankAndUnreadable() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">var</strong> t = totals(engine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(t.get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 	}
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 	@Test <strong class="jxr_keyword">void</strong> a02_avgMinMaxCount() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">var</strong> e = engine().build();
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"6.125"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;avg\&quot;}]"</span>).get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"5"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;min\&quot;}]"</span>).get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"7.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;max\&quot;}]"</span>).get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 	}
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	@Test <strong class="jxr_keyword">void</strong> a03_countIsNonNullNonBlankValues() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		<em class="jxr_comment">// Qty has "5", "7.25" and "x" counted; null and blank are not.</em>
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		<strong class="jxr_keyword">var</strong> t = totals(engine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;count\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		assertEquals(3L, ((Number)t.get(<span class="jxr_string">"qty"</span>)).longValue());
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 	}
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 	@Test <strong class="jxr_keyword">void</strong> a04_maxTimestamp() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 		<strong class="jxr_keyword">var</strong> t = totals(engine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;when\&quot;,\&quot;fn\&quot;:\&quot;max\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertEquals(<span class="jxr_string">"2026-12-03T10:00:00Z"</span>, String.valueOf(t.get(<span class="jxr_string">"when"</span>)).replace(<span class="jxr_string">".000"</span>, <span class="jxr_string">""</span>));
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 	}
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 	@Test <strong class="jxr_keyword">void</strong> a05_emptyIsNullButCountIsZero() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		<strong class="jxr_keyword">var</strong> e = engine().build();
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 		<strong class="jxr_keyword">var</strong> sum = totals(e, <span class="jxr_string">"no-such-row"</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertNull(sum.get(<span class="jxr_string">"qty"</span>));
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		assertTrue(sum.containsKey(<span class="jxr_string">"qty"</span>));
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		<strong class="jxr_keyword">var</strong> count = totals(e, <span class="jxr_string">"no-such-row"</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;count\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 		assertEquals(0L, ((Number)count.get(<span class="jxr_string">"qty"</span>)).longValue());
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	}
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 	@Test <strong class="jxr_keyword">void</strong> a06_filterParityWithThePageQuery() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 		<em class="jxr_comment">// The global search keeps Ann only; the total covers the filtered rows, not the table.</em>
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 		<strong class="jxr_keyword">var</strong> t = totals(engine().build(), <span class="jxr_string">"Ann"</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"5"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(t.get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 	}
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 	@Test <strong class="jxr_keyword">void</strong> a07_metaReportsRowsTruncationAndSkipped() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 			<strong class="jxr_keyword">var</strong> req = request(<span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 			<strong class="jxr_keyword">var</strong> r = engine().build().attach(req, s, DataTablesQuery.run(req, s), <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 			assertEquals(5L, ((Number)r.getAggregatesMeta().get(<span class="jxr_string">"rows"</span>)).longValue());
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 			assertEquals(false, r.getAggregatesMeta().get(<span class="jxr_string">"truncated"</span>));
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 			assertEquals(Map.of(<span class="jxr_string">"qty"</span>, 1L), r.getAggregatesMeta().get(<span class="jxr_string">"skipped"</span>));
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 			<strong class="jxr_keyword">var</strong> capped = engine().maxRows(2).build().attach(req, s, DataTablesQuery.run(req, s), <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 			assertEquals(2L, ((Number)capped.getAggregatesMeta().get(<span class="jxr_string">"rows"</span>)).longValue());
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 			assertEquals(<strong class="jxr_keyword">true</strong>, capped.getAggregatesMeta().get(<span class="jxr_string">"truncated"</span>));
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 			assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(capped.getAggregates().get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 		}
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 	}
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 	@Test <strong class="jxr_keyword">void</strong> a08_noKeyIsNoOp() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 			<strong class="jxr_keyword">var</strong> req = Json5.to(<span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:10,\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;id\&quot;}]}"</span>, DataTablesRequest.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 			<strong class="jxr_keyword">var</strong> r = engine().build().attach(req, s, DataTablesQuery.run(req, s), <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 			assertNull(r.getAggregates());
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 			assertNull(r.getAggregatesMeta());
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 		}
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 	}
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 	@Test <strong class="jxr_keyword">void</strong> a09_unallowedPairIsRejected() {
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 		<strong class="jxr_keyword">var</strong> e = engine().build();
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;tenant\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>));
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;name\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>));
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[5]"</span>));
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 	}
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 	@Test <strong class="jxr_keyword">void</strong> a10_cacheReusesWithinTtl() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		<strong class="jxr_keyword">var</strong> calls = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[1];
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 		<strong class="jxr_keyword">var</strong> e = engine().cacheTtl(Duration.ofMinutes(5)).tenantGuard(q -&gt; { calls[0]++; <strong class="jxr_keyword">return</strong> q; }).build();
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 		totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 		totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 		assertEquals(1, calls[0]);
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 		totals(e, <span class="jxr_string">"Ann"</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 		assertEquals(2, calls[0]);
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 	}
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 	@Test <strong class="jxr_keyword">void</strong> a11_tenantGuardNarrowsTheScan() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 		<em class="jxr_comment">// The guard keeps tenant t1 only (Ann 5, Bob 7.25), even though the request itself asks for every row.</em>
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 		<strong class="jxr_keyword">var</strong> e = engine().tenantGuard(q -&gt; q.eq(<span class="jxr_string">"tenant"</span>, <span class="jxr_string">"t1"</span>)).build();
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 		<strong class="jxr_keyword">var</strong> t = totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(t.get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		<strong class="jxr_keyword">var</strong> count = totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;count\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 		assertEquals(2L, ((Number)count.get(<span class="jxr_string">"qty"</span>)).longValue());
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 	}
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> 	@Test <strong class="jxr_keyword">void</strong> a12_providerReplacesTheScan() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		<strong class="jxr_keyword">var</strong> e = engine().provider(req -&gt; <strong class="jxr_keyword">new</strong> DataTablesAggregates.Result(Map.of(<span class="jxr_string">"qty"</span>, 99), 1L, false, Map.of())).build();
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> 		<strong class="jxr_keyword">var</strong> t = totals(e, <span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 		assertEquals(99, t.get(<span class="jxr_string">"qty"</span>));
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 	}
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 	@Test <strong class="jxr_keyword">void</strong> a13_resultsJsonShapeOmitsAggregatesWhenAbsent() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 			<strong class="jxr_keyword">var</strong> req = request(<span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;count\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 			<strong class="jxr_keyword">var</strong> with = Json.of(engine().build().attach(req, s, DataTablesQuery.run(req, s), <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 			assertTrue(with.contains(<span class="jxr_string">"\&quot;aggregates\&quot;"</span>));
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 			assertTrue(with.contains(<span class="jxr_string">"\&quot;aggregatesMeta\&quot;"</span>));
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 			<strong class="jxr_keyword">var</strong> without = Json.of(DataTablesQuery.run(req, s));
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 			assertFalse(without.contains(<span class="jxr_string">"aggregates"</span>));
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 		}
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	}
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> DataTablesRequest groupRequest(String search, String groups) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 		<strong class="jxr_keyword">var</strong> json = <span class="jxr_string">"{\&quot;draw\&quot;:1,\&quot;length\&quot;:10,\&quot;search\&quot;:{\&quot;value\&quot;:\&quot;"</span> + search + <span class="jxr_string">"\&quot;},"</span>
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 			+ <span class="jxr_string">"\&quot;columns\&quot;:[{\&quot;data\&quot;:\&quot;id\&quot;},{\&quot;data\&quot;:\&quot;name\&quot;},{\&quot;data\&quot;:\&quot;qty\&quot;},{\&quot;data\&quot;:\&quot;when\&quot;},{\&quot;data\&quot;:\&quot;tenant\&quot;}],"</span>
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 			+ <span class="jxr_string">"\&quot;juneau\&quot;:{\&quot;groups\&quot;:"</span> + groups + <span class="jxr_string">"}}"</span>;
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		<strong class="jxr_keyword">return</strong> Json5.to(json, DataTablesRequest.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	}
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> DataTablesAggregates.Builder groupEngine() {
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 		<strong class="jxr_keyword">return</strong> engine().groupable(<span class="jxr_string">"tenant"</span>, <span class="jxr_string">"name"</span>);
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 	}
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> DataTablesResults&lt;?&gt; groups(DataTablesAggregates e, String search, String groups) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 			<strong class="jxr_keyword">var</strong> req = groupRequest(search, groups);
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 			<strong class="jxr_keyword">return</strong> e.attachGroups(req, s, DataTablesQuery.run(req, s));
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 		}
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 	}
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 	@Test <strong class="jxr_keyword">void</strong> b01_groupsCountEveryRowOnceAndSumEachGroup() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		<strong class="jxr_keyword">var</strong> r = groups(groupEngine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]}"</span>);
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 		<strong class="jxr_keyword">var</strong> g = r.getGroups();
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> 		assertEquals(2, g.size());
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> 		assertEquals(List.of(<span class="jxr_string">"t1"</span>), g.get(0).get(<span class="jxr_string">"key"</span>));
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> 		assertEquals(2L, ((Number)g.get(0).get(<span class="jxr_string">"count"</span>)).longValue());
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 		assertEquals(3L, ((Number)g.get(1).get(<span class="jxr_string">"count"</span>)).longValue());
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 		<strong class="jxr_keyword">var</strong> sum = (Map&lt;?,?&gt;)g.get(0).get(<span class="jxr_string">"aggregates"</span>);
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> 		assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(sum.get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> 		assertEquals(false, r.getGroupsMeta().get(<span class="jxr_string">"overflow"</span>));
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 		assertEquals(5L, ((Number)r.getGroupsMeta().get(<span class="jxr_string">"rows"</span>)).longValue());
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> 	}
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> 
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> 	@Test <strong class="jxr_keyword">void</strong> b02_filterParityKeepsOnlyMatchingGroups() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 		<strong class="jxr_keyword">var</strong> r = groups(groupEngine().build(), <span class="jxr_string">"Ann"</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 		assertEquals(1, r.getGroups().size());
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 		assertEquals(1L, ((Number)r.getGroups().get(0).get(<span class="jxr_string">"count"</span>)).longValue());
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 	}
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 	@Test <strong class="jxr_keyword">void</strong> b03_aBlankOrNullValueIsTheNullKey() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 		<strong class="jxr_keyword">var</strong> r = groups(groupEngine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;name\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 		assertEquals(5, r.getGroups().size());
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		<strong class="jxr_keyword">var</strong> r2 = groups(groupEngine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;,\&quot;name\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 		assertEquals(5, r2.getGroups().size());
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		assertEquals(List.of(<span class="jxr_string">"t1"</span>, <span class="jxr_string">"Ann"</span>), r2.getGroups().get(0).get(<span class="jxr_string">"key"</span>));
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 	}
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 	@Test <strong class="jxr_keyword">void</strong> b04_overflowReturnsNoGroupsAndSaysSo() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 		<strong class="jxr_keyword">var</strong> r = groups(groupEngine().maxGroups(3).build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;name\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 		assertTrue(r.getGroups().isEmpty());
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, r.getGroupsMeta().get(<span class="jxr_string">"overflow"</span>));
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 	}
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 	@Test <strong class="jxr_keyword">void</strong> b05_aColumnThatIsNotGroupableIsRejected() {
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 		<strong class="jxr_keyword">var</strong> e = groupEngine().build();
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;qty\&quot;],\&quot;aggregates\&quot;:[]}"</span>));
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 	}
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 	@Test <strong class="jxr_keyword">void</strong> b06_badByListsAndBadAggregatesAreRejected() {
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 		<strong class="jxr_keyword">var</strong> e = groupEngine().build();
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[],\&quot;aggregates\&quot;:[]}"</span>));
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;,\&quot;name\&quot;,\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[]}"</span>));
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[{\&quot;column\&quot;:\&quot;name\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]}"</span>));
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[7]}"</span>));
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 	}
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 	@Test <strong class="jxr_keyword">void</strong> b07_noGroupsKeyIsANoOp() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 			<strong class="jxr_keyword">var</strong> req = request(<span class="jxr_string">""</span>, <span class="jxr_string">"[]"</span>);
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 			<strong class="jxr_keyword">var</strong> r = groupEngine().build().attachGroups(req, s, DataTablesQuery.run(req, s));
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 			assertNull(r.getGroups());
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 			assertNull(r.getGroupsMeta());
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		}
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	}
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 	@Test <strong class="jxr_keyword">void</strong> b08_tenantGuardNarrowsTheGroups() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		<strong class="jxr_keyword">var</strong> e = groupEngine().tenantGuard(q -&gt; q.eq(<span class="jxr_string">"tenant"</span>, <span class="jxr_string">"t1"</span>)).build();
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 		<strong class="jxr_keyword">var</strong> r = groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 		assertEquals(1, r.getGroups().size());
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 		assertEquals(2L, ((Number)r.getGroups().get(0).get(<span class="jxr_string">"count"</span>)).longValue());
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 	}
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 	@Test <strong class="jxr_keyword">void</strong> b09_resultsJsonShapeOmitsGroupsWhenAbsent() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 			<strong class="jxr_keyword">var</strong> req = groupRequest(<span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 			<strong class="jxr_keyword">var</strong> with = Json.of(groupEngine().build().attachGroups(req, s, DataTablesQuery.run(req, s)));
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 			assertTrue(with.contains(<span class="jxr_string">"\&quot;groups\&quot;"</span>));
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 			assertTrue(with.contains(<span class="jxr_string">"\&quot;groupsMeta\&quot;"</span>));
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 			assertFalse(Json.of(DataTablesQuery.run(req, s)).contains(<span class="jxr_string">"groups"</span>));
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 		}
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	}
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String SUM_QTY = <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]"</span>;
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> 
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Object&gt; scoped(DataTablesAggregates e, String principal, String scope) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 			<strong class="jxr_keyword">var</strong> req = request(<span class="jxr_string">""</span>, SUM_QTY);
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 			<strong class="jxr_keyword">return</strong> e.attach(req, s, DataTablesQuery.run(req, s), principal, scope).getAggregates();
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 		}
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 	}
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 	@Test <strong class="jxr_keyword">void</strong> c01_cacheIsPerScope() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> calls = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[1];
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		<strong class="jxr_keyword">var</strong> e = engine().cacheTtl(Duration.ofMinutes(5)).tenantGuard(q -&gt; { calls[0]++; <strong class="jxr_keyword">return</strong> q; }).build();
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		scoped(e, <span class="jxr_string">"p"</span>, <span class="jxr_string">"day=1"</span>);
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		scoped(e, <span class="jxr_string">"p"</span>, <span class="jxr_string">"day=1"</span>);
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 		assertEquals(1, calls[0]);
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 		scoped(e, <span class="jxr_string">"p"</span>, <span class="jxr_string">"day=2"</span>);
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 		assertEquals(2, calls[0]);
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 		scoped(e, <span class="jxr_string">"q"</span>, <span class="jxr_string">"day=2"</span>);
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		assertEquals(3, calls[0]);
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 	}
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 	@Test <strong class="jxr_keyword">void</strong> c02_noPrincipalAndNoScopeIsNeverCached() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 		<strong class="jxr_keyword">var</strong> calls = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[1];
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 		<strong class="jxr_keyword">var</strong> e = engine().cacheTtl(Duration.ofMinutes(5)).tenantGuard(q -&gt; { calls[0]++; <strong class="jxr_keyword">return</strong> q; }).build();
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		scoped(e, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		scoped(e, <strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		assertEquals(2, calls[0]);
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		scoped(e, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"s"</span>);
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> 		scoped(e, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"s"</span>);
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> 		assertEquals(3, calls[0]);
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> 	}
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> 	@Test <strong class="jxr_keyword">void</strong> c03_aNullPrincipalIsNotTheNameNull() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">var</strong> calls = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[1];
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		<strong class="jxr_keyword">var</strong> e = engine().cacheTtl(Duration.ofMinutes(5)).tenantGuard(q -&gt; { calls[0]++; <strong class="jxr_keyword">return</strong> q; }).build();
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		scoped(e, <span class="jxr_string">"null"</span>, <span class="jxr_string">"s"</span>);
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		scoped(e, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"s"</span>);
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> 		assertEquals(2, calls[0]);
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> 	}
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> 
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> 	@Test <strong class="jxr_keyword">void</strong> c04_keyDelimitersInValuesDoNotAlias() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> 		<strong class="jxr_keyword">var</strong> calls = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[1];
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> 		<strong class="jxr_keyword">var</strong> e = engine().cacheTtl(Duration.ofMinutes(5)).tenantGuard(q -&gt; { calls[0]++; <strong class="jxr_keyword">return</strong> q; }).build();
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		scoped(e, <span class="jxr_string">"a"</span>, <span class="jxr_string">"b;1:c"</span>);
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 		scoped(e, <span class="jxr_string">"a;1:b"</span>, <span class="jxr_string">"c"</span>);
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 		scoped(e, <span class="jxr_string">"a|b"</span>, <span class="jxr_string">"c"</span>);
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 		scoped(e, <span class="jxr_string">"a"</span>, <span class="jxr_string">"b|c"</span>);
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		assertEquals(4, calls[0]);
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 	}
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> 	@Test <strong class="jxr_keyword">void</strong> c05_resultMapsAreReadOnly() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 		<strong class="jxr_keyword">var</strong> e = engine().cacheTtl(Duration.ofMinutes(5)).build();
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		<strong class="jxr_keyword">var</strong> first = scoped(e, <span class="jxr_string">"p"</span>, <span class="jxr_string">"s"</span>);
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, () -&gt; first.put(<span class="jxr_string">"qty"</span>, 0));
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> 		<strong class="jxr_keyword">var</strong> second = scoped(e, <span class="jxr_string">"p"</span>, <span class="jxr_string">"s"</span>);
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> 		assertEquals(String.valueOf(first.get(<span class="jxr_string">"qty"</span>)), String.valueOf(second.get(<span class="jxr_string">"qty"</span>)));
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> 		<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> DataTablesAggregates.Result(<strong class="jxr_keyword">new</strong> HashMap&lt;&gt;(Map.of(<span class="jxr_string">"qty"</span>, 1)), 1L, false, <strong class="jxr_keyword">new</strong> HashMap&lt;&gt;());
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> 		<strong class="jxr_keyword">var</strong> values = r.values();
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, () -&gt; values.put(<span class="jxr_string">"x"</span>, 1));
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> 		<strong class="jxr_keyword">var</strong> skipped = r.skipped();
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 		assertThrows(UnsupportedOperationException.<strong class="jxr_keyword">class</strong>, () -&gt; skipped.put(<span class="jxr_string">"x"</span>, 1L));
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 	}
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">class</strong> Ts {
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> id;
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> Object when;
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> 
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> 		Ts(<strong class="jxr_keyword">int</strong> id, Object when) {
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 			<strong class="jxr_keyword">this</strong>.id = id;
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 			<strong class="jxr_keyword">this</strong>.when = when;
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		}
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">int</strong> getId() { <strong class="jxr_keyword">return</strong> id; }
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 		<strong class="jxr_keyword">public</strong> Object getWhen() { <strong class="jxr_keyword">return</strong> when; }
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 	}
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 
+<a class="jxr_linenumber" name="L366" href="#L366">366</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Object tsMax(String fn, Object...values) <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> 		<strong class="jxr_keyword">var</strong> rows = <strong class="jxr_keyword">new</strong> ArrayList&lt;Ts&gt;();
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; values.length; i++)
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> 			rows.add(<strong class="jxr_keyword">new</strong> Ts(i + 1, values[i]));
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = InMemoryBeanQueryContext.create(Ts.<strong class="jxr_keyword">class</strong>).columns(<span class="jxr_string">"id"</span>, <span class="jxr_string">"when"</span>).build().getSession(rows)) {
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 			<strong class="jxr_keyword">var</strong> req = Json5.to(<span class="jxr_string">"{draw:1,length:10,columns:[{data:'id'},{data:'when'}],juneau:{aggregates:[{column:'when',fn:'"</span> + fn + <span class="jxr_string">"'}]}}"</span>, DataTablesRequest.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 			<strong class="jxr_keyword">var</strong> e = DataTablesAggregates.create().rowIdField(<span class="jxr_string">"id"</span>).cacheTtl(Duration.ZERO).allow(<span class="jxr_string">"when"</span>, fn, <span class="jxr_string">"timestamp"</span>).build();
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> 			<strong class="jxr_keyword">return</strong> e.attach(req, s, DataTablesQuery.run(req, s), <span class="jxr_string">"p"</span>).getAggregates().get(<span class="jxr_string">"when"</span>);
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 		}
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 	}
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 	@Test <strong class="jxr_keyword">void</strong> d01_timestampMinMaxReadEveryShapeTheQueryEngineReads() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		<em class="jxr_comment">// Offset, no offset, date only, epoch milliseconds, and the matching Java types, all on one timeline.</em>
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">var</strong> max = tsMax(<span class="jxr_string">"max"</span>, <span class="jxr_string">"2026-12-01T10:00:00+02:00"</span>, <span class="jxr_string">"2026-12-01T09:30:00"</span>, LocalDate.parse(<span class="jxr_string">"2026-12-02"</span>),
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 			OffsetDateTime.parse(<span class="jxr_string">"2026-12-01T20:00:00-05:00"</span>), String.valueOf(Instant.parse(<span class="jxr_string">"2026-12-02T02:00:00Z"</span>).toEpochMilli()), LocalDateTime.parse(<span class="jxr_string">"2026-12-01T01:00:00"</span>));
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		assertEquals(<span class="jxr_string">"2026-12-02T02:00:00Z"</span>, String.valueOf(max));
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 		<strong class="jxr_keyword">var</strong> min = tsMax(<span class="jxr_string">"min"</span>, <span class="jxr_string">"2026-12-01T10:00:00+02:00"</span>, <span class="jxr_string">"2026-12-01T09:30:00"</span>, <span class="jxr_string">"2026-11-30"</span>, LocalDateTime.parse(<span class="jxr_string">"2026-12-01T01:00:00"</span>));
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> 		assertEquals(<span class="jxr_string">"2026-11-30T00:00:00Z"</span>, String.valueOf(min));
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		<em class="jxr_comment">// An offset time and a local time compare by instant: 10:00+02:00 is 08:00Z, earlier than 09:30 local (read as UTC).</em>
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		assertEquals(<span class="jxr_string">"2026-12-01T09:30:00Z"</span>, String.valueOf(tsMax(<span class="jxr_string">"max"</span>, <span class="jxr_string">"2026-12-01T10:00:00+02:00"</span>, <span class="jxr_string">"2026-12-01T09:30:00"</span>)));
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> 	}
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> 	@Test <strong class="jxr_keyword">void</strong> d02_unreadableTimestampIsSkipped() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> 		assertEquals(<span class="jxr_string">"2026-12-02T00:00:00Z"</span>, String.valueOf(tsMax(<span class="jxr_string">"max"</span>, <span class="jxr_string">"not a time"</span>, <span class="jxr_string">"-24h"</span>, <span class="jxr_string">"2026-12-02"</span>)));
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> 	}
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> 
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> 	@Test <strong class="jxr_keyword">void</strong> d03_oneColumnUnderTwoFunctionsReportsBoth() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 		<strong class="jxr_keyword">var</strong> e = engine().build();
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 			<strong class="jxr_keyword">var</strong> req = request(<span class="jxr_string">""</span>, <span class="jxr_string">"[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;},{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;max\&quot;}]"</span>);
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 			<strong class="jxr_keyword">var</strong> r = e.attach(req, s, DataTablesQuery.run(req, s), <span class="jxr_string">"p"</span>);
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> 			<em class="jxr_comment">// Backward compatible: the column's own entry is the first function's total.</em>
+<a class="jxr_linenumber" name="L398" href="#L398">398</a> 			assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(r.getAggregates().get(<span class="jxr_string">"qty"</span>)))));
+<a class="jxr_linenumber" name="L399" href="#L399">399</a> 			<strong class="jxr_keyword">var</strong> fns = (Map&lt;?,?&gt;)r.getAggregatesMeta().get(<span class="jxr_string">"functions"</span>);
+<a class="jxr_linenumber" name="L400" href="#L400">400</a> 			<strong class="jxr_keyword">var</strong> qty = (Map&lt;?,?&gt;)fns.get(<span class="jxr_string">"qty"</span>);
+<a class="jxr_linenumber" name="L401" href="#L401">401</a> 			assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"12.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(qty.get(<span class="jxr_string">"sum"</span>)))));
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> 			assertEquals(0, <strong class="jxr_keyword">new</strong> BigDecimal(<span class="jxr_string">"7.25"</span>).compareTo(<strong class="jxr_keyword">new</strong> BigDecimal(String.valueOf(qty.get(<span class="jxr_string">"max"</span>)))));
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 		}
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 		<em class="jxr_comment">// One function per column keeps the old shape with no functions entry.</em>
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = session()) {
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 			<strong class="jxr_keyword">var</strong> req = request(<span class="jxr_string">""</span>, SUM_QTY);
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> 			assertFalse(e.attach(req, s, DataTablesQuery.run(req, s), <span class="jxr_string">"p"</span>).getAggregatesMeta().containsKey(<span class="jxr_string">"functions"</span>));
+<a class="jxr_linenumber" name="L408" href="#L408">408</a> 		}
+<a class="jxr_linenumber" name="L409" href="#L409">409</a> 	}
+<a class="jxr_linenumber" name="L410" href="#L410">410</a> 
+<a class="jxr_linenumber" name="L411" href="#L411">411</a> 	@Test <strong class="jxr_keyword">void</strong> d04_groupsCarryEveryFunctionToo() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L412" href="#L412">412</a> 		<strong class="jxr_keyword">var</strong> r = groups(groupEngine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;},{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;count\&quot;}]}"</span>);
+<a class="jxr_linenumber" name="L413" href="#L413">413</a> 		<strong class="jxr_keyword">var</strong> item = r.getGroups().get(0);
+<a class="jxr_linenumber" name="L414" href="#L414">414</a> 		<strong class="jxr_keyword">var</strong> fns = (Map&lt;?,?&gt;)((Map&lt;?,?&gt;)item.get(<span class="jxr_string">"functions"</span>)).get(<span class="jxr_string">"qty"</span>);
+<a class="jxr_linenumber" name="L415" href="#L415">415</a> 		assertEquals(2L, ((Number)fns.get(<span class="jxr_string">"count"</span>)).longValue());
+<a class="jxr_linenumber" name="L416" href="#L416">416</a> 		assertNotNull(fns.get(<span class="jxr_string">"sum"</span>));
+<a class="jxr_linenumber" name="L417" href="#L417">417</a> 	}
+<a class="jxr_linenumber" name="L418" href="#L418">418</a> 
+<a class="jxr_linenumber" name="L419" href="#L419">419</a> 	@Test <strong class="jxr_keyword">void</strong> d05_groupProviderSuppliesTheGroupsUnderTheSameAllowList() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L420" href="#L420">420</a> 		<strong class="jxr_keyword">var</strong> seen = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[1];
+<a class="jxr_linenumber" name="L421" href="#L421">421</a> 		<strong class="jxr_keyword">var</strong> e = groupEngine().groupProvider(req -&gt; {
+<a class="jxr_linenumber" name="L422" href="#L422">422</a> 			seen[0]++;
+<a class="jxr_linenumber" name="L423" href="#L423">423</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> DataTablesAggregates.GroupResult(List.of(Map.of(<span class="jxr_string">"key"</span>, List.of(<span class="jxr_string">"t9"</span>), <span class="jxr_string">"count"</span>, 7L, <span class="jxr_string">"aggregates"</span>, Map.of(<span class="jxr_string">"qty"</span>, 3))), 7L, false, false);
+<a class="jxr_linenumber" name="L424" href="#L424">424</a> 		}).build();
+<a class="jxr_linenumber" name="L425" href="#L425">425</a> 		<strong class="jxr_keyword">var</strong> r = groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[{\&quot;column\&quot;:\&quot;qty\&quot;,\&quot;fn\&quot;:\&quot;sum\&quot;}]}"</span>);
+<a class="jxr_linenumber" name="L426" href="#L426">426</a> 		assertEquals(1, seen[0]);
+<a class="jxr_linenumber" name="L427" href="#L427">427</a> 		assertEquals(List.of(<span class="jxr_string">"t9"</span>), r.getGroups().get(0).get(<span class="jxr_string">"key"</span>));
+<a class="jxr_linenumber" name="L428" href="#L428">428</a> 		assertEquals(7L, ((Number)r.getGroupsMeta().get(<span class="jxr_string">"rows"</span>)).longValue());
+<a class="jxr_linenumber" name="L429" href="#L429">429</a> 		assertEquals(false, r.getGroupsMeta().get(<span class="jxr_string">"partial"</span>));
+<a class="jxr_linenumber" name="L430" href="#L430">430</a> 		<em class="jxr_comment">// The allow list still applies before the provider runs.</em>
+<a class="jxr_linenumber" name="L431" href="#L431">431</a> 		assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; groups(e, <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;qty\&quot;],\&quot;aggregates\&quot;:[]}"</span>));
+<a class="jxr_linenumber" name="L432" href="#L432">432</a> 		assertEquals(1, seen[0]);
+<a class="jxr_linenumber" name="L433" href="#L433">433</a> 	}
+<a class="jxr_linenumber" name="L434" href="#L434">434</a> 
+<a class="jxr_linenumber" name="L435" href="#L435">435</a> 	@Test <strong class="jxr_keyword">void</strong> d06_aCappedGroupScanIsFlaggedPartial() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L436" href="#L436">436</a> 		<strong class="jxr_keyword">var</strong> capped = groups(groupEngine().maxRows(2).build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L437" href="#L437">437</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, capped.getGroupsMeta().get(<span class="jxr_string">"truncated"</span>));
+<a class="jxr_linenumber" name="L438" href="#L438">438</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, capped.getGroupsMeta().get(<span class="jxr_string">"partial"</span>));
+<a class="jxr_linenumber" name="L439" href="#L439">439</a> 		<strong class="jxr_keyword">var</strong> whole = groups(groupEngine().build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;tenant\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L440" href="#L440">440</a> 		assertEquals(false, whole.getGroupsMeta().get(<span class="jxr_string">"partial"</span>));
+<a class="jxr_linenumber" name="L441" href="#L441">441</a> 		<strong class="jxr_keyword">var</strong> over = groups(groupEngine().maxGroups(3).build(), <span class="jxr_string">""</span>, <span class="jxr_string">"{\&quot;by\&quot;:[\&quot;name\&quot;],\&quot;aggregates\&quot;:[]}"</span>);
+<a class="jxr_linenumber" name="L442" href="#L442">442</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, over.getGroupsMeta().get(<span class="jxr_string">"partial"</span>));
+<a class="jxr_linenumber" name="L443" href="#L443">443</a> 	}
+<a class="jxr_linenumber" name="L444" href="#L444">444</a> }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

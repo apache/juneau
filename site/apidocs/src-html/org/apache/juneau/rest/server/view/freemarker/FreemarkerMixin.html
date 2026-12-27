@@ -216,358 +216,364 @@
 <span class="source-line-no">203</span><span id="line-203"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/FreemarkerViewSupport"&gt;FreeMarker View Support&lt;/a&gt;</span>
 <span class="source-line-no">204</span><span id="line-204"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition"&gt;REST Server — Mixins and Multi-Mount Paths&lt;/a&gt;</span>
 <span class="source-line-no">205</span><span id="line-205"> * &lt;/ul&gt;</span>
-<span class="source-line-no">206</span><span id="line-206"> *</span>
-<span class="source-line-no">207</span><span id="line-207"> * @since 10.0.0</span>
-<span class="source-line-no">208</span><span id="line-208"> */</span>
-<span class="source-line-no">209</span><span id="line-209">// @formatter:off</span>
-<span class="source-line-no">210</span><span id="line-210">@Rest(</span>
-<span class="source-line-no">211</span><span id="line-211">   responseProcessors={FreemarkerViewRenderer.class},</span>
-<span class="source-line-no">212</span><span id="line-212">   mergeResponseProcessorsIntoHost=true</span>
-<span class="source-line-no">213</span><span id="line-213">)</span>
-<span class="source-line-no">214</span><span id="line-214">public class FreemarkerMixin {</span>
-<span class="source-line-no">215</span><span id="line-215"></span>
-<span class="source-line-no">216</span><span id="line-216">   /** Default base path applied when no {@link Builder#basePath(String)} call has been made. */</span>
-<span class="source-line-no">217</span><span id="line-217">   public static final String DEFAULT_BASE_PATH = FreemarkerDispatcher.DEFAULT_BASE_PATH;</span>
-<span class="source-line-no">218</span><span id="line-218"></span>
-<span class="source-line-no">219</span><span id="line-219">   /** Default template suffix &amp;mdash; empty (literal template names, no implicit suffix). */</span>
-<span class="source-line-no">220</span><span id="line-220">   public static final String DEFAULT_TEMPLATE_SUFFIX = FreemarkerDispatcher.DEFAULT_TEMPLATE_SUFFIX;</span>
-<span class="source-line-no">221</span><span id="line-221"></span>
-<span class="source-line-no">222</span><span id="line-222">   /** Default template-cache flag &amp;mdash; {@code true} (production-safe). */</span>
-<span class="source-line-no">223</span><span id="line-223">   public static final boolean DEFAULT_CACHE_TEMPLATES = FreemarkerDispatcher.DEFAULT_CACHE_TEMPLATES;</span>
-<span class="source-line-no">224</span><span id="line-224"></span>
-<span class="source-line-no">225</span><span id="line-225">   /** Default field-exposure flag &amp;mdash; {@code true} (public-field DTOs render out of the box). */</span>
-<span class="source-line-no">226</span><span id="line-226">   public static final boolean DEFAULT_EXPOSE_FIELDS = FreemarkerDispatcher.DEFAULT_EXPOSE_FIELDS;</span>
-<span class="source-line-no">227</span><span id="line-227"></span>
-<span class="source-line-no">228</span><span id="line-228">   private static final Set&lt;Class&lt;? extends FreemarkerMixin&gt;&gt; SUBTYPES = new CopyOnWriteArraySet&lt;&gt;();</span>
-<span class="source-line-no">229</span><span id="line-229"></span>
-<span class="source-line-no">230</span><span id="line-230">   /**</span>
-<span class="source-line-no">231</span><span id="line-231">    * Registers a subclass so {@link FreemarkerViewRenderer} also finds a bean declared with that subclass as its</span>
-<span class="source-line-no">232</span><span id="line-232">    * {@code @Bean} return type.</span>
-<span class="source-line-no">233</span><span id="line-233">    *</span>
-<span class="source-line-no">234</span><span id="line-234">    * &lt;p&gt;</span>
-<span class="source-line-no">235</span><span id="line-235">    * The bean store is keyed by declared type, so without this a {@code @Bean public ConsoleFreemarkerMixin</span>
-<span class="source-line-no">236</span><span id="line-236">    * freemarker()} was not found and the renderer silently used a plain mixin. Subclasses call this from a static</span>
-<span class="source-line-no">237</span><span id="line-237">    * initializer.</span>
-<span class="source-line-no">238</span><span id="line-238">    *</span>
-<span class="source-line-no">239</span><span id="line-239">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">240</span><span id="line-240">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">241</span><span id="line-241">    *    &lt;jk&gt;public class&lt;/jk&gt; MyMixin &lt;jk&gt;extends&lt;/jk&gt; FreemarkerMixin {</span>
-<span class="source-line-no">242</span><span id="line-242">    *       &lt;jk&gt;static&lt;/jk&gt; { FreemarkerMixin.&lt;jsm&gt;registerSubtype&lt;/jsm&gt;(MyMixin.&lt;jk&gt;class&lt;/jk&gt;); }</span>
-<span class="source-line-no">243</span><span id="line-243">    *    }</span>
-<span class="source-line-no">244</span><span id="line-244">    * &lt;/p&gt;</span>
-<span class="source-line-no">245</span><span id="line-245">    *</span>
-<span class="source-line-no">246</span><span id="line-246">    * @param type The subclass. Must not be {@code null}.</span>
-<span class="source-line-no">247</span><span id="line-247">    */</span>
-<span class="source-line-no">248</span><span id="line-248">   public static void registerSubtype(Class&lt;? extends FreemarkerMixin&gt; type) {</span>
-<span class="source-line-no">249</span><span id="line-249">      if (type == null)</span>
-<span class="source-line-no">250</span><span id="line-250">         throw new IllegalArgumentException("registerSubtype(type): type must not be null.");</span>
-<span class="source-line-no">251</span><span id="line-251">      SUBTYPES.add(type);</span>
-<span class="source-line-no">252</span><span id="line-252">   }</span>
-<span class="source-line-no">253</span><span id="line-253"></span>
-<span class="source-line-no">254</span><span id="line-254">   /** @return The registered subclasses, in registration order. */</span>
-<span class="source-line-no">255</span><span id="line-255">   public static Set&lt;Class&lt;? extends FreemarkerMixin&gt;&gt; registeredSubtypes() {</span>
-<span class="source-line-no">256</span><span id="line-256">      return Collections.unmodifiableSet(SUBTYPES);</span>
-<span class="source-line-no">257</span><span id="line-257">   }</span>
-<span class="source-line-no">258</span><span id="line-258"></span>
-<span class="source-line-no">259</span><span id="line-259">   private final FreemarkerDispatcher worker;</span>
-<span class="source-line-no">260</span><span id="line-260"></span>
-<span class="source-line-no">261</span><span id="line-261">   /**</span>
-<span class="source-line-no">262</span><span id="line-262">    * Creates a new builder.</span>
-<span class="source-line-no">263</span><span id="line-263">    *</span>
-<span class="source-line-no">264</span><span id="line-264">    * @return A new builder.</span>
-<span class="source-line-no">265</span><span id="line-265">    */</span>
-<span class="source-line-no">266</span><span id="line-266">   public static Builder create() {</span>
-<span class="source-line-no">267</span><span id="line-267">      return new Builder();</span>
-<span class="source-line-no">268</span><span id="line-268">   }</span>
-<span class="source-line-no">269</span><span id="line-269"></span>
-<span class="source-line-no">270</span><span id="line-270">   /**</span>
-<span class="source-line-no">271</span><span id="line-271">    * No-arg constructor &amp;mdash; uses {@link #DEFAULT_BASE_PATH} as the base path,</span>
-<span class="source-line-no">272</span><span id="line-272">    * {@link #DEFAULT_TEMPLATE_SUFFIX} as the template suffix, and</span>
-<span class="source-line-no">273</span><span id="line-273">    * {@link #DEFAULT_CACHE_TEMPLATES} as the cache flag.</span>
-<span class="source-line-no">274</span><span id="line-274">    *</span>
-<span class="source-line-no">275</span><span id="line-275">    * &lt;p&gt;</span>
-<span class="source-line-no">276</span><span id="line-276">    * The mixin walk falls back to this constructor when the</span>
-<span class="source-line-no">277</span><span id="line-277">    * {@link org.apache.juneau.commons.inject.BeanStore BeanStore} does not have a registered</span>
-<span class="source-line-no">278</span><span id="line-278">    * {@code FreemarkerMixin} bean.</span>
-<span class="source-line-no">279</span><span id="line-279">    */</span>
-<span class="source-line-no">280</span><span id="line-280">   public FreemarkerMixin() {</span>
-<span class="source-line-no">281</span><span id="line-281">      this(create());</span>
-<span class="source-line-no">282</span><span id="line-282">   }</span>
-<span class="source-line-no">283</span><span id="line-283"></span>
-<span class="source-line-no">284</span><span id="line-284">   /**</span>
-<span class="source-line-no">285</span><span id="line-285">    * Builder constructor.</span>
-<span class="source-line-no">286</span><span id="line-286">    *</span>
-<span class="source-line-no">287</span><span id="line-287">    * @param builder The builder. Must not be {@code null}.</span>
-<span class="source-line-no">288</span><span id="line-288">    */</span>
-<span class="source-line-no">289</span><span id="line-289">   protected FreemarkerMixin(Builder builder) {</span>
-<span class="source-line-no">290</span><span id="line-290">      worker = builder.worker.build();</span>
-<span class="source-line-no">291</span><span id="line-291">   }</span>
-<span class="source-line-no">292</span><span id="line-292"></span>
-<span class="source-line-no">293</span><span id="line-293">   /**</span>
-<span class="source-line-no">294</span><span id="line-294">    * Returns the base path under which template resources are resolved.</span>
-<span class="source-line-no">295</span><span id="line-295">    *</span>
-<span class="source-line-no">296</span><span id="line-296">    * @return The base path. Never {@code null}.</span>
-<span class="source-line-no">297</span><span id="line-297">    */</span>
-<span class="source-line-no">298</span><span id="line-298">   public String getBasePath() {</span>
-<span class="source-line-no">299</span><span id="line-299">      return worker.getBasePath();</span>
-<span class="source-line-no">300</span><span id="line-300">   }</span>
-<span class="source-line-no">301</span><span id="line-301"></span>
-<span class="source-line-no">302</span><span id="line-302">   /**</span>
-<span class="source-line-no">303</span><span id="line-303">    * Returns the configured template-name suffix.</span>
-<span class="source-line-no">304</span><span id="line-304">    *</span>
-<span class="source-line-no">305</span><span id="line-305">    * @return The template suffix. Never {@code null}.</span>
-<span class="source-line-no">306</span><span id="line-306">    */</span>
-<span class="source-line-no">307</span><span id="line-307">   public String getTemplateSuffix() {</span>
-<span class="source-line-no">308</span><span id="line-308">      return worker.getTemplateSuffix();</span>
-<span class="source-line-no">309</span><span id="line-309">   }</span>
-<span class="source-line-no">310</span><span id="line-310"></span>
-<span class="source-line-no">311</span><span id="line-311">   /**</span>
-<span class="source-line-no">312</span><span id="line-312">    * Returns the template-cache flag.</span>
-<span class="source-line-no">313</span><span id="line-313">    *</span>
-<span class="source-line-no">314</span><span id="line-314">    * @return The cache flag.</span>
-<span class="source-line-no">315</span><span id="line-315">    */</span>
-<span class="source-line-no">316</span><span id="line-316">   public boolean isCacheTemplates() {</span>
-<span class="source-line-no">317</span><span id="line-317">      return worker.isCacheTemplates();</span>
-<span class="source-line-no">318</span><span id="line-318">   }</span>
-<span class="source-line-no">319</span><span id="line-319"></span>
-<span class="source-line-no">320</span><span id="line-320">   /**</span>
-<span class="source-line-no">321</span><span id="line-321">    * Returns the field-exposure flag applied to the bridge-default object wrapper.</span>
-<span class="source-line-no">322</span><span id="line-322">    *</span>
-<span class="source-line-no">323</span><span id="line-323">    * @return The field-exposure flag. Ignored once {@link #getObjectWrapper()} returns non-{@code null}.</span>
-<span class="source-line-no">324</span><span id="line-324">    */</span>
-<span class="source-line-no">325</span><span id="line-325">   public boolean isExposeFields() {</span>
-<span class="source-line-no">326</span><span id="line-326">      return worker.isExposeFields();</span>
-<span class="source-line-no">327</span><span id="line-327">   }</span>
-<span class="source-line-no">328</span><span id="line-328"></span>
-<span class="source-line-no">329</span><span id="line-329">   /**</span>
-<span class="source-line-no">330</span><span id="line-330">    * Returns the user-supplied {@link ObjectWrapper} override, if any.</span>
-<span class="source-line-no">331</span><span id="line-331">    *</span>
-<span class="source-line-no">332</span><span id="line-332">    * @return The object wrapper override, or {@code null} if the bridge builds its own default.</span>
-<span class="source-line-no">333</span><span id="line-333">    */</span>
-<span class="source-line-no">334</span><span id="line-334">   public ObjectWrapper getObjectWrapper() {</span>
-<span class="source-line-no">335</span><span id="line-335">      return worker.getObjectWrapper();</span>
-<span class="source-line-no">336</span><span id="line-336">   }</span>
-<span class="source-line-no">337</span><span id="line-337"></span>
-<span class="source-line-no">338</span><span id="line-338">   /**</span>
-<span class="source-line-no">339</span><span id="line-339">    * Appends {@link #getTemplateSuffix()} to {@code name} if not already present (idempotent).</span>
-<span class="source-line-no">340</span><span id="line-340">    *</span>
-<span class="source-line-no">341</span><span id="line-341">    * @param name The template name. Must not be {@code null}.</span>
-<span class="source-line-no">342</span><span id="line-342">    * @return The template name with the configured suffix appended (if applicable).</span>
-<span class="source-line-no">343</span><span id="line-343">    */</span>
-<span class="source-line-no">344</span><span id="line-344">   public String applyTemplateSuffix(String name) {</span>
-<span class="source-line-no">345</span><span id="line-345">      return worker.applyTemplateSuffix(name);</span>
-<span class="source-line-no">346</span><span id="line-346">   }</span>
-<span class="source-line-no">347</span><span id="line-347"></span>
-<span class="source-line-no">348</span><span id="line-348">   /**</span>
-<span class="source-line-no">349</span><span id="line-349">    * Resolves the active {@link Configuration} via the shared {@link FreemarkerDispatcher} worker.</span>
-<span class="source-line-no">350</span><span id="line-350">    *</span>
-<span class="source-line-no">351</span><span id="line-351">    * @param req The current REST request.</span>
-<span class="source-line-no">352</span><span id="line-352">    * @return The active FreeMarker configuration. Never {@code null}.</span>
-<span class="source-line-no">353</span><span id="line-353">    */</span>
-<span class="source-line-no">354</span><span id="line-354">   public Configuration resolveConfiguration(RestRequest req) {</span>
-<span class="source-line-no">355</span><span id="line-355">      return worker.resolveConfiguration(req);</span>
-<span class="source-line-no">356</span><span id="line-356">   }</span>
-<span class="source-line-no">357</span><span id="line-357"></span>
-<span class="source-line-no">358</span><span id="line-358">   /**</span>
-<span class="source-line-no">359</span><span id="line-359">    * [GET /freemarker/*] &amp;mdash; render a raw template through the FreeMarker engine.</span>
-<span class="source-line-no">360</span><span id="line-360">    *</span>
-<span class="source-line-no">361</span><span id="line-361">    * &lt;p&gt;</span>
-<span class="source-line-no">362</span><span id="line-362">    * The {@code @Path("/*") String path} captures the multi-segment trailing remainder (e.g. a</span>
-<span class="source-line-no">363</span><span id="line-363">    * request for {@code /freemarker/about.ftlh} matches the mount with</span>
-<span class="source-line-no">364</span><span id="line-364">    * {@code path = "about.ftlh"}). Delegates to the shared {@link FreemarkerDispatcher} worker</span>
-<span class="source-line-no">365</span><span id="line-365">    * (path-traversal hardening, suffix application, configuration resolution, and render).</span>
+<span class="source-line-no">206</span><span id="line-206"> */</span>
+<span class="source-line-no">207</span><span id="line-207">// @formatter:off</span>
+<span class="source-line-no">208</span><span id="line-208">@Rest(</span>
+<span class="source-line-no">209</span><span id="line-209">   responseProcessors={FreemarkerViewRenderer.class},</span>
+<span class="source-line-no">210</span><span id="line-210">   mergeResponseProcessorsIntoHost=true</span>
+<span class="source-line-no">211</span><span id="line-211">)</span>
+<span class="source-line-no">212</span><span id="line-212">public class FreemarkerMixin {</span>
+<span class="source-line-no">213</span><span id="line-213"></span>
+<span class="source-line-no">214</span><span id="line-214">   /** Default base path applied when no {@link Builder#basePath(String)} call has been made. */</span>
+<span class="source-line-no">215</span><span id="line-215">   public static final String DEFAULT_BASE_PATH = FreemarkerDispatcher.DEFAULT_BASE_PATH;</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">   /** Default template suffix &amp;mdash; empty (literal template names, no implicit suffix). */</span>
+<span class="source-line-no">218</span><span id="line-218">   public static final String DEFAULT_TEMPLATE_SUFFIX = FreemarkerDispatcher.DEFAULT_TEMPLATE_SUFFIX;</span>
+<span class="source-line-no">219</span><span id="line-219"></span>
+<span class="source-line-no">220</span><span id="line-220">   /** Default template-cache flag &amp;mdash; {@code true} (production-safe). */</span>
+<span class="source-line-no">221</span><span id="line-221">   public static final boolean DEFAULT_CACHE_TEMPLATES = FreemarkerDispatcher.DEFAULT_CACHE_TEMPLATES;</span>
+<span class="source-line-no">222</span><span id="line-222"></span>
+<span class="source-line-no">223</span><span id="line-223">   /**</span>
+<span class="source-line-no">224</span><span id="line-224">    * Default field-exposure flag &amp;mdash; {@code true} (public-field DTOs render out of the box).</span>
+<span class="source-line-no">225</span><span id="line-225">    *</span>
+<span class="source-line-no">226</span><span id="line-226">    * &lt;p&gt;</span>
+<span class="source-line-no">227</span><span id="line-227">    * When {@code true}, the {@code public} fields of the objects placed in a view's attribute map are readable from</span>
+<span class="source-line-no">228</span><span id="line-228">    * templates in addition to their getters, so any public field of a model object is visible to the template author.</span>
+<span class="source-line-no">229</span><span id="line-229">    * Pass only view-model objects that are meant to be rendered, or set this to {@code false} through the builder's</span>
+<span class="source-line-no">230</span><span id="line-230">    * {@code exposeFields(false)} so templates see getters only.</span>
+<span class="source-line-no">231</span><span id="line-231">    */</span>
+<span class="source-line-no">232</span><span id="line-232">   public static final boolean DEFAULT_EXPOSE_FIELDS = FreemarkerDispatcher.DEFAULT_EXPOSE_FIELDS;</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">   private static final Set&lt;Class&lt;? extends FreemarkerMixin&gt;&gt; SUBTYPES = new CopyOnWriteArraySet&lt;&gt;();</span>
+<span class="source-line-no">235</span><span id="line-235"></span>
+<span class="source-line-no">236</span><span id="line-236">   /**</span>
+<span class="source-line-no">237</span><span id="line-237">    * Registers a subclass so {@link FreemarkerViewRenderer} also finds a bean declared with that subclass as its</span>
+<span class="source-line-no">238</span><span id="line-238">    * {@code @Bean} return type.</span>
+<span class="source-line-no">239</span><span id="line-239">    *</span>
+<span class="source-line-no">240</span><span id="line-240">    * &lt;p&gt;</span>
+<span class="source-line-no">241</span><span id="line-241">    * The bean store is keyed by declared type, so without this a {@code @Bean public ConsoleFreemarkerMixin</span>
+<span class="source-line-no">242</span><span id="line-242">    * freemarker()} was not found and the renderer silently used a plain mixin. Subclasses call this from a static</span>
+<span class="source-line-no">243</span><span id="line-243">    * initializer.</span>
+<span class="source-line-no">244</span><span id="line-244">    *</span>
+<span class="source-line-no">245</span><span id="line-245">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">246</span><span id="line-246">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">247</span><span id="line-247">    *    &lt;jk&gt;public class&lt;/jk&gt; MyMixin &lt;jk&gt;extends&lt;/jk&gt; FreemarkerMixin {</span>
+<span class="source-line-no">248</span><span id="line-248">    *       &lt;jk&gt;static&lt;/jk&gt; { FreemarkerMixin.&lt;jsm&gt;registerSubtype&lt;/jsm&gt;(MyMixin.&lt;jk&gt;class&lt;/jk&gt;); }</span>
+<span class="source-line-no">249</span><span id="line-249">    *    }</span>
+<span class="source-line-no">250</span><span id="line-250">    * &lt;/p&gt;</span>
+<span class="source-line-no">251</span><span id="line-251">    *</span>
+<span class="source-line-no">252</span><span id="line-252">    * @param type The subclass. Must not be {@code null}.</span>
+<span class="source-line-no">253</span><span id="line-253">    */</span>
+<span class="source-line-no">254</span><span id="line-254">   public static void registerSubtype(Class&lt;? extends FreemarkerMixin&gt; type) {</span>
+<span class="source-line-no">255</span><span id="line-255">      if (type == null)</span>
+<span class="source-line-no">256</span><span id="line-256">         throw new IllegalArgumentException("registerSubtype(type): type must not be null.");</span>
+<span class="source-line-no">257</span><span id="line-257">      SUBTYPES.add(type);</span>
+<span class="source-line-no">258</span><span id="line-258">   }</span>
+<span class="source-line-no">259</span><span id="line-259"></span>
+<span class="source-line-no">260</span><span id="line-260">   /** @return The registered subclasses, in registration order. */</span>
+<span class="source-line-no">261</span><span id="line-261">   public static Set&lt;Class&lt;? extends FreemarkerMixin&gt;&gt; registeredSubtypes() {</span>
+<span class="source-line-no">262</span><span id="line-262">      return Collections.unmodifiableSet(SUBTYPES);</span>
+<span class="source-line-no">263</span><span id="line-263">   }</span>
+<span class="source-line-no">264</span><span id="line-264"></span>
+<span class="source-line-no">265</span><span id="line-265">   private final FreemarkerDispatcher worker;</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">   /**</span>
+<span class="source-line-no">268</span><span id="line-268">    * Creates a new builder.</span>
+<span class="source-line-no">269</span><span id="line-269">    *</span>
+<span class="source-line-no">270</span><span id="line-270">    * @return A new builder.</span>
+<span class="source-line-no">271</span><span id="line-271">    */</span>
+<span class="source-line-no">272</span><span id="line-272">   public static Builder create() {</span>
+<span class="source-line-no">273</span><span id="line-273">      return new Builder();</span>
+<span class="source-line-no">274</span><span id="line-274">   }</span>
+<span class="source-line-no">275</span><span id="line-275"></span>
+<span class="source-line-no">276</span><span id="line-276">   /**</span>
+<span class="source-line-no">277</span><span id="line-277">    * No-arg constructor &amp;mdash; uses {@link #DEFAULT_BASE_PATH} as the base path,</span>
+<span class="source-line-no">278</span><span id="line-278">    * {@link #DEFAULT_TEMPLATE_SUFFIX} as the template suffix, and</span>
+<span class="source-line-no">279</span><span id="line-279">    * {@link #DEFAULT_CACHE_TEMPLATES} as the cache flag.</span>
+<span class="source-line-no">280</span><span id="line-280">    *</span>
+<span class="source-line-no">281</span><span id="line-281">    * &lt;p&gt;</span>
+<span class="source-line-no">282</span><span id="line-282">    * The mixin walk falls back to this constructor when the</span>
+<span class="source-line-no">283</span><span id="line-283">    * {@link org.apache.juneau.commons.inject.BeanStore BeanStore} does not have a registered</span>
+<span class="source-line-no">284</span><span id="line-284">    * {@code FreemarkerMixin} bean.</span>
+<span class="source-line-no">285</span><span id="line-285">    */</span>
+<span class="source-line-no">286</span><span id="line-286">   public FreemarkerMixin() {</span>
+<span class="source-line-no">287</span><span id="line-287">      this(create());</span>
+<span class="source-line-no">288</span><span id="line-288">   }</span>
+<span class="source-line-no">289</span><span id="line-289"></span>
+<span class="source-line-no">290</span><span id="line-290">   /**</span>
+<span class="source-line-no">291</span><span id="line-291">    * Builder constructor.</span>
+<span class="source-line-no">292</span><span id="line-292">    *</span>
+<span class="source-line-no">293</span><span id="line-293">    * @param builder The builder. Must not be {@code null}.</span>
+<span class="source-line-no">294</span><span id="line-294">    */</span>
+<span class="source-line-no">295</span><span id="line-295">   protected FreemarkerMixin(Builder builder) {</span>
+<span class="source-line-no">296</span><span id="line-296">      worker = builder.worker.build();</span>
+<span class="source-line-no">297</span><span id="line-297">   }</span>
+<span class="source-line-no">298</span><span id="line-298"></span>
+<span class="source-line-no">299</span><span id="line-299">   /**</span>
+<span class="source-line-no">300</span><span id="line-300">    * Returns the base path under which template resources are resolved.</span>
+<span class="source-line-no">301</span><span id="line-301">    *</span>
+<span class="source-line-no">302</span><span id="line-302">    * @return The base path. Never {@code null}.</span>
+<span class="source-line-no">303</span><span id="line-303">    */</span>
+<span class="source-line-no">304</span><span id="line-304">   public String getBasePath() {</span>
+<span class="source-line-no">305</span><span id="line-305">      return worker.getBasePath();</span>
+<span class="source-line-no">306</span><span id="line-306">   }</span>
+<span class="source-line-no">307</span><span id="line-307"></span>
+<span class="source-line-no">308</span><span id="line-308">   /**</span>
+<span class="source-line-no">309</span><span id="line-309">    * Returns the configured template-name suffix.</span>
+<span class="source-line-no">310</span><span id="line-310">    *</span>
+<span class="source-line-no">311</span><span id="line-311">    * @return The template suffix. Never {@code null}.</span>
+<span class="source-line-no">312</span><span id="line-312">    */</span>
+<span class="source-line-no">313</span><span id="line-313">   public String getTemplateSuffix() {</span>
+<span class="source-line-no">314</span><span id="line-314">      return worker.getTemplateSuffix();</span>
+<span class="source-line-no">315</span><span id="line-315">   }</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">   /**</span>
+<span class="source-line-no">318</span><span id="line-318">    * Returns the template-cache flag.</span>
+<span class="source-line-no">319</span><span id="line-319">    *</span>
+<span class="source-line-no">320</span><span id="line-320">    * @return The cache flag.</span>
+<span class="source-line-no">321</span><span id="line-321">    */</span>
+<span class="source-line-no">322</span><span id="line-322">   public boolean isCacheTemplates() {</span>
+<span class="source-line-no">323</span><span id="line-323">      return worker.isCacheTemplates();</span>
+<span class="source-line-no">324</span><span id="line-324">   }</span>
+<span class="source-line-no">325</span><span id="line-325"></span>
+<span class="source-line-no">326</span><span id="line-326">   /**</span>
+<span class="source-line-no">327</span><span id="line-327">    * Returns the field-exposure flag applied to the bridge-default object wrapper.</span>
+<span class="source-line-no">328</span><span id="line-328">    *</span>
+<span class="source-line-no">329</span><span id="line-329">    * @return The field-exposure flag. Ignored once {@link #getObjectWrapper()} returns non-{@code null}.</span>
+<span class="source-line-no">330</span><span id="line-330">    */</span>
+<span class="source-line-no">331</span><span id="line-331">   public boolean isExposeFields() {</span>
+<span class="source-line-no">332</span><span id="line-332">      return worker.isExposeFields();</span>
+<span class="source-line-no">333</span><span id="line-333">   }</span>
+<span class="source-line-no">334</span><span id="line-334"></span>
+<span class="source-line-no">335</span><span id="line-335">   /**</span>
+<span class="source-line-no">336</span><span id="line-336">    * Returns the user-supplied {@link ObjectWrapper} override, if any.</span>
+<span class="source-line-no">337</span><span id="line-337">    *</span>
+<span class="source-line-no">338</span><span id="line-338">    * @return The object wrapper override, or {@code null} if the bridge builds its own default.</span>
+<span class="source-line-no">339</span><span id="line-339">    */</span>
+<span class="source-line-no">340</span><span id="line-340">   public ObjectWrapper getObjectWrapper() {</span>
+<span class="source-line-no">341</span><span id="line-341">      return worker.getObjectWrapper();</span>
+<span class="source-line-no">342</span><span id="line-342">   }</span>
+<span class="source-line-no">343</span><span id="line-343"></span>
+<span class="source-line-no">344</span><span id="line-344">   /**</span>
+<span class="source-line-no">345</span><span id="line-345">    * Appends {@link #getTemplateSuffix()} to {@code name} if not already present (idempotent).</span>
+<span class="source-line-no">346</span><span id="line-346">    *</span>
+<span class="source-line-no">347</span><span id="line-347">    * @param name The template name. Must not be {@code null}.</span>
+<span class="source-line-no">348</span><span id="line-348">    * @return The template name with the configured suffix appended (if applicable).</span>
+<span class="source-line-no">349</span><span id="line-349">    */</span>
+<span class="source-line-no">350</span><span id="line-350">   public String applyTemplateSuffix(String name) {</span>
+<span class="source-line-no">351</span><span id="line-351">      return worker.applyTemplateSuffix(name);</span>
+<span class="source-line-no">352</span><span id="line-352">   }</span>
+<span class="source-line-no">353</span><span id="line-353"></span>
+<span class="source-line-no">354</span><span id="line-354">   /**</span>
+<span class="source-line-no">355</span><span id="line-355">    * Resolves the active {@link Configuration} via the shared {@link FreemarkerDispatcher} worker.</span>
+<span class="source-line-no">356</span><span id="line-356">    *</span>
+<span class="source-line-no">357</span><span id="line-357">    * @param req The current REST request.</span>
+<span class="source-line-no">358</span><span id="line-358">    * @return The active FreeMarker configuration. Never {@code null}.</span>
+<span class="source-line-no">359</span><span id="line-359">    */</span>
+<span class="source-line-no">360</span><span id="line-360">   public Configuration resolveConfiguration(RestRequest req) {</span>
+<span class="source-line-no">361</span><span id="line-361">      return worker.resolveConfiguration(req);</span>
+<span class="source-line-no">362</span><span id="line-362">   }</span>
+<span class="source-line-no">363</span><span id="line-363"></span>
+<span class="source-line-no">364</span><span id="line-364">   /**</span>
+<span class="source-line-no">365</span><span id="line-365">    * [GET /freemarker/*] &amp;mdash; render a raw template through the FreeMarker engine.</span>
 <span class="source-line-no">366</span><span id="line-366">    *</span>
 <span class="source-line-no">367</span><span id="line-367">    * &lt;p&gt;</span>
-<span class="source-line-no">368</span><span id="line-368">    * Missing template surfaces as the engine's own {@link TemplateNotFoundException}</span>
-<span class="source-line-no">369</span><span id="line-369">    * (HTTP 500 from the renderer's catch-all); missing engine surfaces as</span>
-<span class="source-line-no">370</span><span id="line-370">    * {@link FreemarkerViewRenderer#NO_ENGINE_DIAGNOSTIC}.</span>
-<span class="source-line-no">371</span><span id="line-371">    *</span>
-<span class="source-line-no">372</span><span id="line-372">    * @param path The trailing path segment after {@code /freemarker/} (the template name</span>
-<span class="source-line-no">373</span><span id="line-373">    *    relative to the configured {@link #getBasePath() base path}; configured suffix appended</span>
-<span class="source-line-no">374</span><span id="line-374">    *    if missing).</span>
-<span class="source-line-no">375</span><span id="line-375">    * @param req The current REST request.</span>
-<span class="source-line-no">376</span><span id="line-376">    * @param res The current REST response.</span>
-<span class="source-line-no">377</span><span id="line-377">    * @throws IOException If the underlying response writer fails.</span>
-<span class="source-line-no">378</span><span id="line-378">    * @throws BasicHttpException On boundary violation (403), missing engine (500), or render</span>
-<span class="source-line-no">379</span><span id="line-379">    *    failure (500).</span>
-<span class="source-line-no">380</span><span id="line-380">    */</span>
-<span class="source-line-no">381</span><span id="line-381">   @RestGet(</span>
-<span class="source-line-no">382</span><span id="line-382">      path="/${juneau.freemarker.path:freemarker}/*",</span>
-<span class="source-line-no">383</span><span id="line-383">      summary="FreeMarker view",</span>
-<span class="source-line-no">384</span><span id="line-384">      description="Render a raw FreeMarker template under the configured base path.",</span>
-<span class="source-line-no">385</span><span id="line-385">      swagger=@OpSwagger(ignore=true)</span>
-<span class="source-line-no">386</span><span id="line-386">   )</span>
-<span class="source-line-no">387</span><span id="line-387">   public void render(@Path("/*") String path, RestRequest req, RestResponse res)</span>
-<span class="source-line-no">388</span><span id="line-388">         throws IOException, BasicHttpException {</span>
-<span class="source-line-no">389</span><span id="line-389">      worker.render(path, req, res);</span>
-<span class="source-line-no">390</span><span id="line-390">   }</span>
-<span class="source-line-no">391</span><span id="line-391"></span>
-<span class="source-line-no">392</span><span id="line-392">   /**</span>
-<span class="source-line-no">393</span><span id="line-393">    * Builder for {@link FreemarkerMixin}.</span>
-<span class="source-line-no">394</span><span id="line-394">    *</span>
-<span class="source-line-no">395</span><span id="line-395">    * &lt;p&gt;</span>
-<span class="source-line-no">396</span><span id="line-396">    * Mirrors {@link FreemarkerDispatcher.Builder}'s configuration methods on its own surface and</span>
-<span class="source-line-no">397</span><span id="line-397">    * forwards each call into a held {@link FreemarkerDispatcher.Builder} (worker-bean</span>
-<span class="source-line-no">398</span><span id="line-398">    * composition). Implements {@link ViewMixinBuilder} so {@link #basePath(String)} and</span>
-<span class="source-line-no">399</span><span id="line-399">    * {@link #cacheTemplates(boolean)} are guaranteed to transfer to the sibling JSP / Thymeleaf /</span>
-<span class="source-line-no">400</span><span id="line-400">    * Mustache bridge builders.</span>
-<span class="source-line-no">401</span><span id="line-401">    */</span>
-<span class="source-line-no">402</span><span id="line-402">   public static class Builder implements ViewMixinBuilder&lt;Builder&gt; {</span>
-<span class="source-line-no">403</span><span id="line-403"></span>
-<span class="source-line-no">404</span><span id="line-404">      private final FreemarkerDispatcher.Builder worker = FreemarkerDispatcher.create();</span>
-<span class="source-line-no">405</span><span id="line-405"></span>
-<span class="source-line-no">406</span><span id="line-406">      /** Constructor &amp;mdash; package access for {@link FreemarkerMixin#create()}. */</span>
-<span class="source-line-no">407</span><span id="line-407">      protected Builder() {}</span>
-<span class="source-line-no">408</span><span id="line-408"></span>
-<span class="source-line-no">409</span><span id="line-409">      /**</span>
-<span class="source-line-no">410</span><span id="line-410">       * Sets the classpath base path under which template resources are resolved.</span>
-<span class="source-line-no">411</span><span id="line-411">       *</span>
-<span class="source-line-no">412</span><span id="line-412">       * &lt;p&gt;</span>
-<span class="source-line-no">413</span><span id="line-413">       * Defaults to {@link FreemarkerMixin#DEFAULT_BASE_PATH "/templates/"}. A typical configured</span>
-<span class="source-line-no">414</span><span id="line-414">       * value is {@code "/templates/"} &amp;mdash; the same Spring-Boot-compatible layout</span>
-<span class="source-line-no">415</span><span id="line-415">       * convention the sibling JSP / Thymeleaf / Mustache bridges use.</span>
-<span class="source-line-no">416</span><span id="line-416">       *</span>
-<span class="source-line-no">417</span><span id="line-417">       * @param value The base path. {@code null} or blank values reset to the default</span>
-<span class="source-line-no">418</span><span id="line-418">       *    {@link FreemarkerMixin#DEFAULT_BASE_PATH}.</span>
-<span class="source-line-no">419</span><span id="line-419">       * @return This object.</span>
-<span class="source-line-no">420</span><span id="line-420">       */</span>
-<span class="source-line-no">421</span><span id="line-421">      @Override /* ViewMixinBuilder */</span>
-<span class="source-line-no">422</span><span id="line-422">      public Builder basePath(String value) {</span>
-<span class="source-line-no">423</span><span id="line-423">         worker.basePath(value);</span>
-<span class="source-line-no">424</span><span id="line-424">         return this;</span>
-<span class="source-line-no">425</span><span id="line-425">      }</span>
-<span class="source-line-no">426</span><span id="line-426"></span>
-<span class="source-line-no">427</span><span id="line-427">      /**</span>
-<span class="source-line-no">428</span><span id="line-428">       * Sets the suffix to append to template names that don't already end with it</span>
-<span class="source-line-no">429</span><span id="line-429">       * (idempotent).</span>
-<span class="source-line-no">430</span><span id="line-430">       *</span>
-<span class="source-line-no">431</span><span id="line-431">       * &lt;p&gt;</span>
-<span class="source-line-no">432</span><span id="line-432">       * Defaults to {@link FreemarkerMixin#DEFAULT_TEMPLATE_SUFFIX ""} (no implicit</span>
-<span class="source-line-no">433</span><span id="line-433">       * suffix &amp;mdash; literal template names). Typical configured values are {@code ".ftlh"}</span>
-<span class="source-line-no">434</span><span id="line-434">       * (HTML auto-escape) or {@code ".ftl"} (no auto-escape).</span>
-<span class="source-line-no">435</span><span id="line-435">       *</span>
-<span class="source-line-no">436</span><span id="line-436">       * @param value The new suffix. {@code null} resets to</span>
-<span class="source-line-no">437</span><span id="line-437">       *    {@link FreemarkerMixin#DEFAULT_TEMPLATE_SUFFIX}.</span>
-<span class="source-line-no">438</span><span id="line-438">       * @return This object.</span>
-<span class="source-line-no">439</span><span id="line-439">       */</span>
-<span class="source-line-no">440</span><span id="line-440">      public Builder templateSuffix(String value) {</span>
-<span class="source-line-no">441</span><span id="line-441">         worker.templateSuffix(value);</span>
-<span class="source-line-no">442</span><span id="line-442">         return this;</span>
-<span class="source-line-no">443</span><span id="line-443">      }</span>
-<span class="source-line-no">444</span><span id="line-444"></span>
-<span class="source-line-no">445</span><span id="line-445">      /**</span>
-<span class="source-line-no">446</span><span id="line-446">       * Sets the template-cache flag for the bridge-default configuration.</span>
-<span class="source-line-no">447</span><span id="line-447">       *</span>
-<span class="source-line-no">448</span><span id="line-448">       * &lt;p&gt;</span>
-<span class="source-line-no">449</span><span id="line-449">       * Defaults to {@link FreemarkerMixin#DEFAULT_CACHE_TEMPLATES true} (cache</span>
-<span class="source-line-no">450</span><span id="line-450">       * forever &amp;mdash; production-safe). Set {@code false} to enable dev hot-reload (FreeMarker</span>
-<span class="source-line-no">451</span><span id="line-451">       * re-checks the underlying resource on every render).</span>
-<span class="source-line-no">452</span><span id="line-452">       *</span>
-<span class="source-line-no">453</span><span id="line-453">       * &lt;p&gt;</span>
-<span class="source-line-no">454</span><span id="line-454">       * This flag only affects the bridge-default {@link Configuration}; user-supplied</span>
-<span class="source-line-no">455</span><span id="line-455">       * {@code @Bean Configuration}s are not modified.</span>
-<span class="source-line-no">456</span><span id="line-456">       *</span>
-<span class="source-line-no">457</span><span id="line-457">       * @param value The cache flag.</span>
-<span class="source-line-no">458</span><span id="line-458">       * @return This object.</span>
-<span class="source-line-no">459</span><span id="line-459">       */</span>
-<span class="source-line-no">460</span><span id="line-460">      @Override /* ViewMixinBuilder */</span>
-<span class="source-line-no">461</span><span id="line-461">      public Builder cacheTemplates(boolean value) {</span>
-<span class="source-line-no">462</span><span id="line-462">         worker.cacheTemplates(value);</span>
-<span class="source-line-no">463</span><span id="line-463">         return this;</span>
-<span class="source-line-no">464</span><span id="line-464">      }</span>
-<span class="source-line-no">465</span><span id="line-465"></span>
-<span class="source-line-no">466</span><span id="line-466">      /**</span>
-<span class="source-line-no">467</span><span id="line-467">       * Sets whether the bridge-default {@code ObjectWrapper} exposes public fields (not just</span>
-<span class="source-line-no">468</span><span id="line-468">       * JavaBean getters) to templates.</span>
-<span class="source-line-no">469</span><span id="line-469">       *</span>
-<span class="source-line-no">470</span><span id="line-470">       * &lt;p&gt;</span>
-<span class="source-line-no">471</span><span id="line-471">       * Defaults to {@link FreemarkerMixin#DEFAULT_EXPOSE_FIELDS true} so simple view-model</span>
-<span class="source-line-no">472</span><span id="line-472">       * DTOs written with public fields and no getters render their field values instead of</span>
-<span class="source-line-no">473</span><span id="line-473">       * silently resolving to {@code null}/missing (see the class-level</span>
-<span class="source-line-no">474</span><span id="line-474">       * "Public-field DTOs" section). Has no effect once {@link #objectWrapper(ObjectWrapper)}</span>
-<span class="source-line-no">475</span><span id="line-475">       * has been called with a non-{@code null} value &amp;mdash; the explicit wrapper always wins.</span>
-<span class="source-line-no">476</span><span id="line-476">       *</span>
-<span class="source-line-no">477</span><span id="line-477">       * @param value The field-exposure flag.</span>
-<span class="source-line-no">478</span><span id="line-478">       * @return This object.</span>
-<span class="source-line-no">479</span><span id="line-479">       */</span>
-<span class="source-line-no">480</span><span id="line-480">      public Builder exposeFields(boolean value) {</span>
-<span class="source-line-no">481</span><span id="line-481">         worker.exposeFields(value);</span>
-<span class="source-line-no">482</span><span id="line-482">         return this;</span>
-<span class="source-line-no">483</span><span id="line-483">      }</span>
-<span class="source-line-no">484</span><span id="line-484"></span>
-<span class="source-line-no">485</span><span id="line-485">      /**</span>
-<span class="source-line-no">486</span><span id="line-486">       * Sets a fully custom {@code ObjectWrapper} for the bridge-default configuration,</span>
-<span class="source-line-no">487</span><span id="line-487">       * overriding {@link #exposeFields(boolean)} entirely.</span>
-<span class="source-line-no">488</span><span id="line-488">       *</span>
-<span class="source-line-no">489</span><span id="line-489">       * &lt;p&gt;</span>
-<span class="source-line-no">490</span><span id="line-490">       * Escape hatch for consumers who need full control (e.g. a {@code BeansWrapper} with</span>
-<span class="source-line-no">491</span><span id="line-491">       * custom method/property exposure, or a third-party wrapper) without hand-rolling and</span>
-<span class="source-line-no">492</span><span id="line-492">       * registering a whole replacement {@code Configuration} bean.</span>
-<span class="source-line-no">493</span><span id="line-493">       *</span>
-<span class="source-line-no">494</span><span id="line-494">       * @param value The object wrapper. {@code null} reverts to the bridge-built</span>
-<span class="source-line-no">495</span><span id="line-495">       *    {@link DefaultObjectWrapper} (per {@link #exposeFields(boolean)}).</span>
-<span class="source-line-no">496</span><span id="line-496">       * @return This object.</span>
-<span class="source-line-no">497</span><span id="line-497">       */</span>
-<span class="source-line-no">498</span><span id="line-498">      public Builder objectWrapper(ObjectWrapper value) {</span>
-<span class="source-line-no">499</span><span id="line-499">         worker.objectWrapper(value);</span>
-<span class="source-line-no">500</span><span id="line-500">         return this;</span>
-<span class="source-line-no">501</span><span id="line-501">      }</span>
-<span class="source-line-no">502</span><span id="line-502"></span>
-<span class="source-line-no">503</span><span id="line-503">      /**</span>
-<span class="source-line-no">504</span><span id="line-504">       * Reads the current base path setting (test/inspection helper).</span>
-<span class="source-line-no">505</span><span id="line-505">       *</span>
-<span class="source-line-no">506</span><span id="line-506">       * @return The base path. Never {@code null}.</span>
-<span class="source-line-no">507</span><span id="line-507">       */</span>
-<span class="source-line-no">508</span><span id="line-508">      public String getBasePath() {</span>
-<span class="source-line-no">509</span><span id="line-509">         return worker.getBasePath();</span>
-<span class="source-line-no">510</span><span id="line-510">      }</span>
-<span class="source-line-no">511</span><span id="line-511"></span>
-<span class="source-line-no">512</span><span id="line-512">      /**</span>
-<span class="source-line-no">513</span><span id="line-513">       * Reads the current template-suffix setting (test/inspection helper).</span>
-<span class="source-line-no">514</span><span id="line-514">       *</span>
-<span class="source-line-no">515</span><span id="line-515">       * @return The template suffix. Never {@code null}.</span>
-<span class="source-line-no">516</span><span id="line-516">       */</span>
-<span class="source-line-no">517</span><span id="line-517">      public String getTemplateSuffix() {</span>
-<span class="source-line-no">518</span><span id="line-518">         return worker.getTemplateSuffix();</span>
-<span class="source-line-no">519</span><span id="line-519">      }</span>
-<span class="source-line-no">520</span><span id="line-520"></span>
-<span class="source-line-no">521</span><span id="line-521">      /**</span>
-<span class="source-line-no">522</span><span id="line-522">       * Reads the current cache-templates setting (test/inspection helper).</span>
-<span class="source-line-no">523</span><span id="line-523">       *</span>
-<span class="source-line-no">524</span><span id="line-524">       * @return The cache flag.</span>
-<span class="source-line-no">525</span><span id="line-525">       */</span>
-<span class="source-line-no">526</span><span id="line-526">      public boolean isCacheTemplates() {</span>
-<span class="source-line-no">527</span><span id="line-527">         return worker.isCacheTemplates();</span>
-<span class="source-line-no">528</span><span id="line-528">      }</span>
-<span class="source-line-no">529</span><span id="line-529"></span>
-<span class="source-line-no">530</span><span id="line-530">      /**</span>
-<span class="source-line-no">531</span><span id="line-531">       * Reads the current field-exposure setting (test/inspection helper).</span>
-<span class="source-line-no">532</span><span id="line-532">       *</span>
-<span class="source-line-no">533</span><span id="line-533">       * @return The field-exposure flag.</span>
-<span class="source-line-no">534</span><span id="line-534">       */</span>
-<span class="source-line-no">535</span><span id="line-535">      public boolean isExposeFields() {</span>
-<span class="source-line-no">536</span><span id="line-536">         return worker.isExposeFields();</span>
-<span class="source-line-no">537</span><span id="line-537">      }</span>
-<span class="source-line-no">538</span><span id="line-538"></span>
-<span class="source-line-no">539</span><span id="line-539">      /**</span>
-<span class="source-line-no">540</span><span id="line-540">       * Reads the current object-wrapper override (test/inspection helper).</span>
-<span class="source-line-no">541</span><span id="line-541">       *</span>
-<span class="source-line-no">542</span><span id="line-542">       * @return The object wrapper override, or {@code null} if none has been set.</span>
-<span class="source-line-no">543</span><span id="line-543">       */</span>
-<span class="source-line-no">544</span><span id="line-544">      public ObjectWrapper getObjectWrapper() {</span>
-<span class="source-line-no">545</span><span id="line-545">         return worker.getObjectWrapper();</span>
-<span class="source-line-no">546</span><span id="line-546">      }</span>
-<span class="source-line-no">547</span><span id="line-547"></span>
-<span class="source-line-no">548</span><span id="line-548">      /**</span>
-<span class="source-line-no">549</span><span id="line-549">       * Builds the {@link FreemarkerMixin}.</span>
-<span class="source-line-no">550</span><span id="line-550">       *</span>
-<span class="source-line-no">551</span><span id="line-551">       * @return A new {@link FreemarkerMixin} instance.</span>
-<span class="source-line-no">552</span><span id="line-552">       */</span>
-<span class="source-line-no">553</span><span id="line-553">      public FreemarkerMixin build() {</span>
-<span class="source-line-no">554</span><span id="line-554">         return new FreemarkerMixin(this);</span>
-<span class="source-line-no">555</span><span id="line-555">      }</span>
-<span class="source-line-no">556</span><span id="line-556">   }</span>
-<span class="source-line-no">557</span><span id="line-557">}</span>
+<span class="source-line-no">368</span><span id="line-368">    * The {@code @Path("/*") String path} captures the multi-segment trailing remainder (e.g. a</span>
+<span class="source-line-no">369</span><span id="line-369">    * request for {@code /freemarker/about.ftlh} matches the mount with</span>
+<span class="source-line-no">370</span><span id="line-370">    * {@code path = "about.ftlh"}). Delegates to the shared {@link FreemarkerDispatcher} worker</span>
+<span class="source-line-no">371</span><span id="line-371">    * (path-traversal hardening, suffix application, configuration resolution, and render).</span>
+<span class="source-line-no">372</span><span id="line-372">    *</span>
+<span class="source-line-no">373</span><span id="line-373">    * &lt;p&gt;</span>
+<span class="source-line-no">374</span><span id="line-374">    * Missing template surfaces as the engine's own {@link TemplateNotFoundException}</span>
+<span class="source-line-no">375</span><span id="line-375">    * (HTTP 500 from the renderer's catch-all); missing engine surfaces as</span>
+<span class="source-line-no">376</span><span id="line-376">    * {@link FreemarkerViewRenderer#NO_ENGINE_DIAGNOSTIC}.</span>
+<span class="source-line-no">377</span><span id="line-377">    *</span>
+<span class="source-line-no">378</span><span id="line-378">    * @param path The trailing path segment after {@code /freemarker/} (the template name</span>
+<span class="source-line-no">379</span><span id="line-379">    *    relative to the configured {@link #getBasePath() base path}; configured suffix appended</span>
+<span class="source-line-no">380</span><span id="line-380">    *    if missing).</span>
+<span class="source-line-no">381</span><span id="line-381">    * @param req The current REST request.</span>
+<span class="source-line-no">382</span><span id="line-382">    * @param res The current REST response.</span>
+<span class="source-line-no">383</span><span id="line-383">    * @throws IOException If the underlying response writer fails.</span>
+<span class="source-line-no">384</span><span id="line-384">    * @throws BasicHttpException On boundary violation (403), missing engine (500), or render</span>
+<span class="source-line-no">385</span><span id="line-385">    *    failure (500).</span>
+<span class="source-line-no">386</span><span id="line-386">    */</span>
+<span class="source-line-no">387</span><span id="line-387">   @RestGet(</span>
+<span class="source-line-no">388</span><span id="line-388">      path="/${juneau.freemarker.path:freemarker}/*",</span>
+<span class="source-line-no">389</span><span id="line-389">      summary="FreeMarker view",</span>
+<span class="source-line-no">390</span><span id="line-390">      description="Render a raw FreeMarker template under the configured base path.",</span>
+<span class="source-line-no">391</span><span id="line-391">      swagger=@OpSwagger(ignore=true)</span>
+<span class="source-line-no">392</span><span id="line-392">   )</span>
+<span class="source-line-no">393</span><span id="line-393">   public void render(@Path("/*") String path, RestRequest req, RestResponse res)</span>
+<span class="source-line-no">394</span><span id="line-394">         throws IOException, BasicHttpException {</span>
+<span class="source-line-no">395</span><span id="line-395">      worker.render(path, req, res);</span>
+<span class="source-line-no">396</span><span id="line-396">   }</span>
+<span class="source-line-no">397</span><span id="line-397"></span>
+<span class="source-line-no">398</span><span id="line-398">   /**</span>
+<span class="source-line-no">399</span><span id="line-399">    * Builder for {@link FreemarkerMixin}.</span>
+<span class="source-line-no">400</span><span id="line-400">    *</span>
+<span class="source-line-no">401</span><span id="line-401">    * &lt;p&gt;</span>
+<span class="source-line-no">402</span><span id="line-402">    * Mirrors {@link FreemarkerDispatcher.Builder}'s configuration methods on its own surface and</span>
+<span class="source-line-no">403</span><span id="line-403">    * forwards each call into a held {@link FreemarkerDispatcher.Builder} (worker-bean</span>
+<span class="source-line-no">404</span><span id="line-404">    * composition). Implements {@link ViewMixinBuilder} so {@link #basePath(String)} and</span>
+<span class="source-line-no">405</span><span id="line-405">    * {@link #cacheTemplates(boolean)} are guaranteed to transfer to the sibling JSP / Thymeleaf /</span>
+<span class="source-line-no">406</span><span id="line-406">    * Mustache bridge builders.</span>
+<span class="source-line-no">407</span><span id="line-407">    */</span>
+<span class="source-line-no">408</span><span id="line-408">   public static class Builder implements ViewMixinBuilder&lt;Builder&gt; {</span>
+<span class="source-line-no">409</span><span id="line-409"></span>
+<span class="source-line-no">410</span><span id="line-410">      private final FreemarkerDispatcher.Builder worker = FreemarkerDispatcher.create();</span>
+<span class="source-line-no">411</span><span id="line-411"></span>
+<span class="source-line-no">412</span><span id="line-412">      /** Constructor &amp;mdash; package access for {@link FreemarkerMixin#create()}. */</span>
+<span class="source-line-no">413</span><span id="line-413">      protected Builder() {}</span>
+<span class="source-line-no">414</span><span id="line-414"></span>
+<span class="source-line-no">415</span><span id="line-415">      /**</span>
+<span class="source-line-no">416</span><span id="line-416">       * Sets the classpath base path under which template resources are resolved.</span>
+<span class="source-line-no">417</span><span id="line-417">       *</span>
+<span class="source-line-no">418</span><span id="line-418">       * &lt;p&gt;</span>
+<span class="source-line-no">419</span><span id="line-419">       * Defaults to {@link FreemarkerMixin#DEFAULT_BASE_PATH "/templates/"}. A typical configured</span>
+<span class="source-line-no">420</span><span id="line-420">       * value is {@code "/templates/"} &amp;mdash; the same Spring-Boot-compatible layout</span>
+<span class="source-line-no">421</span><span id="line-421">       * convention the sibling JSP / Thymeleaf / Mustache bridges use.</span>
+<span class="source-line-no">422</span><span id="line-422">       *</span>
+<span class="source-line-no">423</span><span id="line-423">       * @param value The base path. {@code null} or blank values reset to the default</span>
+<span class="source-line-no">424</span><span id="line-424">       *    {@link FreemarkerMixin#DEFAULT_BASE_PATH}.</span>
+<span class="source-line-no">425</span><span id="line-425">       * @return This object.</span>
+<span class="source-line-no">426</span><span id="line-426">       */</span>
+<span class="source-line-no">427</span><span id="line-427">      @Override /* ViewMixinBuilder */</span>
+<span class="source-line-no">428</span><span id="line-428">      public Builder basePath(String value) {</span>
+<span class="source-line-no">429</span><span id="line-429">         worker.basePath(value);</span>
+<span class="source-line-no">430</span><span id="line-430">         return this;</span>
+<span class="source-line-no">431</span><span id="line-431">      }</span>
+<span class="source-line-no">432</span><span id="line-432"></span>
+<span class="source-line-no">433</span><span id="line-433">      /**</span>
+<span class="source-line-no">434</span><span id="line-434">       * Sets the suffix to append to template names that don't already end with it</span>
+<span class="source-line-no">435</span><span id="line-435">       * (idempotent).</span>
+<span class="source-line-no">436</span><span id="line-436">       *</span>
+<span class="source-line-no">437</span><span id="line-437">       * &lt;p&gt;</span>
+<span class="source-line-no">438</span><span id="line-438">       * Defaults to {@link FreemarkerMixin#DEFAULT_TEMPLATE_SUFFIX ""} (no implicit</span>
+<span class="source-line-no">439</span><span id="line-439">       * suffix &amp;mdash; literal template names). Typical configured values are {@code ".ftlh"}</span>
+<span class="source-line-no">440</span><span id="line-440">       * (HTML auto-escape) or {@code ".ftl"} (no auto-escape).</span>
+<span class="source-line-no">441</span><span id="line-441">       *</span>
+<span class="source-line-no">442</span><span id="line-442">       * @param value The new suffix. {@code null} resets to</span>
+<span class="source-line-no">443</span><span id="line-443">       *    {@link FreemarkerMixin#DEFAULT_TEMPLATE_SUFFIX}.</span>
+<span class="source-line-no">444</span><span id="line-444">       * @return This object.</span>
+<span class="source-line-no">445</span><span id="line-445">       */</span>
+<span class="source-line-no">446</span><span id="line-446">      public Builder templateSuffix(String value) {</span>
+<span class="source-line-no">447</span><span id="line-447">         worker.templateSuffix(value);</span>
+<span class="source-line-no">448</span><span id="line-448">         return this;</span>
+<span class="source-line-no">449</span><span id="line-449">      }</span>
+<span class="source-line-no">450</span><span id="line-450"></span>
+<span class="source-line-no">451</span><span id="line-451">      /**</span>
+<span class="source-line-no">452</span><span id="line-452">       * Sets the template-cache flag for the bridge-default configuration.</span>
+<span class="source-line-no">453</span><span id="line-453">       *</span>
+<span class="source-line-no">454</span><span id="line-454">       * &lt;p&gt;</span>
+<span class="source-line-no">455</span><span id="line-455">       * Defaults to {@link FreemarkerMixin#DEFAULT_CACHE_TEMPLATES true} (cache</span>
+<span class="source-line-no">456</span><span id="line-456">       * forever &amp;mdash; production-safe). Set {@code false} to enable dev hot-reload (FreeMarker</span>
+<span class="source-line-no">457</span><span id="line-457">       * re-checks the underlying resource on every render).</span>
+<span class="source-line-no">458</span><span id="line-458">       *</span>
+<span class="source-line-no">459</span><span id="line-459">       * &lt;p&gt;</span>
+<span class="source-line-no">460</span><span id="line-460">       * This flag only affects the bridge-default {@link Configuration}; user-supplied</span>
+<span class="source-line-no">461</span><span id="line-461">       * {@code @Bean Configuration}s are not modified.</span>
+<span class="source-line-no">462</span><span id="line-462">       *</span>
+<span class="source-line-no">463</span><span id="line-463">       * @param value The cache flag.</span>
+<span class="source-line-no">464</span><span id="line-464">       * @return This object.</span>
+<span class="source-line-no">465</span><span id="line-465">       */</span>
+<span class="source-line-no">466</span><span id="line-466">      @Override /* ViewMixinBuilder */</span>
+<span class="source-line-no">467</span><span id="line-467">      public Builder cacheTemplates(boolean value) {</span>
+<span class="source-line-no">468</span><span id="line-468">         worker.cacheTemplates(value);</span>
+<span class="source-line-no">469</span><span id="line-469">         return this;</span>
+<span class="source-line-no">470</span><span id="line-470">      }</span>
+<span class="source-line-no">471</span><span id="line-471"></span>
+<span class="source-line-no">472</span><span id="line-472">      /**</span>
+<span class="source-line-no">473</span><span id="line-473">       * Sets whether the bridge-default {@code ObjectWrapper} exposes public fields (not just</span>
+<span class="source-line-no">474</span><span id="line-474">       * JavaBean getters) to templates.</span>
+<span class="source-line-no">475</span><span id="line-475">       *</span>
+<span class="source-line-no">476</span><span id="line-476">       * &lt;p&gt;</span>
+<span class="source-line-no">477</span><span id="line-477">       * Defaults to {@link FreemarkerMixin#DEFAULT_EXPOSE_FIELDS true} so simple view-model</span>
+<span class="source-line-no">478</span><span id="line-478">       * DTOs written with public fields and no getters render their field values instead of</span>
+<span class="source-line-no">479</span><span id="line-479">       * silently resolving to {@code null}/missing (see the class-level</span>
+<span class="source-line-no">480</span><span id="line-480">       * "Public-field DTOs" section). Has no effect once {@link #objectWrapper(ObjectWrapper)}</span>
+<span class="source-line-no">481</span><span id="line-481">       * has been called with a non-{@code null} value &amp;mdash; the explicit wrapper always wins.</span>
+<span class="source-line-no">482</span><span id="line-482">       *</span>
+<span class="source-line-no">483</span><span id="line-483">       * @param value The field-exposure flag.</span>
+<span class="source-line-no">484</span><span id="line-484">       * @return This object.</span>
+<span class="source-line-no">485</span><span id="line-485">       */</span>
+<span class="source-line-no">486</span><span id="line-486">      public Builder exposeFields(boolean value) {</span>
+<span class="source-line-no">487</span><span id="line-487">         worker.exposeFields(value);</span>
+<span class="source-line-no">488</span><span id="line-488">         return this;</span>
+<span class="source-line-no">489</span><span id="line-489">      }</span>
+<span class="source-line-no">490</span><span id="line-490"></span>
+<span class="source-line-no">491</span><span id="line-491">      /**</span>
+<span class="source-line-no">492</span><span id="line-492">       * Sets a fully custom {@code ObjectWrapper} for the bridge-default configuration,</span>
+<span class="source-line-no">493</span><span id="line-493">       * overriding {@link #exposeFields(boolean)} entirely.</span>
+<span class="source-line-no">494</span><span id="line-494">       *</span>
+<span class="source-line-no">495</span><span id="line-495">       * &lt;p&gt;</span>
+<span class="source-line-no">496</span><span id="line-496">       * Escape hatch for consumers who need full control (e.g. a {@code BeansWrapper} with</span>
+<span class="source-line-no">497</span><span id="line-497">       * custom method/property exposure, or a third-party wrapper) without hand-rolling and</span>
+<span class="source-line-no">498</span><span id="line-498">       * registering a whole replacement {@code Configuration} bean.</span>
+<span class="source-line-no">499</span><span id="line-499">       *</span>
+<span class="source-line-no">500</span><span id="line-500">       * @param value The object wrapper. {@code null} reverts to the bridge-built</span>
+<span class="source-line-no">501</span><span id="line-501">       *    {@link DefaultObjectWrapper} (per {@link #exposeFields(boolean)}).</span>
+<span class="source-line-no">502</span><span id="line-502">       * @return This object.</span>
+<span class="source-line-no">503</span><span id="line-503">       */</span>
+<span class="source-line-no">504</span><span id="line-504">      public Builder objectWrapper(ObjectWrapper value) {</span>
+<span class="source-line-no">505</span><span id="line-505">         worker.objectWrapper(value);</span>
+<span class="source-line-no">506</span><span id="line-506">         return this;</span>
+<span class="source-line-no">507</span><span id="line-507">      }</span>
+<span class="source-line-no">508</span><span id="line-508"></span>
+<span class="source-line-no">509</span><span id="line-509">      /**</span>
+<span class="source-line-no">510</span><span id="line-510">       * Reads the current base path setting (test/inspection helper).</span>
+<span class="source-line-no">511</span><span id="line-511">       *</span>
+<span class="source-line-no">512</span><span id="line-512">       * @return The base path. Never {@code null}.</span>
+<span class="source-line-no">513</span><span id="line-513">       */</span>
+<span class="source-line-no">514</span><span id="line-514">      public String getBasePath() {</span>
+<span class="source-line-no">515</span><span id="line-515">         return worker.getBasePath();</span>
+<span class="source-line-no">516</span><span id="line-516">      }</span>
+<span class="source-line-no">517</span><span id="line-517"></span>
+<span class="source-line-no">518</span><span id="line-518">      /**</span>
+<span class="source-line-no">519</span><span id="line-519">       * Reads the current template-suffix setting (test/inspection helper).</span>
+<span class="source-line-no">520</span><span id="line-520">       *</span>
+<span class="source-line-no">521</span><span id="line-521">       * @return The template suffix. Never {@code null}.</span>
+<span class="source-line-no">522</span><span id="line-522">       */</span>
+<span class="source-line-no">523</span><span id="line-523">      public String getTemplateSuffix() {</span>
+<span class="source-line-no">524</span><span id="line-524">         return worker.getTemplateSuffix();</span>
+<span class="source-line-no">525</span><span id="line-525">      }</span>
+<span class="source-line-no">526</span><span id="line-526"></span>
+<span class="source-line-no">527</span><span id="line-527">      /**</span>
+<span class="source-line-no">528</span><span id="line-528">       * Reads the current cache-templates setting (test/inspection helper).</span>
+<span class="source-line-no">529</span><span id="line-529">       *</span>
+<span class="source-line-no">530</span><span id="line-530">       * @return The cache flag.</span>
+<span class="source-line-no">531</span><span id="line-531">       */</span>
+<span class="source-line-no">532</span><span id="line-532">      public boolean isCacheTemplates() {</span>
+<span class="source-line-no">533</span><span id="line-533">         return worker.isCacheTemplates();</span>
+<span class="source-line-no">534</span><span id="line-534">      }</span>
+<span class="source-line-no">535</span><span id="line-535"></span>
+<span class="source-line-no">536</span><span id="line-536">      /**</span>
+<span class="source-line-no">537</span><span id="line-537">       * Reads the current field-exposure setting (test/inspection helper).</span>
+<span class="source-line-no">538</span><span id="line-538">       *</span>
+<span class="source-line-no">539</span><span id="line-539">       * @return The field-exposure flag.</span>
+<span class="source-line-no">540</span><span id="line-540">       */</span>
+<span class="source-line-no">541</span><span id="line-541">      public boolean isExposeFields() {</span>
+<span class="source-line-no">542</span><span id="line-542">         return worker.isExposeFields();</span>
+<span class="source-line-no">543</span><span id="line-543">      }</span>
+<span class="source-line-no">544</span><span id="line-544"></span>
+<span class="source-line-no">545</span><span id="line-545">      /**</span>
+<span class="source-line-no">546</span><span id="line-546">       * Reads the current object-wrapper override (test/inspection helper).</span>
+<span class="source-line-no">547</span><span id="line-547">       *</span>
+<span class="source-line-no">548</span><span id="line-548">       * @return The object wrapper override, or {@code null} if none has been set.</span>
+<span class="source-line-no">549</span><span id="line-549">       */</span>
+<span class="source-line-no">550</span><span id="line-550">      public ObjectWrapper getObjectWrapper() {</span>
+<span class="source-line-no">551</span><span id="line-551">         return worker.getObjectWrapper();</span>
+<span class="source-line-no">552</span><span id="line-552">      }</span>
+<span class="source-line-no">553</span><span id="line-553"></span>
+<span class="source-line-no">554</span><span id="line-554">      /**</span>
+<span class="source-line-no">555</span><span id="line-555">       * Builds the {@link FreemarkerMixin}.</span>
+<span class="source-line-no">556</span><span id="line-556">       *</span>
+<span class="source-line-no">557</span><span id="line-557">       * @return A new {@link FreemarkerMixin} instance.</span>
+<span class="source-line-no">558</span><span id="line-558">       */</span>
+<span class="source-line-no">559</span><span id="line-559">      public FreemarkerMixin build() {</span>
+<span class="source-line-no">560</span><span id="line-560">         return new FreemarkerMixin(this);</span>
+<span class="source-line-no">561</span><span id="line-561">      }</span>
+<span class="source-line-no">562</span><span id="line-562">   }</span>
+<span class="source-line-no">563</span><span id="line-563">}</span>
 
 
 

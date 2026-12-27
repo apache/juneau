@@ -61,60 +61,58 @@
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment"> * 	&lt;li class='jm'&gt;{@link RestContext#resolveTopLevelPaths(Class, Object, BeanStore)}</em>
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment"> * 	&lt;li class='link'&gt;&lt;a class="doclink" href="<a href="https://juneau.apache.org/docs/topics/JuneauRestServerSpringboot" target="alexandria_uri">https://juneau.apache.org/docs/topics/JuneauRestServerSpringboot</a>"&gt;juneau-rest-server-springboot&lt;/a&gt;</em>
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment"> * &lt;/ul&gt;</em>
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment"> * @since 10.0.0</em>
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="JuneauServletRegistrations" href="../../../../../../org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#JuneauServletRegistrations">JuneauServletRegistrations</a> {
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> <a name="JuneauServletRegistrations" href="../../../../../../org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#JuneauServletRegistrations">JuneauServletRegistrations</a> {
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	<strong class="jxr_keyword">private</strong> <a name="JuneauServletRegistrations" href="../../../../../../org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#JuneauServletRegistrations">JuneauServletRegistrations</a>() {}
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	<strong class="jxr_keyword">private</strong> <a name="JuneauServletRegistrations" href="../../../../../../org/apache/juneau/rest/server/springboot/JuneauServletRegistrations.html#JuneauServletRegistrations">JuneauServletRegistrations</a>() {}
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment">	 * Builds a {@link ServletRegistrationBean} for the supplied Juneau servlet, mapping it at the</em>
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  <em class="jxr_javadoccomment">	 * top-level paths it self-declares.</em>
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  <em class="jxr_javadoccomment">	 * @param &lt;T&gt; The servlet type.</em>
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  <em class="jxr_javadoccomment">	 * @param servlet The Juneau REST servlet to register. Must not be {@code null} and must carry a</em>
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  <em class="jxr_javadoccomment">	 * 	{@link Rest @Rest} annotation that resolves to at least one</em>
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  <em class="jxr_javadoccomment">	 * 	top-level path (via {@code paths()} or a {@code getPaths()} override).</em>
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  <em class="jxr_javadoccomment">	 * @param beanStore The bean store used for SVL resolution of {@code @Rest(paths)} elements</em>
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment">	 * 	(e.g. {@code ${C:key}} / {@code ${env}} templates). May be {@code null} (SVL is then skipped;</em>
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">	 * 	literal paths pass through unchanged).</em>
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">	 * @return A registration bean mapping the servlet at its self-declared paths.</em>
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If {@code servlet} is {@code null} or resolves to no</em>
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment">	 * 	top-level paths.</em>
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> &lt;T <strong class="jxr_keyword">extends</strong> Servlet&gt; ServletRegistrationBean&lt;T&gt; forServlet(T servlet, <a name="BeanStore" href="../../../../../../org/apache/juneau/commons/inject/BeanStore.html#BeanStore">BeanStore</a> beanStore) {
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">if</strong> (servlet == <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'servlet' must not be null"</span>);
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		<strong class="jxr_keyword">var</strong> resolved = RestContext.resolveTopLevelPaths(servlet.getClass(), servlet, beanStore);
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">if</strong> (resolved.length == 0)
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Servlet %s resolves to no top-level paths; declare @Rest(paths=...) or override getPaths()."</span>, cn(servlet));
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">var</strong> mappings = <strong class="jxr_keyword">new</strong> String[resolved.length];
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; resolved.length; i++)
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  			mappings[i] = toUrlMapping(resolved[i]);
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		<strong class="jxr_keyword">var</strong> bean = <strong class="jxr_keyword">new</strong> ServletRegistrationBean&lt;&gt;(servlet, mappings);
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		bean.setName(cn(servlet));
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		<strong class="jxr_keyword">return</strong> bean;
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	}
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  <em class="jxr_javadoccomment">	 * Normalizes a resolved top-level path into a servlet URL mapping.</em>
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  <em class="jxr_javadoccomment">	 * Mirrors the microservice {@code JettyServerComponent.normalizeExactPathSpec(...)} contract:</em>
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  <em class="jxr_javadoccomment">	 * trims trailing slashes, ensures a leading slash, and leaves any {@code /*} suffix intact (so a</em>
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  <em class="jxr_javadoccomment">	 * prefix mount like {@code /jsp/*} stays a prefix mapping while an exact mount like</em>
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  <em class="jxr_javadoccomment">	 * {@code /healthz} stays exact) &amp;mdash; cross-runtime parity with the Jetty mount path.</em>
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String toUrlMapping(String rawPath) {
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		<strong class="jxr_keyword">var</strong> p = rawPath;
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">while</strong> (p.endsWith(<span class="jxr_string">"/"</span>) &amp;&amp; p.length() &gt; 1)
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 			p = p.substring(0, p.length() - 1);
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		<strong class="jxr_keyword">if</strong> (! p.startsWith(<span class="jxr_string">"/"</span>))
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> 			p = <span class="jxr_string">"/"</span> + p;
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		<strong class="jxr_keyword">return</strong> p;
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 	}
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> }
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment">	 * Builds a {@link ServletRegistrationBean} for the supplied Juneau servlet, mapping it at the</em>
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment">	 * top-level paths it self-declares.</em>
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  <em class="jxr_javadoccomment">	 * @param &lt;T&gt; The servlet type.</em>
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  <em class="jxr_javadoccomment">	 * @param servlet The Juneau REST servlet to register. Must not be {@code null} and must carry a</em>
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  <em class="jxr_javadoccomment">	 * 	{@link Rest @Rest} annotation that resolves to at least one</em>
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  <em class="jxr_javadoccomment">	 * 	top-level path (via {@code paths()} or a {@code getPaths()} override).</em>
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  <em class="jxr_javadoccomment">	 * @param beanStore The bean store used for SVL resolution of {@code @Rest(paths)} elements</em>
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  <em class="jxr_javadoccomment">	 * 	(e.g. {@code ${C:key}} / {@code ${env}} templates). May be {@code null} (SVL is then skipped;</em>
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  <em class="jxr_javadoccomment">	 * 	literal paths pass through unchanged).</em>
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment">	 * @return A registration bean mapping the servlet at its self-declared paths.</em>
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If {@code servlet} is {@code null} or resolves to no</em>
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">	 * 	top-level paths.</em>
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> &lt;T <strong class="jxr_keyword">extends</strong> Servlet&gt; ServletRegistrationBean&lt;T&gt; forServlet(T servlet, <a name="BeanStore" href="../../../../../../org/apache/juneau/commons/inject/BeanStore.html#BeanStore">BeanStore</a> beanStore) {
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">if</strong> (servlet == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Argument 'servlet' must not be null"</span>);
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">var</strong> resolved = RestContext.resolveTopLevelPaths(servlet.getClass(), servlet, beanStore);
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">if</strong> (resolved.length == 0)
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"Servlet %s resolves to no top-level paths; declare @Rest(paths=...) or override getPaths()."</span>, cn(servlet));
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">var</strong> mappings = <strong class="jxr_keyword">new</strong> String[resolved.length];
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; resolved.length; i++)
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  			mappings[i] = toUrlMapping(resolved[i]);
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">var</strong> bean = <strong class="jxr_keyword">new</strong> ServletRegistrationBean&lt;&gt;(servlet, mappings);
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		bean.setName(cn(servlet));
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		<strong class="jxr_keyword">return</strong> bean;
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  	}
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  <em class="jxr_javadoccomment">	 * Normalizes a resolved top-level path into a servlet URL mapping.</em>
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  <em class="jxr_javadoccomment">	 * Mirrors the microservice {@code JettyServerComponent.normalizeExactPathSpec(...)} contract:</em>
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  <em class="jxr_javadoccomment">	 * trims trailing slashes, ensures a leading slash, and leaves any {@code /*} suffix intact (so a</em>
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  <em class="jxr_javadoccomment">	 * prefix mount like {@code /jsp/*} stays a prefix mapping while an exact mount like</em>
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  <em class="jxr_javadoccomment">	 * {@code /healthz} stays exact) &amp;mdash; cross-runtime parity with the Jetty mount path.</em>
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String toUrlMapping(String rawPath) {
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		<strong class="jxr_keyword">var</strong> p = rawPath;
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		<strong class="jxr_keyword">while</strong> (p.endsWith(<span class="jxr_string">"/"</span>) &amp;&amp; p.length() &gt; 1)
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 			p = p.substring(0, p.length() - 1);
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">if</strong> (! p.startsWith(<span class="jxr_string">"/"</span>))
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 			p = <span class="jxr_string">"/"</span> + p;
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		<strong class="jxr_keyword">return</strong> p;
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 	}
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

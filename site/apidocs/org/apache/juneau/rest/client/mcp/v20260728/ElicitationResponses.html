@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/ElicitationResponses.html#line-40">ElicitationResponses</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/ElicitationResponses.html#line-38">ElicitationResponses</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Static helper for encoding the client's answers to server&rarr;client MCP <code>2026-07-28</code> SEP-2322
  elicitation requests back into the raw <code>inputResponses</code> wire shape a resume call expects (MRTR,
@@ -89,10 +89,6 @@ loadScripts(document, 'script');</script>
  <a href="McpClient.html#callRaw(java.lang.String,org.apache.juneau.bean.mcp.v20260728.RequestParams)"><code>McpClient.callRaw(java.lang.String, org.apache.juneau.bean.mcp.v20260728.RequestParams&lt;?&gt;)</code></a> result &mdash; the same <code>ElicitationRequests</code>/<code>ElicitationResponses</code>
  split the server side already uses (server <code>ElicitationRequests</code> builds the pause signal; server
  <code>ElicitationResponses</code> reads the resumed answers).</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>10.0.0</dd>
-</dl>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -139,7 +135,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toInputResponse(java.lang.String,org.apache.juneau.bean.mcp.v20260728.ElicitResult)">
 <h3>toInputResponse</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/ElicitationResponses.html#line-53">toInputResponse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/ElicitationResponses.html#line-51">toInputResponse</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitResult</a>&nbsp;result)</span></div>
 <div class="block">Encodes a single typed <a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728"><code>ElicitResult</code></a> into the raw <code>inputResponses</code> payload shape.</div>
 <dl class="notes">
@@ -157,7 +153,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toInputResponses(java.util.Map)">
 <h3>toInputResponses</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/ElicitationResponses.html#line-75">toInputResponses</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitResult</a>&gt;&nbsp;results)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/org/apache/juneau/rest/client/mcp/v20260728/ElicitationResponses.html#line-73">toInputResponses</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728">ElicitResult</a>&gt;&nbsp;results)</span></div>
 <div class="block">Encodes several typed <a href="../../../../bean/mcp/v20260728/ElicitResult.html" title="class in org.apache.juneau.bean.mcp.v20260728"><code>ElicitResult</code></a>s into the raw <code>inputResponses</code> payload shape a resume
  call's request bean expects (e.g. <code>CallToolRequest.setInputResponses(...)</code>).
 

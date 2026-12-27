@@ -211,7 +211,7 @@ loadScripts(document, 'script');</script>
  <p>
  <c>String</c>-to-<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link"><code>Class</code></a> conversion resolves the class without running its static initializer.  A converter
  created with <a href="#%3Cinit%3E(java.util.function.Predicate)"><code>BasicConverter(Predicate)</code></a> additionally vets each class name with the specified guard and
- rejects names the guard does not permit.  <a href="#INSTANCE"><code>INSTANCE</code></a> has no guard.
+ rejects names the guard does not permit.  <a href="#INSTANCE"><code>INSTANCE</code></a> uses the default guard, <a href="#isDefaultClassNameAllowed(java.lang.String)"><code>isDefaultClassNameAllowed(String)</code></a>.
 
  <h2 class='section'>Thread Safety:</h2>
  <p>
@@ -232,6 +232,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="#INSTANCE" class="member-name-link">INSTANCE</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Singleton instance.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_CLASS_NAME_LENGTH" class="member-name-link">MAX_CLASS_NAME_LENGTH</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Maximum accepted length of a class name by the default class-name check.</div>
 </div>
 </div>
 </section>
@@ -263,7 +268,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -280,6 +285,11 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getClassNameGuard()" class="member-name-link">getClassNameGuard</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the class-name guard of this converter.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isDefaultClassNameAllowed(java.lang.String)" class="member-name-link">isDefaultClassNameAllowed</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Built-in class-name check used when no explicit guard is configured.</div>
 </div>
 </div>
 </div>
@@ -308,6 +318,21 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <div class="block">Singleton instance.</div>
 </section>
 </li>
+<li>
+<section class="detail" id="MAX_CLASS_NAME_LENGTH">
+<h3>MAX_CLASS_NAME_LENGTH</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-175">MAX_CLASS_NAME_LENGTH</a></span></div>
+<div class="block">Maximum accepted length of a class name by the default class-name check.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../constant-values.html#org.apache.juneau.commons.conversion.BasicConverter.MAX_CLASS_NAME_LENGTH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -319,17 +344,17 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BasicConverter</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-198">BasicConverter</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-247">BasicConverter</a></span>()</div>
 <div class="block">Constructor.
 
  <p>
- Creates a converter with no class-name guard.</div>
+ Creates a converter that vets class names with <a href="#isDefaultClassNameAllowed(java.lang.String)"><code>isDefaultClassNameAllowed(String)</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(java.util.function.Predicate)">
 <h3>BasicConverter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-210">BasicConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;classNameGuard)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-259">BasicConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;classNameGuard)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -348,9 +373,27 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="isDefaultClassNameAllowed(java.lang.String)">
+<h3>isDefaultClassNameAllowed</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-201">isDefaultClassNameAllowed</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="block">Built-in class-name check used when no explicit guard is configured.
+
+ <p>
+ Returns <jk>false</jk> for names in platform-internal, reflection, invocation, scripting, management and
+ process-control packages, and for a small set of runtime-control types.  Array descriptor forms such as
+ <code>"[Ljava.lang.Runtime;"</code> and FQCN array forms are checked by their component name.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>name</code> - The candidate class name.  Can be <jk>null</jk> (returns <jk>false</jk>).</dd>
+<dt>Returns:</dt>
+<dd><jk>true</jk> if the name is permitted by default.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="getClassNameGuard()">
 <h3>getClassNameGuard</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-219">getClassNameGuard</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-268">getClassNameGuard</a></span>()</div>
 <div class="block">Returns the class-name guard of this converter.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -362,7 +405,7 @@ O&gt;&nbsp;<a href="Conversion.html" title="interface in org.apache.juneau.commo
 <section class="detail" id="findConversion(java.lang.Class,java.lang.Class)">
 <h3>findConversion</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="type-parameters">&lt;I,<wbr>
-O&gt;</span>&nbsp;<span class="return-type"><a href="Conversion.html" title="interface in org.apache.juneau.commons.conversion">Conversion</a>&lt;I,<wbr>O&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-223">findConversion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;I&gt;&nbsp;inType,
+O&gt;</span>&nbsp;<span class="return-type"><a href="Conversion.html" title="interface in org.apache.juneau.commons.conversion">Conversion</a>&lt;I,<wbr>O&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/conversion/BasicConverter.html#line-272">findConversion</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;I&gt;&nbsp;inType,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;O&gt;&nbsp;outType)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="CachingConverter.html#findConversion(java.lang.Class,java.lang.Class)">CachingConverter</a></code></span></div>
 <div class="block">Finds a conversion function from the specified input type to the specified output type.
