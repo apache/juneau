@@ -92,8 +92,8 @@ implements <a href="Widget.html" title="interface in org.apache.juneau.console.w
  This is the <a href="Widget.html" title="interface in org.apache.juneau.console.widgets"><code>Widget</code></a> marker type &mdash; the <code>juneau-console-widgets</code>
  <code>org.apache.juneau.console.widgets.Widget</code>, <b>not</b> <code>org.apache.juneau.marshall.html.HtmlWidget</code>
  (the unrelated <code>${W:...}</code> HTML header-widget SPI).  It is <b>bean-only</b>: the emitter
- (<code>CalendarTable</code>) and the <code>juneau-calendar.js</code>/<code>.css</code> runtime live in
- <code>juneau-console-views</code>, which composes this bean.  Widgets keeps no dependency on views.
+ (<code>CalendarEmitter</code> in <code>juneau-console-views</code>) composes this bean, and the
+ <code>juneau-calendar.js</code>/<code>.css</code> runtime ships in this module.  Widgets keeps no dependency on views.
 
  <p>
  The server renders the initial month grid + legend and paints real seed chips into the day cells (progressive

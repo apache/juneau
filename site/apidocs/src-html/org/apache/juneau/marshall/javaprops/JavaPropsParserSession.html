@@ -29,207 +29,253 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.marshall.javaprops;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.utils.Shorts.*;</span>
-<span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">import java.io.*;</span>
-<span class="source-line-no">022</span><span id="line-22">import java.util.*;</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.commons.bean.*;</span>
-<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.commons.reflect.*;</span>
-<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.marshall.*;</span>
-<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.marshall.parser.*;</span>
-<span class="source-line-no">028</span><span id="line-28"></span>
-<span class="source-line-no">029</span><span id="line-29">/**</span>
-<span class="source-line-no">030</span><span id="line-30"> * Session object that lives for the duration of a single use of {@link JavaPropsParser}.</span>
-<span class="source-line-no">031</span><span id="line-31"> *</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;p&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> * This class is NOT thread safe.  It is typically discarded after one-time use.</span>
-<span class="source-line-no">034</span><span id="line-34"> */</span>
-<span class="source-line-no">035</span><span id="line-35">@SuppressWarnings({</span>
-<span class="source-line-no">036</span><span id="line-36">   "java:S110", // Inheritance depth acceptable for parser session hierarchy</span>
-<span class="source-line-no">037</span><span id="line-37">   "java:S3776", // Branching is inherent to tree-to-bean parsing</span>
-<span class="source-line-no">038</span><span id="line-38">   "resource" // Closeable resources are owned by the caller's parser session.</span>
-<span class="source-line-no">039</span><span id="line-39">})</span>
-<span class="source-line-no">040</span><span id="line-40">public class JavaPropsParserSession extends ReaderParserSession {</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   /**</span>
-<span class="source-line-no">043</span><span id="line-43">    * Builder class.</span>
-<span class="source-line-no">044</span><span id="line-44">    */</span>
-<span class="source-line-no">045</span><span id="line-45">   public static class Builder extends ReaderParserSession.Builder&lt;Builder&gt; {</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">      private final JavaPropsParser ctx;</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">      /**</span>
-<span class="source-line-no">050</span><span id="line-50">       * Constructor.</span>
-<span class="source-line-no">051</span><span id="line-51">       *</span>
-<span class="source-line-no">052</span><span id="line-52">       * @param ctx The context creating this session.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">053</span><span id="line-53">       */</span>
-<span class="source-line-no">054</span><span id="line-54">      protected Builder(JavaPropsParser ctx) {</span>
-<span class="source-line-no">055</span><span id="line-55">         super(reqnn("ctx", ctx));</span>
-<span class="source-line-no">056</span><span id="line-56">         this.ctx = ctx;</span>
-<span class="source-line-no">057</span><span id="line-57">      }</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">      @Override /* Overridden from Session.Builder */</span>
-<span class="source-line-no">060</span><span id="line-60">      public JavaPropsParserSession build() {</span>
-<span class="source-line-no">061</span><span id="line-61">         return new JavaPropsParserSession(this);</span>
-<span class="source-line-no">062</span><span id="line-62">      }</span>
-<span class="source-line-no">063</span><span id="line-63">   }</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   /**</span>
-<span class="source-line-no">066</span><span id="line-66">    * Creates a new session builder.</span>
-<span class="source-line-no">067</span><span id="line-67">    *</span>
-<span class="source-line-no">068</span><span id="line-68">    * @param ctx The context creating this session.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">069</span><span id="line-69">    * @return A new builder.</span>
-<span class="source-line-no">070</span><span id="line-70">    */</span>
-<span class="source-line-no">071</span><span id="line-71">   public static Builder create(JavaPropsParser ctx) {</span>
-<span class="source-line-no">072</span><span id="line-72">      return new Builder(reqnn("ctx", ctx));</span>
-<span class="source-line-no">073</span><span id="line-73">   }</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">   private final JavaPropsParser ctx;</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">   /**</span>
-<span class="source-line-no">078</span><span id="line-78">    * Constructor.</span>
-<span class="source-line-no">079</span><span id="line-79">    *</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param builder The builder for this object.</span>
-<span class="source-line-no">081</span><span id="line-81">    */</span>
-<span class="source-line-no">082</span><span id="line-82">   protected JavaPropsParserSession(Builder builder) {</span>
-<span class="source-line-no">083</span><span id="line-83">      super(builder);</span>
-<span class="source-line-no">084</span><span id="line-84">      ctx = builder.ctx;</span>
-<span class="source-line-no">085</span><span id="line-85">   }</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   @Override /* Overridden from ParserSession */</span>
-<span class="source-line-no">088</span><span id="line-88">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException, ExecutableException {</span>
-<span class="source-line-no">089</span><span id="line-89">      try (var r = pipe.getParserReader()) { // HTT: javac adds a null check on the exceptional close path of this resource; the body only runs once r is non-null (the null reader is covered by f09_nullReaderReadsNull), so that branch cannot execute.</span>
-<span class="source-line-no">090</span><span id="line-90">         if (r == null)</span>
-<span class="source-line-no">091</span><span id="line-91">            return null;</span>
-<span class="source-line-no">092</span><span id="line-92">         JavaPropsTree tree;</span>
-<span class="source-line-no">093</span><span id="line-93">         try {</span>
-<span class="source-line-no">094</span><span id="line-94">            tree = readTree(r);</span>
-<span class="source-line-no">095</span><span id="line-95">         } catch (IOException e) {</span>
-<span class="source-line-no">096</span><span id="line-96">            throw new ParseException(this, e, "%s", e.getMessage());</span>
-<span class="source-line-no">097</span><span id="line-97">         }</span>
-<span class="source-line-no">098</span><span id="line-98">         if (tree.isEmpty())</span>
-<span class="source-line-no">099</span><span id="line-99">            return emptyDocument(type);</span>
-<span class="source-line-no">100</span><span id="line-100">         try {</span>
-<span class="source-line-no">101</span><span id="line-101">            return convertToType(prepare(tree.build(), type, null), type);</span>
-<span class="source-line-no">102</span><span id="line-102">         } catch (IOException e) {</span>
-<span class="source-line-no">103</span><span id="line-103">            throw new ParseException(this, e, "%s", e.getMessage());</span>
-<span class="source-line-no">104</span><span id="line-104">         }</span>
-<span class="source-line-no">105</span><span id="line-105">      }</span>
-<span class="source-line-no">106</span><span id="line-106">   }</span>
-<span class="source-line-no">107</span><span id="line-107"></span>
-<span class="source-line-no">108</span><span id="line-108">   /*</span>
-<span class="source-line-no">109</span><span id="line-109">    * Prepares the tree for convertToType().  String leaves that target a byte[] are replaced with their decoded</span>
-<span class="source-line-no">110</span><span id="line-110">    * bytes, and maps carrying a bean type name entry are converted to the named bean class, bottom up.  All other</span>
-<span class="source-line-no">111</span><span id="line-111">    * leaves stay strings and are converted by convertToType().  The walk follows the container structure of the</span>
-<span class="source-line-no">112</span><span id="line-112">    * input, so its depth is bounded by the key-depth limit enforced while reading.</span>
-<span class="source-line-no">113</span><span id="line-113">    */</span>
-<span class="source-line-no">114</span><span id="line-114">   @SuppressWarnings({</span>
-<span class="source-line-no">115</span><span id="line-115">      "java:S9411", // The element conversion throws the checked ParseException, which List.replaceAll() cannot propagate</span>
-<span class="source-line-no">116</span><span id="line-116">      "unchecked" // The containers were created by JavaPropsTree as LinkedHashMap&lt;String,Object&gt; and ArrayList&lt;Object&gt;.</span>
-<span class="source-line-no">117</span><span id="line-117">   })</span>
-<span class="source-line-no">118</span><span id="line-118">   private Object prepare(Object node, ClassMeta&lt;?&gt; type, BeanPropertyMeta pMeta) throws ParseException {</span>
-<span class="source-line-no">119</span><span id="line-119">      if (node == null)</span>
-<span class="source-line-no">120</span><span id="line-120">         return node;</span>
-<span class="source-line-no">121</span><span id="line-121">      if (type.isOptional()) {</span>
-<span class="source-line-no">122</span><span id="line-122">         var et = type.getElementType();</span>
-<span class="source-line-no">123</span><span id="line-123">         return o(convert(prepare(node, et, pMeta), et));</span>
-<span class="source-line-no">124</span><span id="line-124">      }</span>
-<span class="source-line-no">125</span><span id="line-125">      if (node instanceof String str) {</span>
-<span class="source-line-no">126</span><span id="line-126">         if (type.isByteArray() &amp;&amp; type.getSwap(this) == null) {</span>
-<span class="source-line-no">127</span><span id="line-127">            try {</span>
-<span class="source-line-no">128</span><span id="line-128">               return BinaryFormat.BASE64.parse(str);</span>
-<span class="source-line-no">129</span><span id="line-129">            } catch (IllegalArgumentException e) {</span>
-<span class="source-line-no">130</span><span id="line-130">               throw new ParseException(this, e, "Invalid base64 value");</span>
-<span class="source-line-no">131</span><span id="line-131">            }</span>
-<span class="source-line-no">132</span><span id="line-132">         }</span>
-<span class="source-line-no">133</span><span id="line-133">         // A non-static member class needs its enclosing bean, which only exists once the parent is built, so leave the string for convertToType().</span>
-<span class="source-line-no">134</span><span id="line-134">         if (type.isObject() || (type.isMemberClass() &amp;&amp; type.isNotStatic()))</span>
-<span class="source-line-no">135</span><span id="line-135">            return node;</span>
-<span class="source-line-no">136</span><span id="line-136">         return convertAttrToType(getOuter(), str, type);</span>
-<span class="source-line-no">137</span><span id="line-137">      }</span>
-<span class="source-line-no">138</span><span id="line-138">      if (type.getSwap(this) != null)</span>
-<span class="source-line-no">139</span><span id="line-139">         return node;</span>
-<span class="source-line-no">140</span><span id="line-140">      if (node instanceof Map m) {</span>
-<span class="source-line-no">141</span><span id="line-141">         Map&lt;String,Object&gt; map = m;</span>
-<span class="source-line-no">142</span><span id="line-142">         prepareEntries(map, type, pMeta);</span>
-<span class="source-line-no">143</span><span id="line-143">         var typeKey = getBeanTypePropertyName(type);</span>
-<span class="source-line-no">144</span><span id="line-144">         if (map.get(typeKey) instanceof String tn) {</span>
-<span class="source-line-no">145</span><span id="line-145">            var cm = getClassMeta(tn, pMeta, type);</span>
-<span class="source-line-no">146</span><span id="line-146">            if (nn(cm)) {</span>
-<span class="source-line-no">147</span><span id="line-147">               map.remove(typeKey);</span>
-<span class="source-line-no">148</span><span id="line-148">               if (cm != type)</span>
-<span class="source-line-no">149</span><span id="line-149">                  prepareEntries(map, cm, pMeta);</span>
-<span class="source-line-no">150</span><span id="line-150">               return convertToType(map, cm);</span>
-<span class="source-line-no">151</span><span id="line-151">            }</span>
-<span class="source-line-no">152</span><span id="line-152">         }</span>
-<span class="source-line-no">153</span><span id="line-153">      } else if (node instanceof List l) {</span>
-<span class="source-line-no">154</span><span id="line-154">         var et = type.isCollection() || type.isArray() ? type.getElementType() : object();</span>
-<span class="source-line-no">155</span><span id="line-155">         for (var i = 0; i &lt; l.size(); i++)</span>
-<span class="source-line-no">156</span><span id="line-156">            l.set(i, convert(prepare(l.get(i), et, pMeta), et));</span>
-<span class="source-line-no">157</span><span id="line-157">      }</span>
-<span class="source-line-no">158</span><span id="line-158">      return node;</span>
-<span class="source-line-no">159</span><span id="line-159">   }</span>
-<span class="source-line-no">160</span><span id="line-160"></span>
-<span class="source-line-no">161</span><span id="line-161">   /*</span>
-<span class="source-line-no">162</span><span id="line-162">    * Converts a prepared node to its declared type one level at a time, because convertToType() does not convert the</span>
-<span class="source-line-no">163</span><span id="line-163">    * elements of nested generic collections on its own.</span>
-<span class="source-line-no">164</span><span id="line-164">    */</span>
-<span class="source-line-no">165</span><span id="line-165">   private Object convert(Object o, ClassMeta&lt;?&gt; type) throws ParseException {</span>
-<span class="source-line-no">166</span><span id="line-166">      if (o == null)</span>
-<span class="source-line-no">167</span><span id="line-167">         return type.isOptional() ? Optional.empty() : null;</span>
-<span class="source-line-no">168</span><span id="line-168">      return type.isObject() || o instanceof Optional ? o : convertToType(o, type);</span>
-<span class="source-line-no">169</span><span id="line-169">   }</span>
-<span class="source-line-no">170</span><span id="line-170"></span>
-<span class="source-line-no">171</span><span id="line-171">   private void prepareEntries(Map&lt;String,Object&gt; map, ClassMeta&lt;?&gt; type, BeanPropertyMeta pMeta) throws ParseException {</span>
-<span class="source-line-no">172</span><span id="line-172">      if (type.isBean()) {</span>
-<span class="source-line-no">173</span><span id="line-173">         var bm = type.getBeanMeta();</span>
-<span class="source-line-no">174</span><span id="line-174">         for (var e : map.entrySet()) {</span>
-<span class="source-line-no">175</span><span id="line-175">            var pm = bm.getPropertyMeta(e.getKey());</span>
-<span class="source-line-no">176</span><span id="line-176">            if (nn(pm))</span>
-<span class="source-line-no">177</span><span id="line-177">               e.setValue(convert(prepare(e.getValue(), (ClassMeta&lt;?&gt;)pm.getBeanInfo(), pm), (ClassMeta&lt;?&gt;)pm.getBeanInfo()));</span>
-<span class="source-line-no">178</span><span id="line-178">         }</span>
-<span class="source-line-no">179</span><span id="line-179">      } else {</span>
-<span class="source-line-no">180</span><span id="line-180">         var vt = type.isMap() ? type.getValueType() : object();</span>
-<span class="source-line-no">181</span><span id="line-181">         for (var e : map.entrySet())</span>
-<span class="source-line-no">182</span><span id="line-182">            e.setValue(convert(prepare(e.getValue(), vt, pMeta), vt));</span>
-<span class="source-line-no">183</span><span id="line-183">      }</span>
-<span class="source-line-no">184</span><span id="line-184">   }</span>
-<span class="source-line-no">185</span><span id="line-185"></span>
-<span class="source-line-no">186</span><span id="line-186">   /*</span>
-<span class="source-line-no">187</span><span id="line-187">    * An empty document has no lines, which is how the serializer writes a null, an empty collection and an empty</span>
-<span class="source-line-no">188</span><span id="line-188">    * map, so it reads back as the empty container when the target type is one and as null otherwise.</span>
-<span class="source-line-no">189</span><span id="line-189">    */</span>
-<span class="source-line-no">190</span><span id="line-190">   private &lt;T&gt; T emptyDocument(ClassMeta&lt;T&gt; type) throws ParseException {</span>
-<span class="source-line-no">191</span><span id="line-191">      if (type.isCollection() || type.isArray())</span>
-<span class="source-line-no">192</span><span id="line-192">         return convertToType(new ArrayList&lt;Object&gt;(), type);</span>
-<span class="source-line-no">193</span><span id="line-193">      if (type.isMap() || type.isBean())</span>
-<span class="source-line-no">194</span><span id="line-194">         return convertToType(newGenericMap(), type);</span>
-<span class="source-line-no">195</span><span id="line-195">      return null;</span>
-<span class="source-line-no">196</span><span id="line-196">   }</span>
-<span class="source-line-no">197</span><span id="line-197"></span>
-<span class="source-line-no">198</span><span id="line-198">   private JavaPropsTree readTree(Reader r) throws IOException {</span>
-<span class="source-line-no">199</span><span id="line-199">      var lines = new JavaPropsLineReader(r, ctx.getMaxLineLength());</span>
-<span class="source-line-no">200</span><span id="line-200">      var tree = new JavaPropsTree(this::newGenericMap);</span>
-<span class="source-line-no">201</span><span id="line-201">      var maxKey = ctx.getMaxKeyLength();</span>
-<span class="source-line-no">202</span><span id="line-202">      var maxDepth = getMaxParseDepth();</span>
-<span class="source-line-no">203</span><span id="line-203">      for (var e = lines.next(); e != null; e = lines.next()) {</span>
-<span class="source-line-no">204</span><span id="line-204">         var key = e.key();</span>
-<span class="source-line-no">205</span><span id="line-205">         if (maxKey &gt; 0 &amp;&amp; key.length() &gt; maxKey)</span>
-<span class="source-line-no">206</span><span id="line-206">            throw ioex("Key at line %s exceeds maximum allowed length %s", e.line(), maxKey);</span>
-<span class="source-line-no">207</span><span id="line-207">         List&lt;Object&gt; path = JavaPropsPath.split(key, maxDepth);</span>
-<span class="source-line-no">208</span><span id="line-208">         var value = e.hasValue() ? e.value() : null;</span>
-<span class="source-line-no">209</span><span id="line-209">         if (isTrimStrings()) {</span>
-<span class="source-line-no">210</span><span id="line-210">            path = path.stream().map(p -&gt; p instanceof String str ? str.trim() : p).toList();</span>
-<span class="source-line-no">211</span><span id="line-211">            if (path.stream().anyMatch(p -&gt; p instanceof String str &amp;&amp; str.isEmpty()))</span>
-<span class="source-line-no">212</span><span id="line-212">               throw ioex("Empty name in key '%s'", key);</span>
-<span class="source-line-no">213</span><span id="line-213">            value = tr(value);</span>
-<span class="source-line-no">214</span><span id="line-214">         }</span>
-<span class="source-line-no">215</span><span id="line-215">         tree.put(path, value);</span>
-<span class="source-line-no">216</span><span id="line-216">      }</span>
-<span class="source-line-no">217</span><span id="line-217">      return tree;</span>
-<span class="source-line-no">218</span><span id="line-218">   }</span>
-<span class="source-line-no">219</span><span id="line-219">}</span>
+<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.function.Suppliers.*;</span>
+<span class="source-line-no">020</span><span id="line-20">import static org.apache.juneau.commons.utils.Shorts.*;</span>
+<span class="source-line-no">021</span><span id="line-21"></span>
+<span class="source-line-no">022</span><span id="line-22">import java.io.*;</span>
+<span class="source-line-no">023</span><span id="line-23">import java.util.*;</span>
+<span class="source-line-no">024</span><span id="line-24"></span>
+<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.commons.bean.*;</span>
+<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.commons.function.*;</span>
+<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.commons.reflect.*;</span>
+<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.marshall.*;</span>
+<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.marshall.json.*;</span>
+<span class="source-line-no">030</span><span id="line-30">import org.apache.juneau.marshall.json5.*;</span>
+<span class="source-line-no">031</span><span id="line-31">import org.apache.juneau.marshall.parser.*;</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">/**</span>
+<span class="source-line-no">034</span><span id="line-34"> * Session object that lives for the duration of a single use of {@link JavaPropsParser}.</span>
+<span class="source-line-no">035</span><span id="line-35"> *</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;p&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> * This class is NOT thread safe.  It is typically discarded after one-time use.</span>
+<span class="source-line-no">038</span><span id="line-38"> */</span>
+<span class="source-line-no">039</span><span id="line-39">@SuppressWarnings({</span>
+<span class="source-line-no">040</span><span id="line-40">   "java:S110", // Inheritance depth acceptable for parser session hierarchy</span>
+<span class="source-line-no">041</span><span id="line-41">   "java:S3776", // Branching is inherent to tree-to-bean parsing</span>
+<span class="source-line-no">042</span><span id="line-42">   "resource" // Closeable resources are owned by the caller's parser session.</span>
+<span class="source-line-no">043</span><span id="line-43">})</span>
+<span class="source-line-no">044</span><span id="line-44">public class JavaPropsParserSession extends ReaderParserSession {</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   /**</span>
+<span class="source-line-no">047</span><span id="line-47">    * Builder class.</span>
+<span class="source-line-no">048</span><span id="line-48">    */</span>
+<span class="source-line-no">049</span><span id="line-49">   public static class Builder extends ReaderParserSession.Builder&lt;Builder&gt; {</span>
+<span class="source-line-no">050</span><span id="line-50"></span>
+<span class="source-line-no">051</span><span id="line-51">      private final JavaPropsParser ctx;</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">      /**</span>
+<span class="source-line-no">054</span><span id="line-54">       * Constructor.</span>
+<span class="source-line-no">055</span><span id="line-55">       *</span>
+<span class="source-line-no">056</span><span id="line-56">       * @param ctx The context creating this session.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">057</span><span id="line-57">       */</span>
+<span class="source-line-no">058</span><span id="line-58">      protected Builder(JavaPropsParser ctx) {</span>
+<span class="source-line-no">059</span><span id="line-59">         super(reqnn("ctx", ctx));</span>
+<span class="source-line-no">060</span><span id="line-60">         this.ctx = ctx;</span>
+<span class="source-line-no">061</span><span id="line-61">      }</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">      @Override /* Overridden from Session.Builder */</span>
+<span class="source-line-no">064</span><span id="line-64">      public JavaPropsParserSession build() {</span>
+<span class="source-line-no">065</span><span id="line-65">         return new JavaPropsParserSession(this);</span>
+<span class="source-line-no">066</span><span id="line-66">      }</span>
+<span class="source-line-no">067</span><span id="line-67">   }</span>
+<span class="source-line-no">068</span><span id="line-68"></span>
+<span class="source-line-no">069</span><span id="line-69">   /**</span>
+<span class="source-line-no">070</span><span id="line-70">    * Creates a new session builder.</span>
+<span class="source-line-no">071</span><span id="line-71">    *</span>
+<span class="source-line-no">072</span><span id="line-72">    * @param ctx The context creating this session.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">073</span><span id="line-73">    * @return A new builder.</span>
+<span class="source-line-no">074</span><span id="line-74">    */</span>
+<span class="source-line-no">075</span><span id="line-75">   public static Builder create(JavaPropsParser ctx) {</span>
+<span class="source-line-no">076</span><span id="line-76">      return new Builder(reqnn("ctx", ctx));</span>
+<span class="source-line-no">077</span><span id="line-77">   }</span>
+<span class="source-line-no">078</span><span id="line-78"></span>
+<span class="source-line-no">079</span><span id="line-79">   private final JavaPropsParser ctx;</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">   // Reads collapsed values.  Built on first use from this session's settings, so a document without collapsed values never builds it.</span>
+<span class="source-line-no">082</span><span id="line-82">   private final Memoizer&lt;JsonParser&gt; collapsedParser = memoizer(() -&gt; {</span>
+<span class="source-line-no">083</span><span id="line-83">      var b = Json5Parser.create().marshallingContext((MarshallingContext)getContext());</span>
+<span class="source-line-no">084</span><span id="line-84">      if (isTrimStrings())</span>
+<span class="source-line-no">085</span><span id="line-85">         b = b.trimStrings();</span>
+<span class="source-line-no">086</span><span id="line-86">      if (isIncludeInputInErrors())</span>
+<span class="source-line-no">087</span><span id="line-87">         b = b.includeInputInErrors();</span>
+<span class="source-line-no">088</span><span id="line-88">      if (nn(getNulls()) &amp;&amp; getNulls() != Nulls.NOT_SET)</span>
+<span class="source-line-no">089</span><span id="line-89">         b = b.nulls(getNulls());</span>
+<span class="source-line-no">090</span><span id="line-90">      return b.build();</span>
+<span class="source-line-no">091</span><span id="line-91">   });</span>
+<span class="source-line-no">092</span><span id="line-92"></span>
+<span class="source-line-no">093</span><span id="line-93">   /**</span>
+<span class="source-line-no">094</span><span id="line-94">    * Constructor.</span>
+<span class="source-line-no">095</span><span id="line-95">    *</span>
+<span class="source-line-no">096</span><span id="line-96">    * @param builder The builder for this object.</span>
+<span class="source-line-no">097</span><span id="line-97">    */</span>
+<span class="source-line-no">098</span><span id="line-98">   protected JavaPropsParserSession(Builder builder) {</span>
+<span class="source-line-no">099</span><span id="line-99">      super(builder);</span>
+<span class="source-line-no">100</span><span id="line-100">      ctx = builder.ctx;</span>
+<span class="source-line-no">101</span><span id="line-101">   }</span>
+<span class="source-line-no">102</span><span id="line-102"></span>
+<span class="source-line-no">103</span><span id="line-103">   @Override /* Overridden from ParserSession */</span>
+<span class="source-line-no">104</span><span id="line-104">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException, ExecutableException {</span>
+<span class="source-line-no">105</span><span id="line-105">      try (var r = pipe.getParserReader()) { // HTT: javac adds a null check on the exceptional close path of this resource; the body only runs once r is non-null (the null reader is covered by f09_nullReaderReadsNull), so that branch cannot execute.</span>
+<span class="source-line-no">106</span><span id="line-106">         if (r == null)</span>
+<span class="source-line-no">107</span><span id="line-107">            return null;</span>
+<span class="source-line-no">108</span><span id="line-108">         JavaPropsTree tree;</span>
+<span class="source-line-no">109</span><span id="line-109">         try {</span>
+<span class="source-line-no">110</span><span id="line-110">            tree = readTree(r);</span>
+<span class="source-line-no">111</span><span id="line-111">         } catch (IOException e) {</span>
+<span class="source-line-no">112</span><span id="line-112">            throw new ParseException(this, e, "%s", e.getMessage());</span>
+<span class="source-line-no">113</span><span id="line-113">         }</span>
+<span class="source-line-no">114</span><span id="line-114">         if (tree.isEmpty())</span>
+<span class="source-line-no">115</span><span id="line-115">            return emptyDocument(type);</span>
+<span class="source-line-no">116</span><span id="line-116">         try {</span>
+<span class="source-line-no">117</span><span id="line-117">            return convertToType(prepare(tree.build(), type, null), type);</span>
+<span class="source-line-no">118</span><span id="line-118">         } catch (IOException e) {</span>
+<span class="source-line-no">119</span><span id="line-119">            throw new ParseException(this, e, "%s", e.getMessage());</span>
+<span class="source-line-no">120</span><span id="line-120">         }</span>
+<span class="source-line-no">121</span><span id="line-121">      }</span>
+<span class="source-line-no">122</span><span id="line-122">   }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">   /*</span>
+<span class="source-line-no">125</span><span id="line-125">    * Prepares the tree for convertToType().  String leaves that target a byte[] are replaced with their decoded</span>
+<span class="source-line-no">126</span><span id="line-126">    * bytes, and maps carrying a bean type name entry are converted to the named bean class, bottom up.  All other</span>
+<span class="source-line-no">127</span><span id="line-127">    * leaves stay strings and are converted by convertToType().  The walk follows the container structure of the</span>
+<span class="source-line-no">128</span><span id="line-128">    * input, so its depth is bounded by the key-depth limit enforced while reading.</span>
+<span class="source-line-no">129</span><span id="line-129">    */</span>
+<span class="source-line-no">130</span><span id="line-130">   @SuppressWarnings({</span>
+<span class="source-line-no">131</span><span id="line-131">      "java:S9411", // The element conversion throws the checked ParseException, which List.replaceAll() cannot propagate</span>
+<span class="source-line-no">132</span><span id="line-132">      "unchecked" // The containers were created by JavaPropsTree as LinkedHashMap&lt;String,Object&gt; and ArrayList&lt;Object&gt;.</span>
+<span class="source-line-no">133</span><span id="line-133">   })</span>
+<span class="source-line-no">134</span><span id="line-134">   private Object prepare(Object node, ClassMeta&lt;?&gt; type, BeanPropertyMeta pMeta) throws ParseException {</span>
+<span class="source-line-no">135</span><span id="line-135">      if (node == null)</span>
+<span class="source-line-no">136</span><span id="line-136">         return node;</span>
+<span class="source-line-no">137</span><span id="line-137">      if (type.isOptional()) {</span>
+<span class="source-line-no">138</span><span id="line-138">         var et = type.getElementType();</span>
+<span class="source-line-no">139</span><span id="line-139">         return o(convert(prepare(node, et, pMeta), et));</span>
+<span class="source-line-no">140</span><span id="line-140">      }</span>
+<span class="source-line-no">141</span><span id="line-141">      if (node instanceof String str) {</span>
+<span class="source-line-no">142</span><span id="line-142">         if (type.isByteArray() &amp;&amp; type.getSwap(this) == null) {</span>
+<span class="source-line-no">143</span><span id="line-143">            try {</span>
+<span class="source-line-no">144</span><span id="line-144">               return BinaryFormat.BASE64.parse(str);</span>
+<span class="source-line-no">145</span><span id="line-145">            } catch (IllegalArgumentException e) {</span>
+<span class="source-line-no">146</span><span id="line-146">               throw new ParseException(this, e, "Invalid base64 value");</span>
+<span class="source-line-no">147</span><span id="line-147">            }</span>
+<span class="source-line-no">148</span><span id="line-148">         }</span>
+<span class="source-line-no">149</span><span id="line-149">         // A non-static member class needs its enclosing bean, which only exists once the parent is built, so leave the string for convertToType().</span>
+<span class="source-line-no">150</span><span id="line-150">         if (type.isObject() || (type.isMemberClass() &amp;&amp; type.isNotStatic()))</span>
+<span class="source-line-no">151</span><span id="line-151">            return node;</span>
+<span class="source-line-no">152</span><span id="line-152">         if (isCollapsed(str, type))</span>
+<span class="source-line-no">153</span><span id="line-153">            return readCollapsed(str, type);</span>
+<span class="source-line-no">154</span><span id="line-154">         return convertAttrToType(getOuter(), str, type);</span>
+<span class="source-line-no">155</span><span id="line-155">      }</span>
+<span class="source-line-no">156</span><span id="line-156">      if (type.getSwap(this) != null)</span>
+<span class="source-line-no">157</span><span id="line-157">         return node;</span>
+<span class="source-line-no">158</span><span id="line-158">      if (node instanceof Map m) {</span>
+<span class="source-line-no">159</span><span id="line-159">         Map&lt;String,Object&gt; map = m;</span>
+<span class="source-line-no">160</span><span id="line-160">         prepareEntries(map, type, pMeta);</span>
+<span class="source-line-no">161</span><span id="line-161">         var typeKey = getBeanTypePropertyName(type);</span>
+<span class="source-line-no">162</span><span id="line-162">         if (map.get(typeKey) instanceof String tn) {</span>
+<span class="source-line-no">163</span><span id="line-163">            var cm = getClassMeta(tn, pMeta, type);</span>
+<span class="source-line-no">164</span><span id="line-164">            if (nn(cm)) {</span>
+<span class="source-line-no">165</span><span id="line-165">               map.remove(typeKey);</span>
+<span class="source-line-no">166</span><span id="line-166">               if (cm != type)</span>
+<span class="source-line-no">167</span><span id="line-167">                  prepareEntries(map, cm, pMeta);</span>
+<span class="source-line-no">168</span><span id="line-168">               return convertToType(map, cm);</span>
+<span class="source-line-no">169</span><span id="line-169">            }</span>
+<span class="source-line-no">170</span><span id="line-170">         }</span>
+<span class="source-line-no">171</span><span id="line-171">      } else if (node instanceof List l) {</span>
+<span class="source-line-no">172</span><span id="line-172">         var et = type.isCollection() || type.isArray() ? type.getElementType() : object();</span>
+<span class="source-line-no">173</span><span id="line-173">         for (var i = 0; i &lt; l.size(); i++)</span>
+<span class="source-line-no">174</span><span id="line-174">            l.set(i, convert(prepare(l.get(i), et, pMeta), et));</span>
+<span class="source-line-no">175</span><span id="line-175">      }</span>
+<span class="source-line-no">176</span><span id="line-176">      return node;</span>
+<span class="source-line-no">177</span><span id="line-177">   }</span>
+<span class="source-line-no">178</span><span id="line-178"></span>
+<span class="source-line-no">179</span><span id="line-179">   /*</span>
+<span class="source-line-no">180</span><span id="line-180">    * A string leaf whose target is an array, collection, map or bean and whose text opens with the matching JSON5</span>
+<span class="source-line-no">181</span><span id="line-181">    * bracket is a collapsed value.  The target type decides, so the same text read into a String or an Object stays text.</span>
+<span class="source-line-no">182</span><span id="line-182">    */</span>
+<span class="source-line-no">183</span><span id="line-183">   private boolean isCollapsed(String s, ClassMeta&lt;?&gt; type) {</span>
+<span class="source-line-no">184</span><span id="line-184">      var swap = type.getSwap(this);</span>
+<span class="source-line-no">185</span><span id="line-185">      var sType = swap == null ? type : swap.getSwapClassMeta(this);</span>
+<span class="source-line-no">186</span><span id="line-186">      char open;</span>
+<span class="source-line-no">187</span><span id="line-187">      if (sType.isCollection() || (sType.isArray() &amp;&amp; ! sType.isByteArray()))</span>
+<span class="source-line-no">188</span><span id="line-188">         open = '[';</span>
+<span class="source-line-no">189</span><span id="line-189">      else if (sType.isMap() || sType.isBean())</span>
+<span class="source-line-no">190</span><span id="line-190">         open = '{';</span>
+<span class="source-line-no">191</span><span id="line-191">      else</span>
+<span class="source-line-no">192</span><span id="line-192">         return false;</span>
+<span class="source-line-no">193</span><span id="line-193">      var i = 0;</span>
+<span class="source-line-no">194</span><span id="line-194">      while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)))</span>
+<span class="source-line-no">195</span><span id="line-195">         i++;</span>
+<span class="source-line-no">196</span><span id="line-196">      return i &lt; s.length() &amp;&amp; s.charAt(i) == open;</span>
+<span class="source-line-no">197</span><span id="line-197">   }</span>
+<span class="source-line-no">198</span><span id="line-198"></span>
+<span class="source-line-no">199</span><span id="line-199">   private Object readCollapsed(String s, ClassMeta&lt;?&gt; type) throws ParseException {</span>
+<span class="source-line-no">200</span><span id="line-200">      try {</span>
+<span class="source-line-no">201</span><span id="line-201">         return collapsedParser.get().createSession().validateEnd(true).maxParseDepth(getMaxParseDepth()).build().read(s, type);</span>
+<span class="source-line-no">202</span><span id="line-202">      } catch (ParseException e) {</span>
+<span class="source-line-no">203</span><span id="line-203">         throw new ParseException(this, e, "Invalid collapsed value: %s", e.getMessage());</span>
+<span class="source-line-no">204</span><span id="line-204">      }</span>
+<span class="source-line-no">205</span><span id="line-205">   }</span>
+<span class="source-line-no">206</span><span id="line-206"></span>
+<span class="source-line-no">207</span><span id="line-207">   /*</span>
+<span class="source-line-no">208</span><span id="line-208">    * Converts a prepared node to its declared type one level at a time, because convertToType() does not convert the</span>
+<span class="source-line-no">209</span><span id="line-209">    * elements of nested generic collections on its own.</span>
+<span class="source-line-no">210</span><span id="line-210">    */</span>
+<span class="source-line-no">211</span><span id="line-211">   private Object convert(Object o, ClassMeta&lt;?&gt; type) throws ParseException {</span>
+<span class="source-line-no">212</span><span id="line-212">      if (o == null)</span>
+<span class="source-line-no">213</span><span id="line-213">         return type.isOptional() ? Optional.empty() : null;</span>
+<span class="source-line-no">214</span><span id="line-214">      return type.isObject() || o instanceof Optional ? o : convertToType(o, type);</span>
+<span class="source-line-no">215</span><span id="line-215">   }</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">   private void prepareEntries(Map&lt;String,Object&gt; map, ClassMeta&lt;?&gt; type, BeanPropertyMeta pMeta) throws ParseException {</span>
+<span class="source-line-no">218</span><span id="line-218">      if (type.isBean()) {</span>
+<span class="source-line-no">219</span><span id="line-219">         var bm = type.getBeanMeta();</span>
+<span class="source-line-no">220</span><span id="line-220">         for (var e : map.entrySet()) {</span>
+<span class="source-line-no">221</span><span id="line-221">            var pm = bm.getPropertyMeta(e.getKey());</span>
+<span class="source-line-no">222</span><span id="line-222">            if (nn(pm))</span>
+<span class="source-line-no">223</span><span id="line-223">               e.setValue(convert(prepare(e.getValue(), (ClassMeta&lt;?&gt;)pm.getBeanInfo(), pm), (ClassMeta&lt;?&gt;)pm.getBeanInfo()));</span>
+<span class="source-line-no">224</span><span id="line-224">         }</span>
+<span class="source-line-no">225</span><span id="line-225">      } else {</span>
+<span class="source-line-no">226</span><span id="line-226">         var vt = type.isMap() ? type.getValueType() : object();</span>
+<span class="source-line-no">227</span><span id="line-227">         for (var e : map.entrySet())</span>
+<span class="source-line-no">228</span><span id="line-228">            e.setValue(convert(prepare(e.getValue(), vt, pMeta), vt));</span>
+<span class="source-line-no">229</span><span id="line-229">      }</span>
+<span class="source-line-no">230</span><span id="line-230">   }</span>
+<span class="source-line-no">231</span><span id="line-231"></span>
+<span class="source-line-no">232</span><span id="line-232">   /*</span>
+<span class="source-line-no">233</span><span id="line-233">    * An empty document has no lines, which is how the serializer writes a null, an empty collection and an empty</span>
+<span class="source-line-no">234</span><span id="line-234">    * map, so it reads back as the empty container when the target type is one and as null otherwise.</span>
+<span class="source-line-no">235</span><span id="line-235">    */</span>
+<span class="source-line-no">236</span><span id="line-236">   private &lt;T&gt; T emptyDocument(ClassMeta&lt;T&gt; type) throws ParseException {</span>
+<span class="source-line-no">237</span><span id="line-237">      if (type.isCollection() || type.isArray())</span>
+<span class="source-line-no">238</span><span id="line-238">         return convertToType(new ArrayList&lt;Object&gt;(), type);</span>
+<span class="source-line-no">239</span><span id="line-239">      if (type.isMap() || type.isBean())</span>
+<span class="source-line-no">240</span><span id="line-240">         return convertToType(newGenericMap(), type);</span>
+<span class="source-line-no">241</span><span id="line-241">      return null;</span>
+<span class="source-line-no">242</span><span id="line-242">   }</span>
+<span class="source-line-no">243</span><span id="line-243"></span>
+<span class="source-line-no">244</span><span id="line-244">   private JavaPropsTree readTree(Reader r) throws IOException {</span>
+<span class="source-line-no">245</span><span id="line-245">      var lines = new JavaPropsLineReader(r, ctx.getMaxLineLength());</span>
+<span class="source-line-no">246</span><span id="line-246">      var tree = new JavaPropsTree(this::newGenericMap);</span>
+<span class="source-line-no">247</span><span id="line-247">      var maxKey = ctx.getMaxKeyLength();</span>
+<span class="source-line-no">248</span><span id="line-248">      var maxDepth = getMaxParseDepth();</span>
+<span class="source-line-no">249</span><span id="line-249">      for (var e = lines.next(); e != null; e = lines.next()) {</span>
+<span class="source-line-no">250</span><span id="line-250">         var key = e.key();</span>
+<span class="source-line-no">251</span><span id="line-251">         if (maxKey &gt; 0 &amp;&amp; key.length() &gt; maxKey)</span>
+<span class="source-line-no">252</span><span id="line-252">            throw ioex("Key at line %s exceeds maximum allowed length %s", e.line(), maxKey);</span>
+<span class="source-line-no">253</span><span id="line-253">         List&lt;Object&gt; path = JavaPropsPath.split(key, maxDepth);</span>
+<span class="source-line-no">254</span><span id="line-254">         var value = e.hasValue() ? e.value() : null;</span>
+<span class="source-line-no">255</span><span id="line-255">         if (isTrimStrings()) {</span>
+<span class="source-line-no">256</span><span id="line-256">            path = path.stream().map(p -&gt; p instanceof String str ? str.trim() : p).toList();</span>
+<span class="source-line-no">257</span><span id="line-257">            if (path.stream().anyMatch(p -&gt; p instanceof String str &amp;&amp; str.isEmpty()))</span>
+<span class="source-line-no">258</span><span id="line-258">               throw ioex("Empty name in key '%s'", key);</span>
+<span class="source-line-no">259</span><span id="line-259">            value = tr(value);</span>
+<span class="source-line-no">260</span><span id="line-260">         }</span>
+<span class="source-line-no">261</span><span id="line-261">         tree.put(path, value);</span>
+<span class="source-line-no">262</span><span id="line-262">      }</span>
+<span class="source-line-no">263</span><span id="line-263">      return tree;</span>
+<span class="source-line-no">264</span><span id="line-264">   }</span>
+<span class="source-line-no">265</span><span id="line-265">}</span>
 
 
 

@@ -100,23 +100,28 @@ loadScripts(document, 'script');</script>
 <div class="block">Write every character above <c>0x7E</c> as a <c>&#92;uXXXX</c> escape so the output is plain ASCII.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#maxKeyLength()" class="member-name-link">maxKeyLength</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#collapseValues()" class="member-name-link">collapseValues</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">Write every array, collection, map and bean below the root as one collapsed <c>key=json5</c> line.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#maxKeyLength()" class="member-name-link">maxKeyLength</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Maximum allowed length of a decoded key when parsing.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#maxLineLength()" class="member-name-link">maxLineLength</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#maxLineLength()" class="member-name-link">maxLineLength</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Maximum allowed length of one logical line (after joining continuation lines) when parsing.</div>
 </div>
-<div class="col-first odd-row-color"><code>int</code></div>
-<div class="col-second odd-row-color"><code><a href="#rank()" class="member-name-link">rank</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>int</code></div>
+<div class="col-second even-row-color"><code><a href="#rank()" class="member-name-link">rank</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Optional rank for this config.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#spacedSeparator()" class="member-name-link">spacedSeparator</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#spacedSeparator()" class="member-name-link">spacedSeparator</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Write <c>key = value</c> instead of <c>key=value</c>.</div>
 </div>
 </div>
@@ -172,9 +177,32 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="collapseValues()">
+<h3>collapseValues</h3>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-79">collapseValues</a></span></div>
+<div class="block">Write every array, collection, map and bean below the root as one collapsed <c>key=json5</c> line.
+
+ <p>
+ See <a href="JavaPropsSerializer.Builder.html#collapseValues(boolean)"><code>JavaPropsSerializer.Builder.collapseValues(boolean)</code></a>.
+
+ <ul class='values'>
+   <li><js>"true"</js>
+   <li><js>"false"</js> (default)
+ </ul></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The annotation value.</dd>
+</dl>
+<dl class="notes">
+<dt>Default:</dt>
+<dd>""</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="maxLineLength()">
 <h3>maxLineLength</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-74">maxLineLength</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-89">maxLineLength</a></span></div>
 <div class="block">Maximum allowed length of one logical line (after joining continuation lines) when parsing.
 
  <p>
@@ -192,7 +220,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="maxKeyLength()">
 <h3>maxKeyLength</h3>
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-84">maxKeyLength</a></span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-99">maxKeyLength</a></span></div>
 <div class="block">Maximum allowed length of a decoded key when parsing.
 
  <p>
@@ -210,7 +238,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="rank()">
 <h3>rank</h3>
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-91">rank</a></span></div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#line-106">rank</a></span></div>
 <div class="block">Optional rank for this config.</div>
 <dl class="notes">
 <dt>Returns:</dt>

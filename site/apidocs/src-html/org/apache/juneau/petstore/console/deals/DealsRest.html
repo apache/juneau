@@ -116,7 +116,7 @@
 <span class="source-line-no">103</span><span id="line-103">   @SuppressWarnings({</span>
 <span class="source-line-no">104</span><span id="line-104">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>
 <span class="source-line-no">105</span><span id="line-105">   })</span>
-<span class="source-line-no">106</span><span id="line-106">   private final RowDetail dealDetail = RowDetails.deal(this::lookup, Labels.root());</span>
+<span class="source-line-no">106</span><span id="line-106">   private final RowDetail dealDetail = RowDetails.deal(this::lookup, this::store, List.of(), Labels.root());</span>
 <span class="source-line-no">107</span><span id="line-107"></span>
 <span class="source-line-no">108</span><span id="line-108">   @Override</span>
 <span class="source-line-no">109</span><span id="line-109">   @SuppressWarnings({</span>

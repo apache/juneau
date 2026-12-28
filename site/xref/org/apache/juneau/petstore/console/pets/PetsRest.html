@@ -88,7 +88,7 @@
 <a class="jxr_linenumber" name="L80" href="#L80">80</a>  	@SuppressWarnings({
 <a class="jxr_linenumber" name="L81" href="#L81">81</a>  		<span class="jxr_string">"java:S1948"</span> <em class="jxr_comment">// Servlets are nominally Serializable, but these REST resources are never serialized.</em>
 <a class="jxr_linenumber" name="L82" href="#L82">82</a>  	})
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> RowDetail petDetail = RowDetails.pet(<strong class="jxr_keyword">this</strong>::lookup);
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> RowDetail petDetail = RowDetails.pet(<strong class="jxr_keyword">this</strong>::lookup, <strong class="jxr_keyword">this</strong>::store);
 <a class="jxr_linenumber" name="L84" href="#L84">84</a>  
 <a class="jxr_linenumber" name="L85" href="#L85">85</a>  	@SuppressWarnings({
 <a class="jxr_linenumber" name="L86" href="#L86">86</a>  		<span class="jxr_string">"java:S1948"</span> <em class="jxr_comment">// Servlets are nominally Serializable, but these REST resources are never serialized.</em>

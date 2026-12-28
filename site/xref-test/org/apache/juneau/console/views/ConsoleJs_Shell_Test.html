@@ -407,7 +407,12 @@
 <a class="jxr_linenumber" name="L399" href="#L399">399</a> 		assertBean(map(byCode.get(<span class="jxr_string">"14"</span>)), <span class="jxr_string">"threw,bodyRendered"</span>, <span class="jxr_string">"&lt;null&gt;,true"</span>);
 <a class="jxr_linenumber" name="L400" href="#L400">400</a> 		assertBean(map(byCode.get(<span class="jxr_string">"8rv"</span>)), <span class="jxr_string">"threw,hostRendered"</span>, <span class="jxr_string">"&lt;null&gt;,true"</span>);
 <a class="jxr_linenumber" name="L401" href="#L401">401</a> 	}
-<a class="jxr_linenumber" name="L402" href="#L402">402</a> }
+<a class="jxr_linenumber" name="L402" href="#L402">402</a> 
+<a class="jxr_linenumber" name="L403" href="#L403">403</a> 	@Test <strong class="jxr_keyword">void</strong> a11_htmlCard_handsInsertedMarkupToTheCalendarRuntime() {
+<a class="jxr_linenumber" name="L404" href="#L404">404</a> 		<strong class="jxr_keyword">var</strong> w = map(r().get(<span class="jxr_string">"widgetInit"</span>));
+<a class="jxr_linenumber" name="L405" href="#L405">405</a> 		assertBean(w, <span class="jxr_string">"scopes,painted,errors,withoutErrors,withoutThrew"</span>, <span class="jxr_string">"document,true,0,0,&lt;null&gt;"</span>);
+<a class="jxr_linenumber" name="L406" href="#L406">406</a> 	}
+<a class="jxr_linenumber" name="L407" href="#L407">407</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

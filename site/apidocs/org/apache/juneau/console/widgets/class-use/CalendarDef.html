@@ -56,6 +56,18 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.freemarker">org.apache.juneau.console.freemarker</a></div>
+<div class="col-last even-row-color">
+<div class="block">FreeMarker-only delivery of the admin-console chrome: the reserved-classpath <code>base.ftlh</code> template, the
+ <code>&lt;@tag&gt;</code> macro, and <a href="../../freemarker/ConsoleFreemarkerMixin.html" title="class in org.apache.juneau.console.freemarker"><code>ConsoleFreemarkerMixin</code></a>
+ (registers a reserved-path <code>ClassTemplateLoader</code> on top of the host's own <code>FreemarkerMixin</code>
+ configuration).</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.views">org.apache.juneau.console.views</a></div>
+<div class="col-last odd-row-color">
+<div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
+ contract consumed by the first-party client runtime.</div>
+</div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.console.widgets">org.apache.juneau.console.widgets</a></div>
 <div class="col-last even-row-color">
 <div class="block">Reusable widget primitives for the Juneau REST server toolkit.</div>
@@ -63,6 +75,94 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.console.freemarker">
+<h2>Uses of <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a> in <a href="../../freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></h2>
+<div class="caption"><span>Methods in <a href="../../freemarker/package-summary.html">org.apache.juneau.console.freemarker</a> with parameters of type <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../../freemarker/PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendar</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Adds a calendar card: the server-painted month for the given definition, in an html card whose id is the
+ definition's <a href="../CalendarDef.html#id"><code>id</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../../freemarker/PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale,java.util.function.Consumer)" class="member-name-link">calendar</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../../freemarker/CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Adds a calendar card using the given clock and title locale.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PageSpec.</span><code><a href="../../freemarker/PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef,java.util.function.Consumer)" class="member-name-link">calendar</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../../freemarker/CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Adds a calendar card, letting the caller set the card's title, size and other options.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.console.views">
+<h2>Uses of <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a> in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a></h2>
+<div class="caption"><span>Methods in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a> with parameters of type <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static <a href="../../views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DetailTab.</span><code><a href="../../views/DetailTab.html#calendar(java.lang.String,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendar</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Starts a calendar tab.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">of</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Builds the calendar shell using the system-UTC clock (test/convenience; the civil today is then UTC-based).</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">of</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Builds the calendar shell for the specified definition and clock.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale)" class="member-name-link">of</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Builds the calendar shell for the specified definition, clock and title locale.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">of</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Builds the calendar shell for the current request, localizing the month/year title against
+ <a href="../../../rest/server/RestRequest.html#getLocale()"><code>RestRequest.getLocale()</code></a> (honors <code>Accept-Language</code>).</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../bean/html5/Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">of</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Builds the calendar shell for the current request and the specified clock, localizing the month/year title
+ against <a href="../../../rest/server/RestRequest.html#getLocale()"><code>RestRequest.getLocale()</code></a> (honors <code>Accept-Language</code>).</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../../views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarLayout.</span><code><a href="../../views/CalendarLayout.html#of(org.apache.juneau.console.widgets.CalendarDef,int,int)" class="member-name-link">of</a><wbr>(<a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ int&nbsp;year,
+ int&nbsp;month)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Lays out the given definition's well-formed events for a (year, month) window.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.console.widgets">
 <h2>Uses of <a href="../CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a> in <a href="../package-summary.html">org.apache.juneau.console.widgets</a></h2>

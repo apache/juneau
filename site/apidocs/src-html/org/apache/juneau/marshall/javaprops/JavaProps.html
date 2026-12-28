@@ -59,7 +59,41 @@
 <span class="source-line-no">046</span><span id="line-46">    * @return The annotation value.</span>
 <span class="source-line-no">047</span><span id="line-47">    */</span>
 <span class="source-line-no">048</span><span id="line-48">   String[] description() default {};</span>
-<span class="source-line-no">049</span><span id="line-49">}</span>
+<span class="source-line-no">049</span><span id="line-49"></span>
+<span class="source-line-no">050</span><span id="line-50">   /**</span>
+<span class="source-line-no">051</span><span id="line-51">    * Collapse option.</span>
+<span class="source-line-no">052</span><span id="line-52">    *</span>
+<span class="source-line-no">053</span><span id="line-53">    * &lt;p&gt;</span>
+<span class="source-line-no">054</span><span id="line-54">    * Specifies whether {@link JavaPropsSerializer} writes the annotated value as one collapsed</span>
+<span class="source-line-no">055</span><span id="line-55">    * &lt;c&gt;key=&lt;jv&gt;json5&lt;/jv&gt;&lt;/c&gt; line, or as one line per scalar leaf.</span>
+<span class="source-line-no">056</span><span id="line-56">    *</span>
+<span class="source-line-no">057</span><span id="line-57">    * &lt;p&gt;</span>
+<span class="source-line-no">058</span><span id="line-58">    * On a class, applies to every value of that class.</span>
+<span class="source-line-no">059</span><span id="line-59">    * On a field, getter or setter, applies to that property's value and, unless a lower annotation says otherwise, to</span>
+<span class="source-line-no">060</span><span id="line-60">    * everything below it.</span>
+<span class="source-line-no">061</span><span id="line-61">    * A property annotation wins over a class annotation, and either wins over the builder setting</span>
+<span class="source-line-no">062</span><span id="line-62">    * {@link JavaPropsSerializer.Builder#collapseValues(boolean) collapseValues(boolean)}.</span>
+<span class="source-line-no">063</span><span id="line-63">    *</span>
+<span class="source-line-no">064</span><span id="line-64">    * &lt;p&gt;</span>
+<span class="source-line-no">065</span><span id="line-65">    * Only arrays, collections, maps and beans can be collapsed.</span>
+<span class="source-line-no">066</span><span id="line-66">    * The root of the document is never collapsed.</span>
+<span class="source-line-no">067</span><span id="line-67">    * An annotation on a value that sits below a collapsed value has no effect, because the whole subtree is written as</span>
+<span class="source-line-no">068</span><span id="line-68">    * the collapsed value's JSON5 text.</span>
+<span class="source-line-no">069</span><span id="line-69">    *</span>
+<span class="source-line-no">070</span><span id="line-70">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">071</span><span id="line-71">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">072</span><span id="line-72">    *    &lt;jk&gt;public class&lt;/jk&gt; Matrix {</span>
+<span class="source-line-no">073</span><span id="line-73">    *</span>
+<span class="source-line-no">074</span><span id="line-74">    *       &lt;jc&gt;// Written as: cells=[[1,2],[3,4]]&lt;/jc&gt;</span>
+<span class="source-line-no">075</span><span id="line-75">    *       &lt;ja&gt;@JavaProps&lt;/ja&gt;(collapseValues=JavaPropsCollapse.&lt;jsf&gt;ALWAYS&lt;/jsf&gt;)</span>
+<span class="source-line-no">076</span><span id="line-76">    *       &lt;jk&gt;public int&lt;/jk&gt;[][] &lt;jf&gt;cells&lt;/jf&gt; = {{1,2},{3,4}};</span>
+<span class="source-line-no">077</span><span id="line-77">    *    }</span>
+<span class="source-line-no">078</span><span id="line-78">    * &lt;/p&gt;</span>
+<span class="source-line-no">079</span><span id="line-79">    *</span>
+<span class="source-line-no">080</span><span id="line-80">    * @return The annotation value.</span>
+<span class="source-line-no">081</span><span id="line-81">    */</span>
+<span class="source-line-no">082</span><span id="line-82">   JavaPropsCollapse collapseValues() default JavaPropsCollapse.NOT_SET;</span>
+<span class="source-line-no">083</span><span id="line-83">}</span>
 
 
 

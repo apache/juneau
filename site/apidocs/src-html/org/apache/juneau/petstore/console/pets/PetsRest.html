@@ -93,7 +93,7 @@
 <span class="source-line-no">080</span><span id="line-80">   @SuppressWarnings({</span>
 <span class="source-line-no">081</span><span id="line-81">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>
 <span class="source-line-no">082</span><span id="line-82">   })</span>
-<span class="source-line-no">083</span><span id="line-83">   private final RowDetail petDetail = RowDetails.pet(this::lookup);</span>
+<span class="source-line-no">083</span><span id="line-83">   private final RowDetail petDetail = RowDetails.pet(this::lookup, this::store);</span>
 <span class="source-line-no">084</span><span id="line-84"></span>
 <span class="source-line-no">085</span><span id="line-85">   @SuppressWarnings({</span>
 <span class="source-line-no">086</span><span id="line-86">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>

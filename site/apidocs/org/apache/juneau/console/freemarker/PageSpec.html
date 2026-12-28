@@ -82,7 +82,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../Handled.html" title="interface in org.apache.juneau.console">Handled</a>&lt;<a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a>&gt;</code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-72">PageSpec</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-75">PageSpec</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../Handled.html" title="interface in org.apache.juneau.console">Handled</a>&lt;<a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a>&gt;</span></div>
 <div class="block">Java description of one console page: the active tab, toolkits, page CSS and init scripts, per-request header
@@ -176,221 +176,241 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Declares a server bridge; repeatable.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#card(java.lang.String)" class="member-name-link">card</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#calendar(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendar</a><wbr>(<a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Looks up a declared card by id.</div>
+<div class="block">Adds a calendar card: the server-painted month for the given definition, in an html card whose id is the
+ definition's <a href="../widgets/CalendarDef.html#id"><code>CalendarDef.id</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#card(org.apache.juneau.console.freemarker.CardSpec)" class="member-name-link">card</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#calendar(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale,java.util.function.Consumer)" class="member-name-link">calendar</a><wbr>(<a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds a calendar card using the given clock and title locale.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#calendar(org.apache.juneau.console.widgets.CalendarDef,java.util.function.Consumer)" class="member-name-link">calendar</a><wbr>(<a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds a calendar card, letting the caller set the card's title, size and other options.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#card(java.lang.String)" class="member-name-link">card</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Looks up a declared card by id.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#card(org.apache.juneau.console.freemarker.CardSpec)" class="member-name-link">card</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a custom-type card with no inline markup.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#card(org.apache.juneau.console.freemarker.CardSpec,java.lang.String)" class="member-name-link">card</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#card(org.apache.juneau.console.freemarker.CardSpec,java.lang.String)" class="member-name-link">card</a><wbr>(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markupOrNull)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a custom-type card that also takes inline markup.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cards()" class="member-name-link">cards</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#connectionStatus(boolean)" class="member-name-link">connectionStatus</a><wbr>(boolean&nbsp;v)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cards()" class="member-name-link">cards</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#connectionStatus(boolean)" class="member-name-link">connectionStatus</a><wbr>(boolean&nbsp;v)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows or hides the header connection-status chip and the per-card stale markers.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create()" class="member-name-link">create</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create()" class="member-name-link">create</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a new, empty spec.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#csrf(java.lang.String,java.lang.String)" class="member-name-link">csrf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#csrf(java.lang.String,java.lang.String)" class="member-name-link">csrf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;headerName)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the request-token body attributes: <code>data-juneau-csrf</code> and, if <code>headerName</code> is non-blank,
  <code>data-juneau-csrf-header</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#css(java.lang.String...)" class="member-name-link">css</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#css(java.lang.String...)" class="member-name-link">css</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds page CSS URLs, appending any not already present.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dashboard(org.apache.juneau.console.freemarker.DashboardSpec)" class="member-name-link">dashboard</a><wbr>(<a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a>&nbsp;dashboard)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dashboard(org.apache.juneau.console.freemarker.DashboardSpec)" class="member-name-link">dashboard</a><wbr>(<a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a>&nbsp;dashboard)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds the page's dashboard: a rail of filter sections beside a grid of card panels.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#data(org.apache.juneau.console.freemarker.DataSourceDef)" class="member-name-link">data</a><wbr>(<a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a>&nbsp;def)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#data(org.apache.juneau.console.freemarker.DataSourceDef)" class="member-name-link">data</a><wbr>(<a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a>&nbsp;def)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Declares a data source, published on <code>data:&lt;id&gt;</code>; repeatable.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#data(org.apache.juneau.console.freemarker.Derived)" class="member-name-link">data</a><wbr>(<a href="Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a>&nbsp;def)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#data(org.apache.juneau.console.freemarker.Derived)" class="member-name-link">data</a><wbr>(<a href="Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a>&nbsp;def)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Declares a derived data source, published on <code>data:&lt;as&gt;</code>; repeatable.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#facts(java.util.Map)" class="member-name-link">facts</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;v)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#facts(java.util.Map)" class="member-name-link">facts</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;v)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Seeds page-level facts, which <code>visibleWhen</code> rules test on the client.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#header(java.lang.String,java.lang.String)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#header(java.lang.String,java.lang.String)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a passthrough HTTP response header, applied to the view this spec builds.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#header(java.util.function.Consumer)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a>&gt;&nbsp;c)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#header(java.util.function.Consumer)" class="member-name-link">header</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a>&gt;&nbsp;c)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the header's <code>subtitle</code> and/or <code>userMenu</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#html(java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with no title.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#html(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#html(java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with a title.</div>
+<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with no title.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#html(java.lang.String,java.lang.String,java.util.function.Consumer)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#html(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with a title.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#html(java.lang.String,java.lang.String,java.util.function.Consumer)" class="member-name-link">html</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, letting <code>card</code> adjust the card (title, CSS
  class, and so on).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#htmlSrc(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#htmlSrc(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds an <code>html</code> card whose body is fetched from <code>src</code>, with a title, sanitized.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#htmlSrc(java.lang.String,java.lang.String,java.lang.String,boolean)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#htmlSrc(java.lang.String,java.lang.String,java.lang.String,boolean)" class="member-name-link">htmlSrc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src,
  boolean&nbsp;sanitize)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds an <code>html</code> card whose body is fetched from <code>src</code>, with a title, optionally rebuilt through the
  views attribute-allowlist sanitizer.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init(java.lang.String...)" class="member-name-link">init</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init(java.lang.String...)" class="member-name-link">init</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds page init-script URLs, appending any not already present.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modelBlock()" class="member-name-link">modelBlock</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modelBlock()" class="member-name-link">modelBlock</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the element's model block.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#navUnder(java.lang.String,org.apache.juneau.console.freemarker.PageCapture.NavAdder)" class="member-name-link">navUnder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentIdPath,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#navUnder(java.lang.String,org.apache.juneau.console.freemarker.PageCapture.NavAdder)" class="member-name-link">navUnder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentIdPath,
  <a href="PageCapture.NavAdder.html" title="interface in org.apache.juneau.console.freemarker">PageCapture.NavAdder</a>&nbsp;adder)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Queues a child to add under an existing chrome nav node, resolved once the chrome's own nav tree exists.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scheme(java.lang.String)" class="member-name-link">scheme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scheme(java.lang.String)" class="member-name-link">scheme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Pins the page's colour scheme.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#schemeToggle(boolean)" class="member-name-link">schemeToggle</a><wbr>(boolean&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#schemeToggle(boolean)" class="member-name-link">schemeToggle</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Lets the visitor override the page's colour scheme with a stored choice.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#script(java.lang.String...)" class="member-name-link">script</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#script(java.lang.String...)" class="member-name-link">script</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds page scripts; an alias of <a href="#init(java.lang.String...)"><code>init(String...)</code></a> with the same de-duplication.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#self()" class="member-name-link">self</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#self()" class="member-name-link">self</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns this builder.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringPrefixes(java.lang.String...)" class="member-name-link">stringPrefixes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;prefixes)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stringPrefixes(java.lang.String...)" class="member-name-link">stringPrefixes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;prefixes)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Declares the client string id prefixes the page's own scripts look up, so that translated values for them reach
  the page in the contract's <code>strings</code> delta.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tab()" class="member-name-link">tab</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tab(java.lang.String)" class="member-name-link">tab</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tab()" class="member-name-link">tab</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tab(java.lang.String)" class="member-name-link">tab</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the <code>&lt;@page tab&gt;</code>-equivalent active-nav path.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#table(org.apache.juneau.console.views.TableSpec)" class="member-name-link">table</a><wbr>(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#table(org.apache.juneau.console.views.TableSpec)" class="member-name-link">table</a><wbr>(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a <code>datatables</code> card for <code>table</code>, with no title.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#table(org.apache.juneau.console.views.TableSpec,java.lang.String)" class="member-name-link">table</a><wbr>(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#table(org.apache.juneau.console.views.TableSpec,java.lang.String)" class="member-name-link">table</a><wbr>(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a <code>datatables</code> card for <code>table</code>, with a title.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#table(org.apache.juneau.console.views.TableSpec,java.util.function.Consumer)" class="member-name-link">table</a><wbr>(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#table(org.apache.juneau.console.views.TableSpec,java.util.function.Consumer)" class="member-name-link">table</a><wbr>(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a <code>datatables</code> card for <code>table</code>, letting <code>card</code> adjust the card.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#template()" class="member-name-link">template</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#template(java.lang.String)" class="member-name-link">template</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pageTemplateName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#template()" class="member-name-link">template</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#template(java.lang.String)" class="member-name-link">template</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pageTemplateName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the page template, overriding the mixin's configured chrome template.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#theme(java.lang.String)" class="member-name-link">theme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stockName)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#theme(java.lang.String)" class="member-name-link">theme</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stockName)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Selects a stock theme by name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#themeSelector(boolean)" class="member-name-link">themeSelector</a><wbr>(boolean&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#themeSelector(boolean)" class="member-name-link">themeSelector</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a header control that lets the visitor pick the stock theme palette, independent of the colour scheme.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the page title.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toolkit(java.lang.String...)" class="member-name-link">toolkit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toolkit(java.lang.String...)" class="member-name-link">toolkit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds toolkit names, appending any not already present.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toolkits()" class="member-name-link">toolkits</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#topic(org.apache.juneau.console.TopicDecl)" class="member-name-link">topic</a><wbr>(<a href="../TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a>&nbsp;decl)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toolkits()" class="member-name-link">toolkits</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#topic(org.apache.juneau.console.TopicDecl)" class="member-name-link">topic</a><wbr>(<a href="../TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a>&nbsp;decl)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Declares a page-level custom topic; repeatable.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../rest/server/view/freemarker/FreemarkerView.html" title="class in org.apache.juneau.rest.server.view.freemarker">FreemarkerView</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#view(org.apache.juneau.rest.server.RestRequest)" class="member-name-link">view</a><wbr>(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../rest/server/view/freemarker/FreemarkerView.html" title="class in org.apache.juneau.rest.server.view.freemarker">FreemarkerView</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#view(org.apache.juneau.rest.server.RestRequest)" class="member-name-link">view</a><wbr>(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Builds the view for this spec.</div>
 </div>
 </div>
@@ -416,7 +436,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="ATTR">
 <h3>ATTR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-80">ATTR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-83">ATTR</a></span></div>
 <div class="block">Data-model attribute that carries the spec into the render.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -439,7 +459,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-139">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-142">create</a></span>()</div>
 <div class="block">Creates a new, empty spec.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -450,7 +470,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="template(java.lang.String)">
 <h3>template</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-149">template</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pageTemplateName)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-152">template</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pageTemplateName)</span></div>
 <div class="block">Sets the page template, overriding the mixin's configured chrome template.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -463,7 +483,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="attr(java.lang.String,java.lang.Object)">
 <h3>attr</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-161">attr</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-164">attr</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
 <div class="block">Adds a passthrough attribute, applied to the view this spec builds.</div>
 <dl class="notes">
@@ -478,7 +498,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="header(java.lang.String,java.lang.String)">
 <h3>header</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-175">header</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-178">header</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Adds a passthrough HTTP response header, applied to the view this spec builds.</div>
 <dl class="notes">
@@ -493,7 +513,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="title(java.lang.String)">
 <h3>title</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-186">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-189">title</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;v)</span></div>
 <div class="block">Sets the page title.  The spec always wins over <code>&lt;@console title&gt;</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -506,7 +526,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="tab(java.lang.String)">
 <h3>tab</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-198">tab</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-201">tab</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPath)</span></div>
 <div class="block">Sets the <code>&lt;@page tab&gt;</code>-equivalent active-nav path.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -521,7 +541,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="theme(java.lang.String)">
 <h3>theme</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-227">theme</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stockName)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-230">theme</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stockName)</span></div>
 <div class="block">Selects a stock theme by name.  Validated immediately via <a href="../ConsoleChromeMixin.html#stockTheme(java.lang.String)"><code>ConsoleChromeMixin.stockTheme(String)</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -536,7 +556,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="scheme(java.lang.String)">
 <h3>scheme</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-244">scheme</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-247">scheme</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Pins the page's colour scheme.
 
  <p>
@@ -555,7 +575,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="schemeToggle(boolean)">
 <h3>schemeToggle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-260">schemeToggle</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-263">schemeToggle</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Lets the visitor override the page's colour scheme with a stored choice.
 
  <p>
@@ -571,7 +591,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="themeSelector(boolean)">
 <h3>themeSelector</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-275">themeSelector</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-278">themeSelector</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Adds a header control that lets the visitor pick the stock theme palette, independent of the colour scheme.
 
  <p>
@@ -588,7 +608,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="toolkit(java.lang.String...)">
 <h3>toolkit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-286">toolkit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-289">toolkit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;names)</span></div>
 <div class="block">Adds toolkit names, appending any not already present.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -601,7 +621,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="css(java.lang.String...)">
 <h3>css</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-298">css</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-301">css</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</span></div>
 <div class="block">Adds page CSS URLs, appending any not already present.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -616,7 +636,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="init(java.lang.String...)">
 <h3>init</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-313">init</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-316">init</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</span></div>
 <div class="block">Adds page init-script URLs, appending any not already present.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -631,7 +651,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="script(java.lang.String...)">
 <h3>script</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-327">script</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-330">script</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;urls)</span></div>
 <div class="block">Adds page scripts; an alias of <a href="#init(java.lang.String...)"><code>init(String...)</code></a> with the same de-duplication.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -644,7 +664,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="allowInlineHandlers(boolean)">
 <h3>allowInlineHandlers</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-338">allowInlineHandlers</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-341">allowInlineHandlers</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Allows inline handler references on this page.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -657,7 +677,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="modelBlock()">
 <h3>modelBlock</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-343">modelBlock</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-346">modelBlock</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../Handled.html#modelBlock()">Handled</a></code></span></div>
 <div class="block">Returns the element's model block.</div>
 <dl class="notes">
@@ -671,7 +691,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="self()">
 <h3>self</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-346">self</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-349">self</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../Handled.html#self()">Handled</a></code></span></div>
 <div class="block">Returns this builder.</div>
 <dl class="notes">
@@ -685,7 +705,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="header(java.util.function.Consumer)">
 <h3>header</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-364">header</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a>&gt;&nbsp;c)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-367">header</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="PageCapture.HeaderSpec.html" title="class in org.apache.juneau.console.freemarker">PageCapture.HeaderSpec</a>&gt;&nbsp;c)</span></div>
 <div class="block">Sets the header's <code>subtitle</code> and/or <code>userMenu</code>.  These are the only two header fields this builder
  may set; every other field belongs in the chrome template.</div>
 <dl class="notes">
@@ -702,7 +722,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="table(org.apache.juneau.console.views.TableSpec)">
 <h3>table</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-415">table</a></span><wbr><span class="parameters">(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-418">table</a></span><wbr><span class="parameters">(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table)</span></div>
 <div class="block">Adds a <code>datatables</code> card for <code>table</code>, with no title.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -715,7 +735,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="table(org.apache.juneau.console.views.TableSpec,java.lang.String)">
 <h3>table</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-426">table</a></span><wbr><span class="parameters">(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-429">table</a></span><wbr><span class="parameters">(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title)</span></div>
 <div class="block">Adds a <code>datatables</code> card for <code>table</code>, with a title.</div>
 <dl class="notes">
@@ -730,7 +750,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="table(org.apache.juneau.console.views.TableSpec,java.util.function.Consumer)">
 <h3>table</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-441">table</a></span><wbr><span class="parameters">(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-444">table</a></span><wbr><span class="parameters">(<a href="../views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;table,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</span></div>
 <div class="block">Adds a <code>datatables</code> card for <code>table</code>, letting <code>card</code> adjust the card.
 
@@ -749,7 +769,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="html(java.lang.String,java.lang.String)">
 <h3>html</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-465">html</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-468">html</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</span></div>
 <div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with no title.</div>
 <dl class="notes">
@@ -766,7 +786,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="html(java.lang.String,java.lang.String,java.lang.String)">
 <h3>html</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-477">html</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-480">html</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup)</span></div>
 <div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, with a title.</div>
@@ -783,7 +803,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="html(java.lang.String,java.lang.String,java.util.function.Consumer)">
 <h3>html</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-491">html</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-494">html</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markup,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</span></div>
 <div class="block">Adds an <code>html</code> card whose body is <code>markup</code>, letting <code>card</code> adjust the card (title, CSS
@@ -803,7 +823,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="htmlSrc(java.lang.String,java.lang.String,java.lang.String)">
 <h3>htmlSrc</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-505">htmlSrc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-508">htmlSrc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src)</span></div>
 <div class="block">Adds an <code>html</code> card whose body is fetched from <code>src</code>, with a title, sanitized.  See
@@ -823,7 +843,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="htmlSrc(java.lang.String,java.lang.String,java.lang.String,boolean)">
 <h3>htmlSrc</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-538">htmlSrc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-541">htmlSrc</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;src,
  boolean&nbsp;sanitize)</span></div>
@@ -861,9 +881,77 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="calendar(org.apache.juneau.console.widgets.CalendarDef)">
+<h3>calendar</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-565">calendar</a></span><wbr><span class="parameters">(<a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</span></div>
+<div class="block">Adds a calendar card: the server-painted month for the given definition, in an html card whose id is the
+ definition's <a href="../widgets/CalendarDef.html#id"><code>CalendarDef.id</code></a>.
+
+ <p>
+ The markup comes from <a href="../views/CalendarEmitter.html" title="class in org.apache.juneau.console.views"><code>CalendarEmitter</code></a>, with today taken from the system UTC clock and the month title in
+ English.  The <code>views</code> and <code>calendar</code> toolkit packs are added (in that order) when the page does not
+ list them already, so the <code>juneau-calendar.js</code> runtime hydrates the card without a separate
+ <a href="#toolkit(java.lang.String...)"><code>toolkit(String...)</code></a> call.  The shell initializes the calendar once it inserts the card.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>def</code> - The calendar definition.  Must not be <jk>null</jk> and must pass <a href="../widgets/CalendarDef.html#validate()"><code>CalendarDef.validate()</code></a>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the definition is <jk>null</jk> or invalid.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="calendar(org.apache.juneau.console.widgets.CalendarDef,java.util.function.Consumer)">
+<h3>calendar</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-580">calendar</a></span><wbr><span class="parameters">(<a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</span></div>
+<div class="block">Adds a calendar card, letting the caller set the card's title, size and other options.
+
+ <p>
+ The consumer may not set a <code>src</code> or a <code>template</code>; the card's body is the calendar markup.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>def</code> - The calendar definition.  See <a href="#calendar(org.apache.juneau.console.widgets.CalendarDef)"><code>calendar(CalendarDef)</code></a>.</dd>
+<dd><code>card</code> - Applied to the card before it is added.  May be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the definition is <jk>null</jk> or invalid, or the consumer sets a body.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="calendar(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale,java.util.function.Consumer)">
+<h3>calendar</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-599">calendar</a></span><wbr><span class="parameters">(<a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;&nbsp;card)</span></div>
+<div class="block">Adds a calendar card using the given clock and title locale.
+
+ <p>
+ The clock supplies today's date and the month shown when the definition sets no initial month; the locale
+ governs only the month and year title.  Use this overload when the page is built per request and should follow
+ the request's locale, or when a test needs a fixed date.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>def</code> - The calendar definition.  See <a href="#calendar(org.apache.juneau.console.widgets.CalendarDef)"><code>calendar(CalendarDef)</code></a>.</dd>
+<dd><code>clock</code> - The clock.  Must not be <jk>null</jk>.</dd>
+<dd><code>locale</code> - The title locale.  Must not be <jk>null</jk>.</dd>
+<dd><code>card</code> - Applied to the card before it is added.  May be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the definition is <jk>null</jk> or invalid, or the consumer sets a body.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="card(org.apache.juneau.console.freemarker.CardSpec)">
 <h3>card</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-576">card</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-639">card</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card)</span></div>
 <div class="block">Adds a custom-type card with no inline markup.
 
  <p>
@@ -882,7 +970,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="card(org.apache.juneau.console.freemarker.CardSpec,java.lang.String)">
 <h3>card</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-590">card</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-653">card</a></span><wbr><span class="parameters">(<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&nbsp;card,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;markupOrNull)</span></div>
 <div class="block">Adds a custom-type card that also takes inline markup.</div>
 <dl class="notes">
@@ -900,7 +988,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="dashboard(org.apache.juneau.console.freemarker.DashboardSpec)">
 <h3>dashboard</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-612">dashboard</a></span><wbr><span class="parameters">(<a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a>&nbsp;dashboard)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-675">dashboard</a></span><wbr><span class="parameters">(<a href="DashboardSpec.html" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a>&nbsp;dashboard)</span></div>
 <div class="block">Adds the page's dashboard: a rail of filter sections beside a grid of card panels.
 
  <p>
@@ -922,7 +1010,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="csrf(java.lang.String,java.lang.String)">
 <h3>csrf</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-663">csrf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-726">csrf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;headerName)</span></div>
 <div class="block">Sets the request-token body attributes: <code>data-juneau-csrf</code> and, if <code>headerName</code> is non-blank,
  <code>data-juneau-csrf-header</code>.</div>
@@ -938,7 +1026,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="bodyAttr(java.lang.String,java.lang.String)">
 <h3>bodyAttr</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-679">bodyAttr</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-742">bodyAttr</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets one <code>&lt;body&gt;</code> attribute.</div>
 <dl class="notes">
@@ -953,7 +1041,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="cards()">
 <h3>cards</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-691">cards</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-754">cards</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The declared cards, in declaration order; a snapshot.</dd>
@@ -963,7 +1051,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="card(java.lang.String)">
 <h3>card</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-701">card</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="CardSpec.html" title="class in org.apache.juneau.console.freemarker">CardSpec</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-764">card</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Looks up a declared card by id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -976,7 +1064,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="badge(org.apache.juneau.console.views.BadgeDef)">
 <h3>badge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-712">badge</a></span><wbr><span class="parameters">(<a href="../views/BadgeDef.html" title="class in org.apache.juneau.console.views">BadgeDef</a>&nbsp;def)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-775">badge</a></span><wbr><span class="parameters">(<a href="../views/BadgeDef.html" title="class in org.apache.juneau.console.views">BadgeDef</a>&nbsp;def)</span></div>
 <div class="block">Adds a header badge.  The Java twin of <code>&lt;@badge&gt;</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -991,7 +1079,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="facts(java.util.Map)">
 <h3>facts</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-726">facts</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-789">facts</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;v)</span></div>
 <div class="block">Seeds page-level facts, which <code>visibleWhen</code> rules test on the client.  Repeated calls merge, last wins, on
  this side only; the strict check against chrome-supplied facts runs once, at <code>&lt;/@console&gt;</code>.</div>
 <dl class="notes">
@@ -1007,7 +1095,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="navUnder(java.lang.String,org.apache.juneau.console.freemarker.PageCapture.NavAdder)">
 <h3>navUnder</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-802">navUnder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentIdPath,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-865">navUnder</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parentIdPath,
  <a href="PageCapture.NavAdder.html" title="interface in org.apache.juneau.console.freemarker">PageCapture.NavAdder</a>&nbsp;adder)</span></div>
 <div class="block">Queues a child to add under an existing chrome nav node, resolved once the chrome's own nav tree exists.
 
@@ -1027,7 +1115,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="topic(org.apache.juneau.console.TopicDecl)">
 <h3>topic</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-814">topic</a></span><wbr><span class="parameters">(<a href="../TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a>&nbsp;decl)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-877">topic</a></span><wbr><span class="parameters">(<a href="../TopicDecl.html" title="class in org.apache.juneau.console">TopicDecl</a>&nbsp;decl)</span></div>
 <div class="block">Declares a page-level custom topic; repeatable.  Unions with FTL <code>&lt;@topic&gt;</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1042,7 +1130,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="bridge(org.apache.juneau.console.BridgeDecl)">
 <h3>bridge</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-837">bridge</a></span><wbr><span class="parameters">(<a href="../BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a>&nbsp;decl)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-900">bridge</a></span><wbr><span class="parameters">(<a href="../BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a>&nbsp;decl)</span></div>
 <div class="block">Declares a server bridge; repeatable.  Unions with FTL <code>&lt;@bridge&gt;</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1057,7 +1145,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="connectionStatus(boolean)">
 <h3>connectionStatus</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-853">connectionStatus</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-916">connectionStatus</a></span><wbr><span class="parameters">(boolean&nbsp;v)</span></div>
 <div class="block">Shows or hides the header connection-status chip and the per-card stale markers.
 
  <p>
@@ -1073,7 +1161,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="stringPrefixes(java.lang.String...)">
 <h3>stringPrefixes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-869">stringPrefixes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;prefixes)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-932">stringPrefixes</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;prefixes)</span></div>
 <div class="block">Declares the client string id prefixes the page's own scripts look up, so that translated values for them reach
  the page in the contract's <code>strings</code> delta.
 
@@ -1092,7 +1180,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="data(org.apache.juneau.console.freemarker.DataSourceDef)">
 <h3>data</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-884">data</a></span><wbr><span class="parameters">(<a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a>&nbsp;def)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-947">data</a></span><wbr><span class="parameters">(<a href="DataSourceDef.html" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a>&nbsp;def)</span></div>
 <div class="block">Declares a data source, published on <code>data:&lt;id&gt;</code>; repeatable.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1107,7 +1195,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="data(org.apache.juneau.console.freemarker.Derived)">
 <h3>data</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-898">data</a></span><wbr><span class="parameters">(<a href="Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a>&nbsp;def)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-961">data</a></span><wbr><span class="parameters">(<a href="Derived.html" title="class in org.apache.juneau.console.freemarker">Derived</a>&nbsp;def)</span></div>
 <div class="block">Declares a derived data source, published on <code>data:&lt;as&gt;</code>; repeatable.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1123,7 +1211,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="template()">
 <h3>template</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-912">template</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-975">template</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The template name, or <jk>null</jk> if unset (the mixin's chrome template applies).</dd>
@@ -1133,7 +1221,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="tab()">
 <h3>tab</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-917">tab</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-980">tab</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The tab path, or <code>""</code> if unset.</dd>
@@ -1143,7 +1231,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="toolkits()">
 <h3>toolkits</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-922">toolkits</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-985">toolkits</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The toolkit names, in declaration order.</dd>
@@ -1153,7 +1241,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="view(org.apache.juneau.rest.server.RestRequest)">
 <h3>view</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../rest/server/view/freemarker/FreemarkerView.html" title="class in org.apache.juneau.rest.server.view.freemarker">FreemarkerView</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-973">view</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../rest/server/view/freemarker/FreemarkerView.html" title="class in org.apache.juneau.rest.server.view.freemarker">FreemarkerView</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/PageSpec.html#line-1036">view</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">Builds the view for this spec.
 
  <p>

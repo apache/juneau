@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="JavaPropsMetaProvider.html" title="interface in org.apache.juneau.marshall.javaprops">JavaPropsMetaProvider</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-54">JavaPropsParser</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-66">JavaPropsParser</a></span>
 <span class="extends-implements">extends <a href="../parser/ReaderParser.html" title="class in org.apache.juneau.marshall.parser">ReaderParser</a>
 implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.juneau.marshall.javaprops">JavaPropsMetaProvider</a></span></div>
 <div class="block">Parses Java properties text into POJO models.
@@ -99,6 +99,18 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
  Input follows the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Properties.html#load(java.io.Reader)" title="class or interface in java.util" class="external-link"><code>Properties.load(java.io.Reader)</code></a> line syntax (comments, continuation lines, escapes).
  Keys are interpreted as paths: names separated by dots and list positions written as bracket indices
  (e.g. <c>a.b[0].c=1</c>).  All values are read as strings and converted to the requested target types.
+
+ <h2 class='topic'>Collapsed values</h2>
+ <p>
+ A value may hold a whole array, collection, map or bean written as a single JSON5 line
+ (e.g. <c>tags=['a','b']</c> or <c>address={city:'Albany'}</c>), as produced by a serializer with
+ <a href="JavaPropsSerializer.Builder.html#collapseValues()"><code>collapseValues</code></a> enabled.
+ The rule is type-directed: it applies only when the swap-adjusted target type is an array, collection, map or bean and
+ the trimmed value starts with <c>[</c> (arrays and collections) or <c>{</c> (maps and beans).
+ Any other value is read as before, so a <c>String</c> target keeps the text unchanged.
+ An untyped target (<c>Object</c>) cannot be told apart from text, so it also keeps the JSON5 text as a string.
+ Malformed JSON5, or text after the closing bracket, is rejected with a <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser"><code>ParseException</code></a>.
+ Collapsed lines can be long, so raise or disable <a href="JavaPropsParser.Builder.html#maxLineLength(int)"><code>maxLineLength</code></a> for large values.
 
  <h2 class='topic'>Media types</h2>
  <p>
@@ -281,7 +293,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="DEFAULT_MAX_LINE_LENGTH">
 <h3>DEFAULT_MAX_LINE_LENGTH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-62">DEFAULT_MAX_LINE_LENGTH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-74">DEFAULT_MAX_LINE_LENGTH</a></span></div>
 <div class="block">Default value for <a href="JavaPropsParser.Builder.html#maxLineLength(int)"><code>JavaPropsParser.Builder.maxLineLength(int)</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -296,7 +308,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="DEFAULT_MAX_KEY_LENGTH">
 <h3>DEFAULT_MAX_KEY_LENGTH</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-65">DEFAULT_MAX_KEY_LENGTH</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-77">DEFAULT_MAX_KEY_LENGTH</a></span></div>
 <div class="block">Default value for <a href="JavaPropsParser.Builder.html#maxKeyLength(int)"><code>JavaPropsParser.Builder.maxKeyLength(int)</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -311,7 +323,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-161">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-173">DEFAULT</a></span></div>
 <div class="block">Default parser, all default settings.</div>
 </section>
 </li>
@@ -326,7 +338,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.javaprops.JavaPropsParser.Builder)">
 <h3>JavaPropsParser</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-183">JavaPropsParser</a></span><wbr><span class="parameters">(<a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-195">JavaPropsParser</a></span><wbr><span class="parameters">(<a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -345,7 +357,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-168">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-180">create</a></span>()</div>
 <div class="block">Creates a new builder for this object.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -356,7 +368,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-189">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-201">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#copy()">Context</a></code></span></div>
 <div class="block">Creates a builder from this context object.
 
@@ -373,7 +385,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsParserSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-194">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsParserSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-206">createSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#createSession()">Context</a></code></span></div>
 <div class="block">Create a session builder based on the properties defined on this context.
 
@@ -391,7 +403,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getSession()">
 <h3>getSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsParserSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-199">getSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsParserSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-211">getSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#getSession()">Context</a></code></span></div>
 <div class="block">Returns a session to use for this context.
 
@@ -408,7 +420,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getJavaPropsBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">
 <h3>getJavaPropsBeanPropertyMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsBeanPropertyMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-204">getJavaPropsBeanPropertyMeta</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanPropertyMeta.html" title="class in org.apache.juneau.commons.bean">BeanPropertyMeta</a>&nbsp;bpm)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsBeanPropertyMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-216">getJavaPropsBeanPropertyMeta</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanPropertyMeta.html" title="class in org.apache.juneau.commons.bean">BeanPropertyMeta</a>&nbsp;bpm)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="JavaPropsMetaProvider.html#getJavaPropsBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">JavaPropsMetaProvider</a></code></span></div>
 <div class="block">Returns the language-specific metadata on the specified bean property.</div>
 <dl class="notes">
@@ -424,7 +436,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getJavaPropsClassMeta(org.apache.juneau.marshall.ClassMeta)">
 <h3>getJavaPropsClassMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsClassMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsClassMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-211">getJavaPropsClassMeta</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;?&gt;&nbsp;cm)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsClassMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsClassMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-223">getJavaPropsClassMeta</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;?&gt;&nbsp;cm)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="JavaPropsMetaProvider.html#getJavaPropsClassMeta(org.apache.juneau.marshall.ClassMeta)">JavaPropsMetaProvider</a></code></span></div>
 <div class="block">Returns the language-specific metadata on the specified class.</div>
 <dl class="notes">
@@ -440,7 +452,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getMaxLineLength()">
 <h3>getMaxLineLength</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-221">getMaxLineLength</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-233">getMaxLineLength</a></span>()</div>
 <div class="block">Returns the maximum accepted line length.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -451,7 +463,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getMaxKeyLength()">
 <h3>getMaxKeyLength</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-228">getMaxKeyLength</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-240">getMaxKeyLength</a></span>()</div>
 <div class="block">Returns the maximum accepted key length.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -462,7 +474,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="properties()">
 <h3>properties</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../commons/collections/FluentMap.html" title="class in org.apache.juneau.commons.collections">FluentMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-230">properties</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../commons/collections/FluentMap.html" title="class in org.apache.juneau.commons.collections">FluentMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsParser.html#line-242">properties</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#properties()">Context</a></code></span></div>
 <div class="block">Returns the properties on this bean as a map for debugging.</div>
 <dl class="notes">

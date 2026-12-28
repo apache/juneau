@@ -101,7 +101,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab7" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab7', 2)" class="table-tab">Annotation Interfaces</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">Enum Classes</button><button id="class-summary-tab7" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab7', 2)" class="table-tab">Annotation Interfaces</button></div>
 <div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
@@ -148,56 +148,61 @@ loadScripts(document, 'script');</script>
 <div class="block">Metadata on classes specific to the Java properties serializers and parsers pulled from the <a href="JavaProps.html" title="annotation interface in org.apache.juneau.marshall.javaprops"><code>@JavaProps</code></a> annotation on
  the class.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab7"><a href="JavaPropsConfig.html" title="annotation interface in org.apache.juneau.marshall.javaprops">JavaPropsConfig</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab7">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="block">Controls whether <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer</code></a> writes an array, collection, map or bean as one collapsed
+ <c>key=<jv>json5</jv></c> line instead of one line per scalar leaf.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab7"><a href="JavaPropsConfig.html" title="annotation interface in org.apache.juneau.marshall.javaprops">JavaPropsConfig</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab7">
 <div class="block">Annotation for specifying config properties defined in <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer</code></a> and <a href="JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsParser</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsConfigAnnotation.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsConfigAnnotation</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsConfigAnnotation.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsConfigAnnotation</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Utility classes and methods for the <a href="JavaPropsConfig.html" title="annotation interface in org.apache.juneau.marshall.javaprops"><code>@JavaPropsConfig</code></a> annotation.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsConfigAnnotation.ParserApply.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsConfigAnnotation.ParserApply</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsConfigAnnotation.ParserApply.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsConfigAnnotation.ParserApply</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Applies <a href="JavaPropsConfig.html" title="annotation interface in org.apache.juneau.marshall.javaprops"><code>JavaPropsConfig</code></a> annotations to a <a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsParser.Builder</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsConfigAnnotation.SerializerApply.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsConfigAnnotation.SerializerApply</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsConfigAnnotation.SerializerApply.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsConfigAnnotation.SerializerApply</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Applies <a href="JavaPropsConfig.html" title="annotation interface in org.apache.juneau.marshall.javaprops"><code>JavaPropsConfig</code></a> annotations to a <a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer.Builder</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="JavaPropsMetaProvider.html" title="interface in org.apache.juneau.marshall.javaprops">JavaPropsMetaProvider</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="JavaPropsMetaProvider.html" title="interface in org.apache.juneau.marshall.javaprops">JavaPropsMetaProvider</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Interface for providing access to <a href="JavaPropsClassMeta.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsClassMeta</code></a> and <a href="JavaPropsBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsBeanPropertyMeta</code></a> objects.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Parses Java properties text into POJO models.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsParser.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParser.Builder</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builder class.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsParserSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsParserSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Session object that lives for the duration of a single use of <a href="JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsParser</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsParserSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession.Builder</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsParserSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsParserSession.Builder</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builder class.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Serializes POJO models to Java properties format.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builder class.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializerSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializerSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Session object that lives for the duration of a single use of <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializerSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession.Builder</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="JavaPropsSerializerSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession.Builder</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builder class.</div>
 </div>
 </div>

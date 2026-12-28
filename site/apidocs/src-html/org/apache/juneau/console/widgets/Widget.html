@@ -34,8 +34,8 @@
 <span class="source-line-no">021</span><span id="line-21"> *</span>
 <span class="source-line-no">022</span><span id="line-22"> * &lt;p&gt;</span>
 <span class="source-line-no">023</span><span id="line-23"> * Each concrete type owns a {@code public static final String CONTRACT_VERSION} (starting at {@code "1"}) and</span>
-<span class="source-line-no">024</span><span id="line-24"> * implements {@link #validate()} as a fail-closed bean-level check.  Serving-path call sites (for example a</span>
-<span class="source-line-no">025</span><span id="line-25"> * table emitter) must invoke {@code validate()} rather than treating it as documentation-only.</span>
+<span class="source-line-no">024</span><span id="line-24"> * implements {@link #validate()} as a fail-closed bean-level check.  Serving-path call sites (for example</span>
+<span class="source-line-no">025</span><span id="line-25"> * {@code CalendarEmitter} in {@code juneau-console-views}) must invoke {@code validate()} rather than treating it as documentation-only.</span>
 <span class="source-line-no">026</span><span id="line-26"> *</span>
 <span class="source-line-no">027</span><span id="line-27"> * &lt;p&gt;</span>
 <span class="source-line-no">028</span><span id="line-28"> * The REST serving path now enforces this independently of any one call site: every classpath that carries this</span>

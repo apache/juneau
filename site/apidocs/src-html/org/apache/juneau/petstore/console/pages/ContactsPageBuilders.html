@@ -108,44 +108,45 @@
 <span class="source-line-no">095</span><span id="line-95">         .defaultFilter("active")</span>
 <span class="source-line-no">096</span><span id="line-96">         .detail(RowDetails.contact(labels))</span>
 <span class="source-line-no">097</span><span id="line-97">         .columns(</span>
-<span class="source-line-no">098</span><span id="line-98">            Column.create("firstName").label(labels.text("petstore.contacts.col.firstName")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">099</span><span id="line-99">            Column.create("lastName").label(labels.text("petstore.contacts.col.lastName")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">100</span><span id="line-100">            Column.create("accountName").label(labels.text("petstore.contacts.col.account")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">101</span><span id="line-101">            Column.create("title").label(labels.text("petstore.contacts.col.title")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">102</span><span id="line-102">            Column.create("email").label(labels.text("petstore.contacts.col.email")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">103</span><span id="line-103">            Column.create("phone").label(labels.text("petstore.contacts.col.phone")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">104</span><span id="line-104">            Column.create("primary").label(labels.text("petstore.contacts.col.primary")).searchType(SearchType.BOOLEAN),</span>
-<span class="source-line-no">105</span><span id="line-105">            owner,</span>
-<span class="source-line-no">106</span><span id="line-106">            Column.create("status").label(labels.text("petstore.contacts.col.status")).render(statusRender(writer)).searchType(SearchType.ENUM),</span>
-<span class="source-line-no">107</span><span id="line-107">            Column.create("lastContactedAt").label(labels.text("petstore.contacts.col.lastContacted")).render("timestamp").searchType(SearchType.TEXT))</span>
-<span class="source-line-no">108</span><span id="line-108">         .ribbon(ribbon.build());</span>
-<span class="source-line-no">109</span><span id="line-109">      if (writer)</span>
-<span class="source-line-no">110</span><span id="line-110">         t.rowActions(</span>
-<span class="source-line-no">111</span><span id="line-111">            inlineEdit("edit-status", labels), inlineEdit("edit-owner", labels),</span>
-<span class="source-line-no">112</span><span id="line-112">            RowAction.create("edit").label(labels.text("petstore.contacts.action.edit")).form("/console/contacts/form?id={id}").present(Present.DIALOG)</span>
-<span class="source-line-no">113</span><span id="line-113">               .endpoint("/console/contacts/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)</span>
-<span class="source-line-no">114</span><span id="line-114">               .visibleWhen(VisibilityRule.when("canEdit").eq(true)),</span>
-<span class="source-line-no">115</span><span id="line-115">            RowAction.create("delete").label(labels.text("petstore.contacts.action.delete")).endpoint("/console/contacts/{id}").method(Method.DELETE)</span>
-<span class="source-line-no">116</span><span id="line-116">               .confirm(labels.text("petstore.contacts.action.deleteConfirm")).confirmLabel(labels.text("petstore.contacts.action.delete")).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)</span>
-<span class="source-line-no">117</span><span id="line-117">               .visibleWhen(VisibilityRule.when("canEdit").eq(true)));</span>
-<span class="source-line-no">118</span><span id="line-118">      return t;</span>
-<span class="source-line-no">119</span><span id="line-119">   }</span>
-<span class="source-line-no">120</span><span id="line-120"></span>
-<span class="source-line-no">121</span><span id="line-121">   /** The owner cell of a writer: a select of the sales owners. */</span>
-<span class="source-line-no">122</span><span id="line-122">   private static Render ownerRender() {</span>
-<span class="source-line-no">123</span><span id="line-123">      return Render.editSelect("edit-owner", "owner").options(PetstoreSeed.OWNERS.toArray(String[]::new));</span>
-<span class="source-line-no">124</span><span id="line-124">   }</span>
-<span class="source-line-no">125</span><span id="line-125"></span>
-<span class="source-line-no">126</span><span id="line-126">   /** The status cell: a select for a writer, the status pill otherwise. */</span>
-<span class="source-line-no">127</span><span id="line-127">   private static Render statusRender(boolean writer) {</span>
-<span class="source-line-no">128</span><span id="line-128">      return writer ? Render.editSelect("edit-status", "status").options("ACTIVE", "INACTIVE") : PillRenders.contactStatus();</span>
-<span class="source-line-no">129</span><span id="line-129">   }</span>
-<span class="source-line-no">130</span><span id="line-130"></span>
-<span class="source-line-no">131</span><span id="line-131">   private static RowAction inlineEdit(String id, Labels labels) {</span>
-<span class="source-line-no">132</span><span id="line-132">      return RowAction.create(id).label(labels.text("petstore.contacts.action.edit")).endpoint("/console/contacts/{id}").method(Method.PUT).noConfirm()</span>
-<span class="source-line-no">133</span><span id="line-133">         .present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canEdit").eq(true));</span>
-<span class="source-line-no">134</span><span id="line-134">   }</span>
-<span class="source-line-no">135</span><span id="line-135">}</span>
+<span class="source-line-no">098</span><span id="line-98">            Column.create("accountId").label(labels.text("petstore.contacts.col.accountId")).searchType(SearchType.NUMERIC).defaultVisible(false),</span>
+<span class="source-line-no">099</span><span id="line-99">            Column.create("firstName").label(labels.text("petstore.contacts.col.firstName")).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">100</span><span id="line-100">            Column.create("lastName").label(labels.text("petstore.contacts.col.lastName")).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">101</span><span id="line-101">            Column.create("accountName").label(labels.text("petstore.contacts.col.account")).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">102</span><span id="line-102">            Column.create("title").label(labels.text("petstore.contacts.col.title")).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">103</span><span id="line-103">            Column.create("email").label(labels.text("petstore.contacts.col.email")).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">104</span><span id="line-104">            Column.create("phone").label(labels.text("petstore.contacts.col.phone")).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">105</span><span id="line-105">            Column.create("primary").label(labels.text("petstore.contacts.col.primary")).searchType(SearchType.BOOLEAN),</span>
+<span class="source-line-no">106</span><span id="line-106">            owner,</span>
+<span class="source-line-no">107</span><span id="line-107">            Column.create("status").label(labels.text("petstore.contacts.col.status")).render(statusRender(writer)).searchType(SearchType.ENUM),</span>
+<span class="source-line-no">108</span><span id="line-108">            Column.create("lastContactedAt").label(labels.text("petstore.contacts.col.lastContacted")).render("timestamp").searchType(SearchType.TEXT))</span>
+<span class="source-line-no">109</span><span id="line-109">         .ribbon(ribbon.build());</span>
+<span class="source-line-no">110</span><span id="line-110">      if (writer)</span>
+<span class="source-line-no">111</span><span id="line-111">         t.rowActions(</span>
+<span class="source-line-no">112</span><span id="line-112">            inlineEdit("edit-status", labels), inlineEdit("edit-owner", labels),</span>
+<span class="source-line-no">113</span><span id="line-113">            RowAction.create("edit").label(labels.text("petstore.contacts.action.edit")).form("/console/contacts/form?id={id}").present(Present.DIALOG)</span>
+<span class="source-line-no">114</span><span id="line-114">               .endpoint("/console/contacts/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)</span>
+<span class="source-line-no">115</span><span id="line-115">               .visibleWhen(VisibilityRule.when("canEdit").eq(true)),</span>
+<span class="source-line-no">116</span><span id="line-116">            RowAction.create("delete").label(labels.text("petstore.contacts.action.delete")).endpoint("/console/contacts/{id}").method(Method.DELETE)</span>
+<span class="source-line-no">117</span><span id="line-117">               .confirm(labels.text("petstore.contacts.action.deleteConfirm")).confirmLabel(labels.text("petstore.contacts.action.delete")).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)</span>
+<span class="source-line-no">118</span><span id="line-118">               .visibleWhen(VisibilityRule.when("canEdit").eq(true)));</span>
+<span class="source-line-no">119</span><span id="line-119">      return t;</span>
+<span class="source-line-no">120</span><span id="line-120">   }</span>
+<span class="source-line-no">121</span><span id="line-121"></span>
+<span class="source-line-no">122</span><span id="line-122">   /** The owner cell of a writer: a select of the sales owners. */</span>
+<span class="source-line-no">123</span><span id="line-123">   private static Render ownerRender() {</span>
+<span class="source-line-no">124</span><span id="line-124">      return Render.editSelect("edit-owner", "owner").options(PetstoreSeed.OWNERS.toArray(String[]::new));</span>
+<span class="source-line-no">125</span><span id="line-125">   }</span>
+<span class="source-line-no">126</span><span id="line-126"></span>
+<span class="source-line-no">127</span><span id="line-127">   /** The status cell: a select for a writer, the status pill otherwise. */</span>
+<span class="source-line-no">128</span><span id="line-128">   private static Render statusRender(boolean writer) {</span>
+<span class="source-line-no">129</span><span id="line-129">      return writer ? Render.editSelect("edit-status", "status").options("ACTIVE", "INACTIVE") : PillRenders.contactStatus();</span>
+<span class="source-line-no">130</span><span id="line-130">   }</span>
+<span class="source-line-no">131</span><span id="line-131"></span>
+<span class="source-line-no">132</span><span id="line-132">   private static RowAction inlineEdit(String id, Labels labels) {</span>
+<span class="source-line-no">133</span><span id="line-133">      return RowAction.create(id).label(labels.text("petstore.contacts.action.edit")).endpoint("/console/contacts/{id}").method(Method.PUT).noConfirm()</span>
+<span class="source-line-no">134</span><span id="line-134">         .present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canEdit").eq(true));</span>
+<span class="source-line-no">135</span><span id="line-135">   }</span>
+<span class="source-line-no">136</span><span id="line-136">}</span>
 
 
 

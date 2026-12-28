@@ -56,13 +56,92 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.console.widgets">org.apache.juneau.console.widgets</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.console.views">org.apache.juneau.console.views</a></div>
 <div class="col-last even-row-color">
+<div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
+ contract consumed by the first-party client runtime.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.console.widgets">org.apache.juneau.console.widgets</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Reusable widget primitives for the Juneau REST server toolkit.</div>
 </div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.console.views">
+<h2>Uses of <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a> in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a></h2>
+<div class="caption"><span>Fields in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a> with type parameters of type <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;<a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarLayout.</span><code><a href="../../views/CalendarLayout.html#CHIP_ORDER" class="member-name-link">CHIP_ORDER</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Chip order inside a day cell: all-day chips first, then timed chips ascending, with the event id as the final
+ tie-break so the order is total and therefore stable across a re-render.</div>
+</div>
+</div>
+<div class="caption"><span>Methods in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a> that return <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarLayout.Segment.</span><code><a href="../../views/CalendarLayout.Segment.html#event()" class="member-name-link">event</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns the value of the <a href="../../../../../../org/apache/juneau/console/views/CalendarLayout.Segment.html#param-event"><code>event</code></a> record component.</div>
+</div>
+</div>
+<div class="caption"><span>Methods in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a> that return types with arguments of type <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarLayout.DayCell.</span><code><a href="../../views/CalendarLayout.DayCell.html#chips()" class="member-name-link">chips</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns the value of the <a href="../../../../../../org/apache/juneau/console/views/CalendarLayout.DayCell.html#param-chips"><code>chips</code></a> record component.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CalendarLayout.DayCell.</span><code><a href="../../views/CalendarLayout.DayCell.html#hidden()" class="member-name-link">hidden</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Returns the value of the <a href="../../../../../../org/apache/juneau/console/views/CalendarLayout.DayCell.html#param-hidden"><code>hidden</code></a> record component.</div>
+</div>
+</div>
+<div class="caption"><span>Constructors in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a> with parameters of type <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../views/CalendarLayout.Segment.html#%3Cinit%3E(org.apache.juneau.console.widgets.CalendarEvent,int,int,int,boolean,boolean,int)" class="member-name-link">Segment</a><wbr>(<a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&nbsp;event,
+ int&nbsp;week,
+ int&nbsp;startColumn,
+ int&nbsp;endColumn,
+ boolean&nbsp;continuesLeft,
+ boolean&nbsp;continuesRight,
+ int&nbsp;lane)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates an instance of a <code>Segment</code> record class.</div>
+</div>
+</div>
+<div class="caption"><span>Constructor parameters in <a href="../../views/package-summary.html">org.apache.juneau.console.views</a> with type arguments of type <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../views/CalendarLayout.DayCell.html#%3Cinit%3E(java.time.LocalDate,java.util.List,java.util.List)" class="member-name-link">DayCell</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;&nbsp;chips,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a>&gt;&nbsp;hidden)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates an instance of a <code>DayCell</code> record class.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.console.widgets">
 <h2>Uses of <a href="../CalendarEvent.html" title="class in org.apache.juneau.console.widgets">CalendarEvent</a> in <a href="../package-summary.html">org.apache.juneau.console.widgets</a></h2>

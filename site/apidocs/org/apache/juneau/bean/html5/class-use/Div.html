@@ -148,14 +148,47 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">RegionTable.</span><code><a href="../../../console/views/RegionTable.html#of(org.apache.juneau.console.views.RegionDef)" class="member-name-link">of</a><wbr>(<a href="../../../console/views/RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../../console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">of</a><wbr>(<a href="../../../console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Emits one empty region container.</div>
+<div class="block">Builds the calendar shell using the system-UTC clock (test/convenience; the civil today is then UTC-based).</div>
 </div>
 <div class="col-first odd-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">RegionTable.</span><code><a href="../../../console/views/RegionTable.html#of(org.apache.juneau.console.views.RegionDef,java.lang.String)" class="member-name-link">of</a><wbr>(<a href="../../../console/views/RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;csrfToken)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../../console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">of</a><wbr>(<a href="../../../console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Builds the calendar shell for the specified definition and clock.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../../console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale)" class="member-name-link">of</a><wbr>(<a href="../../../console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Builds the calendar shell for the specified definition, clock and title locale.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../../console/views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">of</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../../../console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Builds the calendar shell for the current request, localizing the month/year title against
+ <a href="../../../rest/server/RestRequest.html#getLocale()"><code>RestRequest.getLocale()</code></a> (honors <code>Accept-Language</code>).</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CalendarEmitter.</span><code><a href="../../../console/views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">of</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../../../console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Builds the calendar shell for the current request and the specified clock, localizing the month/year title
+ against <a href="../../../rest/server/RestRequest.html#getLocale()"><code>RestRequest.getLocale()</code></a> (honors <code>Accept-Language</code>).</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">RegionTable.</span><code><a href="../../../console/views/RegionTable.html#of(org.apache.juneau.console.views.RegionDef)" class="member-name-link">of</a><wbr>(<a href="../../../console/views/RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Emits one empty region container.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../Div.html" title="class in org.apache.juneau.bean.html5">Div</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">RegionTable.</span><code><a href="../../../console/views/RegionTable.html#of(org.apache.juneau.console.views.RegionDef,java.lang.String)" class="member-name-link">of</a><wbr>(<a href="../../../console/views/RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;csrfToken)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Emits one empty region container, optionally carrying the non-table host's CSRF stamp.</div>
 </div>
 </div>

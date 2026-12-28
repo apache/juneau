@@ -42,25 +42,47 @@
 <span class="source-line-no">029</span><span id="line-29"> */</span>
 <span class="source-line-no">030</span><span id="line-30">public class JavaPropsBeanPropertyMeta extends ExtendedBeanPropertyMeta {</span>
 <span class="source-line-no">031</span><span id="line-31"></span>
-<span class="source-line-no">032</span><span id="line-32">   /**</span>
-<span class="source-line-no">033</span><span id="line-33">    * Default instance.</span>
-<span class="source-line-no">034</span><span id="line-34">    */</span>
-<span class="source-line-no">035</span><span id="line-35">   public static final JavaPropsBeanPropertyMeta DEFAULT = new JavaPropsBeanPropertyMeta();</span>
-<span class="source-line-no">036</span><span id="line-36"></span>
-<span class="source-line-no">037</span><span id="line-37">   /**</span>
-<span class="source-line-no">038</span><span id="line-38">    * Constructor.</span>
-<span class="source-line-no">039</span><span id="line-39">    *</span>
-<span class="source-line-no">040</span><span id="line-40">    * @param bpm The metadata of the bean property of this additional metadata.</span>
-<span class="source-line-no">041</span><span id="line-41">    * @param cp Java properties metadata provider (for finding information about other artifacts).</span>
-<span class="source-line-no">042</span><span id="line-42">    */</span>
-<span class="source-line-no">043</span><span id="line-43">   public JavaPropsBeanPropertyMeta(BeanPropertyMeta bpm, JavaPropsMetaProvider cp) {</span>
-<span class="source-line-no">044</span><span id="line-44">      super(bpm);</span>
-<span class="source-line-no">045</span><span id="line-45">   }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   private JavaPropsBeanPropertyMeta() {</span>
-<span class="source-line-no">048</span><span id="line-48">      super(null);</span>
-<span class="source-line-no">049</span><span id="line-49">   }</span>
-<span class="source-line-no">050</span><span id="line-50">}</span>
+<span class="source-line-no">032</span><span id="line-32">   private final JavaPropsCollapse collapseValues;</span>
+<span class="source-line-no">033</span><span id="line-33"></span>
+<span class="source-line-no">034</span><span id="line-34">   /**</span>
+<span class="source-line-no">035</span><span id="line-35">    * Default instance.</span>
+<span class="source-line-no">036</span><span id="line-36">    */</span>
+<span class="source-line-no">037</span><span id="line-37">   public static final JavaPropsBeanPropertyMeta DEFAULT = new JavaPropsBeanPropertyMeta();</span>
+<span class="source-line-no">038</span><span id="line-38"></span>
+<span class="source-line-no">039</span><span id="line-39">   /**</span>
+<span class="source-line-no">040</span><span id="line-40">    * Constructor.</span>
+<span class="source-line-no">041</span><span id="line-41">    *</span>
+<span class="source-line-no">042</span><span id="line-42">    * @param bpm The metadata of the bean property of this additional metadata.</span>
+<span class="source-line-no">043</span><span id="line-43">    * @param cp Java properties metadata provider (for finding information about other artifacts).</span>
+<span class="source-line-no">044</span><span id="line-44">    */</span>
+<span class="source-line-no">045</span><span id="line-45">   public JavaPropsBeanPropertyMeta(BeanPropertyMeta bpm, JavaPropsMetaProvider cp) {</span>
+<span class="source-line-no">046</span><span id="line-46">      super(bpm);</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">      // The stream covers the field, getter and setter, closest declaration first; the first configured value wins.</span>
+<span class="source-line-no">049</span><span id="line-49">      collapseValues = bpm.getAnnotations(JavaProps.class)</span>
+<span class="source-line-no">050</span><span id="line-50">         .map(x -&gt; x.inner().collapseValues())</span>
+<span class="source-line-no">051</span><span id="line-51">         .filter(x -&gt; x != JavaPropsCollapse.NOT_SET)</span>
+<span class="source-line-no">052</span><span id="line-52">         .findFirst()</span>
+<span class="source-line-no">053</span><span id="line-53">         .orElse(JavaPropsCollapse.NOT_SET);</span>
+<span class="source-line-no">054</span><span id="line-54">   }</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">   private JavaPropsBeanPropertyMeta() {</span>
+<span class="source-line-no">057</span><span id="line-57">      super(null);</span>
+<span class="source-line-no">058</span><span id="line-58">      collapseValues = JavaPropsCollapse.NOT_SET;</span>
+<span class="source-line-no">059</span><span id="line-59">   }</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">   /**</span>
+<span class="source-line-no">062</span><span id="line-62">    * Returns the {@link JavaProps#collapseValues() @JavaProps(collapseValues)} setting on this bean property.</span>
+<span class="source-line-no">063</span><span id="line-63">    *</span>
+<span class="source-line-no">064</span><span id="line-64">    * &lt;p&gt;</span>
+<span class="source-line-no">065</span><span id="line-65">    * The annotation is looked up on the field, getter and setter of the property.</span>
+<span class="source-line-no">066</span><span id="line-66">    *</span>
+<span class="source-line-no">067</span><span id="line-67">    * @return The collapse setting, or {@link JavaPropsCollapse#NOT_SET} if none is declared.</span>
+<span class="source-line-no">068</span><span id="line-68">    */</span>
+<span class="source-line-no">069</span><span id="line-69">   public JavaPropsCollapse getCollapseValues() {</span>
+<span class="source-line-no">070</span><span id="line-70">      return collapseValues;</span>
+<span class="source-line-no">071</span><span id="line-71">   }</span>
+<span class="source-line-no">072</span><span id="line-72">}</span>
 
 
 

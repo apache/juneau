@@ -29,28 +29,52 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.marshall.javaprops;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import org.apache.juneau.marshall.*;</span>
-<span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">/**</span>
-<span class="source-line-no">022</span><span id="line-22"> * Metadata on classes specific to the Java properties serializers and parsers pulled from the {@link JavaProps @JavaProps} annotation on</span>
-<span class="source-line-no">023</span><span id="line-23"> * the class.</span>
-<span class="source-line-no">024</span><span id="line-24"> *</span>
-<span class="source-line-no">025</span><span id="line-25"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">026</span><span id="line-26"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JavaProps"&gt;Java Properties&lt;/a&gt;</span>
-<span class="source-line-no">027</span><span id="line-27"> * &lt;/ul&gt;</span>
-<span class="source-line-no">028</span><span id="line-28"> */</span>
-<span class="source-line-no">029</span><span id="line-29">public class JavaPropsClassMeta extends ExtendedClassMeta {</span>
-<span class="source-line-no">030</span><span id="line-30"></span>
-<span class="source-line-no">031</span><span id="line-31">   /**</span>
-<span class="source-line-no">032</span><span id="line-32">    * Constructor.</span>
-<span class="source-line-no">033</span><span id="line-33">    *</span>
-<span class="source-line-no">034</span><span id="line-34">    * @param cm The class that this annotation is defined on.</span>
-<span class="source-line-no">035</span><span id="line-35">    * @param cp Java properties metadata provider (for finding information about other artifacts).</span>
-<span class="source-line-no">036</span><span id="line-36">    */</span>
-<span class="source-line-no">037</span><span id="line-37">   public JavaPropsClassMeta(ClassMeta&lt;?&gt; cm, JavaPropsMetaProvider cp) {</span>
-<span class="source-line-no">038</span><span id="line-38">      super(cm);</span>
-<span class="source-line-no">039</span><span id="line-39">   }</span>
-<span class="source-line-no">040</span><span id="line-40">}</span>
+<span class="source-line-no">019</span><span id="line-19">import org.apache.juneau.commons.lang.*;</span>
+<span class="source-line-no">020</span><span id="line-20">import org.apache.juneau.marshall.*;</span>
+<span class="source-line-no">021</span><span id="line-21"></span>
+<span class="source-line-no">022</span><span id="line-22">/**</span>
+<span class="source-line-no">023</span><span id="line-23"> * Metadata on classes specific to the Java properties serializers and parsers pulled from the {@link JavaProps @JavaProps} annotation on</span>
+<span class="source-line-no">024</span><span id="line-24"> * the class.</span>
+<span class="source-line-no">025</span><span id="line-25"> *</span>
+<span class="source-line-no">026</span><span id="line-26"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">027</span><span id="line-27"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JavaProps"&gt;Java Properties&lt;/a&gt;</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;/ul&gt;</span>
+<span class="source-line-no">029</span><span id="line-29"> */</span>
+<span class="source-line-no">030</span><span id="line-30">public class JavaPropsClassMeta extends ExtendedClassMeta {</span>
+<span class="source-line-no">031</span><span id="line-31"></span>
+<span class="source-line-no">032</span><span id="line-32">   private final JavaPropsCollapse collapseValues;</span>
+<span class="source-line-no">033</span><span id="line-33"></span>
+<span class="source-line-no">034</span><span id="line-34">   /**</span>
+<span class="source-line-no">035</span><span id="line-35">    * Constructor.</span>
+<span class="source-line-no">036</span><span id="line-36">    *</span>
+<span class="source-line-no">037</span><span id="line-37">    * @param cm The class that this annotation is defined on.</span>
+<span class="source-line-no">038</span><span id="line-38">    * @param cp Java properties metadata provider (for finding information about other artifacts).</span>
+<span class="source-line-no">039</span><span id="line-39">    */</span>
+<span class="source-line-no">040</span><span id="line-40">   public JavaPropsClassMeta(ClassMeta&lt;?&gt; cm, JavaPropsMetaProvider cp) {</span>
+<span class="source-line-no">041</span><span id="line-41">      super(cm);</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">      // Annotations are visited closest declaration first, so the first configured value wins.</span>
+<span class="source-line-no">044</span><span id="line-44">      var found = Holder.&lt;JavaPropsCollapse&gt;empty();</span>
+<span class="source-line-no">045</span><span id="line-45">      cm.forEachAnnotation(JavaProps.class, x -&gt; true, x -&gt; {</span>
+<span class="source-line-no">046</span><span id="line-46">         if (found.isEmpty() &amp;&amp; x.collapseValues() != JavaPropsCollapse.NOT_SET)</span>
+<span class="source-line-no">047</span><span id="line-47">            found.set(x.collapseValues());</span>
+<span class="source-line-no">048</span><span id="line-48">      });</span>
+<span class="source-line-no">049</span><span id="line-49">      collapseValues = found.orElse(JavaPropsCollapse.NOT_SET);</span>
+<span class="source-line-no">050</span><span id="line-50">   }</span>
+<span class="source-line-no">051</span><span id="line-51"></span>
+<span class="source-line-no">052</span><span id="line-52">   /**</span>
+<span class="source-line-no">053</span><span id="line-53">    * Returns the {@link JavaProps#collapseValues() @JavaProps(collapseValues)} setting on this class.</span>
+<span class="source-line-no">054</span><span id="line-54">    *</span>
+<span class="source-line-no">055</span><span id="line-55">    * &lt;p&gt;</span>
+<span class="source-line-no">056</span><span id="line-56">    * When the class and its parents declare the annotation, the closest declaration that is not</span>
+<span class="source-line-no">057</span><span id="line-57">    * {@link JavaPropsCollapse#NOT_SET} wins.</span>
+<span class="source-line-no">058</span><span id="line-58">    *</span>
+<span class="source-line-no">059</span><span id="line-59">    * @return The collapse setting, or {@link JavaPropsCollapse#NOT_SET} if none is declared.</span>
+<span class="source-line-no">060</span><span id="line-60">    */</span>
+<span class="source-line-no">061</span><span id="line-61">   public JavaPropsCollapse getCollapseValues() {</span>
+<span class="source-line-no">062</span><span id="line-62">      return collapseValues;</span>
+<span class="source-line-no">063</span><span id="line-63">   }</span>
+<span class="source-line-no">064</span><span id="line-64">}</span>
 
 
 

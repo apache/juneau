@@ -47,13 +47,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-41">RowDetails</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-44">RowDetails</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The expandable row details of the console tables, shared by the page builders (which only need the declaration) and
  the resources that serve them (which pass a real lookup).
@@ -95,6 +95,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#OPEN_STAGES" class="member-name-link">OPEN_STAGES</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The deal-stage filter of an "open" deal: neither won nor lost.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -107,22 +124,36 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#account(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;&nbsp;lookup,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#account(java.util.function.Function,java.util.function.Supplier,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The Accounts table detail, with the contact and open-deal counts read from the store before a tab opens.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#account(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;&nbsp;lookup,
+ <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The Accounts table detail: Details and the account's contacts, deals and activity.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#account(org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account</a><wbr>(<a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#account(org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account</a><wbr>(<a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The Accounts table detail, for building a page.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#audit()" class="member-name-link">audit</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#audit()" class="member-name-link">audit</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#change()" class="member-name-link">change</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#change()" class="member-name-link">change</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#contact(java.util.function.Function,java.util.function.Supplier,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">contact</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store,
+ <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The Contacts table detail, with the deal count read from the store before the tab opens.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#contact(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">contact</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;&nbsp;lookup,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
@@ -135,34 +166,48 @@ loadScripts(document, 'script');</script>
 <div class="block">The Contacts table detail, for building a page.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.function.Function,java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.function.Function,java.util.function.Supplier,java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The Deals table detail, with the line actions the viewer's roles allow.</div>
+<div class="block">The Deals table detail, with the line count read from the store before the tab opens.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.function.Function,java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The Deals table detail: Summary, the deal's lines and its activity.</div>
+<div class="block">The Deals table detail, with the line actions the viewer's roles allow.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The Deals table detail, with the line actions the viewer's roles allow.</div>
+<div class="block">The Deals table detail: Summary, the deal's lines and its activity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#history()" class="member-name-link">history</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#deal(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The Deals table detail, with the line actions the viewer's roles allow.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet()" class="member-name-link">pet</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#history()" class="member-name-link">history</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet(java.util.function.Function)" class="member-name-link">pet</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet()" class="member-name-link">pet</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet(java.util.function.Function)" class="member-name-link">pet</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The Pets table detail: Details, the deals that include this pet and its history.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet(java.util.function.Function,java.util.function.Supplier)" class="member-name-link">pet</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The Pets table detail, with the deal count read from the store before the tab opens.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#soldPet()" class="member-name-link">soldPet</a>()</code></div>
@@ -184,6 +229,29 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="OPEN_STAGES">
+<h3>OPEN_STAGES</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-52">OPEN_STAGES</a></span></div>
+<div class="block">The deal-stage filter of an "open" deal: neither won nor lost.  Sent to the feed as the <code>stage</code> parameter.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list">
+<li><a href="../../../../../../constant-values.html#org.apache.juneau.petstore.console.pages.RowDetails.OPEN_STAGES">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -192,7 +260,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="pet()">
 <h3>pet</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-53">pet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-81">pet</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The Pets table detail, for building a page.</dd>
@@ -202,7 +270,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="pet(java.util.function.Function)">
 <h3>pet</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-63">pet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-91">pet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup)</span></div>
 <div class="block">The Pets table detail: Details, the deals that include this pet and its history.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -213,9 +281,24 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="pet(java.util.function.Function,java.util.function.Supplier)">
+<h3>pet</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-102">pet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store)</span></div>
+<div class="block">The Pets table detail, with the deal count read from the store before the tab opens.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lookup</code> - Finds a pet by row id, or returns <jk>null</jk>.</dd>
+<dd><code>store</code> - The store, or <jk>null</jk> to count the rows the tab loads.</dd>
+<dt>Returns:</dt>
+<dd>A new detail.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="soldPet()">
 <h3>soldPet</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-72">soldPet</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-112">soldPet</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The Sold table detail, for building a page.</dd>
@@ -225,7 +308,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="soldPet(java.util.function.Function)">
 <h3>soldPet</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-82">soldPet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-122">soldPet</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;&nbsp;lookup)</span></div>
 <div class="block">The Sold table detail: the columns that table shows.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -238,7 +321,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="account(org.apache.juneau.petstore.console.pages.Labels)">
 <h3>account</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-94">account</a></span><wbr><span class="parameters">(<a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-134">account</a></span><wbr><span class="parameters">(<a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Accounts table detail, for building a page.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -251,7 +334,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="account(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)">
 <h3>account</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-105">account</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;&nbsp;lookup,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-145">account</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;&nbsp;lookup,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Accounts table detail: Details and the account's contacts, deals and activity.</div>
 <dl class="notes">
@@ -264,9 +347,30 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="account(java.util.function.Function,java.util.function.Supplier,org.apache.juneau.petstore.console.pages.Labels)">
+<h3>account</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-161">account</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store,
+ <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
+<div class="block">The Accounts table detail, with the contact and open-deal counts read from the store before a tab opens.
+
+ <p>
+ The Contacts and Open deals tabs are related-records tabs: each links to its page, filtered to the account, and
+ the Open deals tab shows only the deals that are neither won nor lost.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lookup</code> - Finds an account by row id, or returns <jk>null</jk>.</dd>
+<dd><code>store</code> - The store, or <jk>null</jk> to count the rows each tab loads.</dd>
+<dd><code>labels</code> - The label lookup for the request language.</dd>
+<dt>Returns:</dt>
+<dd>A new detail.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="contact(org.apache.juneau.petstore.console.pages.Labels)">
 <h3>contact</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-121">contact</a></span><wbr><span class="parameters">(<a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-179">contact</a></span><wbr><span class="parameters">(<a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Contacts table detail, for building a page.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -279,7 +383,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contact(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)">
 <h3>contact</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-135">contact</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;&nbsp;lookup,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-193">contact</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;&nbsp;lookup,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Contacts table detail: Details, and the contact's deals and activity.
 
@@ -295,9 +399,26 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="contact(java.util.function.Function,java.util.function.Supplier,org.apache.juneau.petstore.console.pages.Labels)">
+<h3>contact</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-205">contact</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store,
+ <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
+<div class="block">The Contacts table detail, with the deal count read from the store before the tab opens.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lookup</code> - Finds a contact by row id, or returns <jk>null</jk>.</dd>
+<dd><code>store</code> - The store, or <jk>null</jk> to count the rows the tab loads.</dd>
+<dd><code>labels</code> - The label lookup for the request language.</dd>
+<dt>Returns:</dt>
+<dd>A new detail.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="deal(java.util.List,org.apache.juneau.petstore.console.pages.Labels)">
 <h3>deal</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-150">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-221">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Deals table detail, with the line actions the viewer's roles allow.</div>
 <dl class="notes">
@@ -312,7 +433,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="deal(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)">
 <h3>deal</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-161">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-232">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Deals table detail: Summary, the deal's lines and its activity.</div>
 <dl class="notes">
@@ -327,7 +448,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="deal(java.util.function.Function,java.util.List,org.apache.juneau.petstore.console.pages.Labels)">
 <h3>deal</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-173">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-244">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
  <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
 <div class="block">The Deals table detail, with the line actions the viewer's roles allow.</div>
@@ -342,9 +463,32 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="deal(java.util.function.Function,java.util.function.Supplier,java.util.List,org.apache.juneau.petstore.console.pages.Labels)">
+<h3>deal</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-261">deal</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;&nbsp;lookup,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&gt;&nbsp;store,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</span></div>
+<div class="block">The Deals table detail, with the line count read from the store before the tab opens.
+
+ <p>
+ The Lines tab is a related-records tab that keeps its row actions and its total, and adds the new-line dialog
+ as its create button.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lookup</code> - Finds a deal by row id, or returns <jk>null</jk>.</dd>
+<dd><code>store</code> - The store, or <jk>null</jk> to count the rows the tab loads.</dd>
+<dd><code>roles</code> - The viewer's roles.</dd>
+<dd><code>labels</code> - The label lookup for the request language.</dd>
+<dt>Returns:</dt>
+<dd>A new detail.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="change()">
 <h3>change</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-184">change</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-278">change</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The Pending changes table detail.</dd>
@@ -354,7 +498,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="audit()">
 <h3>audit</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-189">audit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-283">audit</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The Audit table detail.</dd>
@@ -364,7 +508,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="history()">
 <h3>history</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-195">history</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/RowDetails.html#line-289">history</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The pet History table detail.</dd>

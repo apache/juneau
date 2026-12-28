@@ -29,109 +29,225 @@
 <a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> java.util.*;
 <a class="jxr_linenumber" name="L22" href="#L22">22</a>  
 <a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment">/** {@link DetailTab}: the four tab kinds, id grammar, per-kind validation and the count API. */</em>
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  @SuppressWarnings(<span class="jxr_string">"unchecked"</span>)
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">class</strong> <a name="DetailTab_Test" href="../../../../../org/apache/juneau/console/views/DetailTab_Test.html#DetailTab_Test">DetailTab_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  	@Test <strong class="jxr_keyword">void</strong> a01_slugId() {
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  		assertEquals(<span class="jxr_string">"price-history"</span>, DetailTab.fields(<span class="jxr_string">"Price history"</span>, <span class="jxr_string">"a"</span>).toMap().get(<span class="jxr_string">"id"</span>));
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  	}
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  	@Test <strong class="jxr_keyword">void</strong> a02_fieldsTab_rejectsColumnsOutside1to4() {
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  		<strong class="jxr_keyword">var</strong> sut1 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).columns(5);
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut1::toMap);
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>  		<strong class="jxr_keyword">var</strong> sut2 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).columns(-1);
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut2::toMap);
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  		assertEquals(4, DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).columns(4).toMap().get(<span class="jxr_string">"columns"</span>));
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	}
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	@Test <strong class="jxr_keyword">void</strong> a03_fieldsTab_duplicateFieldWithinTab() {
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  		<strong class="jxr_keyword">var</strong> sut3 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"a"</span>);
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut3::toMap);
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	}
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  	@Test <strong class="jxr_keyword">void</strong> a04_group_fieldOutsideTab_orInTwoGroups() {
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  		<strong class="jxr_keyword">var</strong> sut4 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).group(<span class="jxr_string">"G"</span>, <span class="jxr_string">"b"</span>);
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut4::toMap);
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  		<strong class="jxr_keyword">var</strong> sut5 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).group(<span class="jxr_string">"G1"</span>, <span class="jxr_string">"a"</span>).group(<span class="jxr_string">"G2"</span>, <span class="jxr_string">"a"</span>);
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut5::toMap);
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	}
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	@Test <strong class="jxr_keyword">void</strong> a05_clientRendererRegex() {
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		<strong class="jxr_keyword">var</strong> sut6 = DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"bad name"</span>);
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut6::toMap);
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		assertEquals(<span class="jxr_string">"client"</span>, DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"pet-labels"</span>).toMap().get(<span class="jxr_string">"kind"</span>));
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  	}
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  	@Test <strong class="jxr_keyword">void</strong> a06_countApi_rowsAndFunction() {
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		<strong class="jxr_keyword">var</strong> rows = TableSpec.create(<span class="jxr_string">"o"</span>).dataUrl(<span class="jxr_string">"/o/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>));
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		assertEquals(<span class="jxr_string">"rows"</span>, DetailTab.table(<span class="jxr_string">"D"</span>, rows).countFromRows().toMap().get(<span class="jxr_string">"count"</span>));
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		assertNull(DetailTab.fields(<span class="jxr_string">"D"</span>,<span class="jxr_string">"a"</span>).count(id -&gt; 3).toMap().get(<span class="jxr_string">"count"</span>));   <em class="jxr_comment">// server counters ride `counts`, not a flag</em>
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  	}
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  	@Test <strong class="jxr_keyword">void</strong> a07_tabIdGrammar() {
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">var</strong> sut7 = DetailTab.fields(<span class="jxr_string">"D"</span>,<span class="jxr_string">"a"</span>).id(<span class="jxr_string">"Bad Id"</span>);
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut7::toMap);
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  	@Test <strong class="jxr_keyword">void</strong> a08_fieldsTab_needsAtLeastOneField() {
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		<strong class="jxr_keyword">var</strong> sut8 = DetailTab.fields(<span class="jxr_string">"D"</span>);
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut8::toMap);
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	}
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	@Test <strong class="jxr_keyword">void</strong> a09_unsafeEndpoint_rejected() {
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">var</strong> sut9 = DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"r"</span>).endpoint(<span class="jxr_string">"https://x/y"</span>);
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut9::toMap);
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		assertEquals(<span class="jxr_string">"/a/{id}/labels"</span>, DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"r"</span>).endpoint(<span class="jxr_string">"/a/{id}/labels"</span>).toMap().get(<span class="jxr_string">"endpoint"</span>));
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  	}
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  	@Test <strong class="jxr_keyword">void</strong> a10_groups_serialise() {
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>, <span class="jxr_string">"c"</span>).group(<span class="jxr_string">"G"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>).toMap();
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		assertEquals(<span class="jxr_string">"[{title=G, fields=[a, b]}]"</span>, m.get(<span class="jxr_string">"groups"</span>).toString());
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  	}
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	@Test <strong class="jxr_keyword">void</strong> a11_countFromRows_onlyOnTableTabs() {
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">var</strong> sut10 = DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"r"</span>).countFromRows();
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut10::toMap);
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  	}
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  	@Test <strong class="jxr_keyword">void</strong> a12_keyOrder() {
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"Details"</span>, <span class="jxr_string">"a"</span>).id(<span class="jxr_string">"details"</span>).icon(<span class="jxr_string">"link"</span>).columns(3).emptyText(<span class="jxr_string">"none"</span>).refreshOnPoll(<strong class="jxr_keyword">true</strong>).toMap();
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		assertEquals(<span class="jxr_string">"[id, kind, title, icon, columns, fields, emptyText, refreshOnPoll]"</span>, m.keySet().toString());
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  	}
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  	@Test <strong class="jxr_keyword">void</strong> h01_detailTab_onHandler_serialisesModelBlock() {
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).id(<span class="jxr_string">"d"</span>).on(<span class="jxr_string">"loaded"</span>, <span class="jxr_string">"pets.onLoaded"</span>).toMap();
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		<strong class="jxr_keyword">var</strong> model = (Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"model"</span>);
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		<strong class="jxr_keyword">var</strong> on = (Map&lt;String,Object&gt;)model.get(<span class="jxr_string">"on"</span>);
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		assertNotNull(on.get(<span class="jxr_string">"loaded"</span>));
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		assertTrue(String.valueOf(on.get(<span class="jxr_string">"loaded"</span>)).contains(<span class="jxr_string">"pets.onLoaded"</span>));
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 	}
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> 	@Test <strong class="jxr_keyword">void</strong> h02_detailTab_handlerAction_inActions() {
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).id(<span class="jxr_string">"d"</span>).action(<span class="jxr_string">"go"</span>, <span class="jxr_string">"refresh-cw"</span>, <span class="jxr_string">"pets.go"</span>).toMap();
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		<strong class="jxr_keyword">var</strong> acts = (List&lt;Map&lt;String,Object&gt;&gt;)((Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"model"</span>)).get(<span class="jxr_string">"actions"</span>);
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertEquals(<span class="jxr_string">"go"</span>, acts.get(0).get(<span class="jxr_string">"id"</span>));
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	}
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> 
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 	@Test <strong class="jxr_keyword">void</strong> h03_detailTab_unknownEvent_rejected() {
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		<strong class="jxr_keyword">var</strong> sut11 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>);
-<a class="jxr_linenumber" name="L113" href="#L113">113</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; sut11.on(<span class="jxr_string">"expanded"</span>, <span class="jxr_string">"x.y"</span>));
-<a class="jxr_linenumber" name="L114" href="#L114">114</a> 	}
-<a class="jxr_linenumber" name="L115" href="#L115">115</a> 
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 	@Test <strong class="jxr_keyword">void</strong> h04_detailTab_noModel_noKey() {
-<a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertNull(DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).toMap().get(<span class="jxr_string">"model"</span>));
-<a class="jxr_linenumber" name="L118" href="#L118">118</a> 	}
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> 
-<a class="jxr_linenumber" name="L120" href="#L120">120</a> 	@Test <strong class="jxr_keyword">void</strong> h05_tableTab_modelOnTab_notOnNestedSlot() {
-<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		<strong class="jxr_keyword">var</strong> rows = TableSpec.create(<span class="jxr_string">"o"</span>).dataUrl(<span class="jxr_string">"/o/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>));
-<a class="jxr_linenumber" name="L122" href="#L122">122</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.table(<span class="jxr_string">"D"</span>, rows).on(<span class="jxr_string">"activated"</span>, <span class="jxr_string">"pets.act"</span>).toMap();
-<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertNotNull(m.get(<span class="jxr_string">"model"</span>));
-<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		assertNull(((Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"nested"</span>)).get(<span class="jxr_string">"model"</span>));
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 	}
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> }
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.widgets.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.widgets.EventCategory.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment">/** {@link DetailTab}: the five tab kinds, id grammar, per-kind validation and the count API. */</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  @SuppressWarnings(<span class="jxr_string">"unchecked"</span>)
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">class</strong> <a name="DetailTab_Test" href="../../../../../org/apache/juneau/console/views/DetailTab_Test.html#DetailTab_Test">DetailTab_Test</a> <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  	@Test <strong class="jxr_keyword">void</strong> a01_slugId() {
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  		assertEquals(<span class="jxr_string">"price-history"</span>, DetailTab.fields(<span class="jxr_string">"Price history"</span>, <span class="jxr_string">"a"</span>).toMap().get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  	}
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  	@Test <strong class="jxr_keyword">void</strong> a02_fieldsTab_rejectsColumnsOutside1to4() {
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  		<strong class="jxr_keyword">var</strong> sut1 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).columns(5);
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut1::toMap);
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  		<strong class="jxr_keyword">var</strong> sut2 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).columns(-1);
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut2::toMap);
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		assertEquals(4, DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).columns(4).toMap().get(<span class="jxr_string">"columns"</span>));
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  	}
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	@Test <strong class="jxr_keyword">void</strong> a03_fieldsTab_duplicateFieldWithinTab() {
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		<strong class="jxr_keyword">var</strong> sut3 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"a"</span>);
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut3::toMap);
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  	}
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  	@Test <strong class="jxr_keyword">void</strong> a04_group_fieldOutsideTab_orInTwoGroups() {
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  		<strong class="jxr_keyword">var</strong> sut4 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).group(<span class="jxr_string">"G"</span>, <span class="jxr_string">"b"</span>);
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut4::toMap);
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		<strong class="jxr_keyword">var</strong> sut5 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).group(<span class="jxr_string">"G1"</span>, <span class="jxr_string">"a"</span>).group(<span class="jxr_string">"G2"</span>, <span class="jxr_string">"a"</span>);
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut5::toMap);
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	}
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  	@Test <strong class="jxr_keyword">void</strong> a05_clientRendererRegex() {
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">var</strong> sut6 = DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"bad name"</span>);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut6::toMap);
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		assertEquals(<span class="jxr_string">"client"</span>, DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"pet-labels"</span>).toMap().get(<span class="jxr_string">"kind"</span>));
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  	}
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	@Test <strong class="jxr_keyword">void</strong> a06_countApi_rowsAndFunction() {
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		<strong class="jxr_keyword">var</strong> rows = TableSpec.create(<span class="jxr_string">"o"</span>).dataUrl(<span class="jxr_string">"/o/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		assertEquals(<span class="jxr_string">"rows"</span>, DetailTab.table(<span class="jxr_string">"D"</span>, rows).countFromRows().toMap().get(<span class="jxr_string">"count"</span>));
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		assertNull(DetailTab.fields(<span class="jxr_string">"D"</span>,<span class="jxr_string">"a"</span>).count(id -&gt; 3).toMap().get(<span class="jxr_string">"count"</span>));   <em class="jxr_comment">// server counters ride `counts`, not a flag</em>
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  	}
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	@Test <strong class="jxr_keyword">void</strong> a07_tabIdGrammar() {
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">var</strong> sut7 = DetailTab.fields(<span class="jxr_string">"D"</span>,<span class="jxr_string">"a"</span>).id(<span class="jxr_string">"Bad Id"</span>);
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut7::toMap);
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  	}
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  	@Test <strong class="jxr_keyword">void</strong> a08_fieldsTab_needsAtLeastOneField() {
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  		<strong class="jxr_keyword">var</strong> sut8 = DetailTab.fields(<span class="jxr_string">"D"</span>);
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut8::toMap);
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	}
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  	@Test <strong class="jxr_keyword">void</strong> a09_unsafeEndpoint_rejected() {
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">var</strong> sut9 = DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"r"</span>).endpoint(<span class="jxr_string">"https://x/y"</span>);
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut9::toMap);
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		assertEquals(<span class="jxr_string">"/a/{id}/labels"</span>, DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"r"</span>).endpoint(<span class="jxr_string">"/a/{id}/labels"</span>).toMap().get(<span class="jxr_string">"endpoint"</span>));
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  	}
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  	@Test <strong class="jxr_keyword">void</strong> a10_groups_serialise() {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>, <span class="jxr_string">"c"</span>).group(<span class="jxr_string">"G"</span>, <span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>).toMap();
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		assertEquals(<span class="jxr_string">"[{title=G, fields=[a, b]}]"</span>, m.get(<span class="jxr_string">"groups"</span>).toString());
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	}
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  	@Test <strong class="jxr_keyword">void</strong> a11_countFromRows_onlyOnTableTabs() {
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		<strong class="jxr_keyword">var</strong> sut10 = DetailTab.client(<span class="jxr_string">"C"</span>, <span class="jxr_string">"r"</span>).countFromRows();
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut10::toMap);
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  	}
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	@Test <strong class="jxr_keyword">void</strong> a12_keyOrder() {
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"Details"</span>, <span class="jxr_string">"a"</span>).id(<span class="jxr_string">"details"</span>).icon(<span class="jxr_string">"link"</span>).columns(3).emptyText(<span class="jxr_string">"none"</span>).refreshOnPoll(<strong class="jxr_keyword">true</strong>).toMap();
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		assertEquals(<span class="jxr_string">"[id, kind, title, icon, columns, fields, emptyText, refreshOnPoll]"</span>, m.keySet().toString());
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  	}
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> CalendarDef calendarDef() {
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		<strong class="jxr_keyword">return</strong> CalendarDef.create().id(<span class="jxr_string">"visits"</span>).endpoint(<span class="jxr_string">"/pets/{id}/visits/{year}/{month}"</span>)
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			.categories(EventCategory.create().id(<span class="jxr_string">"checkup"</span>).label(<span class="jxr_string">"Check-up"</span>).color(CategoryColor.BLUE).description(<span class="jxr_string">"Routine"</span>))
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 			.events(CalendarEvent.create().id(<span class="jxr_string">"e1"</span>).title(<span class="jxr_string">"Vaccine"</span>).start(<span class="jxr_string">"2026-08-04"</span>).categoryId(<span class="jxr_string">"checkup"</span>))
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 			.initial(2026, 8).weekStart(CalendarDef.WeekStart.MONDAY).maxPerDay(2);
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 	}
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 	@Test <strong class="jxr_keyword">void</strong> c01_calendarTab_serialisesDefinition_withoutToday() {
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.calendar(<span class="jxr_string">"Visits"</span>, calendarDef()).toMap();
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertEquals(<span class="jxr_string">"calendar"</span>, m.get(<span class="jxr_string">"kind"</span>));
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		assertEquals(<span class="jxr_string">"visits"</span>, m.get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		<strong class="jxr_keyword">var</strong> c = (Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"calendar"</span>);
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertEquals(<span class="jxr_string">"visits"</span>, c.get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		assertEquals(<span class="jxr_string">"/pets/{id}/visits/{year}/{month}"</span>, c.get(<span class="jxr_string">"endpoint"</span>));
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 		assertEquals(<span class="jxr_string">"month"</span>, c.get(<span class="jxr_string">"view"</span>));
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		assertEquals(<span class="jxr_string">"monday"</span>, c.get(<span class="jxr_string">"weekStart"</span>));
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		assertEquals(2, c.get(<span class="jxr_string">"maxPerDay"</span>));
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 		assertEquals(2026, c.get(<span class="jxr_string">"initialYear"</span>));
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 		assertEquals(8, c.get(<span class="jxr_string">"initialMonth"</span>));
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 		<strong class="jxr_keyword">var</strong> cats = (List&lt;Map&lt;String,Object&gt;&gt;)c.get(<span class="jxr_string">"categories"</span>);
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		assertEquals(<span class="jxr_string">"blue"</span>, cats.get(0).get(<span class="jxr_string">"color"</span>));
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 		assertEquals(<span class="jxr_string">"Routine"</span>, cats.get(0).get(<span class="jxr_string">"description"</span>));
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		<strong class="jxr_keyword">var</strong> events = (List&lt;Map&lt;String,Object&gt;&gt;)c.get(<span class="jxr_string">"events"</span>);
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 		assertEquals(<span class="jxr_string">"Vaccine"</span>, events.get(0).get(<span class="jxr_string">"title"</span>));
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		assertFalse(c.containsKey(<span class="jxr_string">"today"</span>));
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 	}
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 	@Test <strong class="jxr_keyword">void</strong> c02_calendarTab_needsADefinition() {
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		<strong class="jxr_keyword">var</strong> sut = DetailTab.calendar(<span class="jxr_string">"Visits"</span>, <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut::toMap);
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 	}
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 	@Test <strong class="jxr_keyword">void</strong> c03_calendarTab_rejectsTabLevelEndpoint() {
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		<strong class="jxr_keyword">var</strong> sut = DetailTab.calendar(<span class="jxr_string">"Visits"</span>, calendarDef()).endpoint(<span class="jxr_string">"/x/{id}"</span>);
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut::toMap);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 	}
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 	@Test <strong class="jxr_keyword">void</strong> c04_calendarTab_invalidDefinitionIsRejected() {
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 		<strong class="jxr_keyword">var</strong> sut = DetailTab.calendar(<span class="jxr_string">"Visits"</span>, CalendarDef.create().id(<span class="jxr_string">"bad id"</span>).endpoint(<span class="jxr_string">"https://x/y"</span>));
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut::toMap);
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 	}
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 	@Test <strong class="jxr_keyword">void</strong> c05_calendarTab_countFromRowsRejected() {
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		<strong class="jxr_keyword">var</strong> sut = DetailTab.calendar(<span class="jxr_string">"Visits"</span>, calendarDef()).countFromRows();
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut::toMap);
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 	}
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 	@Test <strong class="jxr_keyword">void</strong> h01_detailTab_onHandler_serialisesModelBlock() {
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).id(<span class="jxr_string">"d"</span>).on(<span class="jxr_string">"loaded"</span>, <span class="jxr_string">"pets.onLoaded"</span>).toMap();
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 		<strong class="jxr_keyword">var</strong> model = (Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"model"</span>);
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 		<strong class="jxr_keyword">var</strong> on = (Map&lt;String,Object&gt;)model.get(<span class="jxr_string">"on"</span>);
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		assertNotNull(on.get(<span class="jxr_string">"loaded"</span>));
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 		assertTrue(String.valueOf(on.get(<span class="jxr_string">"loaded"</span>)).contains(<span class="jxr_string">"pets.onLoaded"</span>));
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 	}
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 	@Test <strong class="jxr_keyword">void</strong> h02_detailTab_handlerAction_inActions() {
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).id(<span class="jxr_string">"d"</span>).action(<span class="jxr_string">"go"</span>, <span class="jxr_string">"refresh-cw"</span>, <span class="jxr_string">"pets.go"</span>).toMap();
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		<strong class="jxr_keyword">var</strong> acts = (List&lt;Map&lt;String,Object&gt;&gt;)((Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"model"</span>)).get(<span class="jxr_string">"actions"</span>);
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 		assertEquals(<span class="jxr_string">"go"</span>, acts.get(0).get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 	}
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 	@Test <strong class="jxr_keyword">void</strong> h03_detailTab_unknownEvent_rejected() {
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 		<strong class="jxr_keyword">var</strong> sut11 = DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>);
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, () -&gt; sut11.on(<span class="jxr_string">"expanded"</span>, <span class="jxr_string">"x.y"</span>));
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 	}
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 	@Test <strong class="jxr_keyword">void</strong> h04_detailTab_noModel_noKey() {
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		assertNull(DetailTab.fields(<span class="jxr_string">"D"</span>, <span class="jxr_string">"a"</span>).toMap().get(<span class="jxr_string">"model"</span>));
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 	}
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 	@Test <strong class="jxr_keyword">void</strong> h05_tableTab_modelOnTab_notOnNestedSlot() {
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 		<strong class="jxr_keyword">var</strong> rows = TableSpec.create(<span class="jxr_string">"o"</span>).dataUrl(<span class="jxr_string">"/o/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.table(<span class="jxr_string">"D"</span>, rows).on(<span class="jxr_string">"activated"</span>, <span class="jxr_string">"pets.act"</span>).toMap();
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 		assertNotNull(m.get(<span class="jxr_string">"model"</span>));
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 		assertNull(((Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"nested"</span>)).get(<span class="jxr_string">"model"</span>));
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 	}
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 	<em class="jxr_comment">// ---- related tabs -------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> TableSpec child() {
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 		<strong class="jxr_keyword">return</strong> TableSpec.create(<span class="jxr_string">"kids"</span>).dataUrl(<span class="jxr_string">"/kids/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>), Column.create(<span class="jxr_string">"name"</span>))
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 			.rowActions(RowAction.create(<span class="jxr_string">"add"</span>).label(<span class="jxr_string">"Add"</span>).form(<span class="jxr_string">"/kids/{parentId}/form"</span>).endpoint(<span class="jxr_string">"/kids/{parentId}"</span>));
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 	}
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 	@Test <strong class="jxr_keyword">void</strong> i01_related_wire_scopeAndDerivedViewId() {
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> 		<strong class="jxr_keyword">var</strong> m = DetailTab.related(<span class="jxr_string">"Kids"</span>, child(), <span class="jxr_string">"parentId"</span>).toMap();
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		<strong class="jxr_keyword">var</strong> nested = (Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"nested"</span>);
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> 		assertEquals(<span class="jxr_string">"parentId"</span>, nested.get(<span class="jxr_string">"parentScopeParam"</span>));
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 		assertEquals(<span class="jxr_string">"kids-in-kids"</span>, ((Map&lt;String,Object&gt;)nested.get(<span class="jxr_string">"view"</span>)).get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 		assertEquals(<span class="jxr_string">"rows"</span>, m.get(<span class="jxr_string">"count"</span>));
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 		assertEquals(<span class="jxr_string">"parentId"</span>, ((Map&lt;String,Object&gt;)m.get(<span class="jxr_string">"related"</span>)).get(<span class="jxr_string">"foreignKey"</span>));
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 	}
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 	@Test <strong class="jxr_keyword">void</strong> i02_related_withCounter_noRowsFlag() {
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 		assertNull(DetailTab.related(<span class="jxr_string">"Kids"</span>, child(), <span class="jxr_string">"parentId"</span>).count(id -&gt; 2).toMap().get(<span class="jxr_string">"count"</span>));
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 	}
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 	@Test <strong class="jxr_keyword">void</strong> i03_related_copyDropsHostState() {
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 		<strong class="jxr_keyword">var</strong> sel = SelectionDef.create(<span class="jxr_string">"id"</span>);
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 		<strong class="jxr_keyword">var</strong> spec = child().selection(sel).bulk(BulkMutateDef.create(WritePermit.forCapability(<span class="jxr_string">"x:bulk"</span>), sel).actions(RowAction.create(<span class="jxr_string">"ack"</span>).endpoint(<span class="jxr_string">"/kids/ack"</span>)));
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 		<strong class="jxr_keyword">var</strong> nested = (Map&lt;String,Object&gt;)DetailTab.related(<span class="jxr_string">"Kids"</span>, spec, <span class="jxr_string">"parentId"</span>).toMap().get(<span class="jxr_string">"nested"</span>);
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 		assertNull(nested.get(<span class="jxr_string">"selection"</span>));
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 		assertNull(nested.get(<span class="jxr_string">"detail"</span>));
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		<strong class="jxr_keyword">var</strong> meta = (Map&lt;String,Object&gt;)nested.get(<span class="jxr_string">"meta"</span>);
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 		assertNull(meta.get(<span class="jxr_string">"bulk"</span>));
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		assertNull(meta.get(<span class="jxr_string">"ribbon"</span>));
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		assertNull(meta.get(<span class="jxr_string">"urlState"</span>));
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 		assertEquals(<span class="jxr_string">"kids-in-kids"</span>, meta.get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 		assertNotNull(meta.get(<span class="jxr_string">"rowActions"</span>));
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 	}
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 	@Test <strong class="jxr_keyword">void</strong> i04_related_limitFiltersViewAllCreate() {
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 		<strong class="jxr_keyword">var</strong> r = (Map&lt;String,Object&gt;)DetailTab.related(<span class="jxr_string">"Kids"</span>, child(), <span class="jxr_string">"parentId"</span>)
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 			.limit(5).filter(<span class="jxr_string">"stage"</span>, <span class="jxr_string">"$nin(A,B)"</span>).viewAll(<span class="jxr_string">"/kids"</span>).create(<span class="jxr_string">"add"</span>).toMap().get(<span class="jxr_string">"related"</span>);
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 		assertEquals(5, r.get(<span class="jxr_string">"limit"</span>));
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 		assertEquals(Map.of(<span class="jxr_string">"stage"</span>, <span class="jxr_string">"$nin(A,B)"</span>), r.get(<span class="jxr_string">"filters"</span>));
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 		assertEquals(<span class="jxr_string">"/kids"</span>, r.get(<span class="jxr_string">"viewAll"</span>));
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">var</strong> c = (Map&lt;String,Object&gt;)r.get(<span class="jxr_string">"create"</span>);
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		assertEquals(<span class="jxr_string">"add"</span>, c.get(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		assertEquals(<span class="jxr_string">"/kids/{parentId}/form"</span>, c.get(<span class="jxr_string">"form"</span>));
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		<strong class="jxr_keyword">var</strong> nested = (Map&lt;String,Object&gt;)DetailTab.related(<span class="jxr_string">"Kids"</span>, child(), <span class="jxr_string">"parentId"</span>).limit(5).filter(<span class="jxr_string">"stage"</span>, <span class="jxr_string">"$nin(A,B)"</span>).toMap().get(<span class="jxr_string">"nested"</span>);
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 		<strong class="jxr_keyword">var</strong> meta = (Map&lt;String,Object&gt;)nested.get(<span class="jxr_string">"meta"</span>);
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> 		assertEquals(5, meta.get(<span class="jxr_string">"pageLength"</span>));
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> 		assertEquals(<span class="jxr_string">"/kids/rows?stage=%24nin%28A%2CB%29"</span>, meta.get(<span class="jxr_string">"dataUrl"</span>));
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> 	}
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 	@Test <strong class="jxr_keyword">void</strong> i05_related_createNamesNothing_rejected() {
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> 		<strong class="jxr_keyword">var</strong> sut = DetailTab.related(<span class="jxr_string">"Kids"</span>, child(), <span class="jxr_string">"parentId"</span>).create(<span class="jxr_string">"nope"</span>);
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, sut::toMap);
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 	}
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> 
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> 	@Test <strong class="jxr_keyword">void</strong> i06_relatedOptionsOnPlainTab_rejected() {
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> 		<strong class="jxr_keyword">var</strong> rows = TableSpec.create(<span class="jxr_string">"o"</span>).dataUrl(<span class="jxr_string">"/o/rows"</span>).columns(Column.create(<span class="jxr_string">"id"</span>));
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, DetailTab.table(<span class="jxr_string">"D"</span>, rows).limit(3)::toMap);
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, DetailTab.table(<span class="jxr_string">"D"</span>, rows).viewAll(<span class="jxr_string">"/x"</span>)::toMap);
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 	}
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 	@Test <strong class="jxr_keyword">void</strong> i07_related_badOptions_rejected() {
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, DetailTab.related(<span class="jxr_string">"K"</span>, child(), <span class="jxr_string">"parentId"</span>).limit(-1)::toMap);
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, DetailTab.related(<span class="jxr_string">"K"</span>, child(), <span class="jxr_string">"parentId"</span>).viewAll(<span class="jxr_string">"https://x"</span>)::toMap);
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, DetailTab.related(<span class="jxr_string">"K"</span>, child(), <span class="jxr_string">"parentId"</span>).filter(<span class="jxr_string">"parentId"</span>, <span class="jxr_string">"1"</span>)::toMap);
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		assertThrows(IllegalArgumentException.<strong class="jxr_keyword">class</strong>, DetailTab.related(<span class="jxr_string">"K"</span>, child(), <span class="jxr_string">"parentId"</span>).filter(<span class="jxr_string">" "</span>, <span class="jxr_string">"1"</span>)::toMap);
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 	}
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

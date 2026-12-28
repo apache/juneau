@@ -422,9 +422,16 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an export over the given (already pre-filtered) session.</div>
 </div>
 <div class="col-first even-row-color"><code>static <a href="../DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">DetailTab.</span><code><a href="../DetailTab.html#table(java.lang.String,org.apache.juneau.console.views.TableSpec)" class="member-name-link">table</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
- <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;view)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DetailTab.</span><code><a href="../DetailTab.html#related(java.lang.String,org.apache.juneau.console.views.TableSpec,java.lang.String)" class="member-name-link">related</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;child,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;foreignKey)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Starts a related-records tab: a child table scoped to the open row through a foreign key.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DetailTab.</span><code><a href="../DetailTab.html#table(java.lang.String,org.apache.juneau.console.views.TableSpec)" class="member-name-link">table</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;view)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Starts a nested-table tab.</div>
 </div>
 </div>

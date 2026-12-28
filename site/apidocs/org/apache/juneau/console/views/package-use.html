@@ -226,316 +226,328 @@ loadScripts(document, 'script');</script>
 <div class="block">The server half of a <a href="TableSpec.DataMode.html#CACHED"><code>cached</code></a> table: three read-only endpoints a browser uses to keep
  a private copy of the table's rows.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/CellPopover.html#org.apache.juneau.console.views">CellPopover</a></div>
+<div class="col-first odd-row-color"><a href="class-use/CalendarLayout.DayCell.html#org.apache.juneau.console.views">CalendarLayout.DayCell</a></div>
 <div class="col-last odd-row-color">
+<div class="block">One in-month day cell's chip content.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/CalendarLayout.MonthLayout.html#org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></div>
+<div class="col-last even-row-color">
+<div class="block">A whole month's computed layout.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/CalendarLayout.Segment.html#org.apache.juneau.console.views">CalendarLayout.Segment</a></div>
+<div class="col-last odd-row-color">
+<div class="block">One drawn piece of a spanning bar, confined to a single week row.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/CellPopover.html#org.apache.juneau.console.views">CellPopover</a></div>
+<div class="col-last even-row-color">
 <div class="block">Author-declared per-cell popover attached to a <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ChangeLog.html#org.apache.juneau.console.views">ChangeLog</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ChangeLog.html#org.apache.juneau.console.views">ChangeLog</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A bounded in-memory <a href="ChangeSource.html" title="interface in org.apache.juneau.console.views"><code>ChangeSource</code></a>: a ring of the most recent row changes.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ChangeLog.Builder.html#org.apache.juneau.console.views">ChangeLog.Builder</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ChangeLog.Builder.html#org.apache.juneau.console.views">ChangeLog.Builder</a></div>
+<div class="col-last even-row-color">
 <div class="block">Builds a <a href="ChangeLog.html" title="class in org.apache.juneau.console.views"><code>ChangeLog</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ChangeSource.html#org.apache.juneau.console.views">ChangeSource</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ChangeSource.html#org.apache.juneau.console.views">ChangeSource</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Supplies the row changes behind <a href="CachedRows.html#since(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)"><code>CachedRows.since(org.apache.juneau.rest.server.RestRequest, org.apache.juneau.rest.server.RestResponse)</code></a>, so a browser that already holds a copy of a table can catch up
  without downloading it again.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ChangeSource.Change.html#org.apache.juneau.console.views">ChangeSource.Change</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ChangeSource.Change.html#org.apache.juneau.console.views">ChangeSource.Change</a></div>
+<div class="col-last even-row-color">
 <div class="block">One row change.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/Column.html#org.apache.juneau.console.views">Column</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/Column.html#org.apache.juneau.console.views">Column</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One datatable column's search configuration &mdash; its value <a href="../../commons/beanquery/SearchType.html" title="enum class in org.apache.juneau.commons.beanquery"><code>SearchType</code></a> and the optional
  per-column <a href="../../commons/beanquery/SearchOperatorSet.html" title="class in org.apache.juneau.commons.beanquery"><code>SearchOperatorSet</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/DetailTab.html#org.apache.juneau.console.views">DetailTab</a></div>
-<div class="col-last odd-row-color">
-<div class="block">One tab of a tabbed <a href="RowDetail.html" title="class in org.apache.juneau.console.views"><code>RowDetail</code></a>: a fields grid, a nested table, a chart or a client-rendered pane.</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/DetailTab.Cache.html#org.apache.juneau.console.views">DetailTab.Cache</a></div>
+<div class="col-first even-row-color"><a href="class-use/DetailTab.html#org.apache.juneau.console.views">DetailTab</a></div>
 <div class="col-last even-row-color">
+<div class="block">One tab of a tabbed <a href="RowDetail.html" title="class in org.apache.juneau.console.views"><code>RowDetail</code></a>: a fields grid, a nested table, a chart, a month calendar or a client-rendered pane.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DetailTab.Cache.html#org.apache.juneau.console.views">DetailTab.Cache</a></div>
+<div class="col-last odd-row-color">
 <div class="block">How a row detail caches the content of its tabs.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/DetailTab.Kind.html#org.apache.juneau.console.views">DetailTab.Kind</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/DetailTab.Kind.html#org.apache.juneau.console.views">DetailTab.Kind</a></div>
+<div class="col-last even-row-color">
 <div class="block">The tab kinds.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ExportArtifact.html#org.apache.juneau.console.views">ExportArtifact</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ExportArtifact.html#org.apache.juneau.console.views">ExportArtifact</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A finished export file held by an <a href="ExportArtifactStore.html" title="interface in org.apache.juneau.console.views"><code>ExportArtifactStore</code></a> until it is downloaded or expires.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ExportArtifact.IOSupplier.html#org.apache.juneau.console.views">ExportArtifact.IOSupplier</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ExportArtifact.IOSupplier.html#org.apache.juneau.console.views">ExportArtifact.IOSupplier</a></div>
+<div class="col-last even-row-color">
 <div class="block">Supplies the artifact's content stream.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ExportArtifactOutput.html#org.apache.juneau.console.views">ExportArtifactOutput</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ExportArtifactOutput.html#org.apache.juneau.console.views">ExportArtifactOutput</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The stream an <a href="ExportArtifactStore.html" title="interface in org.apache.juneau.console.views"><code>ExportArtifactStore</code></a> hands out for one artifact being written.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ExportArtifactStore.html#org.apache.juneau.console.views">ExportArtifactStore</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ExportArtifactStore.html#org.apache.juneau.console.views">ExportArtifactStore</a></div>
+<div class="col-last even-row-color">
 <div class="block">Where an export job parks its finished file until the browser downloads it.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ExportFileFormat.html#org.apache.juneau.console.views">ExportFileFormat</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ExportFileFormat.html#org.apache.juneau.console.views">ExportFileFormat</a></div>
+<div class="col-last odd-row-color">
 <div class="block">File formats a server export can produce.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ExportFormat.html#org.apache.juneau.console.views">ExportFormat</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ExportFormat.html#org.apache.juneau.console.views">ExportFormat</a></div>
+<div class="col-last even-row-color">
 <div class="block">Per-column cell conversion for server export.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ExportJobRef.html#org.apache.juneau.console.views">ExportJobRef</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ExportJobRef.html#org.apache.juneau.console.views">ExportJobRef</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The 202 body for an export that runs as a background job: the <a href="AsyncJobRef.html" title="class in org.apache.juneau.console.views"><code>AsyncJobRef</code></a> pointers plus the number of rows
  the export is expected to write.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ExportLimiter.html#org.apache.juneau.console.views">ExportLimiter</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ExportLimiter.html#org.apache.juneau.console.views">ExportLimiter</a></div>
+<div class="col-last even-row-color">
 <div class="block">Admits one running export per principal per table.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ExportLimiter.Lease.html#org.apache.juneau.console.views">ExportLimiter.Lease</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ExportLimiter.Lease.html#org.apache.juneau.console.views">ExportLimiter.Lease</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A held slot.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/ExportRequest.html#org.apache.juneau.console.views">ExportRequest</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/ExportRequest.html#org.apache.juneau.console.views">ExportRequest</a></div>
+<div class="col-last even-row-color">
 <div class="block">The JSON envelope a server export is requested with: the file format, the columns to write and the table's own
  DataTables request (so the export applies the same search, column filters and sort as the table on screen).</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ExportRowWriter.html#org.apache.juneau.console.views">ExportRowWriter</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ExportRowWriter.html#org.apache.juneau.console.views">ExportRowWriter</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Receives an export one row at a time.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/FieldFormat.html#org.apache.juneau.console.views">FieldFormat</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/FieldFormat.html#org.apache.juneau.console.views">FieldFormat</a></div>
+<div class="col-last even-row-color">
 <div class="block">How a field-grid catalog entry (or a remaining declarative field) is painted.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/FieldSpan.html#org.apache.juneau.console.views">FieldSpan</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/FieldSpan.html#org.apache.juneau.console.views">FieldSpan</a></div>
+<div class="col-last odd-row-color">
 <div class="block">How many of a field-grid's columns one catalog entry occupies.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/FileLineIndex.html#org.apache.juneau.console.views">FileLineIndex</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/FileLineIndex.html#org.apache.juneau.console.views">FileLineIndex</a></div>
+<div class="col-last even-row-color">
 <div class="block">A sparse, bounded index from 1-based line numbers to byte offsets in one UTF-8 text file that may keep growing
  while it is read.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/FileLineIndex.Builder.html#org.apache.juneau.console.views">FileLineIndex.Builder</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/FileLineIndex.Builder.html#org.apache.juneau.console.views">FileLineIndex.Builder</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Builder for <a href="FileLineIndex.html" title="class in org.apache.juneau.console.views"><code>FileLineIndex</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/FileLineIndex.Snapshot.html#org.apache.juneau.console.views">FileLineIndex.Snapshot</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/FileLineIndex.Snapshot.html#org.apache.juneau.console.views">FileLineIndex.Snapshot</a></div>
+<div class="col-last even-row-color">
 <div class="block">The result of a <a href="FileLineIndex.html#refresh()"><code>FileLineIndex.refresh()</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/FileTerminalViewSource.html#org.apache.juneau.console.views">FileTerminalViewSource</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/FileTerminalViewSource.html#org.apache.juneau.console.views">FileTerminalViewSource</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A <a href="TerminalViewSource.html" title="interface in org.apache.juneau.console.views"><code>TerminalViewSource</code></a> over one growing JSON Lines file, one event per line, paged through a
  <a href="FileLineIndex.html" title="class in org.apache.juneau.console.views"><code>FileLineIndex</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/FileTerminalViewSource.Builder.html#org.apache.juneau.console.views">FileTerminalViewSource.Builder</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/FileTerminalViewSource.Builder.html#org.apache.juneau.console.views">FileTerminalViewSource.Builder</a></div>
+<div class="col-last even-row-color">
 <div class="block">Builder for <a href="FileTerminalViewSource.html" title="class in org.apache.juneau.console.views"><code>FileTerminalViewSource</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/FilterPreset.html#org.apache.juneau.console.views">FilterPreset</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/FilterPreset.html#org.apache.juneau.console.views">FilterPreset</a></div>
+<div class="col-last odd-row-color">
 <div class="block">An author-declared saved filter for a <a href="TableSpec.html" title="class in org.apache.juneau.console.views"><code>TableSpec</code></a>: a named starting state (search text, column filters,
  sort keys, visible columns and ribbon options) that users can apply, edit for themselves and reset.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/FooterScope.html#org.apache.juneau.console.views">FooterScope</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/FooterScope.html#org.apache.juneau.console.views">FooterScope</a></div>
+<div class="col-last even-row-color">
 <div class="block">Which rows a table's footer totals cover.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/IdempotencyKey.html#org.apache.juneau.console.views">IdempotencyKey</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/IdempotencyKey.html#org.apache.juneau.console.views">IdempotencyKey</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A server-minted idempotency key for a row-action submit, bound at mint time to the <code>(action, targetId)</code> pair
  it was issued for.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/JobKeyLedger.html#org.apache.juneau.console.views">JobKeyLedger</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/JobKeyLedger.html#org.apache.juneau.console.views">JobKeyLedger</a></div>
+<div class="col-last even-row-color">
 <div class="block">The stock "record the minted key" store for row-bound job keys: issues an <a href="IdempotencyKey.html" title="class in org.apache.juneau.console.views"><code>IdempotencyKey</code></a> bound to
  <code>(action, targetId[, principal])</code>, and verifies a submitted key value against that recorded binding.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/JobKeyLedger.Grant.html#org.apache.juneau.console.views">JobKeyLedger.Grant</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/JobKeyLedger.Grant.html#org.apache.juneau.console.views">JobKeyLedger.Grant</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A successful verify.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/JobLogChecks.Mode.html#org.apache.juneau.console.views">JobLogChecks.Mode</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/JobLogChecks.Mode.html#org.apache.juneau.console.views">JobLogChecks.Mode</a></div>
+<div class="col-last even-row-color">
 <div class="block">Where a job-log declaration lives.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/JobLogRegion.html#org.apache.juneau.console.views">JobLogRegion</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/JobLogRegion.html#org.apache.juneau.console.views">JobLogRegion</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The author-facing declaration of a job-log row-detail region, compiled to a <a href="RegionDef.html" title="class in org.apache.juneau.console.views"><code>RegionDef</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/JobLogRegion.Detail.html#org.apache.juneau.console.views">JobLogRegion.Detail</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/JobLogRegion.Detail.html#org.apache.juneau.console.views">JobLogRegion.Detail</a></div>
+<div class="col-last even-row-color">
 <div class="block">The optional field grid painted above the form, whose slots <code>output.target.field</code> can address.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/JobLogRegion.Field.html#org.apache.juneau.console.views">JobLogRegion.Field</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/JobLogRegion.Field.html#org.apache.juneau.console.views">JobLogRegion.Field</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One <code>submit.fields</code> entry.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/JobLogRegion.Output.html#org.apache.juneau.console.views">JobLogRegion.Output</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/JobLogRegion.Output.html#org.apache.juneau.console.views">JobLogRegion.Output</a></div>
+<div class="col-last even-row-color">
 <div class="block">Where a terminal result is written.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/JobLogRegion.Submit.html#org.apache.juneau.console.views">JobLogRegion.Submit</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/JobLogRegion.Submit.html#org.apache.juneau.console.views">JobLogRegion.Submit</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The <code>submit</code> declaration.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/PopoverField.html#org.apache.juneau.console.views">PopoverField</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/PopoverField.html#org.apache.juneau.console.views">PopoverField</a></div>
+<div class="col-last even-row-color">
 <div class="block">One labelled value in a <a href="CellPopover.html" title="class in org.apache.juneau.console.views"><code>CellPopover</code></a>, bound to a top-level row-data key.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/QuickStat.html#org.apache.juneau.console.views">QuickStat</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/QuickStat.html#org.apache.juneau.console.views">QuickStat</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One item in a table's quick-stats strip (<code>quickStats.items[]</code>): a plain tile, a meter (one value against a
  maximum), a segmented tile (a proportional bar of labelled counts) or a trend tile (a KPI value with a delta
  against a prior value and an optional sparkline).</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/QuickStat.Polarity.html#org.apache.juneau.console.views">QuickStat.Polarity</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/QuickStat.Polarity.html#org.apache.juneau.console.views">QuickStat.Polarity</a></div>
+<div class="col-last even-row-color">
 <div class="block">How a rise or fall of a trend value is judged.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/QuickStat.Tone.html#org.apache.juneau.console.views">QuickStat.Tone</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/QuickStat.Tone.html#org.apache.juneau.console.views">QuickStat.Tone</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The tile's visual tone.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/RegionDef.html#org.apache.juneau.console.views">RegionDef</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/RegionDef.html#org.apache.juneau.console.views">RegionDef</a></div>
+<div class="col-last even-row-color">
 <div class="block">A page "region": a named container whose contents a client-side populator fills in, chosen by name via
  <a href="RegionDef.html#populate"><code>RegionDef.populate</code></a> rather than declared inline.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RegionDef.Field.html#org.apache.juneau.console.views">RegionDef.Field</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RegionDef.Field.html#org.apache.juneau.console.views">RegionDef.Field</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One entry in the field catalog: a label, an optional named renderer and its meta, an
  optional href template, a paint format, a grid span, and per-field action-bar ids.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/Render.html#org.apache.juneau.console.views">Render</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/Render.html#org.apache.juneau.console.views">Render</a></div>
+<div class="col-last even-row-color">
 <div class="block">A named cell-renderer reference in the <code>VIEW_META</code> wire contract.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RibbonItem.html#org.apache.juneau.console.views">RibbonItem</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RibbonItem.html#org.apache.juneau.console.views">RibbonItem</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One ribbon (toolbar) entry above a table.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/Ribbons.Standard.html#org.apache.juneau.console.views">Ribbons.Standard</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/Ribbons.Standard.html#org.apache.juneau.console.views">Ribbons.Standard</a></div>
+<div class="col-last even-row-color">
 <div class="block">Builder for the standard table ribbon.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RowAction.html#org.apache.juneau.console.views">RowAction</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RowAction.html#org.apache.juneau.console.views">RowAction</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A per-row action descriptor in the <code>VIEW_META</code> wire contract (the transport-agnostic
  "row-action intent" model).</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/RowAction.BulkMode.html#org.apache.juneau.console.views">RowAction.BulkMode</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/RowAction.BulkMode.html#org.apache.juneau.console.views">RowAction.BulkMode</a></div>
+<div class="col-last even-row-color">
 <div class="block">How an action behaves when driven from a bulk-mutate toolbar.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RowAction.Method.html#org.apache.juneau.console.views">RowAction.Method</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RowAction.Method.html#org.apache.juneau.console.views">RowAction.Method</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The non-safe HTTP method a row action submits with.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/RowAction.OnSuccess.html#org.apache.juneau.console.views">RowAction.OnSuccess</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/RowAction.OnSuccess.html#org.apache.juneau.console.views">RowAction.OnSuccess</a></div>
+<div class="col-last even-row-color">
 <div class="block">What the runtime does with a successful action result.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RowAction.Present.html#org.apache.juneau.console.views">RowAction.Present</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RowAction.Present.html#org.apache.juneau.console.views">RowAction.Present</a></div>
+<div class="col-last odd-row-color">
 <div class="block">How a row action's form/confirmation is presented.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/RowAction.Tone.html#org.apache.juneau.console.views">RowAction.Tone</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/RowAction.Tone.html#org.apache.juneau.console.views">RowAction.Tone</a></div>
+<div class="col-last even-row-color">
 <div class="block">The visual tone of a row action's confirmation.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RowActionEnabledRule.html#org.apache.juneau.console.views">RowActionEnabledRule</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RowActionEnabledRule.html#org.apache.juneau.console.views">RowActionEnabledRule</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A declarative disable-with-reason rule gating a <a href="RowAction.html" title="class in org.apache.juneau.console.views"><code>RowAction</code></a> on the row's own state, in the
  <code>VIEW_META</code> wire contract.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.console.views">RowDetail</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.console.views">RowDetail</a></div>
+<div class="col-last even-row-color">
 <div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/RowJobSubmit.html#org.apache.juneau.console.views">RowJobSubmit</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/RowJobSubmit.html#org.apache.juneau.console.views">RowJobSubmit</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The action-envelope submit of a row job: <code>{action, targetId, idempotencyKey, fields}</code>, the shape the
  row-action dialog and the job-log card's <code>envelope: "action"</code> both send.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/SelectionDef.html#org.apache.juneau.console.views">SelectionDef</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/SelectionDef.html#org.apache.juneau.console.views">SelectionDef</a></div>
+<div class="col-last even-row-color">
 <div class="block">The row-selection opt-in for a <a href="ViewTable.html" title="class in org.apache.juneau.console.views"><code>ViewTable</code></a> &mdash; the first of the view table's two INDEPENDENT
  opt-ins.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/SelectionDef.Scope.html#org.apache.juneau.console.views">SelectionDef.Scope</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/SelectionDef.Scope.html#org.apache.juneau.console.views">SelectionDef.Scope</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Where a <a href="SelectionDef.html" title="class in org.apache.juneau.console.views"><code>SelectionDef</code></a>'s row selection lives across a view's lifetime.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/TableExport.html#org.apache.juneau.console.views">TableExport</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/TableExport.html#org.apache.juneau.console.views">TableExport</a></div>
+<div class="col-last even-row-color">
 <div class="block">Runs a table export: validates the envelope, counts the matching rows, then streams them to the response or starts a
  background job that writes them to an <a href="ExportArtifactStore.html" title="interface in org.apache.juneau.console.views"><code>ExportArtifactStore</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/TableSpec.html#org.apache.juneau.console.views">TableSpec</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/TableSpec.html#org.apache.juneau.console.views">TableSpec</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Java description of one datatables view: data source, columns, ribbon, row styling, row actions, row detail,
  selection and bulk actions.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/TableSpec.DataMode.html#org.apache.juneau.console.views">TableSpec.DataMode</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/TableSpec.DataMode.html#org.apache.juneau.console.views">TableSpec.DataMode</a></div>
+<div class="col-last even-row-color">
 <div class="block">Where a view's rows come from.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/TableSpec.Sort.html#org.apache.juneau.console.views">TableSpec.Sort</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/TableSpec.Sort.html#org.apache.juneau.console.views">TableSpec.Sort</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A default-sort direction.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/TempFileExportArtifactStore.html#org.apache.juneau.console.views">TempFileExportArtifactStore</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/TempFileExportArtifactStore.html#org.apache.juneau.console.views">TempFileExportArtifactStore</a></div>
+<div class="col-last even-row-color">
 <div class="block">Default <a href="ExportArtifactStore.html" title="interface in org.apache.juneau.console.views"><code>ExportArtifactStore</code></a>: finished exports live as files in one directory on the local disk.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/TempFileExportArtifactStore.Builder.html#org.apache.juneau.console.views">TempFileExportArtifactStore.Builder</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/TempFileExportArtifactStore.Builder.html#org.apache.juneau.console.views">TempFileExportArtifactStore.Builder</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Builds a <a href="TempFileExportArtifactStore.html" title="class in org.apache.juneau.console.views"><code>TempFileExportArtifactStore</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/TerminalViewAccess.html#org.apache.juneau.console.views">TerminalViewAccess</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/TerminalViewAccess.html#org.apache.juneau.console.views">TerminalViewAccess</a></div>
+<div class="col-last even-row-color">
 <div class="block">The app's answer to "who may read this run's events".</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/TerminalViewDef.html#org.apache.juneau.console.views">TerminalViewDef</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/TerminalViewDef.html#org.apache.juneau.console.views">TerminalViewDef</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The author-facing declaration of a terminal-view region, compiled to a <a href="RegionDef.html" title="class in org.apache.juneau.console.views"><code>RegionDef</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/TerminalViewLog.html#org.apache.juneau.console.views">TerminalViewLog</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/TerminalViewLog.html#org.apache.juneau.console.views">TerminalViewLog</a></div>
+<div class="col-last even-row-color">
 <div class="block">A thread-safe, in-memory <a href="TerminalViewSource.html" title="interface in org.apache.juneau.console.views"><code>TerminalViewSource</code></a> that a producer appends to directly.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/TerminalViewPage.html#org.apache.juneau.console.views">TerminalViewPage</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/TerminalViewPage.html#org.apache.juneau.console.views">TerminalViewPage</a></div>
+<div class="col-last odd-row-color">
 <div class="block">One page of a terminal-view event stream: the envelope the events endpoint returns and the client polls.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/TerminalViewSource.html#org.apache.juneau.console.views">TerminalViewSource</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/TerminalViewSource.html#org.apache.juneau.console.views">TerminalViewSource</a></div>
+<div class="col-last even-row-color">
 <div class="block">The read side of a terminal-view event stream.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/ViewDef.html#org.apache.juneau.console.views">ViewDef</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/ViewDef.html#org.apache.juneau.console.views">ViewDef</a></div>
+<div class="col-last odd-row-color">
 <div class="block">A datatable view definition &mdash; an ordered set of <a href="Column.html" title="class in org.apache.juneau.console.views"><code>Column</code></a> definitions carrying each column's search
  configuration.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/VisibilityRule.html#org.apache.juneau.console.views">VisibilityRule</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/VisibilityRule.html#org.apache.juneau.console.views">VisibilityRule</a></div>
+<div class="col-last even-row-color">
 <div class="block">A presentation-only visibility rule: the element is shown only when every rule in its list matches.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/VisibilityRule.Builder.html#org.apache.juneau.console.views">VisibilityRule.Builder</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="class-use/VisibilityRule.Builder.html#org.apache.juneau.console.views">VisibilityRule.Builder</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Fluent operator picker returned by <a href="VisibilityRule.html#when(java.lang.String)"><code>VisibilityRule.when(String)</code></a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/WritePermit.html#org.apache.juneau.console.views">WritePermit</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/WritePermit.html#org.apache.juneau.console.views">WritePermit</a></div>
+<div class="col-last even-row-color">
 <div class="block">The views-toolkit's own structural gate token for <a href="BulkMutateDef.html" title="class in org.apache.juneau.console.views"><code>BulkMutateDef</code></a>: proof that the caller's own write-gate
  was consulted before a bulk-mutating affordance is configured (the opt-in separability
  guarantee).</div>

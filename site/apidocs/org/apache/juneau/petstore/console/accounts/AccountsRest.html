@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code>jakarta.servlet.Servlet</code>, <code>jakarta.servlet.ServletConfig</code>, <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></code>, <code><a href="../../../console/views/RowDetailMixin.html" title="interface in org.apache.juneau.console.views">RowDetailMixin</a></code>, <code><a href="../../../rest/server/config/BasicUniversalConfig.html" title="interface in org.apache.juneau.rest.server.config">BasicUniversalConfig</a></code>, <code><a href="../../../rest/server/config/DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></code>, <code><a href="../../../rest/server/config/DefaultHtmlConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultHtmlConfig</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-59">AccountsRest</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-60">AccountsRest</a></span>
 <span class="extends-implements">extends <a href="../PetstoreConsolePage.html" title="class in org.apache.juneau.petstore.console">PetstoreConsolePage</a>
 implements <a href="../../../console/views/RowDetailMixin.html" title="interface in org.apache.juneau.console.views">RowDetailMixin</a></span></div>
 <div class="block">The Accounts page: a server-mode table over BeanQuery, the contacts, deals and activity feeds behind the account row
@@ -236,7 +236,8 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <div class="block">The Contacts tab of the account row detail.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scopedDealRows(java.lang.Long)" class="member-name-link">scopedDealRows</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;accountId)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scopedDealRows(java.lang.Long,java.lang.String)" class="member-name-link">scopedDealRows</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;accountId,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stage)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The Deals tab of the account row detail.</div>
 </div>
@@ -282,7 +283,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>AccountsRest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-64">AccountsRest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-65">AccountsRest</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -296,7 +297,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="page(org.apache.juneau.rest.server.RestRequest)">
 <h3>page</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../rest/server/view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-85">page</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../rest/server/view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-87">page</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req)</span></div>
 <div class="block">The Accounts page.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -309,7 +310,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="rowDetails()">
 <h3>rowDetails</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-90">rowDetails</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../../console/views/RowDetail.html" title="class in org.apache.juneau.console.views">RowDetail</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-92">rowDetails</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../../../console/views/RowDetailMixin.html#rowDetails()">RowDetailMixin</a></code></span></div>
 <div class="block">The bean-backed details this resource serves.</div>
 <dl class="notes">
@@ -323,7 +324,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="query(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.datatables.DataTablesRequest)">
 <h3>query</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="AccountView.html" title="class in org.apache.juneau.petstore.console.accounts">AccountView</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-110">query</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="AccountView.html" title="class in org.apache.juneau.petstore.console.accounts">AccountView</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-112">query</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
  <a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;query)</span></div>
 <div class="block">Server-mode DataTables query over all accounts.</div>
@@ -339,7 +340,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="scopedContactRows(java.lang.Long)">
 <h3>scopedContactRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AccountsRest.AccountContact.html" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest.AccountContact</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-129">scopedContactRows</a></span><wbr><span class="parameters">(<a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("accountId")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AccountsRest.AccountContact.html" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest.AccountContact</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-131">scopedContactRows</a></span><wbr><span class="parameters">(<a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("accountId")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;accountId)</span></div>
 <div class="block">The Contacts tab of the account row detail.</div>
 <dl class="notes">
@@ -353,25 +354,29 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 </section>
 </li>
 <li>
-<section class="detail" id="scopedDealRows(java.lang.Long)">
+<section class="detail" id="scopedDealRows(java.lang.Long,java.lang.String)">
 <h3>scopedDealRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-141">scopedDealRows</a></span><wbr><span class="parameters">(<a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("accountId")
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;accountId)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-145">scopedDealRows</a></span><wbr><span class="parameters">(<a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("accountId")
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;accountId,
+ <a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("stage") <a href="../../../commons/Schema.html" title="annotation interface in org.apache.juneau.commons">@Schema</a>(<a href="../../../commons/Schema.html#aev()">aev</a>=true)
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stage)</span></div>
 <div class="block">The Deals tab of the account row detail.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>accountId</code> - The account id.</dd>
+<dd><code>stage</code> - An optional stage filter expression, for example <code>$not($in(WON,LOST))</code>; blank keeps every deal.</dd>
 <dt>Returns:</dt>
 <dd>The account's deals, by id.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="../../../http/response/NotFound.html" title="class in org.apache.juneau.http.response">NotFound</a></code> - If <code>accountId</code> is missing or names no account.</dd>
+<dd><code><a href="../../../http/response/BadRequest.html" title="class in org.apache.juneau.http.response">BadRequest</a></code> - If <code>stage</code> is not a valid filter expression.</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="scopedActivityRows(java.lang.Long)">
 <h3>scopedActivityRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-153">scopedActivityRows</a></span><wbr><span class="parameters">(<a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("accountId")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-164">scopedActivityRows</a></span><wbr><span class="parameters">(<a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("accountId")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;accountId)</span></div>
 <div class="block">The Activity tab of the account row detail.</div>
 <dl class="notes">
@@ -387,7 +392,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="contactRows(long)">
 <h3>contactRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AccountsRest.AccountContact.html" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest.AccountContact</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-163">contactRows</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AccountsRest.AccountContact.html" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest.AccountContact</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-174">contactRows</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  long&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -402,7 +407,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="dealRows(long)">
 <h3>dealRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-175">dealRows</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-186">dealRows</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  long&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -417,7 +422,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="activityRows(long)">
 <h3>activityRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-186">activityRows</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-197">activityRows</a></span><wbr><span class="parameters">(<a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  long&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -432,7 +437,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="form(org.apache.juneau.rest.server.RestRequest,java.lang.Long)">
 <h3>form</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/widgets/ModalDef.html" title="class in org.apache.juneau.console.widgets">ModalDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-202">form</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/widgets/ModalDef.html" title="class in org.apache.juneau.console.widgets">ModalDef</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-213">form</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Query.html" title="annotation interface in org.apache.juneau.http">@Query</a>("id")
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;id)</span></div>
 <div class="block">The add/edit dialog form.</div>
@@ -451,7 +456,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/views/ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-239">create</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/views/ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-250">create</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
  <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</span></div>
 <div class="block">Creates an account.  Manager only.</div>
@@ -471,7 +476,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="update(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)">
 <h3>update</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/views/ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-264">update</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/views/ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-275">update</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  long&nbsp;id,
  <a href="../../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
@@ -493,7 +498,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="delete(org.apache.juneau.rest.server.RestRequest,long)">
 <h3>delete</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/views/ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-293">delete</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../console/views/ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-304">delete</a></span><wbr><span class="parameters">(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  long&nbsp;id)</span></div>
 <div class="block">Deletes an account.  Manager only.</div>
@@ -513,7 +518,7 @@ implements <a href="../../../console/views/RowDetailMixin.html" title="interface
 <li>
 <section class="detail" id="require(long)">
 <h3>require</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-319">require</a></span><wbr><span class="parameters">(long&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/accounts/AccountsRest.html#line-330">require</a></span><wbr><span class="parameters">(long&nbsp;id)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - The account id.</dd>

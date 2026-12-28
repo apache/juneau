@@ -258,150 +258,151 @@
 <a class="jxr_linenumber" name="L250" href="#L250">250</a> 		<strong class="jxr_keyword">var</strong> manager = tableJson(MANAGER);
 <a class="jxr_linenumber" name="L251" href="#L251">251</a> 		<strong class="jxr_keyword">var</strong> rep = tableJson(REP);
 <a class="jxr_linenumber" name="L252" href="#L252">252</a> 		assertTrue(manager.contains(<span class="jxr_string">"\&quot;onSuccess\&quot;:\&quot;refreshDetail\&quot;"</span>) || manager.contains(<span class="jxr_string">"onSuccess=refreshDetail"</span>), manager);
-<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		<em class="jxr_comment">// three inline edits, remove and add on a rep's detail; a manager's also carries approve</em>
-<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		assertEquals(5, count(rep, <span class="jxr_string">"refreshDetail"</span>), rep);
-<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		assertEquals(6, count(manager, <span class="jxr_string">"refreshDetail"</span>), manager);
-<a class="jxr_linenumber" name="L256" href="#L256">256</a> 	}
-<a class="jxr_linenumber" name="L257" href="#L257">257</a> 
-<a class="jxr_linenumber" name="L258" href="#L258">258</a> 	@Test <strong class="jxr_keyword">void</strong> a09_approveActionAbsentForRep() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L259" href="#L259">259</a> 		assertFalse(tableJson(REP).contains(<span class="jxr_string">"Approve discount"</span>));
-<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		assertTrue(tableJson(MANAGER).contains(<span class="jxr_string">"Approve discount"</span>));
-<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		assertFalse(withoutStrings(assertPage(page(as(REP), <span class="jxr_string">"/console/deals/"</span> + d.getId() + <span class="jxr_string">"/lines"</span>)).isValid().contract()).contains(<span class="jxr_string">"Approve discount"</span>));
-<a class="jxr_linenumber" name="L263" href="#L263">263</a> 	}
-<a class="jxr_linenumber" name="L264" href="#L264">264</a> 
-<a class="jxr_linenumber" name="L265" href="#L265">265</a> 	@Test <strong class="jxr_keyword">void</strong> a10_repTwentyPercentIsPending() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L266" href="#L266">266</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		<strong class="jxr_keyword">var</strong> row = post(as(REP), linesPath(d), <span class="jxr_string">"{\&quot;petId\&quot;:\&quot;"</span> + stocked.getId() + <span class="jxr_string">"\&quot;,\&quot;discountPct\&quot;:\&quot;20\&quot;}"</span>).getMap(<span class="jxr_string">"row"</span>);
-<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		assertTrue(row.getBoolean(<span class="jxr_string">"pendingApproval"</span>));
-<a class="jxr_linenumber" name="L269" href="#L269">269</a> 		assertEquals(<span class="jxr_string">"PENDING"</span>, row.getString(<span class="jxr_string">"approval"</span>));
-<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		assertFalse(row.getBoolean(<span class="jxr_string">"canApprove"</span>));
-<a class="jxr_linenumber" name="L271" href="#L271">271</a> 		assertEquals(1, store().getDeal(d.getId()).getPendingApprovals());
-<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		assertEquals(1, row(as(REP), d.getId()).getInt(<span class="jxr_string">"pendingApprovals"</span>));
-<a class="jxr_linenumber" name="L273" href="#L273">273</a> 		<strong class="jxr_keyword">var</strong> manager = <strong class="jxr_keyword">new</strong> JsonList(as(MANAGER).get(linesPath(d) + <span class="jxr_string">"/rows"</span>).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		assertTrue(anyApprovable(manager));
-<a class="jxr_linenumber" name="L275" href="#L275">275</a> 	}
-<a class="jxr_linenumber" name="L276" href="#L276">276</a> 
-<a class="jxr_linenumber" name="L277" href="#L277">277</a> 	@Test <strong class="jxr_keyword">void</strong> a11_managerApprovesThenWonSucceeds() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L278" href="#L278">278</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L279" href="#L279">279</a> 		<strong class="jxr_keyword">var</strong> line = store().addLine(d.getId(), stocked.getId(), 1, <strong class="jxr_keyword">null</strong>, 20.0, <span class="jxr_string">"console:rep01"</span>, false);
-<a class="jxr_linenumber" name="L280" href="#L280">280</a> 		<strong class="jxr_keyword">var</strong> m = as(MANAGER);
-<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		m.put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200);
-<a class="jxr_linenumber" name="L282" href="#L282">282</a> 		assertTrue(store().getLine(d.getId(), line.getId()).isDiscountApproved());
-<a class="jxr_linenumber" name="L283" href="#L283">283</a> 		assertEquals(0, store().getDeal(d.getId()).getPendingApprovals());
-<a class="jxr_linenumber" name="L284" href="#L284">284</a> 		put(m, <span class="jxr_string">"/console/deals/"</span> + d.getId() + <span class="jxr_string">"/stage"</span>, <span class="jxr_string">"{\&quot;stage\&quot;:\&quot;WON\&quot;}"</span>);
-<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		assertEquals(DealStage.WON, store().getDeal(d.getId()).getStage());
-<a class="jxr_linenumber" name="L286" href="#L286">286</a> 	}
-<a class="jxr_linenumber" name="L287" href="#L287">287</a> 
-<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	@Test <strong class="jxr_keyword">void</strong> a11b_approvingALineWithNoDiscountIs409() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L290" href="#L290">290</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
-<a class="jxr_linenumber" name="L291" href="#L291">291</a> 		as(MANAGER).put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
-<a class="jxr_linenumber" name="L292" href="#L292">292</a> 		assertFalse(store().getLine(d.getId(), line.getId()).isDiscountApproved());
-<a class="jxr_linenumber" name="L293" href="#L293">293</a> 	}
-<a class="jxr_linenumber" name="L294" href="#L294">294</a> 
-<a class="jxr_linenumber" name="L295" href="#L295">295</a> 	@Test <strong class="jxr_keyword">void</strong> a11c_approvingAPendingLineTwiceGives409TheSecondTime() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L296" href="#L296">296</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L297" href="#L297">297</a> 		<strong class="jxr_keyword">var</strong> line = store().addLine(d.getId(), stocked.getId(), 1, <strong class="jxr_keyword">null</strong>, 20.0, <span class="jxr_string">"console:rep01"</span>, false);
-<a class="jxr_linenumber" name="L298" href="#L298">298</a> 		<strong class="jxr_keyword">var</strong> m = as(MANAGER);
-<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		<strong class="jxr_keyword">var</strong> path = linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>;
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		m.put(path, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200);
-<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		m.put(path, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		assertTrue(store().getLine(d.getId(), line.getId()).isDiscountApproved());
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> 	}
-<a class="jxr_linenumber" name="L304" href="#L304">304</a> 
-<a class="jxr_linenumber" name="L305" href="#L305">305</a> 	@Test <strong class="jxr_keyword">void</strong> a12_repApproveIs403() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L306" href="#L306">306</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> 		<strong class="jxr_keyword">var</strong> line = store().addLine(d.getId(), stocked.getId(), 1, <strong class="jxr_keyword">null</strong>, 20.0, <span class="jxr_string">"console:rep01"</span>, false);
-<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		as(REP).put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
-<a class="jxr_linenumber" name="L309" href="#L309">309</a> 		as(VIEWER).put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
-<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		assertTrue(store().getLine(d.getId(), line.getId()).isPendingApproval());
-<a class="jxr_linenumber" name="L311" href="#L311">311</a> 	}
-<a class="jxr_linenumber" name="L312" href="#L312">312</a> 
-<a class="jxr_linenumber" name="L313" href="#L313">313</a> 	@Test <strong class="jxr_keyword">void</strong> a13_repPriceChangeClearsApproval() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 		<strong class="jxr_keyword">var</strong> d = approvedDeal();
-<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		assertTrue(line.isDiscountApproved());
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		put(as(REP), linesPath(d) + <span class="jxr_string">"/"</span> + line.getId(), <span class="jxr_string">"{\&quot;unitPrice\&quot;:\&quot;11\&quot;}"</span>);
-<a class="jxr_linenumber" name="L318" href="#L318">318</a> 		<strong class="jxr_keyword">var</strong> after = store().getLine(d.getId(), line.getId());
-<a class="jxr_linenumber" name="L319" href="#L319">319</a> 		assertFalse(after.isDiscountApproved());
-<a class="jxr_linenumber" name="L320" href="#L320">320</a> 		assertTrue(after.isPendingApproval());
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> 	}
-<a class="jxr_linenumber" name="L322" href="#L322">322</a> 
-<a class="jxr_linenumber" name="L323" href="#L323">323</a> 	@Test <strong class="jxr_keyword">void</strong> a14_repQuantityChangeKeepsApproval() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L324" href="#L324">324</a> 		<strong class="jxr_keyword">var</strong> d = approvedDeal();
-<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		put(as(REP), linesPath(d) + <span class="jxr_string">"/"</span> + line.getId(), <span class="jxr_string">"{\&quot;quantity\&quot;:\&quot;4\&quot;}"</span>);
-<a class="jxr_linenumber" name="L327" href="#L327">327</a> 		<strong class="jxr_keyword">var</strong> after = store().getLine(d.getId(), line.getId());
-<a class="jxr_linenumber" name="L328" href="#L328">328</a> 		assertEquals(4, after.getQuantity());
-<a class="jxr_linenumber" name="L329" href="#L329">329</a> 		assertTrue(after.isDiscountApproved());
-<a class="jxr_linenumber" name="L330" href="#L330">330</a> 		assertEquals(<span class="jxr_string">"mgr01"</span>, after.getApprovedBy());
-<a class="jxr_linenumber" name="L331" href="#L331">331</a> 	}
-<a class="jxr_linenumber" name="L332" href="#L332">332</a> 
-<a class="jxr_linenumber" name="L333" href="#L333">333</a> 	@Test <strong class="jxr_keyword">void</strong> a16_quantityOnlyInlineEditKeepsApproval() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L334" href="#L334">334</a> 		<strong class="jxr_keyword">var</strong> d = approvedDeal();
-<a class="jxr_linenumber" name="L335" href="#L335">335</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
-<a class="jxr_linenumber" name="L336" href="#L336">336</a> 		<strong class="jxr_keyword">var</strong> by = line.getApprovedBy();
-<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		put(as(REP), linesPath(d) + <span class="jxr_string">"/"</span> + line.getId(), <span class="jxr_string">"{\&quot;quantity\&quot;:\&quot;5\&quot;,\&quot;unitPrice\&quot;:\&quot;"</span> + line.getUnitPrice() + <span class="jxr_string">"\&quot;,\&quot;discountPct\&quot;:\&quot;"</span> + line.getDiscountPct() + <span class="jxr_string">"\&quot;}"</span>);
-<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		<strong class="jxr_keyword">var</strong> after = store().getLine(d.getId(), line.getId());
-<a class="jxr_linenumber" name="L339" href="#L339">339</a> 		assertEquals(5, after.getQuantity());
-<a class="jxr_linenumber" name="L340" href="#L340">340</a> 		assertTrue(after.isDiscountApproved());
-<a class="jxr_linenumber" name="L341" href="#L341">341</a> 		assertEquals(by, after.getApprovedBy());
-<a class="jxr_linenumber" name="L342" href="#L342">342</a> 	}
-<a class="jxr_linenumber" name="L343" href="#L343">343</a> 
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L345" href="#L345">345</a> 	<em class="jxr_comment">// b - other rules</em>
-<a class="jxr_linenumber" name="L346" href="#L346">346</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
-<a class="jxr_linenumber" name="L347" href="#L347">347</a> 
-<a class="jxr_linenumber" name="L348" href="#L348">348</a> 	@Test <strong class="jxr_keyword">void</strong> b01_ruleViolationsAre409AndBadInputIs400() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L349" href="#L349">349</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L350" href="#L350">350</a> 		<strong class="jxr_keyword">var</strong> c = as(REP);
-<a class="jxr_linenumber" name="L351" href="#L351">351</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d).getId();
-<a class="jxr_linenumber" name="L352" href="#L352">352</a> 		c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;discountPct\&quot;:\&quot;101\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
-<a class="jxr_linenumber" name="L353" href="#L353">353</a> 		c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;0\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
-<a class="jxr_linenumber" name="L354" href="#L354">354</a> 		c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;x\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400);
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		c.post(linesPath(d), <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;2\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400);
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> 		c.post(linesPath(d), <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;999999999\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(404);
-<a class="jxr_linenumber" name="L357" href="#L357">357</a> 		c.post(<span class="jxr_string">"/console/deals/999999999/lines"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;1\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(404);
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> 	}
-<a class="jxr_linenumber" name="L359" href="#L359">359</a> 
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> 	@Test <strong class="jxr_keyword">void</strong> b02_lastLineOfAQualifiedDealStays() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		put(as(REP), <span class="jxr_string">"/console/deals/"</span> + d.getId() + <span class="jxr_string">"/stage"</span>, <span class="jxr_string">"{\&quot;stage\&quot;:\&quot;QUALIFIED\&quot;}"</span>);
-<a class="jxr_linenumber" name="L363" href="#L363">363</a> 		as(REP).delete(linesPath(d) + <span class="jxr_string">"/"</span> + firstLine(d).getId()).run().assertStatus(409);
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> 		assertEquals(1, store().getDeal(d.getId()).getLineCount());
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> 	}
-<a class="jxr_linenumber" name="L366" href="#L366">366</a> 
-<a class="jxr_linenumber" name="L367" href="#L367">367</a> 	@Test <strong class="jxr_keyword">void</strong> b03_otherRepAndViewerWritesAreRefused() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L369" href="#L369">369</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d).getId();
-<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> token : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"petstore-rep-02"</span>, VIEWER}) {
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> 			<strong class="jxr_keyword">var</strong> c = as(token);
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> 			c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;9\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
-<a class="jxr_linenumber" name="L373" href="#L373">373</a> 			c.delete(linesPath(d) + <span class="jxr_string">"/"</span> + line).run().assertStatus(403);
-<a class="jxr_linenumber" name="L374" href="#L374">374</a> 			c.post(linesPath(d), <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;1\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
-<a class="jxr_linenumber" name="L375" href="#L375">375</a> 			c.get(linesPath(d) + <span class="jxr_string">"/add-form"</span>).run().assertStatus(403);
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> 		}
-<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		assertEquals(1, firstLine(d).getQuantity());
-<a class="jxr_linenumber" name="L378" href="#L378">378</a> 	}
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> 
-<a class="jxr_linenumber" name="L380" href="#L380">380</a> 	@Test <strong class="jxr_keyword">void</strong> b04_addFormOffersOnlyPetsInStock() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L381" href="#L381">381</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L382" href="#L382">382</a> 		<strong class="jxr_keyword">var</strong> out = <strong class="jxr_keyword">new</strong> Pet().setName(<span class="jxr_string">"Lines Out Of Stock"</span>).setSpecies(Species.CAT).setPrice(5f).setStatus(PetStatus.AVAILABLE).setStock(0);
-<a class="jxr_linenumber" name="L383" href="#L383">383</a> 		addPet(out);
-<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		<strong class="jxr_keyword">var</strong> form = as(REP).get(linesPath(d) + <span class="jxr_string">"/add-form"</span>).run().assertStatus(200).getContent().asString();
-<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		assertTrue(form.contains(<span class="jxr_string">"Lines Test Pet (USD 10.00, "</span>), form);
-<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		assertFalse(form.contains(<span class="jxr_string">"Lines Out Of Stock"</span>), form);
-<a class="jxr_linenumber" name="L387" href="#L387">387</a> 	}
-<a class="jxr_linenumber" name="L388" href="#L388">388</a> 
-<a class="jxr_linenumber" name="L389" href="#L389">389</a> 	@Test <strong class="jxr_keyword">void</strong> b05_scopedRowsCarryTheCallerFlags() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L390" href="#L390">390</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
-<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		<strong class="jxr_keyword">var</strong> rep = <strong class="jxr_keyword">new</strong> JsonList(as(REP).get(<span class="jxr_string">"/console/deals/lines/rows?dealId="</span> + d.getId()).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L392" href="#L392">392</a> 		assertTrue(rep.getMap(0).getBoolean(<span class="jxr_string">"canEdit"</span>));
-<a class="jxr_linenumber" name="L393" href="#L393">393</a> 		<strong class="jxr_keyword">var</strong> other = <strong class="jxr_keyword">new</strong> JsonList(as(<span class="jxr_string">"petstore-rep-02"</span>).get(<span class="jxr_string">"/console/deals/lines/rows?dealId="</span> + d.getId()).run().assertStatus(200).getContent().asString());
-<a class="jxr_linenumber" name="L394" href="#L394">394</a> 		assertFalse(other.getMap(0).getBoolean(<span class="jxr_string">"canEdit"</span>));
-<a class="jxr_linenumber" name="L395" href="#L395">395</a> 	}
-<a class="jxr_linenumber" name="L396" href="#L396">396</a> }
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		<em class="jxr_comment">// three inline edits, remove and add on a rep's detail, plus the copy of add-line the related tab's "+ New" button carries;</em>
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		<em class="jxr_comment">// a manager's also carries approve</em>
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		assertEquals(6, count(rep, <span class="jxr_string">"refreshDetail"</span>), rep);
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 		assertEquals(7, count(manager, <span class="jxr_string">"refreshDetail"</span>), manager);
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 	}
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 	@Test <strong class="jxr_keyword">void</strong> a09_approveActionAbsentForRep() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		assertFalse(tableJson(REP).contains(<span class="jxr_string">"Approve discount"</span>));
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 		assertTrue(tableJson(MANAGER).contains(<span class="jxr_string">"Approve discount"</span>));
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 		assertFalse(withoutStrings(assertPage(page(as(REP), <span class="jxr_string">"/console/deals/"</span> + d.getId() + <span class="jxr_string">"/lines"</span>)).isValid().contract()).contains(<span class="jxr_string">"Approve discount"</span>));
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 	}
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 	@Test <strong class="jxr_keyword">void</strong> a10_repTwentyPercentIsPending() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		<strong class="jxr_keyword">var</strong> row = post(as(REP), linesPath(d), <span class="jxr_string">"{\&quot;petId\&quot;:\&quot;"</span> + stocked.getId() + <span class="jxr_string">"\&quot;,\&quot;discountPct\&quot;:\&quot;20\&quot;}"</span>).getMap(<span class="jxr_string">"row"</span>);
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 		assertTrue(row.getBoolean(<span class="jxr_string">"pendingApproval"</span>));
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		assertEquals(<span class="jxr_string">"PENDING"</span>, row.getString(<span class="jxr_string">"approval"</span>));
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 		assertFalse(row.getBoolean(<span class="jxr_string">"canApprove"</span>));
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		assertEquals(1, store().getDeal(d.getId()).getPendingApprovals());
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 		assertEquals(1, row(as(REP), d.getId()).getInt(<span class="jxr_string">"pendingApprovals"</span>));
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 		<strong class="jxr_keyword">var</strong> manager = <strong class="jxr_keyword">new</strong> JsonList(as(MANAGER).get(linesPath(d) + <span class="jxr_string">"/rows"</span>).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 		assertTrue(anyApprovable(manager));
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 	}
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 	@Test <strong class="jxr_keyword">void</strong> a11_managerApprovesThenWonSucceeds() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 		<strong class="jxr_keyword">var</strong> line = store().addLine(d.getId(), stocked.getId(), 1, <strong class="jxr_keyword">null</strong>, 20.0, <span class="jxr_string">"console:rep01"</span>, false);
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		<strong class="jxr_keyword">var</strong> m = as(MANAGER);
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 		m.put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 		assertTrue(store().getLine(d.getId(), line.getId()).isDiscountApproved());
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 		assertEquals(0, store().getDeal(d.getId()).getPendingApprovals());
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		put(m, <span class="jxr_string">"/console/deals/"</span> + d.getId() + <span class="jxr_string">"/stage"</span>, <span class="jxr_string">"{\&quot;stage\&quot;:\&quot;WON\&quot;}"</span>);
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 		assertEquals(DealStage.WON, store().getDeal(d.getId()).getStage());
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 	}
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 	@Test <strong class="jxr_keyword">void</strong> a11b_approvingALineWithNoDiscountIs409() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 		as(MANAGER).put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 		assertFalse(store().getLine(d.getId(), line.getId()).isDiscountApproved());
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 	}
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 	@Test <strong class="jxr_keyword">void</strong> a11c_approvingAPendingLineTwiceGives409TheSecondTime() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 		<strong class="jxr_keyword">var</strong> line = store().addLine(d.getId(), stocked.getId(), 1, <strong class="jxr_keyword">null</strong>, 20.0, <span class="jxr_string">"console:rep01"</span>, false);
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		<strong class="jxr_keyword">var</strong> m = as(MANAGER);
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 		<strong class="jxr_keyword">var</strong> path = linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>;
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 		m.put(path, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		m.put(path, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		assertTrue(store().getLine(d.getId(), line.getId()).isDiscountApproved());
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 	}
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 	@Test <strong class="jxr_keyword">void</strong> a12_repApproveIs403() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		<strong class="jxr_keyword">var</strong> line = store().addLine(d.getId(), stocked.getId(), 1, <strong class="jxr_keyword">null</strong>, 20.0, <span class="jxr_string">"console:rep01"</span>, false);
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 		as(REP).put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 		as(VIEWER).put(linesPath(d) + <span class="jxr_string">"/"</span> + line.getId() + <span class="jxr_string">"/approve"</span>, <span class="jxr_string">"{}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 		assertTrue(store().getLine(d.getId(), line.getId()).isPendingApproval());
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> 	}
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 
+<a class="jxr_linenumber" name="L314" href="#L314">314</a> 	@Test <strong class="jxr_keyword">void</strong> a13_repPriceChangeClearsApproval() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> 		<strong class="jxr_keyword">var</strong> d = approvedDeal();
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> 		assertTrue(line.isDiscountApproved());
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> 		put(as(REP), linesPath(d) + <span class="jxr_string">"/"</span> + line.getId(), <span class="jxr_string">"{\&quot;unitPrice\&quot;:\&quot;11\&quot;}"</span>);
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> 		<strong class="jxr_keyword">var</strong> after = store().getLine(d.getId(), line.getId());
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> 		assertFalse(after.isDiscountApproved());
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		assertTrue(after.isPendingApproval());
+<a class="jxr_linenumber" name="L322" href="#L322">322</a> 	}
+<a class="jxr_linenumber" name="L323" href="#L323">323</a> 
+<a class="jxr_linenumber" name="L324" href="#L324">324</a> 	@Test <strong class="jxr_keyword">void</strong> a14_repQuantityChangeKeepsApproval() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">var</strong> d = approvedDeal();
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> 		put(as(REP), linesPath(d) + <span class="jxr_string">"/"</span> + line.getId(), <span class="jxr_string">"{\&quot;quantity\&quot;:\&quot;4\&quot;}"</span>);
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> 		<strong class="jxr_keyword">var</strong> after = store().getLine(d.getId(), line.getId());
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> 		assertEquals(4, after.getQuantity());
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> 		assertTrue(after.isDiscountApproved());
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> 		assertEquals(<span class="jxr_string">"mgr01"</span>, after.getApprovedBy());
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> 	}
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 
+<a class="jxr_linenumber" name="L334" href="#L334">334</a> 	@Test <strong class="jxr_keyword">void</strong> a16_quantityOnlyInlineEditKeepsApproval() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L335" href="#L335">335</a> 		<strong class="jxr_keyword">var</strong> d = approvedDeal();
+<a class="jxr_linenumber" name="L336" href="#L336">336</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d);
+<a class="jxr_linenumber" name="L337" href="#L337">337</a> 		<strong class="jxr_keyword">var</strong> by = line.getApprovedBy();
+<a class="jxr_linenumber" name="L338" href="#L338">338</a> 		put(as(REP), linesPath(d) + <span class="jxr_string">"/"</span> + line.getId(), <span class="jxr_string">"{\&quot;quantity\&quot;:\&quot;5\&quot;,\&quot;unitPrice\&quot;:\&quot;"</span> + line.getUnitPrice() + <span class="jxr_string">"\&quot;,\&quot;discountPct\&quot;:\&quot;"</span> + line.getDiscountPct() + <span class="jxr_string">"\&quot;}"</span>);
+<a class="jxr_linenumber" name="L339" href="#L339">339</a> 		<strong class="jxr_keyword">var</strong> after = store().getLine(d.getId(), line.getId());
+<a class="jxr_linenumber" name="L340" href="#L340">340</a> 		assertEquals(5, after.getQuantity());
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 		assertTrue(after.isDiscountApproved());
+<a class="jxr_linenumber" name="L342" href="#L342">342</a> 		assertEquals(by, after.getApprovedBy());
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> 	}
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> 
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> 	<em class="jxr_comment">// b - other rules</em>
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> 	<em class="jxr_comment">//-----------------------------------------------------------------------------------------------------------------</em>
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> 
+<a class="jxr_linenumber" name="L349" href="#L349">349</a> 	@Test <strong class="jxr_keyword">void</strong> b01_ruleViolationsAre409AndBadInputIs400() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L350" href="#L350">350</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L351" href="#L351">351</a> 		<strong class="jxr_keyword">var</strong> c = as(REP);
+<a class="jxr_linenumber" name="L352" href="#L352">352</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d).getId();
+<a class="jxr_linenumber" name="L353" href="#L353">353</a> 		c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;discountPct\&quot;:\&quot;101\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> 		c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;0\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(409);
+<a class="jxr_linenumber" name="L355" href="#L355">355</a> 		c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;x\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400);
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> 		c.post(linesPath(d), <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;2\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(400);
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> 		c.post(linesPath(d), <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;999999999\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(404);
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 		c.post(<span class="jxr_string">"/console/deals/999999999/lines"</span>, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;1\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(404);
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> 	}
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 	@Test <strong class="jxr_keyword">void</strong> b02_lastLineOfAQualifiedDealStays() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L362" href="#L362">362</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 		put(as(REP), <span class="jxr_string">"/console/deals/"</span> + d.getId() + <span class="jxr_string">"/stage"</span>, <span class="jxr_string">"{\&quot;stage\&quot;:\&quot;QUALIFIED\&quot;}"</span>);
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 		as(REP).delete(linesPath(d) + <span class="jxr_string">"/"</span> + firstLine(d).getId()).run().assertStatus(409);
+<a class="jxr_linenumber" name="L365" href="#L365">365</a> 		assertEquals(1, store().getDeal(d.getId()).getLineCount());
+<a class="jxr_linenumber" name="L366" href="#L366">366</a> 	}
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> 
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> 	@Test <strong class="jxr_keyword">void</strong> b03_otherRepAndViewerWritesAreRefused() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> 		<strong class="jxr_keyword">var</strong> line = firstLine(d).getId();
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> token : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"petstore-rep-02"</span>, VIEWER}) {
+<a class="jxr_linenumber" name="L372" href="#L372">372</a> 			<strong class="jxr_keyword">var</strong> c = as(token);
+<a class="jxr_linenumber" name="L373" href="#L373">373</a> 			c.put(linesPath(d) + <span class="jxr_string">"/"</span> + line, <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;quantity\&quot;:\&quot;9\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
+<a class="jxr_linenumber" name="L374" href="#L374">374</a> 			c.delete(linesPath(d) + <span class="jxr_string">"/"</span> + line).run().assertStatus(403);
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 			c.post(linesPath(d), <span class="jxr_string">"{\&quot;fields\&quot;:{\&quot;petId\&quot;:\&quot;1\&quot;}}"</span>).contentType(<span class="jxr_string">"application/json"</span>).run().assertStatus(403);
+<a class="jxr_linenumber" name="L376" href="#L376">376</a> 			c.get(linesPath(d) + <span class="jxr_string">"/add-form"</span>).run().assertStatus(403);
+<a class="jxr_linenumber" name="L377" href="#L377">377</a> 		}
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		assertEquals(1, firstLine(d).getQuantity());
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 	}
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> 
+<a class="jxr_linenumber" name="L381" href="#L381">381</a> 	@Test <strong class="jxr_keyword">void</strong> b04_addFormOffersOnlyPetsInStock() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L382" href="#L382">382</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L383" href="#L383">383</a> 		<strong class="jxr_keyword">var</strong> out = <strong class="jxr_keyword">new</strong> Pet().setName(<span class="jxr_string">"Lines Out Of Stock"</span>).setSpecies(Species.CAT).setPrice(5f).setStatus(PetStatus.AVAILABLE).setStock(0);
+<a class="jxr_linenumber" name="L384" href="#L384">384</a> 		addPet(out);
+<a class="jxr_linenumber" name="L385" href="#L385">385</a> 		<strong class="jxr_keyword">var</strong> form = as(REP).get(linesPath(d) + <span class="jxr_string">"/add-form"</span>).run().assertStatus(200).getContent().asString();
+<a class="jxr_linenumber" name="L386" href="#L386">386</a> 		assertTrue(form.contains(<span class="jxr_string">"Lines Test Pet (USD 10.00, "</span>), form);
+<a class="jxr_linenumber" name="L387" href="#L387">387</a> 		assertFalse(form.contains(<span class="jxr_string">"Lines Out Of Stock"</span>), form);
+<a class="jxr_linenumber" name="L388" href="#L388">388</a> 	}
+<a class="jxr_linenumber" name="L389" href="#L389">389</a> 
+<a class="jxr_linenumber" name="L390" href="#L390">390</a> 	@Test <strong class="jxr_keyword">void</strong> b05_scopedRowsCarryTheCallerFlags() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L391" href="#L391">391</a> 		<strong class="jxr_keyword">var</strong> d = deal(<span class="jxr_string">"rep01"</span>);
+<a class="jxr_linenumber" name="L392" href="#L392">392</a> 		<strong class="jxr_keyword">var</strong> rep = <strong class="jxr_keyword">new</strong> JsonList(as(REP).get(<span class="jxr_string">"/console/deals/lines/rows?dealId="</span> + d.getId()).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L393" href="#L393">393</a> 		assertTrue(rep.getMap(0).getBoolean(<span class="jxr_string">"canEdit"</span>));
+<a class="jxr_linenumber" name="L394" href="#L394">394</a> 		<strong class="jxr_keyword">var</strong> other = <strong class="jxr_keyword">new</strong> JsonList(as(<span class="jxr_string">"petstore-rep-02"</span>).get(<span class="jxr_string">"/console/deals/lines/rows?dealId="</span> + d.getId()).run().assertStatus(200).getContent().asString());
+<a class="jxr_linenumber" name="L395" href="#L395">395</a> 		assertFalse(other.getMap(0).getBoolean(<span class="jxr_string">"canEdit"</span>));
+<a class="jxr_linenumber" name="L396" href="#L396">396</a> 	}
+<a class="jxr_linenumber" name="L397" href="#L397">397</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

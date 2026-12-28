@@ -84,8 +84,8 @@ loadScripts(document, 'script');</script>
 
  <p>
  Each concrete type owns a <code>public static final String CONTRACT_VERSION</code> (starting at <code>"1"</code>) and
- implements <a href="#validate()"><code>validate()</code></a> as a fail-closed bean-level check.  Serving-path call sites (for example a
- table emitter) must invoke <code>validate()</code> rather than treating it as documentation-only.
+ implements <a href="#validate()"><code>validate()</code></a> as a fail-closed bean-level check.  Serving-path call sites (for example
+ <code>CalendarEmitter</code> in <code>juneau-console-views</code>) must invoke <code>validate()</code> rather than treating it as documentation-only.
 
  <p>
  The REST serving path now enforces this independently of any one call site: every classpath that carries this

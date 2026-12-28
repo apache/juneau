@@ -82,10 +82,10 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../Handled.html" title="interface in org.apache.juneau.console">Handled</a>&lt;<a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a>&gt;</code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-41">DetailTab</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-42">DetailTab</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../Handled.html" title="interface in org.apache.juneau.console">Handled</a>&lt;<a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a>&gt;</span></div>
-<div class="block">One tab of a tabbed <a href="RowDetail.html" title="class in org.apache.juneau.console.views"><code>RowDetail</code></a>: a fields grid, a nested table, a chart or a client-rendered pane.
+<div class="block">One tab of a tabbed <a href="RowDetail.html" title="class in org.apache.juneau.console.views"><code>RowDetail</code></a>: a fields grid, a nested table, a chart, a month calendar or a client-rendered pane.
 
  <p>
  The tab is loaded lazily: its content is fetched the first time the user opens it.  A tab id is the slug of its
@@ -134,31 +134,42 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#chart(java.lang.String,org.apache.juneau.console.views.RegionDef)" class="member-name-link">chart</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
- <a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#calendar(java.lang.String,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendar</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Starts a chart tab.</div>
+<div class="block">Starts a calendar tab.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#client(java.lang.String,java.lang.String)" class="member-name-link">client</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderer)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#chart(java.lang.String,org.apache.juneau.console.views.RegionDef)" class="member-name-link">chart</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Starts a chart tab.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#client(java.lang.String,java.lang.String)" class="member-name-link">client</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Starts a client-rendered tab.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns(int)" class="member-name-link">columns</a><wbr>(int&nbsp;n)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns(int)" class="member-name-link">columns</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the grid column count of a fields tab.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#count(java.util.function.Function)" class="member-name-link">count</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;f)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#count(java.util.function.Function)" class="member-name-link">count</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;f)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets a server-side counter shown in the tab label.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#countFromRows()" class="member-name-link">countFromRows</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#countFromRows()" class="member-name-link">countFromRows</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows the nested table's row count in the tab label once the tab has loaded.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#create(java.lang.String)" class="member-name-link">create</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds a create button to a related tab that opens one of the child table's own dialogs.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#emptyText(java.lang.String)" class="member-name-link">emptyText</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
@@ -177,20 +188,31 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="block">Starts a fields-grid tab.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#group(java.lang.String,java.lang.String...)" class="member-name-link">group</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;groupTitle,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;groupFields)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#filter(java.lang.String,java.lang.String)" class="member-name-link">filter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Groups some of a fields tab's fields under a heading.</div>
+<div class="block">Narrows a related tab to the child rows whose column matches an expression.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#icon(java.lang.String)" class="member-name-link">icon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#group(java.lang.String,java.lang.String...)" class="member-name-link">group</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;groupTitle,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;groupFields)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the tab icon.</div>
+<div class="block">Groups some of a fields tab's fields under a heading.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#id(java.lang.String)" class="member-name-link">id</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#icon(java.lang.String)" class="member-name-link">icon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the tab icon.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#id(java.lang.String)" class="member-name-link">id</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the tab id (default: the slug of the title).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#limit(int)" class="member-name-link">limit</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Shows only the first rows of a related tab, with no paging.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#modelBlock()" class="member-name-link">modelBlock</a>()</code></div>
@@ -202,26 +224,38 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets whether the tab reloads when the table polls.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scopeParam(java.lang.String)" class="member-name-link">scopeParam</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the query parameter carrying the parent row id to a nested table.</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#related(java.lang.String,org.apache.juneau.console.views.TableSpec,java.lang.String)" class="member-name-link">related</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;child,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;foreignKey)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Starts a related-records tab: a child table scoped to the open row through a foreign key.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#self()" class="member-name-link">self</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scopeParam(java.lang.String)" class="member-name-link">scopeParam</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the query parameter carrying the parent row id to a nested table.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#self()" class="member-name-link">self</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns this builder.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#table(java.lang.String,org.apache.juneau.console.views.TableSpec)" class="member-name-link">table</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#table(java.lang.String,org.apache.juneau.console.views.TableSpec)" class="member-name-link">table</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;view)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Starts a nested-table tab.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toMap()" class="member-name-link">toMap</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toMap()" class="member-name-link">toMap</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Serializes this tab to its wire shape.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#viewAll(java.lang.String)" class="member-name-link">viewAll</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds a "View all" link to a related tab: the child page, filtered to the open row.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visibleWhen(org.apache.juneau.console.views.VisibilityRule...)" class="member-name-link">visibleWhen</a><wbr>(<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>...&nbsp;rules)</code></div>
@@ -251,7 +285,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="modelBlock()">
 <h3>modelBlock</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-136">modelBlock</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ModelBlock.html" title="class in org.apache.juneau.console">ModelBlock</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-146">modelBlock</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../Handled.html#modelBlock()">Handled</a></code></span></div>
 <div class="block">Returns the element's model block.</div>
 <dl class="notes">
@@ -265,7 +299,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="self()">
 <h3>self</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-139">self</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-149">self</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../Handled.html#self()">Handled</a></code></span></div>
 <div class="block">Returns this builder.</div>
 <dl class="notes">
@@ -279,7 +313,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="fields(java.lang.String,java.lang.String...)">
 <h3>fields</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-149">fields</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-159">fields</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;fields)</span></div>
 <div class="block">Starts a fields-grid tab.</div>
 <dl class="notes">
@@ -294,7 +328,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="table(java.lang.String,org.apache.juneau.console.views.TableSpec)">
 <h3>table</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-170">table</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-180">table</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;view)</span></div>
 <div class="block">Starts a nested-table tab.</div>
 <dl class="notes">
@@ -307,9 +341,40 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="related(java.lang.String,org.apache.juneau.console.views.TableSpec,java.lang.String)">
+<h3>related</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-208">related</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;child,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;foreignKey)</span></div>
+<div class="block">Starts a related-records tab: a child table scoped to the open row through a foreign key.
+
+ <p>
+ The child table is copied under a derived view id, so nothing of the page table it came from reaches the host
+ page: the copy drops the selection, the bulk bar, the row detail, the ribbon and the page state, and keeps the
+ columns, the row actions and the footer.  The tab sends the open row's id as the <code>foreignKey</code> request
+ parameter, and the endpoint that serves the child table applies that scope on the server.  Its count shows in the
+ tab label: set <a href="#count(java.util.function.Function)"><code>count(Function)</code></a> to show it before the tab opens, otherwise the tab shows its row count once
+ it has loaded.
+
+ <h5 class='section'>Example:</h5>
+ <p class='bjava'>
+   DetailTab.<jsm>related</jsm>(<js>"Contacts"</js>, <jv>contactsTable</jv>, <js>"accountId"</js>)
+      .limit(5).viewAll(<js>"/console/contacts"</js>).create(<js>"add-contact"</js>)
+ </p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>title</code> - The tab title.  Must not be blank.</dd>
+<dd><code>child</code> - The child table; it must declare a rows data URL.</dd>
+<dd><code>foreignKey</code> - The request parameter, and the child column, that holds the parent row id.  Must not be blank.</dd>
+<dt>Returns:</dt>
+<dd>A new tab.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="chart(java.lang.String,org.apache.juneau.console.views.RegionDef)">
 <h3>chart</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-183">chart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-223">chart</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="RegionDef.html" title="class in org.apache.juneau.console.views">RegionDef</a>&nbsp;region)</span></div>
 <div class="block">Starts a chart tab.</div>
 <dl class="notes">
@@ -324,7 +389,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="client(java.lang.String,java.lang.String)">
 <h3>client</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-196">client</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-236">client</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;renderer)</span></div>
 <div class="block">Starts a client-rendered tab.</div>
 <dl class="notes">
@@ -337,9 +402,29 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="calendar(java.lang.String,org.apache.juneau.console.widgets.CalendarDef)">
+<h3>calendar</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-254">calendar</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="../widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a>&nbsp;def)</span></div>
+<div class="block">Starts a calendar tab.
+
+ <p>
+ The pane draws a month grid of the definition's events in the browser; the events a row carries travel with the
+ tab, and a definition <a href="../widgets/CalendarDef.html#endpoint"><code>endpoint</code></a> (which may contain <code>{id}</code> for the row id) feeds
+ the months a reader navigates to.  The tab carries no "today": the browser works out the civil date itself.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>title</code> - The tab title.  Must not be blank.</dd>
+<dd><code>def</code> - The calendar definition.  Must not be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>A new tab.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="id(java.lang.String)">
 <h3>id</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-208">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-266">id</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the tab id (default: the slug of the title).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -352,7 +437,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="icon(java.lang.String)">
 <h3>icon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-219">icon</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-277">icon</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the tab icon.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -365,7 +450,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="endpoint(java.lang.String)">
 <h3>endpoint</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-230">endpoint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-288">endpoint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the per-tab GET endpoint.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -378,7 +463,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="emptyText(java.lang.String)">
 <h3>emptyText</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-241">emptyText</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-299">emptyText</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the text shown when the tab has nothing to show.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -391,7 +476,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="columns(int)">
 <h3>columns</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-252">columns</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-310">columns</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
 <div class="block">Sets the grid column count of a fields tab.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -404,7 +489,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="group(java.lang.String,java.lang.String...)">
 <h3>group</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-264">group</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;groupTitle,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-322">group</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;groupTitle,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;groupFields)</span></div>
 <div class="block">Groups some of a fields tab's fields under a heading.  Fields in no group follow, under no heading.</div>
 <dl class="notes">
@@ -419,7 +504,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="scopeParam(java.lang.String)">
 <h3>scopeParam</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-275">scopeParam</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-333">scopeParam</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the query parameter carrying the parent row id to a nested table.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -432,7 +517,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="countFromRows()">
 <h3>countFromRows</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-285">countFromRows</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-343">countFromRows</a></span>()</div>
 <div class="block">Shows the nested table's row count in the tab label once the tab has loaded.  Table tabs only.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -443,7 +528,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="count(java.util.function.Function)">
 <h3>count</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-296">count</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;f)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-354">count</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;f)</span></div>
 <div class="block">Sets a server-side counter shown in the tab label.  The value travels in the detail's <code>counts</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -454,9 +539,77 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 </section>
 </li>
 <li>
+<section class="detail" id="limit(int)">
+<h3>limit</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-365">limit</a></span><wbr><span class="parameters">(int&nbsp;n)</span></div>
+<div class="block">Shows only the first rows of a related tab, with no paging.  Related tabs only.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>n</code> - The most rows to show; at least 1.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="filter(java.lang.String,java.lang.String)">
+<h3>filter</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-382">filter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</span></div>
+<div class="block">Narrows a related tab to the child rows whose column matches an expression.  Related tabs only.
+
+ <p>
+ The pair travels with every request of the tab as the query parameter <code>column=expression</code>, next to the
+ foreign key, and the "View all" link carries it as a column filter.  The endpoint serving the child table
+ applies it.  A server-side counter set with <a href="#count(java.util.function.Function)"><code>count(Function)</code></a> must apply the same narrowing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>column</code> - The child column.  Must not be blank.</dd>
+<dd><code>expression</code> - The filter expression, for example <code>$nin(WON,LOST)</code>.  Must not be blank.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="viewAll(java.lang.String)">
+<h3>viewAll</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-397">viewAll</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+<div class="block">Adds a "View all" link to a related tab: the child page, filtered to the open row.  Related tabs only.
+
+ <p>
+ The link is the page path plus a shareable <code>state</code> parameter that holds a filter on the foreign key and on
+ any <a href="#filter(java.lang.String,java.lang.String)"><code>filter(String, String)</code></a>.  The foreign key must be a column of the page's table.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>path</code> - A same-origin path.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="create(java.lang.String)">
+<h3>create</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-413">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="block">Adds a create button to a related tab that opens one of the child table's own dialogs.  Related tabs only.
+
+ <p>
+ The id names a dialog item of the child table's ribbon, or a row action that has a form.  The button sends the
+ open row's id with the dialog: a <code>{foreignKey}</code> token in the form or endpoint URL is replaced by it, and a
+ form URL with no such token gets <code>foreignKey=&lt;id&gt;</code> as a query parameter so the form can prefill the field.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - The ribbon dialog or row action id.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="refreshOnPoll(boolean)">
 <h3>refreshOnPoll</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-307">refreshOnPoll</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-424">refreshOnPoll</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Sets whether the tab reloads when the table polls.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -469,7 +622,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="visibleWhen(org.apache.juneau.console.views.VisibilityRule...)">
 <h3>visibleWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-318">visibleWhen</a></span><wbr><span class="parameters">(<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>...&nbsp;rules)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-435">visibleWhen</a></span><wbr><span class="parameters">(<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>...&nbsp;rules)</span></div>
 <div class="block">Hides the tab unless every rule matches.  Presentation only; it never authorises.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -482,7 +635,7 @@ implements <a href="../Handled.html" title="interface in org.apache.juneau.conso
 <li>
 <section class="detail" id="toMap()">
 <h3>toMap</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-406">toMap</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-623">toMap</a></span>()</div>
 <div class="block">Serializes this tab to its wire shape.</div>
 <dl class="notes">
 <dt>Returns:</dt>

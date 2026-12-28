@@ -97,9 +97,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Optional Element</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
-<div class="col-second even-row-color"><code><a href="#description()" class="member-name-link">description</a></code></div>
+<div class="col-first even-row-color"><code><a href="JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></code></div>
+<div class="col-second even-row-color"><code><a href="#collapseValues()" class="member-name-link">collapseValues</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Collapse option.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#description()" class="member-name-link">description</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Optional description for the exposed API.</div>
 </div>
 </div>
@@ -126,6 +131,48 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Default:</dt>
 <dd>{}</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="collapseValues()">
+<h3>collapseValues</h3>
+<div class="member-signature"><span class="return-type"><a href="JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaProps.html#line-82">collapseValues</a></span></div>
+<div class="block">Collapse option.
+
+ <p>
+ Specifies whether <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer</code></a> writes the annotated value as one collapsed
+ <c>key=<jv>json5</jv></c> line, or as one line per scalar leaf.
+
+ <p>
+ On a class, applies to every value of that class.
+ On a field, getter or setter, applies to that property's value and, unless a lower annotation says otherwise, to
+ everything below it.
+ A property annotation wins over a class annotation, and either wins over the builder setting
+ <a href="JavaPropsSerializer.Builder.html#collapseValues(boolean)"><code>collapseValues(boolean)</code></a>.
+
+ <p>
+ Only arrays, collections, maps and beans can be collapsed.
+ The root of the document is never collapsed.
+ An annotation on a value that sits below a collapsed value has no effect, because the whole subtree is written as
+ the collapsed value's JSON5 text.
+
+ <h4 class='section'>Example:</h4>
+ <p class='bjava'>
+   <jk>public class</jk> Matrix {
+
+      <jc>// Written as: cells=[[1,2],[3,4]]</jc>
+      <ja>@JavaProps</ja>(collapseValues=JavaPropsCollapse.<jsf>ALWAYS</jsf>)
+      <jk>public int</jk>[][] <jf>cells</jf> = {{1,2},{3,4}};
+   }
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The annotation value.</dd>
+</dl>
+<dl class="notes">
+<dt>Default:</dt>
+<dd>NOT_SET</dd>
 </dl>
 </section>
 </li>

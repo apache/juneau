@@ -840,6 +840,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./org/apache/juneau/rest/auth/oauth/flow/OAuthToken.html#param-accessToken"><code>accessToken</code></a> record component.</div>
 </dd>
+<dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#account(java.util.function.Function,java.util.function.Supplier,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account(Function&lt;String, Account&gt;, Supplier&lt;PetStore&gt;, Labels)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
+<dd>
+<div class="block">The Accounts table detail, with the contact and open-deal counts read from the store before a tab opens.</div>
+</dd>
 <dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#account(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">account(Function&lt;String, Account&gt;, Labels)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
 <dd>
 <div class="block">The Accounts table detail: Details and the account's contacts, deals and activity.</div>
@@ -4499,6 +4503,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/bean/html5/Input.html#alt(java.lang.String)" class="member-name-link">alt(String)</a> - Method in class org.apache.juneau.bean.html5.<a href="org/apache/juneau/bean/html5/Input.html" title="class in org.apache.juneau.bean.html5">Input</a></dt>
 <dd>
 <div class="block"><a class="doclink" href="https://www.w3.org/TR/html5/forms.html#attr-input-alt">alt</a> attribute.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html#ALWAYS" class="member-name-link">ALWAYS</a> - Enum constant in enum class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></dt>
+<dd>
+<div class="block">Always write the value as one collapsed line.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/widgets/EventCategory.CategoryColor.html#AMBER" class="member-name-link">AMBER</a> - Enum constant in enum class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/EventCategory.CategoryColor.html" title="enum class in org.apache.juneau.console.widgets">EventCategory.CategoryColor</a></dt>
 <dd>
@@ -10221,6 +10229,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The bar-slot refresh-envelope contract-version handshake constant that the console shell bakes in, aliased
  from the value the bar model emits (<a href="org/apache/juneau/console/widgets/BarSlot.html#CONTRACT_VERSION"><code>BarSlot.CONTRACT_VERSION</code></a>).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#BAR_TEMPLATE_ATTR" class="member-name-link">BAR_TEMPLATE_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the spanning-bar <code>&lt;template&gt;</code> skeleton.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/widgets/BarBadge.html" class="type-name-link" title="class in org.apache.juneau.console.widgets">BarBadge</a> - Class in <a href="org/apache/juneau/console/widgets/package-summary.html">org.apache.juneau.console.widgets</a></dt>
 <dd>
@@ -18151,30 +18163,35 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Memoizing decorator for a <a href="org/apache/juneau/commons/settings/PropertySource.html" title="interface in org.apache.juneau.commons.settings"><code>PropertySource</code></a> whose answers can never change after construction.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.html#calendar(java.lang.String,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendar(String, CalendarDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dt>
+<dd>
+<div class="block">Starts a calendar tab.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendar(CalendarDef)</a> - Method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></dt>
+<dd>
+<div class="block">Adds a calendar card: the server-painted month for the given definition, in an html card whose id is the
+ definition's <a href="org/apache/juneau/console/widgets/CalendarDef.html#id"><code>CalendarDef.id</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale,java.util.function.Consumer)" class="member-name-link">calendar(CalendarDef, Clock, Locale, Consumer&lt;CardSpec&gt;)</a> - Method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></dt>
+<dd>
+<div class="block">Adds a calendar card using the given clock and title locale.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef,java.util.function.Consumer)" class="member-name-link">calendar(CalendarDef, Consumer&lt;CardSpec&gt;)</a> - Method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></dt>
+<dd>
+<div class="block">Adds a calendar card, letting the caller set the card's title, size and other options.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.Kind.html#CALENDAR" class="member-name-link">CALENDAR</a> - Enum constant in enum class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></dt>
+<dd>
+<div class="block">A month calendar of dated events.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/widgets/WidgetsMixin.html#CALENDAR_CONTRACT_VERSION" class="member-name-link">CALENDAR_CONTRACT_VERSION</a> - Static variable in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets">WidgetsMixin</a></dt>
 <dd>
 <div class="block">The per-month calendar-event envelope contract-version handshake constant that the calendar runtime bakes in,
  aliased from the value the calendar model emits (<a href="org/apache/juneau/console/widgets/CalendarDef.html#CONTRACT_VERSION"><code>CalendarDef.CONTRACT_VERSION</code></a>).</div>
 </dd>
-<dt><a href="org/apache/juneau/console/views/ViewsMixin.html#CALENDAR_CSS_PATH" class="member-name-link">CALENDAR_CSS_PATH</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
-<dd>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">The calendar stylesheet now ships in the widget module; compose
-   <a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> and use its constant of the same name.  This one
-   remains only so that an application composing this mixin alone keeps serving the asset at the same URL.</div>
-</div>
-</dd>
 <dt><a href="org/apache/juneau/console/widgets/WidgetsMixin.html#CALENDAR_CSS_PATH" class="member-name-link">CALENDAR_CSS_PATH</a> - Static variable in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets">WidgetsMixin</a></dt>
 <dd>
 <div class="block">The URL path at which the reusable-calendar stylesheet is served (relative to the host mount).</div>
-</dd>
-<dt><a href="org/apache/juneau/console/views/ViewsMixin.html#CALENDAR_JS_PATH" class="member-name-link">CALENDAR_JS_PATH</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
-<dd>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">The calendar runtime now ships in the widget module; compose
-   <a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> and use its constant of the same name.  This one
-   remains only so that an application composing this mixin alone keeps serving the asset at the same URL.</div>
-</div>
 </dd>
 <dt><a href="org/apache/juneau/console/widgets/WidgetsMixin.html#CALENDAR_JS_PATH" class="member-name-link">CALENDAR_JS_PATH</a> - Static variable in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets">WidgetsMixin</a></dt>
 <dd>
@@ -18194,6 +18211,13 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/widgets/CalendarDef.WeekStart.html" class="type-name-link" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a> - Enum Class in <a href="org/apache/juneau/console/widgets/package-summary.html">org.apache.juneau.console.widgets</a></dt>
 <dd>
 <div class="block">The first column of the week grid.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html" class="type-name-link" title="class in org.apache.juneau.console.views">CalendarEmitter</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">Builds the HTML delivery shell for a <a href="org/apache/juneau/console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets"><code>CalendarDef</code></a> &mdash; the <code>data-juneau-calendar</code> month grid with
+ its spanning bars and chips, the toggle-filter legend, the day-cell and event-chip <code>&lt;template&gt;</code> skeletons,
+ and an optional <code>&lt;script type="application/json" data-juneau-calendar-seed&gt;</code> sidecar the
+ <code>juneau-calendar.js</code> runtime consumes for the initial month.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/widgets/CalendarEvent.html" class="type-name-link" title="class in org.apache.juneau.console.widgets">CalendarEvent</a> - Class in <a href="org/apache/juneau/console/widgets/package-summary.html">org.apache.juneau.console.widgets</a></dt>
 <dd>
@@ -18232,6 +18256,23 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/marshall/CalendarFormat.html" class="type-name-link" title="enum class in org.apache.juneau.marshall">CalendarFormat</a> - Enum Class in <a href="org/apache/juneau/marshall/package-summary.html">org.apache.juneau.marshall</a></dt>
 <dd>
 <div class="block">Supported wire formats for <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Calendar.html" title="class or interface in java.util" class="external-link"><code>Calendar</code></a> values.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html" class="type-name-link" title="class in org.apache.juneau.console.views">CalendarLayout</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">The DOM-free month-layout engine behind <a href="org/apache/juneau/console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets"><code>CalendarDef</code></a> &mdash; it turns a <a href="org/apache/juneau/console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets"><code>CalendarDef</code></a>'s events into
+ per-week spanning-bar segments with lane assignments plus per-day chip lists with overflow counts.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" class="type-name-link" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a> - Record Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">One in-month day cell's chip content.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" class="type-name-link" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a> - Record Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">A whole month's computed layout.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" class="type-name-link" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a> - Record Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">One drawn piece of a spanning bar, confined to a single week row.</div>
 </dd>
 <dt><a href="org/apache/juneau/bct/Stringifiers.html#calendarStringifier()" class="member-name-link">calendarStringifier()</a> - Static method in class org.apache.juneau.bct.<a href="org/apache/juneau/bct/Stringifiers.html" title="class in org.apache.juneau.bct">Stringifiers</a></dt>
 <dd>
@@ -18979,6 +19020,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/petstore/dto/Species.html#CAT" class="member-name-link">CAT</a> - Enum constant in enum class org.apache.juneau.petstore.dto.<a href="org/apache/juneau/petstore/dto/Species.html" title="enum class in org.apache.juneau.petstore.dto">Species</a></dt>
 <dd>
 <div class="block">Cat.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#CAT_ATTR" class="member-name-link">CAT_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying a category id on a legend item and on each painted chip (drives the color class).</div>
 </dd>
 <dt><a href="org/apache/juneau/rest/server/processor/CatchAllResponseProcessor.html" class="type-name-link" title="interface in org.apache.juneau.rest.server.processor">CatchAllResponseProcessor</a> - Interface in <a href="org/apache/juneau/rest/server/processor/package-summary.html">org.apache.juneau.rest.server.processor</a></dt>
 <dd>
@@ -19858,6 +19903,15 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/rest/server/beans/ChildResourceDescriptions.html#%3Cinit%3E(org.apache.juneau.rest.server.RestRequest)" class="member-name-link">ChildResourceDescriptions(RestRequest)</a> - Constructor for class org.apache.juneau.rest.server.beans.<a href="org/apache/juneau/rest/server/beans/ChildResourceDescriptions.html" title="class in org.apache.juneau.rest.server.beans">ChildResourceDescriptions</a></dt>
 <dd>
 <div class="block">Constructor.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html#CHIP_ORDER" class="member-name-link">CHIP_ORDER</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout</a></dt>
+<dd>
+<div class="block">Chip order inside a day cell: all-day chips first, then timed chips ascending, with the event id as the final
+ tie-break so the order is total and therefore stable across a re-render.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#chips()" class="member-name-link">chips()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.DayCell.html#param-chips"><code>chips</code></a> record component.</div>
 </dd>
 <dt><a href="org/apache/juneau/commons/utils/Shorts.html#chk(boolean,java.lang.String,java.lang.Object...)" class="member-name-link">chk(boolean, String, Object...)</a> - Static method in class org.apache.juneau.commons.utils.<a href="org/apache/juneau/commons/utils/Shorts.html" title="class in org.apache.juneau.commons.utils">Shorts</a></dt>
 <dd>
@@ -21322,6 +21376,28 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Given a list of Strings and other Objects, combines Strings that are next to each other in the list.</div>
 </dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#collapseValues" class="member-name-link">collapseValues</a> - Variable in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaProps.html#collapseValues()" class="member-name-link">collapseValues()</a> - Element in annotation interface org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaProps.html" title="annotation interface in org.apache.juneau.marshall.javaprops">JavaProps</a></dt>
+<dd>
+<div class="block">Collapse option.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsConfig.html#collapseValues()" class="member-name-link">collapseValues()</a> - Element in annotation interface org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsConfig.html" title="annotation interface in org.apache.juneau.marshall.javaprops">JavaPropsConfig</a></dt>
+<dd>
+<div class="block">Write every array, collection, map and bean below the root as one collapsed <c>key=json5</c> line.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.Builder.html#collapseValues()" class="member-name-link">collapseValues()</a> - Method in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></dt>
+<dd>
+<div class="block">Same as <a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.Builder.html#collapseValues(boolean)"><code>collapseValues(true)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.Builder.html#collapseValues(boolean)" class="member-name-link">collapseValues(boolean)</a> - Method in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></dt>
+<dd>
+<div class="block">Collapse values option.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsAnnotation.Builder.html#collapseValues(org.apache.juneau.marshall.javaprops.JavaPropsCollapse)" class="member-name-link">collapseValues(JavaPropsCollapse)</a> - Method in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsAnnotation.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsAnnotation.Builder</a></dt>
+<dd>
+<div class="block">Sets the <a href="org/apache/juneau/marshall/javaprops/JavaProps.html#collapseValues()"><code>collapseValues</code></a> property on this annotation.</div>
+</dd>
 <dt><a href="org/apache/juneau/microservice/ServletFilterRegistration.html#collect(org.apache.juneau.commons.inject.BeanStore)" class="member-name-link">collect(BeanStore)</a> - Static method in class org.apache.juneau.microservice.<a href="org/apache/juneau/microservice/ServletFilterRegistration.html" title="class in org.apache.juneau.microservice">ServletFilterRegistration</a></dt>
 <dd>
 <div class="block">Collects the registrations a server component mounts, outermost first.</div>
@@ -21581,6 +21657,8 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The button that opens the column chooser (View Settings).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#columnSpan()" class="member-name-link">columnSpan()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/beanquery/sql/ColumnResolver.html#columnSql(java.lang.String)" class="member-name-link">columnSql(String)</a> - Method in interface org.apache.juneau.beanquery.sql.<a href="org/apache/juneau/beanquery/sql/ColumnResolver.html" title="interface in org.apache.juneau.beanquery.sql">ColumnResolver</a></dt>
 <dd>
 <div class="block">Returns the dialect-quoted SQL reference for a column (for example <code>"age"</code> for column <code>age</code>).</div>
@@ -22951,6 +23029,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an <a href="org/apache/juneau/bean/swagger/Contact.html" title="class in org.apache.juneau.bean.swagger"><code>Contact</code></a> element with the specified <a href="org/apache/juneau/bean/swagger/Contact.html#setName(java.lang.String)"><code>name</code></a>, <a href="org/apache/juneau/bean/swagger/Contact.html#setUrl(java.net.URI)"><code>url</code></a>,
  and <a href="org/apache/juneau/bean/swagger/Contact.html#setEmail(java.lang.String)"><code>email</code></a> attributes.</div>
 </dd>
+<dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#contact(java.util.function.Function,java.util.function.Supplier,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">contact(Function&lt;String, Contact&gt;, Supplier&lt;PetStore&gt;, Labels)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
+<dd>
+<div class="block">The Contacts table detail, with the deal count read from the store before the tab opens.</div>
+</dd>
 <dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#contact(java.util.function.Function,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">contact(Function&lt;String, Contact&gt;, Labels)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
 <dd>
 <div class="block">The Contacts table detail: Details, and the contact's deals and activity.</div>
@@ -24134,9 +24216,21 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/http/HttpResponses.html#continueResponse()" class="member-name-link">continueResponse()</a> - Static method in class org.apache.juneau.http.<a href="org/apache/juneau/http/HttpResponses.html" title="class in org.apache.juneau.http">HttpResponses</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#continuesLeft()" class="member-name-link">continuesLeft()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-continuesLeft"><code>continuesLeft</code></a> record component.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#continuesRight()" class="member-name-link">continuesRight()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-continuesRight"><code>continuesRight</code></a> record component.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/test/PageContractAssert.html#contract()" class="member-name-link">contract()</a> - Method in class org.apache.juneau.console.test.<a href="org/apache/juneau/console/test/PageContractAssert.html" title="class in org.apache.juneau.console.test">PageContractAssert</a></dt>
 <dd>
 <div class="block">Escape hatch for asserts this class does not offer.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#CONTRACT_ATTR" class="member-name-link">CONTRACT_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the baked contract-version string; the runtime fails loud on mismatch.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/freemarker/PageCapture.html#CONTRACT_VERSION" class="member-name-link">CONTRACT_VERSION</a> - Static variable in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/PageCapture.html" title="class in org.apache.juneau.console.freemarker">PageCapture</a></dt>
 <dd>
@@ -25705,6 +25799,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/terminal/region/TerminalSource.html#copyTo(java.io.OutputStream,long)" class="member-name-link">copyTo(OutputStream, long)</a> - Method in interface org.apache.juneau.terminal.region.<a href="org/apache/juneau/terminal/region/TerminalSource.html" title="interface in org.apache.juneau.terminal.region">TerminalSource</a></dt>
 <dd>
 <div class="block">Copies the bytes still held like <a href="org/apache/juneau/terminal/region/TerminalSource.html#copyTo(java.io.OutputStream)"><code>TerminalSource.copyTo(OutputStream)</code></a>, stopping once <code>maxBytes</code> have been written.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/MarshallingTraverseContext.Builder.html#copyTraverseSettings(org.apache.juneau.marshall.MarshallingTraverseContext)" class="member-name-link">copyTraverseSettings(MarshallingTraverseContext)</a> - Method in class org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/MarshallingTraverseContext.Builder.html" title="class in org.apache.juneau.marshall">MarshallingTraverseContext.Builder</a></dt>
+<dd>
+<div class="block">Copies the traversal settings (<c>detectRecursions</c>, <c>ignoreRecursions</c>, <c>initialDepth</c> and
+ <c>maxDepth</c>) from another context into this builder.</div>
 </dd>
 <dt><a href="org/apache/juneau/commons/utils/CopyUtils.html" class="type-name-link" title="class in org.apache.juneau.commons.utils">CopyUtils</a> - Class in <a href="org/apache/juneau/commons/utils/package-summary.html">org.apache.juneau.commons.utils</a></dt>
 <dd>
@@ -27804,6 +27903,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/Column.html#create(java.lang.String)" class="member-name-link">create(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/Column.html" title="class in org.apache.juneau.console.views">Column</a></dt>
 <dd>
 <div class="block">Starts a new column definition.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.html#create(java.lang.String)" class="member-name-link">create(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dt>
+<dd>
+<div class="block">Adds a create button to a related tab that opens one of the child table's own dialogs.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/FilterPreset.html#create(java.lang.String)" class="member-name-link">create(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/FilterPreset.html" title="class in org.apache.juneau.console.views">FilterPreset</a></dt>
 <dd>
@@ -30229,6 +30332,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Log entry timestamp.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#date()" class="member-name-link">date()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.DayCell.html#param-date"><code>date</code></a> record component.</div>
+</dd>
 <dt><a href="org/apache/juneau/http/classic/HttpHeaders.html#date(java.lang.String)" class="member-name-link">date(String)</a> - Static method in class org.apache.juneau.http.classic.<a href="org/apache/juneau/http/classic/HttpHeaders.html" title="class in org.apache.juneau.http.classic">HttpHeaders</a></dt>
 <dd>
 <div class="block">Creates a new <a href="org/apache/juneau/http/classic/header/Date.html" title="class in org.apache.juneau.http.classic.header"><code>Date</code></a> header.</div>
@@ -30391,6 +30498,22 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">A utility class for parsing and formatting HTTP dates as used in cookies and other headers.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#day(java.time.LocalDate)" class="member-name-link">day(LocalDate)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">The chip content of one day cell.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#DAY_TEMPLATE_ATTR" class="member-name-link">DAY_TEMPLATE_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the day-cell <code>&lt;template&gt;</code> skeleton.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#%3Cinit%3E(java.time.LocalDate,java.util.List,java.util.List)" class="member-name-link">DayCell(LocalDate, List&lt;CalendarEvent&gt;, List&lt;CalendarEvent&gt;)</a> - Constructor for record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>DayCell</code> record class.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#days()" class="member-name-link">days()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#param-days"><code>days</code></a> record component.</div>
+</dd>
 <dt><a href="org/apache/juneau/marshall/PeriodFormat.html#DAYS" class="member-name-link">DAYS</a> - Enum constant in enum class org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/PeriodFormat.html" title="enum class in org.apache.juneau.marshall">PeriodFormat</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/marshall/bson/DataType.html#DB_POINTER" class="member-name-link">DB_POINTER</a> - Enum constant in enum class org.apache.juneau.marshall.bson.<a href="org/apache/juneau/marshall/bson/DataType.html" title="enum class in org.apache.juneau.marshall.bson">DataType</a></dt>
@@ -30427,6 +30550,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/commons/utils/JsonValueSafety.html#deadlineNanos()" class="member-name-link">deadlineNanos()</a> - Static method in class org.apache.juneau.commons.utils.<a href="org/apache/juneau/commons/utils/JsonValueSafety.html" title="class in org.apache.juneau.commons.utils">JsonValueSafety</a></dt>
 <dd>
 <div class="block">Computes a fresh traversal deadline from the current time.</div>
+</dd>
+<dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#deal(java.util.function.Function,java.util.function.Supplier,java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal(Function&lt;String, Deal&gt;, Supplier&lt;PetStore&gt;, List&lt;String&gt;, Labels)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
+<dd>
+<div class="block">The Deals table detail, with the line count read from the store before the tab opens.</div>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#deal(java.util.function.Function,java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">deal(Function&lt;String, Deal&gt;, List&lt;String&gt;, Labels)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
 <dd>
@@ -34843,7 +34970,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/console/views/DetailTab.html" class="type-name-link" title="class in org.apache.juneau.console.views">DetailTab</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
-<div class="block">One tab of a tabbed <a href="org/apache/juneau/console/views/RowDetail.html" title="class in org.apache.juneau.console.views"><code>RowDetail</code></a>: a fields grid, a nested table, a chart or a client-rendered pane.</div>
+<div class="block">One tab of a tabbed <a href="org/apache/juneau/console/views/RowDetail.html" title="class in org.apache.juneau.console.views"><code>RowDetail</code></a>: a fields grid, a nested table, a chart, a month calendar or a client-rendered pane.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/DetailTab.Cache.html" class="type-name-link" title="enum class in org.apache.juneau.console.views">DetailTab.Cache</a> - Enum Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -37287,6 +37414,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Called at the end of a request to invoke all <a href="org/apache/juneau/rest/server/RestEndCall.html" title="annotation interface in org.apache.juneau.rest.server"><code>RestEndCall</code></a> methods on this context.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#endColumn()" class="member-name-link">endColumn()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-endColumn"><code>endColumn</code></a> record component.</div>
+</dd>
 <dt><a href="org/apache/juneau/marshall/bson/BsonOutputStream.html#endDocument()" class="member-name-link">endDocument()</a> - Method in class org.apache.juneau.marshall.bson.<a href="org/apache/juneau/marshall/bson/BsonOutputStream.html" title="class in org.apache.juneau.marshall.bson">BsonOutputStream</a></dt>
 <dd>
 <div class="block">Finalize the current document and return the bytes (int32 size + content + 0x00).</div>
@@ -37357,6 +37488,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/rest/client/mcp/AbstractMcpClient.Builder.html#endpoint(java.lang.String)" class="member-name-link">endpoint(String)</a> - Method in class org.apache.juneau.rest.client.mcp.<a href="org/apache/juneau/rest/client/mcp/AbstractMcpClient.Builder.html" title="class in org.apache.juneau.rest.client.mcp">AbstractMcpClient.Builder</a></dt>
 <dd>
 <div class="block">Sets the MCP server endpoint URL.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#ENDPOINT_ATTR" class="member-name-link">ENDPOINT_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the same-origin <code>{year}</code>/<code>{month}</code> GET template.</div>
 </dd>
 <dt><a href="org/apache/juneau/rest/auth/oauth/oidc/OidcMetadata.html#endSessionEndpoint()" class="member-name-link">endSessionEndpoint()</a> - Method in record class org.apache.juneau.rest.auth.oauth.oidc.<a href="org/apache/juneau/rest/auth/oauth/oidc/OidcMetadata.html" title="class in org.apache.juneau.rest.auth.oauth.oidc">OidcMetadata</a></dt>
 <dd>
@@ -38058,6 +38193,18 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/console/views/CacheDef.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CacheDef.html" title="class in org.apache.juneau.console.views">CacheDef</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ChangeSource.Change.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ChangeSource.Change.html" title="class in org.apache.juneau.console.views">ChangeSource.Change</a></dt>
 <dd>
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
@@ -38746,13 +38893,25 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reads the value addressed by this pointer from the specified root.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#event()" class="member-name-link">event()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-event"><code>event</code></a> record component.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/bus/BusFrames.html#EVENT" class="member-name-link">EVENT</a> - Static variable in class org.apache.juneau.console.bus.<a href="org/apache/juneau/console/bus/BusFrames.html" title="class in org.apache.juneau.console.bus">BusFrames</a></dt>
 <dd>
 <div class="block">The SSE event name carrying frames.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#EVENT_ID_ATTR" class="member-name-link">EVENT_ID_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying an event's id on every chip and on every piece of its spanning bar.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/BusWiringValidator.html#EVENT_NAME" class="member-name-link">EVENT_NAME</a> - Static variable in class org.apache.juneau.console.<a href="org/apache/juneau/console/BusWiringValidator.html" title="class in org.apache.juneau.console">BusWiringValidator</a></dt>
 <dd>
 <div class="block">ECharts event names a chart card's <code>on</code> may use.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#EVENT_TEMPLATE_ATTR" class="member-name-link">EVENT_TEMPLATE_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the event-chip <code>&lt;template&gt;</code> skeleton.</div>
 </dd>
 <dt><a href="org/apache/juneau/marshall/xml/XmlParser.html#eventAllocator" class="member-name-link">eventAllocator</a> - Variable in class org.apache.juneau.marshall.xml.<a href="org/apache/juneau/marshall/xml/XmlParser.html" title="class in org.apache.juneau.marshall.xml">XmlParser</a></dt>
 <dd>&nbsp;</dd>
@@ -40907,6 +41066,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/commons/utils/StringUtils.html#filter(java.lang.String%5B%5D,java.util.function.Predicate)" class="member-name-link">filter(String[], Predicate&lt;String&gt;)</a> - Static method in class org.apache.juneau.commons.utils.<a href="org/apache/juneau/commons/utils/StringUtils.html" title="class in org.apache.juneau.commons.utils">StringUtils</a></dt>
 <dd>
 <div class="block">Filters a string array using the specified predicate.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.html#filter(java.lang.String,java.lang.String)" class="member-name-link">filter(String, String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dt>
+<dd>
+<div class="block">Narrows a related tab to the child rows whose column matches an expression.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/FilterPreset.html#filter(java.lang.String,java.lang.String)" class="member-name-link">filter(String, String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/FilterPreset.html" title="class in org.apache.juneau.console.views">FilterPreset</a></dt>
 <dd>
@@ -46341,23 +46504,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the configured default calendar wire format.</div>
 </dd>
-<dt><a href="org/apache/juneau/console/views/ViewsMixin.html#getCalendarScript()" class="member-name-link">getCalendarScript()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
-<dd>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Compose <a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.  This mount stays so that an
-   application composing only this mixin keeps serving the asset at the same URL with the same body.</div>
-</div>
-</dd>
 <dt><a href="org/apache/juneau/console/widgets/WidgetsMixin.html#getCalendarScript()" class="member-name-link">getCalendarScript()</a> - Method in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets">WidgetsMixin</a></dt>
 <dd>
 <div class="block">[GET /juneau-calendar.js] &mdash; serve the reusable-calendar runtime.</div>
-</dd>
-<dt><a href="org/apache/juneau/console/views/ViewsMixin.html#getCalendarStylesheet()" class="member-name-link">getCalendarStylesheet()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
-<dd>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">Compose <a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets"><code>WidgetsMixin</code></a> instead, which ships these bytes.  This mount stays so that an
-   application composing only this mixin keeps serving the asset at the same URL with the same body.</div>
-</div>
 </dd>
 <dt><a href="org/apache/juneau/console/widgets/WidgetsMixin.html#getCalendarStylesheet()" class="member-name-link">getCalendarStylesheet()</a> - Method in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/WidgetsMixin.html" title="class in org.apache.juneau.console.widgets">WidgetsMixin</a></dt>
 <dd>
@@ -46771,6 +46920,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/marshall/xml/XmlBeanMeta.html#getCollapsedPropertyNames()" class="member-name-link">getCollapsedPropertyNames()</a> - Method in class org.apache.juneau.marshall.xml.<a href="org/apache/juneau/marshall/xml/XmlBeanMeta.html" title="class in org.apache.juneau.marshall.xml">XmlBeanMeta</a></dt>
 <dd>
 <div class="block">The list of names of properties that should be rendered as collapsed child elements.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsBeanPropertyMeta.html#getCollapseValues()" class="member-name-link">getCollapseValues()</a> - Method in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsBeanPropertyMeta</a></dt>
+<dd>
+<div class="block">Returns the <a href="org/apache/juneau/marshall/javaprops/JavaProps.html#collapseValues()"><code>@JavaProps(collapseValues)</code></a> setting on this bean property.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsClassMeta.html#getCollapseValues()" class="member-name-link">getCollapseValues()</a> - Method in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsClassMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsClassMeta</a></dt>
+<dd>
+<div class="block">Returns the <a href="org/apache/juneau/marshall/javaprops/JavaProps.html#collapseValues()"><code>@JavaProps(collapseValues)</code></a> setting on this class.</div>
 </dd>
 <dt><a href="org/apache/juneau/bean/openapi3/Items.html#getCollectionFormat()" class="member-name-link">getCollectionFormat()</a> - Method in class org.apache.juneau.bean.openapi3.<a href="org/apache/juneau/bean/openapi3/Items.html" title="class in org.apache.juneau.bean.openapi3">Items</a></dt>
 <dd>
@@ -58904,9 +59061,25 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the number of grid columns.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#GRID_ATTR" class="member-name-link">GRID_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the <code>role="grid"</code> month-grid mount.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ViewsMixin.html#GRID_JS_PATH" class="member-name-link">GRID_JS_PATH</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
 <dd>
 <div class="block">The URL path at which the table keyboard-grid logic is served (relative to the host mount).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html#GRID_WEEKS" class="member-name-link">GRID_WEEKS</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout</a></dt>
+<dd>
+<div class="block">The number of week rows a month grid always renders.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#gridStart()" class="member-name-link">gridStart()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#param-gridStart"><code>gridStart</code></a> record component.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html#gridStart(int,int,org.apache.juneau.console.widgets.CalendarDef.WeekStart)" class="member-name-link">gridStart(int, int, CalendarDef.WeekStart)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout</a></dt>
+<dd>
+<div class="block">The civil date of the grid's first cell for a (year, month) and week-start column.</div>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/ops/JobsRest.html#groom(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">groom(RestRequest, JsonMap)</a> - Method in class org.apache.juneau.petstore.console.ops.<a href="org/apache/juneau/petstore/console/ops/JobsRest.html" title="class in org.apache.juneau.petstore.console.ops">JobsRest</a></dt>
 <dd>
@@ -59984,6 +60157,18 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/console/views/CacheDef.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CacheDef.html" title="class in org.apache.juneau.console.views">CacheDef</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ChangeSource.Change.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ChangeSource.Change.html" title="class in org.apache.juneau.console.views">ChangeSource.Change</a></dt>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
@@ -61629,6 +61814,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/commons/utils/StringUtils.html#HEXADECIMAL_CHARS" class="member-name-link">HEXADECIMAL_CHARS</a> - Static variable in class org.apache.juneau.commons.utils.<a href="org/apache/juneau/commons/utils/StringUtils.html" title="class in org.apache.juneau.commons.utils">StringUtils</a></dt>
 <dd>
 <div class="block">Hexadecimal digit characters.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#hidden()" class="member-name-link">hidden()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.DayCell.html#param-hidden"><code>hidden</code></a> record component.</div>
 </dd>
 <dt><a href="org/apache/juneau/bean/html5/HtmlElement.html#hidden(java.lang.Object)" class="member-name-link">hidden(Object)</a> - Method in class org.apache.juneau.bean.html5.<a href="org/apache/juneau/bean/html5/HtmlElement.html" title="class in org.apache.juneau.bean.html5">HtmlElement</a></dt>
 <dd>
@@ -65405,6 +65594,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/rest/server/RestContext.html#inheritableBeanStore" class="member-name-link">inheritableBeanStore</a> - Variable in class org.apache.juneau.rest.server.<a href="org/apache/juneau/rest/server/RestContext.html" title="class in org.apache.juneau.rest.server">RestContext</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/marshall/serializer/Serializer.Builder.html#inheritFrom(org.apache.juneau.marshall.serializer.Serializer)" class="member-name-link">inheritFrom(Serializer)</a> - Method in class org.apache.juneau.marshall.serializer.<a href="org/apache/juneau/marshall/serializer/Serializer.Builder.html" title="class in org.apache.juneau.marshall.serializer">Serializer.Builder</a></dt>
+<dd>
+<div class="block">Inherits the settings of another serializer.</div>
+</dd>
 <dt><a href="org/apache/juneau/config/Config.Builder.html#ini()" class="member-name-link">ini()</a> - Method in class org.apache.juneau.config.<a href="org/apache/juneau/config/Config.Builder.html" title="class in org.apache.juneau.config">Config.Builder</a></dt>
 <dd>
 <div class="block">Sets INI format.</div>
@@ -68560,6 +68753,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/marshall/markdown/MarkdownBeanPropertyMeta.html#isCode()" class="member-name-link">isCode()</a> - Method in class org.apache.juneau.marshall.markdown.<a href="org/apache/juneau/marshall/markdown/MarkdownBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.markdown">MarkdownBeanPropertyMeta</a></dt>
 <dd>
 <div class="block">Returns whether the value should be rendered as inline code.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#isCollapseValues()" class="member-name-link">isCollapseValues()</a> - Method in class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></dt>
+<dd>
+<div class="block">Returns <jk>true</jk> if arrays, collections, maps and beans below the root are written as one collapsed line.</div>
 </dd>
 <dt><a href="org/apache/juneau/commons/reflect/ClassInfo.html#isCollection()" class="member-name-link">isCollection()</a> - Method in class org.apache.juneau.commons.reflect.<a href="org/apache/juneau/commons/reflect/ClassInfo.html" title="class in org.apache.juneau.commons.reflect">ClassInfo</a></dt>
 <dd>
@@ -72191,6 +72388,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Constructor.</div>
 </dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html" class="type-name-link" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a> - Enum Class in <a href="org/apache/juneau/marshall/javaprops/package-summary.html">org.apache.juneau.marshall.javaprops</a></dt>
+<dd>
+<div class="block">Controls whether <a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer</code></a> writes an array, collection, map or bean as one collapsed
+ <c>key=<jv>json5</jv></c> line instead of one line per scalar leaf.</div>
+</dd>
 <dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsConfig.html" class="type-name-link" title="annotation interface in org.apache.juneau.marshall.javaprops">JavaPropsConfig</a> - Annotation Interface in <a href="org/apache/juneau/marshall/javaprops/package-summary.html">org.apache.juneau.marshall.javaprops</a></dt>
 <dd>
 <div class="block">Annotation for specifying config properties defined in <a href="org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsSerializer</code></a> and <a href="org/apache/juneau/marshall/javaprops/JavaPropsParser.html" title="class in org.apache.juneau.marshall.javaprops"><code>JavaPropsParser</code></a>.</div>
@@ -74904,6 +75106,26 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Landmark structure predicted from the contract and found in templates.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#lane()" class="member-name-link">lane()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-lane"><code>lane</code></a> record component.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html#LANE_OVERFLOW" class="member-name-link">LANE_OVERFLOW</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout</a></dt>
+<dd>
+<div class="block">The lane value of a bar the week's lane budget could not seat; it collapses into the day cells' "+N more".</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#laneBudget()" class="member-name-link">laneBudget()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#param-laneBudget"><code>laneBudget</code></a> record component.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#LANEBUDGET_ATTR" class="member-name-link">LANEBUDGET_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the derived per-week spanning-bar lane budget (never author-set; see <a href="org/apache/juneau/console/widgets/CalendarDef.html#effectiveLaneBudget()"><code>CalendarDef.effectiveLaneBudget()</code></a>).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#laneCount(int)" class="member-name-link">laneCount(int)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">The number of lanes a week row actually needs (its tallest seated lane plus one).</div>
+</dd>
 <dt><a href="org/apache/juneau/bean/html5/HtmlElement.html#lang(java.lang.String)" class="member-name-link">lang(String)</a> - Method in class org.apache.juneau.bean.html5.<a href="org/apache/juneau/bean/html5/HtmlElement.html" title="class in org.apache.juneau.bean.html5">HtmlElement</a></dt>
 <dd>
 <div class="block"><a class="doclink" href="https://www.w3.org/TR/html5/dom.html#attr-lang">lang</a> attribute.</div>
@@ -75261,6 +75483,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a <a href="org/apache/juneau/bean/html5/Legend.html" title="class in org.apache.juneau.bean.html5"><code>Legend</code></a> element with the specified child nodes.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#LEGEND_ATTR" class="member-name-link">LEGEND_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the legend <code>&lt;ul&gt;</code>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#LEGEND_TOGGLE_ATTR" class="member-name-link">LEGEND_TOGGLE_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on a legend entry's <code>aria-pressed</code> category toggle.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/ChartDef.html#legendItem(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">legendItem(String, String, String)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/ChartDef.html" title="class in org.apache.juneau.console.freemarker">ChartDef</a></dt>
 <dd>
 <div class="block">One entry of a treemap colour key.</div>
@@ -75493,6 +75723,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/commons/beanquery/BeanQuery.Builder.html#limit(int)" class="member-name-link">limit(int)</a> - Method in class org.apache.juneau.commons.beanquery.<a href="org/apache/juneau/commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a></dt>
 <dd>
 <div class="block">Sets the maximum number of rows to return.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.html#limit(int)" class="member-name-link">limit(int)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dt>
+<dd>
+<div class="block">Shows only the first rows of a related tab, with no paging.</div>
 </dd>
 <dt><a href="org/apache/juneau/microservice/LogConfig.html#limit(int)" class="member-name-link">limit(int)</a> - Method in class org.apache.juneau.microservice.<a href="org/apache/juneau/microservice/LogConfig.html" title="class in org.apache.juneau.microservice">LogConfig</a></dt>
 <dd>
@@ -77809,6 +78043,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Marker attribute the shipped <code>juneau-datatables.js</code> glue looks for to auto-initialize a table.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#MARKER_ATTR" class="member-name-link">MARKER_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute the <code>juneau-calendar.js</code> runtime looks for; value = the instance <a href="org/apache/juneau/console/widgets/CalendarDef.html#id"><code>CalendarDef.id</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ViewTable.html#MARKER_ATTR" class="member-name-link">MARKER_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewTable.html" title="class in org.apache.juneau.console.views">ViewTable</a></dt>
 <dd>
 <div class="block">Marker attribute the <code>juneau-views.js</code> runtime looks for to auto-initialize a view table.</div>
@@ -79329,6 +79567,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/widgets/CalendarDef.html#maxPerDay(int)" class="member-name-link">maxPerDay(int)</a> - Method in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></dt>
 <dd>
 <div class="block">Sets the max chips per day before "+N more".</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#MAXPERDAY_ATTR" class="member-name-link">MAXPERDAY_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the integer chip cap before "+N more" (non-spanning chips only).</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/JobKeyLedger.html#maxPerPrincipal(int)" class="member-name-link">maxPerPrincipal(int)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/JobKeyLedger.html" title="class in org.apache.juneau.console.views">JobKeyLedger</a></dt>
 <dd>&nbsp;</dd>
@@ -82250,6 +82492,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The month grid view.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#%3Cinit%3E(java.time.LocalDate,int,java.util.List,java.util.Map)" class="member-name-link">MonthLayout(LocalDate, int, List&lt;CalendarLayout.Segment&gt;, Map&lt;LocalDate, CalendarLayout.DayCell&gt;)</a> - Constructor for record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>MonthLayout</code> record class.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/TerminalViewPage.html#more()" class="member-name-link">more()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TerminalViewPage.html" title="class in org.apache.juneau.console.views">TerminalViewPage</a></dt>
 <dd>
 <div class="block">Returns whether the source holds further events right now.</div>
@@ -84190,6 +84436,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Keys on the leaf of the page's <code>activeNav</code>.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#NAV_ATTR" class="member-name-link">NAV_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the nav <code>&lt;div&gt;</code> wrapping the prev/next/today buttons.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/widgets/ModalDef.html#NAV_FOLDER" class="member-name-link">NAV_FOLDER</a> - Static variable in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/ModalDef.html" title="class in org.apache.juneau.console.widgets">ModalDef</a></dt>
 <dd>
 <div class="block">The <a href="org/apache/juneau/console/widgets/ModalDef.html#nav"><code>ModalDef.nav</code></a> token for square-topped folder tabs over a bottom rule.</div>
@@ -84469,6 +84719,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/marshall/csv/CsvWriter.html#neutralizeFormulas(boolean)" class="member-name-link">neutralizeFormulas(boolean)</a> - Method in class org.apache.juneau.marshall.csv.<a href="org/apache/juneau/marshall/csv/CsvWriter.html" title="class in org.apache.juneau.marshall.csv">CsvWriter</a></dt>
 <dd>
 <div class="block">Enables neutralization of spreadsheet formulas.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html#NEVER" class="member-name-link">NEVER</a> - Enum constant in enum class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></dt>
+<dd>
+<div class="block">Never collapse the value; write it as one line per scalar leaf.</div>
 </dd>
 <dt><a href="org/apache/juneau/marshall/MarshallingSession.html#newBean(java.lang.Class)" class="member-name-link">newBean(Class&lt;T&gt;)</a> - Method in class org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/MarshallingSession.html" title="class in org.apache.juneau.marshall">MarshallingSession</a></dt>
 <dd>
@@ -85389,6 +85643,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/marshall/FloatFormat.html#NOT_SET" class="member-name-link">NOT_SET</a> - Enum constant in enum class org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/FloatFormat.html" title="enum class in org.apache.juneau.marshall">FloatFormat</a></dt>
 <dd>
 <div class="block">Sentinel meaning "no value configured" — falls through to the next-higher precedence level.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html#NOT_SET" class="member-name-link">NOT_SET</a> - Enum constant in enum class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></dt>
+<dd>
+<div class="block">No value configured; falls through to the next-lower precedence level.</div>
 </dd>
 <dt><a href="org/apache/juneau/marshall/LocaleFormat.html#NOT_SET" class="member-name-link">NOT_SET</a> - Enum constant in enum class org.apache.juneau.marshall.<a href="org/apache/juneau/marshall/LocaleFormat.html" title="enum class in org.apache.juneau.marshall">LocaleFormat</a></dt>
 <dd>
@@ -89685,6 +89943,22 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Emits one empty region container, optionally carrying the non-table host's CSRF stamp.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">of(CalendarDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Builds the calendar shell using the system-UTC clock (test/convenience; the civil today is then UTC-based).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html#of(org.apache.juneau.console.widgets.CalendarDef,int,int)" class="member-name-link">of(CalendarDef, int, int)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout</a></dt>
+<dd>
+<div class="block">Lays out the given definition's well-formed events for a (year, month) window.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">of(CalendarDef, Clock)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Builds the calendar shell for the specified definition and clock.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale)" class="member-name-link">of(CalendarDef, Clock, Locale)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Builds the calendar shell for the specified definition, clock and title locale.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/widgets/ServerValuesRegistry.html#of(org.apache.juneau.console.widgets.ServerValues)" class="member-name-link">of(ServerValues)</a> - Static method in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/ServerValuesRegistry.html" title="class in org.apache.juneau.console.widgets">ServerValuesRegistry</a></dt>
 <dd>
 <div class="block">Creates a per-render registry over the specified declaration.</div>
@@ -89873,6 +90147,16 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/rest/server/beans/ChildResourceDescriptions.html#of(org.apache.juneau.rest.server.RestRequest)" class="member-name-link">of(RestRequest)</a> - Static method in class org.apache.juneau.rest.server.beans.<a href="org/apache/juneau/rest/server/beans/ChildResourceDescriptions.html" title="class in org.apache.juneau.rest.server.beans">ChildResourceDescriptions</a></dt>
 <dd>
 <div class="block">Static creator.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">of(RestRequest, CalendarDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Builds the calendar shell for the current request, localizing the month/year title against
+ <a href="org/apache/juneau/rest/server/RestRequest.html#getLocale()"><code>RestRequest.getLocale()</code></a> (honors <code>Accept-Language</code>).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">of(RestRequest, CalendarDef, Clock)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Builds the calendar shell for the current request and the specified clock, localizing the month/year title
+ against <a href="org/apache/juneau/rest/server/RestRequest.html#getLocale()"><code>RestRequest.getLocale()</code></a> (honors <code>Accept-Language</code>).</div>
 </dd>
 <dt><a href="org/apache/juneau/commons/bean/BeanMap.html#of(T)" class="member-name-link">of(T)</a> - Static method in class org.apache.juneau.commons.bean.<a href="org/apache/juneau/commons/bean/BeanMap.html" title="class in org.apache.juneau.commons.bean">BeanMap</a></dt>
 <dd>
@@ -92651,6 +92935,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The default, "open" theme.</div>
 </dd>
+<dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#OPEN_STAGES" class="member-name-link">OPEN_STAGES</a> - Static variable in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
+<dd>
+<div class="block">The deal-stage filter of an "open" deal: neither won nor lost.</div>
+</dd>
 <dt><a href="org/apache/juneau/bean/openapi3/OpenApiBuilder.html#openApi()" class="member-name-link">openApi()</a> - Static method in class org.apache.juneau.bean.openapi3.<a href="org/apache/juneau/bean/openapi3/OpenApiBuilder.html" title="class in org.apache.juneau.bean.openapi3">OpenApiBuilder</a></dt>
 <dd>
 <div class="block">Creates an empty <a href="org/apache/juneau/bean/openapi3/OpenApi.html" title="class in org.apache.juneau.bean.openapi3"><code>OpenApi</code></a> element.</div>
@@ -94935,6 +95223,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./org/apache/juneau/console/datatables/adapter/DataTablesAggregates.GroupResult.html#param-overflow"><code>overflow</code></a> record component.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#overflow()" class="member-name-link">overflow()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#overflowed()" class="member-name-link">overflowed()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/bct/junit/Mode.html#OVERLAY" class="member-name-link">OVERLAY</a> - Enum constant in enum class org.apache.juneau.bct.junit.<a href="org/apache/juneau/bct/junit/Mode.html" title="enum class in org.apache.juneau.bct.junit">Mode</a></dt>
 <dd>
 <div class="block">Push/pop wiring on a live SUT.</div>
@@ -97774,6 +98066,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#pet(java.util.function.Function)" class="member-name-link">pet(Function&lt;String, Pet&gt;)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
 <dd>
 <div class="block">The Pets table detail: Details, the deals that include this pet and its history.</div>
+</dd>
+<dt><a href="org/apache/juneau/petstore/console/pages/RowDetails.html#pet(java.util.function.Function,java.util.function.Supplier)" class="member-name-link">pet(Function&lt;String, Pet&gt;, Supplier&lt;PetStore&gt;)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></dt>
+<dd>
+<div class="block">The Pets table detail, with the deal count read from the store before the tab opens.</div>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/pages/PetsPageBuilders.html#pet(org.apache.juneau.petstore.dto.Pet,java.lang.String,java.lang.String,org.apache.juneau.petstore.dto.Deal,java.util.List,java.lang.String)" class="member-name-link">pet(Pet, String, String, Deal, List&lt;String&gt;, String)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/PetsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">PetsPageBuilders</a></dt>
 <dd>
@@ -104849,6 +105145,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/rest/server/beans/Hyperlink.html#rel(java.lang.String)" class="member-name-link">rel(String)</a> - Method in class org.apache.juneau.rest.server.beans.<a href="org/apache/juneau/rest/server/beans/Hyperlink.html" title="class in org.apache.juneau.rest.server.beans">Hyperlink</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.html#related(java.lang.String,org.apache.juneau.console.views.TableSpec,java.lang.String)" class="member-name-link">related(String, TableSpec, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dt>
+<dd>
+<div class="block">Starts a related-records tab: a child table scoped to the open row through a foreign key.</div>
+</dd>
 <dt><a href="org/apache/juneau/commons/httppart/HttpPartFormat.html#RELATIVE_JSON_POINTER" class="member-name-link">RELATIVE_JSON_POINTER</a> - Enum constant in enum class org.apache.juneau.commons.httppart.<a href="org/apache/juneau/commons/httppart/HttpPartFormat.html" title="enum class in org.apache.juneau.commons.httppart">HttpPartFormat</a></dt>
 <dd>
 <div class="block">Relative JSON Pointer.</div>
@@ -106494,7 +106794,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/freemarker/DatatablesCardType.html#requiredPacks(org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">requiredPacks(JsonMap)</a> - Method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/DatatablesCardType.html" title="class in org.apache.juneau.console.freemarker">DatatablesCardType</a></dt>
 <dd>
 <div class="block">A datatables card whose detail region is a job-log region needs the <code>joblog</code> pack's populator; one whose detail
- has a chart tab needs the <code>charts</code> pack.</div>
+ has a chart tab needs the <code>charts</code> pack, and one with a calendar tab needs the <code>calendar</code> pack.</div>
 </dd>
 <dt><a href="org/apache/juneau/rest/server/auth/oauth/OAuthIntrospectionValidator.Builder.html#requiredScopes(java.lang.String...)" class="member-name-link">requiredScopes(String...)</a> - Method in class org.apache.juneau.rest.server.auth.oauth.<a href="org/apache/juneau/rest/server/auth/oauth/OAuthIntrospectionValidator.Builder.html" title="class in org.apache.juneau.rest.server.auth.oauth">OAuthIntrospectionValidator.Builder</a></dt>
 <dd>
@@ -110884,10 +111184,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The Contacts tab of the account row detail.</div>
 </dd>
-<dt><a href="org/apache/juneau/petstore/console/accounts/AccountsRest.html#scopedDealRows(java.lang.Long)" class="member-name-link">scopedDealRows(Long)</a> - Method in class org.apache.juneau.petstore.console.accounts.<a href="org/apache/juneau/petstore/console/accounts/AccountsRest.html" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest</a></dt>
-<dd>
-<div class="block">The Deals tab of the account row detail.</div>
-</dd>
 <dt><a href="org/apache/juneau/petstore/console/contacts/ContactsRest.html#scopedDealRows(java.lang.Long)" class="member-name-link">scopedDealRows(Long)</a> - Method in class org.apache.juneau.petstore.console.contacts.<a href="org/apache/juneau/petstore/console/contacts/ContactsRest.html" title="class in org.apache.juneau.petstore.console.contacts">ContactsRest</a></dt>
 <dd>
 <div class="block">The Deals tab of the contact row detail.</div>
@@ -110895,6 +111191,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/petstore/console/pets/PetsRest.html#scopedDealRows(java.lang.Long)" class="member-name-link">scopedDealRows(Long)</a> - Method in class org.apache.juneau.petstore.console.pets.<a href="org/apache/juneau/petstore/console/pets/PetsRest.html" title="class in org.apache.juneau.petstore.console.pets">PetsRest</a></dt>
 <dd>
 <div class="block">The Deals tab of the pet row detail: the deals that carry a line for this pet, by id.</div>
+</dd>
+<dt><a href="org/apache/juneau/petstore/console/accounts/AccountsRest.html#scopedDealRows(java.lang.Long,java.lang.String)" class="member-name-link">scopedDealRows(Long, String)</a> - Method in class org.apache.juneau.petstore.console.accounts.<a href="org/apache/juneau/petstore/console/accounts/AccountsRest.html" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest</a></dt>
+<dd>
+<div class="block">The Deals tab of the account row detail.</div>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/pets/PetsRest.html#scopedHistoryRows(java.lang.Long)" class="member-name-link">scopedHistoryRows(Long)</a> - Method in class org.apache.juneau.petstore.console.pets.<a href="org/apache/juneau/petstore/console/pets/PetsRest.html" title="class in org.apache.juneau.petstore.console.pets">PetsRest</a></dt>
 <dd>
@@ -111360,6 +111660,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Seeds the accumulated state for a <code>(resource, issuer)</code> key with the client's previously-requested scopes,
  <b>unioning</b> into any existing entry for that key rather than replacing it.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#SEED_ATTR" class="member-name-link">SEED_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the optional <code>&lt;script type="application/json"&gt;</code> seed sidecar.</div>
+</dd>
 <dt><a href="org/apache/juneau/petstore/console/ops/GroomRuns.html#seeded(long)" class="member-name-link">seeded(long)</a> - Static method in class org.apache.juneau.petstore.console.ops.<a href="org/apache/juneau/petstore/console/ops/GroomRuns.html" title="class in org.apache.juneau.petstore.console.ops">GroomRuns</a></dt>
 <dd>
 <div class="block">Creates the runs and starts one verbose run, so the Jobs page always has a log to show.</div>
@@ -111448,6 +111752,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Adds a segment to a segmented item.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#%3Cinit%3E(org.apache.juneau.console.widgets.CalendarEvent,int,int,int,boolean,boolean,int)" class="member-name-link">Segment(CalendarEvent, int, int, int, boolean, boolean, int)</a> - Constructor for record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>Segment</code> record class.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/RowDetailMixin.html#SEGMENT" class="member-name-link">SEGMENT</a> - Static variable in interface org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/RowDetailMixin.html" title="interface in org.apache.juneau.console.views">RowDetailMixin</a></dt>
 <dd>
 <div class="block">Grammar of a servable detail key or tab id.</div>
@@ -111459,6 +111767,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/QuickStat.html#segmented(java.lang.String,java.lang.String)" class="member-name-link">segmented(String, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/QuickStat.html" title="class in org.apache.juneau.console.views">QuickStat</a></dt>
 <dd>
 <div class="block">Creates a segmented item: a proportional bar plus a legend of labelled counts.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#segments()" class="member-name-link">segments()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#param-segments"><code>segments</code></a> record component.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#segmentsForWeek(int)" class="member-name-link">segmentsForWeek(int)</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">The bar pieces drawn in one week row.</div>
 </dd>
 <dt><a href="org/apache/juneau/bean/html5/HtmlBuilder.html#select()" class="member-name-link">select()</a> - Static method in class org.apache.juneau.bean.html5.<a href="org/apache/juneau/bean/html5/HtmlBuilder.html" title="class in org.apache.juneau.bean.html5">HtmlBuilder</a></dt>
 <dd>
@@ -122221,6 +122537,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Called at the start of a request to invoke all <a href="org/apache/juneau/rest/server/RestStartCall.html" title="annotation interface in org.apache.juneau.rest.server"><code>RestStartCall</code></a> methods on this context.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#startColumn()" class="member-name-link">startColumn()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-startColumn"><code>startColumn</code></a> record component.</div>
+</dd>
 <dt><a href="org/apache/juneau/microservice/Microservice.html#startConsole()" class="member-name-link">startConsole()</a> - Method in class org.apache.juneau.microservice.<a href="org/apache/juneau/microservice/Microservice.html" title="class in org.apache.juneau.microservice">Microservice</a></dt>
 <dd>
 <div class="block">Starts the console thread for this microservice.</div>
@@ -127643,6 +127963,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a <a href="org/apache/juneau/bean/html5/Title.html" title="class in org.apache.juneau.bean.html5"><code>Title</code></a> element with the specified <a href="org/apache/juneau/bean/html5/HtmlElementRawText.html#text(java.lang.Object)"><code>HtmlElementRawText.text(Object)</code></a> node.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#TITLE_ATTR" class="member-name-link">TITLE_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Marker attribute on the <code>aria-live</code> month/year title element.</div>
+</dd>
 <dt><a href="org/apache/juneau/commons/utils/StringUtils.html#titleCase(java.lang.String)" class="member-name-link">titleCase(String)</a> - Static method in class org.apache.juneau.commons.utils.<a href="org/apache/juneau/commons/utils/StringUtils.html" title="class in org.apache.juneau.commons.utils">StringUtils</a></dt>
 <dd>
 <div class="block">Converts a string to Title Case format (first letter of each word capitalized, separated by spaces).</div>
@@ -129296,6 +129620,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/terminal/report/TerminalEvent.html#toContractMap()" class="member-name-link">toContractMap()</a> - Method in class org.apache.juneau.terminal.report.<a href="org/apache/juneau/terminal/report/TerminalEvent.html" title="class in org.apache.juneau.terminal.report">TerminalEvent</a></dt>
 <dd>
 <div class="block">Returns the event in its wire form.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#TODAY_ATTR" class="member-name-link">TODAY_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the server-stamped civil today <code>yyyy-MM-dd</code> (from the injected clock).</div>
 </dd>
 <dt><a href="org/apache/juneau/commons/svl/functions/TypeConversionFunctions.ToDouble.html#%3Cinit%3E()" class="member-name-link">ToDouble()</a> - Constructor for class org.apache.juneau.commons.svl.functions.<a href="org/apache/juneau/commons/svl/functions/TypeConversionFunctions.ToDouble.html" title="class in org.apache.juneau.commons.svl.functions">TypeConversionFunctions.ToDouble</a></dt>
 <dd>&nbsp;</dd>
@@ -131130,6 +131458,18 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/console/views/CacheDef.html#toString()" class="member-name-link">toString()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CacheDef.html" title="class in org.apache.juneau.console.views">CacheDef</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html#toString()" class="member-name-link">toString()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.DayCell.html" title="class in org.apache.juneau.console.views">CalendarLayout.DayCell</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#toString()" class="member-name-link">toString()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#toString()" class="member-name-link">toString()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ChangeSource.Change.html#toString()" class="member-name-link">toString()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ChangeSource.Change.html" title="class in org.apache.juneau.console.views">ChangeSource.Change</a></dt>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
@@ -138243,6 +138583,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="org/apache/juneau/marshall/jena/RdfCollectionFormat.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class org.apache.juneau.marshall.jena.<a href="org/apache/juneau/marshall/jena/RdfCollectionFormat.html" title="enum class in org.apache.juneau.marshall.jena">RdfCollectionFormat</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -138964,6 +139308,11 @@ the order they are declared.</div>
 the order they are declared.</div>
 </dd>
 <dt><a href="org/apache/juneau/marshall/html/HtmlFormat.html#values()" class="member-name-link">values()</a> - Static method in enum class org.apache.juneau.marshall.html.<a href="org/apache/juneau/marshall/html/HtmlFormat.html" title="enum class in org.apache.juneau.marshall.html">HtmlFormat</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html#values()" class="member-name-link">values()</a> - Static method in enum class org.apache.juneau.marshall.javaprops.<a href="org/apache/juneau/marshall/javaprops/JavaPropsCollapse.html" title="enum class in org.apache.juneau.marshall.javaprops">JavaPropsCollapse</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
@@ -139801,6 +140150,14 @@ the order they are declared.</div>
 <dd>
 <div class="block">Keys on the active tab of the card named by <code>BadgeDef.table</code>.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#VIEW_ATTR" class="member-name-link">VIEW_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the view token (<code>month</code> in v1).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/DetailTab.html#viewAll(java.lang.String)" class="member-name-link">viewAll(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dt>
+<dd>
+<div class="block">Adds a "View all" link to a related tab: the child page, filtered to the open row.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ViewsMixin.html#viewAssetUrl(java.lang.String)" class="member-name-link">viewAssetUrl(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
 <dd>
 <div class="block">Returns the servlet-relative URL for a served asset, carrying a <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-
@@ -140253,6 +140610,14 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/console/BridgeDecl.html#websocket(java.lang.String,java.lang.String)" class="member-name-link">websocket(String, String)</a> - Static method in class org.apache.juneau.console.<a href="org/apache/juneau/console/BridgeDecl.html" title="class in org.apache.juneau.console">BridgeDecl</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.Segment.html#week()" class="member-name-link">week()</a> - Method in record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.Segment.html" title="class in org.apache.juneau.console.views">CalendarLayout.Segment</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/CalendarLayout.Segment.html#param-week"><code>week</code></a> record component.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarLayout.html#WEEK_DAYS" class="member-name-link">WEEK_DAYS</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout</a></dt>
+<dd>
+<div class="block">The number of day cells in a week row.</div>
+</dd>
 <dt><a href="org/apache/juneau/petstore/console/dev/DashboardRest.html#weekdays()" class="member-name-link">weekdays()</a> - Method in class org.apache.juneau.petstore.console.dev.<a href="org/apache/juneau/petstore/console/dev/DashboardRest.html" title="class in org.apache.juneau.petstore.console.dev">DashboardRest</a></dt>
 <dd>
 <div class="block">Deals by weekday over the same fixed 28 days, for the <code>by-weekday</code> bar.</div>
@@ -140268,6 +140633,10 @@ the order they are declared.</div>
 <dt><a href="org/apache/juneau/console/widgets/CalendarDef.html#weekStart(org.apache.juneau.console.widgets.CalendarDef.WeekStart)" class="member-name-link">weekStart(CalendarDef.WeekStart)</a> - Method in class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/CalendarDef.html" title="class in org.apache.juneau.console.widgets">CalendarDef</a></dt>
 <dd>
 <div class="block">Sets the week start column.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/CalendarEmitter.html#WEEKSTART_ATTR" class="member-name-link">WEEKSTART_ATTR</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarEmitter.html" title="class in org.apache.juneau.console.views">CalendarEmitter</a></dt>
+<dd>
+<div class="block">Attribute carrying the week-start token (<code>sunday</code>/<code>monday</code>).</div>
 </dd>
 <dt><a href="org/apache/juneau/commons/lang/WeightedAverage.html" class="type-name-link" title="class in org.apache.juneau.commons.lang">WeightedAverage</a> - Class in <a href="org/apache/juneau/commons/lang/package-summary.html">org.apache.juneau.commons.lang</a></dt>
 <dd>

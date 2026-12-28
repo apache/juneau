@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code>, <code><a href="../../commons/function/ThrowingFunction.html" title="interface in org.apache.juneau.commons.function">ThrowingFunction</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code>, <code><a href="JavaPropsMetaProvider.html" title="interface in org.apache.juneau.marshall.javaprops">JavaPropsMetaProvider</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-60">JavaPropsSerializer</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-66">JavaPropsSerializer</a></span>
 <span class="extends-implements">extends <a href="../serializer/WriterSerializer.html" title="class in org.apache.juneau.marshall.serializer">WriterSerializer</a>
 implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.juneau.marshall.javaprops">JavaPropsMetaProvider</a></span></div>
 <div class="block">Serializes POJO models to Java properties format.
@@ -112,8 +112,11 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
    <li>The empty key holds a root scalar value (<c>=hello</c>).
    <li>A null value is written as the key alone (no separator); the empty string is written as <c>key=</c>.
    <li>Null properties are omitted unless <a href="../serializer/Serializer.Builder.html#keepNullProperties()"><code>keepNullProperties</code></a> is enabled.
-   <li>Empty maps and collections produce no lines.
+   <li>Empty maps and collections produce no lines, unless they are collapsed (see below).
    <li>Map keys must be non-empty.
+   <li>With <a href="JavaPropsSerializer.Builder.html#collapseValues()"><code>collapseValues</code></a>, or a <a href="JavaProps.html#collapseValues()"><code>@JavaProps(collapseValues)</code></a>
+      annotation, an array, collection, map or bean is written as one <c>key=<jv>json5</jv></c> line.
+      The root of the document is never collapsed, and an empty collapsed container is written as <c>[]</c> or <c>{}</c>.
  </ul>
 
  <h2 class='section'>Example:</h2>
@@ -162,19 +165,22 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <div class="col-first even-row-color"><code>protected final boolean</code></div>
 <div class="col-second even-row-color"><code><a href="#asciiEscape" class="member-name-link">asciiEscape</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#DEFAULT" class="member-name-link">DEFAULT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first odd-row-color"><code>protected final boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#collapseValues" class="member-name-link">collapseValues</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT" class="member-name-link">DEFAULT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Default serializer, all default settings.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></code></div>
-<div class="col-second even-row-color"><code><a href="#DEFAULT_READABLE" class="member-name-link">DEFAULT_READABLE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT_READABLE" class="member-name-link">DEFAULT_READABLE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Default serializer writing <c>key = value</c> separators.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected final boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#spacedSeparator" class="member-name-link">spacedSeparator</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>protected final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#spacedSeparator" class="member-name-link">spacedSeparator</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.apache.juneau.marshall.serializer.WriterSerializer">Fields inherited from class&nbsp;org.apache.juneau.marshall.serializer.<a href="../serializer/WriterSerializer.html" title="class in org.apache.juneau.marshall.serializer">WriterSerializer</a></h3>
@@ -252,13 +258,18 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <div class="block">Returns <jk>true</jk> if non-ASCII characters are written as unicode escapes.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSpacedSeparator()" class="member-name-link">isSpacedSeparator</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCollapseValues()" class="member-name-link">isCollapseValues</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns <jk>true</jk> if arrays, collections, maps and beans below the root are written as one collapsed line.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSpacedSeparator()" class="member-name-link">isSpacedSeparator</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns <jk>true</jk> if entries are written as <c>key = value</c>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../commons/collections/FluentMap.html" title="class in org.apache.juneau.commons.collections">FluentMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#properties()" class="member-name-link">properties</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../commons/collections/FluentMap.html" title="class in org.apache.juneau.commons.collections">FluentMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#properties()" class="member-name-link">properties</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the properties on this bean as a map for debugging.</div>
 </div>
 </div>
@@ -302,27 +313,33 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-182">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-245">DEFAULT</a></span></div>
 <div class="block">Default serializer, all default settings.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="DEFAULT_READABLE">
 <h3>DEFAULT_READABLE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-185">DEFAULT_READABLE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-248">DEFAULT_READABLE</a></span></div>
 <div class="block">Default serializer writing <c>key = value</c> separators.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="asciiEscape">
 <h3>asciiEscape</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-196">asciiEscape</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-259">asciiEscape</a></span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="spacedSeparator">
 <h3>spacedSeparator</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-197">spacedSeparator</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-260">spacedSeparator</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="collapseValues">
+<h3>collapseValues</h3>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-261">collapseValues</a></span></div>
 </section>
 </li>
 </ul>
@@ -336,7 +353,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.javaprops.JavaPropsSerializer.Builder)">
 <h3>JavaPropsSerializer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-204">JavaPropsSerializer</a></span><wbr><span class="parameters">(<a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-268">JavaPropsSerializer</a></span><wbr><span class="parameters">(<a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -355,7 +372,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-192">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-255">create</a></span>()</div>
 <div class="block">Creates a new builder for this object.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -366,7 +383,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-210">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializer.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializer.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-275">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#copy()">Context</a></code></span></div>
 <div class="block">Creates a builder from this context object.
 
@@ -383,7 +400,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializerSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-215">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializerSession.Builder.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-280">createSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#createSession()">Context</a></code></span></div>
 <div class="block">Create a session builder based on the properties defined on this context.
 
@@ -401,7 +418,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getJavaPropsBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">
 <h3>getJavaPropsBeanPropertyMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsBeanPropertyMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-220">getJavaPropsBeanPropertyMeta</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanPropertyMeta.html" title="class in org.apache.juneau.commons.bean">BeanPropertyMeta</a>&nbsp;bpm)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsBeanPropertyMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-285">getJavaPropsBeanPropertyMeta</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanPropertyMeta.html" title="class in org.apache.juneau.commons.bean">BeanPropertyMeta</a>&nbsp;bpm)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="JavaPropsMetaProvider.html#getJavaPropsBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">JavaPropsMetaProvider</a></code></span></div>
 <div class="block">Returns the language-specific metadata on the specified bean property.</div>
 <dl class="notes">
@@ -417,7 +434,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getJavaPropsClassMeta(org.apache.juneau.marshall.ClassMeta)">
 <h3>getJavaPropsClassMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsClassMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsClassMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-227">getJavaPropsClassMeta</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;?&gt;&nbsp;cm)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsClassMeta.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsClassMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-292">getJavaPropsClassMeta</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;?&gt;&nbsp;cm)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="JavaPropsMetaProvider.html#getJavaPropsClassMeta(org.apache.juneau.marshall.ClassMeta)">JavaPropsMetaProvider</a></code></span></div>
 <div class="block">Returns the language-specific metadata on the specified class.</div>
 <dl class="notes">
@@ -433,7 +450,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getSession()">
 <h3>getSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializerSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-232">getSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaPropsSerializerSession.html" title="class in org.apache.juneau.marshall.javaprops">JavaPropsSerializerSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-297">getSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#getSession()">Context</a></code></span></div>
 <div class="block">Returns a session to use for this context.
 
@@ -450,7 +467,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="isAsciiEscape()">
 <h3>isAsciiEscape</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-242">isAsciiEscape</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-307">isAsciiEscape</a></span>()</div>
 <div class="block">Returns <jk>true</jk> if non-ASCII characters are written as unicode escapes.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -461,7 +478,7 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="isSpacedSeparator()">
 <h3>isSpacedSeparator</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-251">isSpacedSeparator</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-316">isSpacedSeparator</a></span>()</div>
 <div class="block">Returns <jk>true</jk> if entries are written as <c>key = value</c>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -470,9 +487,20 @@ implements <a href="JavaPropsMetaProvider.html" title="interface in org.apache.j
 </section>
 </li>
 <li>
+<section class="detail" id="isCollapseValues()">
+<h3>isCollapseValues</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-337">isCollapseValues</a></span>()</div>
+<div class="block">Returns <jk>true</jk> if arrays, collections, maps and beans below the root are written as one collapsed line.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if values are collapsed by default.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="properties()">
 <h3>properties</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../commons/collections/FluentMap.html" title="class in org.apache.juneau.commons.collections">FluentMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-255">properties</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../commons/collections/FluentMap.html" title="class in org.apache.juneau.commons.collections">FluentMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/javaprops/JavaPropsSerializer.html#line-341">properties</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#properties()">Context</a></code></span></div>
 <div class="block">Returns the properties on this bean as a map for debugging.</div>
 <dl class="notes">

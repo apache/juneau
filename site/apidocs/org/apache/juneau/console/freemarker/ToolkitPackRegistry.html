@@ -420,10 +420,11 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_CALENDAR">
 <h3>PACK_CALENDAR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-110">PACK_CALENDAR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-111">PACK_CALENDAR</a></span></div>
 <div class="block">The built-in <code>"calendar"</code> pack: the already-shipping <code>juneau-calendar.*</code> runtime from
- <code>juneau-console-widgets</code>.  Never inferred from <code>type="calendar"</code>; a calendar page lists it
- explicitly (e.g. <code>toolkit="views,calendar"</code>).</div>
+ <code>juneau-console-widgets</code>.  Never inferred from <code>type="calendar"</code>; an FTL calendar page lists it
+ explicitly (e.g. <code>toolkit="views,calendar"</code>).  <a href="PageSpec.html#calendar(org.apache.juneau.console.widgets.CalendarDef)"><code>PageSpec.calendar(org.apache.juneau.console.widgets.CalendarDef)</code></a>
+ and a row-detail calendar tab add it (and <code>views</code>) on their own.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -437,7 +438,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_JQUERY">
 <h3>PACK_JQUERY</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-113">PACK_JQUERY</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-114">PACK_JQUERY</a></span></div>
 <div class="block">The built-in jQuery WebJar pack.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -452,7 +453,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_DATATABLES">
 <h3>PACK_DATATABLES</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-116">PACK_DATATABLES</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-117">PACK_DATATABLES</a></span></div>
 <div class="block">The built-in DataTables WebJar pack (library plus default styling CSS).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -467,7 +468,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_DATATABLES_GLUE">
 <h3>PACK_DATATABLES_GLUE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-119">PACK_DATATABLES_GLUE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-120">PACK_DATATABLES_GLUE</a></span></div>
 <div class="block">The built-in pack holding the first-party DataTables glue.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -482,7 +483,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_DATATABLES_BUTTONS">
 <h3>PACK_DATATABLES_BUTTONS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-122">PACK_DATATABLES_BUTTONS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-123">PACK_DATATABLES_BUTTONS</a></span></div>
 <div class="block">The built-in DataTables Buttons WebJar pack (copy and CSV export, no JSZip or pdfmake).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -497,7 +498,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_XTERM">
 <h3>PACK_XTERM</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-125">PACK_XTERM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-126">PACK_XTERM</a></span></div>
 <div class="block">The built-in xterm.js WebJar pack (library plus stylesheet).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -512,7 +513,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_TERMINAL">
 <h3>PACK_TERMINAL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-128">PACK_TERMINAL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-129">PACK_TERMINAL</a></span></div>
 <div class="block">The built-in terminal runtime pack; depends on <code>"views"</code> and <code>"xterm"</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -527,7 +528,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_CHARTS">
 <h3>PACK_CHARTS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-131">PACK_CHARTS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-132">PACK_CHARTS</a></span></div>
 <div class="block">The built-in chart-card runtime pack (<code>juneau-charts.js</code>); depends on <code>"echarts"</code> and <code>"data"</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -542,7 +543,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_JOBLOG">
 <h3>PACK_JOBLOG</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-134">PACK_JOBLOG</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-135">PACK_JOBLOG</a></span></div>
 <div class="block">The built-in job-log card runtime pack (<code>juneau-joblog.js</code>); no dependencies.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -557,7 +558,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_DASHBOARD">
 <h3>PACK_DASHBOARD</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-137">PACK_DASHBOARD</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-138">PACK_DASHBOARD</a></span></div>
 <div class="block">Dashboard chrome (<code>PageSpec.dashboard</code>); added by the builder, never needed in <code>toolkit(...)</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -572,7 +573,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_DASHBOARD_LAYOUT">
 <h3>PACK_DASHBOARD_LAYOUT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-143">PACK_DASHBOARD_LAYOUT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-144">PACK_DASHBOARD_LAYOUT</a></span></div>
 <div class="block">Dashboard layout editing (<code>juneau-dashboard-layout.js</code>); added by the builder only for a dashboard that calls
  <code>editableLayout()</code>, and depends on the <code>dashboard</code> pack.</div>
 <dl class="notes">
@@ -588,7 +589,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_CONNECTION">
 <h3>PACK_CONNECTION</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-150">PACK_CONNECTION</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-151">PACK_CONNECTION</a></span></div>
 <div class="block">The connection-status runtime (<code>juneau-connection.js</code>): the header chip and per-card stale markers.  Added by
  the page for every page that declares a bridge, unless <code>PageSpec.connectionStatus(false)</code>; depends on the
  views pack.</div>
@@ -605,7 +606,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_SWITCHER">
 <h3>PACK_SWITCHER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-153">PACK_SWITCHER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-154">PACK_SWITCHER</a></span></div>
 <div class="block">The switcher card runtime (<code>juneau-switcher.js</code>); depends on the views pack.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -620,7 +621,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_STAT">
 <h3>PACK_STAT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-156">PACK_STAT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-157">PACK_STAT</a></span></div>
 <div class="block">The stat card runtime (<code>juneau-stat.js</code>); depends on the views pack.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -635,7 +636,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_ECHARTS">
 <h3>PACK_ECHARTS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-159">PACK_ECHARTS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-160">PACK_ECHARTS</a></span></div>
 <div class="block">The built-in ECharts WebJar pack (<code>org.webjars.npm:echarts</code>, optional on the classpath).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -650,7 +651,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_ECHARTS_GL">
 <h3>PACK_ECHARTS_GL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-162">PACK_ECHARTS_GL</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-163">PACK_ECHARTS_GL</a></span></div>
 <div class="block">The built-in echarts-gl WebJar pack; depends on <code>"echarts"</code>; never required by a card type.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -665,7 +666,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_DATA">
 <h3>PACK_DATA</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-165">PACK_DATA</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-166">PACK_DATA</a></span></div>
 <div class="block">The built-in DataRegistry runtime pack (<code>juneau-data.js</code>); depends on <code>"views"</code>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -680,7 +681,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="PACK_ROWCACHE">
 <h3>PACK_ROWCACHE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-171">PACK_ROWCACHE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-172">PACK_ROWCACHE</a></span></div>
 <div class="block">The cached-table runtime pack (<code>juneau-rowcache.js</code>); depends on <code>"views"</code>.
  Required only by a datatables card whose <code>dataMode</code> is <code>cached</code>, so other pages load no extra script.</div>
 <dl class="notes">
@@ -696,35 +697,35 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ECHARTS_JS_ASSET">
 <h3>ECHARTS_JS_ASSET</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-176">ECHARTS_JS_ASSET</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-177">ECHARTS_JS_ASSET</a></span></div>
 <div class="block">The ECharts library asset id, for <a href="#WEBJAR_RESOLVER"><code>WEBJAR_RESOLVER</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="ECHARTS_GL_JS_ASSET">
 <h3>ECHARTS_GL_JS_ASSET</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-179">ECHARTS_GL_JS_ASSET</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-180">ECHARTS_GL_JS_ASSET</a></span></div>
 <div class="block">The echarts-gl library asset id (path unverified against the WebJar; no module depends on it).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="VIEWS_RESOLVER">
 <h3>VIEWS_RESOLVER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-201">VIEWS_RESOLVER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-202">VIEWS_RESOLVER</a></span></div>
 <div class="block">The default resolver: <a href="../views/ViewsMixin.html#viewAssetUrl(org.apache.juneau.rest.server.RestRequest,java.lang.String)"><code>ViewsMixin.viewAssetUrl(RestRequest, String)</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="WIDGETS_RESOLVER">
 <h3>WIDGETS_RESOLVER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-204">WIDGETS_RESOLVER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-205">WIDGETS_RESOLVER</a></span></div>
 <div class="block">The <code>"calendar"</code> pack resolver: <a href="../widgets/WidgetsMixin.html#widgetAssetUrl(org.apache.juneau.rest.server.RestRequest,java.lang.String)"><code>WidgetsMixin.widgetAssetUrl(RestRequest, String)</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="WEBJAR_RESOLVER">
 <h3>WEBJAR_RESOLVER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-207">WEBJAR_RESOLVER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.AssetUrlResolver.html" title="interface in org.apache.juneau.console.freemarker">ToolkitPackRegistry.AssetUrlResolver</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-208">WEBJAR_RESOLVER</a></span></div>
 <div class="block">The WebJar resolver: paths are <a href="../../rest/server/staticfile/WebJarResolver.html#asset(java.lang.String,java.lang.String,java.lang.String)"><code>WebJarResolver.asset(String, String, String)</code></a> ids.</div>
 </section>
 </li>
@@ -739,7 +740,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ToolkitPackRegistry</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-227">ToolkitPackRegistry</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-228">ToolkitPackRegistry</a></span>()</div>
 <div class="block">Constructs the registry with the built-in packs installed.</div>
 </section>
 </li>
@@ -754,7 +755,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="register(org.apache.juneau.console.freemarker.ToolkitPack)">
 <h3>register</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-338">register</a></span><wbr><span class="parameters">(<a href="ToolkitPack.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack</a>&nbsp;pack)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-339">register</a></span><wbr><span class="parameters">(<a href="ToolkitPack.html" title="class in org.apache.juneau.console.freemarker">ToolkitPack</a>&nbsp;pack)</span></div>
 <div class="block">Registers a pack, replacing any pack with the same name (all of its fields, including <code>dependsOn</code>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -765,7 +766,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="provide(java.util.Collection)">
 <h3>provide</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-348">provide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-349">provide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names)</span></div>
 <div class="block">Marks packs as already loaded by the app: they contribute no URLs, but their dependencies still load.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -778,7 +779,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="contains(java.lang.String)">
 <h3>contains</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-357">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-358">contains</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - A pack name.</dd>
@@ -790,7 +791,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="validate()">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-368">validate</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-369">validate</a></span>()</div>
 <div class="block">Checks the static graph: every <code>dependsOn</code> and provided name is registered, there is no cycle, and no
  VENDOR pack depends on a RUNTIME pack.</div>
 <dl class="notes">
@@ -804,7 +805,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="requireKnown(java.util.Collection,java.lang.String)">
 <h3>requireKnown</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-397">requireKnown</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-398">requireKnown</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</span></div>
 <div class="block">Checks that every name is a registered pack.</div>
 <dl class="notes">
@@ -819,7 +820,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="reaches(java.lang.String,java.lang.String)">
 <h3>reaches</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-408">reaches</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;root,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-409">reaches</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;root,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;target)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -833,7 +834,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="checkWebJars(java.util.Collection)">
 <h3>checkWebJars</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-420">checkWebJars</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roots)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-421">checkWebJars</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roots)</span></div>
 <div class="block">Probes, at startup, every WebJar the given packs reach: each non-provided VENDOR pack resolved through
  <a href="#WEBJAR_RESOLVER"><code>WEBJAR_RESOLVER</code></a>.</div>
 <dl class="notes">
@@ -849,7 +850,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="resolve(java.util.List,org.apache.juneau.rest.server.RestRequest,java.util.List,java.lang.String)">
 <h3>resolve</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.Resolved.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry.Resolved</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-476">resolve</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ToolkitPackRegistry.Resolved.html" title="class in org.apache.juneau.console.freemarker">ToolkitPackRegistry.Resolved</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/freemarker/ToolkitPackRegistry.html#line-477">resolve</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names,
  <a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;pageUrls,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template)</span></div>

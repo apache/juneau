@@ -77,32 +77,47 @@
 <span class="source-line-no">064</span><span id="line-64">   String spacedSeparator() default "";</span>
 <span class="source-line-no">065</span><span id="line-65"></span>
 <span class="source-line-no">066</span><span id="line-66">   /**</span>
-<span class="source-line-no">067</span><span id="line-67">    * Maximum allowed length of one logical line (after joining continuation lines) when parsing.</span>
+<span class="source-line-no">067</span><span id="line-67">    * Write every array, collection, map and bean below the root as one collapsed &lt;c&gt;key=json5&lt;/c&gt; line.</span>
 <span class="source-line-no">068</span><span id="line-68">    *</span>
 <span class="source-line-no">069</span><span id="line-69">    * &lt;p&gt;</span>
-<span class="source-line-no">070</span><span id="line-70">    * Default is &lt;js&gt;"1048576"&lt;/js&gt;.  A value of &lt;js&gt;"0"&lt;/js&gt; or less disables the cap.</span>
+<span class="source-line-no">070</span><span id="line-70">    * See {@link JavaPropsSerializer.Builder#collapseValues(boolean)}.</span>
 <span class="source-line-no">071</span><span id="line-71">    *</span>
-<span class="source-line-no">072</span><span id="line-72">    * @return The annotation value.</span>
-<span class="source-line-no">073</span><span id="line-73">    */</span>
-<span class="source-line-no">074</span><span id="line-74">   String maxLineLength() default "";</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">   /**</span>
-<span class="source-line-no">077</span><span id="line-77">    * Maximum allowed length of a decoded key when parsing.</span>
-<span class="source-line-no">078</span><span id="line-78">    *</span>
-<span class="source-line-no">079</span><span id="line-79">    * &lt;p&gt;</span>
-<span class="source-line-no">080</span><span id="line-80">    * Default is &lt;js&gt;"4096"&lt;/js&gt;.  A value of &lt;js&gt;"0"&lt;/js&gt; or less disables the cap.</span>
-<span class="source-line-no">081</span><span id="line-81">    *</span>
-<span class="source-line-no">082</span><span id="line-82">    * @return The annotation value.</span>
-<span class="source-line-no">083</span><span id="line-83">    */</span>
-<span class="source-line-no">084</span><span id="line-84">   String maxKeyLength() default "";</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   /**</span>
-<span class="source-line-no">087</span><span id="line-87">    * Optional rank for this config.</span>
-<span class="source-line-no">088</span><span id="line-88">    *</span>
-<span class="source-line-no">089</span><span id="line-89">    * @return The annotation value.</span>
-<span class="source-line-no">090</span><span id="line-90">    */</span>
-<span class="source-line-no">091</span><span id="line-91">   int rank() default 0;</span>
-<span class="source-line-no">092</span><span id="line-92">}</span>
+<span class="source-line-no">072</span><span id="line-72">    * &lt;ul class='values'&gt;</span>
+<span class="source-line-no">073</span><span id="line-73">    *    &lt;li&gt;&lt;js&gt;"true"&lt;/js&gt;</span>
+<span class="source-line-no">074</span><span id="line-74">    *    &lt;li&gt;&lt;js&gt;"false"&lt;/js&gt; (default)</span>
+<span class="source-line-no">075</span><span id="line-75">    * &lt;/ul&gt;</span>
+<span class="source-line-no">076</span><span id="line-76">    *</span>
+<span class="source-line-no">077</span><span id="line-77">    * @return The annotation value.</span>
+<span class="source-line-no">078</span><span id="line-78">    */</span>
+<span class="source-line-no">079</span><span id="line-79">   String collapseValues() default "";</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">   /**</span>
+<span class="source-line-no">082</span><span id="line-82">    * Maximum allowed length of one logical line (after joining continuation lines) when parsing.</span>
+<span class="source-line-no">083</span><span id="line-83">    *</span>
+<span class="source-line-no">084</span><span id="line-84">    * &lt;p&gt;</span>
+<span class="source-line-no">085</span><span id="line-85">    * Default is &lt;js&gt;"1048576"&lt;/js&gt;.  A value of &lt;js&gt;"0"&lt;/js&gt; or less disables the cap.</span>
+<span class="source-line-no">086</span><span id="line-86">    *</span>
+<span class="source-line-no">087</span><span id="line-87">    * @return The annotation value.</span>
+<span class="source-line-no">088</span><span id="line-88">    */</span>
+<span class="source-line-no">089</span><span id="line-89">   String maxLineLength() default "";</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">   /**</span>
+<span class="source-line-no">092</span><span id="line-92">    * Maximum allowed length of a decoded key when parsing.</span>
+<span class="source-line-no">093</span><span id="line-93">    *</span>
+<span class="source-line-no">094</span><span id="line-94">    * &lt;p&gt;</span>
+<span class="source-line-no">095</span><span id="line-95">    * Default is &lt;js&gt;"4096"&lt;/js&gt;.  A value of &lt;js&gt;"0"&lt;/js&gt; or less disables the cap.</span>
+<span class="source-line-no">096</span><span id="line-96">    *</span>
+<span class="source-line-no">097</span><span id="line-97">    * @return The annotation value.</span>
+<span class="source-line-no">098</span><span id="line-98">    */</span>
+<span class="source-line-no">099</span><span id="line-99">   String maxKeyLength() default "";</span>
+<span class="source-line-no">100</span><span id="line-100"></span>
+<span class="source-line-no">101</span><span id="line-101">   /**</span>
+<span class="source-line-no">102</span><span id="line-102">    * Optional rank for this config.</span>
+<span class="source-line-no">103</span><span id="line-103">    *</span>
+<span class="source-line-no">104</span><span id="line-104">    * @return The annotation value.</span>
+<span class="source-line-no">105</span><span id="line-105">    */</span>
+<span class="source-line-no">106</span><span id="line-106">   int rank() default 0;</span>
+<span class="source-line-no">107</span><span id="line-107">}</span>
 
 
 

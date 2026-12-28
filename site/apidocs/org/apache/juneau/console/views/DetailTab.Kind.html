@@ -88,7 +88,7 @@ loadScripts(document, 'script');</script>
 <dd><a href="DetailTab.html" title="class in org.apache.juneau.console.views">DetailTab</a></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-48">DetailTab.Kind</a></span>
+<div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.html#line-49">DetailTab.Kind</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a>&gt;</span></div>
 <div class="block">The tab kinds.</div>
 </section>
@@ -111,20 +111,24 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="#CHART" class="member-name-link">CHART</a></code></div>
+<div class="col-first even-row-color"><code><a href="#CALENDAR" class="member-name-link">CALENDAR</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">A month calendar of dated events.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#CHART" class="member-name-link">CHART</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">A chart fed by an endpoint.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#CLIENT" class="member-name-link">CLIENT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="#CLIENT" class="member-name-link">CLIENT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">A pane drawn by a client-side renderer.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#FIELDS" class="member-name-link">FIELDS</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#FIELDS" class="member-name-link">FIELDS</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">A label/value grid of row fields.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#TABLE" class="member-name-link">TABLE</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="#TABLE" class="member-name-link">TABLE</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">A nested table scoped to the parent row.</div>
 </div>
 </div>
@@ -180,29 +184,36 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="FIELDS">
 <h3>FIELDS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-51">FIELDS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-52">FIELDS</a></span></div>
 <div class="block">A label/value grid of row fields.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TABLE">
 <h3>TABLE</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-54">TABLE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-55">TABLE</a></span></div>
 <div class="block">A nested table scoped to the parent row.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CHART">
 <h3>CHART</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-57">CHART</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-58">CHART</a></span></div>
 <div class="block">A chart fed by an endpoint.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CLIENT">
 <h3>CLIENT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-60">CLIENT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-61">CLIENT</a></span></div>
 <div class="block">A pane drawn by a client-side renderer.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CALENDAR">
+<h3>CALENDAR</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-64">CALENDAR</a></span></div>
+<div class="block">A month calendar of dated events.</div>
 </section>
 </li>
 </ul>
@@ -216,7 +227,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="values()">
 <h3>values</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-48">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-49">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -228,7 +239,7 @@ the order they are declared.</div>
 <li>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-48">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="DetailTab.Kind.html" title="enum class in org.apache.juneau.console.views">DetailTab.Kind</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-49">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -247,7 +258,7 @@ not permitted.)</div>
 <li>
 <section class="detail" id="wire()">
 <h3>wire</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-73">wire</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/DetailTab.Kind.html#line-77">wire</a></span>()</div>
 <div class="block">Returns the wire token.</div>
 <dl class="notes">
 <dt>Returns:</dt>
