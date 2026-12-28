@@ -1,0 +1,437 @@
+{
+  "id": "bean",
+  "label": "Bean with nested bean",
+  "input": "class Address {\n\tpublic String street;\n\tpublic String city;\n}\n\nclass Person {\n\tpublic String name;\n\tpublic int age;\n\tpublic Address address;\n}\n\nAddress address = new Address();\naddress.street = \"12 Analytical Way\";\naddress.city = \"London\";\nPerson person = new Person();\nperson.name = \"Ada\";\nperson.age = 36;\nperson.address = address;",
+  "formats": [
+    {
+      "id": "Json",
+      "label": "JSON",
+      "group": "core",
+      "call": "Json.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"address\":{\"city\":\"London\",\"street\":\"12 Analytical Way\"},\"age\":36,\"name\":\"Ada\"}",
+      "error": null
+    },
+    {
+      "id": "Json5",
+      "label": "JSON5",
+      "group": "core",
+      "call": "Json5.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{address:{city:'London',street:'12 Analytical Way'},age:36,name:'Ada'}",
+      "error": null
+    },
+    {
+      "id": "Jsonl",
+      "label": "JSONL",
+      "group": "core",
+      "call": "Jsonl.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"address\":{\"city\":\"London\",\"street\":\"12 Analytical Way\"},\"age\":36,\"name\":\"Ada\"}",
+      "error": null
+    },
+    {
+      "id": "Json5l",
+      "label": "JSON5L",
+      "group": "core",
+      "call": "Json5l.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"address\":{\"city\":\"London\",\"street\":\"12 Analytical Way\"},\"age\":36,\"name\":\"Ada\"}",
+      "error": null
+    },
+    {
+      "id": "Jcs",
+      "label": "JCS",
+      "group": "core",
+      "call": "Jcs.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"address\":{\"city\":\"London\",\"street\":\"12 Analytical Way\"},\"age\":36,\"name\":\"Ada\"}",
+      "error": null
+    },
+    {
+      "id": "Xml",
+      "label": "XML",
+      "group": "core",
+      "call": "Xml.of(person)",
+      "language": "xml",
+      "binary": false,
+      "output": "<object><address><city>London</city><street>12 Analytical Way</street></address><age>36</age><name>Ada</name></object>",
+      "error": null
+    },
+    {
+      "id": "Html",
+      "label": "HTML",
+      "group": "core",
+      "call": "Html.of(person)",
+      "language": "html",
+      "binary": false,
+      "output": "<table><tr><td>address</td><td><table><tr><td>city</td><td>London</td></tr><tr><td>street</td><td>12 Analytical Way</td></tr></table></td></tr><tr><td>age</td><td>36</td></tr><tr><td>name</td><td>Ada</td></tr></table>",
+      "error": null
+    },
+    {
+      "id": "Yaml",
+      "label": "YAML",
+      "group": "core",
+      "call": "Yaml.of(person)",
+      "language": "yaml",
+      "binary": false,
+      "output": "address: \n  city: London\n  street: \"12 Analytical Way\"\nage: 36\nname: Ada",
+      "error": null
+    },
+    {
+      "id": "Toml",
+      "label": "TOML",
+      "group": "core",
+      "call": "Toml.of(person)",
+      "language": "toml",
+      "binary": false,
+      "output": "address = {city = \"London\", street = \"12 Analytical Way\"}\nage = 36\nname = \"Ada\"",
+      "error": null
+    },
+    {
+      "id": "Hocon",
+      "label": "HOCON",
+      "group": "core",
+      "call": "Hocon.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "\naddress {\n\n\tcity = London\nstreet = \"12 Analytical Way\"\n}\nage = 36\nname = Ada",
+      "error": null
+    },
+    {
+      "id": "Hjson",
+      "label": "HJSON",
+      "group": "core",
+      "call": "Hjson.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "{\naddress: {\n\t\tcity: London\nstreet: 12 Analytical Way}\nage: 36\nname: Ada}",
+      "error": null
+    },
+    {
+      "id": "Ini",
+      "label": "INI",
+      "group": "core",
+      "call": "Ini.of(person)",
+      "language": "ini",
+      "binary": false,
+      "output": "age = 36\nname = Ada\n\n[address]\ncity = London\nstreet = 12 Analytical Way",
+      "error": null
+    },
+    {
+      "id": "Cbor",
+      "label": "CBOR",
+      "group": "core",
+      "call": "Cbor.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "a3 67 61 64 64 72 65 73 73 a2 64 63 69 74 79 66 4c 6f 6e 64 6f 6e 66 73 74 72 65 65 74 71 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 63 61 67 65 18 24 64 6e 61 6d 65 63 41 64 61",
+      "error": null
+    },
+    {
+      "id": "Bson",
+      "label": "BSON",
+      "group": "core",
+      "call": "Bson.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "59 00 00 00 03 61 64 64 72 65 73 73 00 34 00 00 00 02 63 69 74 79 00 07 00 00 00 4c 6f 6e 64 6f 6e 00 02 73 74 72 65 65 74 00 12 00 00 00 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 00 00 10 61 67 65 00 24 00 00 00 02 6e 61 6d 65 00 04 00 00 00 41 64 61 00 00",
+      "error": null
+    },
+    {
+      "id": "MsgPack",
+      "label": "MessagePack",
+      "group": "core",
+      "call": "MsgPack.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "83 a7 61 64 64 72 65 73 73 82 a4 63 69 74 79 a6 4c 6f 6e 64 6f 6e a6 73 74 72 65 65 74 b1 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 a3 61 67 65 24 a4 6e 61 6d 65 a3 41 64 61",
+      "error": null
+    },
+    {
+      "id": "Protobuf",
+      "label": "Protobuf",
+      "group": "core",
+      "call": "Protobuf.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "0a 1b 0a 06 4c 6f 6e 64 6f 6e 12 11 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 10 24 1a 03 41 64 61",
+      "error": null
+    },
+    {
+      "id": "Prototext",
+      "label": "Prototext",
+      "group": "core",
+      "call": "Prototext.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "address {city: \"London\"\nstreet: \"12 Analytical Way\"\n}\nage: 36\nname: \"Ada\"",
+      "error": null
+    },
+    {
+      "id": "Uon",
+      "label": "UON",
+      "group": "core",
+      "call": "Uon.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "(address=(city=London,street='12 Analytical Way'),age=36,name=Ada)",
+      "error": null
+    },
+    {
+      "id": "UrlEncoding",
+      "label": "URL-Encoding",
+      "group": "core",
+      "call": "UrlEncoding.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "address=(city=London,street='12+Analytical+Way')&age=36&name=Ada",
+      "error": null
+    },
+    {
+      "id": "OpenApi",
+      "label": "OpenAPI",
+      "group": "core",
+      "call": "OpenApi.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "address=city\\=London\\,street\\=12 Analytical Way,age=36,name=Ada",
+      "error": null
+    },
+    {
+      "id": "Csv",
+      "label": "CSV",
+      "group": "core",
+      "call": "Csv.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "address,age,name\nHeroCapture$Ex_bean$Address@7235f92b,36,Ada",
+      "error": null
+    },
+    {
+      "id": "Parquet",
+      "label": "Parquet",
+      "group": "core",
+      "call": "Parquet.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "50 41 52 31 15 00 15 22 15 22 2c 15 02 15 00 15 06 15 06 00 00 03 00 00 00 03 01 00 06 00 00 00 4c 6f 6e 64 6f 6e 15 00 15 38 15 38 2c 15 02 15 00 15 06 15 06 00 00 03 00 00 00 03 01 00 11 00 00 00 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 15 00 15 14 15 14 2c 15 02 15 00 15 06 ...",
+      "error": null
+    },
+    {
+      "id": "JavaProps",
+      "label": "JavaProps",
+      "group": "core",
+      "call": "JavaProps.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "address.city=London\naddress.street=12 Analytical Way\nage=36\nname=Ada",
+      "error": null
+    },
+    {
+      "id": "Smile",
+      "label": "Smile",
+      "group": "core",
+      "call": "Smile.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "3a 29 0a 01 fa 86 61 64 64 72 65 73 73 fa 83 63 69 74 79 45 4c 6f 6e 64 6f 6e 85 73 74 72 65 65 74 50 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 fb 82 61 67 65 24 01 88 83 6e 61 6d 65 42 41 64 61 fb",
+      "error": null
+    },
+    {
+      "id": "Ion",
+      "label": "Ion",
+      "group": "core",
+      "call": "Ion.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "{address:{city:\"London\",street:\"12 Analytical Way\"},age:36,name:\"Ada\"}",
+      "error": null
+    },
+    {
+      "id": "IonBinary",
+      "label": "IonBinary",
+      "group": "core",
+      "call": "IonBinary.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "e0 01 00 ea ee a4 81 83 de a0 87 be 9d 87 61 64 64 72 65 73 73 84 63 69 74 79 86 73 74 72 65 65 74 83 61 67 65 84 6e 61 6d 65 de a7 8a de 9c 8b 86 4c 6f 6e 64 6f 6e 8c 8e 91 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 8d 21 24 8e 83 41 64 61",
+      "error": null
+    },
+    {
+      "id": "Avro",
+      "label": "Avro",
+      "group": "core",
+      "call": "Avro.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 fc 04 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 62 65 61 6e 5f 50 65 72 73 6f 6e 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 61 64 64 72 65 ...",
+      "error": null
+    },
+    {
+      "id": "Markdown",
+      "label": "Markdown",
+      "group": "core",
+      "call": "Markdown.of(person)",
+      "language": "markdown",
+      "binary": false,
+      "output": "| Property | Value |\n|---|---|\n| address | `{city:'London',street:'12 Analytical Way'}` |\n| age | 36 |\n| name | Ada |",
+      "error": null
+    },
+    {
+      "id": "MarkdownDoc",
+      "label": "MarkdownDoc",
+      "group": "core",
+      "call": "MarkdownDoc.of(person)",
+      "language": "markdown",
+      "binary": false,
+      "output": "| Property | Value |\n|---|---|\n| age | 36 |\n| name | Ada |\n\n## address\n\n| Property | Value |\n|---|---|\n| city | London |\n| street | 12 Analytical Way |",
+      "error": null
+    },
+    {
+      "id": "Sse",
+      "label": "SSE",
+      "group": "core",
+      "call": "Sse.of(new SseEvent(\"person\", Json.of(person)))",
+      "language": "text",
+      "binary": false,
+      "output": "event: person\ndata: {\"address\":{\"city\":\"London\",\"street\":\"12 Analytical Way\"},\"age\":36,\"name\":\"Ada\"}",
+      "error": null
+    },
+    {
+      "id": "PlainText",
+      "label": "PlainText",
+      "group": "core",
+      "call": "PlainText.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "{address:{city:'London',street:'12 Analytical Way'},age:36,name:'Ada'}",
+      "error": null
+    },
+    {
+      "id": "RdfXml",
+      "label": "RDF/XML",
+      "group": "rdf",
+      "call": "RdfXml.of(person)",
+      "language": "xml",
+      "binary": false,
+      "output": "<rdf:RDF\n    xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:j=\"http://www.apache.org/juneau/\"\n    xmlns:jp=\"http://www.apache.org/juneaubp/\">\n  <rdf:Description>\n    <jp:address rdf:parseType=\"Resource\">\n      <jp:city>London</jp:city>\n      <jp:street>12 Analytical Way</jp:street>\n    </jp:address>\n    <jp:age>36</jp:age>\n    <jp:name>Ada</jp:name>\n  </rdf:Description>\n</rdf:RDF>",
+      "error": null
+    },
+    {
+      "id": "RdfXmlAbbrev",
+      "label": "RDF/XML-ABBREV",
+      "group": "rdf",
+      "call": "RdfXmlAbbrev.of(person)",
+      "language": "xml",
+      "binary": false,
+      "output": "<rdf:RDF\n    xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:j=\"http://www.apache.org/juneau/\"\n    xmlns:jp=\"http://www.apache.org/juneaubp/\">\n  <rdf:Description>\n    <jp:address rdf:parseType=\"Resource\">\n      <jp:city>London</jp:city>\n      <jp:street>12 Analytical Way</jp:street>\n    </jp:address>\n    <jp:age>36</jp:age>\n    <jp:name>Ada</jp:name>\n  </rdf:Description>\n</rdf:RDF>",
+      "error": null
+    },
+    {
+      "id": "NTriple",
+      "label": "N-Triple",
+      "group": "rdf",
+      "call": "NTriple.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "_:Bbb3a03baX2D2b16X2D4e7aX2Dbef4X2Df7394a8ffe68 <http://www.apache.org/juneaubp/city> \"London\" .\n_:Bbb3a03baX2D2b16X2D4e7aX2Dbef4X2Df7394a8ffe68 <http://www.apache.org/juneaubp/street> \"12 Analytical Way\" .\n_:B8a51c82eX2Dd9d4X2D4fbeX2D9aa8X2Dca0c44e6ca06 <http://www.apache.org/juneaubp/address> _:Bbb3a03baX2D2b16X2D4e7aX2Dbef4X2Df7394a8ffe68 .\n_:B8a51c82eX2Dd9d4X2D4fbeX2D9aa8X2Dca0c44e6ca06 <http://www.apache.org/juneaubp/age> \"36\" .\n_:B8a51c82eX2Dd9d4X2D4fbeX2D9aa8X2Dca0c44e6ca06 <http://www.apache.org/juneaubp/name> \"Ada\" .",
+      "error": null
+    },
+    {
+      "id": "NQuads",
+      "label": "N-Quads",
+      "group": "rdf",
+      "call": "NQuads.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "_:B5160afa6X2D2e9bX2D4c20X2D833aX2D8a85907e861b <http://www.apache.org/juneaubp/address> _:B5bb8cc72X2D0cfeX2D4882X2DaefbX2D68a3316f9ca1 .\n_:B5160afa6X2D2e9bX2D4c20X2D833aX2D8a85907e861b <http://www.apache.org/juneaubp/age> \"36\" .\n_:B5160afa6X2D2e9bX2D4c20X2D833aX2D8a85907e861b <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:B5bb8cc72X2D0cfeX2D4882X2DaefbX2D68a3316f9ca1 <http://www.apache.org/juneaubp/city> \"London\" .\n_:B5bb8cc72X2D0cfeX2D4882X2DaefbX2D68a3316f9ca1 <http://www.apache.org/juneaubp/street> \"12 Analytical Way\" .",
+      "error": null
+    },
+    {
+      "id": "N3",
+      "label": "N3",
+      "group": "rdf",
+      "call": "N3.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ jp:address  [ jp:city    \"London\";\n                jp:street  \"12 Analytical Way\"\n              ];\n  jp:age      \"36\";\n  jp:name     \"Ada\"\n] .",
+      "error": null
+    },
+    {
+      "id": "Turtle",
+      "label": "Turtle",
+      "group": "rdf",
+      "call": "Turtle.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ jp:address  [ jp:city    \"London\";\n                jp:street  \"12 Analytical Way\"\n              ];\n  jp:age      \"36\";\n  jp:name     \"Ada\"\n] .",
+      "error": null
+    },
+    {
+      "id": "TriG",
+      "label": "TriG",
+      "group": "rdf",
+      "call": "TriG.of(person)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ jp:address  [ jp:city    \"London\";\n                jp:street  \"12 Analytical Way\"\n              ];\n  jp:age      \"36\";\n  jp:name     \"Ada\"\n] .",
+      "error": null
+    },
+    {
+      "id": "TriX",
+      "label": "TriX",
+      "group": "rdf",
+      "call": "TriX.of(person)",
+      "language": "xml",
+      "binary": false,
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>b14f983c-d67e-4aab-ad38-e870e7ae7bc4</id>\n      <uri>http://www.apache.org/juneaubp/address</uri>\n      <id>938e40c7-0264-40c3-8847-33759770b860</id>\n    </triple>\n    <triple>\n      <id>b14f983c-d67e-4aab-ad38-e870e7ae7bc4</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>b14f983c-d67e-4aab-ad38-e870e7ae7bc4</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n    <triple>\n      <id>938e40c7-0264-40c3-8847-33759770b860</id>\n      <uri>http://www.apache.org/juneaubp/city</uri>\n      <plainLiteral>London</plainLiteral>\n    </triple>\n    <triple>\n      <id>938e40c7-0264-40c3-8847-33759770b860</id>\n      <uri>http://www.apache.org/juneaubp/street</uri>\n      <plainLiteral>12 Analytical Way</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "error": null
+    },
+    {
+      "id": "JsonLd",
+      "label": "JSON-LD",
+      "group": "rdf",
+      "call": "JsonLd.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:f8480f4c-59b6-4cc9-bada-3d663f791503\",\n            \"jp:city\": \"London\",\n            \"jp:street\": \"12 Analytical Way\"\n        },\n        {\n            \"@id\": \"_:db105a1e-a586-423e-a392-e64f93e9c3cf\",\n            \"jp:address\": {\n                \"@id\": \"_:f8480f4c-59b6-4cc9-bada-3d663f791503\"\n            },\n            \"jp:age\": \"36\",\n            \"jp:name\": \"Ada\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "error": null
+    },
+    {
+      "id": "RdfJson",
+      "label": "RDF/JSON",
+      "group": "rdf",
+      "call": "RdfJson.of(person)",
+      "language": "json",
+      "binary": false,
+      "output": "{ \n  \"_:2a6d004c-b733-413d-845f-5b46e4b8ad91\" : { \n    \"http://www.apache.org/juneaubp/street\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"12 Analytical Way\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/city\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"London\"\n    }\n     ]\n  }\n   ,\n  \"_:0daf9a24-7318-45a6-b624-8dfda9b6a855\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/address\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:2a6d004c-b733-413d-845f-5b46e4b8ad91\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ]\n  }\n}",
+      "error": null
+    },
+    {
+      "id": "RdfProto",
+      "label": "RDF/Proto",
+      "group": "rdf",
+      "call": "RdfProto.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 63 12 61 0a 28 12 26 0a 24 36 31 39 63 31 37 39 66 2d 61 ...",
+      "error": null
+    },
+    {
+      "id": "RdfThrift",
+      "label": "RDF/Thrift",
+      "group": "rdf",
+      "call": "RdfThrift.of(person)",
+      "language": "text",
+      "binary": true,
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 65 64 65 65 34 64 35 31 2d 65 30 35 64 2d ...",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "id": "polymorphic",
+  "label": "Polymorphic beans",
+  "input": "@Marshalled(dictionary = {Cat.class, Dog.class})\nabstract class Pet {\n\tpublic String name;\n}\n\n@Marshalled(typeName = \"cat\")\nclass Cat extends Pet {\n\tpublic boolean indoor;\n}\n\n@Marshalled(typeName = \"dog\")\nclass Dog extends Pet {\n\tpublic int barkVolume;\n}\n\nCat cat = new Cat();\ncat.name = \"Tom\";\ncat.indoor = true;\nDog dog = new Dog();\ndog.name = \"Rex\";\ndog.barkVolume = 8;\nList<Pet> pets = new ArrayList<>();\npets.add(cat);\npets.add(dog);",
+  "formats": [
+    {
+      "id": "Json",
+      "label": "JSON",
+      "group": "core",
+      "call": "Json.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "[{\"indoor\":true,\"name\":\"Tom\"},{\"barkVolume\":8,\"name\":\"Rex\"}]",
+      "error": null
+    },
+    {
+      "id": "Json5",
+      "label": "JSON5",
+      "group": "core",
+      "call": "Json5.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "[{indoor:true,name:'Tom'},{barkVolume:8,name:'Rex'}]",
+      "error": null
+    },
+    {
+      "id": "Jsonl",
+      "label": "JSONL",
+      "group": "core",
+      "call": "Jsonl.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"indoor\":true,\"name\":\"Tom\"}\n{\"barkVolume\":8,\"name\":\"Rex\"}",
+      "error": null
+    },
+    {
+      "id": "Json5l",
+      "label": "JSON5L",
+      "group": "core",
+      "call": "Json5l.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"indoor\":true,\"name\":\"Tom\"}\n{\"barkVolume\":8,\"name\":\"Rex\"}",
+      "error": null
+    },
+    {
+      "id": "Jcs",
+      "label": "JCS",
+      "group": "core",
+      "call": "Jcs.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "[{\"indoor\":true,\"name\":\"Tom\"},{\"barkVolume\":8,\"name\":\"Rex\"}]",
+      "error": null
+    },
+    {
+      "id": "Xml",
+      "label": "XML",
+      "group": "core",
+      "call": "Xml.of(pets)",
+      "language": "xml",
+      "binary": false,
+      "output": "<array><cat><indoor>true</indoor><name>Tom</name></cat><dog><barkVolume>8</barkVolume><name>Rex</name></dog></array>",
+      "error": null
+    },
+    {
+      "id": "Html",
+      "label": "HTML",
+      "group": "core",
+      "call": "Html.of(pets)",
+      "language": "html",
+      "binary": false,
+      "output": "<ul><li><table _type=\"cat\"><tr><td>indoor</td><td>true</td></tr><tr><td>name</td><td>Tom</td></tr></table></li><li><table _type=\"dog\"><tr><td>barkVolume</td><td>8</td></tr><tr><td>name</td><td>Rex</td></tr></table></li></ul>",
+      "error": null
+    },
+    {
+      "id": "Yaml",
+      "label": "YAML",
+      "group": "core",
+      "call": "Yaml.of(pets)",
+      "language": "yaml",
+      "binary": false,
+      "output": "- indoor: true\n  name: Tom\n- barkVolume: 8\n  name: Rex",
+      "error": null
+    },
+    {
+      "id": "Toml",
+      "label": "TOML",
+      "group": "core",
+      "call": "Toml.of(pets)",
+      "language": "toml",
+      "binary": false,
+      "output": "_value = [{indoor = true, name = \"Tom\"}, {barkVolume = 8, name = \"Rex\"}]",
+      "error": null
+    },
+    {
+      "id": "Hocon",
+      "label": "HOCON",
+      "group": "core",
+      "call": "Hocon.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "[\n\t\t{\n\n\t\t\tindoor = true\nname = Tom\n}\n{\n\n\t\t\tbarkVolume = 8\nname = Rex\n}]",
+      "error": null
+    },
+    {
+      "id": "Hjson",
+      "label": "HJSON",
+      "group": "core",
+      "call": "Hjson.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "[\n\t\t{\n\t\t\tindoor: true\nname: Tom}\n{\n\t\t\tbarkVolume: 8\nname: Rex}]",
+      "error": null
+    },
+    {
+      "id": "Ini",
+      "label": "INI",
+      "group": "core",
+      "call": "Ini.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "",
+      "error": "SerializeException: INI format requires a bean or Map<String,?> at root. Got: java.util.ArrayList"
+    },
+    {
+      "id": "Cbor",
+      "label": "CBOR",
+      "group": "core",
+      "call": "Cbor.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "82 a2 66 69 6e 64 6f 6f 72 f5 64 6e 61 6d 65 63 54 6f 6d a2 6a 62 61 72 6b 56 6f 6c 75 6d 65 08 64 6e 61 6d 65 63 52 65 78",
+      "error": null
+    },
+    {
+      "id": "Bson",
+      "label": "BSON",
+      "group": "core",
+      "call": "Bson.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "56 00 00 00 04 76 61 6c 75 65 00 4a 00 00 00 03 30 00 1c 00 00 00 08 69 6e 64 6f 6f 72 00 01 02 6e 61 6d 65 00 04 00 00 00 54 6f 6d 00 00 03 31 00 23 00 00 00 10 62 61 72 6b 56 6f 6c 75 6d 65 00 08 00 00 00 02 6e 61 6d 65 00 04 00 00 00 52 65 78 00 00 00 00",
+      "error": null
+    },
+    {
+      "id": "MsgPack",
+      "label": "MessagePack",
+      "group": "core",
+      "call": "MsgPack.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "92 82 a6 69 6e 64 6f 6f 72 c3 a4 6e 61 6d 65 a3 54 6f 6d 82 aa 62 61 72 6b 56 6f 6c 75 6d 65 08 a4 6e 61 6d 65 a3 52 65 78",
+      "error": null
+    },
+    {
+      "id": "Protobuf",
+      "label": "Protobuf",
+      "group": "core",
+      "call": "Protobuf.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "",
+      "error": "SerializeException: java.util.ArrayList: Class is not a bean.  Reason='Known non-bean type'"
+    },
+    {
+      "id": "Prototext",
+      "label": "Prototext",
+      "group": "core",
+      "call": "Prototext.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "_value {indoor: true\nname: \"Tom\"\n}\n_value {barkVolume: 8\nname: \"Rex\"\n}",
+      "error": null
+    },
+    {
+      "id": "Uon",
+      "label": "UON",
+      "group": "core",
+      "call": "Uon.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "@((indoor=true,name=Tom),(barkVolume=8,name=Rex))",
+      "error": null
+    },
+    {
+      "id": "UrlEncoding",
+      "label": "URL-Encoding",
+      "group": "core",
+      "call": "UrlEncoding.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "0=(indoor=true,name=Tom)&1=(barkVolume=8,name=Rex)",
+      "error": null
+    },
+    {
+      "id": "OpenApi",
+      "label": "OpenAPI",
+      "group": "core",
+      "call": "OpenApi.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "indoor=true\\,name=Tom,barkVolume=8\\,name=Rex",
+      "error": null
+    },
+    {
+      "id": "Csv",
+      "label": "CSV",
+      "group": "core",
+      "call": "Csv.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "",
+      "error": "SerializeException: HeroCapture$Ex_polymorphic$Cat: Exception occurred while getting property 'indoor'"
+    },
+    {
+      "id": "Parquet",
+      "label": "Parquet",
+      "group": "core",
+      "call": "Parquet.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "50 41 52 31 15 00 15 0e 15 0e 2c 15 04 15 00 15 06 15 06 00 00 02 00 00 00 03 01 01 15 00 15 28 15 28 2c 15 04 15 00 15 06 15 06 00 00 02 00 00 00 03 03 03 00 00 00 54 6f 6d 03 00 00 00 52 65 78 15 02 19 3c 48 04 72 6f 6f 74 15 04 00 15 00 25 02 18 06 69 6e 64 6f 6f 72 00 15 0c 25 02 18 ...",
+      "error": null
+    },
+    {
+      "id": "JavaProps",
+      "label": "JavaProps",
+      "group": "core",
+      "call": "JavaProps.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "[0].indoor=true\n[0].name=Tom\n[1].barkVolume=8\n[1].name=Rex",
+      "error": null
+    },
+    {
+      "id": "Smile",
+      "label": "Smile",
+      "group": "core",
+      "call": "Smile.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "3a 29 0a 01 f8 fa 85 69 6e 64 6f 6f 72 23 83 6e 61 6d 65 42 54 6f 6d fb fa 89 62 61 72 6b 56 6f 6c 75 6d 65 d0 41 42 52 65 78 fb f9",
+      "error": null
+    },
+    {
+      "id": "Ion",
+      "label": "Ion",
+      "group": "core",
+      "call": "Ion.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "[{indoor:true,name:\"Tom\"},{barkVolume:8,name:\"Rex\"}]",
+      "error": null
+    },
+    {
+      "id": "IonBinary",
+      "label": "IonBinary",
+      "group": "core",
+      "call": "IonBinary.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "e0 01 00 ea ee 9e 81 83 de 9a 87 be 97 86 69 6e 64 6f 6f 72 84 6e 61 6d 65 8a 62 61 72 6b 56 6f 6c 75 6d 65 be 91 d7 8a 11 8b 83 54 6f 6d d8 8c 21 08 8b 83 52 65 78",
+      "error": null
+    },
+    {
+      "id": "Avro",
+      "label": "Avro",
+      "group": "core",
+      "call": "Avro.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 c6 04 5b 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 70 6f 6c 79 6d 6f 72 70 68 69 63 5f 43 61 74 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 ...",
+      "error": null
+    },
+    {
+      "id": "Markdown",
+      "label": "Markdown",
+      "group": "core",
+      "call": "Markdown.of(pets)",
+      "language": "markdown",
+      "binary": false,
+      "output": "| indoor | name |\n|---|---|\n| true | Tom |\n| *null* | Rex |",
+      "error": null
+    },
+    {
+      "id": "MarkdownDoc",
+      "label": "MarkdownDoc",
+      "group": "core",
+      "call": "MarkdownDoc.of(pets)",
+      "language": "markdown",
+      "binary": false,
+      "output": "| indoor | name |\n|---|---|\n| true | Tom |\n| *null* | Rex |",
+      "error": null
+    },
+    {
+      "id": "Sse",
+      "label": "SSE",
+      "group": "core",
+      "call": "Sse.of(new SseEvent(\"pets\", Json.of(pets)))",
+      "language": "text",
+      "binary": false,
+      "output": "event: pets\ndata: [{\"indoor\":true,\"name\":\"Tom\"},{\"barkVolume\":8,\"name\":\"Rex\"}]",
+      "error": null
+    },
+    {
+      "id": "PlainText",
+      "label": "PlainText",
+      "group": "core",
+      "call": "PlainText.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "[{indoor:true,name:'Tom'},{barkVolume:8,name:'Rex'}]",
+      "error": null
+    },
+    {
+      "id": "RdfXml",
+      "label": "RDF/XML",
+      "group": "rdf",
+      "call": "RdfXml.of(pets)",
+      "language": "xml",
+      "binary": false,
+      "output": "<rdf:RDF\n    xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:j=\"http://www.apache.org/juneau/\"\n    xmlns:jp=\"http://www.apache.org/juneaubp/\">\n  <rdf:Seq>\n    <rdf:li rdf:parseType=\"Resource\">\n      <jp:indoor>true</jp:indoor>\n      <jp:name>Tom</jp:name>\n    </rdf:li>\n    <rdf:li rdf:parseType=\"Resource\">\n      <jp:barkVolume>8</jp:barkVolume>\n      <jp:name>Rex</jp:name>\n    </rdf:li>\n  </rdf:Seq>\n</rdf:RDF>",
+      "error": null
+    },
+    {
+      "id": "RdfXmlAbbrev",
+      "label": "RDF/XML-ABBREV",
+      "group": "rdf",
+      "call": "RdfXmlAbbrev.of(pets)",
+      "language": "xml",
+      "binary": false,
+      "output": "<rdf:RDF\n    xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:j=\"http://www.apache.org/juneau/\"\n    xmlns:jp=\"http://www.apache.org/juneaubp/\">\n  <rdf:Seq>\n    <rdf:li rdf:parseType=\"Resource\">\n      <jp:indoor>true</jp:indoor>\n      <jp:name>Tom</jp:name>\n    </rdf:li>\n    <rdf:li rdf:parseType=\"Resource\">\n      <jp:barkVolume>8</jp:barkVolume>\n      <jp:name>Rex</jp:name>\n    </rdf:li>\n  </rdf:Seq>\n</rdf:RDF>",
+      "error": null
+    },
+    {
+      "id": "NTriple",
+      "label": "N-Triple",
+      "group": "rdf",
+      "call": "NTriple.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "_:B8c187620X2D74efX2D492dX2D8856X2D19d43080f90e <http://www.apache.org/juneaubp/barkVolume> \"8\" .\n_:B8c187620X2D74efX2D492dX2D8856X2D19d43080f90e <http://www.apache.org/juneaubp/name> \"Rex\" .\n_:B7f422098X2D6248X2D4fd9X2Db81aX2D719ba42c5536 <http://www.apache.org/juneaubp/indoor> \"true\" .\n_:B7f422098X2D6248X2D4fd9X2Db81aX2D719ba42c5536 <http://www.apache.org/juneaubp/name> \"Tom\" .\n_:B67c86398X2Dc1a9X2D4091X2D8159X2Deba281858aa4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B8c187620X2D74efX2D492dX2D8856X2D19d43080f90e .\n_:B67c86398X2Dc1a9X2D4091X2D8159X2Deba281858aa4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B7f422098X2D6248X2D4fd9X2Db81aX2D719ba42c5536 .\n_:B67c86398X2Dc1a9X2D4091X2D8159X2Deba281858aa4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
+      "error": null
+    },
+    {
+      "id": "NQuads",
+      "label": "N-Quads",
+      "group": "rdf",
+      "call": "NQuads.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "_:B3fe3e18aX2D1f77X2D4c7aX2Db56dX2Dde5393f62c70 <http://www.apache.org/juneaubp/barkVolume> \"8\" .\n_:B3fe3e18aX2D1f77X2D4c7aX2Db56dX2Dde5393f62c70 <http://www.apache.org/juneaubp/name> \"Rex\" .\n_:Bd48478c4X2D4f45X2D454aX2Dafe5X2Dbe1b314b8583 <http://www.apache.org/juneaubp/indoor> \"true\" .\n_:Bd48478c4X2D4f45X2D454aX2Dafe5X2Dbe1b314b8583 <http://www.apache.org/juneaubp/name> \"Tom\" .\n_:Be2aa9c6aX2D515dX2D4f05X2D918bX2D83d970da01aa <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B3fe3e18aX2D1f77X2D4c7aX2Db56dX2Dde5393f62c70 .\n_:Be2aa9c6aX2D515dX2D4f05X2D918bX2D83d970da01aa <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:Bd48478c4X2D4f45X2D454aX2Dafe5X2Dbe1b314b8583 .\n_:Be2aa9c6aX2D515dX2D4f05X2D918bX2D83d970da01aa <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
+      "error": null
+    },
+    {
+      "id": "N3",
+      "label": "N3",
+      "group": "rdf",
+      "call": "N3.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ a       <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq>;\n  <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1>\n          [ jp:indoor  \"true\";\n            jp:name    \"Tom\"\n          ];\n  <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2>\n          [ jp:barkVolume  \"8\";\n            jp:name        \"Rex\"\n          ]\n] .",
+      "error": null
+    },
+    {
+      "id": "Turtle",
+      "label": "Turtle",
+      "group": "rdf",
+      "call": "Turtle.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ a       <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq>;\n  <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1>\n          [ jp:indoor  \"true\";\n            jp:name    \"Tom\"\n          ];\n  <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2>\n          [ jp:barkVolume  \"8\";\n            jp:name        \"Rex\"\n          ]\n] .",
+      "error": null
+    },
+    {
+      "id": "TriG",
+      "label": "TriG",
+      "group": "rdf",
+      "call": "TriG.of(pets)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ a       <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq>;\n  <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1>\n          [ jp:indoor  \"true\";\n            jp:name    \"Tom\"\n          ];\n  <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2>\n          [ jp:barkVolume  \"8\";\n            jp:name        \"Rex\"\n          ]\n] .",
+      "error": null
+    },
+    {
+      "id": "TriX",
+      "label": "TriX",
+      "group": "rdf",
+      "call": "TriX.of(pets)",
+      "language": "xml",
+      "binary": false,
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>d224e204-f680-4f08-9269-c562b622402d</id>\n      <uri>http://www.apache.org/juneaubp/barkVolume</uri>\n      <plainLiteral>8</plainLiteral>\n    </triple>\n    <triple>\n      <id>d224e204-f680-4f08-9269-c562b622402d</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Rex</plainLiteral>\n    </triple>\n    <triple>\n      <id>684127ff-e4a7-416d-80ef-14da6d762c06</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>d224e204-f680-4f08-9269-c562b622402d</id>\n    </triple>\n    <triple>\n      <id>684127ff-e4a7-416d-80ef-14da6d762c06</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>047b8885-e413-45be-abb2-abf9839ed95e</id>\n    </triple>\n    <triple>\n      <id>684127ff-e4a7-416d-80ef-14da6d762c06</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>047b8885-e413-45be-abb2-abf9839ed95e</id>\n      <uri>http://www.apache.org/juneaubp/indoor</uri>\n      <plainLiteral>true</plainLiteral>\n    </triple>\n    <triple>\n      <id>047b8885-e413-45be-abb2-abf9839ed95e</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Tom</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "error": null
+    },
+    {
+      "id": "JsonLd",
+      "label": "JSON-LD",
+      "group": "rdf",
+      "call": "JsonLd.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:0655d3e4-08e0-42cd-8c13-76c5cadda03f\",\n            \"jp:indoor\": \"true\",\n            \"jp:name\": \"Tom\"\n        },\n        {\n            \"@id\": \"_:04ef28b8-dc62-4bfd-98eb-61f084384721\",\n            \"jp:barkVolume\": \"8\",\n            \"jp:name\": \"Rex\"\n        },\n        {\n            \"@id\": \"_:f6e6b135-8b51-42de-98ff-485be96f3a08\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:04ef28b8-dc62-4bfd-98eb-61f084384721\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:0655d3e4-08e0-42cd-8c13-76c5cadda03f\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "error": null
+    },
+    {
+      "id": "RdfJson",
+      "label": "RDF/JSON",
+      "group": "rdf",
+      "call": "RdfJson.of(pets)",
+      "language": "json",
+      "binary": false,
+      "output": "{ \n  \"_:9ab418a2-80f9-4225-9a3c-c02dd7d16927\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Rex\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/barkVolume\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"8\"\n    }\n     ]\n  }\n   ,\n  \"_:9186ea4f-1120-4d42-a071-d36a5bc77f5a\" : { \n    \"http://www.apache.org/juneaubp/indoor\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"true\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Tom\"\n    }\n     ]\n  }\n   ,\n  \"_:f51ff4f6-85a7-4801-b41e-7fbfa9460d5d\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:9186ea4f-1120-4d42-a071-d36a5bc77f5a\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:9ab418a2-80f9-4225-9a3c-c02dd7d16927\"\n    }\n     ]\n  }\n}",
+      "error": null
+    },
+    {
+      "id": "RdfProto",
+      "label": "RDF/Proto",
+      "group": "rdf",
+      "call": "RdfProto.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 63 12 61 0a 28 12 26 0a 24 66 31 37 62 33 31 65 38 2d 35 ...",
+      "error": null
+    },
+    {
+      "id": "RdfThrift",
+      "label": "RDF/Thrift",
+      "group": "rdf",
+      "call": "RdfThrift.of(pets)",
+      "language": "text",
+      "binary": true,
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 32 64 30 34 66 65 39 35 2d 37 35 64 39 2d ...",
+      "error": null
+    }
+  ]
+}

@@ -73,6 +73,7 @@ const baseThemeConfig: Preset.ThemeConfig = {
         position: 'left',
         label: 'Documentation',
       },
+      {to: '/examples', label: 'Examples', position: 'left'},
       {to: '/downloads', label: 'Downloads', position: 'left'},
       {to: '/security', label: 'Security Analysis', position: 'left'},
       {to: '/apache', label: 'Apache', position: 'left'},

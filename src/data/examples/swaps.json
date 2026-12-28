@@ -1,0 +1,437 @@
+{
+  "id": "swaps",
+  "label": "Class with a custom swap",
+  "input": "@Swap(MoneySwap.class)\nclass Money {\n\tpublic final int cents;\n\n\tpublic Money(int cents) {\n\t\tthis.cents = cents;\n\t}\n}\n\nclass MoneySwap extends StringSwap<Money> {\n\t@Override\n\tpublic String swap(MarshallingSession session, Money money) {\n\t\treturn String.format(\"$%d.%02d\", money.cents / 100, money.cents % 100);\n\t}\n}\n\nclass Order {\n\tpublic String item;\n\tpublic Money price;\n}\n\nOrder order = new Order();\norder.item = \"Widget\";\norder.price = new Money(1999);",
+  "formats": [
+    {
+      "id": "Json",
+      "label": "JSON",
+      "group": "core",
+      "call": "Json.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+      "error": null
+    },
+    {
+      "id": "Json5",
+      "label": "JSON5",
+      "group": "core",
+      "call": "Json5.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{item:'Widget',price:'$19.99'}",
+      "error": null
+    },
+    {
+      "id": "Jsonl",
+      "label": "JSONL",
+      "group": "core",
+      "call": "Jsonl.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+      "error": null
+    },
+    {
+      "id": "Json5l",
+      "label": "JSON5L",
+      "group": "core",
+      "call": "Json5l.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+      "error": null
+    },
+    {
+      "id": "Jcs",
+      "label": "JCS",
+      "group": "core",
+      "call": "Jcs.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+      "error": null
+    },
+    {
+      "id": "Xml",
+      "label": "XML",
+      "group": "core",
+      "call": "Xml.of(order)",
+      "language": "xml",
+      "binary": false,
+      "output": "<object><item>Widget</item><price>$19.99</price></object>",
+      "error": null
+    },
+    {
+      "id": "Html",
+      "label": "HTML",
+      "group": "core",
+      "call": "Html.of(order)",
+      "language": "html",
+      "binary": false,
+      "output": "<table><tr><td>item</td><td>Widget</td></tr><tr><td>price</td><td>$19.99</td></tr></table>",
+      "error": null
+    },
+    {
+      "id": "Yaml",
+      "label": "YAML",
+      "group": "core",
+      "call": "Yaml.of(order)",
+      "language": "yaml",
+      "binary": false,
+      "output": "item: Widget\nprice: \n  $19.99",
+      "error": null
+    },
+    {
+      "id": "Toml",
+      "label": "TOML",
+      "group": "core",
+      "call": "Toml.of(order)",
+      "language": "toml",
+      "binary": false,
+      "output": "item = \"Widget\"\nprice = \"$19.99\"",
+      "error": null
+    },
+    {
+      "id": "Hocon",
+      "label": "HOCON",
+      "group": "core",
+      "call": "Hocon.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "\nitem = Widget\nprice {\n\n\tcents = 1999\n}",
+      "error": null
+    },
+    {
+      "id": "Hjson",
+      "label": "HJSON",
+      "group": "core",
+      "call": "Hjson.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "{\nitem: Widget\nprice: $19.99}",
+      "error": null
+    },
+    {
+      "id": "Ini",
+      "label": "INI",
+      "group": "core",
+      "call": "Ini.of(order)",
+      "language": "ini",
+      "binary": false,
+      "output": "item = Widget\n\n[price]\ncents = 1999",
+      "error": null
+    },
+    {
+      "id": "Cbor",
+      "label": "CBOR",
+      "group": "core",
+      "call": "Cbor.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "a2 64 69 74 65 6d 66 57 69 64 67 65 74 65 70 72 69 63 65 66 24 31 39 2e 39 39",
+      "error": null
+    },
+    {
+      "id": "Bson",
+      "label": "BSON",
+      "group": "core",
+      "call": "Bson.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "28 00 00 00 02 69 74 65 6d 00 07 00 00 00 57 69 64 67 65 74 00 02 70 72 69 63 65 00 07 00 00 00 24 31 39 2e 39 39 00 00",
+      "error": null
+    },
+    {
+      "id": "MsgPack",
+      "label": "MessagePack",
+      "group": "core",
+      "call": "MsgPack.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "82 a4 69 74 65 6d a6 57 69 64 67 65 74 a5 70 72 69 63 65 a6 24 31 39 2e 39 39",
+      "error": null
+    },
+    {
+      "id": "Protobuf",
+      "label": "Protobuf",
+      "group": "core",
+      "call": "Protobuf.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "0a 06 57 69 64 67 65 74 12 06 24 31 39 2e 39 39",
+      "error": null
+    },
+    {
+      "id": "Prototext",
+      "label": "Prototext",
+      "group": "core",
+      "call": "Prototext.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "item: \"Widget\"\nprice {cents: 1999\n}",
+      "error": null
+    },
+    {
+      "id": "Uon",
+      "label": "UON",
+      "group": "core",
+      "call": "Uon.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "(item=Widget,price=$19.99)",
+      "error": null
+    },
+    {
+      "id": "UrlEncoding",
+      "label": "URL-Encoding",
+      "group": "core",
+      "call": "UrlEncoding.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "item=Widget&price=$19.99",
+      "error": null
+    },
+    {
+      "id": "OpenApi",
+      "label": "OpenAPI",
+      "group": "core",
+      "call": "OpenApi.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "item=Widget,price=$19.99",
+      "error": null
+    },
+    {
+      "id": "Csv",
+      "label": "CSV",
+      "group": "core",
+      "call": "Csv.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "item,price\nWidget,HeroCapture$Ex_swaps$Money@3d9f0a5",
+      "error": null
+    },
+    {
+      "id": "Parquet",
+      "label": "Parquet",
+      "group": "core",
+      "call": "Parquet.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "50 41 52 31 15 00 15 20 15 20 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 06 00 00 00 57 69 64 67 65 74 15 00 15 16 15 16 2c 15 02 15 00 15 06 15 06 00 00 03 00 00 00 03 01 00 cf 07 00 00 15 02 19 4c 48 04 72 6f 6f 74 15 04 00 15 0c 25 02 18 04 69 74 65 6d 25 00 00 35 02 18 05 70 ...",
+      "error": null
+    },
+    {
+      "id": "JavaProps",
+      "label": "JavaProps",
+      "group": "core",
+      "call": "JavaProps.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "item=Widget\nprice=$19.99",
+      "error": null
+    },
+    {
+      "id": "Smile",
+      "label": "Smile",
+      "group": "core",
+      "call": "Smile.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "3a 29 0a 01 fa 83 69 74 65 6d 45 57 69 64 67 65 74 84 70 72 69 63 65 45 24 31 39 2e 39 39 fb",
+      "error": null
+    },
+    {
+      "id": "Ion",
+      "label": "Ion",
+      "group": "core",
+      "call": "Ion.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "{item:\"Widget\",price:\"$19.99\"}",
+      "error": null
+    },
+    {
+      "id": "IonBinary",
+      "label": "IonBinary",
+      "group": "core",
+      "call": "IonBinary.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "e0 01 00 ea ee 90 81 83 dd 87 bb 84 69 74 65 6d 85 70 72 69 63 65 de 90 8a 86 57 69 64 67 65 74 8b 86 24 31 39 2e 39 39",
+      "error": null
+    },
+    {
+      "id": "Avro",
+      "label": "Avro",
+      "group": "core",
+      "call": "Avro.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 a6 02 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 73 77 61 70 73 5f 4f 72 64 65 72 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 69 74 65 6d 22 ...",
+      "error": null
+    },
+    {
+      "id": "Markdown",
+      "label": "Markdown",
+      "group": "core",
+      "call": "Markdown.of(order)",
+      "language": "markdown",
+      "binary": false,
+      "output": "| Property | Value |\n|---|---|\n| item | Widget |\n| price | $19.99 |",
+      "error": null
+    },
+    {
+      "id": "MarkdownDoc",
+      "label": "MarkdownDoc",
+      "group": "core",
+      "call": "MarkdownDoc.of(order)",
+      "language": "markdown",
+      "binary": false,
+      "output": "| Property | Value |\n|---|---|\n| item | Widget |\n| price | $19.99 |",
+      "error": null
+    },
+    {
+      "id": "Sse",
+      "label": "SSE",
+      "group": "core",
+      "call": "Sse.of(new SseEvent(\"order\", Json.of(order)))",
+      "language": "text",
+      "binary": false,
+      "output": "event: order\ndata: {\"item\":\"Widget\",\"price\":\"$19.99\"}",
+      "error": null
+    },
+    {
+      "id": "PlainText",
+      "label": "PlainText",
+      "group": "core",
+      "call": "PlainText.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "{item:'Widget',price:'$19.99'}",
+      "error": null
+    },
+    {
+      "id": "RdfXml",
+      "label": "RDF/XML",
+      "group": "rdf",
+      "call": "RdfXml.of(order)",
+      "language": "xml",
+      "binary": false,
+      "output": "<rdf:RDF\n    xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:j=\"http://www.apache.org/juneau/\"\n    xmlns:jp=\"http://www.apache.org/juneaubp/\">\n  <rdf:Description>\n    <jp:item>Widget</jp:item>\n    <jp:price>$19.99</jp:price>\n  </rdf:Description>\n</rdf:RDF>",
+      "error": null
+    },
+    {
+      "id": "RdfXmlAbbrev",
+      "label": "RDF/XML-ABBREV",
+      "group": "rdf",
+      "call": "RdfXmlAbbrev.of(order)",
+      "language": "xml",
+      "binary": false,
+      "output": "<rdf:RDF\n    xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n    xmlns:j=\"http://www.apache.org/juneau/\"\n    xmlns:jp=\"http://www.apache.org/juneaubp/\">\n  <rdf:Description>\n    <jp:item>Widget</jp:item>\n    <jp:price>$19.99</jp:price>\n  </rdf:Description>\n</rdf:RDF>",
+      "error": null
+    },
+    {
+      "id": "NTriple",
+      "label": "N-Triple",
+      "group": "rdf",
+      "call": "NTriple.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "_:B318cb51fX2D4d64X2D4b2bX2Da5f9X2Dba320e2b8b69 <http://www.apache.org/juneaubp/item> \"Widget\" .\n_:B318cb51fX2D4d64X2D4b2bX2Da5f9X2Dba320e2b8b69 <http://www.apache.org/juneaubp/price> \"$19.99\" .",
+      "error": null
+    },
+    {
+      "id": "NQuads",
+      "label": "N-Quads",
+      "group": "rdf",
+      "call": "NQuads.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "_:B86b54be7X2D60f2X2D4308X2D8c7fX2Dd811eee765e5 <http://www.apache.org/juneaubp/item> \"Widget\" .\n_:B86b54be7X2D60f2X2D4308X2D8c7fX2Dd811eee765e5 <http://www.apache.org/juneaubp/price> \"$19.99\" .",
+      "error": null
+    },
+    {
+      "id": "N3",
+      "label": "N3",
+      "group": "rdf",
+      "call": "N3.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ jp:item   \"Widget\";\n  jp:price  \"$19.99\"\n] .",
+      "error": null
+    },
+    {
+      "id": "Turtle",
+      "label": "Turtle",
+      "group": "rdf",
+      "call": "Turtle.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ jp:item   \"Widget\";\n  jp:price  \"$19.99\"\n] .",
+      "error": null
+    },
+    {
+      "id": "TriG",
+      "label": "TriG",
+      "group": "rdf",
+      "call": "TriG.of(order)",
+      "language": "text",
+      "binary": false,
+      "output": "PREFIX j:  <http://www.apache.org/juneau/>\nPREFIX jp: <http://www.apache.org/juneaubp/>\n\n[ jp:item   \"Widget\";\n  jp:price  \"$19.99\"\n] .",
+      "error": null
+    },
+    {
+      "id": "TriX",
+      "label": "TriX",
+      "group": "rdf",
+      "call": "TriX.of(order)",
+      "language": "xml",
+      "binary": false,
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>fe43462d-82db-45d3-ae95-ad12ba3ca09f</id>\n      <uri>http://www.apache.org/juneaubp/item</uri>\n      <plainLiteral>Widget</plainLiteral>\n    </triple>\n    <triple>\n      <id>fe43462d-82db-45d3-ae95-ad12ba3ca09f</id>\n      <uri>http://www.apache.org/juneaubp/price</uri>\n      <plainLiteral>$19.99</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "error": null
+    },
+    {
+      "id": "JsonLd",
+      "label": "JSON-LD",
+      "group": "rdf",
+      "call": "JsonLd.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{\n    \"@id\": \"_:d837749e-6dbe-4ecf-b9c5-c431ce88a2e6\",\n    \"jp:item\": \"Widget\",\n    \"jp:price\": \"$19.99\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "error": null
+    },
+    {
+      "id": "RdfJson",
+      "label": "RDF/JSON",
+      "group": "rdf",
+      "call": "RdfJson.of(order)",
+      "language": "json",
+      "binary": false,
+      "output": "{ \n  \"_:4906be87-923f-4158-a7aa-0c489ef7ba5f\" : { \n    \"http://www.apache.org/juneaubp/price\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"$19.99\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/item\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Widget\"\n    }\n     ]\n  }\n}",
+      "error": null
+    },
+    {
+      "id": "RdfProto",
+      "label": "RDF/Proto",
+      "group": "rdf",
+      "call": "RdfProto.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 63 12 61 0a 28 12 26 0a 24 38 65 33 33 39 64 38 37 2d 34 ...",
+      "error": null
+    },
+    {
+      "id": "RdfThrift",
+      "label": "RDF/Thrift",
+      "group": "rdf",
+      "call": "RdfThrift.of(order)",
+      "language": "text",
+      "binary": true,
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 33 35 31 61 61 31 31 33 2d 35 62 30 65 2d ...",
+      "error": null
+    }
+  ]
+}

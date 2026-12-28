@@ -1,11 +1,12 @@
 # capture-hero-samples.py
 
-Regenerates `src/data/hero-samples.json`, the per-format outputs behind the format dropdown on the home-page hero (`src/pages/index.tsx`).
+Regenerates `src/data/hero-samples.json`, the per-format outputs behind the format dropdown on the home-page hero (`src/pages/index.tsx`), and `src/data/examples/*.json`, the data behind the Format and Example dropdowns on the `/examples` page (`src/pages/examples.tsx`).
 
 ## When to use
 
 - A serializer's default output changed.
 - A format was added to or removed from the badge block on `pages/topics/03.00.JuneauMarshall.md`.
+- An Example was added or changed in the script's `EXAMPLES` list.
 
 ## Usage
 
@@ -23,19 +24,29 @@ python3 scripts/capture-hero-samples.py --classpath-file /tmp/hero-cp.txt
 
 ## What it does
 
-It reads the format badges from the JuneauMarshall page (the order and the 31 core + RDF split), runs each facade's `of(new Person("Ada", 36))` through a small single-file Java program against the `10.0.0-SNAPSHOT` jars in `~/.m2`, and writes one entry per format. Binary formats are stored as a hex dump (truncated). SSE only serializes `SseEvent`, so its call wraps the Json output in an event.
+It reads the format badges from the JuneauMarshall page (the order and the 31 core + RDF split), then runs every Example in `EXAMPLES` (`record`, `bean`, `list`, `beanlist`, `map`, `beanmap`, `nulls`, `misc`, `numbers`, `arrays`, `annotated`, `polymorphic`, `swaps`, in drop-down order) through every format: each facade's `of(value)` is called from a small single-file Java program against the `10.0.0-SNAPSHOT` jars in `~/.m2`. The program's declarations come from the Example's own `decls` text, so the Java shown on the page is the Java that was compiled.
+
+- Each (Example, format) result is a text output, a binary output (stored as a truncated hex dump) or an error. A format that throws is captured as `ExceptionClass: message` (first line, 200 characters at most) instead of aborting the run.
+- The `record` Example (`new Person("Ada", 36)`) feeds `src/data/hero-samples.json` with the original keys, so the hero data is unchanged when the output is unchanged.
+- Every Example is written to `src/data/examples/<id>.json` with `id`, `label`, `input` (the Java shown on the page) and one entry per badge format (`id`, `label`, `group`, `call`, `language`, `binary`, `output`, `error`).
+- SSE only serializes `SseEvent`, so its call wraps the Json output in an event.
+- Everything is validated before anything is written (all-or-nothing).
 
 ## Output and exit codes
 
-- Writes `src/data/hero-samples.json` and prints `wrote N samples to src/data/hero-samples.json`; exit 0.
-- Exits non-zero, writing nothing, when the badge labels and the script's facade table disagree, when the Maven classpath build or the Java program fails (its stderr is printed), or when fewer samples than badges were captured.
+- Writes `src/data/hero-samples.json` and `src/data/examples/*.json`, prints `wrote N samples to src/data/hero-samples.json` and one `wrote <id>.json (<n> formats, <e> errors)` line per Example; exit 0.
+- Exits non-zero, writing nothing, when the badge labels and the script's facade table disagree, when the Maven classpath build or the Java program fails (its stderr is printed), when a capture line is malformed, when an Example lacks an entry for a badge format, when an entry has both or neither of output and error, or when a `record` format throws (the hero cannot show an error).
 
 ## Gotchas
 
 - Requires `~/jdk/default` (Java 17) and installed SNAPSHOT jars; the Maven step runs offline (`-o`).
 - A new badge on the JuneauMarshall page needs a matching `FACADES` entry in the script.
+- Never edit `src/data/examples/*.json` by hand; change `EXAMPLES` and re-run, and keep the matching `id`/`label` entries and loaders in `src/pages/examples.tsx` (a test checks they agree).
+- A few outputs change on every run: the random node ids in seven RDF rows, the Avro sync marker, and `Object.toString()` hashes where CSV prints a nested object. Restore those rows from the previous file when nothing else changed.
+- Do not run it while a Juneau push or another Maven run is going; the classpath step takes the shared Maven lock.
 
 ## See also
 
 - `src/pages/index.tsx` (the hero format dropdown)
+- `src/pages/examples.tsx` (the Examples page)
 - `pages/topics/03.00.JuneauMarshall.md` (the badge block)
