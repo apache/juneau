@@ -67,7 +67,7 @@ function FormatSample() {
       <div className={styles.output}>
         <CodeBlock language={sample.language}>{sample.output}</CodeBlock>
       </div>
-      <p><Link to="/examples">More examples</Link></p>
+      <p><Link to="/docs/topics/Examples">More examples</Link></p>
     </>
   );
 }

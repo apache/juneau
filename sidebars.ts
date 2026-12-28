@@ -93,6 +93,11 @@ const sidebars: SidebarsConfig = {
 			]),
 		},
 		{
+			type: 'doc',
+			id: 'topics/00.05.Examples',
+			label: 'Examples',
+		},
+		{
 			type: 'category',
 			label: 'Guides',
 			collapsed: true,
