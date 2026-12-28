@@ -144,6 +144,235 @@ def sse_call(expr, event):
     return f'Sse.of(new SseEvent("{event}", Json.of({expr})))'
 
 
+# 'facade': Json.create()...   'serializer': JsonSerializer.create()...   The ONE switch for the shown and run builder code.
+ENTRY_STYLE = 'serializer'
+FACADE_PKG = CORE_PKG   # the facades of the option-capable formats are all core
+
+OPTION_GROUPS = ['Layout', 'Quotes', 'Types and namespaces', 'Nulls and sorting']
+# Table order = order of `options` in the data, of fragments in a call, and of ids in the page's opts= parameter.
+# 'create' is the toggle's state in a serializer's own create(); 'on'/'off' are the chain fragments for the other state.
+TOGGLES = [
+    {'id': 'ws', 'label': 'Pretty print', 'group': 'Layout', 'create': False, 'on': '.ws()'},
+    {'id': 'sq', 'label': 'Single quotes', 'group': 'Quotes', 'create': False, 'on': '.sq()'},
+    {'id': 'keys', 'label': 'Unquoted keys', 'group': 'Quotes', 'create': True, 'off': None},
+    {'id': 'strings', 'label': 'Unquoted strings', 'group': 'Quotes', 'create': True, 'off': None},
+    {'id': 'types', 'label': 'Type names', 'group': 'Types and namespaces', 'create': False, 'on': '.addBeanTypes()'},
+    {'id': 'ns', 'label': 'Namespaces', 'group': 'Types and namespaces', 'create': False, 'on': '.ns()'},
+    {'id': 'nulls', 'label': 'Keep null properties', 'group': 'Nulls and sorting', 'create': False, 'on': '.keepNullProperties()'},
+    {'id': 'trim', 'label': 'Trim empty collections and maps', 'group': 'Nulls and sorting', 'create': False,
+     'on': '.trimEmptyCollections().trimEmptyMaps()'},
+    {'id': 'sort', 'label': 'Sort properties', 'group': 'Nulls and sorting', 'create': True, 'off': '.unsortedProperties()'},
+    {'id': 'sortcm', 'label': 'Sort collections and maps', 'group': 'Nulls and sorting', 'create': False,
+     'on': '.sortCollections().sortMaps()'},
+]
+TOGGLE = {t['id']: t for t in TOGGLES}
+
+
+def create_entry(facade, serializer, qualified=False):
+    """The expression that starts a builder, as shown on the page (qualified=False) or compiled into the capture program."""
+    if ENTRY_STYLE == 'facade':
+        return f'{FACADE_PKG}.{facade}.create()' if qualified else f'{facade}.create()'
+    return f'{serializer}.create()' if qualified else f'{serializer.rsplit(".", 1)[1]}.create()'
+
+
+def builder_call(facade, serializer, fragments, expr):
+    """The whole code line for a variant: the entry point, the toggle fragments, then build and write."""
+    return f'{create_entry(facade, serializer)}{"".join(fragments)}.build().write({expr})'
+
+
+def _fmt(ser, toggles, default=(), create=None, frag=None):
+    """A format's entry. `default` adds the toggles the facade's output has ON beyond those that are ON in create() anyway
+    (create() has sort, and where it applies keys and strings, on)."""
+    create = create or {}
+    on = {t for t in toggles if create.get(t, TOGGLE[t]['create'])}
+    return {'ser': f'org.apache.juneau.marshall.{ser}', 'toggles': toggles, 'default': on | set(default),
+            'create': create, 'frag': frag or {}}
+
+
+_DATA = ['types', 'nulls', 'trim', 'sort', 'sortcm']
+_WS_ON_BY_DEFAULT = {('ws', True): '.ws()', ('ws', False): '.useWhitespace(false).compact()'}
+# Candidate toggles per option-capable format, keyed by badge label. 'default' lists the toggles that are ON in the facade's
+# output; 'create' and 'frag' override a toggle's state in create() or a fragment. Formats not listed here have no options.
+FORMAT_OPTIONS = {
+    'JSON': _fmt('json.JsonSerializer', ['ws', 'sq'] + _DATA),
+    'JSON5': _fmt('json5.Json5Serializer', ['ws', 'sq'] + _DATA, default=['sq'], create={'sq': True},
+                  frag={('sq', False): ".quoteCharOverride('\"')"}),
+    'JSONL': _fmt('jsonl.JsonlSerializer', ['sq'] + _DATA),
+    # Json5l keeps double quotes unless json5Sugar() is called, so single quotes are an ordinary opt-in here.
+    'JSON5L': _fmt('json5l.Json5lSerializer', ['sq'] + _DATA),
+    'JCS': _fmt('jcs.JcsSerializer', ['nulls', 'trim', 'sortcm']),
+    'XML': _fmt('xml.XmlSerializer', ['ws', 'sq', 'types', 'ns'] + _DATA[1:]),
+    'HTML': _fmt('html.HtmlSerializer', ['ws', 'sq'] + _DATA),
+    'YAML': _fmt('yaml.YamlSerializer', ['ws'] + _DATA),
+    'TOML': _fmt('toml.TomlSerializer', ['ws'] + _DATA),
+    'HOCON': _fmt('hocon.HoconSerializer', ['ws', 'keys', 'strings'] + _DATA, default=['ws', 'keys', 'strings'],
+                  frag={**_WS_ON_BY_DEFAULT, ('keys', False): '.useUnquotedKeys(false)',
+                        ('strings', False): '.useUnquotedStrings(false)'}),
+    'HJSON': _fmt('hjson.HjsonSerializer', ['ws', 'keys', 'strings'] + _DATA, default=['ws', 'keys', 'strings'],
+                  frag={**_WS_ON_BY_DEFAULT, ('keys', False): '.useQuotelessKeys(false)',
+                        ('strings', False): '.useQuotelessStrings(false)'}),
+    'INI': _fmt('ini.IniSerializer', ['ws'] + _DATA),
+    'UON': _fmt('uon.UonSerializer', ['ws', 'sq'] + _DATA, default=['sq'], create={'sq': True},
+                frag={('sq', False): ".quoteCharUon('\"')"}),
+    'URL-Encoding': _fmt('urlencoding.UrlEncodingSerializer', ['ws', 'nulls', 'trim', 'sort', 'sortcm']),
+    'CSV': _fmt('csv.CsvSerializer', ['ws', 'nulls', 'trim', 'sort', 'sortcm']),
+    'Markdown': _fmt('markdown.MarkdownSerializer', ['ws', 'nulls', 'trim', 'sort', 'sortcm']),
+    'MarkdownDoc': _fmt('markdown.MarkdownDocSerializer', ['ws', 'nulls', 'trim', 'sort', 'sortcm']),
+}
+
+
+def fragment(label, tid, state):
+    """The builder-chain text that puts toggle `tid` into `state` for this format ('' when that is the serializer's create() state)."""
+    spec = FORMAT_OPTIONS[label]
+    if (tid, state) in spec['frag']:
+        return spec['frag'][(tid, state)]
+    if state == spec['create'].get(tid, TOGGLE[tid]['create']):
+        return ''
+    text = TOGGLE[tid].get('on' if state else 'off')
+    if not text:
+        raise ValueError(f'{label}: no fragment for {tid}={state}')
+    return text
+
+
+def default_state(label, tid):
+    return tid in FORMAT_OPTIONS[label]['default']
+
+
+def mask_of(label, states):
+    """Bitmask over the format's candidates (bit i = candidate i is ON); toggles missing from `states` take their default."""
+    m = 0
+    for i, tid in enumerate(FORMAT_OPTIONS[label]['toggles']):
+        if states.get(tid, default_state(label, tid)):
+            m |= 1 << i
+    return m
+
+
+def default_mask(label):
+    return mask_of(label, {})
+
+
+def variant_call(label, states, facade_call, expr):
+    """The code line for a state: the facade call when every candidate is at its default, else the builder chain
+    (fragments for ALL candidates in table order, so a default that differs from create(), such as HOCON ws, is explicit)."""
+    toggles = FORMAT_OPTIONS[label]['toggles']
+    if all(states.get(t, default_state(label, t)) == default_state(label, t) for t in toggles):
+        return facade_call
+    frags = [fragment(label, t, states.get(t, default_state(label, t))) for t in toggles]
+    return builder_call(FACADES[label][0], FORMAT_OPTIONS[label]['ser'], frags, expr)
+
+
+MAX_RELEVANT = 6
+
+
+def probe_masks(label):
+    """Masks to capture first: the defaults and each candidate switched alone."""
+    d = default_mask(label)
+    return [d] + [d ^ (1 << i) for i in range(len(FORMAT_OPTIONS[label]['toggles']))]
+
+
+def relevant_toggles(label, results):
+    """Candidate ids (table order) whose single switch gives a different result (output or error) than the defaults."""
+    d = default_mask(label)
+    return [tid for i, tid in enumerate(FORMAT_OPTIONS[label]['toggles']) if results[d ^ (1 << i)] != results[d]]
+
+
+def baseline_key(label, relevant):
+    return ''.join('1' if default_state(label, t) else '0' for t in relevant)
+
+
+def variant_key(label, relevant, states):
+    return ''.join('1' if states.get(t, default_state(label, t)) else '0' for t in relevant)
+
+
+def variant_masks(label, relevant):
+    """(key, mask) for the cross product of the relevant toggles; every other candidate stays at its default."""
+    out = []
+    for n in range(1 << len(relevant)):
+        states = {t: bool(n >> (len(relevant) - 1 - i) & 1) for i, t in enumerate(relevant)}
+        out.append((variant_key(label, relevant, states), mask_of(label, states)))
+    return out
+
+
+def check_cap(ex_id, label, relevant):
+    if len(relevant) > MAX_RELEVANT:
+        sys.exit(f'capture failed: {ex_id}/{label} has {len(relevant)} relevant toggles (max {MAX_RELEVANT}); '
+                 f'drop one for this format in FORMAT_OPTIONS: {relevant}')
+
+
+MAX_FILE_BYTES = 300 * 1024
+WARN_FILE_BYTES = 150 * 1024
+
+
+def size_status(n):
+    return 'fail' if n > MAX_FILE_BYTES else 'warn' if n > WARN_FILE_BYTES else 'ok'
+
+
+def pool_results(items):
+    """(pool, indices): identical (call, output, error) triples are stored once."""
+    pool, seen, idx = [], {}, []
+    for r in items:
+        k = (r['call'], r['output'], r['error'])
+        if k not in seen:
+            seen[k] = len(pool)
+            pool.append(r)
+        idx.append(seen[k])
+    return pool, idx
+
+
+def result_entry(kind, raw, call):
+    return {'call': call, 'output': raw.decode('utf-8').rstrip('\n') if kind == 'T' else '',
+            'error': raw.decode('utf-8') if kind == 'E' else None}
+
+
+def build_option_block(label, relevant, results, facade_call, expr):
+    """options + variants + results for one cell. `results` maps each variant mask to (kind, bytes)."""
+    pairs = variant_masks(label, relevant)
+    items = []
+    for key, mask in pairs:
+        states = {t: key[i] == '1' for i, t in enumerate(relevant)}
+        kind, raw = results[mask]
+        items.append(result_entry(kind, raw, variant_call(label, states, facade_call, expr)))
+    pool, idx = pool_results(items)
+    return {'options': [{'id': t, 'label': TOGGLE[t]['label'], 'group': TOGGLE[t]['group'], 'default': default_state(label, t)}
+                        for t in relevant],
+            'variants': {key: idx[n] for n, (key, _) in enumerate(pairs)},
+            'results': pool}
+
+
+def validate_options(ex_id, f):
+    """The data-shape problems of one format entry's options block (a second check of the visibility rule)."""
+    where, fid = ex_id, f['id']
+    opts, variants, results = f['options'], f.get('variants', {}), f.get('results', [])
+    problems = []
+    for key, idx in variants.items():
+        if len(key) != len(opts) or set(key) - {'0', '1'}:
+            problems.append(f'{where}/{fid}: variant key {key!r} does not have one 0/1 per option ({len(opts)})')
+        if not isinstance(idx, int) or not 0 <= idx < len(results):
+            problems.append(f'{where}/{fid}: variant {key!r} points outside the results pool')
+    for n, r in enumerate(results):
+        if bool(r.get('output')) == bool(r.get('error')):
+            problems.append(f'{where}/{fid}: result {n} needs exactly one of output or error')
+    if problems:
+        return problems
+    base = ''.join('1' if o['default'] else '0' for o in opts)
+    if base not in variants:
+        return [f'{where}/{fid}: the baseline key {base!r} is missing']
+    b = results[variants[base]]
+    if (b['call'], b['output'], b['error']) != (f['call'], f['output'], f['error']):
+        problems.append(f'{where}/{fid}: the baseline result differs from the entry itself')
+    # Every stored toggle must change the result in at least one pair of variants that differ only in that toggle.
+    for i, o in enumerate(opts):
+        def shows(key):
+            other = key[:i] + ('0' if key[i] == '1' else '1') + key[i + 1:]
+            if other not in variants:
+                return False
+            a, c = results[variants[key]], results[variants[other]]
+            return (a['output'], a['error']) != (c['output'], c['error'])
+        if not any(shows(k) for k in variants):
+            problems.append(f"{where}/{fid}: option {o['id']} never changes the result")
+    return problems
+
+
 def validate_example(ex, badge_ids):
     """Return the data-shape problems of one Example file's content (empty when it is fine)."""
     problems = []
@@ -159,6 +388,8 @@ def validate_example(ex, badge_ids):
         has_out, has_err = bool(f.get('output')), bool(f.get('error'))
         if has_out == has_err:
             problems.append(f"{ex.get('id')}/{fid}: needs exactly one of output or error (output={has_out}, error={has_err})")
+        if f.get('options'):
+            problems += validate_options(ex.get('id'), f)
     return problems
 
 
@@ -199,7 +430,36 @@ public class HeroCapture {
 			}
 			System.out.println(id + "\t" + p[1] + "\t" + kind + "\t" + Base64.getEncoder().encodeToString(b));
 		}
+		for (String[] q : REQUESTS.getOrDefault(id, List.of())) {
+			String kind;
+			byte[] b;
+			try {
+				b = option(q[0], value, Integer.parseInt(q[1])).getBytes("UTF-8");
+				kind = "T";
+			} catch (Exception e) {
+				kind = "E";
+				b = describe(e).getBytes("UTF-8");
+			}
+			System.out.println(id + "\t" + q[0] + "\t" + q[1] + "\t" + kind + "\t" + Base64.getEncoder().encodeToString(b));
+		}
 	}
+
+	static final Map<String, List<String[]>> REQUESTS = new HashMap<>();
+
+	static void loadRequests() throws Exception {
+		String f = System.getProperty("hero.requests");
+		if (f == null) {
+			return;
+		}
+		for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get(f))) {
+			if (!line.isEmpty()) {
+				String[] q = line.split("\t");
+				REQUESTS.computeIfAbsent(q[0], k -> new ArrayList<>()).add(new String[] {q[1], q[2]});
+			}
+		}
+	}
+
+@OPTIONS@
 
 	static String describe(Throwable t) {
 		String m = String.valueOf(t.getMessage()).split("\\R")[0];
@@ -208,6 +468,7 @@ public class HeroCapture {
 	}
 
 	public static void main(String[] a) throws Exception {
+		loadRequests();
 @CALLS@
 	}
 }
@@ -233,7 +494,29 @@ def build_java():
             name = 'Ex_' + e['id']
             holders.append(f"\tpublic static class {name} {{\n{decls}\n{method}\n\t}}\n")
             calls.append(f'\t\trun("{e["id"]}", "{e["event"]}", {name}.value(), a);')
-    return JAVA.replace('@HOLDERS@', '\n'.join(holders)).replace('@CALLS@', '\n'.join(calls))
+    return JAVA.replace('@HOLDERS@', '\n'.join(holders)).replace('@OPTIONS@', java_options()).replace('@CALLS@', '\n'.join(calls))
+
+
+def java_options():
+    """The generated `option(label, value, mask)` method: one case per option-capable format, built from the same fragment
+    table as the displayed calls so the Java that runs and the code line shown cannot disagree."""
+    cases = []
+    for label, spec in FORMAT_OPTIONS.items():
+        facade, ser = FACADES[label][0], spec['ser']
+        lines = [f'\t\t\tcase "{label}": {{', f'\t\t\t\tvar b = {create_entry(facade, ser, qualified=True)};']
+        for i, tid in enumerate(spec['toggles']):
+            on, off = fragment(label, tid, True), fragment(label, tid, False)
+            bit = 1 << i
+            if on and off:
+                lines.append(f'\t\t\t\tif ((m & {bit}) != 0) {{ b{on}; }} else {{ b{off}; }}')
+            elif on:
+                lines.append(f'\t\t\t\tif ((m & {bit}) != 0) {{ b{on}; }}')
+            elif off:
+                lines.append(f'\t\t\t\tif ((m & {bit}) == 0) {{ b{off}; }}')
+        lines += ['\t\t\t\treturn b.build().write(v);', '\t\t\t}']
+        cases.append('\n'.join(lines))
+    return ('\tstatic String option(String label, Object v, int m) throws Exception {\n\t\tswitch (label) {\n'
+            + '\n'.join(cases) + '\n\t\t\tdefault: throw new IllegalArgumentException(label);\n\t\t}\n\t}\n')
 
 
 def classpath(args):
@@ -254,10 +537,14 @@ def hexdump(b, limit=96):
 
 
 def parse_lines(stdout):
-    """Parse the Java program's output into {example id: {badge label: (kind, bytes)}}; raise ValueError on a bad line."""
+    """Parse the Java program's output into {example id: {badge label: (kind, bytes)}}; raise ValueError on a bad line.
+
+    The 5-column option rows are read by parse_option_rows and skipped here."""
     rows = {}
     for n, line in enumerate(stdout.splitlines(), 1):
         parts = line.split('\t')
+        if len(parts) == 5:
+            continue
         if len(parts) != 4 or parts[2] not in ('T', 'B', 'E'):
             raise ValueError(f'malformed capture line {n}: {line[:80]!r}')
         ex_id, label, kind, b64 = parts
@@ -265,7 +552,46 @@ def parse_lines(stdout):
     return rows
 
 
-def build_example(ex, rows, labels):
+def parse_option_rows(stdout):
+    """{example id: {badge label: {mask: (kind, bytes)}}} from the 5-column option rows only; ValueError on a bad one."""
+    out = {}
+    for n, line in enumerate(stdout.splitlines(), 1):
+        parts = line.split('\t')
+        if len(parts) != 5:
+            continue
+        ex_id, label, mask, kind, b64 = parts
+        if not mask.isdigit() or kind not in ('T', 'E'):
+            raise ValueError(f'malformed option line {n}: {line[:80]!r}')
+        out.setdefault(ex_id, {}).setdefault(label, {})[int(mask)] = (kind, base64.b64decode(b64))
+    return out
+
+
+def request_lines(masks_by_label, example_ids):
+    """The requests file for the first pass: every given mask of every option cell (examples outer, labels in table order)."""
+    return ''.join(f'{ex}\t{label}\t{m}\n' for ex in example_ids for label in FORMAT_OPTIONS for m in masks_by_label.get(label, []))
+
+
+def variant_request_lines(relevant_by_cell):
+    """The requests file for the second pass: the cross product of each cell's relevant toggles."""
+    return ''.join(f'{ex}\t{label}\t{m}\n' for (ex, label), relevant in relevant_by_cell.items()
+                   for _, m in variant_masks(label, relevant))
+
+
+def _normalized(kind, raw):
+    return kind, raw.decode('utf-8').rstrip('\n') if kind == 'T' else raw.decode('utf-8')
+
+
+def check_defaults(rows, probe):
+    """Self-check: each cell's default-state variant must equal the facade output (catches a wrong default or create entry)."""
+    for ex_id, cells in probe.items():
+        for label, results in cells.items():
+            facade, variant = rows[ex_id][label], results[default_mask(label)]
+            if _normalized(*facade) != _normalized(*variant):
+                sys.exit(f'capture failed: {ex_id}/{label}: the default-state variant differs from the facade output\n'
+                         f'  facade : {_normalized(*facade)[1][:80]!r}\n  variant: {_normalized(*variant)[1][:80]!r}')
+
+
+def build_example(ex, rows, labels, option_data=None):
     """The content of one src/data/examples/<id>.json from the captured rows (a missing row is left out and fails validation)."""
     formats = []
     for i, label in enumerate(labels):
@@ -284,28 +610,48 @@ def build_example(ex, rows, labels):
             entry['output'] = hexdump(raw)
         else:
             entry['error'] = raw.decode('utf-8')
+        entry.update((option_data or {}).get(ex['id'], {}).get(label, {}))
         formats.append(entry)
     return {'id': ex['id'], 'label': ex['label'], 'input': ex['input'], 'formats': formats}
 
 
-def write_outputs(rows, labels, out_dir, hero_path):
+def write_outputs(rows, labels, out_dir, hero_path, option_data=None):
     """Validate every Example, then write the Example files and the hero file; write nothing if anything is wrong.
 
     Returns {example id: (format count, error count)}."""
-    built = [build_example(ex, rows, labels) for ex in EXAMPLES]
+    built = [build_example(ex, rows, labels, option_data) for ex in EXAMPLES]
     ids = [FACADES[l][0] for l in labels]
     problems = [p for b in built for p in validate_example(b, ids)]
     record = next(b for b in built if b['id'] == 'record')
     problems += [f"record/{f['id']}: the hero cannot show an error ({f['error']})" for f in record['formats'] if f['error']]
+    texts = {b['id']: json.dumps(b, indent=2, ensure_ascii=False) + '\n' for b in built}
+    for ex_id, text in texts.items():
+        size = len(text.encode('utf-8'))
+        status = size_status(size)
+        if status == 'fail':
+            problems.append(f'{ex_id}.json is {size // 1024} KB, over the {MAX_FILE_BYTES // 1024} KB limit')
+        elif status == 'warn':
+            print(f'warning: {ex_id}.json is {size // 1024} KB (warn above {WARN_FILE_BYTES // 1024} KB)', file=sys.stderr)
     if problems:
         sys.exit('capture failed:\n  ' + '\n  '.join(problems))
     # The hero keeps its original keys (no 'error') so hero-samples.json stays byte-identical.
     hero = [{k: f[k] for k in ('id', 'label', 'group', 'call', 'language', 'binary', 'output')} for f in record['formats']]
     out_dir.mkdir(parents=True, exist_ok=True)
     for b in built:
-        (out_dir / f"{b['id']}.json").write_text(json.dumps(b, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        (out_dir / f"{b['id']}.json").write_text(texts[b['id']], encoding='utf-8')
     hero_path.write_text(json.dumps(hero, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return {b['id']: (len(b['formats']), sum(1 for f in b['formats'] if f['error'])) for b in built}
+
+
+def run_java(src, cp, specs, requests_text, cwd):
+    """Run the capture program once; a requests file (possibly empty) selects the option rows it also prints."""
+    req = Path(cwd, 'requests.tsv')
+    req.write_text(requests_text)
+    java = Path.home() / 'jdk/default/bin/java'
+    res = subprocess.run([str(java), '-cp', cp, f'-Dhero.requests={req}', str(src), *specs], capture_output=True, text=True, cwd=cwd)
+    if res.returncode:
+        sys.exit(res.stderr)
+    return res.stdout
 
 
 def main():
@@ -321,21 +667,44 @@ def main():
     jars = [str(j) for j in Path.home().glob('.m2/repository/org/apache/juneau/juneau-marshall*/10.0.0-SNAPSHOT/*-10.0.0-SNAPSHOT.jar')]
     cp = ':'.join([cp] + jars)
     specs = [f"{(CORE_PKG if i < CORE_COUNT else RDF_PKG)}.{FACADES[l][0]}:{l}" for i, l in enumerate(labels)]
+    ids = [e['id'] for e in EXAMPLES]
+    option_labels = [l for l in FORMAT_OPTIONS if l in labels]
     with tempfile.TemporaryDirectory() as d:
         src = Path(d, 'HeroCapture.java')
         src.write_text(build_java())
-        java = Path.home() / 'jdk/default/bin/java'
-        res = subprocess.run([str(java), '-cp', cp, str(src), *specs], capture_output=True, text=True, cwd=d)
-    if res.returncode:
-        sys.exit(res.stderr)
-    try:
-        rows = parse_lines(res.stdout)
-    except ValueError as e:
-        sys.exit(str(e))
-    summary = write_outputs(rows, labels, EXAMPLES_DIR, OUT)
+        # Pass A: the facade rows plus the defaults and each single switch of every option cell.
+        out_a = run_java(src, cp, specs, request_lines({l: probe_masks(l) for l in option_labels}, ids), d)
+        try:
+            probe_rows, probe = parse_lines(out_a), parse_option_rows(out_a)
+        except ValueError as e:
+            sys.exit(str(e))
+        check_defaults(probe_rows, probe)
+        relevant_by_cell = {}
+        for ex in EXAMPLES:
+            for label in option_labels:
+                relevant = relevant_toggles(label, probe[ex['id']][label])
+                if relevant:
+                    check_cap(ex['id'], label, relevant)
+                    relevant_by_cell[(ex['id'], label)] = relevant
+        # Pass B: the cross product of the relevant toggles of each cell.
+        out_b = run_java(src, cp, specs, variant_request_lines(relevant_by_cell), d)
+        # The facade rows come from this run, so they and the variants share one JVM (and one set of Object.toString() hashes).
+        try:
+            rows, variants = parse_lines(out_b), parse_option_rows(out_b)
+        except ValueError as e:
+            sys.exit(str(e))
+    option_data = {}
+    for (ex_id, label), relevant in relevant_by_cell.items():
+        ex = next(e for e in EXAMPLES if e['id'] == ex_id)
+        facade_call = call_text(FACADES[label][0], ex['expr'], None)
+        option_data.setdefault(ex_id, {})[label] = build_option_block(label, relevant, variants[ex_id][label], facade_call, ex['expr'])
+    # The check that every stored toggle has a differing pair runs in validate_example (called by write_outputs).
+    summary = write_outputs(rows, labels, EXAMPLES_DIR, OUT, option_data)
     print(f'wrote {len(rows["record"])} samples to {OUT.relative_to(DOCS)}')
     for ex_id, (n, errs) in summary.items():
-        print(f'wrote {ex_id}.json ({n} formats, {errs} errors)')
+        cells = len(option_data.get(ex_id, {}))
+        size = (EXAMPLES_DIR / f'{ex_id}.json').stat().st_size
+        print(f'wrote {ex_id}.json ({n} formats, {errs} errors, {cells} option cells, {size / 1024:.0f} KB)')
 
 
 if __name__ == '__main__':

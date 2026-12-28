@@ -11,7 +11,49 @@
       "language": "json",
       "binary": false,
       "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Json.of(points)",
+          "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().sq().build().write(points)",
+          "output": "{'1':{'x':0,'y':0},'2':{'x':4,'y':3}}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().build().write(points)",
+          "output": "{\n\t\"1\": {\n\t\t\"x\": 0,\n\t\t\"y\": 0\n\t},\n\t\"2\": {\n\t\t\"x\": 4,\n\t\t\"y\": 3\n\t}\n}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().sq().build().write(points)",
+          "output": "{\n\t'1': {\n\t\t'x': 0,\n\t\t'y': 0\n\t},\n\t'2': {\n\t\t'x': 4,\n\t\t'y': 3\n\t}\n}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Json5",
@@ -21,7 +63,49 @@
       "language": "json",
       "binary": false,
       "output": "{'1':{x:0,y:0},'2':{x:4,y:3}}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": true
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(points)",
+          "output": "{\"1\":{x:0,y:0},\"2\":{x:4,y:3}}",
+          "error": null
+        },
+        {
+          "call": "Json5.of(points)",
+          "output": "{'1':{x:0,y:0},'2':{x:4,y:3}}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(points)",
+          "output": "{\n\t\"1\": {\n\t\tx: 0,\n\t\ty: 0\n\t},\n\t\"2\": {\n\t\tx: 4,\n\t\ty: 3\n\t}\n}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().build().write(points)",
+          "output": "{\n\t'1': {\n\t\tx: 0,\n\t\ty: 0\n\t},\n\t'2': {\n\t\tx: 4,\n\t\ty: 3\n\t}\n}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Jsonl",
@@ -31,7 +115,31 @@
       "language": "json",
       "binary": false,
       "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Jsonl.of(points)",
+          "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
+          "error": null
+        },
+        {
+          "call": "JsonlSerializer.create().sq().build().write(points)",
+          "output": "{'1':{'x':0,'y':0},'2':{'x':4,'y':3}}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Json5l",
@@ -41,7 +149,31 @@
       "language": "json",
       "binary": false,
       "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Json5l.of(points)",
+          "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
+          "error": null
+        },
+        {
+          "call": "Json5lSerializer.create().sq().build().write(points)",
+          "output": "{'1':{'x':0,'y':0},'2':{'x':4,'y':3}}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Jcs",
@@ -61,7 +193,49 @@
       "language": "xml",
       "binary": false,
       "output": "<object><_x0031_ _type=\"object\"><x>0</x><y>0</y></_x0031_><_x0032_ _type=\"object\"><x>4</x><y>3</y></_x0032_></object>",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Xml.of(points)",
+          "output": "<object><_x0031_ _type=\"object\"><x>0</x><y>0</y></_x0031_><_x0032_ _type=\"object\"><x>4</x><y>3</y></_x0032_></object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().sq().build().write(points)",
+          "output": "<object><_x0031_ _type='object'><x>0</x><y>0</y></_x0031_><_x0032_ _type='object'><x>4</x><y>3</y></_x0032_></object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().ws().build().write(points)",
+          "output": "<object>\n\t<_x0031_ _type=\"object\">\n\t\t<x>0</x>\n\t\t<y>0</y>\n\t</_x0031_>\n\t<_x0032_ _type=\"object\">\n\t\t<x>4</x>\n\t\t<y>3</y>\n\t</_x0032_>\n</object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().ws().sq().build().write(points)",
+          "output": "<object>\n\t<_x0031_ _type='object'>\n\t\t<x>0</x>\n\t\t<y>0</y>\n\t</_x0031_>\n\t<_x0032_ _type='object'>\n\t\t<x>4</x>\n\t\t<y>3</y>\n\t</_x0032_>\n</object>",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Html",
@@ -71,7 +245,31 @@
       "language": "html",
       "binary": false,
       "output": "<table><tr><td><number>1</number></td><td><table><tr><td>x</td><td>0</td></tr><tr><td>y</td><td>0</td></tr></table></td></tr><tr><td><number>2</number></td><td><table><tr><td>x</td><td>4</td></tr><tr><td>y</td><td>3</td></tr></table></td></tr></table>",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Html.of(points)",
+          "output": "<table><tr><td><number>1</number></td><td><table><tr><td>x</td><td>0</td></tr><tr><td>y</td><td>0</td></tr></table></td></tr><tr><td><number>2</number></td><td><table><tr><td>x</td><td>4</td></tr><tr><td>y</td><td>3</td></tr></table></td></tr></table>",
+          "error": null
+        },
+        {
+          "call": "HtmlSerializer.create().ws().build().write(points)",
+          "output": "<table>\n\t<tr>\n\t\t<td><number>1</number></td>\n\t\t<td>\n\t\t\t<table>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>x</td>\n\t\t\t\t\t<td>0</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>y</td>\n\t\t\t\t\t<td>0</td>\n\t\t\t\t</tr>\n\t\t\t</table>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td><number>2</number></td>\n\t\t<td>\n\t\t\t<table>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>x</td>\n\t\t\t\t\t<td>4</td>\n\t\t\t\t</tr>\n\t\t\t\t<tr>\n\t\t\t\t\t<td>y</td>\n\t\t\t\t\t<td>3</td>\n\t\t\t\t</tr>\n\t\t\t</table>\n\t\t</td>\n\t</tr>\n</table>",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Yaml",
@@ -101,7 +299,49 @@
       "language": "text",
       "binary": false,
       "output": "\n\"1\" = {\n\n\tx = 0\ny = 0\n}\n\"2\" = {\n\n\tx = 4\ny = 3\n}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": true
+        },
+        {
+          "id": "keys",
+          "label": "Unquoted keys",
+          "group": "Quotes",
+          "default": true
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(points)",
+          "output": "\"1\" = {\"x\" = 0,\"y\" = 0},\"2\" = {\"x\" = 4,\"y\" = 3}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(points)",
+          "output": "\"1\" = {x = 0,y = 0},\"2\" = {x = 4,y = 3}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(points)",
+          "output": "\n\"1\" = {\n\n\t\"x\" = 0\n\"y\" = 0\n}\n\"2\" = {\n\n\t\"x\" = 4\n\"y\" = 3\n}",
+          "error": null
+        },
+        {
+          "call": "Hocon.of(points)",
+          "output": "\n\"1\" = {\n\n\tx = 0\ny = 0\n}\n\"2\" = {\n\n\tx = 4\ny = 3\n}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Hjson",
@@ -111,7 +351,49 @@
       "language": "text",
       "binary": false,
       "output": "{\n\"1\": {\n\t\tx: 0\ny: 0}\n\"2\": {\n\t\tx: 4\ny: 3}}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": true
+        },
+        {
+          "id": "keys",
+          "label": "Unquoted keys",
+          "group": "Quotes",
+          "default": true
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(points)",
+          "output": "{\"1\":{\"x\":0,\"y\":0},\"2\":{\"x\":4,\"y\":3}}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(points)",
+          "output": "{\"1\":{x:0,y:0},\"2\":{x:4,y:3}}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(points)",
+          "output": "{\n\"1\": {\n\t\t\"x\": 0\n\"y\": 0}\n\"2\": {\n\t\t\"x\": 4\n\"y\": 3}}",
+          "error": null
+        },
+        {
+          "call": "Hjson.of(points)",
+          "output": "{\n\"1\": {\n\t\tx: 0\ny: 0}\n\"2\": {\n\t\tx: 4\ny: 3}}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Ini",
@@ -121,7 +403,49 @@
       "language": "ini",
       "binary": false,
       "output": "\n[1]\nx = 0\ny = 0\n\n[2]\nx = 4\ny = 3",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "types",
+          "label": "Type names",
+          "group": "Types and namespaces",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Ini.of(points)",
+          "output": "\n[1]\nx = 0\ny = 0\n\n[2]\nx = 4\ny = 3",
+          "error": null
+        },
+        {
+          "call": "IniSerializer.create().addBeanTypes().build().write(points)",
+          "output": "_type = LinkedHashMap\n\n[1]\nx = 0\ny = 0\n\n[2]\nx = 4\ny = 3",
+          "error": null
+        },
+        {
+          "call": "IniSerializer.create().ws().build().write(points)",
+          "output": "\n\n[1]\nx = 0\ny = 0\n\n\n[2]\nx = 4\ny = 3",
+          "error": null
+        },
+        {
+          "call": "IniSerializer.create().ws().addBeanTypes().build().write(points)",
+          "output": "_type = LinkedHashMap\n\n\n[1]\nx = 0\ny = 0\n\n\n[2]\nx = 4\ny = 3",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Cbor",
@@ -181,7 +505,31 @@
       "language": "text",
       "binary": false,
       "output": "(1=(x=0,y=0),2=(x=4,y=3))",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Uon.of(points)",
+          "output": "(1=(x=0,y=0),2=(x=4,y=3))",
+          "error": null
+        },
+        {
+          "call": "UonSerializer.create().ws().build().write(points)",
+          "output": "(\n\t1=(\n\t\tx=0,\n\t\ty=0\n\t),\n\t2=(\n\t\tx=4,\n\t\ty=3\n\t)\n)",
+          "error": null
+        }
+      ]
     },
     {
       "id": "UrlEncoding",
@@ -191,7 +539,31 @@
       "language": "text",
       "binary": false,
       "output": "1=(x=0,y=0)&2=(x=4,y=3)",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "UrlEncoding.of(points)",
+          "output": "1=(x=0,y=0)&2=(x=4,y=3)",
+          "error": null
+        },
+        {
+          "call": "UrlEncodingSerializer.create().ws().build().write(points)",
+          "output": "1=(\n\tx=0,\n\ty=0\n)\n&2=(\n\tx=4,\n\ty=3\n)",
+          "error": null
+        }
+      ]
     },
     {
       "id": "OpenApi",
@@ -210,7 +582,7 @@
       "call": "Csv.of(points)",
       "language": "text",
       "binary": false,
-      "output": "1,2\nHeroCapture$Ex_beanmap$Point@2213639b,HeroCapture$Ex_beanmap$Point@2c26ba07",
+      "output": "1,2\nHeroCapture$Ex_beanmap$Point@56d6a1b1,HeroCapture$Ex_beanmap$Point@1a7163e3",
       "error": null
     },
     {
@@ -340,7 +712,7 @@
       "call": "NTriple.of(points)",
       "language": "text",
       "binary": false,
-      "output": "_:B2ee99a59X2D4c3cX2D4a6eX2Da997X2D4434b98db1c7 <http://www.apache.org/juneaubp/x> \"0\" .\n_:B2ee99a59X2D4c3cX2D4a6eX2Da997X2D4434b98db1c7 <http://www.apache.org/juneaubp/y> \"0\" .\n_:B2aef434fX2D2c2eX2D4420X2D8c17X2Dde80b844d2f1 <http://www.apache.org/juneaubp/x> \"4\" .\n_:B2aef434fX2D2c2eX2D4420X2D8c17X2Dde80b844d2f1 <http://www.apache.org/juneaubp/y> \"3\" .\n_:B4a885849X2D862bX2D46a7X2D8406X2Da11c5a7471ff <http://www.apache.org/juneaubp/_x0031_> _:B2ee99a59X2D4c3cX2D4a6eX2Da997X2D4434b98db1c7 .\n_:B4a885849X2D862bX2D46a7X2D8406X2Da11c5a7471ff <http://www.apache.org/juneaubp/_x0032_> _:B2aef434fX2D2c2eX2D4420X2D8c17X2Dde80b844d2f1 .",
+      "output": "_:Bf0dd557cX2Dc22dX2D44c8X2D9758X2D044ccadc435d <http://www.apache.org/juneaubp/x> \"0\" .\n_:Bf0dd557cX2Dc22dX2D44c8X2D9758X2D044ccadc435d <http://www.apache.org/juneaubp/y> \"0\" .\n_:B80f9b453X2D970dX2D4aceX2Dab57X2D4768268e41d1 <http://www.apache.org/juneaubp/_x0031_> _:Bf0dd557cX2Dc22dX2D44c8X2D9758X2D044ccadc435d .\n_:B80f9b453X2D970dX2D4aceX2Dab57X2D4768268e41d1 <http://www.apache.org/juneaubp/_x0032_> _:B7319f2aeX2D7f4dX2D4a77X2Da8a2X2Db419608b2ffc .\n_:B7319f2aeX2D7f4dX2D4a77X2Da8a2X2Db419608b2ffc <http://www.apache.org/juneaubp/x> \"4\" .\n_:B7319f2aeX2D7f4dX2D4a77X2Da8a2X2Db419608b2ffc <http://www.apache.org/juneaubp/y> \"3\" .",
       "error": null
     },
     {
@@ -350,7 +722,7 @@
       "call": "NQuads.of(points)",
       "language": "text",
       "binary": false,
-      "output": "_:B864c9b57X2D4766X2D4024X2Db263X2Da59ce101d32b <http://www.apache.org/juneaubp/x> \"4\" .\n_:B864c9b57X2D4766X2D4024X2Db263X2Da59ce101d32b <http://www.apache.org/juneaubp/y> \"3\" .\n_:B3b20069aX2D7433X2D4dfcX2Db7b9X2D2e3f92851572 <http://www.apache.org/juneaubp/x> \"0\" .\n_:B3b20069aX2D7433X2D4dfcX2Db7b9X2D2e3f92851572 <http://www.apache.org/juneaubp/y> \"0\" .\n_:B47b54269X2D8a00X2D40e7X2Dad7cX2D1b89d23efcb4 <http://www.apache.org/juneaubp/_x0031_> _:B3b20069aX2D7433X2D4dfcX2Db7b9X2D2e3f92851572 .\n_:B47b54269X2D8a00X2D40e7X2Dad7cX2D1b89d23efcb4 <http://www.apache.org/juneaubp/_x0032_> _:B864c9b57X2D4766X2D4024X2Db263X2Da59ce101d32b .",
+      "output": "_:Bc5609a59X2DdeadX2D49caX2D9ab9X2D6714b08555d3 <http://www.apache.org/juneaubp/x> \"4\" .\n_:Bc5609a59X2DdeadX2D49caX2D9ab9X2D6714b08555d3 <http://www.apache.org/juneaubp/y> \"3\" .\n_:B452a235aX2Dfcf8X2D4301X2Dad27X2D938941b1d9b4 <http://www.apache.org/juneaubp/_x0031_> _:B33fbb093X2D3aa1X2D4f01X2Db8b1X2D0306e3c8f0ea .\n_:B452a235aX2Dfcf8X2D4301X2Dad27X2D938941b1d9b4 <http://www.apache.org/juneaubp/_x0032_> _:Bc5609a59X2DdeadX2D49caX2D9ab9X2D6714b08555d3 .\n_:B33fbb093X2D3aa1X2D4f01X2Db8b1X2D0306e3c8f0ea <http://www.apache.org/juneaubp/x> \"0\" .\n_:B33fbb093X2D3aa1X2D4f01X2Db8b1X2D0306e3c8f0ea <http://www.apache.org/juneaubp/y> \"0\" .",
       "error": null
     },
     {
@@ -390,7 +762,7 @@
       "call": "TriX.of(points)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>875f634a-551c-43d2-9357-de79b579ca1d</id>\n      <uri>http://www.apache.org/juneaubp/_x0031_</uri>\n      <id>9c56ed10-da1b-4b9d-8da0-d2d016ce14bc</id>\n    </triple>\n    <triple>\n      <id>875f634a-551c-43d2-9357-de79b579ca1d</id>\n      <uri>http://www.apache.org/juneaubp/_x0032_</uri>\n      <id>0f1bf78f-3541-4506-ad69-c672f07b0b4a</id>\n    </triple>\n    <triple>\n      <id>0f1bf78f-3541-4506-ad69-c672f07b0b4a</id>\n      <uri>http://www.apache.org/juneaubp/x</uri>\n      <plainLiteral>4</plainLiteral>\n    </triple>\n    <triple>\n      <id>0f1bf78f-3541-4506-ad69-c672f07b0b4a</id>\n      <uri>http://www.apache.org/juneaubp/y</uri>\n      <plainLiteral>3</plainLiteral>\n    </triple>\n    <triple>\n      <id>9c56ed10-da1b-4b9d-8da0-d2d016ce14bc</id>\n      <uri>http://www.apache.org/juneaubp/x</uri>\n      <plainLiteral>0</plainLiteral>\n    </triple>\n    <triple>\n      <id>9c56ed10-da1b-4b9d-8da0-d2d016ce14bc</id>\n      <uri>http://www.apache.org/juneaubp/y</uri>\n      <plainLiteral>0</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>53682ecf-d73e-4c88-b138-acbe2c1efb2f</id>\n      <uri>http://www.apache.org/juneaubp/x</uri>\n      <plainLiteral>0</plainLiteral>\n    </triple>\n    <triple>\n      <id>53682ecf-d73e-4c88-b138-acbe2c1efb2f</id>\n      <uri>http://www.apache.org/juneaubp/y</uri>\n      <plainLiteral>0</plainLiteral>\n    </triple>\n    <triple>\n      <id>68057f1d-ed21-4e3e-b3d4-a68510c30a4c</id>\n      <uri>http://www.apache.org/juneaubp/x</uri>\n      <plainLiteral>4</plainLiteral>\n    </triple>\n    <triple>\n      <id>68057f1d-ed21-4e3e-b3d4-a68510c30a4c</id>\n      <uri>http://www.apache.org/juneaubp/y</uri>\n      <plainLiteral>3</plainLiteral>\n    </triple>\n    <triple>\n      <id>8c4e4cd2-1cb3-46b9-9006-fe7289f7dd97</id>\n      <uri>http://www.apache.org/juneaubp/_x0031_</uri>\n      <id>53682ecf-d73e-4c88-b138-acbe2c1efb2f</id>\n    </triple>\n    <triple>\n      <id>8c4e4cd2-1cb3-46b9-9006-fe7289f7dd97</id>\n      <uri>http://www.apache.org/juneaubp/_x0032_</uri>\n      <id>68057f1d-ed21-4e3e-b3d4-a68510c30a4c</id>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -400,7 +772,7 @@
       "call": "JsonLd.of(points)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:d928fdf1-4b48-4cc4-8be3-8ea9d7d8469d\",\n            \"jp:x\": \"4\",\n            \"jp:y\": \"3\"\n        },\n        {\n            \"@id\": \"_:ef73d6e9-95bf-4c74-ac19-c16a0564e475\",\n            \"jp:_x0031_\": {\n                \"@id\": \"_:194add23-b4b4-45cd-a4ef-622a01efde18\"\n            },\n            \"jp:_x0032_\": {\n                \"@id\": \"_:d928fdf1-4b48-4cc4-8be3-8ea9d7d8469d\"\n            }\n        },\n        {\n            \"@id\": \"_:194add23-b4b4-45cd-a4ef-622a01efde18\",\n            \"jp:x\": \"0\",\n            \"jp:y\": \"0\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:ccea90f6-7686-4ec9-81e7-d9cd6df69cb3\",\n            \"jp:_x0031_\": {\n                \"@id\": \"_:7b8f19e3-855c-46a1-8717-54f6c3eb05be\"\n            },\n            \"jp:_x0032_\": {\n                \"@id\": \"_:640b5c12-e4c2-40ad-b7e2-d138183ca61b\"\n            }\n        },\n        {\n            \"@id\": \"_:7b8f19e3-855c-46a1-8717-54f6c3eb05be\",\n            \"jp:x\": \"0\",\n            \"jp:y\": \"0\"\n        },\n        {\n            \"@id\": \"_:640b5c12-e4c2-40ad-b7e2-d138183ca61b\",\n            \"jp:x\": \"4\",\n            \"jp:y\": \"3\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -410,7 +782,7 @@
       "call": "RdfJson.of(points)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:b92506c3-fe9f-4bae-b8aa-48a48ce64703\" : { \n    \"http://www.apache.org/juneaubp/y\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"0\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/x\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"0\"\n    }\n     ]\n  }\n   ,\n  \"_:af12e9d6-8d41-4e52-851d-b203fa6b6ade\" : { \n    \"http://www.apache.org/juneaubp/y\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"3\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/x\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"4\"\n    }\n     ]\n  }\n   ,\n  \"_:303b0e94-b84c-4fc7-8f93-d74bf164100a\" : { \n    \"http://www.apache.org/juneaubp/_x0031_\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:b92506c3-fe9f-4bae-b8aa-48a48ce64703\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/_x0032_\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:af12e9d6-8d41-4e52-851d-b203fa6b6ade\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:4f558e90-5e68-4ea2-b042-157e116a9828\" : { \n    \"http://www.apache.org/juneaubp/y\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"0\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/x\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"0\"\n    }\n     ]\n  }\n   ,\n  \"_:f46621d3-a345-4a5a-bf17-9be3014edc2a\" : { \n    \"http://www.apache.org/juneaubp/y\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"3\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/x\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"4\"\n    }\n     ]\n  }\n   ,\n  \"_:d27cc75f-3a5e-41bf-bdc9-25381685b88b\" : { \n    \"http://www.apache.org/juneaubp/_x0031_\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:4f558e90-5e68-4ea2-b042-157e116a9828\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/_x0032_\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:f46621d3-a345-4a5a-bf17-9be3014edc2a\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -420,7 +792,7 @@
       "call": "RdfProto.of(points)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5b 12 59 0a 28 12 26 0a 24 35 32 30 37 31 30 36 63 2d 30 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 83 01 12 80 01 0a 28 12 26 0a 24 61 39 39 63 65 62 31 63 ...",
       "error": null
     },
     {
@@ -430,7 +802,7 @@
       "call": "RdfThrift.of(points)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 34 63 30 35 32 34 64 37 2d 34 36 31 39 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 62 32 64 64 38 31 34 36 2d 39 63 31 38 2d ...",
       "error": null
     }
   ]

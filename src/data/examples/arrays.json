@@ -11,7 +11,133 @@
       "language": "json",
       "binary": false,
       "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0000": 0,
+        "0001": 1,
+        "0010": 2,
+        "0011": 3,
+        "0100": 4,
+        "0101": 5,
+        "0110": 6,
+        "0111": 7,
+        "1000": 8,
+        "1001": 9,
+        "1010": 10,
+        "1011": 11,
+        "1100": 12,
+        "1101": 13,
+        "1110": 14,
+        "1111": 15
+      },
+      "results": [
+        {
+          "call": "Json.of(frame)",
+          "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\"data\":[33,72,105],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().sq().build().write(frame)",
+          "output": "{'data':[72,105,33],'matrix':[[1,2],[3,4]],'names':['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().sq().sortCollections().sortMaps().build().write(frame)",
+          "output": "{'data':[33,72,105],'matrix':[[1,2],[3,4]],'names':['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().ws().build().write(frame)",
+          "output": "{\n\t\"data\": [\n\t\t72,\n\t\t105,\n\t\t33\n\t],\n\t\"matrix\": [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\t\"names\": [\n\t\t\"Ada\",\n\t\t\"Alan\"\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\n\t\"data\": [\n\t\t33,\n\t\t72,\n\t\t105\n\t],\n\t\"matrix\": [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\t\"names\": [\n\t\t\"Ada\",\n\t\t\"Alan\"\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().ws().sq().build().write(frame)",
+          "output": "{\n\t'data': [\n\t\t72,\n\t\t105,\n\t\t33\n\t],\n\t'matrix': [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\t'names': [\n\t\t'Ada',\n\t\t'Alan'\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().sq().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\n\t'data': [\n\t\t33,\n\t\t72,\n\t\t105\n\t],\n\t'matrix': [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\t'names': [\n\t\t'Ada',\n\t\t'Alan'\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().sq().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonSerializer.create().ws().sq().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Json5",
@@ -21,7 +147,133 @@
       "language": "json",
       "binary": false,
       "output": "{data:[72,105,33],matrix:[[1,2],[3,4]],names:['Ada','Alan']}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0000": 0,
+        "0001": 1,
+        "0010": 2,
+        "0011": 3,
+        "0100": 4,
+        "0101": 5,
+        "0110": 6,
+        "0111": 7,
+        "1000": 8,
+        "1001": 9,
+        "1010": 10,
+        "1011": 11,
+        "1100": 12,
+        "1101": 13,
+        "1110": 14,
+        "1111": 15
+      },
+      "results": [
+        {
+          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(frame)",
+          "output": "{data:[72,105,33],matrix:[[1,2],[3,4]],names:[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().quoteCharOverride('\"').sortCollections().sortMaps().build().write(frame)",
+          "output": "{data:[33,72,105],matrix:[[1,2],[3,4]],names:[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5Serializer.create().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5.of(frame)",
+          "output": "{data:[72,105,33],matrix:[[1,2],[3,4]],names:['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "{data:[33,72,105],matrix:[[1,2],[3,4]],names:['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5Serializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(frame)",
+          "output": "{\n\tdata: [\n\t\t72,\n\t\t105,\n\t\t33\n\t],\n\tmatrix: [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\tnames: [\n\t\t\"Ada\",\n\t\t\"Alan\"\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').sortCollections().sortMaps().build().write(frame)",
+          "output": "{\n\tdata: [\n\t\t33,\n\t\t72,\n\t\t105\n\t],\n\tmatrix: [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\tnames: [\n\t\t\"Ada\",\n\t\t\"Alan\"\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5Serializer.create().ws().build().write(frame)",
+          "output": "{\n\tdata: [\n\t\t72,\n\t\t105,\n\t\t33\n\t],\n\tmatrix: [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\tnames: [\n\t\t'Ada',\n\t\t'Alan'\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\n\tdata: [\n\t\t33,\n\t\t72,\n\t\t105\n\t],\n\tmatrix: [\n\t\t[\n\t\t\t1,\n\t\t\t2\n\t\t],\n\t\t[\n\t\t\t3,\n\t\t\t4\n\t\t]\n\t],\n\tnames: [\n\t\t'Ada',\n\t\t'Alan'\n\t]\n}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5Serializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Jsonl",
@@ -31,7 +283,79 @@
       "language": "json",
       "binary": false,
       "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "Jsonl.of(frame)",
+          "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "JsonlSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\"data\":[33,72,105],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "JsonlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonlSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonlSerializer.create().sq().build().write(frame)",
+          "output": "{'data':[72,105,33],'matrix':[[1,2],[3,4]],'names':['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "JsonlSerializer.create().sq().sortCollections().sortMaps().build().write(frame)",
+          "output": "{'data':[33,72,105],'matrix':[[1,2],[3,4]],'names':['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "JsonlSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JsonlSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Json5l",
@@ -41,7 +365,79 @@
       "language": "json",
       "binary": false,
       "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "Json5l.of(frame)",
+          "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "Json5lSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\"data\":[33,72,105],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "Json5lSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5lSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5lSerializer.create().sq().build().write(frame)",
+          "output": "{'data':[72,105,33],'matrix':[[1,2],[3,4]],'names':['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "Json5lSerializer.create().sq().sortCollections().sortMaps().build().write(frame)",
+          "output": "{'data':[33,72,105],'matrix':[[1,2],[3,4]],'names':['Ada','Alan']}",
+          "error": null
+        },
+        {
+          "call": "Json5lSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Json5lSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Jcs",
@@ -51,7 +447,49 @@
       "language": "json",
       "binary": false,
       "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Jcs.of(frame)",
+          "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "JcsSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\"data\":[33,72,105],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "JcsSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "JcsSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Xml",
@@ -61,7 +499,79 @@
       "language": "xml",
       "binary": false,
       "output": "<object><data><number>72</number><number>105</number><number>33</number></data><matrix><array><number>1</number><number>2</number></array><array><number>3</number><number>4</number></array></matrix><names><string>Ada</string><string>Alan</string></names></object>",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "Xml.of(frame)",
+          "output": "<object><data><number>72</number><number>105</number><number>33</number></data><matrix><array><number>1</number><number>2</number></array><array><number>3</number><number>4</number></array></matrix><names><string>Ada</string><string>Alan</string></names></object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "<object><data><number>33</number><number>72</number><number>105</number></data><matrix><array><number>1</number><number>2</number></array><array><number>3</number><number>4</number></array></matrix><names><string>Ada</string><string>Alan</string></names></object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; are in module java.base of loader 'bootstrap')"
+        },
+        {
+          "call": "XmlSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; are in module java.base of loader 'bootstrap')"
+        },
+        {
+          "call": "XmlSerializer.create().ws().build().write(frame)",
+          "output": "<object>\n\t<data>\n\t\t<number>72</number>\n\t\t<number>105</number>\n\t\t<number>33</number>\n\t</data>\n\t<matrix>\n\t\t<array>\n\t\t\t<number>1</number>\n\t\t\t<number>2</number>\n\t\t</array>\n\t\t<array>\n\t\t\t<number>3</number>\n\t\t\t<number>4</number>\n\t\t</array>\n\t</matrix>\n\t<names>\n\t\t<string>Ada</string>\n\t\t<string>Alan</string>\n\t</names>\n</object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "<object>\n\t<data>\n\t\t<number>33</number>\n\t\t<number>72</number>\n\t\t<number>105</number>\n\t</data>\n\t<matrix>\n\t\t<array>\n\t\t\t<number>1</number>\n\t\t\t<number>2</number>\n\t\t</array>\n\t\t<array>\n\t\t\t<number>3</number>\n\t\t\t<number>4</number>\n\t\t</array>\n\t</matrix>\n\t<names>\n\t\t<string>Ada</string>\n\t\t<string>Alan</string>\n\t</names>\n</object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; are in module java.base of loader 'bootstrap')"
+        },
+        {
+          "call": "XmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; are in module java.base of loader 'bootstrap')"
+        }
+      ]
     },
     {
       "id": "Html",
@@ -71,7 +581,79 @@
       "language": "html",
       "binary": false,
       "output": "<table><tr><td>data</td><td><ul><li>72</li><li>105</li><li>33</li></ul></td></tr><tr><td>matrix</td><td><ul><li><ul><li>1</li><li>2</li></ul></li><li><ul><li>3</li><li>4</li></ul></li></ul></td></tr><tr><td>names</td><td><ul><li>Ada</li><li>Alan</li></ul></td></tr></table>",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "Html.of(frame)",
+          "output": "<table><tr><td>data</td><td><ul><li>72</li><li>105</li><li>33</li></ul></td></tr><tr><td>matrix</td><td><ul><li><ul><li>1</li><li>2</li></ul></li><li><ul><li>3</li><li>4</li></ul></li></ul></td></tr><tr><td>names</td><td><ul><li>Ada</li><li>Alan</li></ul></td></tr></table>",
+          "error": null
+        },
+        {
+          "call": "HtmlSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "<table><tr><td>data</td><td><ul><li>33</li><li>72</li><li>105</li></ul></td></tr><tr><td>matrix</td><td><ul><li><ul><li>1</li><li>2</li></ul></li><li><ul><li>3</li><li>4</li></ul></li></ul></td></tr><tr><td>names</td><td><ul><li>Ada</li><li>Alan</li></ul></td></tr></table>",
+          "error": null
+        },
+        {
+          "call": "HtmlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HtmlSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HtmlSerializer.create().ws().build().write(frame)",
+          "output": "<table>\n\t<tr>\n\t\t<td>data</td>\n\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>72</li>\n\t\t\t\t<li>105</li>\n\t\t\t\t<li>33</li>\n\t\t\t</ul>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>matrix</td>\n\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li>1</li>\n\t\t\t\t\t\t<li>2</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t\t<li>\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li>3</li>\n\t\t\t\t\t\t<li>4</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t</ul>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>names</td>\n\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>Ada</li>\n\t\t\t\t<li>Alan</li>\n\t\t\t</ul>\n\t\t</td>\n\t</tr>\n</table>",
+          "error": null
+        },
+        {
+          "call": "HtmlSerializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "<table>\n\t<tr>\n\t\t<td>data</td>\n\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>33</li>\n\t\t\t\t<li>72</li>\n\t\t\t\t<li>105</li>\n\t\t\t</ul>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>matrix</td>\n\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li>1</li>\n\t\t\t\t\t\t<li>2</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t\t<li>\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li>3</li>\n\t\t\t\t\t\t<li>4</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t</ul>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>names</td>\n\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>Ada</li>\n\t\t\t\t<li>Alan</li>\n\t\t\t</ul>\n\t\t</td>\n\t</tr>\n</table>",
+          "error": null
+        },
+        {
+          "call": "HtmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HtmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Yaml",
@@ -81,7 +663,49 @@
       "language": "yaml",
       "binary": false,
       "output": "data: \n  - 72\n  - 105\n  - 33\nmatrix: \n  - - 1\n    - 2\n  - - 3\n    - 4\nnames: \n  - Ada\n  - Alan",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Yaml.of(frame)",
+          "output": "data: \n  - 72\n  - 105\n  - 33\nmatrix: \n  - - 1\n    - 2\n  - - 3\n    - 4\nnames: \n  - Ada\n  - Alan",
+          "error": null
+        },
+        {
+          "call": "YamlSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "data: \n  - 33\n  - 72\n  - 105\nmatrix: \n  - - 1\n    - 2\n  - - 3\n    - 4\nnames: \n  - Ada\n  - Alan",
+          "error": null
+        },
+        {
+          "call": "YamlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "YamlSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Toml",
@@ -91,7 +715,31 @@
       "language": "toml",
       "binary": false,
       "output": "data = [72, 105, 33]\nmatrix = [[1, 2], [3, 4]]\nnames = [\"Ada\", \"Alan\"]",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Toml.of(frame)",
+          "output": "data = [72, 105, 33]\nmatrix = [[1, 2], [3, 4]]\nnames = [\"Ada\", \"Alan\"]",
+          "error": null
+        },
+        {
+          "call": "TomlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Hocon",
@@ -101,7 +749,133 @@
       "language": "text",
       "binary": false,
       "output": "\ndata = SGkh\nmatrix = [\n\t\t[\n\t\t\t\t1\n2]\n[\n\t\t\t\t3\n4]]\nnames = [\n\t\tAda\nAlan]",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": true
+        },
+        {
+          "id": "keys",
+          "label": "Unquoted keys",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "strings",
+          "label": "Unquoted strings",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0000": 0,
+        "0001": 1,
+        "0010": 2,
+        "0011": 3,
+        "0100": 4,
+        "0101": 5,
+        "0110": 6,
+        "0111": 7,
+        "1000": 8,
+        "1001": 9,
+        "1010": 10,
+        "1011": 11,
+        "1100": 12,
+        "1101": 13,
+        "1110": 14,
+        "1111": 15
+      },
+      "results": [
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(frame)",
+          "output": "\"data\" = \"SGkh\",\"matrix\" = [[1,2],[3,4]],\"names\" = [\"Ada\",\"Alan\"]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(frame)",
+          "output": "\"data\" = SGkh,\"matrix\" = [[1,2],[3,4]],\"names\" = [Ada,Alan]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(frame)",
+          "output": "data = \"SGkh\",matrix = [[1,2],[3,4]],names = [\"Ada\",\"Alan\"]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(frame)",
+          "output": "data = SGkh,matrix = [[1,2],[3,4]],names = [Ada,Alan]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).build().write(frame)",
+          "output": "\n\"data\" = \"SGkh\"\n\"matrix\" = [\n\t\t[\n\t\t\t\t1\n2]\n[\n\t\t\t\t3\n4]]\n\"names\" = [\n\t\t\"Ada\"\n\"Alan\"]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(frame)",
+          "output": "\n\"data\" = SGkh\n\"matrix\" = [\n\t\t[\n\t\t\t\t1\n2]\n[\n\t\t\t\t3\n4]]\n\"names\" = [\n\t\tAda\nAlan]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).build().write(frame)",
+          "output": "\ndata = \"SGkh\"\nmatrix = [\n\t\t[\n\t\t\t\t1\n2]\n[\n\t\t\t\t3\n4]]\nnames = [\n\t\t\"Ada\"\n\"Alan\"]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Hocon.of(frame)",
+          "output": "\ndata = SGkh\nmatrix = [\n\t\t[\n\t\t\t\t1\n2]\n[\n\t\t\t\t3\n4]]\nnames = [\n\t\tAda\nAlan]",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Hjson",
@@ -111,7 +885,235 @@
       "language": "text",
       "binary": false,
       "output": "{\ndata: [\n\t\t\t72\n105\n33]\nmatrix: [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\nnames: [\n\t\t\tAda\nAlan]}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": true
+        },
+        {
+          "id": "keys",
+          "label": "Unquoted keys",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "strings",
+          "label": "Unquoted strings",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00000": 0,
+        "00001": 1,
+        "00010": 2,
+        "00011": 3,
+        "00100": 4,
+        "00101": 5,
+        "00110": 6,
+        "00111": 7,
+        "01000": 8,
+        "01001": 9,
+        "01010": 10,
+        "01011": 11,
+        "01100": 12,
+        "01101": 13,
+        "01110": 14,
+        "01111": 15,
+        "10000": 16,
+        "10001": 17,
+        "10010": 18,
+        "10011": 19,
+        "10100": 20,
+        "10101": 21,
+        "10110": 22,
+        "10111": 23,
+        "11000": 24,
+        "11001": 25,
+        "11010": 26,
+        "11011": 27,
+        "11100": 28,
+        "11101": 29,
+        "11110": 30,
+        "11111": 31
+      },
+      "results": [
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(frame)",
+          "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).sortCollections().sortMaps().build().write(frame)",
+          "output": "{\"data\":[33,72,105],\"matrix\":[[1,2],[3,4]],\"names\":[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(frame)",
+          "output": "{\"data\":[72,105,33],\"matrix\":[[1,2],[3,4]],\"names\":[Ada,Alan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).sortCollections().sortMaps().build().write(frame)",
+          "output": "{\"data\":[33,72,105],\"matrix\":[[1,2],[3,4]],\"names\":[Ada,Alan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(frame)",
+          "output": "{data:[72,105,33],matrix:[[1,2],[3,4]],names:[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).sortCollections().sortMaps().build().write(frame)",
+          "output": "{data:[33,72,105],matrix:[[1,2],[3,4]],names:[\"Ada\",\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(frame)",
+          "output": "{data:[72,105,33],matrix:[[1,2],[3,4]],names:[Ada,Alan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().sortCollections().sortMaps().build().write(frame)",
+          "output": "{data:[33,72,105],matrix:[[1,2],[3,4]],names:[Ada,Alan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(frame)",
+          "output": "{\n\"data\": [\n\t\t\t72\n105\n33]\n\"matrix\": [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\n\"names\": [\n\t\t\t\"Ada\"\n\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).sortCollections().sortMaps().build().write(frame)",
+          "output": "{\n\"data\": [\n\t\t\t33\n72\n105]\n\"matrix\": [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\n\"names\": [\n\t\t\t\"Ada\"\n\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(frame)",
+          "output": "{\n\"data\": [\n\t\t\t72\n105\n33]\n\"matrix\": [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\n\"names\": [\n\t\t\tAda\nAlan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).sortCollections().sortMaps().build().write(frame)",
+          "output": "{\n\"data\": [\n\t\t\t33\n72\n105]\n\"matrix\": [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\n\"names\": [\n\t\t\tAda\nAlan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(frame)",
+          "output": "{\ndata: [\n\t\t\t72\n105\n33]\nmatrix: [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\nnames: [\n\t\t\t\"Ada\"\n\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).sortCollections().sortMaps().build().write(frame)",
+          "output": "{\ndata: [\n\t\t\t33\n72\n105]\nmatrix: [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\nnames: [\n\t\t\t\"Ada\"\n\"Alan\"]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "Hjson.of(frame)",
+          "output": "{\ndata: [\n\t\t\t72\n105\n33]\nmatrix: [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\nnames: [\n\t\t\tAda\nAlan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "{\ndata: [\n\t\t\t33\n72\n105]\nmatrix: [\n\t\t\t[\n\t\t\t\t\t1\n2]\n[\n\t\t\t\t\t3\n4]]\nnames: [\n\t\t\tAda\nAlan]}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "HjsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Ini",
@@ -121,7 +1123,49 @@
       "language": "ini",
       "binary": false,
       "output": "data = [72,105,33]\nmatrix = [[1,2],[3,4]]\nnames = ['Ada','Alan']",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "types",
+          "label": "Type names",
+          "group": "Types and namespaces",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Ini.of(frame)",
+          "output": "data = [72,105,33]\nmatrix = [[1,2],[3,4]]\nnames = ['Ada','Alan']",
+          "error": null
+        },
+        {
+          "call": "IniSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "IniSerializer.create().addBeanTypes().build().write(frame)",
+          "output": "_type = Frame\ndata = [72,105,33]\nmatrix = [[1,2],[3,4]]\nnames = ['Ada','Alan']",
+          "error": null
+        },
+        {
+          "call": "IniSerializer.create().addBeanTypes().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "Cbor",
@@ -160,7 +1204,7 @@
       "call": "Protobuf.of(frame)",
       "language": "text",
       "binary": true,
-      "output": "0a 03 48 69 21 12 0a 5b 49 40 37 64 65 65 38 33 35 12 0b 5b 49 40 31 62 35 37 63 33 34 35 1a 03 41 64 61 1a 04 41 6c 61 6e",
+      "output": "0a 03 48 69 21 12 0b 5b 49 40 35 66 34 30 39 38 37 32 12 0b 5b 49 40 35 34 37 61 61 61 33 32 1a 03 41 64 61 1a 04 41 6c 61 6e",
       "error": null
     },
     {
@@ -181,7 +1225,79 @@
       "language": "text",
       "binary": false,
       "output": "(data=@(72,105,33),matrix=@(@(1,2),@(3,4)),names=@(Ada,Alan))",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "Uon.of(frame)",
+          "output": "(data=@(72,105,33),matrix=@(@(1,2),@(3,4)),names=@(Ada,Alan))",
+          "error": null
+        },
+        {
+          "call": "UonSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "(data=@(33,72,105),matrix=@(@(1,2),@(3,4)),names=@(Ada,Alan))",
+          "error": null
+        },
+        {
+          "call": "UonSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "UonSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "UonSerializer.create().ws().build().write(frame)",
+          "output": "(\n\tdata=@(\n\t\t72,\n\t\t105,\n\t\t33\n\t),\n\tmatrix=@(\n\t\t@(\n\t\t\t1,\n\t\t\t2\n\t\t),\n\t\t@(\n\t\t\t3,\n\t\t\t4\n\t\t)\n\t),\n\tnames=@(\n\t\tAda,\n\t\tAlan\n\t)\n)",
+          "error": null
+        },
+        {
+          "call": "UonSerializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "(\n\tdata=@(\n\t\t33,\n\t\t72,\n\t\t105\n\t),\n\tmatrix=@(\n\t\t@(\n\t\t\t1,\n\t\t\t2\n\t\t),\n\t\t@(\n\t\t\t3,\n\t\t\t4\n\t\t)\n\t),\n\tnames=@(\n\t\tAda,\n\t\tAlan\n\t)\n)",
+          "error": null
+        },
+        {
+          "call": "UonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "UonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "UrlEncoding",
@@ -191,7 +1307,79 @@
       "language": "text",
       "binary": false,
       "output": "data=@(72,105,33)&matrix=@(@(1,2),@(3,4))&names=@(Ada,Alan)",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "trim",
+          "label": "Trim empty collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        },
+        {
+          "id": "sortcm",
+          "label": "Sort collections and maps",
+          "group": "Nulls and sorting",
+          "default": false
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "UrlEncoding.of(frame)",
+          "output": "data=@(72,105,33)&matrix=@(@(1,2),@(3,4))&names=@(Ada,Alan)",
+          "error": null
+        },
+        {
+          "call": "UrlEncodingSerializer.create().sortCollections().sortMaps().build().write(frame)",
+          "output": "data=@(33,72,105)&matrix=@(@(1,2),@(3,4))&names=@(Ada,Alan)",
+          "error": null
+        },
+        {
+          "call": "UrlEncodingSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "UrlEncodingSerializer.create().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "UrlEncodingSerializer.create().ws().build().write(frame)",
+          "output": "data=@(\n\t72,\n\t105,\n\t33\n)\n&matrix=@(\n\t@(\n\t\t1,\n\t\t2\n\t),\n\t@(\n\t\t3,\n\t\t4\n\t)\n)\n&names=@(\n\tAda,\n\tAlan\n)",
+          "error": null
+        },
+        {
+          "call": "UrlEncodingSerializer.create().ws().sortCollections().sortMaps().build().write(frame)",
+          "output": "data=@(\n\t33,\n\t72,\n\t105\n)\n&matrix=@(\n\t@(\n\t\t1,\n\t\t2\n\t),\n\t@(\n\t\t3,\n\t\t4\n\t)\n)\n&names=@(\n\tAda,\n\tAlan\n)",
+          "error": null
+        },
+        {
+          "call": "UrlEncodingSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        },
+        {
+          "call": "UrlEncodingSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().sortCollections().sortMaps().build().write(frame)",
+          "output": "",
+          "error": "SerializeException: Could not call getValue() on property 'data' of class 'HeroCapture$Ex_arrays$Frame', exception = class [B cannot be cast to class [Ljava.lang.Object; ([B and [Ljava.lang.Object; ar"
+        }
+      ]
     },
     {
       "id": "OpenApi",
@@ -210,7 +1398,7 @@
       "call": "Csv.of(frame)",
       "language": "text",
       "binary": false,
-      "output": "data,matrix,names\nSGkh,[[I@6e02721d,[Ljava.lang.String;@902fdbe",
+      "output": "data,matrix,names\nSGkh,[[I@472c9f88,[Ljava.lang.String;@37a67cf",
       "error": null
     },
     {
@@ -340,7 +1528,7 @@
       "call": "NTriple.of(frame)",
       "language": "text",
       "binary": false,
-      "output": "_:B478e0417X2Db2ffX2D49dbX2Db41eX2Defa8a59b26e5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"2\" .\n_:B478e0417X2Db2ffX2D49dbX2Db41eX2Defa8a59b26e5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"1\" .\n_:B478e0417X2Db2ffX2D49dbX2Db41eX2Defa8a59b26e5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B01b59f32X2D50e9X2D419dX2D9021X2D4cdfbc05088e <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"Alan\" .\n_:B01b59f32X2D50e9X2D419dX2D9021X2D4cdfbc05088e <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"Ada\" .\n_:B01b59f32X2D50e9X2D419dX2D9021X2D4cdfbc05088e <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Befca109eX2D00b9X2D4e8fX2Dba12X2Dd4f952233c2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> \"33\" .\n_:Befca109eX2D00b9X2D4e8fX2Dba12X2Dd4f952233c2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"105\" .\n_:Befca109eX2D00b9X2D4e8fX2Dba12X2Dd4f952233c2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"72\" .\n_:Befca109eX2D00b9X2D4e8fX2Dba12X2Dd4f952233c2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B165f3ec0X2D4910X2D4a2bX2D8ef7X2D2090fc83c432 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"4\" .\n_:B165f3ec0X2D4910X2D4a2bX2D8ef7X2D2090fc83c432 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"3\" .\n_:B165f3ec0X2D4910X2D4a2bX2D8ef7X2D2090fc83c432 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B65d59814X2De2a3X2D4c0bX2Da6a7X2Df2e6dd46d776 <http://www.apache.org/juneaubp/data> _:Befca109eX2D00b9X2D4e8fX2Dba12X2Dd4f952233c2f .\n_:B65d59814X2De2a3X2D4c0bX2Da6a7X2Df2e6dd46d776 <http://www.apache.org/juneaubp/matrix> _:Bfa6f44beX2Dcf34X2D45ecX2D97bbX2Dcc3060b222b7 .\n_:B65d59814X2De2a3X2D4c0bX2Da6a7X2Df2e6dd46d776 <http://www.apache.org/juneaubp/names> _:B01b59f32X2D50e9X2D419dX2D9021X2D4cdfbc05088e .\n_:Bfa6f44beX2Dcf34X2D45ecX2D97bbX2Dcc3060b222b7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B165f3ec0X2D4910X2D4a2bX2D8ef7X2D2090fc83c432 .\n_:Bfa6f44beX2Dcf34X2D45ecX2D97bbX2Dcc3060b222b7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B478e0417X2Db2ffX2D49dbX2Db41eX2Defa8a59b26e5 .\n_:Bfa6f44beX2Dcf34X2D45ecX2D97bbX2Dcc3060b222b7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
+      "output": "_:B3c555bf3X2D4663X2D42e1X2Dab5fX2D3bce748fa1dc <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"2\" .\n_:B3c555bf3X2D4663X2D42e1X2Dab5fX2D3bce748fa1dc <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"1\" .\n_:B3c555bf3X2D4663X2D42e1X2Dab5fX2D3bce748fa1dc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B220fa1daX2D7c1fX2D4f20X2D91baX2D4911da2dc10a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> \"33\" .\n_:B220fa1daX2D7c1fX2D4f20X2D91baX2D4911da2dc10a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"105\" .\n_:B220fa1daX2D7c1fX2D4f20X2D91baX2D4911da2dc10a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"72\" .\n_:B220fa1daX2D7c1fX2D4f20X2D91baX2D4911da2dc10a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B71f955a8X2D5554X2D413fX2Db10eX2D065f9932f83d <http://www.apache.org/juneaubp/data> _:B220fa1daX2D7c1fX2D4f20X2D91baX2D4911da2dc10a .\n_:B71f955a8X2D5554X2D413fX2Db10eX2D065f9932f83d <http://www.apache.org/juneaubp/matrix> _:Bb81a3dcbX2Dfc62X2D4b6cX2Dbd32X2D653b60800ce2 .\n_:B71f955a8X2D5554X2D413fX2Db10eX2D065f9932f83d <http://www.apache.org/juneaubp/names> _:Bb866411dX2D3683X2D4165X2D8b5fX2Dde211ecfc390 .\n_:Bb866411dX2D3683X2D4165X2D8b5fX2Dde211ecfc390 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"Alan\" .\n_:Bb866411dX2D3683X2D4165X2D8b5fX2Dde211ecfc390 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"Ada\" .\n_:Bb866411dX2D3683X2D4165X2D8b5fX2Dde211ecfc390 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Ba6e0f935X2D1dfdX2D4dbcX2Dacf7X2Dbfdd44a0e91a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"4\" .\n_:Ba6e0f935X2D1dfdX2D4dbcX2Dacf7X2Dbfdd44a0e91a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"3\" .\n_:Ba6e0f935X2D1dfdX2D4dbcX2Dacf7X2Dbfdd44a0e91a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Bb81a3dcbX2Dfc62X2D4b6cX2Dbd32X2D653b60800ce2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Ba6e0f935X2D1dfdX2D4dbcX2Dacf7X2Dbfdd44a0e91a .\n_:Bb81a3dcbX2Dfc62X2D4b6cX2Dbd32X2D653b60800ce2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B3c555bf3X2D4663X2D42e1X2Dab5fX2D3bce748fa1dc .\n_:Bb81a3dcbX2Dfc62X2D4b6cX2Dbd32X2D653b60800ce2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
       "error": null
     },
     {
@@ -350,7 +1538,7 @@
       "call": "NQuads.of(frame)",
       "language": "text",
       "binary": false,
-      "output": "_:B4a642dc6X2D7103X2D42faX2Dbc60X2D7dbd508250f5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"2\" .\n_:B4a642dc6X2D7103X2D42faX2Dbc60X2D7dbd508250f5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"1\" .\n_:B4a642dc6X2D7103X2D42faX2Dbc60X2D7dbd508250f5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B9bebb9c9X2D8e35X2D47d4X2D8fd6X2Dbcf1128576fb <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"4\" .\n_:B9bebb9c9X2D8e35X2D47d4X2D8fd6X2Dbcf1128576fb <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"3\" .\n_:B9bebb9c9X2D8e35X2D47d4X2D8fd6X2Dbcf1128576fb <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Be7647bb3X2D3fa0X2D489eX2D8923X2D6118e91163ef <http://www.apache.org/juneaubp/data> _:Bec5358e3X2D7be9X2D4f3aX2D8f16X2Daa61cc9b614f .\n_:Be7647bb3X2D3fa0X2D489eX2D8923X2D6118e91163ef <http://www.apache.org/juneaubp/matrix> _:Be54897b2X2D1bbbX2D434cX2Db718X2Dff656601aedc .\n_:Be7647bb3X2D3fa0X2D489eX2D8923X2D6118e91163ef <http://www.apache.org/juneaubp/names> _:B18bd7a16X2D84c4X2D4218X2Db585X2D1fd3a3802bef .\n_:Bec5358e3X2D7be9X2D4f3aX2D8f16X2Daa61cc9b614f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> \"33\" .\n_:Bec5358e3X2D7be9X2D4f3aX2D8f16X2Daa61cc9b614f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"105\" .\n_:Bec5358e3X2D7be9X2D4f3aX2D8f16X2Daa61cc9b614f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"72\" .\n_:Bec5358e3X2D7be9X2D4f3aX2D8f16X2Daa61cc9b614f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B18bd7a16X2D84c4X2D4218X2Db585X2D1fd3a3802bef <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"Alan\" .\n_:B18bd7a16X2D84c4X2D4218X2Db585X2D1fd3a3802bef <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"Ada\" .\n_:B18bd7a16X2D84c4X2D4218X2Db585X2D1fd3a3802bef <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Be54897b2X2D1bbbX2D434cX2Db718X2Dff656601aedc <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B9bebb9c9X2D8e35X2D47d4X2D8fd6X2Dbcf1128576fb .\n_:Be54897b2X2D1bbbX2D434cX2Db718X2Dff656601aedc <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B4a642dc6X2D7103X2D42faX2Dbc60X2D7dbd508250f5 .\n_:Be54897b2X2D1bbbX2D434cX2Db718X2Dff656601aedc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
+      "output": "_:Bebb9933aX2Db5aaX2D401cX2Dbc32X2D3f27605b5a4e <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> \"33\" .\n_:Bebb9933aX2Db5aaX2D401cX2Dbc32X2D3f27605b5a4e <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"105\" .\n_:Bebb9933aX2Db5aaX2D401cX2Dbc32X2D3f27605b5a4e <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"72\" .\n_:Bebb9933aX2Db5aaX2D401cX2Dbc32X2D3f27605b5a4e <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B290f34c6X2Ddef9X2D4e0dX2D8545X2D06b1c22cb3f8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B830ed010X2D635fX2D4c29X2Da127X2D32dfa5c2340a .\n_:B290f34c6X2Ddef9X2D4e0dX2D8545X2D06b1c22cb3f8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B72fe9ab7X2Dc82cX2D443eX2D81d7X2D8216dcc8d48a .\n_:B290f34c6X2Ddef9X2D4e0dX2D8545X2D06b1c22cb3f8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B3b7294d5X2D85b9X2D4c10X2Dad8cX2Dd288bcb8b954 <http://www.apache.org/juneaubp/data> _:Bebb9933aX2Db5aaX2D401cX2Dbc32X2D3f27605b5a4e .\n_:B3b7294d5X2D85b9X2D4c10X2Dad8cX2Dd288bcb8b954 <http://www.apache.org/juneaubp/matrix> _:B290f34c6X2Ddef9X2D4e0dX2D8545X2D06b1c22cb3f8 .\n_:B3b7294d5X2D85b9X2D4c10X2Dad8cX2Dd288bcb8b954 <http://www.apache.org/juneaubp/names> _:Bc2cc0d6cX2D9fdbX2D45aaX2D99b7X2D5f3798280422 .\n_:B830ed010X2D635fX2D4c29X2Da127X2D32dfa5c2340a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"4\" .\n_:B830ed010X2D635fX2D4c29X2Da127X2D32dfa5c2340a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"3\" .\n_:B830ed010X2D635fX2D4c29X2Da127X2D32dfa5c2340a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B72fe9ab7X2Dc82cX2D443eX2D81d7X2D8216dcc8d48a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"2\" .\n_:B72fe9ab7X2Dc82cX2D443eX2D81d7X2D8216dcc8d48a <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"1\" .\n_:B72fe9ab7X2Dc82cX2D443eX2D81d7X2D8216dcc8d48a <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Bc2cc0d6cX2D9fdbX2D45aaX2D99b7X2D5f3798280422 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> \"Alan\" .\n_:Bc2cc0d6cX2D9fdbX2D45aaX2D99b7X2D5f3798280422 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> \"Ada\" .\n_:Bc2cc0d6cX2D9fdbX2D45aaX2D99b7X2D5f3798280422 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
       "error": null
     },
     {
@@ -390,7 +1578,7 @@
       "call": "TriX.of(frame)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>4bec2415-a16d-4aaa-a871-2727c6dfacd6</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>b057ab2b-5119-443b-b15d-3b6ab1f22173</id>\n    </triple>\n    <triple>\n      <id>4bec2415-a16d-4aaa-a871-2727c6dfacd6</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>ed5dc64b-16c3-48bf-9e31-8b99eb364748</id>\n    </triple>\n    <triple>\n      <id>4bec2415-a16d-4aaa-a871-2727c6dfacd6</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>68c7e178-e709-4117-81df-695b58bd5030</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_3</uri>\n      <plainLiteral>33</plainLiteral>\n    </triple>\n    <triple>\n      <id>68c7e178-e709-4117-81df-695b58bd5030</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>105</plainLiteral>\n    </triple>\n    <triple>\n      <id>68c7e178-e709-4117-81df-695b58bd5030</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>72</plainLiteral>\n    </triple>\n    <triple>\n      <id>68c7e178-e709-4117-81df-695b58bd5030</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>c30299f7-7ce1-483a-8f31-740674b5a797</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>Alan</plainLiteral>\n    </triple>\n    <triple>\n      <id>c30299f7-7ce1-483a-8f31-740674b5a797</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n    <triple>\n      <id>c30299f7-7ce1-483a-8f31-740674b5a797</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>b057ab2b-5119-443b-b15d-3b6ab1f22173</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>4</plainLiteral>\n    </triple>\n    <triple>\n      <id>b057ab2b-5119-443b-b15d-3b6ab1f22173</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>3</plainLiteral>\n    </triple>\n    <triple>\n      <id>b057ab2b-5119-443b-b15d-3b6ab1f22173</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>34bb8c38-6494-4a9e-a0fc-2afdb4c7621d</id>\n      <uri>http://www.apache.org/juneaubp/data</uri>\n      <id>68c7e178-e709-4117-81df-695b58bd5030</id>\n    </triple>\n    <triple>\n      <id>34bb8c38-6494-4a9e-a0fc-2afdb4c7621d</id>\n      <uri>http://www.apache.org/juneaubp/matrix</uri>\n      <id>4bec2415-a16d-4aaa-a871-2727c6dfacd6</id>\n    </triple>\n    <triple>\n      <id>34bb8c38-6494-4a9e-a0fc-2afdb4c7621d</id>\n      <uri>http://www.apache.org/juneaubp/names</uri>\n      <id>c30299f7-7ce1-483a-8f31-740674b5a797</id>\n    </triple>\n    <triple>\n      <id>ed5dc64b-16c3-48bf-9e31-8b99eb364748</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>2</plainLiteral>\n    </triple>\n    <triple>\n      <id>ed5dc64b-16c3-48bf-9e31-8b99eb364748</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>1</plainLiteral>\n    </triple>\n    <triple>\n      <id>ed5dc64b-16c3-48bf-9e31-8b99eb364748</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>8574b77d-8dbf-47ce-a8e3-0a9d027f6861</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_3</uri>\n      <plainLiteral>33</plainLiteral>\n    </triple>\n    <triple>\n      <id>8574b77d-8dbf-47ce-a8e3-0a9d027f6861</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>105</plainLiteral>\n    </triple>\n    <triple>\n      <id>8574b77d-8dbf-47ce-a8e3-0a9d027f6861</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>72</plainLiteral>\n    </triple>\n    <triple>\n      <id>8574b77d-8dbf-47ce-a8e3-0a9d027f6861</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>3f8d31bb-ec8e-4b6e-99c1-0e219f1dc888</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>2f209495-0335-4c98-992a-8b44b105d726</id>\n    </triple>\n    <triple>\n      <id>3f8d31bb-ec8e-4b6e-99c1-0e219f1dc888</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>2bf11d12-3edb-4c17-96d0-609ab30e3ff8</id>\n    </triple>\n    <triple>\n      <id>3f8d31bb-ec8e-4b6e-99c1-0e219f1dc888</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>e6c0a356-aa6d-481e-b5fe-27d5ea63c947</id>\n      <uri>http://www.apache.org/juneaubp/data</uri>\n      <id>8574b77d-8dbf-47ce-a8e3-0a9d027f6861</id>\n    </triple>\n    <triple>\n      <id>e6c0a356-aa6d-481e-b5fe-27d5ea63c947</id>\n      <uri>http://www.apache.org/juneaubp/matrix</uri>\n      <id>3f8d31bb-ec8e-4b6e-99c1-0e219f1dc888</id>\n    </triple>\n    <triple>\n      <id>e6c0a356-aa6d-481e-b5fe-27d5ea63c947</id>\n      <uri>http://www.apache.org/juneaubp/names</uri>\n      <id>fc5b86c6-50c0-4184-8fa1-04b4a406908e</id>\n    </triple>\n    <triple>\n      <id>2f209495-0335-4c98-992a-8b44b105d726</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>4</plainLiteral>\n    </triple>\n    <triple>\n      <id>2f209495-0335-4c98-992a-8b44b105d726</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>3</plainLiteral>\n    </triple>\n    <triple>\n      <id>2f209495-0335-4c98-992a-8b44b105d726</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>fc5b86c6-50c0-4184-8fa1-04b4a406908e</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>Alan</plainLiteral>\n    </triple>\n    <triple>\n      <id>fc5b86c6-50c0-4184-8fa1-04b4a406908e</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n    <triple>\n      <id>fc5b86c6-50c0-4184-8fa1-04b4a406908e</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>2bf11d12-3edb-4c17-96d0-609ab30e3ff8</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <plainLiteral>2</plainLiteral>\n    </triple>\n    <triple>\n      <id>2bf11d12-3edb-4c17-96d0-609ab30e3ff8</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <plainLiteral>1</plainLiteral>\n    </triple>\n    <triple>\n      <id>2bf11d12-3edb-4c17-96d0-609ab30e3ff8</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -400,7 +1588,7 @@
       "call": "JsonLd.of(frame)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:e281e70b-e8d5-4da5-bc3c-a89743c6e5e6\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"4\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"3\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:129e3ff6-4666-4473-b747-18b0a7fdc878\",\n            \"jp:data\": {\n                \"@id\": \"_:b17658a3-c0ac-4f4f-8e11-0deca5de577c\"\n            },\n            \"jp:matrix\": {\n                \"@id\": \"_:9dd2c8ff-28b3-4066-989e-abd07b5de763\"\n            },\n            \"jp:names\": {\n                \"@id\": \"_:9170d19e-2c38-4610-adc8-539a1e54aaef\"\n            }\n        },\n        {\n            \"@id\": \"_:b17658a3-c0ac-4f4f-8e11-0deca5de577c\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_3\": \"33\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"105\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"72\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:9dd2c8ff-28b3-4066-989e-abd07b5de763\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:e281e70b-e8d5-4da5-bc3c-a89743c6e5e6\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:c943d7ca-542e-4fe0-aa0d-d3c90ee5bf1f\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:9170d19e-2c38-4610-adc8-539a1e54aaef\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"Alan\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"Ada\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:c943d7ca-542e-4fe0-aa0d-d3c90ee5bf1f\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"2\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"1\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:a7f184fa-7ea0-4a91-944c-915da791cc99\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_3\": \"33\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"105\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"72\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:8456773a-34ac-4cd6-a78d-84cbba99a047\",\n            \"jp:data\": {\n                \"@id\": \"_:a7f184fa-7ea0-4a91-944c-915da791cc99\"\n            },\n            \"jp:matrix\": {\n                \"@id\": \"_:54746513-fd01-4328-a0fd-6ccea0c0344c\"\n            },\n            \"jp:names\": {\n                \"@id\": \"_:d77e8907-1779-4fd8-b1d0-3fbcfd233204\"\n            }\n        },\n        {\n            \"@id\": \"_:54746513-fd01-4328-a0fd-6ccea0c0344c\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:10987225-8cb2-4e2c-9298-6b6e13e6b900\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:e488d5ff-0866-464f-8b50-710feae7e069\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:d77e8907-1779-4fd8-b1d0-3fbcfd233204\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"Alan\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"Ada\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:e488d5ff-0866-464f-8b50-710feae7e069\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"2\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"1\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:10987225-8cb2-4e2c-9298-6b6e13e6b900\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": \"4\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": \"3\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -410,7 +1598,7 @@
       "call": "RdfJson.of(frame)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:8b7725db-34df-46e8-85d7-bb49552a8d52\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"1\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"2\"\n    }\n     ]\n  }\n   ,\n  \"_:2c60a977-8bcd-4b3e-938b-dabc305478b2\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:8b7725db-34df-46e8-85d7-bb49552a8d52\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:c6d4689b-cfb8-4362-990c-fcb9471b5399\"\n    }\n     ]\n  }\n   ,\n  \"_:78285d22-c803-4d30-a604-4b511507a14d\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Alan\"\n    }\n     ]\n  }\n   ,\n  \"_:c11f7f89-c956-494d-abb5-daddfe6be94c\" : { \n    \"http://www.apache.org/juneaubp/matrix\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:2c60a977-8bcd-4b3e-938b-dabc305478b2\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/names\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:78285d22-c803-4d30-a604-4b511507a14d\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/data\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:c714bcdd-e15e-4ba1-b481-a889aece364a\"\n    }\n     ]\n  }\n   ,\n  \"_:c714bcdd-e15e-4ba1-b481-a889aece364a\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_3\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"33\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"72\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"105\"\n    }\n     ]\n  }\n   ,\n  \"_:c6d4689b-cfb8-4362-990c-fcb9471b5399\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"3\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"4\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:a2392945-b9dd-4b6c-807c-c9a3f1db3fb3\" : { \n    \"http://www.apache.org/juneaubp/matrix\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:00048bf7-1bef-4f9a-85c6-5ada5fac587f\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/names\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:6ddee9d4-c8ed-4a03-a1bd-ec951f4746b5\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/data\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:66545058-ee8d-42a2-852b-8af1e6264066\"\n    }\n     ]\n  }\n   ,\n  \"_:66545058-ee8d-42a2-852b-8af1e6264066\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_3\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"33\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"72\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"105\"\n    }\n     ]\n  }\n   ,\n  \"_:12d6349e-19f9-4b5c-9f22-d778f3c3a4d6\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"1\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"2\"\n    }\n     ]\n  }\n   ,\n  \"_:00048bf7-1bef-4f9a-85c6-5ada5fac587f\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:12d6349e-19f9-4b5c-9f22-d778f3c3a4d6\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:79e20254-d7d2-4052-802b-8af92657874e\"\n    }\n     ]\n  }\n   ,\n  \"_:79e20254-d7d2-4052-802b-8af92657874e\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"3\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"4\"\n    }\n     ]\n  }\n   ,\n  \"_:6ddee9d4-c8ed-4a03-a1bd-ec951f4746b5\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Alan\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -420,7 +1608,7 @@
       "call": "RdfProto.of(frame)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 8a 01 12 87 01 0a 28 12 26 0a 24 35 30 34 35 66 66 65 31 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 68 12 66 0a 28 12 26 0a 24 64 35 32 34 38 61 37 65 2d 62 ...",
       "error": null
     },
     {
@@ -430,7 +1618,7 @@
       "call": "RdfThrift.of(frame)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 30 31 36 39 34 32 31 31 2d 33 61 36 62 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 30 66 66 32 37 61 61 32 2d 65 30 36 38 2d ...",
       "error": null
     }
   ]

@@ -55,3 +55,45 @@
   margin-bottom: 0.5rem;
   color: var(--ifm-color-emphasis-700);
 }
+
+/* Option toggles for the selected format; rendered only when the format has options. */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 var(--ifm-leading);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: var(--ifm-global-radius);
+}
+
+.options legend {
+  padding: 0 0.4rem;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.groupCaption {
+  font-size: 0.8rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.optionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.optionLabel:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

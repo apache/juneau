@@ -11,7 +11,49 @@
       "language": "json",
       "binary": false,
       "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Json.of(order)",
+          "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().sq().build().write(order)",
+          "output": "{'item':'Widget','price':'$19.99'}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().build().write(order)",
+          "output": "{\n\t\"item\": \"Widget\",\n\t\"price\": \"$19.99\"\n}",
+          "error": null
+        },
+        {
+          "call": "JsonSerializer.create().ws().sq().build().write(order)",
+          "output": "{\n\t'item': 'Widget',\n\t'price': '$19.99'\n}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Json5",
@@ -21,7 +63,49 @@
       "language": "json",
       "binary": false,
       "output": "{item:'Widget',price:'$19.99'}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        },
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": true
+        }
+      ],
+      "variants": {
+        "00": 0,
+        "01": 1,
+        "10": 2,
+        "11": 3
+      },
+      "results": [
+        {
+          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(order)",
+          "output": "{item:\"Widget\",price:\"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "Json5.of(order)",
+          "output": "{item:'Widget',price:'$19.99'}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(order)",
+          "output": "{\n\titem: \"Widget\",\n\tprice: \"$19.99\"\n}",
+          "error": null
+        },
+        {
+          "call": "Json5Serializer.create().ws().build().write(order)",
+          "output": "{\n\titem: 'Widget',\n\tprice: '$19.99'\n}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Jsonl",
@@ -31,7 +115,31 @@
       "language": "json",
       "binary": false,
       "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Jsonl.of(order)",
+          "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "JsonlSerializer.create().sq().build().write(order)",
+          "output": "{'item':'Widget','price':'$19.99'}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Json5l",
@@ -41,7 +149,31 @@
       "language": "json",
       "binary": false,
       "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "sq",
+          "label": "Single quotes",
+          "group": "Quotes",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Json5l.of(order)",
+          "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "Json5lSerializer.create().sq().build().write(order)",
+          "output": "{'item':'Widget','price':'$19.99'}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Jcs",
@@ -61,7 +193,31 @@
       "language": "xml",
       "binary": false,
       "output": "<object><item>Widget</item><price>$19.99</price></object>",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Xml.of(order)",
+          "output": "<object><item>Widget</item><price>$19.99</price></object>",
+          "error": null
+        },
+        {
+          "call": "XmlSerializer.create().ws().build().write(order)",
+          "output": "<object>\n\t<item>Widget</item>\n\t<price>$19.99</price>\n</object>",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Html",
@@ -71,7 +227,31 @@
       "language": "html",
       "binary": false,
       "output": "<table><tr><td>item</td><td>Widget</td></tr><tr><td>price</td><td>$19.99</td></tr></table>",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Html.of(order)",
+          "output": "<table><tr><td>item</td><td>Widget</td></tr><tr><td>price</td><td>$19.99</td></tr></table>",
+          "error": null
+        },
+        {
+          "call": "HtmlSerializer.create().ws().build().write(order)",
+          "output": "<table>\n\t<tr>\n\t\t<td>item</td>\n\t\t<td>Widget</td>\n\t</tr>\n\t<tr>\n\t\t<td>price</td>\n\t\t<td>$19.99</td>\n\t</tr>\n</table>",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Yaml",
@@ -101,7 +281,79 @@
       "language": "text",
       "binary": false,
       "output": "\nitem = Widget\nprice {\n\n\tcents = 1999\n}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": true
+        },
+        {
+          "id": "keys",
+          "label": "Unquoted keys",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "strings",
+          "label": "Unquoted strings",
+          "group": "Quotes",
+          "default": true
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(order)",
+          "output": "\"item\" = \"Widget\",\"price\" {\"cents\" = 1999}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(order)",
+          "output": "\"item\" = Widget,\"price\" {\"cents\" = 1999}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(order)",
+          "output": "item = \"Widget\",price {cents = 1999}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(order)",
+          "output": "item = Widget,price {cents = 1999}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).build().write(order)",
+          "output": "\n\"item\" = \"Widget\"\n\"price\" {\n\n\t\"cents\" = 1999\n}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(order)",
+          "output": "\n\"item\" = Widget\n\"price\" {\n\n\t\"cents\" = 1999\n}",
+          "error": null
+        },
+        {
+          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).build().write(order)",
+          "output": "\nitem = \"Widget\"\nprice {\n\n\tcents = 1999\n}",
+          "error": null
+        },
+        {
+          "call": "Hocon.of(order)",
+          "output": "\nitem = Widget\nprice {\n\n\tcents = 1999\n}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Hjson",
@@ -111,7 +363,79 @@
       "language": "text",
       "binary": false,
       "output": "{\nitem: Widget\nprice: $19.99}",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": true
+        },
+        {
+          "id": "keys",
+          "label": "Unquoted keys",
+          "group": "Quotes",
+          "default": true
+        },
+        {
+          "id": "strings",
+          "label": "Unquoted strings",
+          "group": "Quotes",
+          "default": true
+        }
+      ],
+      "variants": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 6,
+        "111": 7
+      },
+      "results": [
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(order)",
+          "output": "{\"item\":\"Widget\",\"price\":\"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(order)",
+          "output": "{\"item\":Widget,\"price\":$19.99}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(order)",
+          "output": "{item:\"Widget\",price:\"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(order)",
+          "output": "{item:Widget,price:$19.99}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(order)",
+          "output": "{\n\"item\": \"Widget\"\n\"price\": \"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(order)",
+          "output": "{\n\"item\": Widget\n\"price\": $19.99}",
+          "error": null
+        },
+        {
+          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(order)",
+          "output": "{\nitem: \"Widget\"\nprice: \"$19.99\"}",
+          "error": null
+        },
+        {
+          "call": "Hjson.of(order)",
+          "output": "{\nitem: Widget\nprice: $19.99}",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Ini",
@@ -121,7 +445,31 @@
       "language": "ini",
       "binary": false,
       "output": "item = Widget\n\n[price]\ncents = 1999",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "types",
+          "label": "Type names",
+          "group": "Types and namespaces",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Ini.of(order)",
+          "output": "item = Widget\n\n[price]\ncents = 1999",
+          "error": null
+        },
+        {
+          "call": "IniSerializer.create().addBeanTypes().build().write(order)",
+          "output": "_type = Order\nitem = Widget\n\n[price]\ncents = 1999",
+          "error": null
+        }
+      ]
     },
     {
       "id": "Cbor",
@@ -181,7 +529,31 @@
       "language": "text",
       "binary": false,
       "output": "(item=Widget,price=$19.99)",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "Uon.of(order)",
+          "output": "(item=Widget,price=$19.99)",
+          "error": null
+        },
+        {
+          "call": "UonSerializer.create().ws().build().write(order)",
+          "output": "(\n\titem=Widget,\n\tprice=$19.99\n)",
+          "error": null
+        }
+      ]
     },
     {
       "id": "UrlEncoding",
@@ -191,7 +563,31 @@
       "language": "text",
       "binary": false,
       "output": "item=Widget&price=$19.99",
-      "error": null
+      "error": null,
+      "options": [
+        {
+          "id": "ws",
+          "label": "Pretty print",
+          "group": "Layout",
+          "default": false
+        }
+      ],
+      "variants": {
+        "0": 0,
+        "1": 1
+      },
+      "results": [
+        {
+          "call": "UrlEncoding.of(order)",
+          "output": "item=Widget&price=$19.99",
+          "error": null
+        },
+        {
+          "call": "UrlEncodingSerializer.create().ws().build().write(order)",
+          "output": "item=Widget\n&price=$19.99",
+          "error": null
+        }
+      ]
     },
     {
       "id": "OpenApi",
@@ -210,7 +606,7 @@
       "call": "Csv.of(order)",
       "language": "text",
       "binary": false,
-      "output": "item,price\nWidget,HeroCapture$Ex_swaps$Money@3d9f0a5",
+      "output": "item,price\nWidget,HeroCapture$Ex_swaps$Money@7d522180",
       "error": null
     },
     {
@@ -340,7 +736,7 @@
       "call": "NTriple.of(order)",
       "language": "text",
       "binary": false,
-      "output": "_:B318cb51fX2D4d64X2D4b2bX2Da5f9X2Dba320e2b8b69 <http://www.apache.org/juneaubp/item> \"Widget\" .\n_:B318cb51fX2D4d64X2D4b2bX2Da5f9X2Dba320e2b8b69 <http://www.apache.org/juneaubp/price> \"$19.99\" .",
+      "output": "_:B6305945bX2DfcfbX2D42edX2Daf4eX2D4a4e5044b3a9 <http://www.apache.org/juneaubp/item> \"Widget\" .\n_:B6305945bX2DfcfbX2D42edX2Daf4eX2D4a4e5044b3a9 <http://www.apache.org/juneaubp/price> \"$19.99\" .",
       "error": null
     },
     {
@@ -350,7 +746,7 @@
       "call": "NQuads.of(order)",
       "language": "text",
       "binary": false,
-      "output": "_:B86b54be7X2D60f2X2D4308X2D8c7fX2Dd811eee765e5 <http://www.apache.org/juneaubp/item> \"Widget\" .\n_:B86b54be7X2D60f2X2D4308X2D8c7fX2Dd811eee765e5 <http://www.apache.org/juneaubp/price> \"$19.99\" .",
+      "output": "_:B86674877X2D1a90X2D4f2eX2D9c93X2Dbb32a86ae36f <http://www.apache.org/juneaubp/item> \"Widget\" .\n_:B86674877X2D1a90X2D4f2eX2D9c93X2Dbb32a86ae36f <http://www.apache.org/juneaubp/price> \"$19.99\" .",
       "error": null
     },
     {
@@ -390,7 +786,7 @@
       "call": "TriX.of(order)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>fe43462d-82db-45d3-ae95-ad12ba3ca09f</id>\n      <uri>http://www.apache.org/juneaubp/item</uri>\n      <plainLiteral>Widget</plainLiteral>\n    </triple>\n    <triple>\n      <id>fe43462d-82db-45d3-ae95-ad12ba3ca09f</id>\n      <uri>http://www.apache.org/juneaubp/price</uri>\n      <plainLiteral>$19.99</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>2d10ce82-5bf4-4ace-bec8-949992e816cd</id>\n      <uri>http://www.apache.org/juneaubp/item</uri>\n      <plainLiteral>Widget</plainLiteral>\n    </triple>\n    <triple>\n      <id>2d10ce82-5bf4-4ace-bec8-949992e816cd</id>\n      <uri>http://www.apache.org/juneaubp/price</uri>\n      <plainLiteral>$19.99</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -400,7 +796,7 @@
       "call": "JsonLd.of(order)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@id\": \"_:d837749e-6dbe-4ecf-b9c5-c431ce88a2e6\",\n    \"jp:item\": \"Widget\",\n    \"jp:price\": \"$19.99\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@id\": \"_:1d79fc9b-9ee9-42f1-a06a-370286c13e1a\",\n    \"jp:item\": \"Widget\",\n    \"jp:price\": \"$19.99\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -410,7 +806,7 @@
       "call": "RdfJson.of(order)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:4906be87-923f-4158-a7aa-0c489ef7ba5f\" : { \n    \"http://www.apache.org/juneaubp/price\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"$19.99\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/item\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Widget\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:13d67c2a-1768-4774-a95c-31a56b040076\" : { \n    \"http://www.apache.org/juneaubp/price\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"$19.99\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/item\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Widget\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -420,7 +816,7 @@
       "call": "RdfProto.of(order)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 63 12 61 0a 28 12 26 0a 24 38 65 33 33 39 64 38 37 2d 34 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 63 12 61 0a 28 12 26 0a 24 38 37 35 31 32 31 34 62 2d 30 ...",
       "error": null
     },
     {
@@ -430,7 +826,7 @@
       "call": "RdfThrift.of(order)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 33 35 31 61 61 31 31 33 2d 35 62 30 65 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 38 38 33 36 30 34 66 63 2d 63 35 30 64 2d ...",
       "error": null
     }
   ]

@@ -16,6 +16,7 @@ import {useHistory, useLocation} from '@docusaurus/router';
 import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
 import {useEffect, useState} from 'react';
+import {Option, Result, formatOpts, groupedOptions, parseOpts, variantKey} from '@site/src/components/ExampleOptions/options';
 import styles from './examples.module.css';
 
 interface Format {
@@ -27,6 +28,9 @@ interface Format {
   binary: boolean;
   output: string;
   error: string | null;
+  options?: Option[];
+  variants?: Record<string, number>;
+  results?: Result[];
 }
 
 interface ExampleData {
@@ -86,6 +90,7 @@ export default function ExamplesPage() {
   const [data, setData] = useState<ExampleData | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [fromUrl, setFromUrl] = useState(false);
+  const [opts, setOpts] = useState<Record<string, boolean>>({});
 
   // Read the deep link once on the client; the static render has no query string.
   useEffect(() => {
@@ -98,6 +103,7 @@ export default function ExamplesPage() {
     if (fmt) {
       setFormat(fmt);
     }
+    setOpts(parseOpts(params.get('opts')));
     setFromUrl(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -126,12 +132,29 @@ export default function ExamplesPage() {
   const sample = formats.find((f) => f.id === format) ?? formats.find((f) => f.id === DEFAULT_FORMAT) ?? formats[0];
   const shownFormat = sample?.id ?? format;
 
+  // The selected variant: the option state picks one pre-captured result, falling back to the baseline sample.
+  const options = sample?.options ?? [];
+  const key = variantKey(options, opts);
+  const index = sample?.variants?.[key];
+  const shown: {call: string; output: string; error: string | null} | undefined =
+    (index !== undefined ? sample?.results?.[index] : undefined) ?? sample;
+  const optsParam = formatOpts(options, opts);
+
+  // Write the URL once the chosen Example's data has loaded, so the options belong to the shown format.
+  useEffect(() => {
+    if (fromUrl && data && data.id === example && sample) {
+      history.replace({
+        search: `?format=${encodeURIComponent(shownFormat)}&example=${encodeURIComponent(example)}${
+          optsParam ? `&opts=${optsParam}` : ''
+        }`,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fromUrl, data, example, shownFormat, optsParam]);
+
   function update(nextExample: string, nextFormat: string) {
     setExample(nextExample);
     setFormat(nextFormat);
-    if (fromUrl) {
-      history.replace({search: `?format=${encodeURIComponent(nextFormat)}&example=${encodeURIComponent(nextExample)}`});
-    }
   }
 
   return (
@@ -141,10 +164,19 @@ export default function ExamplesPage() {
       <main className={`container ${styles.page}`}>
         <h1>Examples</h1>
         <p>
-          Pick a format and a Java shape to see what Juneau writes. Every output below was captured from the real
+          Pick a Java shape and a format to see what Juneau writes. Every output below was captured from the real
           marshallers.
         </p>
         <div className={styles.pickers}>
+          <div className={styles.formatPicker}>
+            <label htmlFor="ex-example">Example</label>
+            <select id="ex-example" className={styles.formatSelect} value={example}
+              onChange={(e) => update(e.target.value, shownFormat)}>
+              {EXAMPLES.map((x) => (
+                <option key={x.id} value={x.id}>{x.label}</option>
+              ))}
+            </select>
+          </div>
           <div className={styles.formatPicker}>
             <label htmlFor="ex-format">Format</label>
             <select id="ex-format" className={styles.formatSelect} value={shownFormat}
@@ -158,28 +190,36 @@ export default function ExamplesPage() {
               ))}
             </select>
           </div>
-          <div className={styles.formatPicker}>
-            <label htmlFor="ex-example">Example</label>
-            <select id="ex-example" className={styles.formatSelect} value={example}
-              onChange={(e) => update(e.target.value, shownFormat)}>
-              {EXAMPLES.map((x) => (
-                <option key={x.id} value={x.id}>{x.label}</option>
-              ))}
-            </select>
-          </div>
         </div>
+        {options.length > 0 && (
+          <fieldset id="ex-options" className={styles.options}>
+            <legend>Options</legend>
+            {groupedOptions(options).map((g) => (
+              <div key={g.group} className={styles.optionGroup}>
+                <span className={styles.groupCaption}>{g.group}</span>
+                {g.options.map((o) => (
+                  <label key={o.id} className={styles.optionLabel}>
+                    <input type="checkbox" checked={opts[o.id] ?? o.default}
+                      onChange={(e) => setOpts((s) => ({...s, [o.id]: e.target.checked}))} />
+                    {o.label}
+                  </label>
+                ))}
+              </div>
+            ))}
+          </fieldset>
+        )}
         {loadError && <p className={styles.unsupported}>This example could not be loaded.</p>}
-        {data && sample && (
+        {data && sample && shown && (
           <>
             <div className={styles.sampleLabel}>Input</div>
             <CodeBlock language="java">{data.input}</CodeBlock>
             <div className={styles.sampleLabel}>Code</div>
-            <CodeBlock language="java">{sample.call}</CodeBlock>
+            <CodeBlock language="java">{shown.call}</CodeBlock>
             <div className={styles.sampleLabel}>{sample.binary ? 'Output (binary, shown as hex)' : 'Output'}</div>
-            {sample.error !== null && <p className={styles.unsupported}>Not supported for this shape.</p>}
+            {shown.error !== null && <p className={styles.unsupported}>Not supported for this shape.</p>}
             <div className={styles.output}>
-              <CodeBlock language={sample.error !== null ? 'text' : sample.language}>
-                {sample.error !== null ? sample.error : sample.output}
+              <CodeBlock language={shown.error !== null ? 'text' : sample.language}>
+                {shown.error !== null ? shown.error : shown.output}
               </CodeBlock>
             </div>
           </>

@@ -107,3 +107,90 @@ test('the home page links to the examples page and the navbar has an Examples li
   await expect(page.locator('main').getByRole('link', {name: 'More examples'})).toHaveAttribute('href', /^\/examples\/?$/);
   await expect(page.locator('nav.navbar').getByRole('link', {name: 'Examples', exact: true})).toHaveAttribute('href', /^\/examples\/?$/);
 });
+
+test('the Example drop-down comes before the Format drop-down', async ({page}) => {
+  await page.goto('/examples');
+  const order = await page.evaluate(() => {
+    const ex = document.getElementById('ex-example');
+    const fm = document.getElementById('ex-format');
+    return !!ex && !!fm && !!(ex.compareDocumentPosition(fm) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(order).toBe(true);
+});
+
+test('pretty print adds line breaks and .ws() to the code line, and unchecking restores the facade call', async ({page}) => {
+  await page.goto('/examples/?format=Json&example=bean');
+  const code = page.locator('main pre').nth(1);
+  const out = page.locator('main pre').last();
+  await expect(code).toContainText('Json.of(');
+  await page.getByRole('checkbox', {name: 'Pretty print'}).check();
+  await expect(code).toContainText('.ws()');
+  await expect(code).toContainText('JsonSerializer.create()');
+  await expect(out).toContainText('\n');
+  await page.getByRole('checkbox', {name: 'Pretty print'}).uncheck();
+  await expect(code).toContainText('Json.of(');
+});
+
+test('single quotes change the quote character and both options land in one code line', async ({page}) => {
+  await page.goto('/examples/?format=Json&example=bean');
+  const out = page.locator('main pre').last();
+  await expect(out).toContainText('"name"');
+  await page.getByRole('checkbox', {name: 'Single quotes'}).check();
+  await expect(out).toContainText("'name'");
+  await page.getByRole('checkbox', {name: 'Pretty print'}).check();
+  await expect(page.locator('main pre').nth(1)).toContainText('.ws().sq()');
+});
+
+test('opts in the URL turns on keep-null and a bogus token is ignored', async ({page}) => {
+  await page.goto('/examples/?format=Json&example=nulls&opts=nulls');
+  await expect(page.getByRole('checkbox', {name: 'Keep null properties'})).toBeChecked();
+  await expect(page.locator('main pre').last()).toContainText('email');
+  await page.goto('/examples/?format=Json&example=nulls&opts=bogus,-ws');
+  await expect(page.getByRole('checkbox', {name: 'Keep null properties'})).not.toBeChecked();
+  await expect(page.locator('main pre').last()).not.toContainText('email');
+});
+
+test('a binary format and a format with no relevant toggle show no options area', async ({page}) => {
+  await page.goto('/examples/?format=Cbor&example=record');
+  await expect(page.locator('#ex-options')).toHaveCount(0);
+  await page.goto('/examples/?format=Jcs&example=numbers');
+  await expect(page.locator('#ex-options')).toHaveCount(0);
+});
+
+test('HOCON starts pretty-printed; unchecking compacts the output and puts -ws in the URL', async ({page}) => {
+  await page.goto('/examples/?format=Hocon&example=bean');
+  const box = page.getByRole('checkbox', {name: 'Pretty print'});
+  await expect(box).toBeChecked();
+  await expect(page.locator('main pre').last()).toContainText('address {\n');
+  await box.uncheck();
+  await expect.poll(() => page.url()).toContain('opts=-ws');
+  await expect(page.locator('main pre').last()).toContainText('address {city = London,');
+});
+
+test('toggle state survives an Example change and a format change, and checking a box updates the URL', async ({page}) => {
+  await page.goto('/examples/?format=Json&example=bean');
+  await page.getByRole('checkbox', {name: 'Pretty print'}).check();
+  await expect.poll(() => page.url()).toContain('opts=ws');
+  await page.locator('#ex-example').selectOption('beanlist');
+  await expect(page.getByRole('checkbox', {name: 'Pretty print'})).toBeChecked();
+  await page.locator('#ex-format').selectOption('Xml');
+  await expect(page.getByRole('checkbox', {name: 'Pretty print'})).toBeChecked();
+  await expect.poll(() => page.url()).toContain('format=Xml');
+  await expect.poll(() => page.url()).toContain('example=beanlist');
+});
+
+test('a toggle whose variant throws shows the Not supported note with the framework message', async ({page}) => {
+  // Trimming empty collections makes the Arrays example throw for byte[] bean properties.
+  await page.goto('/examples/?format=Json&example=arrays&opts=trim');
+  await expect(page.getByText('Not supported for this shape.')).toBeVisible();
+  await expect(page.locator('main pre').last()).toContainText('SerializeException');
+});
+
+test('the option checkboxes are reachable by keyboard', async ({page}) => {
+  await page.goto('/examples/?format=Json&example=bean');
+  const box = page.getByRole('checkbox', {name: 'Pretty print'});
+  await box.focus();
+  await expect(box).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+});
