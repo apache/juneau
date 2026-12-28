@@ -133,17 +133,22 @@ class CsvParser_Comments_Test extends TestBase {
 	}
 
 	@Test void b02_rejectsLineTerminators() {
-		assertThrows(IllegalArgumentException.class, () -> CsvParser.create().commentPrefix("#\n"));
-		assertThrows(IllegalArgumentException.class, () -> CsvParser.create().commentPrefix("\r"));
+		var b = CsvParser.create();
+		assertThrows(IllegalArgumentException.class, () -> b.commentPrefix("#\n"));
+		assertThrows(IllegalArgumentException.class, () -> b.commentPrefix("\r"));
 	}
 
 	@Test void b03_rejectsQuoteStart() {
-		assertThrows(IllegalArgumentException.class, () -> CsvParser.create().commentPrefix("\"#"));
+		var b = CsvParser.create();
+		assertThrows(IllegalArgumentException.class, () -> b.commentPrefix("\"#"));
 	}
 
 	@Test void b04_rejectsOverlong() {
-		assertDoesNotThrow(() -> CsvParser.create().commentPrefix("x".repeat(16)));
-		assertThrows(IllegalArgumentException.class, () -> CsvParser.create().commentPrefix("x".repeat(17)));
+		var b = CsvParser.create();
+		var ok = "x".repeat(16);
+		var tooLong = "x".repeat(17);
+		assertDoesNotThrow(() -> b.commentPrefix(ok));
+		assertThrows(IllegalArgumentException.class, () -> b.commentPrefix(tooLong));
 	}
 
 	@Test void b05_hashKeyAndCopy() {

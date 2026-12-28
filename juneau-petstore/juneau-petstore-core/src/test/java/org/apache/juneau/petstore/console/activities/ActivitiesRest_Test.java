@@ -238,4 +238,28 @@ class ActivitiesRest_Test extends TestBase {
 		assertEquals(200, r.getStatusCode());
 		assertEquals((long)ref.getInt("rowsExpected"), r.getContent().asString().lines().count() - 1);
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// v - the viewer token
+	//-----------------------------------------------------------------------------------------------------------------
+
+	private static final String MINE = "{\"draw\":1,\"start\":0,\"length\":-1,\"columns\":[{\"data\":\"id\"},{\"data\":\"actor\",\"search\":{\"value\":\"$eq($me)\"}}]}";
+
+	@Test void v01_meSelectsTheCallersActivities() throws Exception {
+		var a = store().addActivity(new Activity().setKind(ActivityKind.TASK).setSubject("Viewer token task").setAccountId(1L), "rep02");
+		var rows = query(as("petstore-rep-02"), MINE);
+		assertNotNull(row(rows, a.getId()));
+		for (var m : rows.getList("data").elements(JsonMap.class))
+			assertEquals("rep02", m.getString("actor"));
+		assertNull(row(query(as("petstore-rep"), MINE), a.getId()));
+	}
+
+	@Test void v02_meWithNoTokenIs400() throws Exception {
+		client().post(Q, MINE).contentType("application/json").run().assertStatus(400);
+	}
+
+	@Test void v03_theMinePresetIsOfferedToASignedInCaller() throws Exception {
+		assertTrue(assertPage(PetstoreConsoleFixture.page(as("petstore-rep"), "/console/activities")).contract().toString().contains("My open tasks"));
+		assertFalse(assertPage(PetstoreConsoleFixture.page(client(), "/console/activities")).contract().toString().contains("My open tasks"));
+	}
 }

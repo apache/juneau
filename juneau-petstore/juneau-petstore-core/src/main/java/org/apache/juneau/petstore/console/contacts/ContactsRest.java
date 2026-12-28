@@ -30,7 +30,6 @@ import org.apache.juneau.console.widgets.*;
 import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.marshall.collections.*;
-import org.apache.juneau.petstore.auth.*;
 import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.petstore.dto.*;
@@ -115,7 +114,7 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	 */
 	@RestGet(path="/")
 	public View page(RestRequest req) {
-		return twin(req, ContactsPageBuilders.contacts(ConsoleWrites.roles(req), labels(req)));
+		return twin(req, ContactsPageBuilders.contacts(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
 	}
 
 	/** Publishes the contact's current row, each subscriber getting the row it would get from {@code /rows}. */
@@ -153,9 +152,11 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	 * @param req The request (viewer roles).
 	 * @param query The DataTables request.
 	 * @return One page of contact rows, or a 200 {@code error} envelope for a malformed search expression.
+	 * @throws BadRequest If a filter uses {@code $me} and nobody is signed in.
 	 */
 	@RestPost(path="/query")
 	public DataTablesResults<ContactView> query(RestRequest req, @Content DataTablesRequest query) {
+		ConsoleWrites.resolveViewer(query, req);
 		try (var s = VIEW_QUERY.getSession(views(req))) {
 			return DataTablesQuery.run(query, s);
 		} catch (BeanQuerySyntaxException e) {

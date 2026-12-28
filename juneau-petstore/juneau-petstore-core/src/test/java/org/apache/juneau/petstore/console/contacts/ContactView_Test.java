@@ -60,8 +60,11 @@ class ContactView_Test extends TestBase {
 			assertEquals(false, row.getBoolean("canEdit"));
 		}
 		for (var c : store().getContacts()) {
-			assertFalse(body.contains(c.getEmail()), c.getEmail());
-			assertFalse(body.contains(c.getPhone() + "\""), c.getPhone());
+			// other tests create contacts without an email or phone
+			if (c.getEmail() != null)
+				assertFalse(body.contains(c.getEmail()), c.getEmail());
+			if (c.getPhone() != null)
+				assertFalse(body.contains(c.getPhone() + "\""), c.getPhone());
 		}
 	}
 
@@ -81,7 +84,8 @@ class ContactView_Test extends TestBase {
 		var body = as("petstore-viewer").get("/console/contacts/cache/snapshot").run().assertStatus(200).getContent().asString();
 		assertTrue(body.contains("example.org"));
 		for (var c : store().getContacts())
-			assertFalse(body.contains(c.getEmail()), c.getEmail());
+			if (c.getEmail() != null)
+				assertFalse(body.contains(c.getEmail()), c.getEmail());
 	}
 
 	@Test void a04_viewerCannotOpenTheEditForm() throws Exception {

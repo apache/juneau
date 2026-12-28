@@ -39,7 +39,7 @@
 (function () {
 	"use strict";
 	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
-	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") { return "{"; } if (m === "}}") { return "}"; } if (!(p && Object.hasOwn(p, k))) { return m; } return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 	const pageLocale = () => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S && !S.isDefaultLocale() ? S.locale() : undefined; };
 	const fmtLocale = () => pageLocale() || "en-US";
 
@@ -562,19 +562,28 @@
 
 	// `edit:<actionId>`: the cell shows the value and a pencil button.  juneau-views.js owns the behavior: it gates the
 	// pencil on the action's visibleWhen/enabledWhen and, on click, swaps the cell to an input that commits through the
-	// action.  meta: `action` (or the `:<actionId>` sugar), `input` (`text` | `number` | `select`), `options` for select.
+	// action.  meta: `action` (or the `:<actionId>` sugar), `input` (`text` | `number` | `select`), `options` for select
+	// (strings or `{value, label}` pairs), `optionsField` (the row field holding that row's own select list).
 	registerRenderer("edit", {
 		display: function (cellData, rowData, meta) {
 			const action = meta?.action ?? meta?.field;
-			const value = cellData == null ? "" : String(cellData);
-			if (!action) return escHtml(value);
+			const raw = cellData == null ? "" : String(cellData);
+			if (!action) return escHtml(raw);
 			const input = meta?.input === "number" || meta?.input === "select" ? meta.input : "text";
 			let options = "";
 			if (meta?.options != null) options = Array.isArray(meta.options) ? JSON.stringify(meta.options) : String(meta.options);
+			// A select whose shared options carry labels shows the label of the current value, as the editor does.
+			let value = raw;
+			if (input === "select" && Array.isArray(meta?.options)) {
+				const hit = meta.options.find(function (o) { return o != null && typeof o === "object" && String(o.value) === raw; });
+				if (hit && hit.label != null) value = String(hit.label);
+			}
+			const optionsField = input === "select" && meta?.optionsField ? String(meta.optionsField) : "";
 			return '<span class="juneau-edit-cell"><span class="juneau-edit-value">' + escHtml(value) + "</span>"
 				+ '<button type="button" class="juneau-edit-pencil" aria-label="' + escAttr(t("juneau.renders.edit", "Edit")) + '" data-juneau-edit="' + escAttr(action) + '"'
 				+ ' data-juneau-edit-col="' + escAttr(meta?.column ?? "") + '" data-juneau-edit-input="' + input + '"'
-				+ (options ? ' data-juneau-edit-options="' + escAttr(options) + '"' : "") + "></button></span>";
+				+ (options ? ' data-juneau-edit-options="' + escAttr(options) + '"' : "")
+				+ (optionsField ? ' data-juneau-edit-options-field="' + escAttr(optionsField) + '"' : "") + "></button></span>";
 		},
 		"class": function () { return "juneau-cell-wrap"; }
 	});

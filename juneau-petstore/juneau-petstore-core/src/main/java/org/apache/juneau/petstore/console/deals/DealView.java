@@ -55,10 +55,15 @@ import org.apache.juneau.petstore.dto.*;
  * @param lostReason The reason the deal was lost, or <jk>null</jk>.
  * @param canEdit Whether the caller may edit this deal (server truth).
  * @param canChangeStage Whether the caller may change this deal's stage (server truth).
+ * @param canReassign Whether the caller may hand this deal to another owner (server truth, managers only).
+ * @param stageOptions The stages the caller may move this deal to from the table, or an empty list when the stage may not be changed there.
  */
 public record DealView(long id, long accountId, String accountName, long contactId, String contactName, String name, DealStage stage, double amount,
 	int lineCount, int probability, int pendingApprovals, String approval, String owner, LocalDate expectedClose, boolean priority, String lostReason,
-	boolean canEdit, boolean canChangeStage) {
+	boolean canEdit, boolean canChangeStage, boolean canReassign, List<String> stageOptions) {
+
+	/** The stages offered inline: the open ones.  Won and lost go through the stage dialog, which asks for a reason. */
+	private static final List<String> OPEN_STAGES = Arrays.stream(DealStage.values()).filter(DealStage::isOpen).map(Enum::name).toList();
 
 	/**
 	 * Builds the row for a deal, as the caller's roles allow.
@@ -71,10 +76,11 @@ public record DealView(long id, long accountId, String accountName, long contact
 	 * @return The row.
 	 */
 	public static DealView of(Deal d, String accountName, String contactName, List<String> roles, String user) {
+		var changeStage = PetstoreRoles.canChangeStage(roles, user, d);
 		return new DealView(d.getId(), d.getAccountId(), accountName == null ? "" : accountName, d.getContactId(), contactName == null ? "" : contactName,
 			d.getName(), d.getStage(), d.getAmount(), d.getLineCount(), d.getProbability(), d.getPendingApprovals(),
 			d.getPendingApprovals() > 0 ? APPROVAL_PENDING : "", d.getOwner(), d.getExpectedClose(), d.isPriority(), d.getLostReason(),
-			PetstoreRoles.canEdit(roles, user, d.getOwner()), PetstoreRoles.canChangeStage(roles, user, d));
+			PetstoreRoles.canEdit(roles, user, d.getOwner()), changeStage, PetstoreRoles.canReassign(roles), changeStage ? OPEN_STAGES : List.of());
 	}
 
 	/**
@@ -102,6 +108,8 @@ public record DealView(long id, long accountId, String accountName, long contact
 		m.put("lostReason", lostReason);
 		m.put("canEdit", canEdit);
 		m.put("canChangeStage", canChangeStage);
+		m.put("canReassign", canReassign);
+		m.put("stageOptions", stageOptions);
 		return m;
 	}
 }

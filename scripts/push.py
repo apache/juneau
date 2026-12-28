@@ -546,7 +546,7 @@ def format_coverage_line(total, newest_mtime, now):
             f"{coverage_age_text(now - newest_mtime)}; last-known, push does not re-run the suite)")
 
 
-def coverage_summary(script_dir, juneau_root, now=None):
+def coverage_summary(script_dir, juneau_root, now=None):  # NOSONAR python:S3776 -- Cognitive complexity is acceptable for this parsing function
     """The last-known coverage line for the final summary.  Read-only: it runs `coverage.py --by-module` over the
     existing target/**/jacoco.exec files and never runs tests or a build.  Any problem (no data, the JaCoCo CLI jar
     missing from ~/.m2, a failure or a timeout) gives COVERAGE_NO_DATA plus the reason; this never raises."""

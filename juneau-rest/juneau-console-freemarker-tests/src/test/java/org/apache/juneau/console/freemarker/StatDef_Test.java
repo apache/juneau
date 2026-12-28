@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import org.apache.juneau.*;
-import org.apache.juneau.console.*;
 import org.apache.juneau.console.views.*;
 import org.junit.jupiter.api.*;
 

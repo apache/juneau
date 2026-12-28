@@ -22,7 +22,6 @@ import java.io.*;
 import java.nio.charset.*;
 import java.nio.file.*;
 import java.util.*;
-import java.util.stream.*;
 
 import org.apache.juneau.*;
 import org.junit.jupiter.api.*;
@@ -60,7 +59,7 @@ class PetstoreBundleParity_Test extends TestBase {
 	private static String sources() throws Exception {
 		var sb = new StringBuilder();
 		try (var files = Files.walk(moduleDir().resolve("src/main"))) {
-			for (var f : files.filter(Files::isRegularFile).filter(f -> f.toString().matches(".*\\.(java|js|ftlh)$")).collect(Collectors.toList()))
+			for (var f : files.filter(Files::isRegularFile).filter(f -> f.toString().matches(".*\\.(java|js|ftlh)$")).toList())
 				sb.append(Files.readString(f, StandardCharsets.UTF_8)).append('\n');
 		}
 		return sb.toString();

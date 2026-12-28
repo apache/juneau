@@ -1698,7 +1698,7 @@ class Board:
                 self._count_unit(r, m, self._tests_outcome(m))
         return []
 
-    def _on_unit_bar(self, f):
+    def _on_unit_bar(self, f):  # NOSONAR python:S1172 - handler signature shared by every _on_ kind
         """A concurrent run's module: it is drawn as a strip of dots like any module line (History keeps its test
         count, Estimate.mod_tests, but the line does not draw against it)."""
         return []
@@ -4552,7 +4552,7 @@ class MavenParser(Parser):
         self.packaging = {}
         self.dirs, self.names = read_pom_tree(root, self.packaging)
         self.parallel = any(re.search(r"(?:^|\s)(?:-T|--threads)", a) for a in cmd[at:])
-        files = list(dict.fromkeys(re.findall(r"(?:^|\s)-f\s+(\S+)/pom\.xml", args)))
+        files = list(dict.fromkeys(re.findall(r"(?:^|\s)-f\s+(\S+)/pom\.xml", args)))  # NOSONAR python:S8786 - one command-line string; the path must split at the last "/pom.xml"
         self.concurrent = files if len(files) > 1 else []
         self.tests_mode = not self.SKIP_TESTS.search(args) and not self._pre_test_goals(args)
         return cmd, env
@@ -5217,7 +5217,7 @@ class PytestParser(Parser):
     # Fallback (plugin never said hello): collected count, xdist worker line, verbose result lines, [k/N] counts.
     COLLECTED = re.compile(r"^collected (\d+) items?")
     WORKERS = re.compile(r"workers \[(\d+) items?\]")
-    VERBOSE = re.compile(r"^(?:\[gw\d+\] \[\s*\d+%\] (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS) (\S+::\S+)"
+    VERBOSE = re.compile(r"^(?:\[gw\d+\] \[\s*\d+%\] (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS) (\S+::\S+)"  # NOSONAR python:S8786 - one pytest result line; the node id must split at the "::" marker
                          r"|(\S+::\S+) (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS))")
     COUNT = re.compile(r"\[ *(\d+)/(\d+)\]\s*$")
     BARE_PERCENT = re.compile(r"^\s*\[ *(\d+)%\]\s*$")

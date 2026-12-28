@@ -70,7 +70,7 @@ function toRequest(req) {
 
 for (const kase of corpus.cases) {
 	const engine = RC.createEngine(columns, corpus.rowIdField);
-	engine.load(JSON.parse(JSON.stringify(corpus.rows)));
+	engine.load(structuredClone(corpus.rows));
 	let pass;
 	let detail;
 	try {
@@ -82,15 +82,32 @@ for (const kase of corpus.cases) {
 			const ids = r === null ? null : r.data.map(x => x[corpus.rowIdField]);
 			pass = r !== null && JSON.stringify(ids) === JSON.stringify(kase.ids)
 				&& r.recordsFiltered === kase.filtered && r.recordsTotal === corpus.rows.length;
-			detail = { ids, filtered: r && r.recordsFiltered };
+			detail = { ids, filtered: r?.recordsFiltered };
 		}
 	} catch (e) {
 		pass = false;
-		detail = String(e && e.stack || e);
+		detail = String(e?.stack || e);
 	}
 	report[kase.id] = pass;
 	if (!pass)
 		failures.push({ id: kase.id, got: detail, want: kase.fallback ? 'fallback' : kase.ids });
+}
+
+// $me resolves against the viewer fact: it matches like the literal id, a different viewer matches its own rows, and with no viewer the
+// engine declines the request so the server answers it (and rejects it).
+{
+	const engine = RC.createEngine(columns, corpus.rowIdField);
+	engine.load(structuredClone(corpus.rows));
+	const ask = (expr) => engine.query(toRequest({ columns: { name: expr } }), 0);
+	const ids = (r) => (r === null ? null : r.data.map(x => x[corpus.rowIdField]));
+	context.window.JuneauConsole = { contract: () => ({ facts: { viewer: { id: 'alpha' } } }) };
+	const literal = ids(ask('$eqic(alpha)'));
+	report.viewerMatchesLiteral = literal !== null && literal.length > 0 && JSON.stringify(ids(ask('$eqic($me)'))) === JSON.stringify(literal);
+	context.window.JuneauConsole = { contract: () => ({ facts: { viewer: { id: 'Bravo' } } }) };
+	report.viewerFollowsTheViewer = JSON.stringify(ids(ask('$eqic($me)'))) === JSON.stringify(ids(ask('$eqic(Bravo)'))) && ids(ask('$eqic($me)')).length > 0;
+	context.window.JuneauConsole = { contract: () => ({ facts: {} }) };
+	report.noViewerFallsBack = ask('$eqic($me)') === null;
+	delete context.window.JuneauConsole;
 }
 
 report.caseCount = corpus.cases.length;

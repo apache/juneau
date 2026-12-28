@@ -1029,28 +1029,29 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 			var sb = new StringBuilder(text.length());
 			var quote = (char)0;
 			var len = text.length();
-			for (var i = 0; i < len; i++) {
-				var c = text.charAt(i);
+			var i = 0;
+			while (i < len) {
+				var c = text.charAt(i++);
 				if (quote != 0) {
 					sb.append(c);
-					if (c == '\\' && i + 1 < len)
-						sb.append(text.charAt(++i));
+					if (c == '\\' && i < len)
+						sb.append(text.charAt(i++));
 					else if (c == quote)
 						quote = 0;
 				} else if (c == '"' || c == '\'') {
 					quote = c;
 					sb.append(c);
-				} else if (c == '/' && i + 1 < len && text.charAt(i + 1) == '/') {
+				} else if (c == '/' && i < len && text.charAt(i) == '/') {
 					break;
-				} else if (c == '/' && i + 1 < len && text.charAt(i + 1) == '*') {
-					var end = text.indexOf("*/", i + 2);
+				} else if (c == '/' && i < len && text.charAt(i) == '*') {
+					var end = text.indexOf("*/", i + 1);
 					if (end < 0) {
 						inBlock = true;
 						blockStartLine = line;
 						break;
 					}
 					sb.append(' ');
-					i = end + 1;
+					i = end + 2;
 				} else {
 					sb.append(c);
 				}

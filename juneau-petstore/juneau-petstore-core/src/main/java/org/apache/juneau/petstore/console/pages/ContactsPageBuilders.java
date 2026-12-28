@@ -27,6 +27,7 @@ import org.apache.juneau.console.freemarker.*;
 import org.apache.juneau.console.views.*;
 import org.apache.juneau.console.views.RowAction.*;
 import org.apache.juneau.console.views.TableSpec.*;
+import org.apache.juneau.petstore.console.data.*;
 
 /**
  * Builder-only Contacts page ({@code /console/contacts}): a cached table of the people at the customer accounts.
@@ -54,12 +55,13 @@ public final class ContactsPageBuilders {
 	 * The Contacts page.
 	 *
 	 * @param roles The viewer's roles.
+	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in.
 	 * @param labels The label lookup for the request language.
 	 * @return The page spec.
 	 */
-	public static PageSpec contacts(List<String> roles, Labels labels) {
+	public static PageSpec contacts(List<String> roles, String user, Labels labels) {
 		return PageSpec.create().tab("contacts").toolkit("views", "datatables-buttons", "datatables-export")
-			.facts(Map.of("viewer", Map.of("roles", roles)))
+			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
 			.topic(TopicDecl.of(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
 			.bridge(BridgeDecl.sse("contacts-feed", "servlet:/juneau-bus/session").downstream(ROWS_TOPIC))
 			.table(contactsTable(roles, labels), c -> c.title(labels.text("petstore.contacts.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
@@ -79,6 +81,9 @@ public final class ContactsPageBuilders {
 		if (writer)
 			ribbon.create(RibbonItem.dialog("add-contact").title(labels.text("petstore.contacts.add")).symbol("plus")
 				.form("/console/contacts/form").endpoint("/console/contacts").method(Method.POST).onSuccess(OnSuccess.REDRAW));
+		var owner = Column.create("owner").label(labels.text("petstore.contacts.col.owner")).searchType(SearchType.TEXT);
+		if (writer)
+			owner.render(ownerRender());
 		var t = TableSpec.create("contacts").rowType("Contact").dataMode(DataMode.CACHED).cache(CacheDef.create().syncTopic(ROWS_TOPIC))
 			.rowIdField("id").dataUrl("/console/contacts/query")
 			.columnConfig(true)
@@ -97,12 +102,13 @@ public final class ContactsPageBuilders {
 				Column.create("email").label(labels.text("petstore.contacts.col.email")).searchType(SearchType.TEXT),
 				Column.create("phone").label(labels.text("petstore.contacts.col.phone")).searchType(SearchType.TEXT),
 				Column.create("primary").label(labels.text("petstore.contacts.col.primary")).searchType(SearchType.BOOLEAN),
-				Column.create("owner").label(labels.text("petstore.contacts.col.owner")).searchType(SearchType.TEXT),
-				Column.create("status").label(labels.text("petstore.contacts.col.status")).render(PillRenders.contactStatus()).searchType(SearchType.ENUM),
+				owner,
+				Column.create("status").label(labels.text("petstore.contacts.col.status")).render(statusRender(writer)).searchType(SearchType.ENUM),
 				Column.create("lastContactedAt").label(labels.text("petstore.contacts.col.lastContacted")).render("timestamp").searchType(SearchType.TEXT))
 			.ribbon(ribbon.build());
 		if (writer)
 			t.rowActions(
+				inlineEdit("edit-status", labels), inlineEdit("edit-owner", labels),
 				RowAction.create("edit").label(labels.text("petstore.contacts.action.edit")).form("/console/contacts/form?id={id}").present(Present.DIALOG)
 					.endpoint("/console/contacts/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)),
@@ -110,5 +116,20 @@ public final class ContactsPageBuilders {
 					.confirm(labels.text("petstore.contacts.action.deleteConfirm")).confirmLabel(labels.text("petstore.contacts.action.delete")).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)));
 		return t;
+	}
+
+	/** The owner cell of a writer: a select of the sales owners. */
+	private static Render ownerRender() {
+		return Render.editSelect("edit-owner", "owner").options(PetstoreSeed.OWNERS.toArray(String[]::new));
+	}
+
+	/** The status cell: a select for a writer, the status pill otherwise. */
+	private static Render statusRender(boolean writer) {
+		return writer ? Render.editSelect("edit-status", "status").options("ACTIVE", "INACTIVE") : PillRenders.contactStatus();
+	}
+
+	private static RowAction inlineEdit(String id, Labels labels) {
+		return RowAction.create(id).label(labels.text("petstore.contacts.action.edit")).endpoint("/console/contacts/{id}").method(Method.PUT).noConfirm()
+			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canEdit").eq(true));
 	}
 }

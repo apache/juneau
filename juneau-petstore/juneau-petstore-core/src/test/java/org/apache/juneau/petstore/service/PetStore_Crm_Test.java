@@ -90,8 +90,10 @@ class PetStore_Crm_Test extends TestBase {
 
 	@Test void a05_indexListsAreUnmodifiable() {
 		var s = store();
-		assertThrows(UnsupportedOperationException.class, () -> s.contactsByAccount(1).clear());
-		assertThrows(UnsupportedOperationException.class, () -> s.linesByDeal(101).clear());
+		var contacts = s.contactsByAccount(1);
+		assertThrows(UnsupportedOperationException.class, contacts::clear);
+		var lines = s.linesByDeal(101);
+		assertThrows(UnsupportedOperationException.class, lines::clear);
 		assertSize(2, s.contactsByAccount(1));
 	}
 
@@ -115,7 +117,8 @@ class PetStore_Crm_Test extends TestBase {
 	@Test void b02_accountNeedsNameAndExists() {
 		var s = store();
 		assertEquals("Account name is required", conflict(() -> s.createAccount(new Account().setName(" "))));
-		assertThrows(PetstoreNotFoundException.class, () -> s.updateAccount(99, new Account().setName("x")));
+		var badAccount1 = new Account().setName("x");
+		assertThrows(PetstoreNotFoundException.class, () -> s.updateAccount(99, badAccount1));
 		assertThrows(PetstoreNotFoundException.class, () -> s.deleteAccount(99));
 		assertNull(s.getAccount(99));
 	}
@@ -172,7 +175,8 @@ class PetStore_Crm_Test extends TestBase {
 
 	@Test void c02_createContactNeedsAccount() {
 		var s = store();
-		assertThrows(PetstoreNotFoundException.class, () -> s.createContact(new Contact().setAccountId(99).setLastName("L")));
+		var badContact2 = new Contact().setAccountId(99).setLastName("L");
+		assertThrows(PetstoreNotFoundException.class, () -> s.createContact(badContact2));
 		assertSize(5, s.getContacts());
 	}
 
@@ -182,7 +186,8 @@ class PetStore_Crm_Test extends TestBase {
 		assertEquals(2, moved.getAccountId());
 		assertEquals(List.of(1L), contactIds(s.contactsByAccount(1)));
 		assertEquals(List.of(2L, 3L), contactIds(s.contactsByAccount(2)));
-		assertThrows(PetstoreNotFoundException.class, () -> s.updateContact(2, new Contact().setAccountId(99), "rep01"));
+		var badContact3 = new Contact().setAccountId(99);
+		assertThrows(PetstoreNotFoundException.class, () -> s.updateContact(2, badContact3, "rep01"));
 		assertEquals(2, s.getContact(2).getAccountId());
 	}
 
@@ -260,8 +265,10 @@ class PetStore_Crm_Test extends TestBase {
 
 	@Test void d03_createDealChecksAccountContactAndName() {
 		var s = store();
-		assertThrows(PetstoreNotFoundException.class, () -> s.createDeal(new Deal().setAccountId(99).setContactId(1).setName("x"), null, "rep01", false));
-		assertThrows(PetstoreNotFoundException.class, () -> s.createDeal(new Deal().setAccountId(1).setContactId(99).setName("x"), null, "rep01", false));
+		var badDeal4 = new Deal().setAccountId(99).setContactId(1).setName("x");
+		assertThrows(PetstoreNotFoundException.class, () -> s.createDeal(badDeal4, null, "rep01", false));
+		var badDeal5 = new Deal().setAccountId(1).setContactId(99).setName("x");
+		assertThrows(PetstoreNotFoundException.class, () -> s.createDeal(badDeal5, null, "rep01", false));
 		assertEquals("Deal name is required", conflict(() -> s.createDeal(new Deal().setAccountId(1).setContactId(1), null, "rep01", false)));
 		assertSize(3, s.getDeals());
 	}
@@ -286,9 +293,12 @@ class PetStore_Crm_Test extends TestBase {
 
 	@Test void d06_addActivityChecksReferences() {
 		var s = store();
-		assertThrows(PetstoreNotFoundException.class, () -> s.addActivity(new Activity().setAccountId(99).setSubject("x"), "rep01"));
-		assertThrows(PetstoreNotFoundException.class, () -> s.addActivity(new Activity().setAccountId(1).setContactId(99L).setSubject("x"), "rep01"));
-		assertThrows(PetstoreNotFoundException.class, () -> s.addActivity(new Activity().setAccountId(1).setDealId(99L).setSubject("x"), "rep01"));
+		var badActivity6 = new Activity().setAccountId(99).setSubject("x");
+		assertThrows(PetstoreNotFoundException.class, () -> s.addActivity(badActivity6, "rep01"));
+		var badActivity7 = new Activity().setAccountId(1).setContactId(99L).setSubject("x");
+		assertThrows(PetstoreNotFoundException.class, () -> s.addActivity(badActivity7, "rep01"));
+		var badActivity8 = new Activity().setAccountId(1).setDealId(99L).setSubject("x");
+		assertThrows(PetstoreNotFoundException.class, () -> s.addActivity(badActivity8, "rep01"));
 		assertEquals("Activity subject is required", conflict(() -> s.addActivity(new Activity().setAccountId(1), "rep01")));
 		assertSize(5, s.getActivities());
 	}

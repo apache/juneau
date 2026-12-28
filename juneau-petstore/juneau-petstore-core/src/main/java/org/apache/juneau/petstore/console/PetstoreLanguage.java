@@ -47,7 +47,7 @@ public final class PetstoreLanguage {
 	public static final String PARAM = "lang";
 
 	/** The languages offered, keyed by BCP 47 tag, in the order the switcher lists them. */
-	public static final Map<String,String> CHOICES = choices();
+	public static final Map<String,String> CHOICES = Collections.unmodifiableMap(choices());
 
 	private PetstoreLanguage() {}
 
@@ -64,7 +64,7 @@ public final class PetstoreLanguage {
 		m.put("ru", "Russian");
 		m.put("ar", "Arabic");
 		m.put("he", "Hebrew");
-		return Collections.unmodifiableMap(m);
+		return m;
 	}
 
 	/**
@@ -122,6 +122,7 @@ public final class PetstoreLanguage {
 			var c = new Cookie(COOKIE, tag);
 			c.setPath(PetstoreConsoleBoundary.PATH);
 			c.setHttpOnly(true);
+			c.setSecure(req.isSecure());
 			res.addCookie(c);
 		}
 	}

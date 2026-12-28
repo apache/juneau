@@ -116,14 +116,14 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 	/** The canonical shim every migrated file declares once. */
 	static final String SHIM = String.join("\n",
 		"	const t = (id, fb, p) => { const S = (typeof window !== \"undefined\" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };",
-		"	const tn = (id, n, fb, p) => { const S = (typeof window !== \"undefined\" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };",
-		"	const subst = (s, p) => s.replace(/\\{\\{|\\}\\}|\\{([A-Za-z][A-Za-z0-9]*)\\}/g, (m, k) => { if (m === \"{{\") return \"{\"; if (m === \"}}\") return \"}\"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === \"number\" ? p[k].toLocaleString(\"en-US\") : String(p[k]); });",
+		"	const tn = (id, n, fb, p) => { const S = (typeof window !== \"undefined\" ? window : globalThis).JuneauStrings; if (S) { return S.tn(id, n, fb, p); } let s = fb; if (Object(fb) === fb) { s = n === 1 ? fb.one : fb.other; } return subst(s, { count: n, ...p }); };",
+		"	const subst = (s, p) => s.replace(/\\{\\{|\\}\\}|\\{([A-Za-z][A-Za-z0-9]*)\\}/g, (m, k) => { if (m === \"{{\") { return \"{\"; } if (m === \"}}\") { return \"}\"; } if (!(p && Object.hasOwn(p, k))) { return m; } return typeof p[k] === \"number\" ? p[k].toLocaleString(\"en-US\") : String(p[k]); });",
 		"");
 
 	/** The canonical shim for a file that never calls {@code tn()}: the plural helper is omitted rather than declared unused. */
 	static final String SHIM_NO_TN = String.join("\n",
 		"	const t = (id, fb, p) => { const S = (typeof window !== \"undefined\" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };",
-		"	const subst = (s, p) => s.replace(/\\{\\{|\\}\\}|\\{([A-Za-z][A-Za-z0-9]*)\\}/g, (m, k) => { if (m === \"{{\") return \"{\"; if (m === \"}}\") return \"}\"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === \"number\" ? p[k].toLocaleString(\"en-US\") : String(p[k]); });",
+		"	const subst = (s, p) => s.replace(/\\{\\{|\\}\\}|\\{([A-Za-z][A-Za-z0-9]*)\\}/g, (m, k) => { if (m === \"{{\") { return \"{\"; } if (m === \"}}\") { return \"}\"; } if (!(p && Object.hasOwn(p, k))) { return m; } return typeof p[k] === \"number\" ? p[k].toLocaleString(\"en-US\") : String(p[k]); });",
 		"");
 
 	/** The canonical page-locale accessor, declared once by every file that formats with {@code Intl} (right after the shim). */

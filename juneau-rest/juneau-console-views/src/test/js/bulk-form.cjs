@@ -94,7 +94,7 @@ const PROBE = async function () {
 	}
 
 	/** Deselects a row the way a live-row removal does: unchecks its box and fires the change the selection listens to. */
-	function deselect(f, id) {
+	function deselect(f, id) { // NOSONAR javascript:S7721 -- must stay nested: page.evaluate(PROBE) serializes only PROBE's own source into the browser
 		const cb = f.dom.trs[id].querySelector('.juneau-view-select-checkbox');
 		cb.checked = false;
 		cb.dispatchEvent(new Event('change', { bubbles: true }));
@@ -105,8 +105,9 @@ const PROBE = async function () {
 		const calls = [];
 		window.fetch = function (url, opts) {
 			const body = opts?.body ? JSON.parse(opts.body) : null;
-			calls.push({ url: String(url), method: opts?.method || 'GET', body: body });
-			return Promise.resolve(handler(String(url), body)).then(function (r) {
+			const href = typeof url === 'string' ? url : url.href;
+			calls.push({ url: href, method: opts?.method || 'GET', body: body });
+			return Promise.resolve(handler(href, body)).then(function (r) {
 				return {
 					ok: r.status >= 200 && r.status < 300, status: r.status,
 					headers: { get: function () { return null; } },

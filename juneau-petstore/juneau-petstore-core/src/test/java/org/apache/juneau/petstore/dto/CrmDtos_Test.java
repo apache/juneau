@@ -49,6 +49,9 @@ class CrmDtos_Test extends TestBase {
 		assertFalse(DealStage.LEAD.isClosed());
 	}
 
+	@SuppressWarnings({
+		"java:S5961" // One round trip checks every DTO field; splitting it would repeat the same fixture.
+	})
 	@Test void a03_jsonRoundTrip() throws Exception {
 		var account = new Account().setId(7).setName("Happy Paws").setIndustry(AccountIndustry.SHELTER).setTier(AccountTier.GOLD)
 			.setCity("Austin").setRegion("TX").setOwner("rep01").setStatus(AccountStatus.ACTIVE).setAnnualRevenue(125000.5)

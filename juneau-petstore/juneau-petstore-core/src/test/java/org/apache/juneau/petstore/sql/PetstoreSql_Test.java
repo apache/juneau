@@ -149,7 +149,7 @@ class PetstoreSql_Test extends TestBase {
 
 	@Test void d03_pendingLinesMatchTheStore() throws Exception {
 		var expected = store.getDealLines().stream().filter(DealLine::isPendingApproval).count();
-		assertEquals(expected, sql.scalar("SELECT COUNT(*) FROM \"deal_line\" WHERE \"discountPct\" > 15 AND NOT \"discountApproved\""));
+		assertEquals((double)expected, sql.scalar("SELECT COUNT(*) FROM \"deal_line\" WHERE \"discountPct\" > 15 AND NOT \"discountApproved\""));
 	}
 
 	@Test void d04_dealsJoinTheirAccounts() throws Exception {

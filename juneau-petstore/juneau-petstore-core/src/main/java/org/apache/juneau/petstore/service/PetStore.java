@@ -59,6 +59,7 @@ import org.apache.juneau.petstore.dto.*;
  * </ul>
  */
 @SuppressWarnings({
+	"java:S1192", // Audit-detail prefixes repeat by design.
 	"resource" // Returns an owned session; the caller closes it.
 })
 public class PetStore {
@@ -647,7 +648,7 @@ public class PetStore {
 				changed.add("account");
 			}
 			if (! changed.isEmpty()) {
-				record(ActivityKind.CHANGE, "Contact updated (" + String.join(", ", changed) + ") by " + actor, actor, c.getAccountId(), c.getId(), null);
+				logActivity(ActivityKind.CHANGE, "Contact updated (" + String.join(", ", changed) + ") by " + actor, actor, c.getAccountId(), c.getId(), null);
 				recordAudit(actor, ENTITY_CONTACT, String.valueOf(id), ACTION_UPDATE, contactName(c));
 			}
 			return c;
@@ -974,7 +975,7 @@ public class PetStore {
 			return;
 		var text = "Owner " + d.getOwner() + " -> " + owner;
 		d.setOwner(owner);
-		record(ActivityKind.CHANGE, text + " by " + actor, actor, d.getAccountId(), d.getContactId(), d.getId());
+		logActivity(ActivityKind.CHANGE, text + " by " + actor, actor, d.getAccountId(), d.getContactId(), d.getId());
 		recordAudit(actor, ENTITY_DEAL, String.valueOf(d.getId()), ACTION_UPDATE, text);
 	}
 
@@ -1029,7 +1030,7 @@ public class PetStore {
 		}
 		d.setStage(stage).setStageChangedAt(clock.instant()).setProbability(stage.probability()).setLostReason(stage == DealStage.LOST ? lostReason.strip() : null);
 		var text = "Stage " + capitalize(from) + " -> " + capitalize(stage);
-		record(ActivityKind.CHANGE, text + " by " + actor, actor, d.getAccountId(), d.getContactId(), d.getId());
+		logActivity(ActivityKind.CHANGE, text + " by " + actor, actor, d.getAccountId(), d.getContactId(), d.getId());
 		recordAudit(actor, ENTITY_DEAL, String.valueOf(d.getId()), ACTION_UPDATE, text);
 	}
 
@@ -1213,7 +1214,7 @@ public class PetStore {
 			line.setDiscountApproved(true).setApprovedBy(actor);
 			recompute(d);
 			var text = "Discount " + percent(line.getDiscountPct()) + "% on " + line.getPetName() + " approved by " + actor;
-			record(ActivityKind.CHANGE, text, actor, d.getAccountId(), d.getContactId(), dealId);
+			logActivity(ActivityKind.CHANGE, text, actor, d.getAccountId(), d.getContactId(), dealId);
 			recordAudit(actor, ENTITY_DEAL, String.valueOf(dealId), ACTION_UPDATE, "Line " + lineId + " discount approved");
 			return line;
 		}
@@ -1365,7 +1366,7 @@ public class PetStore {
 	}
 
 	// Writes the system-generated CHANGE (or other) activity for a write that already holds the store lock.  Writes no audit.
-	private Activity record(ActivityKind kind, String subject, String actor, long accountId, Long contactId, Long dealId) {
+	private Activity logActivity(ActivityKind kind, String subject, String actor, long accountId, Long contactId, Long dealId) {
 		var a = new Activity().setId(nextActivityId.incrementAndGet()).setKind(kind).setSubject(subject).setAt(clock.instant()).setActor(actor)
 			.setAccountId(accountId).setContactId(contactId).setDealId(dealId);
 		putActivity(a);

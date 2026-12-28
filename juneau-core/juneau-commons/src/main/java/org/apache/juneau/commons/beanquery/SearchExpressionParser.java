@@ -90,6 +90,86 @@ public final class SearchExpressionParser {
 		return parseExpr(raw.strip(), operators);
 	}
 
+	/**
+	 * Replaces every viewer token ({@code $me}) in a raw column-search expression with the viewer's identity.
+	 *
+	 * <p>
+	 * The token is a value, not an operator: it stands for the identity of whoever is looking at the data, so one saved
+	 * preset or shared link means "mine" for each person who opens it.  A {@code $me} outside a quoted literal, that is
+	 * not part of a longer name and not followed by {@code (}, becomes the viewer id as a double-quoted literal, so the
+	 * id is always read as plain text whatever characters it holds.  {@code $$me} is the literal text {@code $me} (the
+	 * {@code $$} escape), and {@code $me} inside a quoted literal is left alone.  An expression with no token comes back
+	 * unchanged, so the call is safe to apply to every expression.
+	 *
+	 * <p>
+	 * An expression that uses the token while no viewer is known is rejected rather than silently matching everything
+	 * or nothing.  {@code juneau-search.js} implements the same rules; both are held to one shared corpus.
+	 *
+	 * @param raw The raw expression.  Blank and <jk>null</jk> come back unchanged.
+	 * @param viewer The viewer's identity, or <jk>null</jk> or blank when none is known.
+	 * @return The expression with each token replaced.
+	 * @throws BeanQuerySyntaxException With {@link BeanQuerySyntaxException.Code#UNKNOWN_VIEWER} if the expression uses
+	 * 	{@code $me} and {@code viewer} is <jk>null</jk> or blank.
+	 */
+	public static String resolveViewer(String raw, String viewer) {
+		if (raw == null || raw.indexOf("$me") < 0)
+			return raw;
+		var out = new StringBuilder(raw.length() + 16);
+		var n = raw.length();
+		var quote = (char)0;
+		var i = 0;
+		while (i < n) {
+			var c = raw.charAt(i);
+			if (quote != 0) {
+				out.append(c);
+				if (c == quote) {
+					if (i + 1 < n && raw.charAt(i + 1) == quote) {
+						out.append(c);
+						i++;
+					} else {
+						quote = 0;
+					}
+				}
+				i++;
+			} else if ((c == '"' || c == '\'') && opensQuote(raw, i)) {
+				quote = c;
+				out.append(c);
+				i++;
+			} else if (c == '$' && i + 1 < n && raw.charAt(i + 1) == '$') {
+				out.append("$$");
+				i += 2;
+			} else if (c == '$' && isViewerToken(raw, i)) {
+				if (ib(viewer))
+					throw new BeanQuerySyntaxException(BeanQuerySyntaxException.Code.UNKNOWN_VIEWER, "The $me token needs a signed-in viewer, and there is none.");
+				out.append('"').append(viewer.replace("$", "$$").replace("\"", "\"\"")).append('"');
+				i += 3;
+			} else {
+				out.append(c);
+				i++;
+			}
+		}
+		return out.toString();
+	}
+
+	/** Whether the quote character at {@code i} starts a quoted literal: it is the first thing in its argument slot. */
+	private static boolean opensQuote(String s, int i) {
+		var j = i - 1;
+		while (j >= 0 && Character.isWhitespace(s.charAt(j)))
+			j--;
+		return j < 0 || s.charAt(j) == '(' || s.charAt(j) == ',';
+	}
+
+	/** Whether {@code $me} starts at {@code i} as a whole token: not a longer name and not an operator call. */
+	private static boolean isViewerToken(String s, int i) {
+		if (! s.startsWith("$me", i))
+			return false;
+		var end = i + 3;
+		if (end >= s.length())
+			return true;
+		var next = s.charAt(end);
+		return ! (Character.isLetterOrDigit(next) || next == '_' || next == '(');
+	}
+
 	/** Parses one (already trimmed, non-empty) token into a node. */
 	private static SearchExpression parseExpr(String s, SearchOperatorSet operators) {
 		if (! s.startsWith("$$") && s.startsWith("$") && s.length() >= 2 && Character.isLetter(s.charAt(1)))

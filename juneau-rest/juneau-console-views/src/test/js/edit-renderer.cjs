@@ -57,6 +57,11 @@ out.noActionPlain = !String(edit.display('v', {}, { column: 'c' })).includes('<b
 out.specialActionEscaped = !String(edit.display('v', {}, { action: '"><img>', column: 'c' })).includes('"><img>');
 out.wrapClass = edit['class']({}, {}, {}).includes('juneau-cell-wrap');
 
+const pairHtml = String(edit.display('b', {}, { action: 'assign', column: 'owner', input: 'select', options: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }] }));
+out.pairLabelShown = pairHtml.includes('>Beta<') || pairHtml.includes('Beta');
+out.pairValueNotShown = !pairHtml.includes('>b<');
+out.optionsFieldAttr = String(edit.display('x', {}, { action: 'assign', column: 'owner', input: 'select', optionsField: 'stageOptions' })).includes('data-juneau-edit-options-field="stageOptions"');
+
 // ---- fixture ------------------------------------------------------------------------------------------------------
 const ASSIGN = { id: 'assign', label: 'Assign', endpoint: '/x/{id}', method: 'POST', onSuccess: 'mergeRow' };
 
@@ -80,6 +85,7 @@ function fixture(rowData, action, opts) {
 	pencil.dataset.juneauEditCol = 'owner';
 	pencil.dataset.juneauEditInput = opts.input || 'text';
 	if (opts.options) pencil.dataset.juneauEditOptions = opts.options;
+	if (opts.optionsField) pencil.dataset.juneauEditOptionsField = opts.optionsField;
 	cell.appendChild(value);
 	cell.appendChild(pencil);
 	td.appendChild(cell);
@@ -190,6 +196,43 @@ const key = function (input, k) { input.dispatch('keydown', { key: k, preventDef
 	click(f);
 	const sel = inputOf(f);
 	out.select = { tag: sel.tagName, options: sel.childNodes.map(function (o) { return o.value; }), value: sel.value };
+
+	// label/value pairs: the select lists the labels, sends the value, and the cell then shows the chosen label
+	f = fixture({ id: 22, owner: 'b' }, ASSIGN, { input: 'select', options: JSON.stringify([{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }, 'c']) });
+	click(f);
+	let psel = inputOf(f);
+	out.pairs = { values: psel.childNodes.map(function (o) { return o.value; }), labels: psel.childNodes.map(function (o) { return o.textContent; }), value: psel.value };
+	psel.value = 'a';
+	calls.length = 0;
+	key(psel, 'Enter');
+	await tick();
+	out.pairsCommit = { fields: calls[0]?.body.fields, shown: f.value.textContent };
+
+	// per-row options: the row's own list wins over the shared one, and a value outside it stays selectable as the current one
+	f = fixture({ id: 23, owner: 'LEAD', stageOptions: ['QUALIFIED', 'PROPOSAL'] }, ASSIGN, { input: 'select', options: 'x,y', optionsField: 'stageOptions' });
+	click(f);
+	psel = inputOf(f);
+	out.rowOptions = { values: psel.childNodes.map(function (o) { return o.value; }), value: psel.value };
+
+	// an empty per-row list hides the pencil; a row with no such field falls back to the shared list
+	const none = fixture({ id: 24, owner: 'WON', stageOptions: [] }, ASSIGN, { input: 'select', optionsField: 'stageOptions' });
+	I.applyInlineEditGates(none.tr, { id: 24, owner: 'WON', stageOptions: [] }, none.viewDef);
+	out.emptyRowOptionsHides = none.pencil.hidden === true;
+	click(none);
+	out.emptyRowOptionsNoEditor = editorOf(none) === null;
+	f = fixture({ id: 25, owner: 'x' }, ASSIGN, { input: 'select', options: 'x,y', optionsField: 'stageOptions' });
+	I.applyInlineEditGates(f.tr, { id: 25, owner: 'x' }, f.viewDef);
+	out.missingRowFieldFallsBack = f.pencil.hidden !== true;
+
+	// a refused select edit keeps the editor open with the reason
+	respond = function () { return jsonResponse({ outcome: 'failure', message: 'Only a manager may reassign' }, { status: 200 }); };
+	f = fixture({ id: 26, owner: 'x' }, ASSIGN, { input: 'select', options: 'x,y' });
+	click(f);
+	inputOf(f).value = 'y';
+	key(inputOf(f), 'Enter');
+	await tick();
+	out.selectRefused = { stillOpen: editorOf(f) !== null, error: editorOf(f)?.childNodes[1]?.textContent };
+	respond = function () { return jsonResponse({ outcome: 'success' }, { status: 200 }); };
 
 	// a nested table's pencil must not open the parent's editor
 	f = fixture({ id: 14, owner: 'old' }, ASSIGN);

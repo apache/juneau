@@ -151,9 +151,9 @@ public class JsonlParserSession extends JsonParserSession {
 			if (type.isCollectionOrArray()) {
 				var elementType = type.getElementType();
 				var results = newGenericList();
-				String record;
-				while ((record = nextRecord(br, filter)) != null) {
-					try (var linePipe = createPipe(record)) {
+				String rec;
+				while ((rec = nextRecord(br, filter)) != null) {
+					try (var linePipe = createPipe(rec)) {
 						var item = super.doRead(linePipe, elementType);
 						results.add(item);
 					}
@@ -162,9 +162,9 @@ public class JsonlParserSession extends JsonParserSession {
 			}
 
 			// Single object: parse just the first non-empty record
-			var record = nextRecord(br, filter);
-			if (record != null) {
-				try (var linePipe = createPipe(record)) {
+			var rec = nextRecord(br, filter);
+			if (rec != null) {
+				try (var linePipe = createPipe(rec)) {
 					return super.doRead(linePipe, type);
 				}
 			}

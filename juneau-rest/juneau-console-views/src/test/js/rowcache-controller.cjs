@@ -46,42 +46,50 @@ const row = (id, name, qty) => ({ id, name, qty });
 
 /** A scripted server: counts calls and lets a scenario change what the three endpoints answer. */
 function fakeServer(initial) {
-	const s = Object.assign({
+	const s = {
 		rows: [row('a', 'alpha', 1), row('b', 'bravo', 2), row('c', 'charlie', 3)],
 		scope: 'S1', epoch: 'E#1', watermark: 'w1', since: true, ttlMs: 3600000,
 		headStatus: 200, snapshotStatus: 200, sinceStatus: 200, sinceNetworkError: false,
 		sinceOps: [], sinceTooOld: false, sinceWatermark: 'w2', dropEnd: false,
-		calls: { head: 0, snapshot: 0, since: 0 }, sinceUrls: []
-	}, initial || {});
+		calls: { head: 0, snapshot: 0, since: 0 }, sinceUrls: [],
+		...initial
+	};
 	const res = (status, text) => ({ ok: status >= 200 && status < 300, status, text: async () => text, json: async () => JSON.parse(text) });
-	s.fetch = async function (url) {
+	s.fetch = async function (url) { // NOSONAR javascript:S3776 - scripted fake server: one branch per endpoint keeps the scenarios readable
 		if (url.endsWith('/head')) {
 			s.calls.head++;
-			if (s.headStatus !== 200)
+			if (s.headStatus !== 200) {
 				return res(s.headStatus, '');
+			}
 			return res(200, JSON.stringify({ schemaVersion: 1, scope: s.scope, epoch: s.epoch, rows: s.rows.length, estimatedBytes: 100, watermark: s.watermark, since: s.since, ttlMs: s.ttlMs }));
 		}
 		if (url.endsWith('/snapshot')) {
 			s.calls.snapshot++;
-			if (s.snapshotStatus !== 200)
+			if (s.snapshotStatus !== 200) {
 				return res(s.snapshotStatus, '');
+			}
 			const lines = [JSON.stringify({ juneauCache: 1, scope: s.scope, epoch: s.epoch, watermark: s.watermark, rows: s.rows.length, offset: 0 })];
-			for (const r of s.rows)
+			for (const r of s.rows) {
 				lines.push(JSON.stringify(r));
-			if (!s.dropEnd)
+			}
+			if (!s.dropEnd) {
 				lines.push(JSON.stringify({ juneauCacheEnd: 1, rows: s.rows.length }));
+			}
 			return res(200, lines.join('\n') + '\n');
 		}
-		if (url.indexOf('/since?') > 0) {
+		if (url.includes('/since?')) {
 			s.calls.since++;
 			s.sinceUrls.push(url);
-			if (s.sinceNetworkError)
+			if (s.sinceNetworkError) {
 				throw new TypeError('network down');
-			if (s.sinceStatus !== 200)
+			}
+			if (s.sinceStatus !== 200) {
 				return res(s.sinceStatus, '');
+			}
 			const lines = [JSON.stringify({ juneauCache: 1, scope: s.scope, epoch: s.epoch, tooOld: s.sinceTooOld, watermark: s.sinceWatermark })];
-			for (const o of s.sinceOps)
+			for (const o of s.sinceOps) {
 				lines.push(JSON.stringify(o));
+			}
 			lines.push(JSON.stringify({ juneauCacheEnd: 1, ops: s.sinceOps.length }));
 			return res(200, lines.join('\n') + '\n');
 		}
@@ -92,20 +100,21 @@ function fakeServer(initial) {
 
 function make(server, backend, extra) {
 	const log = { warns: [], fallbacks: 0, data: 0 };
-	const cfg = Object.assign({
+	const cfg = {
 		dataUrl: '/orders/data', rowIdField: 'id', columns: COLUMNS, viewSeed: 'seed',
 		cache: { maxRows: 1000, maxBytes: 1000000, ttlMs: 3600000, loadChunkRows: 2, persist: true },
 		fetch: server.fetch, locks: null, backend: backend || RC.createMemoryBackend(),
 		warn: (code, msg) => log.warns.push(code),
 		onData: () => { log.data++; },
-		fallback: (d, cb) => { log.fallbacks++; cb({ fallback: true }); }
-	}, extra || {});
+		fallback: (d, cb) => { log.fallbacks++; cb({ fallback: true }); },
+		...extra
+	};
 	return { c: RC.createController(cfg), log, backend: cfg.backend };
 }
 
-const req = (extra) => Object.assign({ draw: 1, start: 0, length: 10, search: { value: '' },
+const req = (extra) => ({ draw: 1, start: 0, length: 10, search: { value: '' },
 	columns: COLUMNS.map(c => ({ data: c.key, searchable: true, orderable: true, search: { value: '' } })),
-	order: [{ column: 0, dir: 'asc' }] }, extra || {});
+	order: [{ column: 0, dir: 'asc' }], ...extra });
 
 async function ask(c, d) {
 	await c.start();
@@ -120,11 +129,12 @@ async function scenario(id, fn) {
 	try {
 		pass = (await fn()) === true;
 	} catch (e) {
-		failures.push({ id, error: String(e && e.stack || e) });
+		failures.push({ id, error: String(e?.stack || e) });
 	}
 	report[id] = pass;
-	if (!pass && !failures.some(f => f.id === id))
+	if (!pass && !failures.some(f => f.id === id)) {
 		failures.push({ id });
+	}
 }
 
 (async function () {
@@ -133,7 +143,7 @@ async function scenario(id, fn) {
 		const r = await ask(c, req());
 		const keys = await backend.keys('rows|');
 		return c.isReady() && s.calls.snapshot === 1 && log.fallbacks === 0 && r.data.length === 3 && r.recordsTotal === 3
-			&& keys.some(k => k.indexOf('rows|S1|') === 0 && k.indexOf('#') < 0) && keys.filter(k => k.indexOf('#') > 0).length === 2;
+			&& keys.some(k => k.indexOf('rows|S1|') === 0 && !k.includes('#')) && keys.filter(k => k.includes('#')).length === 2;
 	});
 
 	await scenario('t02_warmStartSkipsSnapshot', async () => {
@@ -281,14 +291,14 @@ async function scenario(id, fn) {
 		const some = await store.load('rows|S1|k');
 		await backend.del('rows|S1|k#1');
 		const broken = await store.load('rows|S1|k');
-		return none === null && some && some.rows.length === 3 && broken === null;
+		return none === null && some?.rows.length === 3 && broken === null;
 	});
 
 	await scenario('t19_requestsDuringColdLoadGoToServer', async () => {
 		const s = fakeServer();
 		let release; const gate = new Promise(r => { release = r; });
 		const inner = s.fetch;
-		const fetch = async (url, opts) => { if (url.indexOf('/snapshot') >= 0) await gate; return inner(url, opts); };
+		const fetch = async (url, opts) => { if (url.includes('/snapshot')) await gate; return inner(url, opts); };
 		const { c, log } = make(s, null, { fetch });
 		await c.start();
 		const during = await new Promise(resolve => c.ajax(req(), resolve, {}));

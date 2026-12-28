@@ -46,6 +46,13 @@
 		return s;
 	}
 
+	/** The signed-in viewer's identity (page fact `facts.viewer.id`) that the `$me` filter token resolves to, or null. */
+	function viewerId() {
+		let id = null;
+		try { id = root.JuneauConsole?.contract?.()?.facts?.viewer?.id; } catch (e) { id = null; } // NOSONAR javascript:S2486 -- no console page means no viewer
+		return id == null || String(id).trim() === "" ? null : String(id);
+	}
+
 	// -----------------------------------------------------------------------------------------------------------------
 	// Query engine.
 	// -----------------------------------------------------------------------------------------------------------------
@@ -214,7 +221,7 @@
 					const type = types[c.data];
 					if (type == null)
 						return null;
-					const comp = S.compile(String(raw), type, { column: c.data });
+					const comp = S.compile(String(raw), type, { column: c.data, viewer: viewerId() });
 					if (comp.empty)
 						continue;
 					if (!comp.ok)

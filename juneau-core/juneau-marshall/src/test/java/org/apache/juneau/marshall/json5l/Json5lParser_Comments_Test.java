@@ -31,6 +31,7 @@ import org.junit.jupiter.api.*;
  * Tests for comment handling in {@link Json5lParser}, including block comments that span lines.
  */
 @SuppressWarnings({
+	"java:S5976", // Each case reads as its own named scenario; a shared parameterization would hide the intent.
 	"unchecked" // Parser returns Object; cast to List<JsonMap> in tests
 })
 class Json5lParser_Comments_Test extends TestBase {

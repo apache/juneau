@@ -123,7 +123,22 @@ public class DataTablesQuery {
 	 * 	with an {@code X-BeanQuery-Error} header.
 	 */
 	public static <T> DataTablesResults<T> run(DataTablesRequest request, BeanQuerySession<T> session) {
-		var query = toBeanQuery(request, session.getContext());
+		return run(request, session, null);
+	}
+
+	/**
+	 * Runs the DataTables request on behalf of a known viewer, so a per-column {@code $me} token resolves to the viewer.
+	 *
+	 * @param <T> The row type.
+	 * @param request The DataTables request bean.  Must not be <jk>null</jk>.
+	 * @param session The open bean-query session.  Must not be <jk>null</jk>.
+	 * @param viewer The viewer's identity for the {@code $me} token, or <jk>null</jk> when none is known.
+	 * @return The populated DataTables response envelope.
+	 * @throws BeanQuerySyntaxException If {@code request} describes an invalid query, or uses {@code $me} with no viewer.
+	 * @see #toBeanQuery(DataTablesRequest, BeanQueryContext, String)
+	 */
+	public static <T> DataTablesResults<T> run(DataTablesRequest request, BeanQuerySession<T> session, String viewer) {
+		var query = toBeanQuery(request, session.getContext(), viewer);
 		var page = session.find(query);
 		var r = DataTablesResults.<T>create().setDraw(request.getDraw()).setData(page.rows());
 		page.total().ifPresentOrElse(r::setRecordsTotal, () -> page.matched().ifPresent(r::setRecordsTotal));
@@ -174,6 +189,26 @@ public class DataTablesQuery {
 	 * 	target names an unresolvable column.
 	 */
 	public static BeanQuery toBeanQuery(DataTablesRequest request, BeanQueryContext<?> context) {
+		return toBeanQuery(request, context, null);
+	}
+
+	/**
+	 * As {@link #toBeanQuery(DataTablesRequest, BeanQueryContext)}, resolving the {@code $me} viewer token in each
+	 * per-column search expression to {@code viewer} (see {@link SearchExpressionParser#resolveViewer(String, String)}).
+	 *
+	 * <p>
+	 * The viewer comes from the server's own knowledge of who is calling (an authenticated principal), never from the
+	 * request body.  With no viewer, an expression that uses {@code $me} is rejected.
+	 *
+	 * @param request The DataTables request bean.  Must not be <jk>null</jk>.
+	 * @param context The context the query will run against.  Must not be <jk>null</jk>.
+	 * @param viewer The viewer's identity, or <jk>null</jk> or blank when none is known.
+	 * @return The equivalent query.
+	 * @throws BeanQuerySyntaxException If the request is invalid (see {@link #toBeanQuery(DataTablesRequest, BeanQueryContext)}),
+	 * 	or an expression uses {@code $me} and {@code viewer} is <jk>null</jk> or blank (code
+	 * 	{@link BeanQuerySyntaxException.Code#UNKNOWN_VIEWER}).
+	 */
+	public static BeanQuery toBeanQuery(DataTablesRequest request, BeanQueryContext<?> context, String viewer) {
 		var columns = request.getColumns();
 		var order = request.getOrder();
 		var declared = context.columns();
@@ -198,7 +233,7 @@ public class DataTablesQuery {
 				if (c.isSearchable() && ! ib(value)) {
 					var key = resolveColumn(declared, c.getData(), true);
 					if (key != null)
-						b.search(key, value);
+						b.search(key, SearchExpressionParser.resolveViewer(value, viewer));
 				}
 			}
 		}
@@ -272,6 +307,32 @@ public class DataTablesQuery {
 		b.counts(CountRequest.BOTH);
 
 		return b.build();
+	}
+
+	/**
+	 * Resolves the {@code $me} viewer token in every per-column search expression of {@code request}, in place.
+	 *
+	 * <p>
+	 * Call it once at the edge of an endpoint, before the request is shared with the helpers that read it again (totals,
+	 * groups, export): each of those then sees the viewer's own expressions, and anything keyed on the request, such as a
+	 * cached total, is keyed per viewer.
+	 *
+	 * @param request The DataTables request bean.  Must not be <jk>null</jk>.
+	 * @param viewer The viewer's identity, or <jk>null</jk> or blank when none is known.
+	 * @return {@code request}, for chaining.
+	 * @throws BeanQuerySyntaxException With {@link BeanQuerySyntaxException.Code#UNKNOWN_VIEWER} if an expression uses
+	 * 	{@code $me} and {@code viewer} is <jk>null</jk> or blank.
+	 */
+	public static DataTablesRequest resolveViewer(DataTablesRequest request, String viewer) {
+		var columns = request.getColumns();
+		if (columns != null) {
+			for (var c : columns) {
+				var search = c == null ? null : c.getSearch();
+				if (search != null && search.getValue() != null)
+					search.setValue(SearchExpressionParser.resolveViewer(search.getValue(), viewer));
+			}
+		}
+		return request;
 	}
 
 	/** Resolves an {@code order[]} entry to its column key, or <jk>null</jk> if the entry is out of range, non-orderable or blank. */

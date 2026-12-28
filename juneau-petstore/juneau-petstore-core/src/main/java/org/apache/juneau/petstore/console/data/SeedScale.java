@@ -48,7 +48,13 @@ public enum SeedScale {
 
 	private static final Logger LOG = Logger.getLogger(SeedScale.class.getName());
 
-	private final int accounts, contacts, deals, lines, activities, pets, audit;
+	private final int accounts;
+	private final int contacts;
+	private final int deals;
+	private final int lines;
+	private final int activities;
+	private final int pets;
+	private final int audit;
 
 	SeedScale(int accounts, int contacts, int deals, int lines, int activities, int pets, int audit) {
 		this.accounts = accounts;
@@ -94,7 +100,7 @@ public enum SeedScale {
 		for (var s : values())
 			if (eqic(s.name(), v))
 				return s;
-		LOG.warning("Unknown " + ENV + " value '" + v + "'; using FULL.  Known values: "
+		LOG.warning(() -> "Unknown " + ENV + " value '" + v + "'; using FULL.  Known values: "
 			+ Arrays.stream(values()).map(Enum::name).collect(joining(", ")) + ".");
 		return FULL;
 	}

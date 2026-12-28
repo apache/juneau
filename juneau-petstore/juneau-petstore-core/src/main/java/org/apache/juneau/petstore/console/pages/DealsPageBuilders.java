@@ -63,15 +63,16 @@ public final class DealsPageBuilders {
 	 * The Deals page.
 	 *
 	 * @param roles The viewer's roles.
+	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in; it is the {@code viewer} fact the {@code $me} token resolves against.
 	 * @param labels The label lookup for the request language.
 	 * @return The page spec.
 	 */
-	public static PageSpec deals(List<String> roles, Labels labels) {
+	public static PageSpec deals(List<String> roles, String user, Labels labels) {
 		return PageSpec.create().tab("deals").toolkit("views", "datatables-buttons", "datatables-export")
-			.facts(Map.of("viewer", Map.of("roles", roles)))
+			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
 			.topic(TopicDecl.of(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
 			.bridge(BridgeDecl.sse("deals-feed", "servlet:/juneau-bus/session").downstream(ROWS_TOPIC))
-			.table(dealsTable(roles, labels), c -> c.title(labels.text("petstore.deals.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
+			.table(dealsTable(roles, user, labels), c -> c.title(labels.text("petstore.deals.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
 	}
 
 	/**
@@ -83,6 +84,19 @@ public final class DealsPageBuilders {
 	 * @return A new table spec.
 	 */
 	public static TableSpec dealsTable(List<String> roles, Labels labels) {
+		return dealsTable(roles, null, labels);
+	}
+
+	/**
+	 * The Deals table for a known viewer: as {@link #dealsTable(List, Labels)}, plus the "mine" preset when a user is signed in,
+	 * because its {@code $me} filter means nothing without one.
+	 *
+	 * @param roles The viewer's roles.
+	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in.
+	 * @param labels The label lookup for the request language.
+	 * @return A new table spec.
+	 */
+	public static TableSpec dealsTable(List<String> roles, String user, Labels labels) {
 		var manager = isManager(roles);
 		var writer = manager || roles.contains(REP);
 		var ribbon = Ribbons.standard();
@@ -100,8 +114,13 @@ public final class DealsPageBuilders {
 			.filterPreset(FilterPreset.create("negotiation").label(labels.text("petstore.deals.preset.negotiation")).filter("stage", "$eq(NEGOTIATION)").sort("expectedClose", Sort.ASC))
 			.filterPreset(FilterPreset.create("won").label(labels.text("petstore.deals.preset.won")).filter("stage", "$eq(WON)").sort("expectedClose", Sort.DESC))
 			.filterPreset(FilterPreset.create("lost").label(labels.text("petstore.deals.preset.lost")).filter("stage", "$eq(LOST)").sort("expectedClose", Sort.DESC));
+		if (user != null && ! user.isBlank())
+			t.filterPreset(FilterPreset.create("mine").label(labels.text("petstore.deals.preset.mine")).filter("owner", "$eq($me)").filter("stage", "$in(LEAD,QUALIFIED,PROPOSAL,NEGOTIATION)").sort("expectedClose", Sort.ASC));
 		if (manager)
 			t.filterPreset(FilterPreset.create("needs-approval").label(labels.text("petstore.deals.preset.needsApproval")).filter("pendingApprovals", "$gt(0)").sort("expectedClose", Sort.ASC));
+		var owner = Column.create("owner").label(labels.text("petstore.deals.col.owner")).searchType(SearchType.TEXT);
+		if (canReassign(roles))
+			owner.render(Render.editSelect("edit-owner", "owner").options(PetstoreSeed.OWNERS.toArray(String[]::new)));
 		t.defaultFilter("open")
 			.detail(RowDetails.deal(roles, labels))
 			.columns(
@@ -109,14 +128,14 @@ public final class DealsPageBuilders {
 				Column.create("name").label(labels.text("petstore.deals.col.name")).href("/console/deals/{id}/summary").searchType(SearchType.TEXT),
 				Column.create("accountName").label(labels.text("petstore.deals.col.account")).searchType(SearchType.TEXT),
 				Column.create("contactName").label(labels.text("petstore.deals.col.contact")).searchType(SearchType.TEXT),
-				Column.create("stage").label(labels.text("petstore.deals.col.stage")).render(PillRenders.dealStage()).searchType(SearchType.ENUM).groupable(true),
+				Column.create("stage").label(labels.text("petstore.deals.col.stage")).render(stageRender(roles)).searchType(SearchType.ENUM).groupable(true),
 				Column.create("amount").label(labels.text("petstore.deals.col.amount")).render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"),
 				Column.create("lineCount").label(labels.text("petstore.deals.col.lines")).searchType(SearchType.NUMERIC),
 				Column.create("probability").label(labels.text("petstore.deals.col.probability")).searchType(SearchType.NUMERIC),
 				Column.create("approval").label(labels.text("petstore.deals.col.approval")).render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
 				Column.create("pendingApprovals").label(labels.text("petstore.deals.col.pendingApprovals")).searchType(SearchType.NUMERIC).defaultVisible(false),
-				Column.create("owner").label(labels.text("petstore.deals.col.owner")).searchType(SearchType.TEXT),
+				owner,
 				Column.create("expectedClose").label(labels.text("petstore.deals.col.expectedClose")).render("date").searchType(SearchType.TIMESTAMP),
 				Column.create("priority").label(labels.text("petstore.deals.col.priority")).searchType(SearchType.BOOLEAN))
 			.ribbon(ribbon.export().copy().build());
@@ -134,6 +153,11 @@ public final class DealsPageBuilders {
 		return t;
 	}
 
+	/** The stage cell: a select edit for a writer (the open stages the row offers), the status pill for everyone else. */
+	private static Render stageRender(List<String> roles) {
+		return isManager(roles) || roles.contains(REP) ? Render.editSelect("edit-stage", "stage").optionsField("stageOptions") : PillRenders.dealStage();
+	}
+
 	/** The "Closing this month" filter: the clock's month, both ends included. */
 	private static String closingThisMonth() {
 		var month = YearMonth.from(PetstoreSeed.now().atOffset(ZoneOffset.UTC));
@@ -144,14 +168,18 @@ public final class DealsPageBuilders {
 		var edit = RowAction.create("edit").label(labels.text("petstore.deals.action.edit")).form("/console/deals/{id}/edit-form").present(Present.DIALOG)
 			.endpoint("/console/deals/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
 			.visibleWhen(VisibilityRule.when("canEdit").eq(true));
+		var editStage = RowAction.create("edit-stage").label(labels.text("petstore.deals.action.stage")).endpoint("/console/deals/{id}/stage").method(Method.PUT).noConfirm()
+			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canChangeStage").eq(true));
+		var editOwner = RowAction.create("edit-owner").label(labels.text("petstore.deals.action.reassign")).endpoint("/console/deals/{id}/owner").method(Method.PUT).noConfirm()
+			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canReassign").eq(true));
 		var stage = RowAction.create("stage").label(labels.text("petstore.deals.action.stage")).form("/console/deals/{id}/stage-form").present(Present.DIALOG)
 			.endpoint("/console/deals/{id}/stage").method(Method.PUT).onSuccess(OnSuccess.REDRAW)
 			.visibleWhen(VisibilityRule.when("canChangeStage").eq(true));
 		if (! manager)
-			return new RowAction[] {edit, stage};
+			return new RowAction[] {edit, stage, editStage};
 		var delete = RowAction.create("delete").label(labels.text("petstore.deals.action.delete")).endpoint("/console/deals/{id}").method(Method.DELETE)
 			.confirm(labels.text("petstore.deals.action.deleteConfirm")).confirmLabel(labels.text("petstore.deals.action.delete")).tone(Tone.DANGER).confirmRenderer("typed").onSuccess(OnSuccess.REDRAW);
-		return new RowAction[] {edit, stage, delete};
+		return new RowAction[] {edit, stage, editStage, editOwner, delete};
 	}
 
 	/**
@@ -239,11 +267,10 @@ public final class DealsPageBuilders {
 	 * @param d The deal.
 	 * @param tab The tab: {@code summary}, {@code lines} or {@code activity}.
 	 * @param roles The viewer's roles.
-	 * @param apiCsrf The API's token for forms that post to the API, or <jk>null</jk>; the deal page has none, so it is unused.
 	 * @param labels The label lookup for the request language.
 	 * @return The page spec.
 	 */
-	public static PageSpec deal(Deal d, String tab, List<String> roles, String apiCsrf, Labels labels) {
+	public static PageSpec deal(Deal d, String tab, List<String> roles, Labels labels) {
 		var href = "/console/deals/" + d.getId();
 		var nav = f("deals/d%s/%s", d.getId(), tab);
 		var p = PageSpec.create().tab(nav).toolkit("views").title(d.getName())

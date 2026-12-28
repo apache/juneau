@@ -77,7 +77,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 * Test hook: when set, the export applies it to the table spec (for example to lower the row limit or the size
 	 * above which an export runs as a background job).
 	 */
-	public static volatile UnaryOperator<TableSpec> exportSpecHook;
+	public static final AtomicReference<UnaryOperator<TableSpec>> EXPORT_SPEC_HOOK = new AtomicReference<>();
 
 	/** The query context over the deal rows the table shows. */
 	private static final InMemoryBeanQueryContext<DealView> VIEW_QUERY = InMemoryBeanQueryContext.create(DealView.class).build();
@@ -134,7 +134,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 */
 	@RestGet(path="/")
 	public View page(RestRequest req) {
-		return twin(req, DealsPageBuilders.deals(ConsoleWrites.roles(req), labels(req)));
+		return twin(req, DealsPageBuilders.deals(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
 	}
 
 	// ------------------------------------------------------------------------------------------------------------
@@ -211,10 +211,12 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 * @param start The first close day to keep, or {@code null}.
 	 * @param end The last close day to keep, or {@code null}.
 	 * @return One page of deal rows, or a 200 {@code error} envelope for a malformed search expression.
+	 * @throws BadRequest If a filter uses {@code $me} and nobody is signed in.
 	 */
 	@RestPost(path="/query")
 	public DataTablesResults<DealView> query(RestRequest req, @Content DataTablesRequest query, @Query("day") @Schema(aev=true) String day,
 			@Query("start") @Schema(aev=true) String start, @Query("end") @Schema(aev=true) String end) {
+		ConsoleWrites.resolveViewer(query, req);
 		try (var s = VIEW_QUERY.getSession(views(req, day, start, end))) {
 			return TOTALS.attachGroups(query, s, TOTALS.attach(query, s, DataTablesQuery.run(query, s), null, scope(day, start, end)));
 		} catch (BeanQuerySyntaxException e) {
@@ -246,8 +248,9 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	})
 	public Object export(RestRequest req, RestResponse res, @Content ExportRequest body, @Query("day") @Schema(aev=true) String day,
 			@Query("start") @Schema(aev=true) String start, @Query("end") @Schema(aev=true) String end) throws IOException {
+		ConsoleWrites.resolveViewer(body.getRequest(), req);
 		var spec = DealsPageBuilders.dealsTable(ConsoleWrites.roles(req), labels(req));
-		var hook = exportSpecHook;
+		var hook = EXPORT_SPEC_HOOK.get();
 		if (hook != null)
 			spec = hook.apply(spec);
 		var session = VIEW_QUERY.getSession(views(req, day, start, end));
@@ -649,7 +652,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		if (! List.of("summary", "lines", "activity").contains(tab))
 			throw new NotFound("Unknown tab '%s'", tab);
 		var d = require(id);
-		return twin(req, DealsPageBuilders.deal(d, tab, ConsoleWrites.roles(req), null, labels(req)));
+		return twin(req, DealsPageBuilders.deal(d, tab, ConsoleWrites.roles(req), labels(req)));
 	}
 
 	/**

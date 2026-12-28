@@ -159,4 +159,38 @@ class ViewsJs_InlineEdit_Test extends TestBase {
 	@Test void f03_aSavedEditWithNoMessageShowsNoToast() {
 		assertEquals(0, ((Number)report().get("noMessageNoToast")).intValue());
 	}
+
+	@Test void g01_selectOptionsCanBeValueLabelPairs() {
+		var p = map("pairs");
+		assertEquals(List.of("a", "b", "c"), p.get("values"));
+		assertEquals(List.of("Alpha", "Beta", "c"), p.get("labels"));
+		assertEquals("b", p.get("value"));
+		var c = map("pairsCommit");
+		assertEquals(Map.of("owner", "a"), c.get("fields"), "the value is sent, not the label");
+		assertEquals("Alpha", c.get("shown"), "the cell shows the label of the chosen option");
+	}
+
+	@Test void g02_aRowsOwnOptionsWinOverTheSharedList() {
+		var r = map("rowOptions");
+		assertEquals(List.of("LEAD", "QUALIFIED", "PROPOSAL"), r.get("values"), "the current value stays selectable");
+		assertEquals("LEAD", r.get("value"));
+	}
+
+	@Test void g03_aRowWithNoChoicesHidesThePencil() {
+		assertEquals(Boolean.TRUE, report().get("emptyRowOptionsHides"));
+		assertEquals(Boolean.TRUE, report().get("emptyRowOptionsNoEditor"));
+		assertEquals(Boolean.TRUE, report().get("missingRowFieldFallsBack"));
+	}
+
+	@Test void g04_aRefusedSelectEditStaysInline() {
+		var r = map("selectRefused");
+		assertEquals(Boolean.TRUE, r.get("stillOpen"));
+		assertEquals("Only a manager may reassign", r.get("error"));
+	}
+
+	@Test void g05_theRendererShowsTheLabelAndNamesTheRowOptionsField() {
+		assertEquals(Boolean.TRUE, report().get("pairLabelShown"));
+		assertEquals(Boolean.TRUE, report().get("pairValueNotShown"));
+		assertEquals(Boolean.TRUE, report().get("optionsFieldAttr"));
+	}
 }

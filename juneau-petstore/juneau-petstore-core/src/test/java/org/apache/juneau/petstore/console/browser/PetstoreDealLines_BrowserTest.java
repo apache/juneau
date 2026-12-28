@@ -103,12 +103,6 @@ class PetstoreDealLines_BrowserTest extends TestBase {
 			wait("!document.querySelector('" + INPUT + "')"));
 	}
 
-	private static List<Map<String,Object>> join(List<Map<String,Object>> a, List<Map<String,Object>> b) {
-		var l = new ArrayList<>(a);
-		l.addAll(b);
-		return l;
-	}
-
 	@BeforeAll
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);

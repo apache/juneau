@@ -49,6 +49,12 @@ public final class PetstoreRoles {
 	/** The administrator role.  An administrator also holds {@link #MANAGER}. */
 	public static final String ADMIN = "admin";
 
+	/** The principal-name prefix of a manager user ({@code mgrNN}). */
+	private static final String MANAGER_PREFIX = "mgr";
+
+	/** The principal-name prefix of a sales-rep user ({@code repNN}). */
+	private static final String REP_PREFIX = "rep";
+
 	private PetstoreRoles() {}
 
 	/**
@@ -61,11 +67,11 @@ public final class PetstoreRoles {
 	public static List<String> forUser(String user, boolean secure) {
 		if (user == null)
 			return List.of(secure ? VIEWER : MANAGER);
-		if (eq(user, "admin"))
+		if (eq(user, ADMIN))
 			return List.of(ADMIN, MANAGER);
-		if (user.startsWith("mgr"))
+		if (user.startsWith(MANAGER_PREFIX))
 			return List.of(MANAGER);
-		if (user.startsWith("rep"))
+		if (user.startsWith(REP_PREFIX))
 			return List.of(REP);
 		return List.of(VIEWER);
 	}
@@ -90,6 +96,20 @@ public final class PetstoreRoles {
 	 */
 	public static boolean canEdit(List<String> roles, String user, String owner) {
 		return isManager(roles) || (roles.contains(REP) && eq(user, owner));
+	}
+
+	/**
+	 * Whether a user may hand a record to another owner.
+	 *
+	 * <p>
+	 * Kept apart from {@link #canEdit(List, String, String)}: a rep may edit the deals they own but only a manager
+	 * reassigns them.
+	 *
+	 * @param roles The caller's roles.
+	 * @return <jk>true</jk> for a manager.
+	 */
+	public static boolean canReassign(List<String> roles) {
+		return isManager(roles);
 	}
 
 	/**

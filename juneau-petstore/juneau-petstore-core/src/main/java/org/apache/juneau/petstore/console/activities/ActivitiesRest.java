@@ -99,7 +99,7 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 	 */
 	@RestGet(path="/")
 	public View page(RestRequest req) {
-		return twin(req, ActivitiesPageBuilders.activities(ConsoleWrites.roles(req), labels(req)));
+		return twin(req, ActivitiesPageBuilders.activities(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
 	}
 
 	/**
@@ -108,9 +108,11 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 	 * @param req The request.
 	 * @param query The DataTables request.
 	 * @return One page of activity rows, or a 200 {@code error} envelope for a malformed search expression.
+	 * @throws BadRequest If a filter uses {@code $me} and nobody is signed in.
 	 */
 	@RestPost(path="/query")
 	public DataTablesResults<ActivityView> query(RestRequest req, @Content DataTablesRequest query) {
+		ConsoleWrites.resolveViewer(query, req);
 		try (var s = VIEW_QUERY.getSession(views(req))) {
 			return DataTablesQuery.run(query, s);
 		} catch (BeanQuerySyntaxException e) {
@@ -138,6 +140,7 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 		"resource" // The session is closed by TableExport (ownSession) when the export ends, which may be on a worker thread after this method returns.
 	})
 	public Object export(RestRequest req, RestResponse res, @Content ExportRequest body) throws IOException {
+		ConsoleWrites.resolveViewer(body.getRequest(), req);
 		var spec = ActivitiesPageBuilders.activitiesTable(ConsoleWrites.roles(req), labels(req));
 		var session = VIEW_QUERY.getSession(views(req));
 		return TableExport.of(session, spec)

@@ -68,7 +68,7 @@ class PetstoreServerExport_BrowserTest extends TestBase {
 		var syncReport = run("server-export-sync", base, List.of(sync));
 
 		// Large result: the threshold is lowered through the page's hook so three rows already run as a job.
-		DealsRest.exportSpecHook = t -> t.exportAsyncAbove(1);
+		DealsRest.EXPORT_SPEC_HOOK.set(t -> t.exportAsyncAbove(1));
 		try {
 			var async = Map.<String,Object>of("name", "async", "path", PATH, "waitUntil", "load",
 				"actions", List.of(wait(ROWS + " === 3"), Map.of("click", CSV_BUTTON),
@@ -79,7 +79,7 @@ class PetstoreServerExport_BrowserTest extends TestBase {
 			report = new LinkedHashMap<>(syncReport);
 			report.putAll(asyncReport);
 		} finally {
-			DealsRest.exportSpecHook = null;
+			DealsRest.EXPORT_SPEC_HOOK.set(null);
 		}
 	}
 

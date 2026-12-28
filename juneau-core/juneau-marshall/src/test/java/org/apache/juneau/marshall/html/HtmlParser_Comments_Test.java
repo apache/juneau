@@ -26,6 +26,7 @@ import org.junit.jupiter.api.*;
  * Tests for comment handling in the HTML parser.
  */
 @SuppressWarnings({
+	"java:S5976", // Each case reads as its own named scenario; a shared parameterization would hide the intent.
 	"unchecked" // Parser returns Object; tests cast to List/String as needed.
 })
 class HtmlParser_Comments_Test {

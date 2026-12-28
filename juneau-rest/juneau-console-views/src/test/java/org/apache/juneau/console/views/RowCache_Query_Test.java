@@ -47,4 +47,14 @@ class RowCache_Query_Test extends TestBase {
 		assertEquals(true, r.get("allPass"), () -> "row cache parity failures: " + r.get("failures"));
 		assertEquals(29L, ((Number) r.get("caseCount")).longValue());
 	}
+
+	@Test void b01_meResolvesAgainstTheViewerFact() {
+		var r = report();
+		assertEquals(true, r.get("viewerMatchesLiteral"));
+		assertEquals(true, r.get("viewerFollowsTheViewer"));
+	}
+
+	@Test void b02_meWithNoViewerLeavesTheRequestToTheServer() {
+		assertEquals(true, report().get("noViewerFallsBack"));
+	}
 }

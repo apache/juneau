@@ -30,7 +30,6 @@ import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.console.data.*;
 import org.apache.juneau.petstore.dto.*;
-import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.junit.jupiter.api.*;
 

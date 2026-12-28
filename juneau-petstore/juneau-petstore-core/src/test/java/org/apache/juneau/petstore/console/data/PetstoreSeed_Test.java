@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.*;
 import java.util.*;
-import java.util.stream.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.marshaller.*;
@@ -372,7 +371,7 @@ class PetstoreSeed_Test extends TestBase {
 
 	@Test void b21_wonDealsLeftAChangeActivity() {
 		var s = seeded(SeedScale.SMALL);
-		var won = s.getDeals().stream().filter(d -> generated(d) && d.getStage() == DealStage.WON).collect(Collectors.toList());
+		var won = s.getDeals().stream().filter(d -> generated(d) && d.getStage() == DealStage.WON).toList();
 		for (var d : won) {
 			var change = s.activitiesByDeal(d.getId()).stream().filter(a -> a.getKind() == ActivityKind.CHANGE).toList();
 			assertFalse(change.isEmpty(), "deal " + d.getId());

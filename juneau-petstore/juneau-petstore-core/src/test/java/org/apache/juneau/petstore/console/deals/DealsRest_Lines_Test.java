@@ -29,7 +29,6 @@ import java.util.*;
 import org.apache.juneau.*;
 import org.apache.juneau.console.bus.*;
 import org.apache.juneau.marshall.collections.*;
-import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.junit.jupiter.api.*;

@@ -26,6 +26,7 @@ import org.junit.jupiter.api.*;
  * Tests for comment-line handling in the SSE parser.
  */
 @SuppressWarnings({
+	"java:S5976", // Each case reads as its own named scenario; a shared parameterization would hide the intent.
 	"unchecked" // Parser returns Object; casts to List<SseEvent> below.
 })
 class SseParser_Comments_Test {

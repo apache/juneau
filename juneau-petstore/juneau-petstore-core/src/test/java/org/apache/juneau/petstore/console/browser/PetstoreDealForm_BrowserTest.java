@@ -19,6 +19,7 @@ package org.apache.juneau.petstore.console.browser;
 import static org.apache.juneau.petstore.console.browser.PetstoreBrowser.*;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.*;
@@ -123,7 +124,7 @@ class PetstoreDealForm_BrowserTest extends TestBase {
 		assertEquals(NAME + " " + name, fields.getString("name"));
 		assertEquals(DAY, fields.getString("expectedClose"));
 		assertEquals(0, ((Number)query(c, "backdrops")).intValue(), "a committed write closes the dialog");
-		assertTrue(query(c, "banner") != null, "the outcome is the banner under the ribbon");
+		assertNotNull(query(c, "banner"), "the outcome is the banner under the ribbon");
 		assertContains(NAME + " " + name, String.valueOf(query(c, "rows")));
 	}
 

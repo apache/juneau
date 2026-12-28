@@ -53,6 +53,9 @@ import org.apache.juneau.petstore.service.*;
  * 		.populate(<jk>new</jk> PetStore());
  * </p>
  */
+@SuppressWarnings({
+	"java:S1192" // Repeated region names are demo data values; constants would obscure the table.
+})
 public final class PetstoreSeed {
 
 	/** Default random seed. */
@@ -67,7 +70,12 @@ public final class PetstoreSeed {
 	/** The record owners: six sales reps and two managers. */
 	public static final List<String> OWNERS = List.of("rep01", "rep02", "rep03", "rep04", "rep05", "rep06", "mgr01", "mgr02");
 
-	private static final int CLASSIC_PETS = 9, CLASSIC_ACCOUNTS = 3, CLASSIC_CONTACTS = 5, CLASSIC_DEALS = 3, CLASSIC_LINES = 5, CLASSIC_ACTIVITIES = 5;
+	private static final int CLASSIC_PETS = 9;
+	private static final int CLASSIC_ACCOUNTS = 3;
+	private static final int CLASSIC_CONTACTS = 5;
+	private static final int CLASSIC_DEALS = 3;
+	private static final int CLASSIC_LINES = 5;
+	private static final int CLASSIC_ACTIVITIES = 5;
 	private static final int MINUTES_90_DAYS = 90 * 24 * 60;
 
 	private static final String[] NAMES = {
@@ -185,7 +193,9 @@ public final class PetstoreSeed {
 
 	// One population run: holds the random source and the rows generated so far.
 	@SuppressWarnings({
-		"java:S2245" // Demo seed data only; a fixed-seed Random is required for repeatability and is not security-sensitive.
+		"java:S2140", // The fraction of a duration is drawn with nextDouble; a different draw would change the seeded data.
+		"java:S2245", // Demo seed data only; a fixed-seed Random is required for repeatability and is not security-sensitive.
+		"java:S3776" // The generators are flat sequences of draws; their order fixes the seeded data, so they are not split.
 	})
 	private final class Run {
 		private final PetStore store;
@@ -255,9 +265,9 @@ public final class PetstoreSeed {
 				var roll = r.nextInt(100);
 				var created = now.minus(Duration.ofDays(30L + r.nextInt(370))).minusSeconds(r.nextInt(86_400));
 				accounts.add(new Account().setId(id).setName(PLACE[r.nextInt(PLACE.length)] + " " + noun(industry) + " " + id)
-					.setIndustry(industry).setTier(roll < 15 ? AccountTier.GOLD : roll < 50 ? AccountTier.SILVER : AccountTier.BRONZE)
+					.setIndustry(industry).setTier(tierOf(roll))
 					.setCity(CITIES[city]).setRegion(REGIONS[city]).setOwner(OWNERS.get(r.nextInt(OWNERS.size())))
-					.setStatus(roll % 20 < 12 ? AccountStatus.ACTIVE : roll % 20 < 17 ? AccountStatus.PROSPECT : AccountStatus.DORMANT)
+					.setStatus(statusOf(roll % 20))
 					.setAnnualRevenue(50_000 + 1_000.0 * r.nextInt(2_000)).setCreatedAt(created));
 			}
 			var newAccounts = accounts.size();
@@ -276,6 +286,18 @@ public final class PetstoreSeed {
 				contacts.add(contact);
 				contactsByAccount.computeIfAbsent(account.getId(), x -> new ArrayList<>()).add(contact);
 			}
+		}
+
+		private static AccountTier tierOf(int roll) {
+			if (roll < 15)
+				return AccountTier.GOLD;
+			return roll < 50 ? AccountTier.SILVER : AccountTier.BRONZE;
+		}
+
+		private static AccountStatus statusOf(int bucket) {
+			if (bucket < 12)
+				return AccountStatus.ACTIVE;
+			return bucket < 17 ? AccountStatus.PROSPECT : AccountStatus.DORMANT;
 		}
 
 		private static String noun(AccountIndustry industry) {
@@ -305,10 +327,10 @@ public final class PetstoreSeed {
 				var created = now.minus(Duration.ofDays(10L + r.nextInt(190))).minusSeconds(r.nextInt(86_400));
 				var changed = stage == DealStage.LEAD ? created : created.plusSeconds((long)(Duration.between(created, now).getSeconds() * r.nextDouble()));
 				var n = lineCount();
-				var drawn = stage == DealStage.WON ? wonLines(account, n) : null;
-				if (stage == DealStage.WON && drawn == null)
+				var drawn = stage == DealStage.WON ? wonLines(account, n) : List.<DealLine>of();
+				if (stage == DealStage.WON && drawn.isEmpty())
 					stage = DealStage.NEGOTIATION;
-				var dealLines = drawn != null ? drawn : openLines(account, n);
+				var dealLines = drawn.isEmpty() ? openLines(account, n) : drawn;
 				var deal = new Deal().setId(id).setAccountId(account.getId()).setContactId(contact.getId())
 					.setName(DEAL_NAMES[r.nextInt(DEAL_NAMES.length)] + " " + id).setStage(stage == DealStage.WON ? DealStage.NEGOTIATION : stage)
 					.setOwner(owner).setPriority(r.nextInt(10) == 0).setCreatedAt(created).setStageChangedAt(changed)
@@ -353,7 +375,9 @@ public final class PetstoreSeed {
 
 		private int quantity() {
 			var roll = r.nextInt(100);
-			return roll < 70 ? 1 : roll < 95 ? 2 : 3;
+			if (roll < 70)
+				return 1;
+			return roll < 95 ? 2 : 3;
 		}
 
 		// Lines for a deal that stays open or is lost: any pet of the account's species, classic pets included.
@@ -365,13 +389,13 @@ public final class PetstoreSeed {
 			return out;
 		}
 
-		// Lines for a WON deal: distinct generated pets whose remaining stock covers the line; null when one cannot be found.
+		// Lines for a WON deal: distinct generated pets whose remaining stock covers the line; empty when one cannot be found.
 		private List<DealLine> wonLines(Account account, int n) {
 			var pool = wonPool.getOrDefault(speciesOf(account), List.of());
 			var out = new ArrayList<DealLine>();
 			var used = new HashSet<Long>();
 			if (pool.isEmpty())
-				return null;
+				return List.of();
 			for (var i = 0; i < n; i++) {
 				var qty = quantity();
 				var start = r.nextInt(pool.size());
@@ -384,7 +408,7 @@ public final class PetstoreSeed {
 				if (found == null) {
 					for (var l : out)
 						stockLeft[(int)l.getPetId()] += l.getQuantity();
-					return null;
+					return List.of();
 				}
 				stockLeft[(int)found.getId()] -= qty;
 				used.add(found.getId());
@@ -438,7 +462,11 @@ public final class PetstoreSeed {
 				var accountContacts = contactsByAccount.get(account.getId());
 				var accountDeals = dealsByAccount.get(account.getId());
 				var deal = accountDeals != null && r.nextInt(10) < 6 ? accountDeals.get(r.nextInt(accountDeals.size())) : null;
-				var contactId = deal != null ? (Long)deal.getContactId() : r.nextInt(10) < 7 ? (Long)accountContacts.get(r.nextInt(accountContacts.size())).getId() : null;
+				Long contactId = null;
+				if (deal != null)
+					contactId = deal.getContactId();
+				else if (r.nextInt(10) < 7)
+					contactId = accountContacts.get(r.nextInt(accountContacts.size())).getId();
 				var roll = r.nextInt(100);
 				var kind = kinds[0];
 				for (var k = 0; k < kinds.length; k++)

@@ -256,4 +256,50 @@ class SearchExpressionParser_Test extends TestBase {
 		var node = parse("\"\"");
 		assertBean(node, "value,quoted", ",true");
 	}
+
+	//====================================================================================================
+	// resolveViewer: the $me token
+	//====================================================================================================
+
+	@Test
+	void h01_meResolvesToAQuotedLiteral() {
+		assertEquals("$eq(\"rep01\")", SearchExpressionParser.resolveViewer("$eq($me)", "rep01"));
+		assertEquals("$in(\"rep01\",\"x\")", SearchExpressionParser.resolveViewer("$in($me,\"x\")", "rep01"));
+	}
+
+	@Test
+	void h02_theResolvedTextParsesAsAnEqualityOnTheViewer() {
+		var node = parse(SearchExpressionParser.resolveViewer("$eq($me)", "rep01"));
+		assertEquals("rep01", node.args().get(0).value());
+	}
+
+	@Test
+	void h03_quotedAndEscapedFormsAreLeftAlone() {
+		assertEquals("$eq(\"$me\")", SearchExpressionParser.resolveViewer("$eq(\"$me\")", "rep01"));
+		assertEquals("$eq($$me)", SearchExpressionParser.resolveViewer("$eq($$me)", "rep01"));
+		assertEquals("$member(x)", SearchExpressionParser.resolveViewer("$member(x)", "rep01"));
+		assertEquals("$eq($me_x)", SearchExpressionParser.resolveViewer("$eq($me_x)", "rep01"));
+	}
+
+	@Test
+	void h04_aViewerWithSpecialCharactersStaysOneLiteral() {
+		for (var viewer : List.of("a\"b", "a$b", "x,y", "(z)", "a b")) {
+			var resolved = SearchExpressionParser.resolveViewer("$eq($me)", viewer);
+			assertDoesNotThrow(() -> parse(resolved), resolved);
+		}
+	}
+
+	@Test
+	void h05_meWithNoViewerIsRejectedWithItsOwnCode() {
+		for (var viewer : new String[] {null, "", "  "}) {
+			var e = assertThrows(BeanQuerySyntaxException.class, () -> SearchExpressionParser.resolveViewer("$eq($me)", viewer));
+			assertEquals(BeanQuerySyntaxException.Code.UNKNOWN_VIEWER, e.code());
+		}
+	}
+
+	@Test
+	void h06_textWithNoTokenNeedsNoViewer() {
+		assertNull(SearchExpressionParser.resolveViewer(null, null));
+		assertEquals("$eq(x)", SearchExpressionParser.resolveViewer("$eq(x)", null));
+	}
 }

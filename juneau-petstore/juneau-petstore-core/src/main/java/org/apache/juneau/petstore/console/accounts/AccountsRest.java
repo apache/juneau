@@ -58,7 +58,8 @@ import org.apache.juneau.console.widgets.*;
  */
 @Rest(path="/accounts", title="Accounts")
 @SuppressWarnings({
-	"java:S110" // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.
+	"java:S110", // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.
+	"java:S1192" // Wire-format keys repeat across the account endpoints.
 })
 public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin {
 

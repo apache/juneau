@@ -171,7 +171,7 @@ class CsrfBoundaryForwarded_JettyIT extends TestBase {
 		return post(a, "/rest" + BusEventsMixin.SESSION_PATH, SESSION, headers);
 	}
 
-	private static String wsPath(HttpResponse<String> res) throws Exception {
+	private static String wsPath(HttpResponse<String> res) {
 		assertEquals(200, res.statusCode(), res::body);
 		return JsonMap.ofString(res.body()).getMap("paths").getString("websocket");
 	}

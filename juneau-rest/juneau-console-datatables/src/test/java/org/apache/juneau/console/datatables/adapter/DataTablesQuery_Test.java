@@ -653,6 +653,58 @@ class DataTablesQuery_Test extends TestBase {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
+	// The $me token resolves to the viewer on the server.
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Nested class J_viewerToken {
+
+		private DataTablesRequest nameFilter(String expr) {
+			var c = cols();
+			c.get(0).setSearch(search(expr));
+			return new DataTablesRequest().setDraw(1).setStart(0).setLength(10).setColumns(c);
+		}
+
+		private DataTablesResults<Rec> runAs(DataTablesRequest req, String viewer) {
+			try (var s = context().getSession(ROWS)) {
+				return DataTablesQuery.run(req, s, viewer);
+			}
+		}
+
+		@Test void j01_meMatchesTheViewersRows() {
+			assertList(names(runAs(nameFilter("$eq($me)"), "Bob")), "Bob");
+			assertList(names(runAs(nameFilter("$eq($me)"), "Carol")), "Carol");
+		}
+
+		@Test void j02_meWithNoViewerPropagatesTheRejection() {
+			var e = assertThrows(BeanQuerySyntaxException.class, () -> runAs(nameFilter("$eq($me)"), null));
+			assertEquals(BeanQuerySyntaxException.Code.UNKNOWN_VIEWER, e.code());
+			assertThrows(BeanQuerySyntaxException.class, () -> run(nameFilter("$eq($me)")), "the two-argument run has no viewer");
+		}
+
+		@Test void j03_anEscapedTokenIsAnOrdinaryLiteral() {
+			// $$me is a literal "$me": it names nobody, so nothing matches, and no viewer is needed.
+			assertList(names(run(nameFilter("$eq($$me)"))));
+		}
+
+		@Test void j04_resolveViewerRewritesTheRequestOnceForEveryReader() {
+			var req = DataTablesQuery.resolveViewer(nameFilter("$eq($me)"), "Dave");
+			assertEquals("$eq(\"Dave\")", req.getColumns().get(0).getSearch().getValue());
+			assertList(names(run(req)), "Dave");
+		}
+
+		@Test void j05_resolveViewerLeavesAFilterWithNoTokenAndAnEmptyColumnAlone() {
+			var req = DataTablesQuery.resolveViewer(nameFilter("$eq(Bob)"), null);
+			assertEquals("$eq(Bob)", req.getColumns().get(0).getSearch().getValue());
+			assertNull(req.getColumns().get(1).getSearch());
+		}
+
+		@Test void j06_resolveViewerWithNoViewerRejectsAToken() {
+			var req = nameFilter("$eq($me)");
+			assertThrows(BeanQuerySyntaxException.class, () -> DataTablesQuery.resolveViewer(req, "  "));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
 	// Paging: length=-1 is bounded by the session's maxLimit.
 	//------------------------------------------------------------------------------------------------------------------
 

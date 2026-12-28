@@ -99,7 +99,9 @@ public class BeanQuerySyntaxException extends BasicRuntimeException {
 		/** A requested paging position is negative. */
 		NEGATIVE_POSITION,
 		/** A literal argument or bare literal is not a parseable {@code numeric}, {@code boolean} or {@code timestamp} value for its column's type (see {@link SearchType#parse(String)}). */
-		BAD_VALUE;
+		BAD_VALUE,
+		/** The {@code $me} viewer token was used but no viewer is known. */
+		UNKNOWN_VIEWER;
 	}
 
 	private final Code code;

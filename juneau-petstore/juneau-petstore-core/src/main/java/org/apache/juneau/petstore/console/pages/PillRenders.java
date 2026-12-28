@@ -35,14 +35,14 @@ public final class PillRenders {
 	static Render petStatus() {
 		return Render.pill()
 			.tone("AVAILABLE", StatusTone.SUCCESS)
-			.tone("PENDING", StatusTone.WARNING)
+			.tone(APPROVAL_PENDING, StatusTone.WARNING)
 			.tone("SOLD", StatusTone.NEUTRAL);
 	}
 
 	/** Pending change state: PENDING / APPLIED / FAILED. */
 	static Render changeState() {
 		return Render.pill()
-			.tone("PENDING", StatusTone.WARNING)
+			.tone(APPROVAL_PENDING, StatusTone.WARNING)
 			.tone("APPLIED", StatusTone.SUCCESS)
 			.tone("FAILED", StatusTone.ERROR);
 	}

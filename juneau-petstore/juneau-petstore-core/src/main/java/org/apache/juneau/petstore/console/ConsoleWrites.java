@@ -18,7 +18,10 @@ package org.apache.juneau.petstore.console;
 
 import java.util.*;
 
+import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.commons.settings.*;
+import org.apache.juneau.console.datatables.*;
+import org.apache.juneau.console.datatables.adapter.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.petstore.auth.*;
 import org.apache.juneau.rest.server.*;
@@ -72,6 +75,29 @@ public final class ConsoleWrites {
 		if (token == null)
 			return null;
 		return VALIDATOR.validate(token).getName();
+	}
+
+	/**
+	 * Resolves the {@code $me} token in a table query to the request's user, in place.
+	 *
+	 * <p>
+	 * Call it once before the query, totals, groups or export read the request, so each of them filters for the same
+	 * viewer.
+	 *
+	 * @param query The DataTables request.
+	 * @param req The request.
+	 * @return The same request, with each column filter resolved.
+	 * @throws BadRequest If a filter uses {@code $me} and the request has no signed-in user.
+	 * @throws Unauthorized If the request carries a bearer token that is not known.
+	 */
+	public static DataTablesRequest resolveViewer(DataTablesRequest query, RestRequest req) {
+		try {
+			return DataTablesQuery.resolveViewer(query, currentUser(req));
+		} catch (BeanQuerySyntaxException e) {
+			if (e.code() == BeanQuerySyntaxException.Code.UNKNOWN_VIEWER)
+				throw new BadRequest(e.getMessage());
+			throw e;
+		}
 	}
 
 	/**

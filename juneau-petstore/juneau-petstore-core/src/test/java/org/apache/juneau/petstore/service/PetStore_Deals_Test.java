@@ -108,7 +108,8 @@ class PetStore_Deals_Test extends TestBase {
 	@Test void a06_unknownPetIs404() {
 		var s = store();
 		var d = deal(s);
-		assertThrows(PetstoreNotFoundException.class, () -> s.addLine(d.getId(), 99_999, 1, null, null, "rep01", false));
+		var dealId = d.getId();
+		assertThrows(PetstoreNotFoundException.class, () -> s.addLine(dealId, 99_999, 1, null, null, "rep01", false));
 	}
 
 	@Test void a07_linesByDealAndByPetIndexes() {
@@ -143,7 +144,8 @@ class PetStore_Deals_Test extends TestBase {
 		assertEquals("Quantity must be at least 1", conflict(() -> s.createDeal(new Deal().setAccountId(1).setContactId(1).setName("X"),
 			List.of(new DealLine().setPetId(p.getId()).setQuantity(1), new DealLine().setPetId(p.getId()).setQuantity(0)), "rep01", false)));
 		assertEquals(before, s.getDeals().size());
-		assertThrows(PetstoreNotFoundException.class, () -> s.createDeal(new Deal().setAccountId(999).setName("X"), List.of(), "rep01", false));
+		var badDeal1 = new Deal().setAccountId(999).setName("X");
+		assertThrows(PetstoreNotFoundException.class, () -> s.createDeal(badDeal1, List.of(), "rep01", false));
 	}
 
 	@Test void a10_updateDealChangesOnlyFourFields() {
@@ -605,7 +607,8 @@ class PetStore_Deals_Test extends TestBase {
 		var s = store();
 		var d1 = deal(s);
 		var d2 = deal(s);
-		assertThrows(PetstoreNotFoundException.class, () -> s.reassignDeals(List.of(d1.getId(), 99_999L, d2.getId()), "rep05", "mgr01"));
+		var ids = List.of(d1.getId(), 99_999L, d2.getId());
+		assertThrows(PetstoreNotFoundException.class, () -> s.reassignDeals(ids, "rep05", "mgr01"));
 		assertEquals("rep01", s.getDeal(d1.getId()).getOwner());
 		assertEquals("rep01", s.getDeal(d2.getId()).getOwner());
 		var moved = s.reassignDeals(List.of(d1.getId(), d2.getId()), "rep05", "mgr01");
@@ -616,7 +619,8 @@ class PetStore_Deals_Test extends TestBase {
 	@Test void g03_bulkStageUnknownIdChangesNothing() {
 		var s = store();
 		var d1 = deal(s);
-		assertThrows(PetstoreNotFoundException.class, () -> s.setStages(List.of(d1.getId(), 99_999L), DealStage.LOST, "x", "mgr01"));
+		var ids = List.of(d1.getId(), 99_999L);
+		assertThrows(PetstoreNotFoundException.class, () -> s.setStages(ids, DealStage.LOST, "x", "mgr01"));
 		assertEquals(DealStage.LEAD, s.getDeal(d1.getId()).getStage());
 	}
 }

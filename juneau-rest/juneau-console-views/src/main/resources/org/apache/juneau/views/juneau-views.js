@@ -36,8 +36,8 @@
 (function () {
 	"use strict";
 	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
-	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
-	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) { return S.tn(id, n, fb, p); } let s = fb; if (Object(fb) === fb) { s = n === 1 ? fb.one : fb.other; } return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") { return "{"; } if (m === "}}") { return "}"; } if (!(p && Object.hasOwn(p, k))) { return m; } return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	// Contract-version handshake: MUST equal ViewDef.CONTRACT_VERSION / ViewsMixin.CONTRACT_VERSION (single source
 	// of truth on the server).  The initializer fails loud when a sidecar's contractVersion differs.
@@ -1070,7 +1070,7 @@
 			}
 		const popover = spec?.popover;
 		if (renderer?.display || popover) {
-			def.render = function (data, type, rowData) {
+			def.render = function (data, type, rowData) { // NOSONAR javascript:S3776 - cell renderer dispatches on type and format; each branch is a distinct rendering rule
 				if (type && type !== "display") {
 					// Client-side tables use the renderer's own sort/filter/type facet; server tables defer to the server.
 					if (clientSide === true && (type === "sort" || type === "filter" || type === "type") && typeof renderer?.[type] === "function") {
@@ -1379,14 +1379,14 @@
 			fallback: function (d, callback) {
 				const original = pristine.get(d) || d;
 				const body = typeof serverCfg.data === "function" ? serverCfg.data(original) : original;
-				jq.ajax({ ...serverCfg, data: body }).then(callback, function (xhr) {
-					callback({ draw: original.draw, recordsTotal: 0, recordsFiltered: 0, data: [], error: t("juneau.views.cache.fallbackFailed", "The table could not be loaded ({status}).", { status: xhr?.status ?? 0 }) });
+				jq.ajax({ ...serverCfg, data: body }).then(callback, function (error_) {
+					callback({ draw: original.draw, recordsTotal: 0, recordsFiltered: 0, data: [], error: t("juneau.views.cache.fallbackFailed", "The table could not be loaded ({status}).", { status: error_?.status ?? 0 }) });
 				});
 			}
 		});
 		deps.table.__juneauRowCache = controller;
 		opts.ajax = function (d, callback, settings) {
-			const local = JSON.parse(JSON.stringify(d));
+			const local = structuredClone(d);
 			buildServerRequest(opts, viewDef, deps, local);
 			const aggs = deps?.footerAggregates ? deps.footerAggregates(local) : null;
 			if (aggs) local.juneau = { ...local.juneau, aggregates: aggs };
@@ -2173,12 +2173,21 @@
 	}
 
 	/**
+	 * The signed-in viewer's identity - the page fact {@code facts.viewer.id} - that the {@code $me} filter token
+	 * resolves to, or {@code null} when the page declares none.
+	 */
+	function viewerId() {
+		const id = pageFacts()?.viewer?.id;
+		return id == null || String(id).trim() === "" ? null : String(id);
+	}
+
+	/**
 	 * Compiles {@code raw} for a DSL column with the server's strict rules, against the page's custom-operator
 	 * registry and the column's own `$regex` allowance.  A `custom:true` operator the column advertises
 	 * with no registered client predicate is rejected, and warned about once per name.
 	 */
 	function compileColumnExpr(ctx, info, raw) {
-		const c = NS.search.compile(raw, info.type, { column: info.data, allowRegex: columnAllowsRegex(info.meta) });
+		const c = NS.search.compile(raw, info.type, { column: info.data, allowRegex: columnAllowsRegex(info.meta), viewer: viewerId() });
 		if (!c.ok && c.error?.code === "UNKNOWN_OPERATOR") warnUnregisteredCustoms(info.meta);
 		return c;
 	}
@@ -2291,9 +2300,17 @@
 	function evaluateColumnSearchDraft(raw, meta, search, strict) {
 		const trimmed = (raw || "").trim();
 		const dollar = trimmed.charAt(0) === "$";
-		const desc = search && typeof search.parse === "function" ? search.parse(trimmed) : null;
-		let rejected = !!desc?.invalid;
+		// A viewer token is resolved before the draft is classified, so "$eq($me)" reads as a finished expression; with
+		// no viewer on the page it is rejected here, with the reason, instead of waiting for the server to refuse it.
+		let probe = trimmed;
+		let rejected = false;
 		let error = null;
+		let noViewer = false;
+		if (typeof search?.resolveViewer === "function") {
+			try { probe = search.resolveViewer(trimmed, viewerId()); } catch (e) { rejected = true; noViewer = true; error = e; } // NOSONAR javascript:S2486 -- the coded error is the reported outcome
+		}
+		const desc = search && typeof search.parse === "function" ? search.parse(probe) : null;
+		rejected = rejected || !!desc?.invalid;
 		if (dollar && meta && Array.isArray(meta.operators)) {
 			const allowed = {};
 			meta.operators.forEach(function (o) { if (o?.name) allowed[o.name] = true; });
@@ -2310,7 +2327,7 @@
 			trimmed: trimmed,
 			dollar: dollar,
 			empty: trimmed === "",
-			incomplete: !!desc?.incomplete,
+			incomplete: !noViewer && !!desc?.incomplete,
 			rejected: rejected,
 			error: error
 		};
@@ -2600,20 +2617,15 @@
 		input.select();
 	}
 
-	/**
-	 * The live-announcer's message catalog: one small constant map so every announced string is defined
-	 * in one place and tests can compare exact text.  A function entry builds a message from its argument.
-	 */
-	/** Formats a count in the reader's own locale (the browser default), never a fixed one. */
-	function formatCount(n) {
-		return Number(n).toLocaleString();
-	}
-
 	/** Joins already-localized parts as "a, then b, then c" through the catalog, so the joiner is translatable. */
 	function joinThen(parts) {
 		return parts.reduce(function (a, b) { return t("juneau.views.announce.thenJoin", "{first}, then {next}", { first: a, next: b }); });
 	}
 
+	/**
+	 * The live-announcer's message catalog: one small constant map so every announced string is defined
+	 * in one place and tests can compare exact text.  A function entry builds a message from its argument.
+	 */
 	const ANNOUNCE = {
 		searchNotApplied: function (title) { return t("juneau.views.announce.searchNotApplied", "Search for '{title}' not applied.", { title: title }); },
 		get linkCopied() { return t("juneau.views.announce.linkCopied", "Link copied."); },
@@ -4615,7 +4627,7 @@
 		if (!rowEl || typeof rowEl.querySelectorAll !== "function") return;
 		for (const pencil of rowEl.querySelectorAll("[data-juneau-edit]")) {
 			const action = findRowActionById(viewDef, pencil.dataset.juneauEdit ?? null);
-			if (!action || !isRowActionVisible(action, rowData)) {
+			if (!action || !isRowActionVisible(action, rowData) || editHasNoChoices(pencil, rowData)) {
 				pencil.hidden = true;
 				continue;
 			}
@@ -5269,23 +5281,62 @@
 	// input that commits through the named row action.
 	// ==================================================================================================================
 
-	/** Parses the `options` of a `select` edit cell: an array, or a comma-separated string (render meta values are strings). */
+	/** One select option from a string or a `{value, label}` pair; null for anything else. */
+	function editOption(o) {
+		if (o != null && typeof o === "object") {
+			if (o.value == null) return null;
+			return { value: String(o.value), label: o.label == null ? String(o.value) : String(o.label) };
+		}
+		return o == null ? null : { value: String(o), label: String(o) };
+	}
+
+	/** Normalizes a list of strings and/or `{value, label}` pairs to `[{value, label}]`. */
+	function editOptionList(list) {
+		return list.map(editOption).filter(function (o) { return o !== null; });
+	}
+
+	/**
+	 * Parses the `options` of a `select` edit cell into `[{value, label}]`: an array of strings and/or
+	 * `{value, label}` pairs, a JSON array of the same, or a comma-separated string (render meta values are strings).
+	 */
 	function parseEditOptions(raw) {
-		if (Array.isArray(raw)) return raw.map(String);
+		if (Array.isArray(raw)) return editOptionList(raw);
 		if (typeof raw !== "string" || raw === "") return [];
 		const parsed = parseJsonSafe(raw);
-		if (Array.isArray(parsed)) return parsed.map(String);
-		return raw.split(",").map(function (o) { return o.trim(); }).filter(function (o) { return o !== ""; });
+		if (Array.isArray(parsed)) return editOptionList(parsed);
+		return editOptionList(raw.split(",").map(function (o) { return o.trim(); }).filter(function (o) { return o !== ""; }));
+	}
+
+	/**
+	 * The choices a `select` edit offers for one row: the list the row itself carries in the field named by the
+	 * pencil's `optionsField` (an empty list means the row offers none), else the shared `options`.  Returns the
+	 * `[{value, label}]` list, with `fromRow` telling which source answered.
+	 */
+	function editOptionsFor(pencil, rowData) {
+		const field = pencil.dataset.juneauEditOptionsField ?? null;
+		if (field && rowData && Array.isArray(rowData[field]))
+			return { options: editOptionList(rowData[field]), fromRow: true };
+		return { options: parseEditOptions(pencil.dataset.juneauEditOptions ?? null), fromRow: false };
+	}
+
+	/** Whether a select pencil's row has no choice to offer (its own list is empty), so the pencil is not shown. */
+	function editHasNoChoices(pencil, rowData) {
+		if (pencil.dataset.juneauEditInput !== "select") return false;
+		const o = editOptionsFor(pencil, rowData);
+		return o.fromRow && o.options.length === 0;
 	}
 
 	function buildEditInput(input, options, current) {
 		let field;
 		if (input === "select" && options.length) {
 			field = document.createElement("select");
-			for (const o of options) {
+			// The current value stays selectable even when the list no longer offers it, so an untouched editor commits nothing.
+			const list = current === "" || options.some(function (o) { return o.value === current; })
+				? options : [{ value: current, label: current }].concat(options);
+			for (const o of list) {
 				const opt = document.createElement("option");
-				opt.value = o;
-				opt.textContent = o;
+				opt.value = o.value;
+				opt.textContent = o.label;
 				field.appendChild(opt);
 			}
 			field.value = current;
@@ -5309,8 +5360,9 @@
 		if (!action || !isRowActionVisible(action, rowData) || firstFailingRowActionRule(action, rowData)) return;
 		const column = pencil.dataset.juneauEditCol ?? null;
 		const current = rowData[column] == null ? "" : String(rowData[column]);
-		const field = buildEditInput(pencil.dataset.juneauEditInput ?? null,
-			parseEditOptions(pencil.dataset.juneauEditOptions ?? null), current);
+		if (editHasNoChoices(pencil, rowData)) return;
+		const choices = editOptionsFor(pencil, rowData).options;
+		const field = buildEditInput(pencil.dataset.juneauEditInput ?? null, choices, current);
 		field.setAttribute("aria-label", t("juneau.views.editColumn", "Edit {column}", {column: String(column)}));
 		const error = document.createElement("span");
 		error.className = "juneau-edit-error";
@@ -5360,7 +5412,7 @@
 					const applied = applySuccessBehavior(action, table, tr, ctx, o.result);
 					if (o.result?.message && ! applied.painted) showBulkSummaryToast(String(o.result.message), false);   // no detail panel to carry it
 					if (! applied.handled && ctx?.dataTable) reloadTableData(ctx.dataTable, true);   // keep the current page
-					close(value);
+					close(choices.find(function (o) { return o.value === value; })?.label ?? value);
 					return;
 				}
 				state.failed = true;
@@ -6892,7 +6944,7 @@
 	 * caller with no other place to show it can fall back to a toast.  `handled` says the behavior already redrew or
 	 * moved the page, so a caller that would otherwise reload the table must not fetch it a second time.
 	 */
-	function applySuccessBehavior(action, table, tr, ctx, result, quiet) {
+	function applySuccessBehavior(action, table, tr, ctx, result, quiet) { // NOSONAR javascript:S3776 - success-behavior dispatch: one branch per action result kind
 		const refreshing = action.onSuccess === "refreshDetail";
 		let painted = false;
 		if (! quiet && result?.message) {
@@ -14240,7 +14292,7 @@
 
 	// The delta of a trend item against its prior value (an explicit prior, else the first valid series point).  Pure
 	// data in, plain object out; bad data yields no delta rather than an exception.
-	function trendDelta(item, locale) {
+	function trendDelta(item, locale) { // NOSONAR javascript:S3776 - trend formatting branches on direction, unit and locale; splitting it would obscure the flow
 		const kit = window.JuneauSvg;
 		const series = kit.parseSeries(item.series == null ? [] : item.series, { maxPoints: 200 });
 		const current = trendNum(item.value) !== null ? item.value : series.last;

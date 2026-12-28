@@ -50,13 +50,14 @@ public final class ActivitiesPageBuilders {
 	 * The Activities page.
 	 *
 	 * @param roles The viewer's roles.
+	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in; it is the {@code viewer} fact the {@code $me} token resolves against.
 	 * @param labels The label lookup for the request language.
 	 * @return The page spec.
 	 */
-	public static PageSpec activities(List<String> roles, Labels labels) {
+	public static PageSpec activities(List<String> roles, String user, Labels labels) {
 		return PageSpec.create().tab("activities").toolkit("views", "datatables-buttons", "datatables-export")
-			.facts(Map.of("viewer", Map.of("roles", roles)))
-			.table(activitiesTable(roles, labels), c -> c.title(labels.text("petstore.activities.title")));
+			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
+			.table(activitiesTable(roles, user, labels), c -> c.title(labels.text("petstore.activities.title")));
 	}
 
 	/**
@@ -68,6 +69,19 @@ public final class ActivitiesPageBuilders {
 	 * @return A new table spec.
 	 */
 	public static TableSpec activitiesTable(List<String> roles, Labels labels) {
+		return activitiesTable(roles, null, labels);
+	}
+
+	/**
+	 * The Activities table for a known viewer: as {@link #activitiesTable(List, Labels)}, plus the "mine" preset when a user is signed in,
+	 * because its {@code $me} filter means nothing without one.
+	 *
+	 * @param roles The viewer's roles.
+	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in.
+	 * @param labels The label lookup for the request language.
+	 * @return A new table spec.
+	 */
+	public static TableSpec activitiesTable(List<String> roles, String user, Labels labels) {
 		var writer = isManager(roles) || roles.contains(REP);
 		var ribbon = Ribbons.standard();
 		if (writer)
@@ -94,6 +108,8 @@ public final class ActivitiesPageBuilders {
 				Column.create("dueAt").label(labels.text("petstore.activities.col.due")).render("date").searchType(SearchType.TIMESTAMP),
 				Column.create("done").label(labels.text("petstore.activities.col.done")).searchType(SearchType.BOOLEAN))
 			.ribbon(ribbon.export().copy().build());
+		if (user != null && ! user.isBlank())
+			t.filterPreset(FilterPreset.create("mine").label(labels.text("petstore.activities.preset.mine")).filter("kind", "$eq(TASK)").filter("done", "$eq(false)").filter("actor", "$eq($me)").sort("dueAt", Sort.ASC));
 		if (writer)
 			t.rowActions(
 				RowAction.create("done").label(labels.text("petstore.activities.action.done")).endpoint("/console/activities/{id}/done").method(Method.PUT).onSuccess(OnSuccess.REDRAW)

@@ -1750,7 +1750,8 @@ class TestCoverageSummaryNeverFails:
         self._proc(monkeypatch, push_module, out=_COVERAGE_TABLE)
         mtime = (scripts / "jacoco.exec").stat().st_mtime
         line = push_module.coverage_summary(scripts, scripts, now=mtime + 2 * 3600)
-        assert "branch 78%, instruction 85%" in line and "2 hours old" in line
+        assert "branch 78%, instruction 85%" in line
+        assert "2 hours old" in line
 
     def test_nonzero_exit_is_no_data(self, push_module, scripts, monkeypatch):
         self._proc(monkeypatch, push_module, rc=1, out=_COVERAGE_TABLE)

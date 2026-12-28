@@ -326,4 +326,25 @@ class ViewsJs_ClientColumnSearch_Test extends TestBase {
 		assertTrue(String.valueOf(sample.get(0)).matches("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})?"), sample::toString);
 		assertList(sample.subList(1, 3), "2026-01-15T10:00:00Z", "2026-01-15");
 	}
+
+	@Test void i01_meResolvesAgainstTheViewerFactOnAClientFilteredColumn() {
+		var r = report();
+		assertEquals(true, r.get("viewerOk"));
+		assertEquals(List.of(0, 1), r.get("viewerRows"));
+		assertEquals(List.of(2), r.get("viewerSecondRows"), "a different viewer filters for itself");
+		assertEquals("", r.get("viewerNativeSearch"));
+		assertEquals(true, r.get("viewerDraftComplete"));
+	}
+
+	@Test void i02_theUnresolvedTextIsWhatTheTableKeeps() {
+		assertEquals("$eqic($me)", report().get("viewerStoredExpr"), "a shared link must follow whoever opens it");
+	}
+
+	@Test void i03_meWithNoViewerIsRefusedAndFiltersNothing() {
+		var r = report();
+		assertEquals(false, r.get("noViewerOk"));
+		assertEquals("UNKNOWN_VIEWER", r.get("noViewerCode"));
+		assertEquals(List.of(0, 1, 2, 3), r.get("noViewerRows"));
+		assertEquals(true, r.get("noViewerDraftRejected"));
+	}
 }

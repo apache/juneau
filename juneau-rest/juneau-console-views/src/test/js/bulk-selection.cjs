@@ -466,7 +466,7 @@ t('confirmBulkAction_fallbackModalFailure_reportsE_JS_26_asAlertToast', async ()
 	const orig = f.doc.createElement.bind(f.doc);
 	let calls = 0;
 	// Only the modal's first element fails; the failure toast that follows must still be built.
-	f.doc.createElement = (...args) => { if (calls++ === 0) throw new Error('modal broke'); return orig(...args); };
+	f.doc.createElement = (...args) => { if (calls++ === 0) { throw new Error('modal broke'); } return orig(...args); };
 	f.NS.confirmBulkAction({ id: 'abort', label: 'Abort' }, f.table, f.ctx, f.state);
 	await settle();
 	const toast = toastsOf(f.doc)[0];

@@ -149,9 +149,9 @@ public class Json5lParserSession extends Json5ParserSession {
 			if (type.isCollectionOrArray()) {
 				var elementType = type.getElementType();
 				var results = newGenericList();
-				String record;
-				while ((record = filter.next()) != null) {
-					try (var linePipe = createPipe(record)) {
+				String rec;
+				while ((rec = filter.next()) != null) {
+					try (var linePipe = createPipe(rec)) {
 						var item = super.doRead(linePipe, elementType);
 						results.add(item);
 					}
@@ -160,9 +160,9 @@ public class Json5lParserSession extends Json5ParserSession {
 			}
 
 			// Single object: parse just the first non-empty, non-comment record
-			var record = filter.next();
-			if (record != null) {
-				try (var linePipe = createPipe(record)) {
+			var rec = filter.next();
+			if (rec != null) {
+				try (var linePipe = createPipe(rec)) {
 					return super.doRead(linePipe, type);
 				}
 			}

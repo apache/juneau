@@ -65,7 +65,8 @@ import org.apache.juneau.rest.server.view.freemarker.*;
  */
 @Rest(path="/store", title="Store")
 @SuppressWarnings({
-	"java:S110" // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.
+	"java:S110", // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.
+	"java:S1192" // Wire-format keys repeat across the stats endpoints.
 })
 public class StoreRest extends PetstoreConsolePage {
 

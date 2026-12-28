@@ -41,7 +41,7 @@ class DealsRoles_Test extends TestBase {
 		return assertPage(page(as(token), "/console/deals")).card("deals").getMap("table").toString();
 	}
 
-	private static String stage(String id, String stage) {
+	private static String stage(String stage) {
 		return "{\"fields\":{\"stage\":\"" + stage + "\"}}";
 	}
 
@@ -165,7 +165,7 @@ class DealsRoles_Test extends TestBase {
 
 		@Test void b03_cannotMoveAnotherRepsDeal() throws Exception {
 			var d = newDeal("rep02", "Rep Other");
-			as(TOKEN).put("/console/deals/" + d.getId() + "/stage", stage("", "QUALIFIED")).contentType("application/json").run().assertStatus(403);
+			as(TOKEN).put("/console/deals/" + d.getId() + "/stage", stage("QUALIFIED")).contentType("application/json").run().assertStatus(403);
 			assertEquals(DealStage.LEAD, store().getDeal(d.getId()).getStage());
 		}
 
@@ -214,7 +214,7 @@ class DealsRoles_Test extends TestBase {
 			var contact = someContact();
 			c.post("/console/deals", "{\"fields\":{\"accountId\":\"" + contact.getAccountId() + "\",\"contactId\":\"" + contact.getId() + "\",\"name\":\"V\",\"petId\":\"1\",\"quantity\":\"1\"}}").contentType(json).run().assertStatus(403);
 			c.put("/console/deals/" + id, "{\"fields\":{\"name\":\"V\"}}").contentType(json).run().assertStatus(403);
-			c.put("/console/deals/" + id + "/stage", stage("", "QUALIFIED")).contentType(json).run().assertStatus(403);
+			c.put("/console/deals/" + id + "/stage", stage("QUALIFIED")).contentType(json).run().assertStatus(403);
 			c.put("/console/deals/" + id + "/owner", "{\"fields\":{\"owner\":\"rep02\"}}").contentType(json).run().assertStatus(403);
 			c.delete("/console/deals/" + id).run().assertStatus(403);
 			c.post("/console/deals/bulk/owner", bulk(String.valueOf(id), "{\"owner\":\"rep02\"}")).contentType(json).run().assertStatus(403);

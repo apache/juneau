@@ -46,7 +46,7 @@ class DealsExport_Test extends TestBase {
 	private static final String REQUEST = "{\"draw\":1,\"length\":-1,\"columns\":[{\"data\":\"id\"},{\"data\":\"name\"},{\"data\":\"stage\"},{\"data\":\"amount\"}]}";
 
 	@AfterEach void resetHook() {
-		DealsRest.exportSpecHook = null;
+		DealsRest.EXPORT_SPEC_HOOK.set(null);
 	}
 
 	private static String envelope(String format, String columns, String request) {
@@ -110,9 +110,9 @@ class DealsExport_Test extends TestBase {
 	@Test void a05_overTheSpecMaxRowsIs413() throws Exception {
 		for (var i = 0; i < 3; i++)
 			newDeal("rep01", "Cap " + i, LocalDate.parse(day(5)));
-		DealsRest.exportSpecHook = t -> t.exportMaxRows(2);
+		DealsRest.EXPORT_SPEC_HOOK.set(t -> t.exportMaxRows(2));
 		export("?day=" + day(5), envelope("csv", COLUMNS, REQUEST), null).assertStatus(413);
-		DealsRest.exportSpecHook = null;
+		DealsRest.EXPORT_SPEC_HOOK.set(null);
 		export("?day=" + day(5), envelope("csv", COLUMNS, REQUEST), null).assertStatus(200);
 	}
 
@@ -151,7 +151,7 @@ class DealsExport_Test extends TestBase {
 	@Test void b01_aLargeExportRunsAsAJobThenDownloads() throws Exception {
 		for (var i = 0; i < 4; i++)
 			newDeal("rep01", "Job " + i, LocalDate.parse(day(8)));
-		DealsRest.exportSpecHook = t -> t.exportAsyncAbove(3);
+		DealsRest.EXPORT_SPEC_HOOK.set(t -> t.exportAsyncAbove(3));
 		var accepted = export("?day=" + day(8), envelope("csv", COLUMNS, REQUEST), user("alice")).assertStatus(202);
 		var ref = new JsonMap(accepted.getContent().asString());
 		assertTrue(ref.getString("jobId") != null && ! ref.getString("jobId").isEmpty());
@@ -164,7 +164,7 @@ class DealsExport_Test extends TestBase {
 	@Test void b02_aDownloadFromAnotherPrincipalIs404() throws Exception {
 		for (var i = 0; i < 4; i++)
 			newDeal("rep01", "Own " + i, LocalDate.parse(day(9)));
-		DealsRest.exportSpecHook = t -> t.exportAsyncAbove(3);
+		DealsRest.EXPORT_SPEC_HOOK.set(t -> t.exportAsyncAbove(3));
 		var ref = new JsonMap(export("?day=" + day(9), envelope("csv", COLUMNS, REQUEST), user("alice")).assertStatus(202).getContent().asString());
 		var id = ref.getString("jobId");
 		download(id, user("alice")).assertStatus(200);

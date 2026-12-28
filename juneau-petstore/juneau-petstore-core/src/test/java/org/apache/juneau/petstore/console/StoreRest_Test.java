@@ -26,15 +26,10 @@ import java.util.*;
 import java.util.stream.*;
 
 import org.apache.juneau.*;
-import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.marshall.collections.*;
-import org.apache.juneau.petstore.console.data.*;
 import org.apache.juneau.petstore.console.pages.StorePageBuilders.*;
 import org.apache.juneau.petstore.dto.*;
-import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.mock.classic.*;
-import org.apache.juneau.rest.server.*;
-import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -309,7 +304,7 @@ class StoreRest_Test extends TestBase {
 		var rows = list(c, "/console/store/stats/status");
 		assertEquals(PetStatus.values().length, rows.size());
 		assertEquals(live(c, "status"), counts(rows, "status"));
-		assertEquals(list(c, "/petstore/pets").size(), sum(rows));
+		assertEquals(live(c, "status").values().stream().mapToInt(Integer::intValue).sum(), sum(rows));
 	}
 
 	private static List<?> stripItems(String path) throws Exception {

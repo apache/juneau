@@ -1465,7 +1465,9 @@ public final class TableSpec implements Handled<TableSpec> {
 
 	/** @return The cache settings of a cached table (every default when none were set), or <jk>null</jk> for any other mode. */
 	CacheDef cacheDef() {
-		return cached() ? (cache == null ? CacheDef.create() : cache) : null;
+		if (! cached())
+			return null;
+		return cache == null ? CacheDef.create() : cache;
 	}
 
 	private boolean hasServerExport() {
@@ -1551,9 +1553,9 @@ public final class TableSpec implements Handled<TableSpec> {
 		if (dataMode != null)
 			t.put("dataMode", dataMode.wire());
 		if (cached()) {
-			var cache = cacheDef().toMap();
-			cache.put("rowIdField", effectiveRowIdField());
-			t.put("cache", cache);
+			var cacheMap = cacheDef().toMap();
+			cacheMap.put("rowIdField", effectiveRowIdField());
+			t.put("cache", cacheMap);
 		}
 		if (! defaultOrder.isEmpty())
 			t.put("defaultOrder", List.copyOf(defaultOrder));

@@ -46,7 +46,7 @@ class PetStoreClient_Test extends TestBase {
 		return client(resource(), null);
 	}
 
-	@Test void a01_linesRoundTrip() throws Exception {
+	@Test void a01_linesRoundTrip() {
 		var c = client();
 		var deal = c.getDeal(101);
 		assertEquals(2, deal.getLines().size());
@@ -64,7 +64,7 @@ class PetStoreClient_Test extends TestBase {
 		assertEquals(5, c.getActivities().size());
 	}
 
-	@Test void a02_approveDiscount() throws Exception {
+	@Test void a02_approveDiscount() {
 		// Without a token the caller is treated as a manager; the rep token makes the discount pending.
 		var r = resource();
 		var line = client(r, "petstore-rep").addLine(101, new DealLine().setPetId(4).setQuantity(1).setDiscountPct(20));
@@ -74,7 +74,7 @@ class PetStoreClient_Test extends TestBase {
 		assertTrue(approved.isDiscountApproved());
 	}
 
-	@Test void a03_createDealWithLines() throws Exception {
+	@Test void a03_createDealWithLines() {
 		var c = client();
 		var body = new DealWithLines();
 		body.setAccountId(1).setContactId(1).setName("Via client").setOwner("rep01");

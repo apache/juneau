@@ -455,6 +455,33 @@ if (datesJsonPath) {
 	I.closeColumnSearchPopover(ctx);
 }
 
+// --- $me: resolves against facts.viewer.id for a client-filtered column, keeps the unresolved text, and is rejected with no viewer ---
+(function viewerToken() {
+	const win = env.window;
+	win.JuneauConsole = { contract: function () { return { facts: { viewer: { id: 'alpha', name: 'Alpha' } } }; } };
+	let t = makeTable('client');
+	let r = setExpr(t, 'name', '$eqic($me)');
+	out.viewerOk = r.ok;
+	out.viewerRows = visible(t);                          // r0 Alpha and r1 alpha
+	out.viewerStoredExpr = I.getColumnExpr(t.ctx, colByName(t, 'name'));   // the unresolved text, so a shared link follows the viewer
+	out.viewerNativeSearch = colByName(t, 'name').appliedValue();
+	const draft = I.evaluateColumnSearchDraft('$eqic($me)', { type: 'text', operators: TEXT_OPS }, NS.search, null);
+	out.viewerDraftComplete = draft && draft.incomplete === false && !draft.rejected;
+	win.JuneauConsole = { contract: function () { return { facts: { viewer: { id: 'beta' } } }; } };
+	t = makeTable('client');
+	setExpr(t, 'name', '$eqic($me)');
+	out.viewerSecondRows = visible(t);                   // r2 Beta only
+	win.JuneauConsole = { contract: function () { return { facts: {} }; } };
+	t = makeTable('client');
+	r = setExpr(t, 'name', '$eqic($me)');
+	out.noViewerOk = r.ok;
+	out.noViewerCode = r.error?.code;
+	out.noViewerRows = visible(t);                       // nothing is filtered: the expression was refused
+	const noDraft = I.evaluateColumnSearchDraft('$eqic($me)', { type: 'text', operators: TEXT_OPS }, NS.search, null);
+	out.noViewerDraftRejected = !!noDraft && noDraft.rejected === true;
+	delete win.JuneauConsole;
+})();
+
 console.warn = realWarn;
 out.warnings = warnings;
 process.stdout.write(JSON.stringify(out));

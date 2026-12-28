@@ -71,6 +71,9 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='jc'>{@link ChangeLog}
  * </ul>
  */
+@SuppressWarnings({
+	"java:S1192" // Repeated literals are wire-format keys; constants would obscure the response shapes.
+})
 public final class CachedRows {
 
 	/** Default for {@link #snapshotsPerHour(int)}. */
@@ -86,17 +89,19 @@ public final class CachedRows {
 
 	private static final ExportLimiter DEFAULT_LIMITER = new ExportLimiter();
 
-	private static final byte[] PROCESS_SECRET = randomSecret();
-
 	private static final long STARTED_AT = System.currentTimeMillis();
 
 	private static final ConcurrentMap<String,AtomicLong> EPOCHS = new ConcurrentHashMap<>();
 
 	private static final ConcurrentMap<List<String>,Deque<Long>> WINDOWS = new ConcurrentHashMap<>();
 
+	private static final SecureRandom RANDOM = new SecureRandom();
+
+	private static final byte[] PROCESS_SECRET = randomSecret();
+
 	private static byte[] randomSecret() {
 		var b = new byte[32];
-		new SecureRandom().nextBytes(b);
+		RANDOM.nextBytes(b);
 		return b;
 	}
 
@@ -317,7 +322,7 @@ public final class CachedRows {
 			closeSession();
 			throw e;
 		}
-		try {
+		try (lease) {
 			if (offset == 0)
 				takeWindowSlot(principal);
 			// The watermark comes first: a change made while the rows stream is then replayed by the next since call.
@@ -357,7 +362,6 @@ public final class CachedRows {
 			audit("snapshot", principal, written[0]);
 			return null;
 		} finally {
-			lease.close();
 			closeSession();
 		}
 	}

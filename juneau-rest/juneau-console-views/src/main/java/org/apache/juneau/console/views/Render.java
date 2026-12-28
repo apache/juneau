@@ -32,7 +32,7 @@ import org.apache.juneau.console.widgets.*;
  * {@code juneau-renders.js} registry looks up {@link #id} and invokes the matching renderer, passing the
  * {@link #meta} map through as per-column context (and painting {@link #popover}, when present, from row data
  * already on the client).  Typed factories exist for the renderers that take structured metadata:
- * {@link #progress(int)}, {@link #pill(String)} and {@link #spark()}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})
+ * {@link #progress(int)}, {@link #pill(String)}, {@link #spark()} and {@link #editSelect(String,String)}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})
  * honor {@code meta.popup}: {@code off} disables the local/California hover popup; {@code ts-zulu} defaults
  * the popup on, {@code datetime} defaults it off.
  *
@@ -469,6 +469,104 @@ public class Render {
 		if (value < 2 || value > 500)
 			throw iaex("maxPoints(value) must be from 2 to 500, not %s", value);
 		return meta("maxPoints", value);
+	}
+
+	/**
+	 * Creates an {@code edit} renderer whose pencil swaps the cell for a drop-down and commits through a row action.
+	 *
+	 * <p>
+	 * Emits {@code {id:"edit", meta:{action, column, input:"select"}}}.  The pencil shows only on rows where the action's
+	 * {@code visibleWhen} passes, and is disabled with the reason when its {@code enabledWhen} fails; the commit sends
+	 * {@code {fields:{<column>:<chosen value>}}} through the action, and a server refusal stays in the editor.  Chain
+	 * {@link #options(String...)} or {@link #options(Map)} for one list shared by every row, and
+	 * {@link #optionsField(String)} for a list that comes from each row.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	<jc>// Renders as {id:"edit",meta:{action:"set-stage",column:"stage",input:"select",optionsField:"stageOptions"}}.</jc>
+	 * 	Render <jv>r</jv> = Render.<jsm>editSelect</jsm>(<js>"set-stage"</js>, <js>"stage"</js>).optionsField(<js>"stageOptions"</js>);
+	 * </p>
+	 *
+	 * @param action The {@code rowActions} id the edit commits through.  Must not be <jk>null</jk> or blank.
+	 * @param column The row field the chosen value is sent as.  Must not be <jk>null</jk> or blank.
+	 * @return A new {@link Render}.
+	 */
+	public static Render editSelect(String action, String column) {
+		if (ib(action) || ib(column))
+			throw iaex("editSelect(action, column) requires a non-blank action and column");
+		return of("edit").meta("action", action).meta("column", column).meta("input", "select");
+	}
+
+	/**
+	 * Sets the list every row of an {@code edit} select offers; each value is also its label.
+	 *
+	 * <p>
+	 * Emits {@code meta.options} as an array of strings.  A row's own list (see {@link #optionsField(String)}) wins over
+	 * this one.
+	 *
+	 * @param values The values, in display order.  Must not be empty, and must not hold a <jk>null</jk>.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not an {@code edit} renderer.
+	 * @throws IllegalArgumentException If {@code values} is empty or holds a <jk>null</jk>.
+	 */
+	public Render options(String...values) {
+		requireEdit("options");
+		if (values == null || values.length == 0 || Arrays.stream(values).anyMatch(Objects::isNull))
+			throw iaex("options(values) requires at least one value and no nulls");
+		return meta("options", List.of(values));
+	}
+
+	/**
+	 * Sets the list every row of an {@code edit} select offers, with a label for each value.
+	 *
+	 * <p>
+	 * Emits {@code meta.options} as an array of {@code {value, label}} pairs, in the map's iteration order: the editor
+	 * shows the label and sends the value.  Use a {@link LinkedHashMap} to keep an order.
+	 *
+	 * @param valuesToLabels The value-to-label pairs.  Must not be empty, and must not hold a <jk>null</jk> value or label.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not an {@code edit} renderer.
+	 * @throws IllegalArgumentException If the map is empty or holds a <jk>null</jk>.
+	 */
+	public Render options(Map<String,String> valuesToLabels) {
+		requireEdit("options");
+		if (valuesToLabels == null || valuesToLabels.isEmpty())
+			throw iaex("options(map) requires at least one value");
+		var list = new ArrayList<Map<String,Object>>();
+		for (var e : valuesToLabels.entrySet()) {
+			if (e.getKey() == null || e.getValue() == null)
+				throw iaex("options(map) must not hold a null value or label");
+			var pair = new LinkedHashMap<String,Object>();
+			pair.put("value", e.getKey());
+			pair.put("label", e.getValue());
+			list.add(pair);
+		}
+		return meta("options", list);
+	}
+
+	/**
+	 * Names the row field that holds the list this row's {@code edit} select offers.
+	 *
+	 * <p>
+	 * Emits {@code meta.optionsField}.  The field holds an array of strings or {@code {value, label}} pairs, so each row
+	 * can offer its own choices.  A row whose field holds an empty array shows no pencil at all, and a row without the
+	 * field falls back to the shared {@link #options(String...) options}.
+	 *
+	 * @param rowField The row field name.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not an {@code edit} renderer.
+	 * @throws IllegalArgumentException If {@code rowField} is <jk>null</jk> or blank.
+	 */
+	public Render optionsField(String rowField) {
+		requireEdit("optionsField");
+		if (ib(rowField))
+			throw iaex("optionsField(rowField) requires a non-blank row field");
+		return meta("optionsField", rowField);
+	}
+
+	private void requireEdit(String method) {
+		if (! eq(id, "edit"))
+			throw new IllegalStateException(method + "(...) is only valid on an edit renderer, not '" + id + "'");
 	}
 
 	private static final Set<String> SPARK_KINDS = new LinkedHashSet<>(List.of("line", "area", "bar"));

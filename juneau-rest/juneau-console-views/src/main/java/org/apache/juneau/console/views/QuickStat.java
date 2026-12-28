@@ -39,7 +39,8 @@ import org.apache.juneau.console.widgets.*;
  * </p>
  */
 @SuppressWarnings({
-	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.
+	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.
+	"java:S3776" // The wire-map builders are flat runs of independent emit-if-set checks; splitting them would scatter the wire format.
 })
 public final class QuickStat {
 
@@ -446,9 +447,6 @@ public final class QuickStat {
 	 * @return The fields that were set, in wire order.
 	 * @throws IllegalArgumentException If this is not a trend item.
 	 */
-	@SuppressWarnings({
-		"java:S3776" // One flat run of independent "emit if set" checks in wire order; splitting it would scatter the wire format.
-	})
 	public JsonMap toTrendBody() {
 		requireKind(Kind.TREND, "toTrendBody");
 		var m = new JsonMap();

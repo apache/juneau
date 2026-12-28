@@ -41,7 +41,7 @@
 (function () {
 	"use strict";
 	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
-	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") { return "{"; } if (m === "}}") { return "}"; } if (!(p && Object.hasOwn(p, k))) { return m; } return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -938,10 +938,87 @@
 	 * codes (TOO_MANY_CLAUSES, UNKNOWN_COLUMN, REGEX_DISABLED, OPERATOR_TYPE, BAD_VALUE, …) come from the
 	 * server-side resolver, which this file does not implement.
 	 */
+	/** The code shared by every unterminated-quote error, declared once. */
+	const UNTERMINATED_QUOTE = 'UNTERMINATED_QUOTE';
+
 	function searchError(code, message) {
 		const e = new Error(message);
 		e.code = code;
 		return e;
+	}
+
+	/** Whether the quote character at `i` starts a quoted literal: it is the first thing in its argument slot. */
+	function opensQuote(s, i) {
+		let j = i - 1;
+		while (j >= 0 && /\s/.test(s.charAt(j)))
+			j--;
+		return j < 0 || s.charAt(j) === '(' || s.charAt(j) === ',';
+	}
+
+	/** Whether `$me` starts at `i` as a whole token: not a longer name and not an operator call. */
+	function isViewerToken(s, i) {
+		if (!s.startsWith('$me', i))
+			return false;
+		const end = i + 3;
+		if (end >= s.length)
+			return true;
+		return !/[\p{L}\p{Nd}_(]/u.test(s.charAt(end));
+	}
+
+	/**
+	 * Replaces every viewer token (`$me`) in a raw column-search expression with the viewer's identity - the mirror of
+	 * Java's `SearchExpressionParser.resolveViewer`, held to the same corpus.
+	 *
+	 * A `$me` outside a quoted literal, not part of a longer name and not followed by `(`, becomes the viewer id as a
+	 * double-quoted literal; `$$me` is the literal text `$me`; `$me` inside a quoted literal is left alone.  An
+	 * expression with no token comes back unchanged.  A token with no known viewer throws a coded
+	 * `UNKNOWN_VIEWER` error rather than matching everything or nothing.
+	 *
+	 * @param raw The raw expression.
+	 * @param viewer The viewer's identity, or null/blank when none is known.
+	 * @return The expression with each token replaced.
+	 */
+	function resolveViewer(raw, viewer) {
+		if (raw == null)
+			return raw;
+		const s = String(raw);
+		if (s.indexOf('$me') < 0)
+			return s;
+		let out = '';
+		let quote = '';
+		let i = 0;
+		const n = s.length;
+		while (i < n) {
+			const c = s.charAt(i);
+			if (quote !== '') {
+				out += c;
+				if (c === quote) {
+					if (i + 1 < n && s.charAt(i + 1) === quote) {
+						out += c;
+						i++;
+					} else {
+						quote = '';
+					}
+				}
+				i++;
+			} else if ((c === '"' || c === "'") && opensQuote(s, i)) {
+				quote = c;
+				out += c;
+				i++;
+			} else if (c === '$' && i + 1 < n && s.charAt(i + 1) === '$') {
+				out += '$$';
+				i += 2;
+			} else if (c === '$' && isViewerToken(s, i)) {
+				if (viewer == null || String(viewer).trim() === '')
+					throw searchError('UNKNOWN_VIEWER', 'The $me token needs a signed-in viewer, and there is none.');
+				out += '"' + String(viewer).replaceAll('$', '$$$$').replaceAll('"', '""') + '"';
+				i += 3;
+			} else {
+				out += c;
+				i++;
+			}
+		}
+		return out;
 	}
 
 	function regexHint(message, opName) {
@@ -1022,7 +1099,7 @@
 			if (isLiteral(d.root)) {
 				const token = String(raw).trim();
 				if (isUnterminatedQuote(token))
-					throw searchError('UNTERMINATED_QUOTE', 'Unterminated quoted value in search expression: \'' + token + '\'.');
+					throw searchError(UNTERMINATED_QUOTE, 'Unterminated quoted value in search expression: \'' + token + '\'.');
 			}
 			validateStrict(d.root, customs);  // Catches unknown-operator/bad-arg-count calls parse() left as "valid".
 			return d.root;
@@ -1059,7 +1136,7 @@
 			if (info.blankArg)
 				throw searchError('EMPTY_ARGUMENT', 'Empty argument (stray or trailing comma) in search expression: \'' + s + '\'.');
 			if (info.state === 'unterminatedQuote')
-				throw searchError('UNTERMINATED_QUOTE', 'Unterminated quoted value in search expression: \'' + s + '\'.');
+				throw searchError(UNTERMINATED_QUOTE, 'Unterminated quoted value in search expression: \'' + s + '\'.');
 			if (info.close < 0)
 				throw searchError('UNBALANCED', regexHint('Unclosed parenthesis in search expression: \'' + s + '\'.', opName));
 			if (s.substring(info.close + 1).length > 0)
@@ -1077,7 +1154,7 @@
 		// (which performs this check at every bare-literal site) and in case a future dispatch change ever
 		// routes a bare literal through this path.
 		if (isUnterminatedQuote(s))
-			throw searchError('UNTERMINATED_QUOTE', 'Unterminated quoted value in search expression: \'' + s + '\'.');
+			throw searchError(UNTERMINATED_QUOTE, 'Unterminated quoted value in search expression: \'' + s + '\'.');
 		return literalNode(decodeLiteral(s), isQuotedToken(s));
 	}
 
@@ -1339,13 +1416,22 @@
 	 *
 	 * @param raw The column's expression.
 	 * @param type The column SearchType wire token (an unknown type is rejected with UNKNOWN_TYPE).
-	 * @param options Optional `{column, allowRegex, customs}`: the column name for error messages; whether
-	 * 	`$regex` is enabled (default true); call-local `{"$name": fn}` custom predicates merged over the registry.
+	 * @param options Optional `{column, allowRegex, customs, viewer}`: the column name for error messages; whether
+	 * 	`$regex` is enabled (default true); the viewer's identity that the `$me` token resolves to (a token with none
+	 * 	is rejected with UNKNOWN_VIEWER, and `raw` keeps the unresolved text); call-local `{"$name": fn}` custom predicates merged over the registry.
 	 */
 	function compile(raw, type, options) {
 		const o = options || {};
 		const text = raw == null ? "" : String(raw).trim();
-		const d = parse(text);
+		let resolved;
+		try {
+			resolved = resolveViewer(text, o.viewer);
+		} catch (e) {
+			if (e?.code)
+				return compiled(false, false, false, e, text, null);
+			throw e;
+		}
+		const d = parse(resolved);
 		if (d.empty)
 			return compiled(true, true, false, null, "", function () { return true; });
 		if (d.incomplete)
@@ -1356,7 +1442,7 @@
 		const customs = customTable(o.customs);
 		let tree;
 		try {
-			tree = resolveStrict(text, t, o.column, customs);
+			tree = resolveStrict(resolved, t, o.column, customs);
 			checkRegexStrict(tree, o.allowRegex !== false);
 		} catch (e) {
 			if (e?.code)
@@ -1455,6 +1541,7 @@
 		createEngine: createEngine,
 		parseExprStrict: parseExprStrict,
 		resolveStrict: resolveStrict,
+		resolveViewer: resolveViewer,
 		isValidValue: isValidValue,
 		compile: compile,
 		registerCustom: registerCustom,

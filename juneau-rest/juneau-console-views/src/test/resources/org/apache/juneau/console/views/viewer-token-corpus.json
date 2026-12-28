@@ -1,0 +1,122 @@
+[
+ {
+  "id": "eqToken",
+  "expr": "$eq($me)",
+  "viewer": "rep01",
+  "expected": "$eq(\"rep01\")"
+ },
+ {
+  "id": "bareToken",
+  "expr": "$me",
+  "viewer": "rep01",
+  "expected": "\"rep01\""
+ },
+ {
+  "id": "inList",
+  "expr": "$in($me,\"x\")",
+  "viewer": "rep01",
+  "expected": "$in(\"rep01\",\"x\")"
+ },
+ {
+  "id": "twoTokens",
+  "expr": "$between($me,$me)",
+  "viewer": "rep01",
+  "expected": "$between(\"rep01\",\"rep01\")"
+ },
+ {
+  "id": "spaceBeforeToken",
+  "expr": "$in(a, $me)",
+  "viewer": "rep01",
+  "expected": "$in(a, \"rep01\")"
+ },
+ {
+  "id": "quotedLiteralUntouched",
+  "expr": "$eq(\"$me\")",
+  "viewer": "rep01",
+  "expected": "$eq(\"$me\")"
+ },
+ {
+  "id": "quotedThenToken",
+  "expr": "$in(\"a $me\",$me)",
+  "viewer": "rep01",
+  "expected": "$in(\"a $me\",\"rep01\")"
+ },
+ {
+  "id": "escapedDollarUntouched",
+  "expr": "$eq($$me)",
+  "viewer": "rep01",
+  "expected": "$eq($$me)"
+ },
+ {
+  "id": "longerNameUntouched",
+  "expr": "$eq($member)",
+  "viewer": "rep01",
+  "expected": "$eq($member)"
+ },
+ {
+  "id": "underscoreSuffixUntouched",
+  "expr": "$eq($me_x)",
+  "viewer": "rep01",
+  "expected": "$eq($me_x)"
+ },
+ {
+  "id": "digitSuffixUntouched",
+  "expr": "$eq($me2)",
+  "viewer": "rep01",
+  "expected": "$eq($me2)"
+ },
+ {
+  "id": "operatorUntouched",
+  "expr": "$member(x)",
+  "viewer": "rep01",
+  "expected": "$member(x)"
+ },
+ {
+  "id": "viewerWithQuote",
+  "expr": "$eq($me)",
+  "viewer": "a\"b",
+  "expected": "$eq(\"a\"\"b\")"
+ },
+ {
+  "id": "viewerWithDollar",
+  "expr": "$eq($me)",
+  "viewer": "a$b",
+  "expected": "$eq(\"a$$b\")"
+ },
+ {
+  "id": "viewerUnicode",
+  "expr": "$eq($me)",
+  "viewer": "Zoë",
+  "expected": "$eq(\"Zoë\")"
+ },
+ {
+  "id": "noTokenNoViewer",
+  "expr": "$eq(x)",
+  "viewer": null,
+  "expected": "$eq(x)"
+ },
+ {
+  "id": "plainTextNoViewer",
+  "expr": "hello",
+  "viewer": null,
+  "expected": "hello"
+ },
+ {
+  "id": "missingViewer",
+  "expr": "$eq($me)",
+  "viewer": null,
+  "error": "UNKNOWN_VIEWER"
+ },
+ {
+  "id": "blankViewer",
+  "expr": "$eq($me)",
+  "viewer": "  ",
+  "error": "UNKNOWN_VIEWER"
+ },
+ {
+  "id": "bareMissingViewer",
+  "expr": "$me",
+  "viewer": null,
+  "error": "UNKNOWN_VIEWER"
+ }
+]

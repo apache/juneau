@@ -307,4 +307,30 @@ class ContactsRest_Test extends TestBase {
 			.get("/console/contacts").accept("application/json").run().assertStatus(200).getContent().asString();
 		assertTrue(html.contains("petstore.contacts.title"));
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// v - the inline selects
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@Test void v01_aSelectEditSendsOnlyTheChangedField() throws Exception {
+		var own = ownedBy("rep01");
+		var before = own.getTitle();
+		as("petstore-rep").put("/console/contacts/" + own.getId(), "{\"fields\":{\"status\":\"INACTIVE\"}}").contentType("application/json").run().assertStatus(200);
+		assertEquals(ContactStatus.INACTIVE, store().getContact(own.getId()).getStatus());
+		assertEquals(before, store().getContact(own.getId()).getTitle(), "the other fields are left alone");
+		assertEquals("rep01", store().getContact(own.getId()).getOwner());
+	}
+
+	@Test void v02_aRepCannotHandAContactToAnotherOwner() throws Exception {
+		var own = ownedBy("rep01");
+		as("petstore-rep").put("/console/contacts/" + own.getId(), "{\"fields\":{\"owner\":\"rep02\"}}").contentType("application/json").run().assertStatus(403);
+		assertEquals("rep01", store().getContact(own.getId()).getOwner());
+	}
+
+	@Test void v03_aWriterGetsTheSelectsAndAViewerDoesNot() throws Exception {
+		var writer = assertPage(PetstoreConsoleFixture.page(as("petstore-rep"), "/console/contacts")).contract().toString();
+		assertTrue(writer.contains("edit-status"), writer);
+		assertTrue(writer.contains("edit-owner"), writer);
+		assertFalse(assertPage(PetstoreConsoleFixture.page(as("petstore-viewer"), "/console/contacts")).contract().toString().contains("edit-status"));
+	}
 }
