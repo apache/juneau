@@ -22,11 +22,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.*;
 
 import java.io.*;
+import java.net.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.marshall.marshaller.*;
 import org.apache.juneau.console.datatables.*;
 import org.junit.jupiter.api.*;
@@ -67,10 +69,12 @@ class ViewsJs_NestedTable_Test extends TestBase {
 		var viewsJs = writeTempResource("juneau-views-", ViewsMixin.class, ViewsMixin.VIEWS_JS_RESOURCE);
 		var dataTablesJs = writeTempResource("juneau-datatables-", DataTablesMixin.class, "juneau-datatables.js");
 		var ribbonJs = writeTempResource("juneau-ribbon-", ViewsMixin.class, ViewsMixin.RIBBON_JS_RESOURCE);
+		var urlStateJs = writeTempResource("juneau-urlstate-", ViewsMixin.class, ViewsMixin.URLSTATE_JS_RESOURCE);
 		try {
 			report = Json.to(
-				runNode(harness, List.of(viewsJs.toString(), dataTablesJs.toString(), ribbonJs.toString())), Map.class);
+				runNode(harness, List.of(viewsJs.toString(), dataTablesJs.toString(), ribbonJs.toString(), urlStateJs.toString())), Map.class);
 		} finally {
+			Files.deleteIfExists(urlStateJs);
 			Files.deleteIfExists(viewsJs);
 			Files.deleteIfExists(dataTablesJs);
 			Files.deleteIfExists(ribbonJs);
@@ -229,5 +233,25 @@ class ViewsJs_NestedTable_Test extends TestBase {
 		assertBean(report(),
 			"own_parentTemplateNotTheNestedOne,own_nestedTemplateIsItsOwn,own_unwrappedNestedIgnoresParentWrapperTemplate,own_wrappedParentStillFindsItsTemplate",
 			"true,true,true,true");
+	}
+
+	@Test void b01_relatedViewAll_filterStateParsesBackOnTheServer() {
+		// Parity: the JS-built `state` value is read back with the server's ClauseParser, so a View all link filters the
+		// child page on the foreign key and on the tab's own filters, byte for byte as the page would apply them.
+		var href = (String)report().get("rel_viewAllHref");
+		assertTrue(href.startsWith("/console/deals?state="), href);
+		var state = URLDecoder.decode(href.substring(href.indexOf('=') + 1), UTF_8);
+		var parsed = new LinkedHashMap<String,String>();
+		for (var part : state.split(";")) {
+			assertTrue(part.startsWith("filter(") && part.endsWith(")"), part);
+			parsed.putAll(ClauseParser.parse(part.substring(7, part.length() - 1)));
+		}
+		assertEquals(Map.of("accountId", "a 1", "stage", "$nin(WON,LOST)"), parsed);
+		assertNull(report().get("rel_viewAllNoPage"));
+	}
+
+	@Test void b02_relatedCreate_aimedAtTheOpenRow() {
+		assertBean(report(), "rel_createTokenForm,rel_createTokenEndpoint,rel_createPrefillForm,rel_createPrefillEndpoint",
+			"/d/7/lines/add-form,/d/7/lines,/contacts/add-form?accountId=a%201,/contacts");
 	}
 }

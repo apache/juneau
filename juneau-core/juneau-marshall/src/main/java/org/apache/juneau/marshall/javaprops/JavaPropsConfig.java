@@ -64,6 +64,21 @@ public @interface JavaPropsConfig {
 	String spacedSeparator() default "";
 
 	/**
+	 * Write every array, collection, map and bean below the root as one collapsed <c>key=json5</c> line.
+	 *
+	 * <p>
+	 * See {@link JavaPropsSerializer.Builder#collapseValues(boolean)}.
+	 *
+	 * <ul class='values'>
+	 * 	<li><js>"true"</js>
+	 * 	<li><js>"false"</js> (default)
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String collapseValues() default "";
+
+	/**
 	 * Maximum allowed length of one logical line (after joining continuation lines) when parsing.
 	 *
 	 * <p>

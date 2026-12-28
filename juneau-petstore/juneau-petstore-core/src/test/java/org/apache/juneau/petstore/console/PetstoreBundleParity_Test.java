@@ -22,6 +22,7 @@ import java.io.*;
 import java.nio.charset.*;
 import java.nio.file.*;
 import java.util.*;
+import java.util.regex.*;
 
 import org.apache.juneau.*;
 import org.junit.jupiter.api.*;
@@ -65,6 +66,33 @@ class PetstoreBundleParity_Test extends TestBase {
 		return sb.toString();
 	}
 
+	private static final Pattern CONVENTION_KEY = Pattern.compile("^(.+)\\.(col|preset|action)\\.(.+)$");
+
+	/**
+	 * Whether the page sources look a bundle key up.
+	 *
+	 * <p>
+	 * A key is live when its quoted text, or its quoted prefix up to the last dot, appears in the sources.  A
+	 * convention key ({@code <prefix>.col.<seg>}, {@code .preset.} or {@code .action.}) is also live when the sources
+	 * contain the quoted table prefix and the quoted segment, because a table passes the prefix once and each element
+	 * its id or label key.
+	 */
+	static boolean isLive(String key, String src) {
+		var prefix = key.substring(0, key.lastIndexOf('.') + 1);
+		if (src.contains("\"" + key + "\"") || src.contains("\"" + prefix + "\""))
+			return true;
+		var m = CONVENTION_KEY.matcher(key);
+		return m.matches() && src.contains("\"" + m.group(1) + "\"") && src.contains("\"" + m.group(3) + "\"");
+	}
+
+	@Test void a02b_conventionKeyAccepted() {
+		var src = "labels(l, \"petstore.contacts\") column(\"firstName\") x.labelKey(\"lastContacted\")";
+		assertTrue(isLive("petstore.contacts.col.firstName", src));
+		assertTrue(isLive("petstore.contacts.col.lastContacted", src));
+		assertFalse(isLive("petstore.contacts.col.unusedThing", src));
+		assertFalse(isLive("petstore.other.col.firstName", src));
+	}
+
 	@Test void a01_everyBaseKeyHasFrench() throws IOException {
 		var base = load(BASE);
 		var fr = load(FRENCH);
@@ -82,8 +110,7 @@ class PetstoreBundleParity_Test extends TestBase {
 		keys.addAll(fr.stringPropertyNames());
 		var orphans = new ArrayList<String>();
 		for (var key : keys) {
-			var prefix = key.substring(0, key.lastIndexOf('.') + 1);
-			var known = GREETING.equals(key) || key.startsWith("juneau.") && console.containsKey(key) || src.contains("\"" + key + "\"") || src.contains("\"" + prefix + "\"");
+			var known = GREETING.equals(key) || key.startsWith("juneau.") && console.containsKey(key) || isLive(key, src);
 			if (! known)
 				orphans.add(key);
 		}

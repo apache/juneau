@@ -29,6 +29,8 @@ import org.apache.juneau.marshall.*;
  */
 public class JavaPropsBeanPropertyMeta extends ExtendedBeanPropertyMeta {
 
+	private final JavaPropsCollapse collapseValues;
+
 	/**
 	 * Default instance.
 	 */
@@ -42,9 +44,29 @@ public class JavaPropsBeanPropertyMeta extends ExtendedBeanPropertyMeta {
 	 */
 	public JavaPropsBeanPropertyMeta(BeanPropertyMeta bpm, JavaPropsMetaProvider cp) {
 		super(bpm);
+
+		// The stream covers the field, getter and setter, closest declaration first; the first configured value wins.
+		collapseValues = bpm.getAnnotations(JavaProps.class)
+			.map(x -> x.inner().collapseValues())
+			.filter(x -> x != JavaPropsCollapse.NOT_SET)
+			.findFirst()
+			.orElse(JavaPropsCollapse.NOT_SET);
 	}
 
 	private JavaPropsBeanPropertyMeta() {
 		super(null);
+		collapseValues = JavaPropsCollapse.NOT_SET;
+	}
+
+	/**
+	 * Returns the {@link JavaProps#collapseValues() @JavaProps(collapseValues)} setting on this bean property.
+	 *
+	 * <p>
+	 * The annotation is looked up on the field, getter and setter of the property.
+	 *
+	 * @return The collapse setting, or {@link JavaPropsCollapse#NOT_SET} if none is declared.
+	 */
+	public JavaPropsCollapse getCollapseValues() {
+		return collapseValues;
 	}
 }

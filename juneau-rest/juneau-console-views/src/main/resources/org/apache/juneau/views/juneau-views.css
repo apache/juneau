@@ -4050,3 +4050,21 @@ tr.juneau-view-group--partial .juneau-view-group-aggs { font-style: italic; opac
 @media (forced-colors: active) {
 	tr.juneau-view-group > th { border-top-color: CanvasText; }
 }
+
+/* Related-records tab: the strip above the table, and the table of a limited tab, which never pages. */
+.juneau-view-related-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--jc-space-3);
+	margin: 0 0 0.5rem;
+}
+.juneau-view-related-viewall {
+	margin-left: auto;
+	font-size: var(--jc-chrome-font-size-3);
+}
+.juneau-view-related-limited .juneau-view-pagingpill,
+.juneau-view-related-limited .dt-paging,
+.juneau-view-related-limited .dt-length {
+	display: none;
+}

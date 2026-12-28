@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+
 import org.apache.juneau.console.freemarker.*;
 import org.apache.juneau.console.views.*;
 
@@ -38,7 +40,7 @@ final class SwitcherCards {
 	 */
 	static CardSpec table(TableSpec table) {
 		table.validate();
-		var card = CardSpec.of("datatables", table.id());
+		var card = cardSpec("datatables", table.id());
 		// CardSpec.body rejects the reserved "model" key (it has its own block); copy every other key through.
 		table.toCardBody().forEach((k, v) -> {
 			if (! "model".equals(k))

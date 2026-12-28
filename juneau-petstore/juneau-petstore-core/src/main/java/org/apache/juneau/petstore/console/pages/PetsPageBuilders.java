@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.pages;
 
 import static org.apache.juneau.commons.utils.StringUtils.*;
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 
 import java.util.*;
 
@@ -49,7 +50,7 @@ public final class PetsPageBuilders {
 	 * @return The action.
 	 */
 	static RowAction editPetAction(OnSuccess onSuccess) {
-		return RowAction.create("edit").label("Edit").form("/console/pets/form?id={id}").present(Present.DIALOG)
+		return rowAction("edit").label("Edit").form("/console/pets/form?id={id}").present(Present.DIALOG)
 			.endpoint("/console/pets/{id}").method(Method.PUT).onSuccess(onSuccess);
 	}
 
@@ -61,7 +62,7 @@ public final class PetsPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec pets() {
-		return PageSpec.create().tab("pets").toolkit("views", "datatables-buttons", "datatables-export").table(petsTable(), "Pets");
+		return pageSpec().tab("pets").toolkit("views", "datatables-buttons", "datatables-export").table(petsTable(), "Pets");
 	}
 
 	/**
@@ -71,7 +72,7 @@ public final class PetsPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec petsMixed() {
-		return PageSpec.create().template("pets-mixed.ftlh").table(petsTable(), "Pets");
+		return pageSpec().template("pets-mixed.ftlh").table(petsTable(), "Pets");
 	}
 
 	/**
@@ -80,9 +81,9 @@ public final class PetsPageBuilders {
 	 * @return A new table spec.
 	 */
 	static TableSpec petsTable() {
-		var selection = SelectionDef.create("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("name")
-			.selectableWhen(RowActionEnabledRule.of("status", Op.NE, "SOLD", "Already sold."));
-		return TableSpec.create("pets").rowType("Pet").dataMode(DataMode.SERVER).dataUrl("/console/pets/query")
+		var selection = selectionDef("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("name")
+			.selectableWhen(rowActionEnabledRule("status", Op.NE, "SOLD", "Already sold."));
+		return tableSpec("pets").rowType("Pet").dataMode(DataMode.SERVER).dataUrl("/console/pets/query")
 			.columnConfig(true)
 			.operators(SearchOperatorSet.standard())
 			.urlState("ids")
@@ -90,12 +91,12 @@ public final class PetsPageBuilders {
 			.pollIntervalMs(30_000)
 			.pausePollingWhileEditing(true)
 			.columns(
-				Column.create("id").label("Id").searchType(SearchType.NUMERIC),
-				Column.create("name").label("Name").href("/console/pets/{id}/summary").searchType(SearchType.TEXT),
-				Column.create("species").label("Species").render(PillRenders.species()).searchType(SearchType.ENUM),
-				Column.create("status").label("Status").render(PillRenders.petStatus()).searchType(SearchType.ENUM),
-				Column.create("price").label("Price (USD)").render(Render.of("decimal").meta("places", 2)),
-				Column.create("tags").label("Tags").defaultVisible(false))
+				column("id").label("Id").searchType(SearchType.NUMERIC),
+				column("name").label("Name").href("/console/pets/{id}/summary").searchType(SearchType.TEXT),
+				column("species").label("Species").render(PillRenders.species()).searchType(SearchType.ENUM),
+				column("status").label("Status").render(PillRenders.petStatus()).searchType(SearchType.ENUM),
+				column("price").label("Price (USD)").render(render("decimal").meta("places", 2)),
+				column("tags").label("Tags").defaultVisible(false))
 			.rowClass("status", Op.EQ, "SOLD", "is-muted")
 			.detail(RowDetails.pet())
 			.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
@@ -114,11 +115,11 @@ public final class PetsPageBuilders {
 				.build())
 			.rowActions(
 				editPetAction(OnSuccess.MERGE_ROW),
-				RowAction.create("delete").label("Delete").endpoint("/console/pets/{id}").method(Method.DELETE)
+				rowAction("delete").label("Delete").endpoint("/console/pets/{id}").method(Method.DELETE)
 					.confirm("Delete '{name}'?").confirmLabel("Delete").tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW))
 			.selection(selection)
-			.bulk(BulkMutateDef.create(WritePermit.forCapability("pets.sell"), selection).actions(
-				RowAction.create("sell").label("Mark sold").endpoint("/console/pets/{id}/sell").method(Method.POST).bulkMode(BulkMode.PER_ROW)
+			.bulk(bulkMutateDef(WritePermit.forCapability("pets.sell"), selection).actions(
+				rowAction("sell").label("Mark sold").endpoint("/console/pets/{id}/sell").method(Method.POST).bulkMode(BulkMode.PER_ROW)
 					.confirmTitle("Mark pets sold").confirm("Mark the selected pets sold?").onSuccess(OnSuccess.REDRAW)));
 	}
 
@@ -128,19 +129,19 @@ public final class PetsPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec sold() {
-		return PageSpec.create().toolkit("views", "datatables-buttons").table(soldTable(), "Sold pets");
+		return pageSpec().toolkit("views", "datatables-buttons").table(soldTable(), "Sold pets");
 	}
 
 	static TableSpec soldTable() {
-		return TableSpec.create("sold").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl("/console/pets/sold/rows")
+		return tableSpec("sold").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl("/console/pets/sold/rows")
 				.keyboardGrid(false) // Showcase of the opt-out: plain document tab order, no grid roles.
 				.columnConfig(true)
 				.detail(RowDetails.soldPet())
 				.columns(
-					Column.create("id").label("Id").searchType(SearchType.NUMERIC),
-					Column.create("name").label("Name").searchType(SearchType.TEXT),
-					Column.create("species").label("Species").render(PillRenders.species()).searchType(SearchType.ENUM),
-					Column.create("price").label("Price (USD)").render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC))
+					column("id").label("Id").searchType(SearchType.NUMERIC),
+					column("name").label("Name").searchType(SearchType.TEXT),
+					column("species").label("Species").render(PillRenders.species()).searchType(SearchType.ENUM),
+					column("price").label("Price (USD)").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC))
 				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.filter(RibbonItem.optionGroup("species",
 						RibbonItem.option("dogs").title("Dogs").symbol("paw_print").column("species").value("$eq(DOG)"),
@@ -163,7 +164,7 @@ public final class PetsPageBuilders {
 	public static PageSpec pet(Pet pet, String tab, String activeNav, Deal deal, List<String> roles, String apiCsrf) {
 		var id = pet.getId();
 		var href = "/console/pets/" + id;
-		var p = PageSpec.create().tab(activeNav).toolkit("views").title(pet.getName())
+		var p = pageSpec().tab(activeNav).toolkit("views").title(pet.getName())
 			.facts(Map.of("viewer", Map.of("roles", roles)))
 			.navUnder("pets", n -> {
 				var node = n.add("p" + id, pet.getName(), href + "/summary");
@@ -176,18 +177,18 @@ public final class PetsPageBuilders {
 			});
 		var name = escapeHtml(pet.getName());
 		switch (tab) {
-			case "summary" -> p.table(TableSpec.create("pet").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl(href + "/row")
+			case "summary" -> p.table(tableSpec("pet").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl(href + "/row")
 				.columns(
-					Column.create("id").label("Id"),
-					Column.create("name").label("Name").render(Render.of("edit").meta("action", "rename").meta("column", "name").meta("input", "text")),
-					Column.create("species").label("Species").render(PillRenders.species()),
-					Column.create("status").label("Status").render(PillRenders.petStatus()),
-					Column.create("price").label("Price (USD)").render(Render.of("edit").meta("action", "reprice").meta("column", "price").meta("input", "number")),
-					Column.create("stock").label("In stock"))
+					column("id").label("Id"),
+					column("name").label("Name").render(render("edit").meta("action", "rename").meta("column", "name").meta("input", "text")),
+					column("species").label("Species").render(PillRenders.species()),
+					column("status").label("Status").render(PillRenders.petStatus()),
+					column("price").label("Price (USD)").render(render("edit").meta("action", "reprice").meta("column", "price").meta("input", "number")),
+					column("stock").label("In stock"))
 				.rowActions(
 					stage("rename", "Rename"),
 					stage("reprice", "Reprice"),
-					RowAction.create("sell").label("Mark sold").endpoint("/console/pets/{id}/sell").method(Method.POST).onSuccess(OnSuccess.REDRAW)
+					rowAction("sell").label("Mark sold").endpoint("/console/pets/{id}/sell").method(Method.POST).onSuccess(OnSuccess.REDRAW)
 						.confirm("Mark '{name}' sold?").visibleWhen(VisibilityRule.when("status").ne("SOLD")))
 				.ribbon(RibbonItem.refresh()), pet.getName());
 			case "photo" -> {
@@ -206,33 +207,33 @@ public final class PetsPageBuilders {
 				}
 			}
 			case "deals" -> {
-				p.table(TableSpec.create("pet-deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/deals/rows")
+				p.table(tableSpec("pet-deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/deals/rows")
 					.columns(
-						Column.create("name").label("Deal").href(href + "/deals/{id}"),
-						Column.create("stage").label("Stage").render(PillRenders.dealStage()),
-						Column.create("amount").label("Amount (USD)").render(Render.of("decimal").meta("places", 2)),
-						Column.create("owner").label("Owner")), "Deals");
+						column("name").label("Deal").href(href + "/deals/{id}"),
+						column("stage").label("Stage").render(PillRenders.dealStage()),
+						column("amount").label("Amount (USD)").render(render("decimal").meta("places", 2)),
+						column("owner").label("Owner")), "Deals");
 				if (deal != null)
 					p.html("deal", deal.getName(),
 						"<dl class=\"jc-details\"><dt>Stage</dt><dd>%s</dd><dt>Amount (USD)</dt><dd>%s</dd><dt>Owner</dt><dd>%s</dd><dt>Pet</dt><dd>%s</dd></dl>"
 							.formatted(deal.getStage(), "%.2f".formatted(deal.getAmount()), escapeHtml(deal.getOwner() == null ? "" : deal.getOwner()), name));
 			}
-			default -> p.table(TableSpec.create("history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl(href + "/history/rows")
+			default -> p.table(tableSpec("history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl(href + "/history/rows")
 				.defaultOrder("at", Sort.DESC)
 				.detail(RowDetails.history())
 				.columns(
-					Column.create("id").label("Id").defaultVisible(false),
-					Column.create("at").label("When").render("timestamp"),
-					Column.create("actor").label("Actor"),
-					Column.create("action").label("Action").render(PillRenders.auditAction()),
-					Column.create("detail").label("Detail")), "History");
+					column("id").label("Id").defaultVisible(false),
+					column("at").label("When").render("timestamp"),
+					column("actor").label("Actor"),
+					column("action").label("Action").render(PillRenders.auditAction()),
+					column("detail").label("Detail")), "History");
 		}
 		return p;
 	}
 
 	// The pencil edit cell commits it; present=inline keeps it out of the row menu.
 	private static RowAction stage(String id, String label) {
-		return RowAction.create(id).label(label).endpoint("/console/pets/{id}/stage").method(Method.POST).noConfirm()
+		return rowAction(id).label(label).endpoint("/console/pets/{id}/stage").method(Method.POST).noConfirm()
 			.present(Present.INLINE)
 			.visibleWhen(VisibilityRule.when("status").ne("SOLD"));
 	}

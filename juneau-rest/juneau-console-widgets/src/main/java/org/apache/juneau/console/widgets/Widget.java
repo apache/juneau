@@ -21,8 +21,8 @@ package org.apache.juneau.console.widgets;
  *
  * <p>
  * Each concrete type owns a {@code public static final String CONTRACT_VERSION} (starting at {@code "1"}) and
- * implements {@link #validate()} as a fail-closed bean-level check.  Serving-path call sites (for example a
- * table emitter) must invoke {@code validate()} rather than treating it as documentation-only.
+ * implements {@link #validate()} as a fail-closed bean-level check.  Serving-path call sites (for example
+ * {@code CalendarEmitter} in {@code juneau-console-views}) must invoke {@code validate()} rather than treating it as documentation-only.
  *
  * <p>
  * The REST serving path now enforces this independently of any one call site: every classpath that carries this

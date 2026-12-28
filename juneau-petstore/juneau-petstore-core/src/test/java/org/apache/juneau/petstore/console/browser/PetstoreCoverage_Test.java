@@ -58,6 +58,7 @@ class PetstoreCoverage_Test extends TestBase {
 		PetstoreTerminal_BrowserTest.class,
 		PetstorePetDetail_BrowserTest.class,
 		PetstoreRowDetails_BrowserTest.class,
+		PetstoreRelatedPanel_BrowserTest.class,
 		PetstoreDealsDay_BrowserTest.class,
 		PetstoreDealForm_BrowserTest.class,
 		PetstoreDealLines_BrowserTest.class,

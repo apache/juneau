@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+
 import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.console.freemarker.*;
 import org.apache.juneau.console.views.*;
@@ -44,31 +46,31 @@ public final class ChangesPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec changes() {
-		var selection = SelectionDef.create("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("summary")
-			.selectableWhen(RowActionEnabledRule.of("state", Op.EQ, "PENDING", "Only pending changes can be discarded or applied."));
-		return PageSpec.create().tab("pets/changes").toolkit("views", "datatables-buttons")
-			.table(TableSpec.create("changes").rowType("PendingChange").dataMode(DataMode.SERVER).dataUrl("/console/pets/changes/query")
+		var selection = selectionDef("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("summary")
+			.selectableWhen(rowActionEnabledRule("state", Op.EQ, "PENDING", "Only pending changes can be discarded or applied."));
+		return pageSpec().tab("pets/changes").toolkit("views", "datatables-buttons")
+			.table(tableSpec("changes").rowType("PendingChange").dataMode(DataMode.SERVER).dataUrl("/console/pets/changes/query")
 				.operators(SearchOperatorSet.standard())
 				.defaultOrder("id", Sort.DESC)
 				.detail(RowDetails.change())
 				.columns(
-					Column.create("id").label("Change").searchType(SearchType.NUMERIC),
-					Column.create("summary").label("Change summary").searchType(SearchType.TEXT),
-					Column.create("author").label("Author").searchType(SearchType.TEXT),
-					Column.create("state").label("State").render(PillRenders.changeState()).searchType(SearchType.ENUM),
-					Column.create("message").label("Message").searchType(SearchType.TEXT).defaultVisible(false))
+					column("id").label("Change").searchType(SearchType.NUMERIC),
+					column("summary").label("Change summary").searchType(SearchType.TEXT),
+					column("author").label("Author").searchType(SearchType.TEXT),
+					column("state").label("State").render(PillRenders.changeState()).searchType(SearchType.ENUM),
+					column("message").label("Message").searchType(SearchType.TEXT).defaultVisible(false))
 				.columnConfig(true)
 				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.filter(RibbonItem.option("pending-only").title("Pending only").symbol("hourglass").column("state").value("$eq(PENDING)").defaultOn())
 					.build())
 				.rowActions(
-					RowAction.create("retry").label("Retry").endpoint("/console/pets/changes/{id}/retry").method(Method.POST).onSuccess(OnSuccess.REDRAW)
+					rowAction("retry").label("Retry").endpoint("/console/pets/changes/{id}/retry").method(Method.POST).onSuccess(OnSuccess.REDRAW)
 						.visibleWhen(VisibilityRule.when("state").eq("FAILED")))
 				.selection(selection)
-				.bulk(BulkMutateDef.create(WritePermit.forCapability("pets.changes"), selection).actions(
-					RowAction.create("discard").label("Discard").endpoint("/console/pets/changes/discard").method(Method.POST).bulkMode(BulkMode.AGGREGATE)
+				.bulk(bulkMutateDef(WritePermit.forCapability("pets.changes"), selection).actions(
+					rowAction("discard").label("Discard").endpoint("/console/pets/changes/discard").method(Method.POST).bulkMode(BulkMode.AGGREGATE)
 						.confirmTitle("Discard changes").confirm("Discard the selected changes?").tone(Tone.DANGER).confirmRenderer("typed"),
-					RowAction.create("apply").label("Apply").endpoint("/console/pets/changes/{id}/apply").method(Method.POST).bulkMode(BulkMode.PER_ROW))),
+					rowAction("apply").label("Apply").endpoint("/console/pets/changes/{id}/apply").method(Method.POST).bulkMode(BulkMode.PER_ROW))),
 				"Pending changes");
 	}
 }

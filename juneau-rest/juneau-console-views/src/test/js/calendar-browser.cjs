@@ -24,7 +24,7 @@
  *   Usage:  node calendar-browser.cjs <page.html>
  *
  * Loads <page.html> - the REAL served juneau-views.js followed by the REAL served juneau-calendar.js, then a real
- * server-painted CalendarTable - in headless Chromium and measures the three things only a browser can prove:
+ * server-painted CalendarEmitter - in headless Chromium and measures the three things only a browser can prove:
  * legend toggles are keyboard-reachable and operable with aria-pressed tracking the filter; a spanning bar's href
  * and tooltip work from ANY of its segments; and the "+N more" popover is a layer on the ONE shared stack (portalled,
  * z-stamped, Escape pops it, focus returns to the trigger).  Prints ONE JSON object to stdout; assertions are in Java.
@@ -55,6 +55,29 @@ const LEGEND_STATE = sel => {
 	};
 };
 
+/**
+ * Serializes an element tree to a normalized string - tag, sorted attributes (style whitespace collapsed), then
+ * children - so two paints of the same month compare equal regardless of attribute order or serialization spacing.
+ * Runs inside the page.
+ */
+const NORMALIZE = html => {
+	const host = document.createElement('div');
+	host.innerHTML = html;
+	const walk = node => {
+		if (node.nodeType === 3) return node.nodeValue.trim() ? JSON.stringify(node.nodeValue) : '';
+		if (node.nodeType !== 1) return '';
+		// The Juneau HTML serializer marks an element that was empty when emitted with nil="true"; the runtime clones
+		// those from its templates and fills them, so the marker is serializer noise, not layout, and is ignored.
+		const attrs = Array.prototype.slice.call(node.attributes)
+			.filter(a => a.name !== 'nil')
+			.map(a => a.name + '=' + (a.name === 'style' ? a.value.replace(/\s+/g, '').replace(/;$/, '') : a.value))
+			.sort();
+		return '<' + node.tagName.toLowerCase() + ' ' + attrs.join(' ') + '>'
+			+ Array.prototype.map.call(node.childNodes, walk).join('') + '</>';
+	};
+	return Array.prototype.map.call(host.childNodes, walk).join('');
+};
+
 (async () => {
 	const [fixture] = process.argv.slice(2);
 	if (!fixture) { process.stderr.write('usage: node calendar-browser.cjs <page.html>\n'); process.exit(2); }
@@ -76,6 +99,22 @@ const LEGEND_STATE = sel => {
 			viewsBeforeCalendar: window.__viewsBeforeCalendar === true,
 			contract: window.JuneauCalendar?.CONTRACT_VERSION ?? null
 		}));
+
+		// ---- Parity: the server-painted month (snapshotted before any runtime ran) equals the runtime's repaint ----
+		report.parity = await page.evaluate(norm => {
+			const root = document.querySelector('[data-juneau-calendar]');
+			const server = window.__serverMonth;
+			const a = (0, eval)('(' + norm + ')')(server.grid);
+			const b = (0, eval)('(' + norm + ')')(root.querySelector('[data-juneau-calendar-grid]').outerHTML);
+			let i = 0;
+			while (i < a.length && i < b.length && a[i] === b[i]) i++;
+			return {
+				equal: a === b,
+				firstDiff: a === b ? null : { at: i, server: a.slice(Math.max(0, i - 120), i + 160), client: b.slice(Math.max(0, i - 120), i + 160) },
+				serverTitle: server.title,
+				clientTitle: root.querySelector('[data-juneau-calendar-title]').textContent
+			};
+		}, NORMALIZE.toString());
 
 		// ---- Block A: the legend toggle is keyboard-reachable and Enter operates it, aria-pressed tracking state ----
 		const chipsBefore = await page.evaluate(COUNT, REVIEW_CHIPS);

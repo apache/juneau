@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.marshall.javaprops;
 
+import static org.apache.juneau.commons.function.Suppliers.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.SystemUtils.*;
 
@@ -23,7 +24,9 @@ import java.util.concurrent.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.collections.*;
+import org.apache.juneau.commons.function.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.serializer.*;
 
 /**
@@ -44,8 +47,11 @@ import org.apache.juneau.marshall.serializer.*;
  * 	<li>The empty key holds a root scalar value (<c>=hello</c>).
  * 	<li>A null value is written as the key alone (no separator); the empty string is written as <c>key=</c>.
  * 	<li>Null properties are omitted unless {@link JavaPropsSerializer.Builder#keepNullProperties() keepNullProperties} is enabled.
- * 	<li>Empty maps and collections produce no lines.
+ * 	<li>Empty maps and collections produce no lines, unless they are collapsed (see below).
  * 	<li>Map keys must be non-empty.
+ * 	<li>With {@link JavaPropsSerializer.Builder#collapseValues() collapseValues}, or a {@link JavaProps#collapseValues() @JavaProps(collapseValues)}
+ * 		annotation, an array, collection, map or bean is written as one <c>key=<jv>json5</jv></c> line.
+ * 		The root of the document is never collapsed, and an empty collapsed container is written as <c>[]</c> or <c>{}</c>.
  * </ul>
  *
  * <h2 class='section'>Example:</h2>
@@ -66,6 +72,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 
 	private final ConcurrentHashMap<ClassMeta<?>,JavaPropsClassMeta> javaPropsClassMetas = new ConcurrentHashMap<>();
 	private final ConcurrentHashMap<BeanPropertyMeta,JavaPropsBeanPropertyMeta> javaPropsBeanPropertyMetas = new ConcurrentHashMap<>();
+	private final Memoizer<Json5Serializer> collapseSerializer = memoizer(() -> Json5Serializer.create().inheritFrom(this).build());
 
 	/**
 	 * Builder class.
@@ -76,6 +83,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 
 		private boolean asciiEscape;
 		private boolean spacedSeparator;
+		private boolean collapseValues;
 
 		/**
 		 * Constructor, default settings.
@@ -85,6 +93,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 			accept("text/x-java-properties,text/properties");
 			asciiEscape = env("JavaPropsSerializer.asciiEscape", false);
 			spacedSeparator = env("JavaPropsSerializer.spacedSeparator", false);
+			collapseValues = env("JavaPropsSerializer.collapseValues", false);
 		}
 
 		/**
@@ -96,6 +105,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 			super(reqnn("copyFrom", copyFrom));
 			asciiEscape = copyFrom.asciiEscape;
 			spacedSeparator = copyFrom.spacedSeparator;
+			collapseValues = copyFrom.collapseValues;
 		}
 
 		/**
@@ -107,6 +117,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 			super(reqnn("copyFrom", copyFrom));
 			asciiEscape = copyFrom.asciiEscape;
 			spacedSeparator = copyFrom.spacedSeparator;
+			collapseValues = copyFrom.collapseValues;
 		}
 
 		/**
@@ -162,6 +173,58 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 			return spacedSeparator(true);
 		}
 
+		/**
+		 * Collapse values option.
+		 *
+		 * <p>
+		 * When enabled, every array, collection, map and bean below the root is written as a single
+		 * <c>key=<jv>json5</jv></c> line instead of one line per scalar leaf.
+		 * The value is compact JSON5 text, written through the same escaping as any other value.
+		 *
+		 * <h4 class='section'>Example:</h4>
+		 * <p class='bjava'>
+		 * 	<jc>// Writes: tags=['a','b'] and owner={name:'x',age:3}</jc>
+		 * 	JavaPropsSerializer <jv>s</jv> = JavaPropsSerializer.<jsm>create</jsm>().collapseValues().build();
+		 * </p>
+		 *
+		 * <p>
+		 * The root of the document is never collapsed.
+		 * Empty arrays, collections and maps are written as <c>[]</c> and <c>{}</c> when collapsed.
+		 * A {@link JavaProps#collapseValues() @JavaProps(collapseValues)} annotation on a bean property or on a class
+		 * wins over this setting in both directions; see {@link JavaPropsCollapse} for the precedence rules.
+		 *
+		 * <p>
+		 * Notes:
+		 * <ul>
+		 * 	<li>{@link JavaPropsParser} reads a collapsed value back only when the target type is an array, collection,
+		 * 		map or bean.
+		 * 		An untyped parse (<c>Object</c>) returns the JSON5 text as a string.
+		 * 	<li>The parser reads one logical line at a time and rejects a line longer than 1 MiB.
+		 * 		The serializer does not check the length of a collapsed value.
+		 * 	<li>Backslashes inside the JSON5 text are doubled by the property-value escaping, so a value with many escapes
+		 * 		is harder to read by eye than the equivalent expanded lines.
+		 * </ul>
+		 *
+		 * <p>
+		 * Default is <jk>false</jk>.
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder collapseValues(boolean value) {
+			collapseValues = value;
+			return this;
+		}
+
+		/**
+		 * Same as {@link #collapseValues(boolean) collapseValues(true)}.
+		 *
+		 * @return This object.
+		 */
+		public Builder collapseValues() {
+			return collapseValues(true);
+		}
+
 		@Override /* Overridden from Context.Builder<?> */
 		public Builder copy() {
 			return new Builder(this);
@@ -174,7 +237,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
-			return HashKey.of(super.hashKey(), asciiEscape, spacedSeparator);
+			return HashKey.of(super.hashKey(), asciiEscape, spacedSeparator, collapseValues);
 		}
 	}
 
@@ -195,6 +258,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 
 	protected final boolean asciiEscape;
 	protected final boolean spacedSeparator;
+	protected final boolean collapseValues;
 
 	/**
 	 * Constructor.
@@ -205,6 +269,7 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 		super(builder);
 		asciiEscape = builder.asciiEscape;
 		spacedSeparator = builder.spacedSeparator;
+		collapseValues = builder.collapseValues;
 	}
 
 	@Override /* Overridden from Context */
@@ -252,10 +317,32 @@ public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMe
 		return spacedSeparator;
 	}
 
+	/**
+	 * Returns the compact JSON5 serializer used for collapsed values.
+	 *
+	 * <p>
+	 * Built on first use, so a serializer that never collapses a value never builds it.
+	 *
+	 * @return The nested serializer.
+	 */
+	Json5Serializer getCollapseSerializer() {
+		return collapseSerializer.get();
+	}
+
+	/**
+	 * Returns <jk>true</jk> if arrays, collections, maps and beans below the root are written as one collapsed line.
+	 *
+	 * @return <jk>true</jk> if values are collapsed by default.
+	 */
+	public boolean isCollapseValues() {
+		return collapseValues;
+	}
+
 	@Override /* Overridden from Context */
 	protected FluentMap<String,Object> properties() {
 		return super.properties()
 			.a("asciiEscape", asciiEscape)
-			.a("spacedSeparator", spacedSeparator);
+			.a("spacedSeparator", spacedSeparator)
+			.a("collapseValues", collapseValues);
 	}
 }

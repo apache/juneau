@@ -236,5 +236,21 @@ function statusText(pane) { return pane.querySelectorAll('[role="status"]').map(
 	}});
 	out.reject_status = statusText(rj.panel);
 
+	// --- calendar tab: the calendar runtime builds the root from the tab definition, then initialises it
+	const calCalls = [];
+	const CAL = { mode: 'inline', title: 'Pet {id}', tabs: [{ id: 'v', kind: 'calendar', title: 'Visits', calendar: { id: 'visits', events: [] } }] };
+	const cal = await scenario(CAL, { setup: function (NS, calls, env) {
+		env.window.JuneauCalendar = {
+			build: function (spec, rowId) { calCalls.push('build:' + spec.id + ':' + rowId); const r = env.el('div'); r.dataset.fakeCalendar = spec.id; return r; },
+			initInstance: function (root) { calCalls.push('init:' + root.dataset.fakeCalendar); }
+		};
+	}});
+	out.cal_calls = calCalls.join(',');
+	out.cal_mounted = cal.panel.querySelectorAll('[role="tabpanel"]').some(function (p) { return p.querySelectorAll('div').some(function (d) { return d.dataset.fakeCalendar === 'visits'; }); });
+
+	// --- calendar tab without the calendar runtime: a visible error, not a throw
+	const calMissing = await scenario(CAL, {});
+	out.calMissing_status = statusText(calMissing.panel);
+
 	process.stdout.write(JSON.stringify(out));
 })().catch(function (e) { console.error(e); process.exit(1); });

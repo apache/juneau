@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+
 import java.time.*;
 import java.util.*;
 import java.util.function.*;
@@ -198,11 +200,11 @@ public final class StorePageBuilders {
 	private static QuickStat[] storeQuickStats(QuickStats qs) {
 		var inventory = qs.petTotal() > 0
 			? QuickStat.meter("inventory", "Inventory", qs.available(), qs.petTotal()).text(qs.available() + " of " + qs.petTotal())
-			: QuickStat.of("inventory", "Inventory", "0 of 0");
+			: quickStat("inventory", "Inventory", "0 of 0");
 		return new QuickStat[] {
-			QuickStat.of("available", "Available", qs.available()),
-			QuickStat.of("pending", "Pending", qs.pending()),
-			QuickStat.of("sold", "Sold", qs.sold()),
+			quickStat("available", "Available", qs.available()),
+			quickStat("pending", "Pending", qs.pending()),
+			quickStat("sold", "Sold", qs.sold()),
 			QuickStat.segmented("pipeline", "Open pipeline").segment("Lead", qs.lead())
 				.segment("Qualified", qs.qualified(), StatusTone.INFO).segment("Proposal", qs.proposal(), StatusTone.INFO)
 				.segment("Negotiation", qs.negotiation(), StatusTone.WARNING),
@@ -218,13 +220,13 @@ public final class StorePageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec store(QuickStats qs) {
-		return PageSpec.create().tab("store").toolkit("views", "datatables-buttons", "datatables-export").init("/console/dev/cards/petstore-cards.js")
+		return pageSpec().tab("store").toolkit("views", "datatables-buttons", "datatables-export").init("/console/dev/cards/petstore-cards.js")
 			.html("welcome", "Welcome to the petstore", """
 				<div class="jc-prose"><p>Browse pets and deals, and review what changed. Every page here is built from the same
 				Juneau console pieces your own app can use.</p>
 				<p data-slot="welcome-note">Signed in as a guest.</p></div>""")
-			.card(StatDef.create("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.wonTrend()).toCardSpec())
-			.card(SwitcherDef.create("store-sw").style(SwitcherDef.STYLE_SLIDER).initialView("recent")
+			.card(statDef("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.wonTrend()).toCardSpec())
+			.card(switcherDef("store-sw").style(SwitcherDef.STYLE_SLIDER).initialView("recent")
 				.view("recent", "Recent deals", v -> v.section(SwitcherCards.table(recentDeals(qs))))
 				.view("revenue", "Revenue", v -> v
 					.section("chart", "Chart", ChartDef.line("revenue-chart").src("/console/store/stats/revenue")
@@ -260,12 +262,12 @@ public final class StorePageBuilders {
 
 	/** The Recent deals table: ribbon and the quick-stat strip. */
 	private static TableSpec recentDeals(QuickStats qs) {
-		return TableSpec.create("stats").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl("/console/store/recent-deals")
+		return tableSpec("stats").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl("/console/store/recent-deals")
 				.columns(
-					Column.create("name").label("Deal").href("/console/deals/{id}/summary"),
-					Column.create("stage").label("Stage").render(PillRenders.dealStage()),
-					Column.create("amount").label("Amount (USD)").render(Render.of("decimal").meta("places", 2)),
-					Column.create("createdAt").label("Created").render("date"))
+					column("name").label("Deal").href("/console/deals/{id}/summary"),
+					column("stage").label("Stage").render(PillRenders.dealStage()),
+					column("amount").label("Amount (USD)").render(render("decimal").meta("places", 2)),
+					column("createdAt").label("Created").render("date"))
 				.columnConfig(true)
 				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv").exportOptional("excel", "pdf").build())
 				.quickStats("store", storeQuickStats(qs));
@@ -284,6 +286,6 @@ public final class StorePageBuilders {
 		var columns = new ArrayList<Map<String,Object>>();
 		for (var i = 0; i < keyLabelPairs.length; i += 2)
 			columns.add(new LinkedHashMap<>(Map.of("key", keyLabelPairs[i], "label", keyLabelPairs[i + 1])));
-		return CardSpec.of("datatables", id).body("dataMode", "client").body("dataUrl", dataUrl).body("columns", columns);
+		return cardSpec("datatables", id).body("dataMode", "client").body("dataUrl", dataUrl).body("columns", columns);
 	}
 }

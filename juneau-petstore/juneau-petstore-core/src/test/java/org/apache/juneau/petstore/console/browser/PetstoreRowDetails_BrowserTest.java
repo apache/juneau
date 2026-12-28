@@ -40,8 +40,8 @@ class PetstoreRowDetails_BrowserTest extends TestBase {
 	@RegisterExtension
 	static MicroserviceTestFixture server = PetstoreTestServer.fixture();
 
-	private static final String TABS = "[...document.querySelectorAll('%s [role=tab]')].map(t => t.textContent.trim().replace(/\\s*\\d+$/, ''))";
-	private static final String SELECTED = "[...document.querySelectorAll('%s [role=tab]')].filter(t => t.getAttribute('aria-selected') === 'true').map(t => t.textContent.trim().replace(/\\s*\\d+$/, ''))";
+	private static final String TABS = "[...document.querySelectorAll('%s [role=tab]')].map(t => t.textContent.trim().replace(/\\s*(\\(\\d+\\)|\\d+)$/, ''))";
+	private static final String SELECTED = "[...document.querySelectorAll('%s [role=tab]')].filter(t => t.getAttribute('aria-selected') === 'true').map(t => t.textContent.trim().replace(/\\s*(\\(\\d+\\)|\\d+)$/, ''))";
 
 	private static Map<String,Map<String,Object>> report;
 

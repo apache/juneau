@@ -35,14 +35,30 @@ class JavaPropsAnnotation_Test extends TestBase {
 
 	JavaProps a1 = JavaPropsAnnotation.create()
 		.description("a")
+		.collapseValues(JavaPropsCollapse.ALWAYS)
 		.build();
 
 	JavaProps a2 = JavaPropsAnnotation.create()
 		.description("a")
+		.collapseValues(JavaPropsCollapse.ALWAYS)
 		.build();
 
 	@Test void a01_basic() {
-		assertBean(a1, "description", "[a]");
+		assertBean(a1, "description,collapseValues", "[a],ALWAYS");
+	}
+
+	@Test void a03_defaultIsNotSet() {
+		assertEquals(JavaPropsCollapse.NOT_SET, JavaPropsAnnotation.DEFAULT.collapseValues());
+		assertEquals(JavaPropsCollapse.NOT_SET, JavaPropsAnnotation.create().build().collapseValues());
+	}
+
+	@Test void a04_differentValueNotEqual() {
+		var a = JavaPropsAnnotation.create().description("a").collapseValues(JavaPropsCollapse.ALWAYS).build();
+		var b = JavaPropsAnnotation.create().description("a").collapseValues(JavaPropsCollapse.NEVER).build();
+		var c = JavaPropsAnnotation.create().description("a").build();
+		assertNotEquals(a, b);
+		assertNotEquals(a, c);
+		assertNotEquals(b, c);
 	}
 
 	@Test void a02_testEquivalency() {
@@ -66,13 +82,15 @@ class JavaPropsAnnotation_Test extends TestBase {
 	//------------------------------------------------------------------------------------------------------------------
 
 	@JavaProps(
-		description={ "a" }
+		description={ "a" },
+		collapseValues=JavaPropsCollapse.ALWAYS
 	)
 	public static class D1 {}
 	JavaProps d1 = D1.class.getAnnotationsByType(JavaProps.class)[0];
 
 	@JavaProps(
-		description={ "a" }
+		description={ "a" },
+		collapseValues=JavaPropsCollapse.ALWAYS
 	)
 	public static class D2 {}
 	JavaProps d2 = D2.class.getAnnotationsByType(JavaProps.class)[0];

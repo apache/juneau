@@ -16,8 +16,9 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
-import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 
 import java.time.*;
 import java.util.*;
@@ -68,9 +69,9 @@ public final class DealsPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec deals(List<String> roles, String user, Labels labels) {
-		return PageSpec.create().tab("deals").toolkit("views", "datatables-buttons", "datatables-export")
+		return pageSpec().tab("deals").toolkit("views", "datatables-buttons", "datatables-export")
 			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
-			.topic(TopicDecl.of(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
+			.topic(topicDecl(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
 			.bridge(BridgeDecl.sse("deals-feed", "servlet:/juneau-bus/session").downstream(ROWS_TOPIC))
 			.table(dealsTable(roles, user, labels), c -> c.title(labels.text("petstore.deals.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
 	}
@@ -103,51 +104,53 @@ public final class DealsPageBuilders {
 		if (writer)
 			ribbon.create(RibbonItem.dialog("add-deal").title(labels.text("petstore.deals.add")).symbol("plus")
 				.form("/console/deals/new-form").endpoint("/console/deals").method(Method.POST).onSuccess(OnSuccess.REDRAW));
-		var t = TableSpec.create("deals").rowType("Deal").dataMode(DataMode.SERVER).dataUrl("/console/deals/query").rowIdField("id")
+		var t = tableSpec("deals").labels(labels, "petstore.deals").rowType("Deal").dataMode(DataMode.SERVER).dataUrl("/console/deals/query").rowIdField("id")
 			.exportUrl("/console/deals/export").exportAsyncAbove(EXPORT_ASYNC_ABOVE).urlState("day", "window")
 			.columnConfig(Map.of("tabs", List.of("columns", "sort")))
 			.operators(SearchOperatorSet.standard())
 			.groupBy("stage")
 			.defaultOrder("expectedClose", Sort.ASC)
-			.filterPreset(FilterPreset.create("open").label(labels.text("petstore.deals.preset.open")).filter("stage", "$in(LEAD,QUALIFIED,PROPOSAL,NEGOTIATION)").sort("expectedClose", Sort.ASC))
-			.filterPreset(FilterPreset.create("closing-this-month").label(labels.text("petstore.deals.preset.closing")).filter("expectedClose", closingThisMonth()).sort("expectedClose", Sort.ASC))
-			.filterPreset(FilterPreset.create("negotiation").label(labels.text("petstore.deals.preset.negotiation")).filter("stage", "$eq(NEGOTIATION)").sort("expectedClose", Sort.ASC))
-			.filterPreset(FilterPreset.create("won").label(labels.text("petstore.deals.preset.won")).filter("stage", "$eq(WON)").sort("expectedClose", Sort.DESC))
-			.filterPreset(FilterPreset.create("lost").label(labels.text("petstore.deals.preset.lost")).filter("stage", "$eq(LOST)").sort("expectedClose", Sort.DESC));
+			.filterPreset(filterPreset("open").filter("stage", "$in(LEAD,QUALIFIED,PROPOSAL,NEGOTIATION)").sort("expectedClose", Sort.ASC))
+			.filterPreset(filterPreset("closing-this-month").labelKey("closing").filter("expectedClose", closingThisMonth()).sort("expectedClose", Sort.ASC))
+			.filterPreset(filterPreset("negotiation").filter("stage", "$eq(NEGOTIATION)").sort("expectedClose", Sort.ASC))
+			.filterPreset(filterPreset("won").filter("stage", "$eq(WON)").sort("expectedClose", Sort.DESC))
+			.filterPreset(filterPreset("lost").filter("stage", "$eq(LOST)").sort("expectedClose", Sort.DESC));
 		if (user != null && ! user.isBlank())
-			t.filterPreset(FilterPreset.create("mine").label(labels.text("petstore.deals.preset.mine")).filter("owner", "$eq($me)").filter("stage", "$in(LEAD,QUALIFIED,PROPOSAL,NEGOTIATION)").sort("expectedClose", Sort.ASC));
+			t.filterPreset(filterPreset("mine").filter("owner", "$eq($me)").filter("stage", "$in(LEAD,QUALIFIED,PROPOSAL,NEGOTIATION)").sort("expectedClose", Sort.ASC));
 		if (manager)
-			t.filterPreset(FilterPreset.create("needs-approval").label(labels.text("petstore.deals.preset.needsApproval")).filter("pendingApprovals", "$gt(0)").sort("expectedClose", Sort.ASC));
-		var owner = Column.create("owner").label(labels.text("petstore.deals.col.owner")).searchType(SearchType.TEXT);
+			t.filterPreset(filterPreset("needs-approval").labelKey("needsApproval").filter("pendingApprovals", "$gt(0)").sort("expectedClose", Sort.ASC));
+		var owner = column("owner").searchType(SearchType.TEXT);
 		if (canReassign(roles))
 			owner.render(Render.editSelect("edit-owner", "owner").options(PetstoreSeed.OWNERS.toArray(String[]::new)));
 		t.defaultFilter("open")
 			.detail(RowDetails.deal(roles, labels))
 			.columns(
-				Column.create("id").label(labels.text("petstore.deals.col.id")).searchType(SearchType.NUMERIC).defaultVisible(false),
-				Column.create("name").label(labels.text("petstore.deals.col.name")).href("/console/deals/{id}/summary").searchType(SearchType.TEXT),
-				Column.create("accountName").label(labels.text("petstore.deals.col.account")).searchType(SearchType.TEXT),
-				Column.create("contactName").label(labels.text("petstore.deals.col.contact")).searchType(SearchType.TEXT),
-				Column.create("stage").label(labels.text("petstore.deals.col.stage")).render(stageRender(roles)).searchType(SearchType.ENUM).groupable(true),
-				Column.create("amount").label(labels.text("petstore.deals.col.amount")).render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
+				column("id").searchType(SearchType.NUMERIC).defaultVisible(false),
+				column("accountId").searchType(SearchType.NUMERIC).defaultVisible(false),
+				column("contactId").searchType(SearchType.NUMERIC).defaultVisible(false),
+				column("name").href("/console/deals/{id}/summary").searchType(SearchType.TEXT),
+				column("accountName").labelKey("account").searchType(SearchType.TEXT),
+				column("contactName").labelKey("contact").searchType(SearchType.TEXT),
+				column("stage").render(stageRender(roles)).searchType(SearchType.ENUM).groupable(true),
+				column("amount").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"),
-				Column.create("lineCount").label(labels.text("petstore.deals.col.lines")).searchType(SearchType.NUMERIC),
-				Column.create("probability").label(labels.text("petstore.deals.col.probability")).searchType(SearchType.NUMERIC),
-				Column.create("approval").label(labels.text("petstore.deals.col.approval")).render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
-				Column.create("pendingApprovals").label(labels.text("petstore.deals.col.pendingApprovals")).searchType(SearchType.NUMERIC).defaultVisible(false),
+				column("lineCount").labelKey("lines").searchType(SearchType.NUMERIC),
+				column("probability").searchType(SearchType.NUMERIC),
+				column("approval").render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
+				column("pendingApprovals").searchType(SearchType.NUMERIC).defaultVisible(false),
 				owner,
-				Column.create("expectedClose").label(labels.text("petstore.deals.col.expectedClose")).render("date").searchType(SearchType.TIMESTAMP),
-				Column.create("priority").label(labels.text("petstore.deals.col.priority")).searchType(SearchType.BOOLEAN))
+				column("expectedClose").render("date").searchType(SearchType.TIMESTAMP),
+				column("priority").searchType(SearchType.BOOLEAN))
 			.ribbon(ribbon.export().copy().build());
 		if (writer)
 			t.rowActions(rowActions(manager, labels));
 		if (manager) {
-			var selection = SelectionDef.create("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("name");
+			var selection = selectionDef("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("name");
 			t.selection(selection)
-				.bulk(BulkMutateDef.create(WritePermit.forCapability("deals.reassign"), selection).actions(
-					RowAction.create("reassign").label(labels.text("petstore.deals.action.reassign")).endpoint("/console/deals/bulk/owner").method(Method.POST)
+				.bulk(bulkMutateDef(WritePermit.forCapability("deals.reassign"), selection).actions(
+					rowAction("reassign").endpoint("/console/deals/bulk/owner").method(Method.POST)
 						.bulkMode(BulkMode.AGGREGATE).form("/console/deals/bulk/owner-form"),
-					RowAction.create("move-stage").label(labels.text("petstore.deals.action.moveStage")).endpoint("/console/deals/bulk/stage").method(Method.POST)
+					rowAction("move-stage").labelKey("moveStage").endpoint("/console/deals/bulk/stage").method(Method.POST)
 						.bulkMode(BulkMode.AGGREGATE).form("/console/deals/bulk/stage-form")));
 		}
 		return t;
@@ -165,19 +168,19 @@ public final class DealsPageBuilders {
 	}
 
 	private static RowAction[] rowActions(boolean manager, Labels labels) {
-		var edit = RowAction.create("edit").label(labels.text("petstore.deals.action.edit")).form("/console/deals/{id}/edit-form").present(Present.DIALOG)
+		var edit = rowAction("edit").form("/console/deals/{id}/edit-form").present(Present.DIALOG)
 			.endpoint("/console/deals/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
 			.visibleWhen(VisibilityRule.when("canEdit").eq(true));
-		var editStage = RowAction.create("edit-stage").label(labels.text("petstore.deals.action.stage")).endpoint("/console/deals/{id}/stage").method(Method.PUT).noConfirm()
+		var editStage = rowAction("edit-stage").labelKey("stage").endpoint("/console/deals/{id}/stage").method(Method.PUT).noConfirm()
 			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canChangeStage").eq(true));
-		var editOwner = RowAction.create("edit-owner").label(labels.text("petstore.deals.action.reassign")).endpoint("/console/deals/{id}/owner").method(Method.PUT).noConfirm()
+		var editOwner = rowAction("edit-owner").labelKey("reassign").endpoint("/console/deals/{id}/owner").method(Method.PUT).noConfirm()
 			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canReassign").eq(true));
-		var stage = RowAction.create("stage").label(labels.text("petstore.deals.action.stage")).form("/console/deals/{id}/stage-form").present(Present.DIALOG)
+		var stage = rowAction("stage").form("/console/deals/{id}/stage-form").present(Present.DIALOG)
 			.endpoint("/console/deals/{id}/stage").method(Method.PUT).onSuccess(OnSuccess.REDRAW)
 			.visibleWhen(VisibilityRule.when("canChangeStage").eq(true));
 		if (! manager)
 			return new RowAction[] {edit, stage, editStage};
-		var delete = RowAction.create("delete").label(labels.text("petstore.deals.action.delete")).endpoint("/console/deals/{id}").method(Method.DELETE)
+		var delete = rowAction("delete").endpoint("/console/deals/{id}").method(Method.DELETE)
 			.confirm(labels.text("petstore.deals.action.deleteConfirm")).confirmLabel(labels.text("petstore.deals.action.delete")).tone(Tone.DANGER).confirmRenderer("typed").onSuccess(OnSuccess.REDRAW);
 		return new RowAction[] {edit, stage, editStage, editOwner, delete};
 	}
@@ -214,24 +217,24 @@ public final class DealsPageBuilders {
 		var manager = isManager(roles);
 		var writer = manager || roles.contains(REP);
 		var dataUrl = dealId == null ? "/console/deals/lines/rows" : "/console/deals/" + dealId + "/lines/rows";
-		Render quantity = Render.of("decimal").meta("places", 0);
-		Render price = Render.of("decimal").meta("places", 2);
-		Render discount = Render.of("decimal").meta("places", 2);
+		Render quantity = render("decimal").meta("places", 0);
+		Render price = render("decimal").meta("places", 2);
+		Render discount = render("decimal").meta("places", 2);
 		if (writer) {
-			quantity = Render.of("edit").meta("action", "edit-quantity").meta("column", "quantity").meta("input", "number");
-			price = Render.of("edit").meta("action", "edit-price").meta("column", "unitPrice").meta("input", "number");
-			discount = Render.of("edit").meta("action", "edit-discount").meta("column", "discountPct").meta("input", "number");
+			quantity = render("edit").meta("action", "edit-quantity").meta("column", "quantity").meta("input", "number");
+			price = render("edit").meta("action", "edit-price").meta("column", "unitPrice").meta("input", "number");
+			discount = render("edit").meta("action", "edit-discount").meta("column", "discountPct").meta("input", "number");
 		}
-		var t = TableSpec.create("deal-lines").rowType("DealLine").dataMode(DataMode.CLIENT).dataUrl(dataUrl).rowIdField("id")
+		var t = tableSpec("deal-lines").labels(labels, "petstore.lines").rowType("DealLine").dataMode(DataMode.CLIENT).dataUrl(dataUrl).rowIdField("id")
 			.columns(
-				Column.create("id").label(labels.text("petstore.lines.col.id")).searchType(SearchType.NUMERIC).defaultVisible(false),
-				Column.create("petName").label(labels.text("petstore.lines.col.pet")).href("/console/pets/{petId}/summary").searchType(SearchType.TEXT),
-				Column.create("species").label(labels.text("petstore.lines.col.species")).render(PillRenders.species()).searchType(SearchType.ENUM),
-				Column.create("quantity").label(labels.text("petstore.lines.col.quantity")).render(quantity).searchType(SearchType.NUMERIC),
-				Column.create("unitPrice").label(labels.text("petstore.lines.col.unitPrice")).render(price).searchType(SearchType.NUMERIC),
-				Column.create("discountPct").label(labels.text("petstore.lines.col.discount")).render(discount).searchType(SearchType.NUMERIC),
-				Column.create("approval").label(labels.text("petstore.lines.col.approval")).render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
-				Column.create("lineTotal").label(labels.text("petstore.lines.col.total")).render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
+				column("id").searchType(SearchType.NUMERIC).defaultVisible(false),
+				column("petName").labelKey("pet").href("/console/pets/{petId}/summary").searchType(SearchType.TEXT),
+				column("species").render(PillRenders.species()).searchType(SearchType.ENUM),
+				column("quantity").render(quantity).searchType(SearchType.NUMERIC),
+				column("unitPrice").render(price).searchType(SearchType.NUMERIC),
+				column("discountPct").labelKey("discount").render(discount).searchType(SearchType.NUMERIC),
+				column("approval").render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
+				column("lineTotal").labelKey("total").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"));
 		if (! writer)
 			return t;
@@ -240,14 +243,14 @@ public final class DealsPageBuilders {
 		actions.add(inlineLineEdit("edit-price", labels));
 		actions.add(inlineLineEdit("edit-discount", labels));
 		if (manager)
-			actions.add(RowAction.create("approve").label(labels.text("petstore.lines.action.approve")).endpoint("/console/deals/{dealId}/lines/{id}/approve").method(Method.PUT)
+			actions.add(rowAction("approve").endpoint("/console/deals/{dealId}/lines/{id}/approve").method(Method.PUT)
 				.confirm(labels.text("petstore.lines.action.approveConfirm")).confirmLabel(labels.text("petstore.lines.action.confirmApprove")).onSuccess(OnSuccess.REFRESH_DETAIL)
 				.visibleWhen(VisibilityRule.when("canApprove").eq(true)));
-		actions.add(RowAction.create("remove").label(labels.text("petstore.lines.action.remove")).endpoint("/console/deals/{dealId}/lines/{id}").method(Method.DELETE)
+		actions.add(rowAction("remove").endpoint("/console/deals/{dealId}/lines/{id}").method(Method.DELETE)
 			.confirm(labels.text("petstore.lines.action.removeConfirm")).confirmLabel(labels.text("petstore.lines.action.confirmRemove")).tone(Tone.DANGER).onSuccess(OnSuccess.REFRESH_DETAIL)
 			.visibleWhen(VisibilityRule.when("canEdit").eq(true)));
 		if (dealId == null)
-			actions.add(RowAction.create("add-line").label(labels.text("petstore.lines.action.addAnother")).form("/console/deals/{dealId}/lines/add-form").present(Present.DIALOG)
+			actions.add(rowAction("add-line").labelKey("addAnother").form("/console/deals/{dealId}/lines/add-form").present(Present.DIALOG)
 				.endpoint("/console/deals/{dealId}/lines").method(Method.POST).onSuccess(OnSuccess.REFRESH_DETAIL)
 				.visibleWhen(VisibilityRule.when("canEdit").eq(true)));
 		else
@@ -257,7 +260,7 @@ public final class DealsPageBuilders {
 	}
 
 	private static RowAction inlineLineEdit(String id, Labels labels) {
-		return RowAction.create(id).label(labels.text("petstore.lines.action.edit")).endpoint("/console/deals/{dealId}/lines/{id}").method(Method.PUT).noConfirm().present(Present.INLINE)
+		return rowAction(id).labelKey("edit").endpoint("/console/deals/{dealId}/lines/{id}").method(Method.PUT).noConfirm().present(Present.INLINE)
 			.onSuccess(OnSuccess.REFRESH_DETAIL).visibleWhen(VisibilityRule.when("canEdit").eq(true));
 	}
 
@@ -273,7 +276,7 @@ public final class DealsPageBuilders {
 	public static PageSpec deal(Deal d, String tab, List<String> roles, Labels labels) {
 		var href = "/console/deals/" + d.getId();
 		var nav = f("deals/d%s/%s", d.getId(), tab);
-		var p = PageSpec.create().tab(nav).toolkit("views").title(d.getName())
+		var p = pageSpec().tab(nav).toolkit("views").title(d.getName())
 			.facts(Map.of("viewer", Map.of("roles", roles)))
 			.navUnder("deals", n -> {
 				var node = n.add("d" + d.getId(), d.getName(), href + "/summary");
@@ -286,18 +289,18 @@ public final class DealsPageBuilders {
 			case "lines" -> p.table(linesTable(roles, d.getId(), labels), labels.text("petstore.deals.tab.lines"));
 			case "activity" -> p.table(RowDetails.activityView("deal-activity", href + "/activities/rows", labels), labels.text("petstore.deals.tab.activity"));
 			default -> {
-				var t = TableSpec.create("deal").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/row")
+				var t = tableSpec("deal").labels(labels, "petstore.deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/row")
 					.columns(
-						Column.create("name").label(labels.text("petstore.deals.col.name")),
-						Column.create("accountName").label(labels.text("petstore.deals.col.account")),
-						Column.create("contactName").label(labels.text("petstore.deals.col.contact")),
-						Column.create("stage").label(labels.text("petstore.deals.col.stage")).render(PillRenders.dealStage()),
-						Column.create("amount").label(labels.text("petstore.deals.col.amount")).render(Render.of("decimal").meta("places", 2)),
-						Column.create("lineCount").label(labels.text("petstore.deals.col.lines")),
-						Column.create("probability").label(labels.text("petstore.deals.col.probability")),
-						Column.create("approval").label(labels.text("petstore.deals.col.approval")).render(PillRenders.lineApproval()),
-						Column.create("owner").label(labels.text("petstore.deals.col.owner")),
-						Column.create("expectedClose").label(labels.text("petstore.deals.col.expectedClose")).render("date"))
+						column("name"),
+						column("accountName").labelKey("account"),
+						column("contactName").labelKey("contact"),
+						column("stage").render(PillRenders.dealStage()),
+						column("amount").render(render("decimal").meta("places", 2)),
+						column("lineCount").labelKey("lines"),
+						column("probability"),
+						column("approval").render(PillRenders.lineApproval()),
+						column("owner"),
+						column("expectedClose").render("date"))
 					.ribbon(RibbonItem.refresh());
 				if (writer)
 					t.rowActions(rowActions(false, labels));

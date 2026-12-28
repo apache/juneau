@@ -16,14 +16,18 @@
  */
 package org.apache.juneau.marshall.javaprops;
 
+import static org.apache.juneau.commons.function.Suppliers.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
 import java.util.*;
 
 import org.apache.juneau.commons.bean.*;
+import org.apache.juneau.commons.function.*;
 import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.json.*;
+import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.parser.*;
 
 /**
@@ -73,6 +77,18 @@ public class JavaPropsParserSession extends ReaderParserSession {
 	}
 
 	private final JavaPropsParser ctx;
+
+	// Reads collapsed values.  Built on first use from this session's settings, so a document without collapsed values never builds it.
+	private final Memoizer<JsonParser> collapsedParser = memoizer(() -> {
+		var b = Json5Parser.create().marshallingContext((MarshallingContext)getContext());
+		if (isTrimStrings())
+			b = b.trimStrings();
+		if (isIncludeInputInErrors())
+			b = b.includeInputInErrors();
+		if (nn(getNulls()) && getNulls() != Nulls.NOT_SET)
+			b = b.nulls(getNulls());
+		return b.build();
+	});
 
 	/**
 	 * Constructor.
@@ -133,6 +149,8 @@ public class JavaPropsParserSession extends ReaderParserSession {
 			// A non-static member class needs its enclosing bean, which only exists once the parent is built, so leave the string for convertToType().
 			if (type.isObject() || (type.isMemberClass() && type.isNotStatic()))
 				return node;
+			if (isCollapsed(str, type))
+				return readCollapsed(str, type);
 			return convertAttrToType(getOuter(), str, type);
 		}
 		if (type.getSwap(this) != null)
@@ -156,6 +174,34 @@ public class JavaPropsParserSession extends ReaderParserSession {
 				l.set(i, convert(prepare(l.get(i), et, pMeta), et));
 		}
 		return node;
+	}
+
+	/*
+	 * A string leaf whose target is an array, collection, map or bean and whose text opens with the matching JSON5
+	 * bracket is a collapsed value.  The target type decides, so the same text read into a String or an Object stays text.
+	 */
+	private boolean isCollapsed(String s, ClassMeta<?> type) {
+		var swap = type.getSwap(this);
+		var sType = swap == null ? type : swap.getSwapClassMeta(this);
+		char open;
+		if (sType.isCollection() || (sType.isArray() && ! sType.isByteArray()))
+			open = '[';
+		else if (sType.isMap() || sType.isBean())
+			open = '{';
+		else
+			return false;
+		var i = 0;
+		while (i < s.length() && Character.isWhitespace(s.charAt(i)))
+			i++;
+		return i < s.length() && s.charAt(i) == open;
+	}
+
+	private Object readCollapsed(String s, ClassMeta<?> type) throws ParseException {
+		try {
+			return collapsedParser.get().createSession().validateEnd(true).maxParseDepth(getMaxParseDepth()).build().read(s, type);
+		} catch (ParseException e) {
+			throw new ParseException(this, e, "Invalid collapsed value: %s", e.getMessage());
+		}
 	}
 
 	/*

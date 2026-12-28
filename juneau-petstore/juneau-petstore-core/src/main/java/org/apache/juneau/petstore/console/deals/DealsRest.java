@@ -103,7 +103,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	@SuppressWarnings({
 		"java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.
 	})
-	private final RowDetail dealDetail = RowDetails.deal(this::lookup, Labels.root());
+	private final RowDetail dealDetail = RowDetails.deal(this::lookup, this::store, List.of(), Labels.root());
 
 	@Override
 	@SuppressWarnings({

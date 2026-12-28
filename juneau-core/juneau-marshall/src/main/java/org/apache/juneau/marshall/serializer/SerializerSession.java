@@ -524,7 +524,7 @@ public class SerializerSession extends MarshallingTraverseSession {
 			cm = object();
 
 		if (isTrimEmptyCollections()) {
-			if ((cm.isArray() || (cm.isObject() && isArray(value))) && ((Object[])value).length == 0)
+			if ((cm.isArray() || (cm.isObject() && isArray(value))) && Array.getLength(value) == 0)
 				return true;
 			if ((cm.isCollection() || (cm.isObject() && info(value).isAssignableTo(Collection.class))) && ((Collection<?>)value).isEmpty())
 				return true;

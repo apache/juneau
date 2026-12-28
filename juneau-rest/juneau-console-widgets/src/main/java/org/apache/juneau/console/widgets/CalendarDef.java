@@ -31,8 +31,8 @@ import org.apache.juneau.commons.http.*;
  * This is the {@link Widget} marker type &mdash; the {@code juneau-console-widgets}
  * {@code org.apache.juneau.console.widgets.Widget}, <b>not</b> {@code org.apache.juneau.marshall.html.HtmlWidget}
  * (the unrelated {@code ${W:...}} HTML header-widget SPI).  It is <b>bean-only</b>: the emitter
- * ({@code CalendarTable}) and the {@code juneau-calendar.js}/{@code .css} runtime live in
- * {@code juneau-console-views}, which composes this bean.  Widgets keeps no dependency on views.
+ * ({@code CalendarEmitter} in {@code juneau-console-views}) composes this bean, and the
+ * {@code juneau-calendar.js}/{@code .css} runtime ships in this module.  Widgets keeps no dependency on views.
  *
  * <p>
  * The server renders the initial month grid + legend and paints real seed chips into the day cells (progressive

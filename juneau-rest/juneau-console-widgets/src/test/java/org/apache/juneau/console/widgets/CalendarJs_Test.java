@@ -276,6 +276,14 @@ class CalendarJs_Test extends TestBase {
 		assertBean(r, "seed_weeks,seed_painted,seed_noFetch,seed_todayCell", "6,true,true,true");
 	}
 
+	@Test void b14b_build_producesAnInitialisableRoot() {
+		var r = report();
+		assertBean(r, "build_marker,build_contract,build_endpoint,build_weekstart,build_todayShape,build_firstWeekday,build_navEnabled,build_templates,build_weeks,build_painted,build_noFetch",
+			"visits,2,/pets/a%2Fb%201/visits/{year}/{month},monday,true,Mon,true,3,6,Vaccine,true");
+		assertEquals("jc-cal-legend-item jc-cal-cat--blue", r.get("build_legendClass"));
+		assertBean(r, "build_bareNavDisabled,build_bareNoEndpoint", "true,true");
+	}
+
 	@Test void b15_contractMismatch_failsLoud_noFetchNoPaint() {
 		var r = report();
 		assertBean(r, "badContract_error,badContract_noFetch,badContract_notInit,badContract_loud",

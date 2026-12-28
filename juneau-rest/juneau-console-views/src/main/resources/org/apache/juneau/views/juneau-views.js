@@ -1214,7 +1214,7 @@
 		// set here - the paging pill hides and replaces that control entirely, so there is nothing left for it
 		// to style.
 		opts.language = { search: "", searchPlaceholder: "Search" };
-		opts.pageLength = PAGE_SIZE_OPTIONS[0].value;
+		opts.pageLength = Number.isInteger(viewDef.pageLength) && viewDef.pageLength > 0 ? viewDef.pageLength : PAGE_SIZE_OPTIONS[0].value;
 		// Disable DataTables' own "Showing X to Y of Z entries" line at the source (rather than CSS-hiding it
 		// after the fact) - the unified paging pill (buildPagingPill/buildToolbarRow below) fully replaces it.
 		opts.info = false;
@@ -14634,6 +14634,69 @@
 		wrap.appendChild(sc);
 	}
 
+	/**
+	 * The "View all" href of a related tab: the child page, opened on a shareable `state` filter that holds the
+	 * foreign key (and the tab's own filters).  Null when the tab declares no page or the codec is not loaded.
+	 */
+	function relatedViewAllHref(related, parentId) {
+		const us = NS.urlState;
+		if (!related?.viewAll || parentId == null || typeof us?.encode !== "function") return null;
+		const filters = [{ column: related.foreignKey, expr: String(parentId) }];
+		const extra = related.filters || {};
+		for (const k of Object.keys(extra)) filters.push({ column: k, expr: String(extra[k]) });
+		return related.viewAll + us.buildSearch("", us.encode({ filters: filters }));
+	}
+
+	/**
+	 * The create dialog of a related tab, aimed at the open row: a `{foreignKey}` token in the form or endpoint URL
+	 * is replaced by the parent id, and a form URL with no such token gets `foreignKey=<id>` as a query parameter
+	 * so the form can prefill the field.  Returns a copy; the wire object is left alone.
+	 */
+	function relatedCreateAction(related, parentId) {
+		const fk = related.foreignKey, token = "{" + fk + "}", id = encodeURIComponent(String(parentId));
+		const a = Object.assign({}, related.create);
+		const hadToken = typeof a.form === "string" && a.form.includes(token);
+		for (const k of ["form", "endpoint"])
+			if (typeof a[k] === "string") a[k] = a[k].split(token).join(id);
+		if (!hadToken && typeof a.form === "string" && a.form !== "") {
+			const q = {};
+			q[fk] = parentId;
+			a.form = appendQueryParams(a.form, q);
+		}
+		return a;
+	}
+
+	/** Paints the strip above a related tab's table: the create button and the "View all" link. */
+	function paintRelatedHeader(pane, wrap, tab, parentId) {
+		const rel = tab.related;
+		const hasCreate = !!rel.create, href = relatedViewAllHref(rel, parentId);
+		if (!hasCreate && !href) return;
+		const bar = document.createElement("div");
+		bar.className = "juneau-view-related-bar";
+		if (hasCreate) {
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "juneau-view-ribbon-btn juneau-view-related-create";
+			btn.dataset.juneauRelatedCreate = String(rel.create.id);
+			btn.textContent = "+ " + (rel.create.title || rel.create.label || t("juneau.views.related.new", "New"));
+			btn.addEventListener("click", function () {
+				const nt = pane.querySelector("table[data-juneau-view]");
+				const ctx = nt?.__juneauCtx;
+				if (!ctx) return;
+				openActionDialog(relatedCreateAction(rel, parentId), nt, null, ctx);
+			});
+			bar.appendChild(btn);
+		}
+		if (href) {
+			const a = document.createElement("a");
+			a.className = "juneau-view-related-viewall";
+			a.href = href;
+			a.textContent = t("juneau.views.related.viewAll", "View all");
+			bar.appendChild(a);
+		}
+		pane.insertBefore(bar, wrap);
+	}
+
 	/** Splits a camelCase / snake_case property name into capitalised words. */
 	function humaniseFieldName(name) {
 		const words = String(name).replaceAll(/([a-z0-9])([A-Z])/g, "$1 $2").replaceAll(/[_-]+/g, " ").trim();
@@ -14886,7 +14949,7 @@
 	}
 
 	/** The tab kinds a row detail understands; pinned against the Java enum by a parity test. */
-	const JUNEAU_DETAIL_TAB_KINDS = Object.freeze(["fields", "table", "chart", "client"]);
+	const JUNEAU_DETAIL_TAB_KINDS = Object.freeze(["fields", "table", "chart", "client", "calendar"]);
 
 	function populateTab(panel, ctx, table, detail, tab, pane, tabCtx, rowId, body) { // NOSONAR javascript:S3776 - one switch over the tab kinds sharing the detail paint context, which also makes S107 inherent
 		switch (tab.kind) {
@@ -14911,6 +14974,11 @@
 				appendNestedSidecar(wrap, tab.nested);
 				clearElementChildren(pane);
 				pane.appendChild(wrap);
+				if (tab.related) {
+					wrap.classList.add("juneau-view-related");
+					if (tab.related.limit) wrap.classList.add("juneau-view-related-limited");
+					paintRelatedHeader(pane, wrap, tab, rowId);
+				}
 				initNestedTablesInVisiblePanes(pane, rowId);
 				if (tab.count === "rows" && window.jQuery) {
 					const nt = pane.querySelector("table");
@@ -14933,11 +15001,27 @@
 			}
 			case "client":
 				return runClientTab(panel, ctx, table, tab, pane, tabCtx, rowId);
+			case "calendar":
+				return paintCalendarTab(tab, pane, rowId);
 			default:
 				clearElementChildren(pane);
 				renderAsyncStatus(pane, "error", t("juneau.views.detail.unknownTabKind", "Unknown tab kind '{kind}'.", {kind: tab.kind}));
 				return undefined;
 		}
+	}
+
+	/** Paints a calendar tab: the calendar runtime builds the DOM from the tab's definition and then initialises it. */
+	function paintCalendarTab(tab, pane, rowId) {
+		clearElementChildren(pane);
+		const cal = window.JuneauCalendar;
+		if (!tab.calendar || !cal || typeof cal.build !== "function") {
+			renderAsyncStatus(pane, "error", t("juneau.views.detail.calendarUnavailable", "The calendar runtime is not loaded."));
+			return undefined;
+		}
+		const root = cal.build(tab.calendar, rowId);
+		pane.appendChild(root);
+		cal.initInstance(root);
+		return undefined;
 	}
 
 	/** The model RowDetail handle of a row, or null when the object model is not loaded or the row has none. */
@@ -16558,6 +16642,8 @@
 		JUNEAU_NESTED_CONTRACT_VERSION: JUNEAU_NESTED_CONTRACT_VERSION,
 		MAX_NESTED_DEPTH: MAX_NESTED_DEPTH,
 		applyNestedScope: applyNestedScope,
+		relatedViewAllHref: relatedViewAllHref,
+		relatedCreateAction: relatedCreateAction,
 		findNestedSidecar: findNestedSidecar,
 		nestedTableDepth: nestedTableDepth,
 		prepareNestedTable: prepareNestedTable,

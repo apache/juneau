@@ -562,7 +562,7 @@ const unsafeLink = NS.fillEventNode(document, { id: 'e', title: 'x', href: 'http
 out.fill_unsafeTag = unsafeLink.tagName;                     // SPAN - unsafe href not linked
 out.fill_unsafeNoHref = unsafeLink.getAttribute('href') == null;
 
-// A serving-shape calendar fixture (mirrors CalendarTable.of).  seededHtml carries a seed sidecar.
+// A serving-shape calendar fixture (mirrors CalendarEmitter.of).  seededHtml carries a seed sidecar.
 function buildFixture(opts) {
 	opts = opts || {};
 	const contract = opts.contract == null ? '2' : opts.contract;
@@ -641,6 +641,33 @@ out.map_noHeader = !Object.hasOwn(fixMap, 'hdr');
 	out.seed_painted = paintedTitles(root).includes('Team offsite');
 	out.seed_noFetch = pendingFetches.length === 0;
 	out.seed_todayCell = root.querySelectorAll('.jc-cal-day--today').length === 1;
+}
+
+// build(): a root from a plain definition, then initInstance paints it from the seed with no fetch.
+{
+	sandbox.fetch = window.fetch = makeFetch(function () { throw new Error('should not fetch a seeded built calendar'); });
+	pendingFetches = [];
+	const spec = { id: 'visits', endpoint: '/pets/{id}/visits/{year}/{month}', view: 'month', weekStart: 'monday',
+		maxPerDay: 2, laneBudget: 2, initialYear: 2026, initialMonth: 8,
+		categories: [{ id: 'checkup', label: 'Check-up', color: 'blue', description: 'Routine' }],
+		events: [{ id: 'v1', title: 'Vaccine', start: '2026-08-04', allDay: true, categoryId: 'checkup' }] };
+	const root = NS.build(spec, 'a/b 1');
+	out.build_marker = root.getAttribute('data-juneau-calendar');
+	out.build_contract = root.getAttribute('data-juneau-calendar-contract');
+	out.build_endpoint = root.getAttribute('data-juneau-calendar-endpoint');
+	out.build_weekstart = root.getAttribute('data-juneau-calendar-weekstart');
+	out.build_todayShape = /^\d{4}-\d{2}-\d{2}$/.test(root.getAttribute('data-juneau-calendar-today') || '');
+	out.build_firstWeekday = root.querySelectorAll('.jc-cal-weekday')[0].textContent;
+	out.build_navEnabled = root.querySelector('[data-juneau-calendar-prev]').disabled !== true;
+	out.build_legendClass = root.querySelector('.jc-cal-legend-item').getAttribute('class');
+	out.build_templates = root.querySelectorAll('template').length;
+	NS.initInstance(root);
+	out.build_weeks = weekCount(root);
+	out.build_painted = paintedTitles(root).join(',');
+	out.build_noFetch = pendingFetches.length === 0;
+	const bare = NS.build({ id: 'bare', events: [] }, null);
+	out.build_bareNavDisabled = bare.querySelector('[data-juneau-calendar-prev]').disabled === true;
+	out.build_bareNoEndpoint = bare.getAttribute('data-juneau-calendar-endpoint') == null;
 }
 
 // Timed chips carry a leading HH:mm label; spanning seed events paint as bars, not chips.

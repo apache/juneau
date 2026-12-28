@@ -18,6 +18,7 @@ package org.apache.juneau.petstore.console.pages;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 
 import java.util.*;
 import java.util.stream.*;
@@ -61,7 +62,7 @@ public final class DevPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec cards() {
-		var gauge = CardSpec.of(InventoryGaugeCardType.TYPE, "gauge").title("Dog inventory")
+		var gauge = cardSpec(InventoryGaugeCardType.TYPE, "gauge").title("Dog inventory")
 			.body("species", "DOG").body("low", 20).body("high", 120);
 		var bands = ChartDef.bar("bands").title("Stock by species").src("/console/dev/cards/inventory/all")
 			.x("species").series("available", "Available").series("pending", "Pending").series("sold", "Sold", "ok")
@@ -69,9 +70,9 @@ public final class DevPageBuilders {
 		var prices = ChartDef.scatter("prices").title("Prices by pet").src("/console/dev/cards/prices")
 			.x("id", "number", "Pet").series("price", "Price")
 			.option("{dataZoom:[{type:'inside'},{type:'slider'}]}").publishZoom().toCardSpec();
-		return PageSpec.create().tab("dev/cards").init("/console/dev/cards/petstore-cards.js")
-			.card(SwitcherDef.create("cards-sw").style(SwitcherDef.STYLE_SLIDER).initialView("bands")
-				.view("available", "Pets available", v -> v.section(CardSpec.of("kpi", "available").title("Pets available")
+		return pageSpec().tab("dev/cards").init("/console/dev/cards/petstore-cards.js")
+			.card(switcherDef("cards-sw").style(SwitcherDef.STYLE_SLIDER).initialView("bands")
+				.view("available", "Pets available", v -> v.section(cardSpec("kpi", "available").title("Pets available")
 					.body("label", "Pets available").body("dataUrl", "/console/dev/cards/stats/available")))
 				.view("gauge", "Dog inventory", v -> v.section(gauge))
 				.view("bands", "Stock by species", v -> v.section(bands))
@@ -88,7 +89,7 @@ public final class DevPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec flavor(Flavor flavor) {
-		var p = PageSpec.create().tab("dev/flavors/" + flavor.id()).toolkit("views")
+		var p = pageSpec().tab("dev/flavors/" + flavor.id()).toolkit("views")
 			.html("caption", flavor.label(), "<div class=\"jc-prose\"><p>%s</p><p><a href=\"%s\">View source</a></p></div>"
 				.formatted(escapeHtml(flavor.caption()), escapeHtml(flavor.sourceUrl())));
 		if (flavor == Flavor.REACT)
@@ -103,7 +104,7 @@ public final class DevPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec secure() {
-		return PageSpec.create().tab("dev/secure").init("/console/dev/secure/secure.js")
+		return pageSpec().tab("dev/secure").init("/console/dev/secure/secure.js")
 			.html("about", "Bearer-token guard", """
 				<div class="jc-prose">
 				<p>This page is open. The API under <code>/console/dev/secure/api</code> is not: every call needs an
@@ -137,7 +138,7 @@ public final class DevPageBuilders {
 	public static PageSpec themes(String theme, boolean custom, List<String> choices) {
 		var links = choices.stream().map(x -> escapeHtml(x)).map(x -> "<li><a href=\"/console/dev/themes?theme=" + x + "\">" + x + "</a></li>")
 			.collect(Collectors.joining());
-		return PageSpec.create().tab("dev/themes")
+		return pageSpec().tab("dev/themes")
 			.attr("petstoreTheme", theme).attr("petstoreCustomTheme", custom)
 			.html("swatches", "This theme", """
 				<div class="jc-prose">
@@ -181,15 +182,15 @@ public final class DevPageBuilders {
 	 */
 	public static PageSpec charts() {
 		var rows = "/console/dev/charts/daily";
-		return PageSpec.create().tab("dev").toolkit("views")
+		return pageSpec().tab("dev").toolkit("views")
 			.card(ChartDef.line("trend").title("Deals this week").src(rows).x("day")
 				.series("created", "Created").series("won", "Won")
 				.decorate(Markers.values(List.of(Map.of("at", "Wed", "label", "Restock"))))
 				.decorate(Thresholds.at(6).label("Target").tone("ok"))
 				.on("click", "app.day-picked")
 				.toCardSpec())
-			.table(TableSpec.create("days").dataMode(DataMode.CLIENT).dataUrl(rows)
-				.columns(Column.create("day").label("Day"), Column.create("created").label("Created"), Column.create("won").label("Won"))
+			.table(tableSpec("days").dataMode(DataMode.CLIENT).dataUrl(rows)
+				.columns(column("day").label("Day"), column("created").label("Created"), column("won").label("Won"))
 				.ribbon(RibbonItem.publish("Highlight Monday", "cmd:trend",
 					Map.of("schemaVersion", 1, "op", "highlight", "options", Map.of("seriesId", "created", "dataIndex", 0))).id("highlight-monday")),
 				"Days");
@@ -202,9 +203,9 @@ public final class DevPageBuilders {
 	 */
 	public static PageSpec dialogs() {
 		var base = "/console/dev/dialogs";
-		return PageSpec.create().tab("dev").toolkit("views")
-			.table(TableSpec.create("dialogs").dataMode(DataMode.CLIENT).dataUrl(base + "/rows")
-				.columns(Column.create("style").label("Style"), Column.create("steps").label("Parts"))
+		return pageSpec().tab("dev").toolkit("views")
+			.table(tableSpec("dialogs").dataMode(DataMode.CLIENT).dataUrl(base + "/rows")
+				.columns(column("style").label("Style"), column("steps").label("Parts"))
 				.ribbon(
 					RibbonItem.dialog("wizard").title("Wizard").form(base + "/wizard-form").endpoint(base + "/submit").method(RowAction.Method.POST).group("entity"),
 					RibbonItem.dialog("folder").title("Folder tabs").form(base + "/folder-form").endpoint(base + "/submit").method(RowAction.Method.POST).group("entity"),
@@ -220,9 +221,9 @@ public final class DevPageBuilders {
 	 */
 	public static PageSpec data() {
 		var range = Topics.custom("petstore", "range");
-		return PageSpec.create().tab("dev").toolkit("views").init("/console/dev/data/data.js")
-			.topic(TopicDecl.of(range).retain(true).publisher(Publisher.SCRIPT))
-			.data(DataSourceDef.create("deals").url("/console/dev/data/deals").format(Format.CSV)
+		return pageSpec().tab("dev").toolkit("views").init("/console/dev/data/data.js")
+			.topic(topicDecl(range).retain(true).publisher(Publisher.SCRIPT))
+			.data(dataSourceDef("deals").url("/console/dev/data/deals").format(Format.CSV)
 				.columns("t:time", "created:number")
 				.params(Subscription.to(range).as("params").map("start", "start").map("end", "end"))
 				.chunk(Chunking.byDay("start", "end")).cache(Cache.indexedDb()))
@@ -240,9 +241,9 @@ public final class DevPageBuilders {
 	public static PageSpec dashboard(String variant, int version) {
 		var base = "/console/dev/dashboard";
 		var share = ChartDef.donut("share").title("Share by reason").src(base + "/reasons").label("reason").value("deals");
-		return PageSpec.create().tab("dev").toolkit("views").init(base + "/dashboard.js")
+		return pageSpec().tab("dev").toolkit("views").init(base + "/dashboard.js")
 			// An array param (reasons) repeats its key in the query, which the endpoint reads with getAll.
-			.data(DataSourceDef.create("deals").url(base + "/series/" + variant).format(Format.CSV)
+			.data(dataSourceDef("deals").url(base + "/series/" + variant).format(Format.CSV)
 				.columns("day:time", "reason:string", "deals:number")
 				.params(
 					Subscription.to(Topics.filter("range")).as("params").map("start", "start").map("end", "end"),
@@ -250,12 +251,12 @@ public final class DevPageBuilders {
 					Subscription.to(Topics.filter("reasons")).as("params").map("reasons", "columns.reason"),
 					Subscription.to(Topics.filter("late")).as("params").map("lateOnly", "options.lateOnly"))
 				.chunk(Chunking.none()).cache(Cache.none()))
-			.dashboard(DashboardSpec.create("overview").title("Deal issues")
+			.dashboard(dashboardSpec("overview").title("Deal issues")
 				.rail((eq("right", variant) ? Rail.right() : Rail.left()).sections(
 					RangeSection.quick("7d", "30d", "ytd").custom(true).defaultPreset("30d").publishes(Topics.filter("range")),
-					SearchSection.create().placeholder("Reason contains").publishes(Topics.filter("q")),
+					searchSection().placeholder("Reason contains").publishes(Topics.filter("q")),
 					ChoiceSection.fromDim("deals", "reason").label("Reasons").publishes(Topics.filter("reasons")),
-					CardSection.of(share),
+					cardSection(share),
 					Section.custom("petstore.late", JsonMap.of("label", "Late only")).publishes(Topics.filter("late"))))
 				.grid(2)
 				// The layout version stays at 1: the ?v= drill bumps only the persist (filter state) version.

@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 
 import java.util.*;
@@ -53,7 +54,7 @@ public final class AccountsPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec accounts(List<String> roles, Labels labels) {
-		return PageSpec.create().tab("accounts").toolkit("views", "datatables-buttons", "datatables-export")
+		return pageSpec().tab("accounts").toolkit("views", "datatables-buttons", "datatables-export")
 			.facts(Map.of("viewer", Map.of("roles", roles)))
 			.table(accountsTable(roles, labels), labels.text("petstore.accounts.title"));
 	}
@@ -72,33 +73,33 @@ public final class AccountsPageBuilders {
 		if (manager)
 			ribbon.create(RibbonItem.dialog("add-account").title(labels.text("petstore.accounts.add")).symbol("plus")
 				.form("/console/accounts/form").endpoint("/console/accounts").method(Method.POST).onSuccess(OnSuccess.REDRAW));
-		var t = TableSpec.create("accounts").rowType("Account").dataMode(DataMode.SERVER).rowIdField("id").dataUrl("/console/accounts/query")
+		var t = tableSpec("accounts").labels(labels, "petstore.accounts").rowType("Account").dataMode(DataMode.SERVER).rowIdField("id").dataUrl("/console/accounts/query")
 			.columnConfig(true)
 			.operators(SearchOperatorSet.standard())
 			.defaultOrder("name", Sort.ASC)
-			.filterPreset(FilterPreset.create("all").label(labels.text("petstore.accounts.preset.all")).sort("name", Sort.ASC))
-			.filterPreset(FilterPreset.create("gold").label(labels.text("petstore.accounts.preset.gold")).filter("tier", "$eq(GOLD)").sort("name", Sort.ASC))
-			.filterPreset(FilterPreset.create("dormant").label(labels.text("petstore.accounts.preset.dormant")).filter("status", "$eq(DORMANT)").sort("name", Sort.ASC))
+			.filterPreset(filterPreset("all").sort("name", Sort.ASC))
+			.filterPreset(filterPreset("gold").filter("tier", "$eq(GOLD)").sort("name", Sort.ASC))
+			.filterPreset(filterPreset("dormant").filter("status", "$eq(DORMANT)").sort("name", Sort.ASC))
 			.defaultFilter("all")
 			.detail(RowDetails.account(labels))
 			.columns(
-				Column.create("name").label(labels.text("petstore.accounts.col.name")).searchType(SearchType.TEXT),
-				Column.create("industry").label(labels.text("petstore.accounts.col.industry")).render(Render.pill().categorical()).searchType(SearchType.ENUM),
-				Column.create("tier").label(labels.text("petstore.accounts.col.tier")).render(PillRenders.accountTier()).searchType(SearchType.ENUM),
-				Column.create("city").label(labels.text("petstore.accounts.col.city")).searchType(SearchType.TEXT),
-				Column.create("region").label(labels.text("petstore.accounts.col.region")).searchType(SearchType.TEXT),
-				Column.create("owner").label(labels.text("petstore.accounts.col.owner")).searchType(SearchType.TEXT),
-				Column.create("status").label(labels.text("petstore.accounts.col.status")).render(PillRenders.accountStatus()).searchType(SearchType.ENUM),
-				Column.create("annualRevenue").label(labels.text("petstore.accounts.col.annualRevenue")).render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
+				column("name").searchType(SearchType.TEXT),
+				column("industry").render(Render.pill().categorical()).searchType(SearchType.ENUM),
+				column("tier").render(PillRenders.accountTier()).searchType(SearchType.ENUM),
+				column("city").searchType(SearchType.TEXT),
+				column("region").searchType(SearchType.TEXT),
+				column("owner").searchType(SearchType.TEXT),
+				column("status").render(PillRenders.accountStatus()).searchType(SearchType.ENUM),
+				column("annualRevenue").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"),
-				Column.create("lastActivityAt").label(labels.text("petstore.accounts.col.lastActivity")).render("timestamp").searchType(SearchType.TEXT))
+				column("lastActivityAt").labelKey("lastActivity").render("timestamp").searchType(SearchType.TEXT))
 			.ribbon(ribbon.build());
 		if (manager)
 			t.rowActions(
-				RowAction.create("edit").label(labels.text("petstore.accounts.action.edit")).form("/console/accounts/form?id={id}").present(Present.DIALOG)
+				rowAction("edit").form("/console/accounts/form?id={id}").present(Present.DIALOG)
 					.endpoint("/console/accounts/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)),
-				RowAction.create("delete").label(labels.text("petstore.accounts.action.delete")).endpoint("/console/accounts/{id}").method(Method.DELETE)
+				rowAction("delete").endpoint("/console/accounts/{id}").method(Method.DELETE)
 					.confirm(labels.text("petstore.accounts.action.deleteConfirm")).confirmLabel(labels.text("petstore.accounts.action.delete")).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)));
 		return t;

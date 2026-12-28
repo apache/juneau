@@ -82,6 +82,7 @@ class JavaPropsSerializer_Test {
 		assertSame(JavaPropsSerializer.create().asciiEscape().build(), JavaPropsSerializer.create().asciiEscape().build());
 		assertNotSame(JavaPropsSerializer.create().asciiEscape().build(), JavaPropsSerializer.create().build());
 		assertNotSame(JavaPropsSerializer.create().spacedSeparator().build(), JavaPropsSerializer.create().build());
+		assertNotSame(JavaPropsSerializer.create().collapseValues().build(), JavaPropsSerializer.create().build());
 	}
 	@Test void a09_producesMediaTypes() {
 		assertEquals("text/x-java-properties", JavaPropsSerializer.DEFAULT.getResponseContentType().toString());

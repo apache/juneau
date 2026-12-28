@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+
 import org.apache.juneau.console.freemarker.*;
 
 /**
@@ -36,7 +38,7 @@ public final class AboutPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec about() {
-		return PageSpec.create().tab("about")
+		return pageSpec().tab("about")
 			.html("overview", "About the petstore", """
 				<div class="jc-prose">
 				<p>The petstore is Apache Juneau's sample application and its console regression suite. Every page is built from

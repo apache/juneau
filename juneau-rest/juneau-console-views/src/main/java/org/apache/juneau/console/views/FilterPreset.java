@@ -59,6 +59,8 @@ public final class FilterPreset {
 
 	private final String id;
 	private String label;
+	private String labelKey;
+	private String derivedLabel;
 	private String search;
 	private int revision = 1;
 	private final Map<String,String> filters = new LinkedHashMap<>();
@@ -113,6 +115,44 @@ public final class FilterPreset {
 			throw iaex("FilterPreset '%s' label must not be blank.", id);
 		label = v;
 		return this;
+	}
+
+	/**
+	 * Sets the key segment this preset's label is looked up under, when the table resolves labels from a prefix.
+	 *
+	 * <p>
+	 * Only meaningful with {@link TableSpec#labels(LabelSource, String)}: the label is then read from
+	 * <c>&lt;prefix&gt;.preset.&lt;segment&gt;</c> instead of <c>&lt;prefix&gt;.preset.&lt;id&gt;</c>.  The segment
+	 * is authoring-time state and is not part of the serialized preset.  Combining it with {@link #label(String)} is
+	 * rejected when the table is validated.
+	 *
+	 * @param segment The key segment.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalArgumentException If {@code segment} is <jk>null</jk> or blank.
+	 */
+	public FilterPreset labelKey(String segment) {
+		if (ib(segment))
+			throw iaex("FilterPreset '%s' labelKey must not be null or blank.", id);
+		labelKey = segment;
+		return this;
+	}
+
+	/**
+	 * Returns the label key segment.
+	 *
+	 * @return The segment, or <jk>null</jk> if not set.
+	 */
+	public String labelKey() {
+		return labelKey;
+	}
+
+	boolean labelIsExplicit() {
+		return label != null && ! (derivedLabel != null && eq(label, derivedLabel));
+	}
+
+	void derivedLabel(String value) {
+		label = value;
+		derivedLabel = value;
 	}
 
 	/**

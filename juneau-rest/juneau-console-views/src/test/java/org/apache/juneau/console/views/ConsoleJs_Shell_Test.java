@@ -399,4 +399,9 @@ class ConsoleJs_Shell_Test extends TestBase {
 		assertBean(map(byCode.get("14")), "threw,bodyRendered", "<null>,true");
 		assertBean(map(byCode.get("8rv")), "threw,hostRendered", "<null>,true");
 	}
+
+	@Test void a11_htmlCard_handsInsertedMarkupToTheCalendarRuntime() {
+		var w = map(r().get("widgetInit"));
+		assertBean(w, "scopes,painted,errors,withoutErrors,withoutThrew", "document,true,0,0,<null>");
+	}
 }

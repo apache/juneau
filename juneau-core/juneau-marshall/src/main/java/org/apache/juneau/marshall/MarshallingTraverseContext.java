@@ -88,6 +88,21 @@ public abstract class MarshallingTraverseContext extends MarshallingContextable 
 		}
 
 		/**
+		 * Copies the traversal settings (<c>detectRecursions</c>, <c>ignoreRecursions</c>, <c>initialDepth</c> and
+		 * <c>maxDepth</c>) from another context into this builder.
+		 *
+		 * @param from The context to copy from.  Cannot be <jk>null</jk>.
+		 * @return This object.
+		 */
+		protected final SELF copyTraverseSettings(MarshallingTraverseContext from) {
+			detectRecursions = from.getDetectRecursions();
+			ignoreRecursions = from.getIgnoreRecursions();
+			initialDepth = from.getInitialDepth();
+			maxDepth = from.getMaxDepth();
+			return self();
+		}
+
+		/**
 		 * Automatically detect POJO recursions.
 		 *
 		 * <p>

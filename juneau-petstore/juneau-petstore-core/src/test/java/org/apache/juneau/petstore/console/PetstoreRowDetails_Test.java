@@ -18,8 +18,10 @@ package org.apache.juneau.petstore.console;
 
 import static org.apache.juneau.petstore.console.PetstoreConsoleFixture.*;
 import static org.apache.juneau.console.test.PageContractAssert.*;
+import static java.nio.charset.StandardCharsets.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.net.*;
 import java.util.*;
 import java.util.stream.*;
 
@@ -29,6 +31,7 @@ import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.marshaller.Json;
 import org.apache.juneau.petstore.console.pages.Labels;
 import org.apache.juneau.petstore.console.pages.RowDetails;
+import org.apache.juneau.petstore.dto.DealStage;
 import org.apache.juneau.petstore.dto.Pet;
 import org.apache.juneau.rest.mock.classic.*;
 import org.junit.jupiter.api.*;
@@ -86,7 +89,8 @@ class PetstoreRowDetails_Test extends TestBase {
 	@Test void a05_tabsAndCounts() throws Exception {
 		var c = client();
 		assertEquals("Mr. Frisky", json(c, "/console/pets/row-detail/pet/1/tab/details", 200).getMap("fields").getString("name"));
-		assertTrue(json(c, "/console/pets/row-detail/pet/1/counts", 200).getMap("counts").isEmpty()); // the nested tabs count their own rows
+		var expected = store().linesByPet(1).stream().map(l -> l.getDealId()).distinct().count();
+		assertEquals(expected, json(c, "/console/pets/row-detail/pet/1/counts", 200).getMap("counts").getLong("deals")); // the related tab counts from the store index
 		assertEmpty404(c, "/console/pets/row-detail/pet/999999/counts");
 	}
 
@@ -181,5 +185,75 @@ class PetstoreRowDetails_Test extends TestBase {
 
 	private static JsonMap card(String html, String id) {
 		return assertPage(html).card(id);
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// c - the related-records tabs
+	//-----------------------------------------------------------------------------------------------------------------
+
+	private static Map<?,?> tab(RowDetail d, String id) throws Exception {
+		return new JsonMap(Json.of(d)).getList("tabs").stream().map(x -> (Map<?,?>)x).filter(t -> id.equals(t.get("id"))).findFirst().orElseThrow();
+	}
+
+	@Test void c01_countsComeFromTheStoreIndexes() throws Exception {
+		var c = client();
+		var open = store().dealsByAccount(1).stream().filter(d -> d.getStage() != DealStage.WON && d.getStage() != DealStage.LOST).count();
+		var cid = store().getContacts().iterator().next().getId();
+		var did = store().getDeals().iterator().next().getId();
+		var acct = json(c, "/console/accounts/row-detail/account/1/counts", 200).getMap("counts");
+		assertEquals(store().contactsByAccount(1).size(), acct.getInt("contacts"));
+		assertEquals(open, acct.getLong("deals"));
+		assertEquals(store().dealsByContact(cid).size(), json(c, "/console/contacts/row-detail/contact/" + cid + "/counts", 200).getMap("counts").getInt("deals"));
+		assertEquals(store().linesByDeal(did).size(), json(c, "/console/deals/row-detail/deal/" + did + "/counts", 200).getMap("counts").getInt("lines"));
+	}
+
+	@Test void c02_openDealsFeedAppliesTheStageFilter() throws Exception {
+		var c = client();
+		var all = list(c, "/console/accounts/deals/rows?accountId=1");
+		var open = list(c, "/console/accounts/deals/rows?accountId=1&stage=" + URLEncoder.encode(RowDetails.OPEN_STAGES, UTF_8));
+		assertTrue(open.size() <= all.size());
+		for (var i = 0; i < open.size(); i++)
+			assertNotEquals("WON", open.getMap(i).getString("stage"));
+		assertEquals(all.stream().filter(x -> !"WON".equals(((Map<?,?>)x).get("stage")) && !"LOST".equals(((Map<?,?>)x).get("stage"))).count(), open.size());
+	}
+
+	@Test void c03_relatedTabWire() throws Exception {
+		var d = RowDetails.account(Labels.root());
+		var deals = tab(d, "deals");
+		var related = (Map<?,?>)deals.get("related");
+		assertEquals("accountId", related.get("foreignKey"));
+		assertEquals("/console/deals", related.get("viewAll"));
+		assertEquals(Map.of("stage", RowDetails.OPEN_STAGES), related.get("filters"));
+		var nested = (Map<?,?>)deals.get("nested");
+		assertEquals("account-deals-in-deals", ((Map<?,?>)nested.get("view")).get("id"));
+		assertTrue(((String)((Map<?,?>)nested.get("meta")).get("dataUrl")).startsWith("/console/accounts/deals/rows?stage="));
+		assertEquals("Open deals", deals.get("title"));
+	}
+
+	@Test void c04_relatedCopyCarriesNoPageState() throws Exception {
+		for (var d : List.of(RowDetails.account(Labels.root()), RowDetails.contact(Labels.root()), RowDetails.deal(List.of("manager"), Labels.root()), RowDetails.pet())) {
+			for (var t : new JsonMap(Json.of(d)).getList("tabs")) {
+				var nested = ((Map<?,?>)t).get("nested");
+				if (nested == null)
+					continue;
+				var n = (Map<?,?>)nested;
+				assertNull(n.get("selection"));
+				assertNull(n.get("detail"));
+				var meta = (Map<?,?>)n.get("meta");
+				for (var k : List.of("bulk", "ribbon", "urlState", "exportUrl", "cache"))
+					assertNull(meta.get(k), k);
+			}
+		}
+	}
+
+	@Test void c05_linesTabKeepsItsRowActionsAndFooterAndGetsACreateButton() throws Exception {
+		var lines = tab(RowDetails.deal(List.of("manager"), Labels.root()), "lines");
+		var related = (Map<?,?>)lines.get("related");
+		var create = (Map<?,?>)related.get("create");
+		assertEquals("add-line", create.get("id"));
+		assertEquals("/console/deals/{dealId}/lines/add-form", create.get("form"));
+		var meta = (Map<?,?>)((Map<?,?>)lines.get("nested")).get("meta");
+		assertNotNull(meta.get("rowActions"));
+		assertNotNull(meta.get("footer"), "the SUM(lineTotal) footer stays");
 	}
 }

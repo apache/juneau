@@ -307,6 +307,10 @@ public class RowAction {
 	/** The menu-item text. */
 	public String label;
 
+	private String labelKey;
+
+	private String derivedLabel;
+
 	/** Optional glyph/icon name (resolved by the shared icon registry). */
 	public String icon;
 
@@ -442,6 +446,40 @@ public class RowAction {
 	public RowAction label(String value) {
 		label = value;
 		return this;
+	}
+
+	/**
+	 * Sets the key segment this action's label is looked up under, when the table resolves labels from a prefix.
+	 *
+	 * <p>
+	 * Only meaningful with {@link TableSpec#labels(LabelSource, String)}: the label is then read from
+	 * <c>&lt;prefix&gt;.action.&lt;segment&gt;</c> instead of <c>&lt;prefix&gt;.action.&lt;id&gt;</c>.  The segment
+	 * is authoring-time state and is not serialized.  Combining it with {@link #label(String)} is rejected when the
+	 * table is validated.  Only the menu-item text is resolved this way; confirm text stays explicit.
+	 *
+	 * @param segment The key segment.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalArgumentException If {@code segment} is <jk>null</jk> or blank.
+	 */
+	public RowAction labelKey(String segment) {
+		if (ib(segment))
+			throw iaex("RowAction '%s' labelKey must not be null or blank.", id);
+		labelKey = segment;
+		return this;
+	}
+
+	/** @return The label key segment, or <jk>null</jk>. */
+	public String labelKey() {
+		return labelKey;
+	}
+
+	boolean labelIsExplicit() {
+		return label != null && ! (derivedLabel != null && eq(label, derivedLabel));
+	}
+
+	void derivedLabel(String value) {
+		label = value;
+		derivedLabel = value;
 	}
 
 	/**

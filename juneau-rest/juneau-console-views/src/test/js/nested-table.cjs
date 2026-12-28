@@ -43,6 +43,7 @@ const vm = require('node:vm');
 const viewsJsPath = process.argv[2];
 const dataTablesJsPath = process.argv[3];
 const ribbonJsPath = process.argv[4];
+const urlStateJsPath = process.argv[5];
 if (!viewsJsPath || !dataTablesJsPath || !ribbonJsPath) {
 	console.error('usage: node nested-table.cjs <juneau-views.js> <juneau-datatables.js> <juneau-ribbon.js>');
 	process.exit(2);
@@ -204,6 +205,7 @@ const sandbox = {
 vm.runInNewContext(fs.readFileSync(path.resolve(dataTablesJsPath), 'utf8'), sandbox, { filename: 'juneau-datatables.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 vm.runInNewContext(fs.readFileSync(path.resolve(ribbonJsPath), 'utf8'), sandbox, { filename: 'juneau-ribbon.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 vm.runInNewContext(fs.readFileSync(path.resolve(viewsJsPath), 'utf8'), sandbox, { filename: 'juneau-views.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
+if (urlStateJsPath) vm.runInNewContext(fs.readFileSync(path.resolve(urlStateJsPath), 'utf8'), sandbox, { filename: 'juneau-urlstate.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 
 const NS = window.JuneauViews;
 const I = NS?.init;
@@ -805,5 +807,17 @@ adjPane.appendChild(adjWrap);
 I.activateNestedTablesInPane(adjPane, 'a1');
 out.route_adjustCalled = adjusted === 1;
 out.route_adjustNoBanner = bannerText(adjTable) == null;   // not re-prepared
+
+// Related-records tab helpers: the View all href carries the foreign key and the tab filters as one shareable state; the
+// create dialog is aimed at the open row (token replaced, or the foreign key appended to the form URL).
+const relWire = { foreignKey: 'accountId', viewAll: '/console/deals', filters: { stage: '$nin(WON,LOST)' } };
+out.rel_viewAllHref = NS.init.relatedViewAllHref(relWire, 'a 1');
+out.rel_viewAllNoPage = NS.init.relatedViewAllHref({ foreignKey: 'accountId' }, 'a1');
+const relTok = NS.init.relatedCreateAction({ foreignKey: 'dealId', create: { id: 'add-line', form: '/d/{dealId}/lines/add-form', endpoint: '/d/{dealId}/lines', title: 'Add line' } }, '7');
+out.rel_createTokenForm = relTok.form;
+out.rel_createTokenEndpoint = relTok.endpoint;
+const relNoTok = NS.init.relatedCreateAction({ foreignKey: 'accountId', create: { id: 'add', form: '/contacts/add-form', endpoint: '/contacts' } }, 'a 1');
+out.rel_createPrefillForm = relNoTok.form;
+out.rel_createPrefillEndpoint = relNoTok.endpoint;
 
 process.stdout.write(JSON.stringify(out));

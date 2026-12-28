@@ -58,7 +58,7 @@
 
 	const MIN_POLL_INTERVAL_MS = 5000; // mirrors SafePathTemplate.MIN_POLL_INTERVAL_MS (not polled in v1; reserved).
 
-	// DOM attribute names - MUST equal CalendarTable's constants of the same names on the server.
+	// DOM attribute names - MUST equal CalendarEmitter's constants of the same names on the server.
 	const MARKER_ATTR = "data-juneau-calendar";
 	const CONTRACT_ATTR = "data-juneau-calendar-contract";
 	const TODAY_ATTR = "data-juneau-calendar-today";
@@ -991,6 +991,140 @@
 			initInstance(node);
 	}
 
+	// ==============================================================================================================
+	// BUILDER  (a calendar from a plain definition, for hosts that have no server-emitted markup)
+	// ==============================================================================================================
+
+	/** Creates an element with a class and optional attributes; text is set through textContent only. */
+	function mk(tag, cls, attrs, text) {
+		const node = document.createElement(tag);
+		if (cls)
+			node.setAttribute("class", cls);
+		if (attrs)
+			for (const k of Object.keys(attrs))
+				node.setAttribute(k, attrs[k]);
+		if (text != null)
+			node.textContent = text;
+		return node;
+	}
+
+	/** Appends each child to the parent, in order, and returns the parent. */
+	function adopt(parent, children) {
+		for (const c of children)
+			parent.appendChild(c);
+		return parent;
+	}
+
+	/** A button of the nav strip. */
+	function navButton(marker, label, text, cls) {
+		const attrs = { type: "button", "aria-label": label };
+		attrs[marker] = "1";
+		return mk("button", cls, attrs, text);
+	}
+
+	/** A template holding one skeleton element, as the server emits them. */
+	function mkTemplate(marker, skeleton) {
+		const tpl = mk("template", null, null, null);
+		tpl.setAttribute(marker, "1");
+		tpl.content.appendChild(skeleton);
+		return tpl;
+	}
+
+	/** The civil date of the reader's clock as yyyy-mm-dd, worked out without Date parsing or construction. */
+	function localTodayKey() {
+		const key = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" }).format(Date.now());
+		return civilKey(key) ? key : null;
+	}
+
+	/**
+	 * Builds a calendar root from a plain definition, ready for {@link initInstance}.
+	 *
+	 * The definition carries the id, the optional endpoint, view, weekStart, maxPerDay, laneBudget, the categories
+	 * (id, label, color token, optional description), the optional initialYear/initialMonth, and the events.  A
+	 * "{id}" in the endpoint is replaced by the encoded rowId.  There is no "today" in the definition: it is the
+	 * reader's civil date.
+	 *
+	 * @param spec The calendar definition.
+	 * @param rowId The id of the owning row, or null.
+	 * @return The calendar root element, not yet initialised.
+	 */
+	function build(spec, rowId) {
+		const def = spec || {};
+		const root = document.createElement("div");
+		root.setAttribute("class", "jc-cal");
+		root.setAttribute("role", "group");
+		root.setAttribute("aria-label", t("juneau.calendar.label", "Calendar"));
+		const today = localTodayKey();
+		const maxPerDay = def.maxPerDay > 0 ? def.maxPerDay : 3;
+		root.setAttribute(MARKER_ATTR, String(def.id || ""));
+		root.setAttribute(CONTRACT_ATTR, JUNEAU_CALENDAR_CONTRACT_VERSION);
+		if (today)
+			root.setAttribute(TODAY_ATTR, today);
+		const hasEndpoint = typeof def.endpoint === "string" && def.endpoint.length > 0;
+		if (hasEndpoint)
+			root.setAttribute(ENDPOINT_ATTR, rowId == null ? def.endpoint : def.endpoint.split("{id}").join(encodeURIComponent(String(rowId))));
+		root.setAttribute(VIEW_ATTR, def.view || "month");
+		root.setAttribute(WEEKSTART_ATTR, def.weekStart === "monday" ? "monday" : "sunday");
+		root.setAttribute(MAXPERDAY_ATTR, String(maxPerDay));
+		root.setAttribute(LANEBUDGET_ATTR, String(def.laneBudget > 0 ? def.laneBudget : laneBudgetFor(maxPerDay)));
+
+		const prev = navButton("data-juneau-calendar-prev", t("juneau.calendar.prevMonth", "Previous month"), "\u2039", "jc-cal-nav-btn");
+		const next = navButton("data-juneau-calendar-next", t("juneau.calendar.nextMonth", "Next month"), "\u203A", "jc-cal-nav-btn");
+		const todayBtn = navButton("data-juneau-calendar-today-btn", t("juneau.calendar.today", "Today"), t("juneau.calendar.today", "Today"), "jc-cal-nav-btn jc-cal-today-btn");
+		if (!hasEndpoint)
+			for (const b of [prev, next, todayBtn])
+				b.disabled = true;
+		const nav = mk("div", "jc-cal-nav", { "data-juneau-calendar-nav": "1" });
+		adopt(nav, [prev, next, todayBtn]);
+		const title = mk("div", "jc-cal-title", { "data-juneau-calendar-title": "1", "aria-live": "polite" });
+		const header = mk("div", "jc-cal-header");
+		adopt(header, [nav, title]);
+
+		const weekdays = mk("div", "jc-cal-weekdays", { role: "row" });
+		for (let i = 0; i < WEEK_DAYS; i++)
+			weekdays.appendChild(mk("span", "jc-cal-weekday", { role: "columnheader" }, weekdayName((i + (def.weekStart === "monday" ? 1 : 0)) % 7)));
+		const grid = mk("div", "jc-cal-grid", { role: "grid" });
+		grid.setAttribute(GRID_ATTR, "1");
+		grid.appendChild(weekdays);
+
+		const legend = mk("ul", "jc-cal-legend");
+		legend.setAttribute("data-juneau-calendar-legend", "1");
+		for (const c of def.categories || []) {
+			const swatch = mk("span", "jc-cal-legend-swatch");
+			const label = mk("span", "jc-cal-legend-label", null, c.label);
+			const toggle = mk("button", "jc-cal-legend-toggle", { type: "button", "aria-pressed": "true" });
+			toggle.setAttribute(LEGEND_TOGGLE_ATTR, "1");
+			toggle.setAttribute(CAT_ATTR, c.id);
+			if (c.description)
+				toggle.setAttribute("title", c.description);
+			adopt(toggle, [swatch, label]);
+			const item = mk("li", "jc-cal-legend-item jc-cal-cat--" + (c.color || NEUTRAL));
+			item.setAttribute(CAT_ATTR, c.id);
+			item.appendChild(toggle);
+			legend.appendChild(item);
+		}
+
+		const day = mk("div", "jc-cal-day", { role: "gridcell" });
+		adopt(day, [mk("span", "jc-cal-day-num"), mk("div", "jc-cal-day-lanes"), mk("div", "jc-cal-day-events")]);
+		adopt(root, [header, grid, legend,
+			mkTemplate(DAY_TEMPLATE_ATTR, day),
+			mkTemplate(EVENT_TEMPLATE_ATTR, mk("span", "jc-cal-event")),
+			mkTemplate(BAR_TEMPLATE_ATTR, mk("span", "jc-cal-bar"))]);
+
+		const seed = { contractVersion: JUNEAU_CALENDAR_CONTRACT_VERSION, events: Array.isArray(def.events) ? def.events : [] };
+		const tk = civilKey(today);
+		const year = def.initialYear > 0 ? def.initialYear : (tk ? Number.parseInt(tk.slice(0, 4), 10) : null);
+		const month = def.initialMonth > 0 ? def.initialMonth : (tk ? Number.parseInt(tk.slice(5, 7), 10) : null);
+		if (year != null && month != null) {
+			seed.year = year;
+			seed.month = month;
+		}
+		const sidecar = mk("script", null, { type: "application/json" }, JSON.stringify(seed));
+		sidecar.setAttribute(SEED_ATTR, "1");
+		root.appendChild(sidecar);
+		return root;
+	}
+
 	// Expose the pure core (for Node harness coverage) and the DOM entry points.
 	NS.pure = {
 		pad2: pad2,
@@ -1032,6 +1166,7 @@
 	NS.paintMonth = paintMonth;
 	NS.initInstance = initInstance;
 	NS.initAll = initAll;
+	NS.build = build;
 
 	if (typeof document !== "undefined" && document.addEventListener) {
 		if (document.readyState === "loading")

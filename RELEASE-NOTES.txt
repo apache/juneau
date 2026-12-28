@@ -166,6 +166,9 @@ Release Notes - Juneau - Version 10.0.1
       It enforces maxLineLength, maxKeyLength and maxParseDepth.
     * Output can be made Properties.store-compatible with asciiEscape(). New shortcuts JavaProps and JavaPropsR in the marshaller package,
       and the format is registered with BasicUniversalConfig and the classic RestClient.
+    * collapseValues() (and @JavaPropsConfig(collapseValues), @JavaProps(collapseValues=ALWAYS|NEVER) on classes and properties) writes a nested
+      array, collection, map or bean as one JSON5 line such as tags=['a','b']. The root is never collapsed, empty containers write [] and {},
+      and the parser reads such a value back when the target type is an array, collection, map or bean. Off by default.
 
 ** New Features - Smile (binary JSON) format
 

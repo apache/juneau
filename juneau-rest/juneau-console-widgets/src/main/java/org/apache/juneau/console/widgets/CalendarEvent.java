@@ -28,7 +28,7 @@ import org.apache.juneau.commons.http.*;
  * A single calendar event &mdash; also the element type of the per-month event GET envelope's {@code events}.
  *
  * <p>
- * Bean-only ({@code juneau-console-widgets}): the emitter and runtime live in {@code juneau-console-views}.
+ * Bean-only ({@code juneau-console-widgets}): the emitter ({@code CalendarEmitter}) lives in {@code juneau-console-views} and the runtime ships in this module.
  * Titles, tooltips, and labels are painted with {@code textContent} by the runtime, never as markup.
  *
  * <h2 class='section'>{@code end} is layout-significant, with split inclusivity:</h2>

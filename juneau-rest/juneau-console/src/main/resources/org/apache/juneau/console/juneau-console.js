@@ -911,6 +911,15 @@
 		return paint(el0);
 	}
 
+	// Starts any widget runtime whose markup an html card just inserted (scanned from the document, since a bare card's
+	// content sits between anchors rather than under the card element).  Today that is the calendar: its emitted
+	// markup is inert until JuneauCalendar.initAll(scope) runs over it, and initAll is idempotent per calendar.  A page
+	// that did not load the calendar toolkit simply keeps the inert markup.
+	function initWidgets(scope) {
+		const cal = window.JuneauCalendar;
+		if (cal && typeof cal.initAll === "function") cal.initAll(scope);
+	}
+
 	// Whether a fetched response's final URL is on the page's own origin.
 	function isFinalUrlSameOrigin(url) {
 		return typeof url === "string" && url.startsWith(window.location.origin + "/");
@@ -918,10 +927,11 @@
 
 	class HtmlCard extends ShellCard {
 		render() {
-			const card = this.spec, el0 = this.el;
+			const card = this.spec, el0 = this.el, doc0 = this.document;
 			if (card.template != null) {
 				const node = this.template(card.template);
 				paintHtml(this.document, card, el0, h => h.appendChild(node));
+				this.onReady(function () { initWidgets(doc0); });
 				return;
 			}
 			// A src that still has {tokens} (a bare card renders before its params arrive) is not fetched; the params render is.
@@ -942,6 +952,7 @@
 						this.onReady(function () {
 							try {
 								paintHtml(doc, card, el0, h => paintSanitizedFragment(doc, h, text));
+								initWidgets(doc);
 							} catch (e) {
 								fail(doc, "E-JS-8", card.id, card.type, e && e.message);
 							}
@@ -951,6 +962,7 @@
 					const tpl = doc.createElement("template");
 					tpl.innerHTML = text;
 					paintHtml(doc, card, el0, h => h.appendChild(doc.importNode(tpl.content, true)));
+					this.onReady(function () { initWidgets(doc0); });
 				})
 				.catch(e => fail(doc, "E-JS-8", card.id, card.type, e.message));
 		}

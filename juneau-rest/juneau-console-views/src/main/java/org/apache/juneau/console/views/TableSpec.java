@@ -174,6 +174,9 @@ public final class TableSpec implements Handled<TableSpec> {
 	private CacheDef cache;
 	private final List<JsonMap> defaultOrder = new ArrayList<>();
 	private final List<Column> columns = new ArrayList<>();
+	private LabelSource labelSource;
+	private String labelPrefix;
+	private final Set<String> unresolvedLabelKeys = new LinkedHashSet<>();
 	private SearchOperatorSet operators;
 	private boolean noSearchTypesWarned;
 	private final List<RibbonItem> ribbon = new ArrayList<>();
@@ -344,8 +347,121 @@ public final class TableSpec implements Handled<TableSpec> {
 				if (eq(existing.name(), c.name()))
 					throw iaex("TableSpec '%s' declares column '%s' twice.", id, c.name());
 			columns.add(c);
+			resolveLabel(c);
 		}
 		return this;
+	}
+
+	/**
+	 * Resolves column, saved-filter and row-action labels from a label source by convention.
+	 *
+	 * <p>
+	 * An element that has no explicit label takes its text from <c>&lt;prefix&gt;.col.&lt;id&gt;</c> (columns),
+	 * <c>&lt;prefix&gt;.preset.&lt;id&gt;</c> (saved filters) or <c>&lt;prefix&gt;.action.&lt;id&gt;</c> (row
+	 * actions).  An element's <c>labelKey(segment)</c> replaces the <c>&lt;id&gt;</c> part of its key; an explicit
+	 * <c>label(...)</c> always wins.  A key the source does not have leaves the element's label at its id, and the
+	 * missed key is listed by {@link #unresolvedLabelKeys()} so a test can fail on it.
+	 *
+	 * <p>
+	 * The position of this call in the builder chain does not matter: elements already added are resolved now and
+	 * later ones as they are added.  Calling it again re-resolves only the labels that an earlier call derived.
+	 * Text that is not a column, preset or action label (confirm text, tabs, dialogs, titles) is not touched.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	TableSpec.<jsm>create</jsm>(<js>"contacts"</js>)
+	 * 		.labels(<jv>source</jv>, <js>"app.contacts"</js>)
+	 * 		.columns(Column.<jsm>create</jsm>(<js>"accountName"</js>).labelKey(<js>"account"</js>));  <jc>// app.contacts.col.account</jc>
+	 * </p>
+	 *
+	 * @param source Where labels come from.  Must not be <jk>null</jk>.
+	 * @param prefix The key prefix of this table.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalArgumentException If {@code source} is <jk>null</jk> or {@code prefix} is <jk>null</jk> or blank.
+	 */
+	public TableSpec labels(LabelSource source, String prefix) {
+		if (source == null)
+			throw iaex("TableSpec '%s' labels source must not be null.", id);
+		if (ib(prefix))
+			throw iaex("TableSpec '%s' labels prefix must not be null or blank.", id);
+		labelSource = source;
+		labelPrefix = prefix;
+		unresolvedLabelKeys.clear();
+		columns.forEach(this::resolveLabel);
+		filterPresets.forEach(this::resolveLabel);
+		rowActions.forEach(this::resolveLabel);
+		resolveBulkLabels();
+		return this;
+	}
+
+	/**
+	 * Returns the label keys that {@link #labels(LabelSource, String)} could not find in its source.
+	 *
+	 * <p>
+	 * Each listed element kept its id as its label.  The list is empty when every key resolved or when no
+	 * {@code labels(...)} was set.
+	 *
+	 * @return An unmodifiable list of full keys, in the order they were looked up.
+	 */
+	public List<String> unresolvedLabelKeys() {
+		return List.copyOf(unresolvedLabelKeys);
+	}
+
+	private String lookupLabel(String family, String segment) {
+		var key = labelPrefix + '.' + family + '.' + segment;
+		var v = labelSource.find(key);
+		if (ib(v)) {
+			unresolvedLabelKeys.add(key);
+			return null;
+		}
+		return v;
+	}
+
+	private void resolveLabel(Column c) {
+		if (labelSource == null || c.labelIsExplicit())
+			return;
+		var v = lookupLabel("col", c.labelKey() != null ? c.labelKey() : c.name());
+		c.derivedLabel(v != null ? v : c.name());
+	}
+
+	private void resolveLabel(FilterPreset p) {
+		if (labelSource == null || p.labelIsExplicit())
+			return;
+		var v = lookupLabel("preset", p.labelKey() != null ? p.labelKey() : p.id());
+		p.derivedLabel(v != null ? v : p.id());
+	}
+
+	private void resolveLabel(RowAction a) {
+		if (labelSource == null || a.labelIsExplicit())
+			return;
+		var v = lookupLabel("action", a.labelKey() != null ? a.labelKey() : a.id);
+		a.derivedLabel(v != null ? v : a.id);
+	}
+
+	private void resolveBulkLabels() {
+		if (bulk != null && bulk.actions != null)
+			bulk.actions.forEach(this::resolveLabel);
+	}
+
+	private void validateLabelKeys() {
+		for (var c : columns)
+			checkLabelKey("Column", c.name(), c.labelKey(), c.labelIsExplicit());
+		for (var p : filterPresets)
+			checkLabelKey("FilterPreset", p.id(), p.labelKey(), p.labelIsExplicit());
+		for (var a : rowActions)
+			checkLabelKey("RowAction", a.id, a.labelKey(), a.labelIsExplicit());
+		if (bulk != null && bulk.actions != null)
+			for (var a : bulk.actions)
+				checkLabelKey("RowAction", a.id, a.labelKey(), a.labelIsExplicit());
+	}
+
+	private void checkLabelKey(String kind, String elementId, String labelKey, boolean explicitLabel) {
+		if (labelKey == null)
+			return;
+		if (labelSource == null)
+			throw isex("%s '%s' sets labelKey '%s' but TableSpec '%s' has no labels(...).", kind, elementId, labelKey, id);
+		if (explicitLabel)
+			throw isex("%s '%s' sets both label and labelKey '%s'; use one.", kind, elementId, labelKey);
 	}
 
 	/**
@@ -453,7 +569,10 @@ public final class TableSpec implements Handled<TableSpec> {
 	 * @return This object.
 	 */
 	public TableSpec rowActions(RowAction...actions) {
-		rowActions.addAll(List.of(actions));
+		for (var a : actions) {
+			rowActions.add(a);
+			resolveLabel(a);
+		}
 		return this;
 	}
 
@@ -464,7 +583,10 @@ public final class TableSpec implements Handled<TableSpec> {
 	 * @return This object.
 	 */
 	public TableSpec rowActions(List<RowAction> actions) {
-		rowActions.addAll(actions);
+		for (var a : actions) {
+			rowActions.add(a);
+			resolveLabel(a);
+		}
 		return this;
 	}
 
@@ -595,6 +717,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	 */
 	public TableSpec bulk(BulkMutateDef value) {
 		bulk = value;
+		resolveBulkLabels();
 		return this;
 	}
 
@@ -1218,6 +1341,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	 */
 	public TableSpec filterPreset(FilterPreset preset) {
 		filterPresets.add(rnn(preset));
+		resolveLabel(preset);
 		return this;
 	}
 
@@ -1305,6 +1429,7 @@ public final class TableSpec implements Handled<TableSpec> {
 			throw isex("TableSpec '%s' requires dataUrl.", id);
 		if (columns.isEmpty())
 			throw isex("TableSpec '%s' requires at least one column.", id);
+		validateLabelKeys();
 		var names = columns.stream().map(Column::name).toList();
 		for (var o : defaultOrder)
 			if (! names.contains(o.get("key")))

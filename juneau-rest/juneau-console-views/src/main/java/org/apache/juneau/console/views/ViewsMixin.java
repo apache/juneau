@@ -52,24 +52,13 @@ import org.apache.juneau.console.widgets.*;
  * {@code chrome.css} themes the same {@code .tag.<domain>.<value>} classes when present, but this module takes
  * <b>no</b> dependency on it.
  *
- * <h2 class='section'>Relocated: two assets now ship in the widget module</h2>
+ * <h2 class='section'>Calendar assets live in the widget module:</h2>
  * <p>
- * {@code juneau-calendar.js} and {@code juneau-calendar.css} are widget runtimes, not
- * table runtimes, and their bytes now live in {@code juneau-console-widgets} beside the bean contracts that
- * drive them.  {@link WidgetsMixin} is where a new application gets them.
- *
- * <p>
- * This mixin keeps a <b>deprecated</b> mount and path constant for each of the two so that an existing
- * {@code @Rest(mixins=ViewsMixin.class)} application keeps working with no change: the mount reads the widget
- * module's bytes off the classpath (that module is a compile-scope dependency of this one) rather than holding a
- * second copy, so the body and the cache-buster are identical to what {@link WidgetsMixin} serves.  Composing both
- * mixins is therefore harmless.
- *
- * <p>
- * The relocation does <b>not</b> make that script standalone: it still resolves glyphs through this module's
- * {@code juneau-icons.js} and pushes its popovers onto the ONE shared layer stack {@code juneau-views.js} publishes.
- * A page loading the widget calendar runtime must still load this module's {@code juneau-icons.js} and
- * {@code juneau-views.js} first.
+ * {@code juneau-calendar.js} and {@code juneau-calendar.css} are widget runtimes, not table runtimes, and their
+ * bytes live in {@code juneau-console-widgets} beside the bean contracts that drive them.  Compose
+ * {@link WidgetsMixin} to serve them.  The runtime still resolves glyphs through this module's
+ * {@code juneau-icons.js} and pushes its popovers onto the ONE shared layer stack {@code juneau-views.js}
+ * publishes, so a page loading it must load those two first.
  *
  * <h2 class='section'>Cache-busting + versioned URLs:</h2>
  * <p>
@@ -349,35 +338,6 @@ public class ViewsMixin {
 	public static final String CONFIG_CSS_PATH = "/juneau-config.css";
 
 	/**
-	 * The URL path at which the opt-in reusable-calendar runtime is served (relative to the host mount).  A page
-	 * with no calendar never loads it.
-	 *
-	 * <h4 class='section'>Load order is a contract, not a preference:</h4>
-	 * <p>
-	 * This {@code <script>} MUST come after {@code juneau-views.js}.  The calendar's {@code "+N more"} popover is
-	 * pushed onto the ONE shared layer stack that {@code juneau-views.js} publishes, so that Escape, focus return
-	 * and z-order are the same as every other layer in the page.  The calendar deliberately defines no second
-	 * stack of its own: if the shared one is absent it fails loud (console error plus a visible in-cell refusal)
-	 * rather than quietly opening a popover nothing can dismiss.
-	 *
-	 * @deprecated The calendar runtime now ships in the widget module; compose
-	 * 	{@link WidgetsMixin} and use its constant of the same name.  This one
-	 * 	remains only so that an application composing this mixin alone keeps serving the asset at the same URL.
-	 */
-	@Deprecated(since = "10.0.0", forRemoval = false)
-	public static final String CALENDAR_JS_PATH = "/juneau-calendar.js";
-
-	/**
-	 * The URL path at which the opt-in reusable-calendar stylesheet is served (relative to the host mount).
-	 *
-	 * @deprecated The calendar stylesheet now ships in the widget module; compose
-	 * 	{@link WidgetsMixin} and use its constant of the same name.  This one
-	 * 	remains only so that an application composing this mixin alone keeps serving the asset at the same URL.
-	 */
-	@Deprecated(since = "10.0.0", forRemoval = false)
-	public static final String CALENDAR_CSS_PATH = "/juneau-calendar.css";
-
-	/**
 	 * The URL path at which the console shell runtime is served (relative to the host mount).
 	 *
 	 * <p>
@@ -510,17 +470,12 @@ public class ViewsMixin {
 	static final String CONFIG_CSS_RESOURCE = "/org/apache/juneau/views/juneau-config.css";
 
 	/**
-	 * Classpath location of the reusable-calendar runtime, which the <b>widget</b> module now ships.
-	 *
-	 * <p>
-	 * The two widget-owned assets below are read out of the widget module's classpath (a compile-scope dependency of
-	 * this one), never copied into this module's resources.  Reading rather than copying is what makes this mixin's
-	 * deprecated accessor serve the same bytes the widget mixin serves, and it is why the absent-from-this-module
-	 * guard in the serving test can assert a move rather than a duplication.
+	 * Classpath location of the reusable-calendar runtime, which the <b>widget</b> module ships.  This module serves
+	 * no mount for it; the constant lets this module's own tests load the runtime next to {@code juneau-views.js}.
 	 */
 	static final String CALENDAR_JS_RESOURCE = "/org/apache/juneau/widgets/juneau-calendar.js";
 
-	/** Classpath location of the reusable-calendar stylesheet, which the widget module now ships (see {@link #CALENDAR_JS_RESOURCE}). */
+	/** Classpath location of the reusable-calendar stylesheet, which the widget module ships (see {@link #CALENDAR_JS_RESOURCE}). */
 	static final String CALENDAR_CSS_RESOURCE = "/org/apache/juneau/widgets/juneau-calendar.css";
 
 	/** Content type emitted for the JavaScript assets. */
@@ -541,20 +496,6 @@ public class ViewsMixin {
 	 * class's javadoc's version-anchor section).
 	 */
 	private static final ClasspathAssetCache ASSET_CACHE = new ClasspathAssetCache(ViewsMixin.class);
-
-	/**
-	 * The same helper, but anchored on the <b>widget</b> mixin, for the two assets that module now ships and this
-	 * one only keeps deprecated mounts for.
-	 *
-	 * <p>
-	 * The anchor governs two things: which classpath the bytes are read from (irrelevant here &mdash; the widget
-	 * module is a compile-scope dependency, so either anchor finds the same bytes) and which module's
-	 * implementation version the {@code ?v=<buildVersion>-<hash8>} cache-buster carries.  Anchoring the relocated
-	 * two on the widget mixin makes this mixin's deprecated URL for an asset <b>byte-identical</b> to the widget
-	 * mixin's URL for it, buster included, rather than merely serving the same body behind two differently-versioned
-	 * URLs.  A page that mixes both mixins therefore cannot end up caching the same script twice.
-	 */
-	private static final ClasspathAssetCache WIDGET_ASSET_CACHE = new ClasspathAssetCache(WidgetsMixin.class);
 
 	/**
 	 * The same helper, but anchored on the <b>console-ui</b> mixin, for the console shell script that module ships
@@ -954,7 +895,7 @@ public class ViewsMixin {
 	 * @param path One of the asset path constants ({@link #VIEWS_JS_PATH}, {@link #RIBBON_JS_PATH},
 	 * 	{@link #BUS_JS_PATH}, {@link #RENDERS_JS_PATH}, {@link #VIEWS_CSS_PATH}, {@link #ICONS_JS_PATH}, {@link #SYMBOLS_SVG_PATH},
 	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #ROWCACHE_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
-	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
+	 * 	{@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
 	 * @return The servlet-relative asset URL with the version+content-hash cache-buster appended.
 	 */
 	public static String viewAssetUrl(String path) {
@@ -978,47 +919,11 @@ public class ViewsMixin {
 	 * @param path One of the asset path constants ({@link #VIEWS_JS_PATH}, {@link #RIBBON_JS_PATH},
 	 * 	{@link #BUS_JS_PATH}, {@link #RENDERS_JS_PATH}, {@link #VIEWS_CSS_PATH}, {@link #ICONS_JS_PATH}, {@link #SYMBOLS_SVG_PATH},
 	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #ROWCACHE_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
-	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
+	 * 	{@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
 	 * @return The absolute asset URL with the version+content-hash cache-buster appended.
 	 */
 	public static String viewAssetUrl(RestRequest req, String path) {
 		return req.getUriResolver().resolve("servlet:" + path) + cacheFor(path).cacheBuster(resourceFor(path));
-	}
-
-	/**
-	 * [GET /juneau-calendar.js] &mdash; serve the opt-in reusable-calendar runtime from the widget module's classpath.
-	 *
-	 * @return The calendar runtime as a JavaScript {@link HttpResource}.
-	 * @deprecated Compose {@link WidgetsMixin} instead, which ships these bytes.  This mount stays so that an
-	 * 	application composing only this mixin keeps serving the asset at the same URL with the same body.
-	 */
-	@Deprecated(since = "10.0.0", forRemoval = false)
-	@RestGet(
-		path=CALENDAR_JS_PATH,
-		summary="Juneau reusable-calendar runtime (relocated)",
-		description="Deprecated compatibility mount. The calendar runtime now ships in juneau-console-widgets; these bytes are read from that module and are identical to the ones WidgetsMixin serves.",
-		swagger=@OpSwagger(ignore=true)
-	)
-	public HttpResource getCalendarScript() {
-		return WIDGET_ASSET_CACHE.serve(CALENDAR_JS_RESOURCE, JS_CONTENT_TYPE, CACHE_CONTROL);
-	}
-
-	/**
-	 * [GET /juneau-calendar.css] &mdash; serve the opt-in reusable-calendar stylesheet from the widget module's classpath.
-	 *
-	 * @return The calendar stylesheet as a CSS {@link HttpResource}.
-	 * @deprecated Compose {@link WidgetsMixin} instead, which ships these bytes.  This mount stays so that an
-	 * 	application composing only this mixin keeps serving the asset at the same URL with the same body.
-	 */
-	@Deprecated(since = "10.0.0", forRemoval = false)
-	@RestGet(
-		path=CALENDAR_CSS_PATH,
-		summary="Juneau reusable-calendar stylesheet (relocated)",
-		description="Deprecated compatibility mount. The calendar stylesheet now ships in juneau-console-widgets; these bytes are read from that module and are identical to the ones WidgetsMixin serves.",
-		swagger=@OpSwagger(ignore=true)
-	)
-	public HttpResource getCalendarStylesheet() {
-		return WIDGET_ASSET_CACHE.serve(CALENDAR_CSS_RESOURCE, CSS_CONTENT_TYPE, CACHE_CONTROL);
 	}
 
 	/**
@@ -1094,13 +999,10 @@ public class ViewsMixin {
 	}
 
 	/**
-	 * Selects the cache that owns the given asset path: the two relocated widget assets hash and version through
-	 * the widget module's cache (see {@link #WIDGET_ASSET_CACHE}), the DataTables glue through the datatables
+	 * Selects the cache that owns the given asset path: the DataTables glue through the datatables
 	 * module's (see {@link #DATATABLES_ASSET_CACHE}), everything else through this module's own.
 	 */
 	private static ClasspathAssetCache cacheFor(String path) {
-		if (eqa(path, CALENDAR_JS_PATH, CALENDAR_CSS_PATH))
-			return WIDGET_ASSET_CACHE;
 		if (eq(path, DATATABLES_JS_PATH))
 			return DATATABLES_ASSET_CACHE;
 		return ASSET_CACHE;
@@ -1136,8 +1038,6 @@ public class ViewsMixin {
 		if (eq(path, RUN_VIEW_JS_PATH)) return RUN_VIEW_JS_RESOURCE;
 		if (eq(path, CONFIG_JS_PATH)) return CONFIG_JS_RESOURCE;
 		if (eq(path, CONFIG_CSS_PATH)) return CONFIG_CSS_RESOURCE;
-		if (eq(path, CALENDAR_JS_PATH)) return CALENDAR_JS_RESOURCE;
-		if (eq(path, CALENDAR_CSS_PATH)) return CALENDAR_CSS_RESOURCE;
 		if (eq(path, DATATABLES_JS_PATH)) return DATATABLES_JS_RESOURCE;
 		throw new IllegalArgumentException("Unknown asset path: " + path);
 	}

@@ -35,6 +35,7 @@ import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.httppart.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
+import org.apache.juneau.marshall.xml.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -323,6 +324,41 @@ class SerializerSession_Test extends TestBase {
 		var bean = new BeanWithNullField();
 		var json = s.write(bean);
 		assertTrue(json.contains("\"a\""));  // null kept.
+	}
+
+	@Test void c05_trimEmptyCollections_primitiveArrays_json() throws Exception {
+		var s = JsonSerializer.create().trimEmptyCollections().build();
+		var bean = new BeanWithPrimitiveArrays();
+		bean.emptyBytes = new byte[0];
+		bean.bytes = new byte[]{1, 2};
+		bean.emptyInts = new int[0];
+		bean.ints = new int[]{3};
+		var json = s.write(bean);
+		assertFalse(json.contains("\"emptyBytes\""));
+		assertFalse(json.contains("\"emptyInts\""));
+		assertTrue(json.contains("\"bytes\""));
+		assertTrue(json.contains("\"ints\""));
+	}
+
+	@Test void c06_trimEmptyCollections_primitiveArrays_xml() throws Exception {
+		var s = XmlSerializer.create().trimEmptyCollections().build();
+		var bean = new BeanWithPrimitiveArrays();
+		bean.emptyBytes = new byte[0];
+		bean.bytes = new byte[]{1, 2};
+		bean.emptyInts = new int[0];
+		bean.ints = new int[]{3};
+		var xml = s.write(bean);
+		assertFalse(xml.contains("emptyBytes"));
+		assertFalse(xml.contains("emptyInts"));
+		assertTrue(xml.contains("bytes"));
+		assertTrue(xml.contains("ints"));
+	}
+
+	public static class BeanWithPrimitiveArrays {
+		public byte[] emptyBytes;
+		public byte[] bytes;
+		public int[] emptyInts;
+		public int[] ints;
 	}
 
 	public static class BeanWithArrays {

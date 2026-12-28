@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.time.*;
 import java.util.*;
 import java.util.function.*;
 import java.util.regex.*;
@@ -27,10 +28,12 @@ import java.util.stream.*;
 
 import org.apache.juneau.commons.http.*;
 import org.apache.juneau.marshall.collections.*;
+import org.apache.juneau.marshall.marshaller.Html;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.console.*;
 import org.apache.juneau.rest.server.view.freemarker.*;
 import org.apache.juneau.console.views.*;
+import org.apache.juneau.console.widgets.*;
 
 import freemarker.template.*;
 
@@ -542,6 +545,66 @@ public final class PageSpec implements Handled<PageSpec> {
 		if (nn(title))
 			c.title(title);
 		addCard(c);
+		return this;
+	}
+
+	/**
+	 * Adds a calendar card: the server-painted month for the given definition, in an html card whose id is the
+	 * definition's {@link CalendarDef#id}.
+	 *
+	 * <p>
+	 * The markup comes from {@link CalendarEmitter}, with today taken from the system UTC clock and the month title in
+	 * English.  The {@code views} and {@code calendar} toolkit packs are added (in that order) when the page does not
+	 * list them already, so the {@code juneau-calendar.js} runtime hydrates the card without a separate
+	 * {@link #toolkit(String...)} call.  The shell initializes the calendar once it inserts the card.
+	 *
+	 * @param def The calendar definition.  Must not be <jk>null</jk> and must pass {@link CalendarDef#validate()}.
+	 * @return This object.
+	 * @throws IllegalArgumentException If the definition is <jk>null</jk> or invalid.
+	 */
+	public PageSpec calendar(CalendarDef def) {
+		return calendar(def, null);
+	}
+
+	/**
+	 * Adds a calendar card, letting the caller set the card's title, size and other options.
+	 *
+	 * <p>
+	 * The consumer may not set a {@code src} or a {@code template}; the card's body is the calendar markup.
+	 *
+	 * @param def The calendar definition.  See {@link #calendar(CalendarDef)}.
+	 * @param card Applied to the card before it is added.  May be <jk>null</jk>.
+	 * @return This object.
+	 * @throws IllegalArgumentException If the definition is <jk>null</jk> or invalid, or the consumer sets a body.
+	 */
+	public PageSpec calendar(CalendarDef def, Consumer<CardSpec> card) {
+		return calendar(def, Clock.systemUTC(), Locale.ENGLISH, card);
+	}
+
+	/**
+	 * Adds a calendar card using the given clock and title locale.
+	 *
+	 * <p>
+	 * The clock supplies today's date and the month shown when the definition sets no initial month; the locale
+	 * governs only the month and year title.  Use this overload when the page is built per request and should follow
+	 * the request's locale, or when a test needs a fixed date.
+	 *
+	 * @param def The calendar definition.  See {@link #calendar(CalendarDef)}.
+	 * @param clock The clock.  Must not be <jk>null</jk>.
+	 * @param locale The title locale.  Must not be <jk>null</jk>.
+	 * @param card Applied to the card before it is added.  May be <jk>null</jk>.
+	 * @return This object.
+	 * @throws IllegalArgumentException If the definition is <jk>null</jk> or invalid, or the consumer sets a body.
+	 */
+	public PageSpec calendar(CalendarDef def, Clock clock, Locale locale, Consumer<CardSpec> card) {
+		if (def == null)
+			throw iaex("PageSpec.calendar requires a non-null definition.");
+		if (clock == null || locale == null)
+			throw iaex("PageSpec.calendar id '%s' requires a non-null clock and locale.", def.id);
+		html0(def.id, null, Html.of(CalendarEmitter.of(def, clock, locale)), card);
+		for (var pack : List.of(ToolkitPackRegistry.PACK_VIEWS, ToolkitPackRegistry.PACK_CALENDAR))
+			if (! toolkits.contains(pack))
+				toolkits.add(pack);
 		return this;
 	}
 

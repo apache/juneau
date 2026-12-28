@@ -470,6 +470,13 @@ class DatatablesCardType_Test extends TestBase {
 		assertEquals(Json5.of(viaBuilder.get("config")), Json5.of(viaCard.get("config")));
 	}
 
+	@Test void a08b_requiredPacks_calendarTabNeedsCalendar() {
+		var calTab = JsonMap.of("table", Map.of("detail", Map.of("tabs", List.of(Map.of("kind", "calendar")))));
+		assertEquals(List.of("calendar"), h.requiredPacks(calTab));
+		var noCal = JsonMap.of("table", Map.of("detail", Map.of("tabs", List.of(Map.of("kind", "fields")))));
+		assertEquals(List.of(), h.requiredPacks(noCal));
+	}
+
 	@Test void a08_requiredPacks_jobLogRegionNeedsJoblog() {
 		assertEquals(List.of("joblog"), h.requiredPacks(JsonMap.of("table", Map.of("detail", Map.of("region", Map.of("populate", "job-log"))))));
 		assertEquals(List.of(), h.requiredPacks(JsonMap.of("table", Map.of("detail", Map.of("region", Map.of("populate", "p"))))));

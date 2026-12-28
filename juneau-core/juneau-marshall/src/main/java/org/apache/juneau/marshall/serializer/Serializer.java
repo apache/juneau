@@ -172,6 +172,56 @@ public class Serializer extends MarshallingTraverseContext {
 		}
 
 		/**
+		 * Inherits the settings of another serializer.
+		 *
+		 * <p>
+		 * Lets a serializer of one format delegate part of its work to a serializer of another format and have the
+		 * delegate behave like the original for the same data.
+		 * The following are copied:
+		 * <ul>
+		 * 	<li>The marshalling context (swaps, bean dictionary, date and binary formats, visibilities, etc.).
+		 * 	<li>The serializer settings {@link #addBeanTypes() addBeanTypes}, {@link #addRootType() addRootType},
+		 * 		{@link #keepNullProperties() keepNullProperties}, {@link #nonDefault() nonDefault},
+		 * 		{@link #sortCollections() sortCollections}, {@link #sortMaps() sortMaps},
+		 * 		{@link #trimEmptyCollections() trimEmptyCollections}, {@link #trimEmptyMaps() trimEmptyMaps},
+		 * 		{@link #trimStrings() trimStrings}, the URI settings and the listener.
+		 * 	<li>The traversal settings <c>maxDepth</c>, <c>initialDepth</c>, <c>detectRecursions</c> and <c>ignoreRecursions</c>.
+		 * </ul>
+		 * <p>
+		 * The media types ({@link #produces(String) produces} and {@link #accept(String) accept}) and every setting that is
+		 * specific to the serializer's own format (such as whitespace or quote characters) are not copied.
+		 *
+		 * <h4 class='section'>Example:</h4>
+		 * <p class='bjava'>
+		 * 	<jc>// A JSON5 serializer that shares the settings of an existing serializer.</jc>
+		 * 	Json5Serializer <jv>json5</jv> = Json5Serializer.<jsm>create</jsm>().inheritFrom(<jv>serializer</jv>).build();
+		 * </p>
+		 *
+		 * @param from The serializer to inherit from.
+		 * 	<br>Cannot be <jk>null</jk>.
+		 * @return This object.
+		 */
+		public SELF inheritFrom(Serializer from) {
+			reqnn("from", from);
+			marshallingContext(from.getMarshallingContext());
+			copyTraverseSettings(from);
+			addBeanTypes = from.addBeanTypes;
+			addRootType = from.addRootType;
+			keepNullProperties = from.keepNullProperties;
+			nonDefault = from.nonDefault;
+			sortCollections = from.sortCollections;
+			sortMaps = from.sortMaps;
+			trimEmptyCollections = from.trimEmptyCollections;
+			trimEmptyMaps = from.trimEmptyMaps;
+			trimStrings = from.trimStrings;
+			uriContext = from.getUriContext();
+			uriRelativity = from.getUriRelativity();
+			uriResolution = from.getUriResolution();
+			listener = from.listener;
+			return self();
+		}
+
+		/**
 		 * 	Specifies the accept media types that the serializer can handle.
 		 *
 		 * 	<p>

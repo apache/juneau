@@ -46,4 +46,38 @@ public @interface JavaProps {
 	 * @return The annotation value.
 	 */
 	String[] description() default {};
+
+	/**
+	 * Collapse option.
+	 *
+	 * <p>
+	 * Specifies whether {@link JavaPropsSerializer} writes the annotated value as one collapsed
+	 * <c>key=<jv>json5</jv></c> line, or as one line per scalar leaf.
+	 *
+	 * <p>
+	 * On a class, applies to every value of that class.
+	 * On a field, getter or setter, applies to that property's value and, unless a lower annotation says otherwise, to
+	 * everything below it.
+	 * A property annotation wins over a class annotation, and either wins over the builder setting
+	 * {@link JavaPropsSerializer.Builder#collapseValues(boolean) collapseValues(boolean)}.
+	 *
+	 * <p>
+	 * Only arrays, collections, maps and beans can be collapsed.
+	 * The root of the document is never collapsed.
+	 * An annotation on a value that sits below a collapsed value has no effect, because the whole subtree is written as
+	 * the collapsed value's JSON5 text.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	<jk>public class</jk> Matrix {
+	 *
+	 * 		<jc>// Written as: cells=[[1,2],[3,4]]</jc>
+	 * 		<ja>@JavaProps</ja>(collapseValues=JavaPropsCollapse.<jsf>ALWAYS</jsf>)
+	 * 		<jk>public int</jk>[][] <jf>cells</jf> = {{1,2},{3,4}};
+	 * 	}
+	 * </p>
+	 *
+	 * @return The annotation value.
+	 */
+	JavaPropsCollapse collapseValues() default JavaPropsCollapse.NOT_SET;
 }

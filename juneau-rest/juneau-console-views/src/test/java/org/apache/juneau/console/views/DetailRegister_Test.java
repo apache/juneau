@@ -93,4 +93,14 @@ class DetailRegister_Test {
 		assertEquals("Loading...", String.valueOf(r.get("promise_loading")).replace("\u2026", "..."));
 		assertEquals("Nothing here", r.get("promise_empty"));
 	}
+
+	@Test void c01_calendarTab_builtThenInitialised() {
+		var r = report();
+		assertEquals("build:visits:s-7,init:visits", r.get("cal_calls"));
+		assertEquals(true, r.get("cal_mounted"));
+	}
+
+	@Test void c02_calendarTab_withoutRuntime_showsError() {
+		assertEquals("The calendar runtime is not loaded.", report().get("calMissing_status"));
+	}
 }

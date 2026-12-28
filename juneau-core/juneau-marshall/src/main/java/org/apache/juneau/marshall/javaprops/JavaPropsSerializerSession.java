@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.lang.reflect.*;
 import java.time.*;
 import java.time.temporal.*;
 import java.util.*;
@@ -94,7 +95,7 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
 		var w = new JavaPropsWriter(out.getWriter(), ctx.asciiEscape, ctx.spacedSeparator);
 		if (nn(o))
-			writeAnything(w, o, getExpectedRootType(o), "root", null, new ArrayList<>());
+			writeAnything(w, o, getExpectedRootType(o), "root", null, new ArrayList<>(), ctx.collapseValues);
 		w.flush();
 	}
 
@@ -110,7 +111,63 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 		}
 	}
 
-	private void writeAnything(JavaPropsWriter w, Object o, ClassMeta<?> eType, String attrName, BeanPropertyMeta pMeta, List<Object> path) throws SerializeException {
+	/**
+	 * Resolves whether the value being written is collapsed.
+	 *
+	 * <p>
+	 * Precedence: the bean property annotation, then the class annotation, then the enclosing value's setting
+	 * (which starts as the builder setting at the root).
+	 */
+	private boolean effectiveCollapse(BeanPropertyMeta pMeta, ClassMeta<?> aType, boolean inherited) {
+		var p = ctx.getJavaPropsBeanPropertyMeta(pMeta).getCollapseValues();
+		if (p != JavaPropsCollapse.NOT_SET)
+			return p == JavaPropsCollapse.ALWAYS;
+		var c = ctx.getJavaPropsClassMeta(aType).getCollapseValues();
+		if (c != JavaPropsCollapse.NOT_SET)
+			return c == JavaPropsCollapse.ALWAYS;
+		return inherited;
+	}
+
+	/**
+	 * Writes a container value as one collapsed JSON5 entry, if collapsing applies.
+	 *
+	 * <p>
+	 * The root (empty path) is never collapsed.
+	 * A fresh nested session is used for each value and takes this session's per-call settings.
+	 *
+	 * @return <jk>true</jk> if the value was written.
+	 */
+	private boolean tryCollapse(JavaPropsWriter w, Object o, String typeName, List<Object> path, boolean on) throws SerializeException {
+		if (! on || path.isEmpty())
+			return false;
+		if (isTrimmedEmpty(o))
+			return true;  // trimEmptyCollections/trimEmptyMaps drop the entry before it is collapsed.
+		var b = ctx.getCollapseSerializer().createSession()
+			.keepNullProperties(isKeepNullProperties())
+			.trimStrings(isTrimStrings())
+			.sortCollections(isSortCollections())
+			.sortMaps(isSortMaps())
+			.addBeanTypes(isAddBeanTypes())
+			.nonDefault(isNonDefault())
+			.addRootType(nn(typeName))
+			.uriContext(getUriContext());
+		try {
+			entry(w, path, b.build().write(o));
+		} catch (SerializeException e) {
+			throw new SerializeException(this, e);
+		}
+		return true;
+	}
+
+	private boolean isTrimmedEmpty(Object o) {
+		if (o instanceof Collection c)
+			return c.isEmpty() && isTrimEmptyCollections();
+		if (o instanceof Map m)
+			return m.isEmpty() && isTrimEmptyMaps();
+		return o.getClass().isArray() && Array.getLength(o) == 0 && isTrimEmptyCollections();
+	}
+
+	private void writeAnything(JavaPropsWriter w, Object o, ClassMeta<?> eType, String attrName, BeanPropertyMeta pMeta, List<Object> path, boolean collapse) throws SerializeException {
 
 		if (o == null) {
 			entry(w, path, null);
@@ -134,6 +191,8 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 			aType = getClassMetaForObject(o, object());
 		}
 
+		var pre = o;  // The unwrapped, pre-swap value; a collapsed value is handed to the nested serializer, which applies swaps itself.
+		var on = effectiveCollapse(pMeta, aType, collapse);
 		var sType = aType;
 		var typeName = getBeanTypeName(this, eType, aType, pMeta);
 
@@ -148,19 +207,24 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 
 		if (o == null || (sType.isChar() && ((Character)o).charValue() == 0))
 			entry(w, path, null);
-		else if (sType.isBean())
-			writeBeanMap(w, toBeanMap(o), typeName, path);
-		else if (sType.isMap()) {
-			if (sType.isBeanMap())
-				writeBeanMap(w, (BeanMap)o, typeName, path);
+		else if (sType.isBean()) {
+			if (! tryCollapse(w, pre, typeName, path, on))
+				writeBeanMap(w, toBeanMap(o), typeName, path, on);
+		} else if (sType.isMap()) {
+			if (tryCollapse(w, pre, typeName, path, on)) {
+				// Written as one collapsed entry.
+			} else if (sType.isBeanMap())
+				writeBeanMap(w, (BeanMap)o, typeName, path, on);
 			else
-				writeMap(w, (Map)o, eType, path);
+				writeMap(w, (Map)o, eType, path, on);
 		} else if (sType.isCollection()) {
-			writeCollection(w, (Collection)o, eType, path);
+			if (! tryCollapse(w, pre, typeName, path, on))
+				writeCollection(w, (Collection)o, eType, path, on);
 		} else if (sType.isByteArray()) {
 			entry(w, path, BinaryFormat.BASE64.format((byte[])o));
 		} else if (sType.isArray()) {
-			writeCollection(w, toList(sType.inner(), o), eType, path);
+			if (! tryCollapse(w, pre, typeName, path, on))
+				writeCollection(w, toList(sType.inner(), o), eType, path, on);
 		} else if (sType.isBoolean() || sType.isNumber()) {
 			entry(w, path, o.toString());
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {
@@ -176,7 +240,8 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 		} else if (sType.isPeriod()) {
 			entry(w, path, writePeriod((Period)o));
 		} else if (sType.isStreamable()) {
-			writeCollection(w, toListFromStreamable(o, sType), eType, path);
+			if (! tryCollapse(w, pre, typeName, path, on))
+				writeCollection(w, toListFromStreamable(o, sType), eType, path, on);
 		} else {
 			entry(w, path, toString(o));
 		}
@@ -184,7 +249,7 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 		pop();
 	}
 
-	private void writeBeanMap(JavaPropsWriter w, BeanMap<?> m, String typeName, List<Object> path) throws SerializeException {
+	private void writeBeanMap(JavaPropsWriter w, BeanMap<?> m, String typeName, List<Object> path, boolean collapse) throws SerializeException {
 
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 
@@ -210,7 +275,7 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 			var cMeta = (ClassMeta<?>)x.getBeanInfo();
 			var key = x.getName();
 			path.add(key);
-			writeAnything(w, x.getValue(), cMeta, key, x.getMeta(), path);
+			writeAnything(w, x.getValue(), cMeta, key, x.getMeta(), path, collapse);
 			path.remove(path.size() - 1);
 		}
 	}
@@ -218,19 +283,19 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 	@SuppressWarnings({
 		"java:S5413" // remove(int) pops the path element pushed above by index; the loop index is unaffected.
 	})
-	private void writeCollection(JavaPropsWriter w, Collection c, ClassMeta<?> type, List<Object> path) throws SerializeException {
+	private void writeCollection(JavaPropsWriter w, Collection c, ClassMeta<?> type, List<Object> path, boolean collapse) throws SerializeException {
 		var elementType = type.getElementType();
 		List<Object> l = listOfSize(c.size());
 		c = sort(c);
 		l.addAll(c);
 		for (var i = 0; i < l.size(); i++) {
 			path.add(i);
-			writeAnything(w, l.get(i), elementType, "<iterator>", null, path);
+			writeAnything(w, l.get(i), elementType, "<iterator>", null, path, collapse);
 			path.remove(path.size() - 1);
 		}
 	}
 
-	private void writeMap(JavaPropsWriter w, Map m, ClassMeta<?> type, List<Object> path) throws SerializeException {
+	private void writeMap(JavaPropsWriter w, Map m, ClassMeta<?> type, List<Object> path, boolean collapse) throws SerializeException {
 
 		var keyType = type.getKeyType();
 		var valueType = type.getValueType();
@@ -247,7 +312,7 @@ public class JavaPropsSerializerSession extends WriterSerializerSession {
 			if (isTrimStrings())
 				key = key.trim();
 			path.add(key);
-			writeAnything(w, value, valueType, key, null, path);
+			writeAnything(w, value, valueType, key, null, path, collapse);
 			path.remove(path.size() - 1);
 		}
 	}

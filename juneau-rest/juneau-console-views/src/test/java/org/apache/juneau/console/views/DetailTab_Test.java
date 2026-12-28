@@ -21,9 +21,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.console.widgets.*;
+import org.apache.juneau.console.widgets.EventCategory.*;
 import org.junit.jupiter.api.*;
 
-/** {@link DetailTab}: the four tab kinds, id grammar, per-kind validation and the count API. */
+/** {@link DetailTab}: the five tab kinds, id grammar, per-kind validation and the count API. */
 @SuppressWarnings("unchecked")
 class DetailTab_Test extends TestBase {
 
@@ -94,6 +96,53 @@ class DetailTab_Test extends TestBase {
 		assertEquals("[id, kind, title, icon, columns, fields, emptyText, refreshOnPoll]", m.keySet().toString());
 	}
 
+	private static CalendarDef calendarDef() {
+		return CalendarDef.create().id("visits").endpoint("/pets/{id}/visits/{year}/{month}")
+			.categories(EventCategory.create().id("checkup").label("Check-up").color(CategoryColor.BLUE).description("Routine"))
+			.events(CalendarEvent.create().id("e1").title("Vaccine").start("2026-08-04").categoryId("checkup"))
+			.initial(2026, 8).weekStart(CalendarDef.WeekStart.MONDAY).maxPerDay(2);
+	}
+
+	@Test void c01_calendarTab_serialisesDefinition_withoutToday() {
+		var m = DetailTab.calendar("Visits", calendarDef()).toMap();
+		assertEquals("calendar", m.get("kind"));
+		assertEquals("visits", m.get("id"));
+		var c = (Map<String,Object>)m.get("calendar");
+		assertEquals("visits", c.get("id"));
+		assertEquals("/pets/{id}/visits/{year}/{month}", c.get("endpoint"));
+		assertEquals("month", c.get("view"));
+		assertEquals("monday", c.get("weekStart"));
+		assertEquals(2, c.get("maxPerDay"));
+		assertEquals(2026, c.get("initialYear"));
+		assertEquals(8, c.get("initialMonth"));
+		var cats = (List<Map<String,Object>>)c.get("categories");
+		assertEquals("blue", cats.get(0).get("color"));
+		assertEquals("Routine", cats.get(0).get("description"));
+		var events = (List<Map<String,Object>>)c.get("events");
+		assertEquals("Vaccine", events.get(0).get("title"));
+		assertFalse(c.containsKey("today"));
+	}
+
+	@Test void c02_calendarTab_needsADefinition() {
+		var sut = DetailTab.calendar("Visits", null);
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
+	@Test void c03_calendarTab_rejectsTabLevelEndpoint() {
+		var sut = DetailTab.calendar("Visits", calendarDef()).endpoint("/x/{id}");
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
+	@Test void c04_calendarTab_invalidDefinitionIsRejected() {
+		var sut = DetailTab.calendar("Visits", CalendarDef.create().id("bad id").endpoint("https://x/y"));
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
+	@Test void c05_calendarTab_countFromRowsRejected() {
+		var sut = DetailTab.calendar("Visits", calendarDef()).countFromRows();
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
 	@Test void h01_detailTab_onHandler_serialisesModelBlock() {
 		var m = DetailTab.fields("D", "a").id("d").on("loaded", "pets.onLoaded").toMap();
 		var model = (Map<String,Object>)m.get("model");
@@ -122,5 +171,72 @@ class DetailTab_Test extends TestBase {
 		var m = DetailTab.table("D", rows).on("activated", "pets.act").toMap();
 		assertNotNull(m.get("model"));
 		assertNull(((Map<String,Object>)m.get("nested")).get("model"));
+	}
+
+	// ---- related tabs -------------------------------------------------------------------------------------------
+
+	private static TableSpec child() {
+		return TableSpec.create("kids").dataUrl("/kids/rows").columns(Column.create("id"), Column.create("name"))
+			.rowActions(RowAction.create("add").label("Add").form("/kids/{parentId}/form").endpoint("/kids/{parentId}"));
+	}
+
+	@Test void i01_related_wire_scopeAndDerivedViewId() {
+		var m = DetailTab.related("Kids", child(), "parentId").toMap();
+		var nested = (Map<String,Object>)m.get("nested");
+		assertEquals("parentId", nested.get("parentScopeParam"));
+		assertEquals("kids-in-kids", ((Map<String,Object>)nested.get("view")).get("id"));
+		assertEquals("rows", m.get("count"));
+		assertEquals("parentId", ((Map<String,Object>)m.get("related")).get("foreignKey"));
+	}
+
+	@Test void i02_related_withCounter_noRowsFlag() {
+		assertNull(DetailTab.related("Kids", child(), "parentId").count(id -> 2).toMap().get("count"));
+	}
+
+	@Test void i03_related_copyDropsHostState() {
+		var sel = SelectionDef.create("id");
+		var spec = child().selection(sel).bulk(BulkMutateDef.create(WritePermit.forCapability("x:bulk"), sel).actions(RowAction.create("ack").endpoint("/kids/ack")));
+		var nested = (Map<String,Object>)DetailTab.related("Kids", spec, "parentId").toMap().get("nested");
+		assertNull(nested.get("selection"));
+		assertNull(nested.get("detail"));
+		var meta = (Map<String,Object>)nested.get("meta");
+		assertNull(meta.get("bulk"));
+		assertNull(meta.get("ribbon"));
+		assertNull(meta.get("urlState"));
+		assertEquals("kids-in-kids", meta.get("id"));
+		assertNotNull(meta.get("rowActions"));
+	}
+
+	@Test void i04_related_limitFiltersViewAllCreate() {
+		var r = (Map<String,Object>)DetailTab.related("Kids", child(), "parentId")
+			.limit(5).filter("stage", "$nin(A,B)").viewAll("/kids").create("add").toMap().get("related");
+		assertEquals(5, r.get("limit"));
+		assertEquals(Map.of("stage", "$nin(A,B)"), r.get("filters"));
+		assertEquals("/kids", r.get("viewAll"));
+		var c = (Map<String,Object>)r.get("create");
+		assertEquals("add", c.get("id"));
+		assertEquals("/kids/{parentId}/form", c.get("form"));
+		var nested = (Map<String,Object>)DetailTab.related("Kids", child(), "parentId").limit(5).filter("stage", "$nin(A,B)").toMap().get("nested");
+		var meta = (Map<String,Object>)nested.get("meta");
+		assertEquals(5, meta.get("pageLength"));
+		assertEquals("/kids/rows?stage=%24nin%28A%2CB%29", meta.get("dataUrl"));
+	}
+
+	@Test void i05_related_createNamesNothing_rejected() {
+		var sut = DetailTab.related("Kids", child(), "parentId").create("nope");
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
+	@Test void i06_relatedOptionsOnPlainTab_rejected() {
+		var rows = TableSpec.create("o").dataUrl("/o/rows").columns(Column.create("id"));
+		assertThrows(IllegalArgumentException.class, DetailTab.table("D", rows).limit(3)::toMap);
+		assertThrows(IllegalArgumentException.class, DetailTab.table("D", rows).viewAll("/x")::toMap);
+	}
+
+	@Test void i07_related_badOptions_rejected() {
+		assertThrows(IllegalArgumentException.class, DetailTab.related("K", child(), "parentId").limit(-1)::toMap);
+		assertThrows(IllegalArgumentException.class, DetailTab.related("K", child(), "parentId").viewAll("https://x")::toMap);
+		assertThrows(IllegalArgumentException.class, DetailTab.related("K", child(), "parentId").filter("parentId", "1")::toMap);
+		assertThrows(IllegalArgumentException.class, DetailTab.related("K", child(), "parentId").filter(" ", "1")::toMap);
 	}
 }

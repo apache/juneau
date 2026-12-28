@@ -341,47 +341,14 @@ class ViewsMixin_Serving_Test extends TestBase {
 	}
 
 	/**
-	 * The two widget-owned runtime assets have now been <b>relocated</b> into {@code juneau-console-widgets},
-	 * beside the bean contracts that drive them, so ownership of the "who ships these bytes" assertion moved with
-	 * them to {@code WidgetsMixin_Serving_Test}.  What this module still owes is the compatibility promise: an
-	 * application composing only this mixin keeps getting a {@code 200} with the right content type and caching
-	 * headers at the same URL it always used.  This is a stricter check than the pre-relocation one it replaces,
-	 * because it additionally pins the served body to the widget module's classpath bytes &mdash; so a stale copy
-	 * left behind in this module could not satisfy it.
+	 * The two widget-owned runtime assets live in {@code juneau-console-widgets} and are served by its mixin.  The
+	 * compatibility mounts this mixin once kept for them were removed, so neither URL is served here, with or without
+	 * this mixin composed.
 	 */
-	@Test void b08_relocatedWidgetAssets_stillServeFromTheDeprecatedViewsMount() throws Exception {
-		for (var e : Map.of(
-				ViewsMixin.CALENDAR_JS_PATH, "/org/apache/juneau/widgets/juneau-calendar.js",
-				ViewsMixin.CALENDAR_CSS_PATH, "/org/apache/juneau/widgets/juneau-calendar.css").entrySet()) {
-			var path = e.getKey();
-			var served = cWithMixin.get(path).run()
-				.assertStatus(200)
-				.assertHeader("Content-Type").isContains(path.endsWith(".css") ? "text/css" : "text/javascript")
-				.assertHeader("Cache-Control").isContains("max-age")
-				.getContent().asBytes();
-			assertArrayEquals(widgetClasspathBytes(e.getValue()), served, () -> path + ": served body is not the widget module's bytes");
-		}
-	}
-
-	/** The compatibility mount is a mount: it only exists where this mixin is composed. */
-	@Test void b09_relocatedWidgetAssets_are404WithoutThisMixin() throws Exception {
-		cNoMixin.get(ViewsMixin.CALENDAR_JS_PATH).run().assertStatus(404);
-		cNoMixin.get(ViewsMixin.CALENDAR_CSS_PATH).run().assertStatus(404);
-	}
-
-	/**
-	 * The relocated two hash and version through the <b>widget</b> module's asset cache, so this mixin's deprecated
-	 * URL for one of them is character-identical to {@code WidgetsMixin}'s URL for it.  Two differently-busted URLs
-	 * for one body would make a page composing both mixins cache the same script twice.
-	 */
-	@Test void b10_relocatedWidgetAssets_carryTheSameCacheBusterAsTheWidgetMixin() throws Exception {
-		for (var path : new String[]{
-				ViewsMixin.CALENDAR_JS_PATH, ViewsMixin.CALENDAR_CSS_PATH}) {
-			var servedBytes = cWithMixin.get(path).run().assertStatus(200).getContent().asBytes();
-			var expectedHash = ChecksumUtils.hash8(servedBytes);
-			var url = ViewsMixin.viewAssetUrl(path);
-			assertTrue(url.endsWith("-" + expectedHash), () -> path + ": expected suffix '-" + expectedHash + "' in '" + url + "'");
-			assertEquals(WidgetsMixin.widgetAssetUrl(path), url, () -> path + ": deprecated views URL diverged from the widget mixin's");
+	@Test void b08_relocatedWidgetAssets_areNoLongerMountedHere() throws Exception {
+		for (var path : new String[]{"/juneau-calendar.js", "/juneau-calendar.css"}) {
+			cWithMixin.get(path).run().assertStatus(404);
+			cNoMixin.get(path).run().assertStatus(404);
 		}
 	}
 
@@ -413,12 +380,6 @@ class ViewsMixin_Serving_Test extends TestBase {
 			.assertContent().asString().isContains("JuneauViews.data");
 	}
 
-	private static byte[] widgetClasspathBytes(String resource) throws Exception {
-		try (var in = WidgetsMixin.class.getResourceAsStream(resource)) {
-			assertNotNull(in, () -> "missing classpath resource: " + resource);
-			return in.readAllBytes();
-		}
-	}
 
 	//------------------------------------------------------------------------------------------------------------------
 	// c) Versioned asset URL (?v=<buildVersion>) via the viewAssetUrl(...) helper

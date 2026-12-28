@@ -250,9 +250,10 @@ class DealsRest_Lines_Test extends TestBase {
 		var manager = tableJson(MANAGER);
 		var rep = tableJson(REP);
 		assertTrue(manager.contains("\"onSuccess\":\"refreshDetail\"") || manager.contains("onSuccess=refreshDetail"), manager);
-		// three inline edits, remove and add on a rep's detail; a manager's also carries approve
-		assertEquals(5, count(rep, "refreshDetail"), rep);
-		assertEquals(6, count(manager, "refreshDetail"), manager);
+		// three inline edits, remove and add on a rep's detail, plus the copy of add-line the related tab's "+ New" button carries;
+		// a manager's also carries approve
+		assertEquals(6, count(rep, "refreshDetail"), rep);
+		assertEquals(7, count(manager, "refreshDetail"), manager);
 	}
 
 	@Test void a09_approveActionAbsentForRep() throws Exception {

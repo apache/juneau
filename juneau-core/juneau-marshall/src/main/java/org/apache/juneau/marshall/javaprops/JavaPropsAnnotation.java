@@ -46,6 +46,7 @@ public class JavaPropsAnnotation {
 	public static class Builder extends AnnotationObject.Builder {
 
 		private String[] description = {};
+		private JavaPropsCollapse collapseValues = JavaPropsCollapse.NOT_SET;
 
 		/**
 		 * Constructor.
@@ -73,6 +74,17 @@ public class JavaPropsAnnotation {
 			description = value;
 			return this;
 		}
+
+		/**
+		 * Sets the {@link JavaProps#collapseValues() collapseValues} property on this annotation.
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder collapseValues(JavaPropsCollapse value) {
+			collapseValues = value;
+			return this;
+		}
 	}
 
 	@SuppressWarnings({
@@ -81,15 +93,22 @@ public class JavaPropsAnnotation {
 	private static class Object extends AnnotationObject implements JavaProps {
 
 		private final String[] description;
+		private final JavaPropsCollapse collapseValues;
 
 		Object(JavaPropsAnnotation.Builder b) {
 			super(b);
 			this.description = cp(b.description);
+			this.collapseValues = b.collapseValues;
 		}
 
 		@Override /* Overridden from annotation */
 		public String[] description() {
 			return description;
+		}
+
+		@Override /* Overridden from annotation */
+		public JavaPropsCollapse collapseValues() {
+			return collapseValues;
 		}
 	}
 

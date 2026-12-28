@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.marshall.javaprops;
 
+import org.apache.juneau.commons.lang.*;
 import org.apache.juneau.marshall.*;
 
 /**
@@ -28,6 +29,8 @@ import org.apache.juneau.marshall.*;
  */
 public class JavaPropsClassMeta extends ExtendedClassMeta {
 
+	private final JavaPropsCollapse collapseValues;
+
 	/**
 	 * Constructor.
 	 *
@@ -36,5 +39,26 @@ public class JavaPropsClassMeta extends ExtendedClassMeta {
 	 */
 	public JavaPropsClassMeta(ClassMeta<?> cm, JavaPropsMetaProvider cp) {
 		super(cm);
+
+		// Annotations are visited closest declaration first, so the first configured value wins.
+		var found = Holder.<JavaPropsCollapse>empty();
+		cm.forEachAnnotation(JavaProps.class, x -> true, x -> {
+			if (found.isEmpty() && x.collapseValues() != JavaPropsCollapse.NOT_SET)
+				found.set(x.collapseValues());
+		});
+		collapseValues = found.orElse(JavaPropsCollapse.NOT_SET);
+	}
+
+	/**
+	 * Returns the {@link JavaProps#collapseValues() @JavaProps(collapseValues)} setting on this class.
+	 *
+	 * <p>
+	 * When the class and its parents declare the annotation, the closest declaration that is not
+	 * {@link JavaPropsCollapse#NOT_SET} wins.
+	 *
+	 * @return The collapse setting, or {@link JavaPropsCollapse#NOT_SET} if none is declared.
+	 */
+	public JavaPropsCollapse getCollapseValues() {
+		return collapseValues;
 	}
 }

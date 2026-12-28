@@ -104,8 +104,9 @@ public final class ToolkitPackRegistry {
 
 	/**
 	 * The built-in {@code "calendar"} pack: the already-shipping {@code juneau-calendar.*} runtime from
-	 * {@code juneau-console-widgets}.  Never inferred from {@code type="calendar"}; a calendar page lists it
-	 * explicitly (e.g. {@code toolkit="views,calendar"}).
+	 * {@code juneau-console-widgets}.  Never inferred from {@code type="calendar"}; an FTL calendar page lists it
+	 * explicitly (e.g. {@code toolkit="views,calendar"}).  {@link PageSpec#calendar(org.apache.juneau.console.widgets.CalendarDef)}
+	 * and a row-detail calendar tab add it (and {@code views}) on their own.
 	 */
 	public static final String PACK_CALENDAR = "calendar";
 

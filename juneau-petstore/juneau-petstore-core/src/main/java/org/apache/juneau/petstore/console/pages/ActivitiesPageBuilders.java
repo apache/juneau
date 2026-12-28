@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 
 import java.util.*;
@@ -55,7 +56,7 @@ public final class ActivitiesPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec activities(List<String> roles, String user, Labels labels) {
-		return PageSpec.create().tab("activities").toolkit("views", "datatables-buttons", "datatables-export")
+		return pageSpec().tab("activities").toolkit("views", "datatables-buttons", "datatables-export")
 			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
 			.table(activitiesTable(roles, user, labels), c -> c.title(labels.text("petstore.activities.title")));
 	}
@@ -87,32 +88,32 @@ public final class ActivitiesPageBuilders {
 		if (writer)
 			ribbon.create(RibbonItem.dialog("add-activity").title(labels.text("petstore.activities.add")).symbol("plus")
 				.form("/console/activities/form").endpoint("/console/activities").method(Method.POST).onSuccess(OnSuccess.REDRAW));
-		var t = TableSpec.create("activities").rowType("Activity").dataMode(DataMode.SERVER).dataUrl("/console/activities/query").rowIdField("id")
+		var t = tableSpec("activities").labels(labels, "petstore.activities").rowType("Activity").dataMode(DataMode.SERVER).dataUrl("/console/activities/query").rowIdField("id")
 			.exportUrl("/console/activities/export").exportAsyncAbove(EXPORT_ASYNC_ABOVE)
 			.columnConfig(true)
 			.operators(SearchOperatorSet.standard())
 			.defaultOrder("at", Sort.DESC)
 			.rowClass("overdue", Op.EQ, true, "is-overdue")
-			.filterPreset(FilterPreset.create("open-tasks").label(labels.text("petstore.activities.preset.openTasks")).filter("kind", "$eq(TASK)").filter("done", "$eq(false)").sort("dueAt", Sort.ASC))
-			.filterPreset(FilterPreset.create("changes").label(labels.text("petstore.activities.preset.changes")).filter("kind", "$eq(CHANGE)").sort("at", Sort.DESC))
-			.filterPreset(FilterPreset.create("all").label(labels.text("petstore.activities.preset.all")).sort("at", Sort.DESC))
+			.filterPreset(filterPreset("open-tasks").labelKey("openTasks").filter("kind", "$eq(TASK)").filter("done", "$eq(false)").sort("dueAt", Sort.ASC))
+			.filterPreset(filterPreset("changes").filter("kind", "$eq(CHANGE)").sort("at", Sort.DESC))
+			.filterPreset(filterPreset("all").sort("at", Sort.DESC))
 			.defaultFilter("open-tasks")
 			.columns(
-				Column.create("id").label(labels.text("petstore.activities.col.id")).searchType(SearchType.NUMERIC),
-				Column.create("at").label(labels.text("petstore.activities.col.when")).render("timestamp").searchType(SearchType.TIMESTAMP),
-				Column.create("kind").label(labels.text("petstore.activities.col.kind")).render(PillRenders.activityKind()).searchType(SearchType.ENUM),
-				Column.create("subject").label(labels.text("petstore.activities.col.subject")).searchType(SearchType.TEXT),
-				Column.create("accountName").label(labels.text("petstore.activities.col.account")).searchType(SearchType.TEXT),
-				Column.create("dealName").label(labels.text("petstore.activities.col.deal")).searchType(SearchType.TEXT),
-				Column.create("actor").label(labels.text("petstore.activities.col.by")).searchType(SearchType.TEXT),
-				Column.create("dueAt").label(labels.text("petstore.activities.col.due")).render("date").searchType(SearchType.TIMESTAMP),
-				Column.create("done").label(labels.text("petstore.activities.col.done")).searchType(SearchType.BOOLEAN))
+				column("id").searchType(SearchType.NUMERIC),
+				column("at").labelKey("when").render("timestamp").searchType(SearchType.TIMESTAMP),
+				column("kind").render(PillRenders.activityKind()).searchType(SearchType.ENUM),
+				column("subject").searchType(SearchType.TEXT),
+				column("accountName").labelKey("account").searchType(SearchType.TEXT),
+				column("dealName").labelKey("deal").searchType(SearchType.TEXT),
+				column("actor").labelKey("by").searchType(SearchType.TEXT),
+				column("dueAt").labelKey("due").render("date").searchType(SearchType.TIMESTAMP),
+				column("done").searchType(SearchType.BOOLEAN))
 			.ribbon(ribbon.export().copy().build());
 		if (user != null && ! user.isBlank())
-			t.filterPreset(FilterPreset.create("mine").label(labels.text("petstore.activities.preset.mine")).filter("kind", "$eq(TASK)").filter("done", "$eq(false)").filter("actor", "$eq($me)").sort("dueAt", Sort.ASC));
+			t.filterPreset(filterPreset("mine").filter("kind", "$eq(TASK)").filter("done", "$eq(false)").filter("actor", "$eq($me)").sort("dueAt", Sort.ASC));
 		if (writer)
 			t.rowActions(
-				RowAction.create("done").label(labels.text("petstore.activities.action.done")).endpoint("/console/activities/{id}/done").method(Method.PUT).onSuccess(OnSuccess.REDRAW)
+				rowAction("done").endpoint("/console/activities/{id}/done").method(Method.PUT).onSuccess(OnSuccess.REDRAW)
 					.visibleWhen(VisibilityRule.when("canComplete").eq(true)));
 		return t;
 	}

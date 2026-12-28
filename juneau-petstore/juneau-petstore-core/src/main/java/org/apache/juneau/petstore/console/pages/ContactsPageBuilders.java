@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 
 import java.util.*;
@@ -60,9 +61,9 @@ public final class ContactsPageBuilders {
 	 * @return The page spec.
 	 */
 	public static PageSpec contacts(List<String> roles, String user, Labels labels) {
-		return PageSpec.create().tab("contacts").toolkit("views", "datatables-buttons", "datatables-export")
+		return pageSpec().tab("contacts").toolkit("views", "datatables-buttons", "datatables-export")
 			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
-			.topic(TopicDecl.of(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
+			.topic(topicDecl(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
 			.bridge(BridgeDecl.sse("contacts-feed", "servlet:/juneau-bus/session").downstream(ROWS_TOPIC))
 			.table(contactsTable(roles, labels), c -> c.title(labels.text("petstore.contacts.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
 	}
@@ -81,38 +82,39 @@ public final class ContactsPageBuilders {
 		if (writer)
 			ribbon.create(RibbonItem.dialog("add-contact").title(labels.text("petstore.contacts.add")).symbol("plus")
 				.form("/console/contacts/form").endpoint("/console/contacts").method(Method.POST).onSuccess(OnSuccess.REDRAW));
-		var owner = Column.create("owner").label(labels.text("petstore.contacts.col.owner")).searchType(SearchType.TEXT);
+		var owner = column("owner").searchType(SearchType.TEXT);
 		if (writer)
 			owner.render(ownerRender());
-		var t = TableSpec.create("contacts").rowType("Contact").dataMode(DataMode.CACHED).cache(CacheDef.create().syncTopic(ROWS_TOPIC))
+		var t = tableSpec("contacts").labels(labels, "petstore.contacts").rowType("Contact").dataMode(DataMode.CACHED).cache(cacheDef().syncTopic(ROWS_TOPIC))
 			.rowIdField("id").dataUrl("/console/contacts/query")
 			.columnConfig(true)
 			.operators(SearchOperatorSet.standard())
 			.defaultOrder("lastName", Sort.ASC)
-			.filterPreset(FilterPreset.create("active").label(labels.text("petstore.contacts.preset.active")).filter("status", "$eq(ACTIVE)").sort("lastName", Sort.ASC))
-			.filterPreset(FilterPreset.create("primary").label(labels.text("petstore.contacts.preset.primary")).filter("primary", "$eq(true)").sort("lastName", Sort.ASC))
-			.filterPreset(FilterPreset.create("all").label(labels.text("petstore.contacts.preset.all")).sort("lastName", Sort.ASC))
+			.filterPreset(filterPreset("active").filter("status", "$eq(ACTIVE)").sort("lastName", Sort.ASC))
+			.filterPreset(filterPreset("primary").filter("primary", "$eq(true)").sort("lastName", Sort.ASC))
+			.filterPreset(filterPreset("all").sort("lastName", Sort.ASC))
 			.defaultFilter("active")
 			.detail(RowDetails.contact(labels))
 			.columns(
-				Column.create("firstName").label(labels.text("petstore.contacts.col.firstName")).searchType(SearchType.TEXT),
-				Column.create("lastName").label(labels.text("petstore.contacts.col.lastName")).searchType(SearchType.TEXT),
-				Column.create("accountName").label(labels.text("petstore.contacts.col.account")).searchType(SearchType.TEXT),
-				Column.create("title").label(labels.text("petstore.contacts.col.title")).searchType(SearchType.TEXT),
-				Column.create("email").label(labels.text("petstore.contacts.col.email")).searchType(SearchType.TEXT),
-				Column.create("phone").label(labels.text("petstore.contacts.col.phone")).searchType(SearchType.TEXT),
-				Column.create("primary").label(labels.text("petstore.contacts.col.primary")).searchType(SearchType.BOOLEAN),
+				column("accountId").searchType(SearchType.NUMERIC).defaultVisible(false),
+				column("firstName").searchType(SearchType.TEXT),
+				column("lastName").searchType(SearchType.TEXT),
+				column("accountName").labelKey("account").searchType(SearchType.TEXT),
+				column("title").searchType(SearchType.TEXT),
+				column("email").searchType(SearchType.TEXT),
+				column("phone").searchType(SearchType.TEXT),
+				column("primary").searchType(SearchType.BOOLEAN),
 				owner,
-				Column.create("status").label(labels.text("petstore.contacts.col.status")).render(statusRender(writer)).searchType(SearchType.ENUM),
-				Column.create("lastContactedAt").label(labels.text("petstore.contacts.col.lastContacted")).render("timestamp").searchType(SearchType.TEXT))
+				column("status").render(statusRender(writer)).searchType(SearchType.ENUM),
+				column("lastContactedAt").labelKey("lastContacted").render("timestamp").searchType(SearchType.TEXT))
 			.ribbon(ribbon.build());
 		if (writer)
 			t.rowActions(
 				inlineEdit("edit-status", labels), inlineEdit("edit-owner", labels),
-				RowAction.create("edit").label(labels.text("petstore.contacts.action.edit")).form("/console/contacts/form?id={id}").present(Present.DIALOG)
+				rowAction("edit").form("/console/contacts/form?id={id}").present(Present.DIALOG)
 					.endpoint("/console/contacts/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)),
-				RowAction.create("delete").label(labels.text("petstore.contacts.action.delete")).endpoint("/console/contacts/{id}").method(Method.DELETE)
+				rowAction("delete").endpoint("/console/contacts/{id}").method(Method.DELETE)
 					.confirm(labels.text("petstore.contacts.action.deleteConfirm")).confirmLabel(labels.text("petstore.contacts.action.delete")).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)));
 		return t;
@@ -129,7 +131,7 @@ public final class ContactsPageBuilders {
 	}
 
 	private static RowAction inlineEdit(String id, Labels labels) {
-		return RowAction.create(id).label(labels.text("petstore.contacts.action.edit")).endpoint("/console/contacts/{id}").method(Method.PUT).noConfirm()
+		return rowAction(id).labelKey("edit").endpoint("/console/contacts/{id}").method(Method.PUT).noConfirm()
 			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canEdit").eq(true));
 	}
 }

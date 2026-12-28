@@ -35,9 +35,11 @@
  *
  * <p>
  * Alongside the DataTables view it also hosts the reusable calendar widget.
- * A page mounts an empty {@code data-juneau-calendar} marker; the shipped
- * {@code juneau-calendar.js}/{@code juneau-calendar.css} runtime hydrates it, and the month layout (grid,
- * spanning-bar lanes, chip order, "+N more") is computed client-side by <c>juneau-calendar.js</c>.  The
+ * {@link org.apache.juneau.console.views.CalendarEmitter CalendarEmitter} paints a
+ * {@code data-juneau-calendar} month (grid, spanning-bar lanes, chip order, "+N more") on the server, and the
+ * shipped {@code juneau-calendar.js}/{@code juneau-calendar.css} runtime hydrates it and lays out every other
+ * month client-side with the same rules ({@link org.apache.juneau.console.views.CalendarLayout CalendarLayout}
+ * is the server-side twin).  The
  * {@link org.apache.juneau.console.widgets.CalendarDef} bean itself lives in {@code juneau-console-widgets}
  * (bean-only, no dependency on views); views <b>composes</b> it here.
  *
@@ -93,6 +95,7 @@
  *
  * <h2 class='section'>See Also:</h2>
  * <ul>
+ * 	<li class='jc'>{@link org.apache.juneau.console.views.CalendarEmitter}
  * 	<li class='jc'><c>juneau-calendar.js</c>
  * 	<li class='jc'>{@link org.apache.juneau.console.datatables.adapter.DataTablesQuery}
  * 	<li class='jc'>{@link org.apache.juneau.console.datatables.DataTablesColumns}

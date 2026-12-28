@@ -80,7 +80,7 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	@SuppressWarnings({
 		"java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.
 	})
-	private final RowDetail petDetail = RowDetails.pet(this::lookup);
+	private final RowDetail petDetail = RowDetails.pet(this::lookup, this::store);
 
 	@SuppressWarnings({
 		"java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.

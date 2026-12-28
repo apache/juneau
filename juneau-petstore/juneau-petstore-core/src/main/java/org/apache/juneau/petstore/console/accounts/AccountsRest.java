@@ -21,6 +21,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import java.time.*;
 import java.util.*;
 
+import org.apache.juneau.commons.*;
 import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.marshaller.*;
@@ -66,6 +67,7 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	private static final long serialVersionUID = 1L;
 
 	/** The query context over the account rows the table shows. */
+	private static final InMemoryBeanQueryContext<Deal> DEAL_QUERY = InMemoryBeanQueryContext.create(Deal.class).build();
 	private static final InMemoryBeanQueryContext<AccountView> VIEW_QUERY = InMemoryBeanQueryContext.create(AccountView.class).build();
 
 	/** One contact row of the Contacts tab: no email address or phone number, whatever the viewer's role. */
@@ -74,7 +76,7 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	@SuppressWarnings({
 		"java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.
 	})
-	private final RowDetail accountDetail = RowDetails.account(this::lookup, Labels.root());
+	private final RowDetail accountDetail = RowDetails.account(this::lookup, this::store, Labels.root());
 
 	/**
 	 * The Accounts page.
@@ -135,12 +137,21 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	 * The Deals tab of the account row detail.
 	 *
 	 * @param accountId The account id.
+	 * @param stage An optional stage filter expression, for example {@code $not($in(WON,LOST))}; blank keeps every deal.
 	 * @return The account's deals, by id.
 	 * @throws NotFound If {@code accountId} is missing or names no account.
+	 * @throws BadRequest If {@code stage} is not a valid filter expression.
 	 */
 	@RestGet(path="/deals/rows")
-	public List<Deal> scopedDealRows(@Query("accountId") Long accountId) {
-		return dealRows(requireScope(accountId));
+	public List<Deal> scopedDealRows(@Query("accountId") Long accountId, @Query("stage") @Schema(aev=true) String stage) {
+		var rows = dealRows(requireScope(accountId));
+		if (ib(stage))
+			return rows;
+		try (var s = DEAL_QUERY.getSession(rows)) {
+			return s.find(BeanQuery.create().search("stage", stage).build()).rows();
+		} catch (BeanQuerySyntaxException e) {
+			throw new BadRequest(e.getMessage());
+		}
 	}
 
 	/**

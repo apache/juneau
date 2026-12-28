@@ -270,7 +270,7 @@ public final class DatatablesCardType implements CardTypeHandler {
 
 	/**
 	 * A datatables card whose detail region is a job-log region needs the {@code joblog} pack's populator; one whose detail
-	 * has a chart tab needs the {@code charts} pack.
+	 * has a chart tab needs the {@code charts} pack, and one with a calendar tab needs the {@code calendar} pack.
 	 */
 	@Override
 	public List<String> requiredPacks(JsonMap body) {
@@ -282,6 +282,8 @@ public final class DatatablesCardType implements CardTypeHandler {
 				packs.add(ToolkitPackRegistry.PACK_JOBLOG);
 			if (detail.get("tabs") instanceof List<?> tabs && tabs.stream().anyMatch(t -> t instanceof Map<?,?> m && "chart".equals(m.get("kind"))))
 				packs.add(ToolkitPackRegistry.PACK_CHARTS);
+			if (detail.get("tabs") instanceof List<?> tabs && tabs.stream().anyMatch(t -> t instanceof Map<?,?> m && "calendar".equals(m.get("kind"))))
+				packs.add(ToolkitPackRegistry.PACK_CALENDAR);
 		}
 		return packs;
 	}

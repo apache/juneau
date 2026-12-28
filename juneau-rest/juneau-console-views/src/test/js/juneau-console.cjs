@@ -166,6 +166,26 @@ const out = {};
 })();
 
 //----------------------------------------------------------------------------------------------------------------
+// An html card hands its inserted markup to the calendar runtime (JuneauCalendar.initAll) after it is in place; a
+// page without the calendar toolkit keeps the inert markup and reports nothing.
+//----------------------------------------------------------------------------------------------------------------
+(function htmlCardInitsWidgets() {
+	const contract = C({ cards: [{ id: 'cal-card', type: 'html', template: 'cal-card', bare: true }] });
+	const scopes = [];
+	const withCal = run(contract, [['data-card', 'cal-card', p('inert calendar markup')]], {
+		before: sandbox => { sandbox.window.JuneauCalendar = { initAll: scope => scopes.push(scope === sandbox.document ? 'document' : 'other') }; }
+	});
+	const without = run(contract, [['data-card', 'cal-card', p('inert calendar markup')]]);
+	out.widgetInit = {
+		scopes: scopes.join(','),
+		painted: txt(withCal.doc, 'main.jc-main') === 'inert calendar markup',
+		errors: withCal.errors.length,
+		withoutErrors: without.errors.length,
+		withoutThrew: without.threw
+	};
+})();
+
+//----------------------------------------------------------------------------------------------------------------
 // footer.text renders as trusted HTML: an entity decodes and inline markup becomes a
 // real element, not literal escaped text.
 //----------------------------------------------------------------------------------------------------------------

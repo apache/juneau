@@ -81,6 +81,8 @@ public final class Column {
 
 	private final String name;
 	private String label;
+	private String labelKey;
+	private String derivedLabel;
 	private String description;
 	private SearchType searchType;
 	private SearchOperatorSet operators;  // null means "inherit the table-level set".
@@ -125,6 +127,40 @@ public final class Column {
 	public Column label(String value) {
 		label = value;
 		return this;
+	}
+
+	/**
+	 * Sets the key segment this column's label is looked up under, when the table resolves labels from a prefix.
+	 *
+	 * <p>
+	 * Only meaningful with {@link TableSpec#labels(LabelSource, String)}: the label is then read from
+	 * <c>&lt;prefix&gt;.col.&lt;segment&gt;</c> instead of <c>&lt;prefix&gt;.col.&lt;name&gt;</c>.  The segment is
+	 * authoring-time state and is not part of the catalog.  Combining it with {@link #label(String)} is rejected when
+	 * the table is validated.
+	 *
+	 * @param segment The key segment.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalArgumentException If {@code segment} is <jk>null</jk> or blank.
+	 */
+	public Column labelKey(String segment) {
+		if (ib(segment))
+			throw iaex("Column '%s' labelKey must not be null or blank.", name);
+		labelKey = segment;
+		return this;
+	}
+
+	/** @return The label key segment, or <jk>null</jk>. */
+	public String labelKey() {
+		return labelKey;
+	}
+
+	boolean labelIsExplicit() {
+		return label != null && ! (derivedLabel != null && eq(label, derivedLabel));
+	}
+
+	void derivedLabel(String value) {
+		label = value;
+		derivedLabel = value;
 	}
 
 	/**

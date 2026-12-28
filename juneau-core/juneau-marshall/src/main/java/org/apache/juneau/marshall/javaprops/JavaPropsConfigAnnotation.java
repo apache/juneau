@@ -79,6 +79,7 @@ public class JavaPropsConfigAnnotation {
 
 			bool(a.asciiEscape()).ifPresent(b::asciiEscape);
 			bool(a.spacedSeparator()).ifPresent(b::spacedSeparator);
+			bool(a.collapseValues()).ifPresent(b::collapseValues);
 		}
 	}
 }

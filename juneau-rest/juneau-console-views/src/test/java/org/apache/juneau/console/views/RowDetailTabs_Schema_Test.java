@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.console.*;
+import org.apache.juneau.console.widgets.*;
 import org.apache.juneau.marshall.marshaller.*;
 import org.junit.jupiter.api.*;
 
@@ -39,9 +40,10 @@ class RowDetailTabs_Schema_Test extends TestBase {
 			.tab(DetailTab.fields("Summary", "name"))
 			.tab(DetailTab.table("Items", nested))
 			.tab(DetailTab.chart("Trend", RegionDef.chart("trend", "/rest/trend/{id}").kind("line").x("name")))
-			.tab(DetailTab.client("Custom", "custom-renderer"));
+			.tab(DetailTab.client("Custom", "custom-renderer"))
+			.tab(DetailTab.calendar("Visits", CalendarDef.create().id("visits").endpoint("/rest/t/{id}/visits/{year}/{month}")));
 		var json = page(detail);
-		for (var k : new String[]{"fields", "table", "chart", "client"})
+		for (var k : new String[]{"fields", "table", "chart", "client", "calendar"})
 			assertTrue(json.contains("\"kind\":\"" + k + "\""), () -> k + " missing in " + json);
 		assertValid(json);
 	}

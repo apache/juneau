@@ -34,6 +34,18 @@ import org.apache.juneau.marshall.parser.*;
  * Keys are interpreted as paths: names separated by dots and list positions written as bracket indices
  * (e.g. <c>a.b[0].c=1</c>).  All values are read as strings and converted to the requested target types.
  *
+ * <h2 class='topic'>Collapsed values</h2>
+ * <p>
+ * A value may hold a whole array, collection, map or bean written as a single JSON5 line
+ * (e.g. <c>tags=['a','b']</c> or <c>address={city:'Albany'}</c>), as produced by a serializer with
+ * {@link JavaPropsSerializer.Builder#collapseValues() collapseValues} enabled.
+ * The rule is type-directed: it applies only when the swap-adjusted target type is an array, collection, map or bean and
+ * the trimmed value starts with <c>[</c> (arrays and collections) or <c>{</c> (maps and beans).
+ * Any other value is read as before, so a <c>String</c> target keeps the text unchanged.
+ * An untyped target (<c>Object</c>) cannot be told apart from text, so it also keeps the JSON5 text as a string.
+ * Malformed JSON5, or text after the closing bracket, is rejected with a {@link ParseException}.
+ * Collapsed lines can be long, so raise or disable {@link Builder#maxLineLength(int) maxLineLength} for large values.
+ *
  * <h2 class='topic'>Media types</h2>
  * <p>
  * Handles <bc>Content-Type</bc> types: <bc>text/x-java-properties, text/properties</bc>
