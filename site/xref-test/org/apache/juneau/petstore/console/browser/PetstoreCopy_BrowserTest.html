@@ -36,7 +36,7 @@
 <a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.extension.*;
 <a class="jxr_linenumber" name="L29" href="#L29">29</a>  
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> * The Orders page's copy buttons in the real browser. Orders pages through the server, so with nothing selected the</em>
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> * The Deals page's copy buttons in the real browser. Deals pages through the server, so with nothing selected the</em>
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * labels say "page" and the CSV download holds only the rows on screen.</em>
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches=<span class="jxr_string">"true"</span>, disabledReason=PetstoreBrowser.DISABLED)
@@ -45,7 +45,7 @@
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  	@RegisterExtension
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  	<strong class="jxr_keyword">static</strong> MicroserviceTestFixture server = PetstoreTestServer.fixture();
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String ROWS = <span class="jxr_string">"document.querySelectorAll('#orders tbody tr[data-juneau-row-id]').length"</span>;
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String ROWS = <span class="jxr_string">"document.querySelectorAll('#deals tbody tr[data-juneau-row-id]').length"</span>;
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String LABELS = <span class="jxr_string">"[...document.querySelectorAll('.jc-copy-btn .jc-copy-label')].map(l =&gt; l.textContent).join('|')"</span>;
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String CSV_BUTTON = <span class="jxr_string">".jc-copy-btn[data-copy-kind=\&quot;csv\&quot;]"</span>;
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  
@@ -58,7 +58,7 @@
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  	@BeforeAll
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> probe() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  		<strong class="jxr_keyword">var</strong> base = PetstoreTestServer.awaitReady(server);
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		<strong class="jxr_keyword">var</strong> page = Map.&lt;String,Object&gt;of(<span class="jxr_string">"name"</span>, <span class="jxr_string">"page"</span>, <span class="jxr_string">"path"</span>, <span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"waitUntil"</span>, <span class="jxr_string">"load"</span>,
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		<strong class="jxr_keyword">var</strong> page = Map.&lt;String,Object&gt;of(<span class="jxr_string">"name"</span>, <span class="jxr_string">"page"</span>, <span class="jxr_string">"path"</span>, <span class="jxr_string">"/console/deals"</span>, <span class="jxr_string">"waitUntil"</span>, <span class="jxr_string">"load"</span>,
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  			<span class="jxr_string">"actions"</span>, List.of(wait(ROWS + <span class="jxr_string">" &gt; 0"</span>), wait(LABELS + <span class="jxr_string">".length &gt; 0"</span>), Map.of(<span class="jxr_string">"download"</span>, CSV_BUTTON, <span class="jxr_string">"as"</span>, <span class="jxr_string">"csv"</span>, <span class="jxr_string">"timeoutMs"</span>, 20000)),
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  			<span class="jxr_string">"queries"</span>, Map.of(<span class="jxr_string">"labels"</span>, LABELS, <span class="jxr_string">"rows"</span>, ROWS));
 <a class="jxr_linenumber" name="L56" href="#L56">56</a>  		report = runOnDefaultFilter(<span class="jxr_string">"copy-page"</span>, base, List.of(page));
@@ -75,9 +75,9 @@
 <a class="jxr_linenumber" name="L67" href="#L67">67</a>  	@Test <strong class="jxr_keyword">void</strong> a02_theCsvDownloadHoldsOnlyTheRowsOnThePage() {
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"page"</span>);
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">var</strong> file = ((Map&lt;String,Map&lt;String,Object&gt;&gt;)c.get(<span class="jxr_string">"downloads"</span>)).get(<span class="jxr_string">"csv"</span>);
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		assertTrue(String.valueOf(file.get(<span class="jxr_string">"name"</span>)).matches(<span class="jxr_string">"orders-&#92;&#92;d{8}-&#92;&#92;d{4}&#92;&#92;.csv"</span>), String.valueOf(file.get(<span class="jxr_string">"name"</span>)));
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		assertTrue(String.valueOf(file.get(<span class="jxr_string">"name"</span>)).matches(<span class="jxr_string">"deals-&#92;&#92;d{8}-&#92;&#92;d{4}&#92;&#92;.csv"</span>), String.valueOf(file.get(<span class="jxr_string">"name"</span>)));
 <a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<strong class="jxr_keyword">var</strong> lines = String.valueOf(file.get(<span class="jxr_string">"head"</span>)).lines().toList();
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		assertEquals(<span class="jxr_string">"Id,Pet,Ship date,Status,Total (USD),Expedited"</span>, lines.get(0));
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		assertEquals(<span class="jxr_string">"Deal,Account,Contact,Stage,Amount (USD),Lines,Probability (%),Approval,Owner,Expected close,Priority"</span>, lines.get(0));
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  		assertEquals(((Number)query(c, <span class="jxr_string">"rows"</span>)).intValue(), lines.size() - 1);
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  	}
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>  }

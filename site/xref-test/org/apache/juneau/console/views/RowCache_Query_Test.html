@@ -55,7 +55,17 @@
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"allPass"</span>), () -&gt; <span class="jxr_string">"row cache parity failures: "</span> + r.get(<span class="jxr_string">"failures"</span>));
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  		assertEquals(29L, ((Number) r.get(<span class="jxr_string">"caseCount"</span>)).longValue());
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  	}
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  }
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  	@Test <strong class="jxr_keyword">void</strong> b01_meResolvesAgainstTheViewerFact() {
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		<strong class="jxr_keyword">var</strong> r = report();
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"viewerMatchesLiteral"</span>));
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, r.get(<span class="jxr_string">"viewerFollowsTheViewer"</span>));
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	}
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  	@Test <strong class="jxr_keyword">void</strong> b02_meWithNoViewerLeavesTheRequestToTheServer() {
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		assertEquals(<strong class="jxr_keyword">true</strong>, report().get(<span class="jxr_string">"noViewerFallsBack"</span>));
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	}
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

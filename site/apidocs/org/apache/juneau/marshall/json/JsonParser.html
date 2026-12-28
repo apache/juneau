@@ -101,8 +101,8 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 
  <p>
  This parser strictly enforces RFC 8259 JSON syntax. Double-quoted strings only; single-quoted strings,
- comments, trailing commas, and unquoted keys are rejected. For JSON5 syntax (single quotes, comments,
- etc.), use <a href="../json5/Json5Parser.html" title="class in org.apache.juneau.marshall.json5"><code>Json5Parser</code></a>.
+ comments, trailing commas, and unquoted keys are rejected. Comments can be opted into with
+ <a href="JsonParser.Builder.html#allowComments()"><code>JsonParser.Builder.allowComments()</code></a>. For JSON5 syntax (single quotes, comments, etc.), use <a href="../json5/Json5Parser.html" title="class in org.apache.juneau.marshall.json5"><code>Json5Parser</code></a>.
 
  <h2 class='topic'>Media types</h2>
  <p>
@@ -219,14 +219,17 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></code></div>
-<div class="col-second even-row-color"><code><a href="#DEFAULT" class="member-name-link">DEFAULT</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first even-row-color"><code>protected final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#allowComments" class="member-name-link">allowComments</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final <a href="JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT" class="member-name-link">DEFAULT</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Default parser, all default settings.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected final boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#validateEnd" class="member-name-link">validateEnd</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>protected final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#validateEnd" class="member-name-link">validateEnd</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.apache.juneau.marshall.parser.Parser">Fields inherited from class&nbsp;org.apache.juneau.marshall.parser.<a href="../parser/Parser.html" title="class in org.apache.juneau.marshall.parser">Parser</a></h3>
@@ -296,19 +299,24 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <div class="block">Returns a session to use for this context.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected final boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isValidateEnd()" class="member-name-link">isValidateEnd</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAllowComments()" class="member-name-link">isAllowComments</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Allow comments.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected final boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isValidateEnd()" class="member-name-link">isValidateEnd</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Validate end.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/RecordReader.html" title="interface in org.apache.juneau.marshall.stream">RecordReader</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readArrayRecords(java.lang.Object)" class="member-name-link">readArrayRecords</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/RecordReader.html" title="interface in org.apache.juneau.marshall.stream">RecordReader</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readArrayRecords(java.lang.Object)" class="member-name-link">readArrayRecords</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Convenience delegator for the streaming array-element <a href="../stream/RecordReader.html" title="interface in org.apache.juneau.marshall.stream"><code>RecordReader</code></a> (uses default
  session args; see <a href="#readTokens(java.lang.Object)"><code>readTokens(Object)</code></a>).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream">TokenReader</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readTokens(java.lang.Object)" class="member-name-link">readTokens</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream">TokenReader</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readTokens(java.lang.Object)" class="member-name-link">readTokens</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Convenience delegator that opens a <a href="JsonTokenReader.html" title="class in org.apache.juneau.marshall.json"><code>JsonTokenReader</code></a> over the input using
  <b>default session arguments</b> (mirrors <a href="../parser/Parser.html#read(java.lang.Object,java.lang.Class)"><code>Parser.read(Object, Class)</code></a>).</div>
 </div>
@@ -353,14 +361,20 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-241">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-293">DEFAULT</a></span></div>
 <div class="block">Default parser, all default settings.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="validateEnd">
 <h3>validateEnd</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-255">validateEnd</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-307">validateEnd</a></span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="allowComments">
+<h3>allowComments</h3>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-308">allowComments</a></span></div>
 </section>
 </li>
 </ul>
@@ -374,7 +388,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.json.JsonParser.Builder)">
 <h3>JsonParser</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-266">JsonParser</a></span><wbr><span class="parameters">(<a href="JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-319">JsonParser</a></span><wbr><span class="parameters">(<a href="JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -393,7 +407,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-248">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-300">create</a></span>()</div>
 <div class="block">Creates a new builder for this object.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -404,7 +418,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-271">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-325">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#copy()">Context</a></code></span></div>
 <div class="block">Creates a builder from this context object.
 
@@ -421,7 +435,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonParserSession.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParserSession.Builder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-276">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonParserSession.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParserSession.Builder</a>&lt;?&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-330">createSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#createSession()">Context</a></code></span></div>
 <div class="block">Create a session builder based on the properties defined on this context.
 
@@ -439,7 +453,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="getJsonBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">
 <h3>getJsonBeanPropertyMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.json">JsonBeanPropertyMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-281">getJsonBeanPropertyMeta</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanPropertyMeta.html" title="class in org.apache.juneau.commons.bean">BeanPropertyMeta</a>&nbsp;bpm)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonBeanPropertyMeta.html" title="class in org.apache.juneau.marshall.json">JsonBeanPropertyMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-335">getJsonBeanPropertyMeta</a></span><wbr><span class="parameters">(<a href="../../commons/bean/BeanPropertyMeta.html" title="class in org.apache.juneau.commons.bean">BeanPropertyMeta</a>&nbsp;bpm)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="JsonMetaProvider.html#getJsonBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">JsonMetaProvider</a></code></span></div>
 <div class="block">Returns the language-specific metadata on the specified bean property.</div>
 <dl class="notes">
@@ -455,7 +469,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="getJsonClassMeta(org.apache.juneau.marshall.ClassMeta)">
 <h3>getJsonClassMeta</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonClassMeta.html" title="class in org.apache.juneau.marshall.json">JsonClassMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-288">getJsonClassMeta</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;?&gt;&nbsp;cm)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonClassMeta.html" title="class in org.apache.juneau.marshall.json">JsonClassMeta</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-342">getJsonClassMeta</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;?&gt;&nbsp;cm)</span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="JsonMetaProvider.html#getJsonClassMeta(org.apache.juneau.marshall.ClassMeta)">JsonMetaProvider</a></code></span></div>
 <div class="block">Returns the language-specific metadata on the specified class.</div>
 <dl class="notes">
@@ -471,7 +485,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="getSession()">
 <h3>getSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonParserSession.html" title="class in org.apache.juneau.marshall.json">JsonParserSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-293">getSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JsonParserSession.html" title="class in org.apache.juneau.marshall.json">JsonParserSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-347">getSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#getSession()">Context</a></code></span></div>
 <div class="block">Returns a session to use for this context.
 
@@ -488,7 +502,7 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="readTokens(java.lang.Object)">
 <h3>readTokens</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream">TokenReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-311">readTokens</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream">TokenReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-365">readTokens</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</span>
                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Convenience delegator that opens a <a href="JsonTokenReader.html" title="class in org.apache.juneau.marshall.json"><code>JsonTokenReader</code></a> over the input using
  <b>default session arguments</b> (mirrors <a href="../parser/Parser.html#read(java.lang.Object,java.lang.Class)"><code>Parser.read(Object, Class)</code></a>).
@@ -514,12 +528,12 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 <li>
 <section class="detail" id="isValidateEnd()">
 <h3>isValidateEnd</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-324">isValidateEnd</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-378">isValidateEnd</a></span>()</div>
 <div class="block">Validate end.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><jk>true</jk> if after parsing a POJO from the input, verifies that the remaining input in
-   the stream consists of only comments or whitespace.</dd>
+   the stream consists of only whitespace (or comments, when <a href="JsonParser.Builder.html#allowComments()"><code>JsonParser.Builder.allowComments()</code></a> is on).</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="see-list-long">
@@ -530,9 +544,26 @@ implements <a href="JsonMetaProvider.html" title="interface in org.apache.juneau
 </section>
 </li>
 <li>
+<section class="detail" id="isAllowComments()">
+<h3>isAllowComments</h3>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-387">isAllowComments</a></span>()</div>
+<div class="block">Allow comments.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if <c>//</c> and <c>/* *&#47;</c> comments are skipped between tokens.</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list-long">
+<li><a href="JsonParser.Builder.html#allowComments()"><code>JsonParser.Builder.allowComments()</code></a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="readArrayRecords(java.lang.Object)">
 <h3>readArrayRecords</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/RecordReader.html" title="interface in org.apache.juneau.marshall.stream">RecordReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-335">readArrayRecords</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/RecordReader.html" title="interface in org.apache.juneau.marshall.stream">RecordReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonParser.html#line-398">readArrayRecords</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;input)</span>
                               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Convenience delegator for the streaming array-element <a href="../stream/RecordReader.html" title="interface in org.apache.juneau.marshall.stream"><code>RecordReader</code></a> (uses default
  session args; see <a href="#readTokens(java.lang.Object)"><code>readTokens(Object)</code></a>).  Real impl on

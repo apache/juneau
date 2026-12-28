@@ -74,6 +74,22 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Petstore admin console: the <code>/console</code> page tree.</div>
 </div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.accounts">org.apache.juneau.petstore.console.accounts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Accounts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.contacts">org.apache.juneau.petstore.console.contacts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Contacts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
 <div class="col-last even-row-color">
 <div class="block">Petstore console Developer pages: custom cards, themes, rendering flavors and the secure API demo.</div>
@@ -86,17 +102,9 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
-</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
-<div class="col-last even-row-color">
 <div class="block">Petstore console pets pages and their JSON endpoints.</div>
-</div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.users">org.apache.juneau.petstore.console.users</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Petstore console users page and its JSON endpoints.</div>
 </div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.jetty">org.apache.juneau.petstore.jetty</a></div>
 <div class="col-last even-row-color">
@@ -307,6 +315,74 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="org.apache.juneau.petstore.console.accounts">
+<h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a></h2>
+<div class="caption"><span>Classes in <a href="../../../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../../../petstore/console/accounts/AccountsRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.accounts">AccountsRest</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The Accounts page: a server-mode table over BeanQuery, the contacts, deals and activity feeds behind the account row
+ detail, and the manager-only create, replace and delete.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></h2>
+<div class="caption"><span>Classes in <a href="../../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../../../petstore/console/activities/ActivitiesRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.activities">ActivitiesRest</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The Activities page and its endpoints: the server-mode query over the activity rows with their overdue flag, the
+ export (a background job above a size threshold), the create form and the create and complete writes.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.contacts">
+<h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a></h2>
+<div class="caption"><span>Classes in <a href="../../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../../../petstore/console/contacts/ContactsRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.contacts">ContactsRest</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The Contacts page: a cached table the browser keeps a private copy of, the live-row frames a write publishes, the deals
+ and activity feeds behind the contact row detail, and the rep-own create, replace and delete.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></h2>
+<div class="caption"><span>Classes in <a href="../../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../../../petstore/console/deals/DealsRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.deals">DealsRest</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The Deals page and its endpoints: the server-mode query over the deal rows, the export, the new-deal dialog, the
+ stage moves, the single and bulk reassignments, the live-row frames a write publishes, and the pages of one deal.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.petstore.console.dev">
 <h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/dev/package-summary.html">org.apache.juneau.petstore.console.dev</a></h2>
 <div class="caption"><span>Classes in <a href="../../../../petstore/console/dev/package-summary.html">org.apache.juneau.petstore.console.dev</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
@@ -421,23 +497,6 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
-<div class="caption"><span>Classes in <a href="../../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>class&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="../../../../petstore/console/orders/OrdersRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.orders">OrdersRest</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">The Orders page and its endpoints: the server-mode datatable query over BeanQuery, the <code>approve</code> and
- <code>deliver</code> status transitions, and the cancel dialog form with its <code>DELETE</code>.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="org.apache.juneau.petstore.console.pets">
 <h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/pets/package-summary.html">org.apache.juneau.petstore.console.pets</a></h2>
 <div class="caption"><span>Classes in <a href="../../../../petstore/console/pets/package-summary.html">org.apache.juneau.petstore.console.pets</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
@@ -455,24 +514,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">The pets JSON endpoints (server-mode datatable query over BeanQuery, create/replace/delete, sell, stage, and the
  per-pet feeds), the Pets and Sold pages, the add/edit dialog form, and the P4 pet pages: Summary (inline edit),
- Photo, Orders (with a row detail, and one order selected at nav depth 4) and History, whose nav nodes the page
- appends under <code>pets</code> as <code>p&lt;petId&gt;</code> and <code>o&lt;orderId&gt;</code>.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.users">
-<h2>Uses of <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a> in <a href="../../../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a></h2>
-<div class="caption"><span>Classes in <a href="../../../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a> that implement <a href="../DefaultConfig.html" title="interface in org.apache.juneau.rest.server.config">DefaultConfig</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>class&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="../../../../petstore/console/users/UsersRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.users">UsersRest</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">The Users page and its endpoints.</div>
+ Photo and History, whose nav nodes the page appends under <code>pets</code> as <code>p&lt;petId&gt;</code>.</div>
 </div>
 </div>
 </section>
@@ -504,7 +546,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="../../../../petstore/rest/PetStoreResource.html" class="type-name-link" title="class in org.apache.juneau.petstore.rest">PetStoreResource</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Petstore CRUD REST resource.</div>
+<div class="block">Petstore CRUD REST resource: pets plus the pet-supply CRM (deals with their lines, contacts, accounts and activities).</div>
 </div>
 <div class="col-first odd-row-color"><code>class&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="../../../../petstore/rest/PetstoreUiResource.html" class="type-name-link" title="class in org.apache.juneau.petstore.rest">PetstoreUiResource</a></code></div>

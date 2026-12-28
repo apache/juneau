@@ -85,16 +85,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Example / demo Microservice REST Resources</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.beans">org.apache.juneau.rest.server.beans</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.dto">org.apache.juneau.petstore.dto</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Petstore domain beans (DTOs).</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server.beans">org.apache.juneau.rest.server.beans</a></div>
+<div class="col-last even-row-color">
 <div class="block">REST Interface Helper Classes</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server.mcp.v20260728">org.apache.juneau.rest.server.mcp.v20260728</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.mcp.v20260728">org.apache.juneau.rest.server.mcp.v20260728</a></div>
+<div class="col-last odd-row-color">
 <div class="block">MCP <code>2026-07-28</code> binding for <code>juneau-rest-server-mcp</code>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server.stats">org.apache.juneau.rest.server.stats</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server.stats">org.apache.juneau.rest.server.stats</a></div>
+<div class="col-last even-row-color">
 <div class="block">Method exec stats utilities</div>
 </div>
 </div>
@@ -173,7 +177,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">The request body of an <code>aggregate</code>-mode bulk action (<a href="../../../console/views/RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
  every selected row's stable id, plus a client-generated idempotency key so a retried submit (e.g. after a
- dropped connection) never double-applies.</div>
+ dropped connection) never double-applies, plus the values of the action's form when it declares one.</div>
 </div>
 <div class="col-first even-row-color"><code>final class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="../../../console/views/BulkResult.html" class="type-name-link" title="class in org.apache.juneau.console.views">BulkResult</a></code></div>
@@ -375,6 +379,27 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color"><code><a href="../../../microservice/examples/LogsResource.FileResource.html" class="type-name-link" title="class in org.apache.juneau.microservice.examples">LogsResource.FileResource</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">File or directory details for REST response.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.dto">
+<h2>Uses of <a href="../BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">BeanType</a> in <a href="../../../petstore/dto/package-summary.html">org.apache.juneau.petstore.dto</a></h2>
+<div class="caption"><span>Classes in <a href="../../../petstore/dto/package-summary.html">org.apache.juneau.petstore.dto</a> with annotations of type <a href="../BeanType.html" title="annotation interface in org.apache.juneau.commons.bean">BeanType</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../../petstore/dto/Deal.html" class="type-name-link" title="class in org.apache.juneau.petstore.dto">Deal</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first odd-row-color"><code>class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../../petstore/dto/DealLine.html" class="type-name-link" title="class in org.apache.juneau.petstore.dto">DealLine</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">DealLine</div>
 </div>
 </div>
 </section>

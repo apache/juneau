@@ -163,11 +163,24 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T&gt;&nbsp;<a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">run</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
- <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolveViewer(org.apache.juneau.console.datatables.DataTablesRequest,java.lang.String)" class="member-name-link">resolveViewer</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Resolves the <code>$me</code> viewer token in every per-column search expression of <code>request</code>, in place.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T&gt;&nbsp;<a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">run</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Runs the DataTables request against the session and builds the response envelope.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T&gt;&nbsp;<a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,java.lang.String)" class="member-name-link">run</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Runs the DataTables request on behalf of a known viewer, so a per-column <code>$me</code> token resolves to the viewer.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
@@ -181,6 +194,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Translates a DataTables request into an engine <a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> (search, sort, page window, counts) against
  the given context's declared columns.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext,java.lang.String)" class="member-name-link">toBeanQuery</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext</a>&lt;?&gt;&nbsp;context,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">As <a href="#toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext)"><code>toBeanQuery(DataTablesRequest, BeanQueryContext)</code></a>, resolving the <code>$me</code> viewer token in each
+ per-column search expression to <code>viewer</code> (see <a href="../../../commons/beanquery/SearchExpressionParser.html#resolveViewer(java.lang.String,java.lang.String)"><code>SearchExpressionParser.resolveViewer(String, String)</code></a>).</div>
 </div>
 </div>
 </div>
@@ -226,9 +247,36 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,java.lang.String)">
+<h3>run</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-140">run</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</span></div>
+<div class="block">Runs the DataTables request on behalf of a known viewer, so a per-column <code>$me</code> token resolves to the viewer.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - The row type.</dd>
+<dt>Parameters:</dt>
+<dd><code>request</code> - The DataTables request bean.  Must not be <jk>null</jk>.</dd>
+<dd><code>session</code> - The open bean-query session.  Must not be <jk>null</jk>.</dd>
+<dd><code>viewer</code> - The viewer's identity for the <code>$me</code> token, or <jk>null</jk> when none is known.</dd>
+<dt>Returns:</dt>
+<dd>The populated DataTables response envelope.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../../commons/beanquery/BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - If <code>request</code> describes an invalid query, or uses <code>$me</code> with no viewer.</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list-long">
+<li><a href="#toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext,java.lang.String)"><code>toBeanQuery(DataTablesRequest, BeanQueryContext, String)</code></a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)">
 <h3>runArrays</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-149">runArrays</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-164">runArrays</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
  <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session)</span></div>
 <div class="block">Runs the DataTables request against the session and builds the response envelope with array rows.
 
@@ -251,7 +299,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext)">
 <h3>toBeanQuery</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-176">toBeanQuery</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-191">toBeanQuery</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
  <a href="../../../commons/beanquery/BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext</a>&lt;?&gt;&nbsp;context)</span></div>
 <div class="block">Translates a DataTables request into an engine <a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> (search, sort, page window, counts) against
  the given context's declared columns.</div>
@@ -267,6 +315,55 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code><a href="../../../commons/beanquery/BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - If <code>columns</code>/<code>order</code> exceed the context's caps, or a search/sort
    target names an unresolvable column.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext,java.lang.String)">
+<h3>toBeanQuery</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-211">toBeanQuery</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">BeanQueryContext</a>&lt;?&gt;&nbsp;context,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</span></div>
+<div class="block">As <a href="#toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext)"><code>toBeanQuery(DataTablesRequest, BeanQueryContext)</code></a>, resolving the <code>$me</code> viewer token in each
+ per-column search expression to <code>viewer</code> (see <a href="../../../commons/beanquery/SearchExpressionParser.html#resolveViewer(java.lang.String,java.lang.String)"><code>SearchExpressionParser.resolveViewer(String, String)</code></a>).
+
+ <p>
+ The viewer comes from the server's own knowledge of who is calling (an authenticated principal), never from the
+ request body.  With no viewer, an expression that uses <code>$me</code> is rejected.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>request</code> - The DataTables request bean.  Must not be <jk>null</jk>.</dd>
+<dd><code>context</code> - The context the query will run against.  Must not be <jk>null</jk>.</dd>
+<dd><code>viewer</code> - The viewer's identity, or <jk>null</jk> or blank when none is known.</dd>
+<dt>Returns:</dt>
+<dd>The equivalent query.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../../commons/beanquery/BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - If the request is invalid (see <a href="#toBeanQuery(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQueryContext)"><code>toBeanQuery(DataTablesRequest, BeanQueryContext)</code></a>),
+   or an expression uses <code>$me</code> and <code>viewer</code> is <jk>null</jk> or blank (code
+   <a href="../../../commons/beanquery/BeanQuerySyntaxException.Code.html#UNKNOWN_VIEWER"><code>BeanQuerySyntaxException.Code.UNKNOWN_VIEWER</code></a>).</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="resolveViewer(org.apache.juneau.console.datatables.DataTablesRequest,java.lang.String)">
+<h3>resolveViewer</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/console/datatables/adapter/DataTablesQuery.html#line-326">resolveViewer</a></span><wbr><span class="parameters">(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</span></div>
+<div class="block">Resolves the <code>$me</code> viewer token in every per-column search expression of <code>request</code>, in place.
+
+ <p>
+ Call it once at the edge of an endpoint, before the request is shared with the helpers that read it again (totals,
+ groups, export): each of those then sees the viewer's own expressions, and anything keyed on the request, such as a
+ cached total, is keyed per viewer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>request</code> - The DataTables request bean.  Must not be <jk>null</jk>.</dd>
+<dd><code>viewer</code> - The viewer's identity, or <jk>null</jk> or blank when none is known.</dd>
+<dt>Returns:</dt>
+<dd><code>request</code>, for chaining.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../../commons/beanquery/BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - With <a href="../../../commons/beanquery/BeanQuerySyntaxException.Code.html#UNKNOWN_VIEWER"><code>BeanQuerySyntaxException.Code.UNKNOWN_VIEWER</code></a> if an expression uses
+   <code>$me</code> and <code>viewer</code> is <jk>null</jk> or blank.</dd>
 </dl>
 </section>
 </li>

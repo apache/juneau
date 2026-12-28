@@ -55,118 +55,118 @@
 <span class="source-line-no">042</span><span id="line-42">/**</span>
 <span class="source-line-no">043</span><span id="line-43"> * The pets JSON endpoints (server-mode datatable query over BeanQuery, create/replace/delete, sell, stage, and the</span>
 <span class="source-line-no">044</span><span id="line-44"> * per-pet feeds), the Pets and Sold pages, the add/edit dialog form, and the P4 pet pages: Summary (inline edit),</span>
-<span class="source-line-no">045</span><span id="line-45"> * Photo, Orders (with a row detail, and one order selected at nav depth 4) and History, whose nav nodes the page</span>
-<span class="source-line-no">046</span><span id="line-46"> * appends under {@code pets} as {@code p&lt;petId&gt;} and {@code o&lt;orderId&gt;}.  The Pending changes page is the</span>
-<span class="source-line-no">047</span><span id="line-47"> * {@link ChangesRest} child.</span>
-<span class="source-line-no">048</span><span id="line-48"> *</span>
-<span class="source-line-no">049</span><span id="line-49"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">050</span><span id="line-50"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">051</span><span id="line-51"> *    &lt;jc&gt;// The BQ#6 endpoint behind the table.&lt;/jc&gt;</span>
-<span class="source-line-no">052</span><span id="line-52"> *    &lt;ja&gt;@RestPost&lt;/ja&gt;(path=&lt;js&gt;"/query"&lt;/js&gt;)</span>
-<span class="source-line-no">053</span><span id="line-53"> *    &lt;jk&gt;public&lt;/jk&gt; DataTablesResults&amp;lt;Pet&amp;gt; query(&lt;ja&gt;@Content&lt;/ja&gt; DataTablesRequest &lt;jv&gt;req&lt;/jv&gt;) {</span>
-<span class="source-line-no">054</span><span id="line-54"> *       &lt;jk&gt;try&lt;/jk&gt; (&lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;s&lt;/jv&gt; = store().queryPets()) {</span>
-<span class="source-line-no">055</span><span id="line-55"> *          &lt;jk&gt;return&lt;/jk&gt; DataTablesQuery.&lt;jsm&gt;run&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, &lt;jv&gt;s&lt;/jv&gt;);</span>
-<span class="source-line-no">056</span><span id="line-56"> *       }</span>
-<span class="source-line-no">057</span><span id="line-57"> *    }</span>
-<span class="source-line-no">058</span><span id="line-58"> * &lt;/p&gt;</span>
-<span class="source-line-no">059</span><span id="line-59"> * &lt;p class='bcode'&gt;</span>
-<span class="source-line-no">060</span><span id="line-60"> *    &amp;lt;@card type="datatables" id="pets"&amp;gt;</span>
-<span class="source-line-no">061</span><span id="line-61"> *    { dataMode:'server', dataUrl:'/console/pets/query', columns:[{key:'name', label:'Name'}, ...] }</span>
-<span class="source-line-no">062</span><span id="line-62"> *    &amp;lt;/@card&amp;gt;</span>
-<span class="source-line-no">063</span><span id="line-63"> * &lt;/p&gt;</span>
-<span class="source-line-no">064</span><span id="line-64"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">065</span><span id="line-65"> *    &lt;jc&gt;// The same table in the builder twin.&lt;/jc&gt;</span>
-<span class="source-line-no">066</span><span id="line-66"> *    TableSpec.&lt;jsm&gt;create&lt;/jsm&gt;(&lt;js&gt;"pets"&lt;/js&gt;).dataMode(DataMode.&lt;jsf&gt;SERVER&lt;/jsf&gt;).dataUrl(&lt;js&gt;"/console/pets/query"&lt;/js&gt;)</span>
-<span class="source-line-no">067</span><span id="line-67"> *       .columns(Column.&lt;jsm&gt;create&lt;/jsm&gt;(&lt;js&gt;"name"&lt;/js&gt;).label(&lt;js&gt;"Name"&lt;/js&gt;));</span>
-<span class="source-line-no">068</span><span id="line-68"> * &lt;/p&gt;</span>
-<span class="source-line-no">069</span><span id="line-69"> */</span>
-<span class="source-line-no">070</span><span id="line-70">@Rest(path="/pets", title="Pets", children={ChangesRest.class})</span>
-<span class="source-line-no">071</span><span id="line-71">@SuppressWarnings({</span>
-<span class="source-line-no">072</span><span id="line-72">   "java:S110" // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.</span>
-<span class="source-line-no">073</span><span id="line-73">})</span>
-<span class="source-line-no">074</span><span id="line-74">public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">   private static final long serialVersionUID = 1L;</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">   /** The P4 tabs, in nav order. */</span>
-<span class="source-line-no">079</span><span id="line-79">   private static final List&lt;String&gt; TABS = List.of("summary", "photo", "orders", "history");</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">   @SuppressWarnings({</span>
-<span class="source-line-no">082</span><span id="line-82">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>
-<span class="source-line-no">083</span><span id="line-83">   })</span>
-<span class="source-line-no">084</span><span id="line-84">   private final RowDetail petDetail = RowDetails.pet(this::lookup);</span>
-<span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">   @SuppressWarnings({</span>
-<span class="source-line-no">087</span><span id="line-87">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>
-<span class="source-line-no">088</span><span id="line-88">   })</span>
-<span class="source-line-no">089</span><span id="line-89">   private final RowDetail soldDetail = RowDetails.soldPet(this::lookup);</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">   /**</span>
-<span class="source-line-no">092</span><span id="line-92">    * The Pets page.</span>
-<span class="source-line-no">093</span><span id="line-93">    *</span>
-<span class="source-line-no">094</span><span id="line-94">    * @param req The request; {@code ?mixed} renders the half-FTL variant, {@code ?builder} the builder twin.</span>
-<span class="source-line-no">095</span><span id="line-95">    * @return The page.</span>
-<span class="source-line-no">096</span><span id="line-96">    */</span>
-<span class="source-line-no">097</span><span id="line-97">   @RestGet(path="/")</span>
-<span class="source-line-no">098</span><span id="line-98">   public View page(RestRequest req) {</span>
-<span class="source-line-no">099</span><span id="line-99">      var mixed = req.containsQueryParam("mixed");</span>
-<span class="source-line-no">100</span><span id="line-100">      if (! builder(req))</span>
-<span class="source-line-no">101</span><span id="line-101">         return mixed ? PetsPageBuilders.petsMixed().view(req) : FreemarkerView.of("pets.ftlh");</span>
-<span class="source-line-no">102</span><span id="line-102">      return twin(req, mixed ? PetsPageBuilders.petsMixed() : PetsPageBuilders.pets());</span>
-<span class="source-line-no">103</span><span id="line-103">   }</span>
-<span class="source-line-no">104</span><span id="line-104"></span>
-<span class="source-line-no">105</span><span id="line-105">   /**</span>
-<span class="source-line-no">106</span><span id="line-106">    * The Sold pets page.</span>
-<span class="source-line-no">107</span><span id="line-107">    *</span>
-<span class="source-line-no">108</span><span id="line-108">    * @param req The request; {@code ?builder} renders the builder twin.</span>
-<span class="source-line-no">109</span><span id="line-109">    * @return The page.</span>
-<span class="source-line-no">110</span><span id="line-110">    */</span>
-<span class="source-line-no">111</span><span id="line-111">   @RestGet(path="/sold")</span>
-<span class="source-line-no">112</span><span id="line-112">   public View sold(RestRequest req) {</span>
-<span class="source-line-no">113</span><span id="line-113">      return builder(req) ? twin(req, PetsPageBuilders.sold()) : FreemarkerView.of("pets-sold.ftlh");</span>
-<span class="source-line-no">114</span><span id="line-114">   }</span>
-<span class="source-line-no">115</span><span id="line-115"></span>
-<span class="source-line-no">116</span><span id="line-116">   /** @return The client-mode rows for the Sold page: every sold pet, by id. */</span>
-<span class="source-line-no">117</span><span id="line-117">   @RestGet(path="/sold/rows")</span>
-<span class="source-line-no">118</span><span id="line-118">   public List&lt;Pet&gt; soldRows() {</span>
-<span class="source-line-no">119</span><span id="line-119">      return store().getPets().stream().filter(x -&gt; x.getStatus() == PetStatus.SOLD).sorted(Comparator.comparingLong(Pet::getId)).toList();</span>
-<span class="source-line-no">120</span><span id="line-120">   }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">   @Override</span>
-<span class="source-line-no">123</span><span id="line-123">   public Collection&lt;RowDetail&gt; rowDetails() {</span>
-<span class="source-line-no">124</span><span id="line-124">      return List.of(petDetail, soldDetail);</span>
-<span class="source-line-no">125</span><span id="line-125">   }</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">   private Pet lookup(String id) {</span>
-<span class="source-line-no">128</span><span id="line-128">      try {</span>
-<span class="source-line-no">129</span><span id="line-129">         return store().getPet(Long.parseLong(id));</span>
-<span class="source-line-no">130</span><span id="line-130">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
-<span class="source-line-no">131</span><span id="line-131">         return null;</span>
-<span class="source-line-no">132</span><span id="line-132">      }</span>
-<span class="source-line-no">133</span><span id="line-133">   }</span>
-<span class="source-line-no">134</span><span id="line-134"></span>
-<span class="source-line-no">135</span><span id="line-135">   /**</span>
-<span class="source-line-no">136</span><span id="line-136">    * The Orders tab of the pet row detail: one pet's orders, by id.</span>
-<span class="source-line-no">137</span><span id="line-137">    *</span>
-<span class="source-line-no">138</span><span id="line-138">    * @param petId The pet id.</span>
-<span class="source-line-no">139</span><span id="line-139">    * @return The orders.</span>
-<span class="source-line-no">140</span><span id="line-140">    * @throws NotFound If {@code petId} is missing or names no pet.</span>
-<span class="source-line-no">141</span><span id="line-141">    */</span>
-<span class="source-line-no">142</span><span id="line-142">   @RestGet(path="/orders/rows")</span>
-<span class="source-line-no">143</span><span id="line-143">   public List&lt;Order&gt; scopedOrderRows(@Query("petId") Long petId) {</span>
-<span class="source-line-no">144</span><span id="line-144">      return orderRows(requireScope(petId));</span>
-<span class="source-line-no">145</span><span id="line-145">   }</span>
-<span class="source-line-no">146</span><span id="line-146"></span>
-<span class="source-line-no">147</span><span id="line-147">   /**</span>
-<span class="source-line-no">148</span><span id="line-148">    * The History tab of the pet row detail: one pet's audit rows, oldest first.</span>
-<span class="source-line-no">149</span><span id="line-149">    *</span>
-<span class="source-line-no">150</span><span id="line-150">    * @param petId The pet id.</span>
-<span class="source-line-no">151</span><span id="line-151">    * @return The audit rows.</span>
-<span class="source-line-no">152</span><span id="line-152">    * @throws NotFound If {@code petId} is missing or names no pet.</span>
-<span class="source-line-no">153</span><span id="line-153">    */</span>
-<span class="source-line-no">154</span><span id="line-154">   @RestGet(path="/history/rows")</span>
-<span class="source-line-no">155</span><span id="line-155">   public List&lt;AuditEntry&gt; scopedHistoryRows(@Query("petId") Long petId) {</span>
-<span class="source-line-no">156</span><span id="line-156">      return historyRows(requireScope(petId));</span>
+<span class="source-line-no">045</span><span id="line-45"> * Photo and History, whose nav nodes the page appends under {@code pets} as {@code p&lt;petId&gt;}.  The Pending changes page is the</span>
+<span class="source-line-no">046</span><span id="line-46"> * {@link ChangesRest} child.</span>
+<span class="source-line-no">047</span><span id="line-47"> *</span>
+<span class="source-line-no">048</span><span id="line-48"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">049</span><span id="line-49"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">050</span><span id="line-50"> *    &lt;jc&gt;// The BQ#6 endpoint behind the table.&lt;/jc&gt;</span>
+<span class="source-line-no">051</span><span id="line-51"> *    &lt;ja&gt;@RestPost&lt;/ja&gt;(path=&lt;js&gt;"/query"&lt;/js&gt;)</span>
+<span class="source-line-no">052</span><span id="line-52"> *    &lt;jk&gt;public&lt;/jk&gt; DataTablesResults&amp;lt;Pet&amp;gt; query(&lt;ja&gt;@Content&lt;/ja&gt; DataTablesRequest &lt;jv&gt;req&lt;/jv&gt;) {</span>
+<span class="source-line-no">053</span><span id="line-53"> *       &lt;jk&gt;try&lt;/jk&gt; (&lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;s&lt;/jv&gt; = store().queryPets()) {</span>
+<span class="source-line-no">054</span><span id="line-54"> *          &lt;jk&gt;return&lt;/jk&gt; DataTablesQuery.&lt;jsm&gt;run&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, &lt;jv&gt;s&lt;/jv&gt;);</span>
+<span class="source-line-no">055</span><span id="line-55"> *       }</span>
+<span class="source-line-no">056</span><span id="line-56"> *    }</span>
+<span class="source-line-no">057</span><span id="line-57"> * &lt;/p&gt;</span>
+<span class="source-line-no">058</span><span id="line-58"> * &lt;p class='bcode'&gt;</span>
+<span class="source-line-no">059</span><span id="line-59"> *    &amp;lt;@card type="datatables" id="pets"&amp;gt;</span>
+<span class="source-line-no">060</span><span id="line-60"> *    { dataMode:'server', dataUrl:'/console/pets/query', columns:[{key:'name', label:'Name'}, ...] }</span>
+<span class="source-line-no">061</span><span id="line-61"> *    &amp;lt;/@card&amp;gt;</span>
+<span class="source-line-no">062</span><span id="line-62"> * &lt;/p&gt;</span>
+<span class="source-line-no">063</span><span id="line-63"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">064</span><span id="line-64"> *    &lt;jc&gt;// The same table in the builder twin.&lt;/jc&gt;</span>
+<span class="source-line-no">065</span><span id="line-65"> *    TableSpec.&lt;jsm&gt;create&lt;/jsm&gt;(&lt;js&gt;"pets"&lt;/js&gt;).dataMode(DataMode.&lt;jsf&gt;SERVER&lt;/jsf&gt;).dataUrl(&lt;js&gt;"/console/pets/query"&lt;/js&gt;)</span>
+<span class="source-line-no">066</span><span id="line-66"> *       .columns(Column.&lt;jsm&gt;create&lt;/jsm&gt;(&lt;js&gt;"name"&lt;/js&gt;).label(&lt;js&gt;"Name"&lt;/js&gt;));</span>
+<span class="source-line-no">067</span><span id="line-67"> * &lt;/p&gt;</span>
+<span class="source-line-no">068</span><span id="line-68"> */</span>
+<span class="source-line-no">069</span><span id="line-69">@Rest(path="/pets", title="Pets", children={ChangesRest.class})</span>
+<span class="source-line-no">070</span><span id="line-70">@SuppressWarnings({</span>
+<span class="source-line-no">071</span><span id="line-71">   "java:S110" // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.</span>
+<span class="source-line-no">072</span><span id="line-72">})</span>
+<span class="source-line-no">073</span><span id="line-73">public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {</span>
+<span class="source-line-no">074</span><span id="line-74"></span>
+<span class="source-line-no">075</span><span id="line-75">   private static final long serialVersionUID = 1L;</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">   /** The P4 tabs, in nav order. */</span>
+<span class="source-line-no">078</span><span id="line-78">   private static final List&lt;String&gt; TABS = List.of("summary", "photo", "deals", "history");</span>
+<span class="source-line-no">079</span><span id="line-79"></span>
+<span class="source-line-no">080</span><span id="line-80">   @SuppressWarnings({</span>
+<span class="source-line-no">081</span><span id="line-81">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>
+<span class="source-line-no">082</span><span id="line-82">   })</span>
+<span class="source-line-no">083</span><span id="line-83">   private final RowDetail petDetail = RowDetails.pet(this::lookup);</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">   @SuppressWarnings({</span>
+<span class="source-line-no">086</span><span id="line-86">      "java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.</span>
+<span class="source-line-no">087</span><span id="line-87">   })</span>
+<span class="source-line-no">088</span><span id="line-88">   private final RowDetail soldDetail = RowDetails.soldPet(this::lookup);</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   /**</span>
+<span class="source-line-no">091</span><span id="line-91">    * The Pets page.</span>
+<span class="source-line-no">092</span><span id="line-92">    *</span>
+<span class="source-line-no">093</span><span id="line-93">    * @param req The request; {@code ?mixed} renders the half-FTL variant, {@code ?builder} the builder twin.</span>
+<span class="source-line-no">094</span><span id="line-94">    * @return The page.</span>
+<span class="source-line-no">095</span><span id="line-95">    */</span>
+<span class="source-line-no">096</span><span id="line-96">   @RestGet(path="/")</span>
+<span class="source-line-no">097</span><span id="line-97">   public View page(RestRequest req) {</span>
+<span class="source-line-no">098</span><span id="line-98">      var mixed = req.containsQueryParam("mixed");</span>
+<span class="source-line-no">099</span><span id="line-99">      if (! builder(req))</span>
+<span class="source-line-no">100</span><span id="line-100">         return mixed ? PetsPageBuilders.petsMixed().view(req) : FreemarkerView.of("pets.ftlh");</span>
+<span class="source-line-no">101</span><span id="line-101">      return twin(req, mixed ? PetsPageBuilders.petsMixed() : PetsPageBuilders.pets());</span>
+<span class="source-line-no">102</span><span id="line-102">   }</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">   /**</span>
+<span class="source-line-no">105</span><span id="line-105">    * The Sold pets page.</span>
+<span class="source-line-no">106</span><span id="line-106">    *</span>
+<span class="source-line-no">107</span><span id="line-107">    * @param req The request; {@code ?builder} renders the builder twin.</span>
+<span class="source-line-no">108</span><span id="line-108">    * @return The page.</span>
+<span class="source-line-no">109</span><span id="line-109">    */</span>
+<span class="source-line-no">110</span><span id="line-110">   @RestGet(path="/sold")</span>
+<span class="source-line-no">111</span><span id="line-111">   public View sold(RestRequest req) {</span>
+<span class="source-line-no">112</span><span id="line-112">      return builder(req) ? twin(req, PetsPageBuilders.sold()) : FreemarkerView.of("pets-sold.ftlh");</span>
+<span class="source-line-no">113</span><span id="line-113">   }</span>
+<span class="source-line-no">114</span><span id="line-114"></span>
+<span class="source-line-no">115</span><span id="line-115">   /** @return The client-mode rows for the Sold page: every sold pet, by id. */</span>
+<span class="source-line-no">116</span><span id="line-116">   @RestGet(path="/sold/rows")</span>
+<span class="source-line-no">117</span><span id="line-117">   public List&lt;Pet&gt; soldRows() {</span>
+<span class="source-line-no">118</span><span id="line-118">      return store().getPets().stream().filter(x -&gt; x.getStatus() == PetStatus.SOLD).sorted(Comparator.comparingLong(Pet::getId)).toList();</span>
+<span class="source-line-no">119</span><span id="line-119">   }</span>
+<span class="source-line-no">120</span><span id="line-120"></span>
+<span class="source-line-no">121</span><span id="line-121">   @Override</span>
+<span class="source-line-no">122</span><span id="line-122">   public Collection&lt;RowDetail&gt; rowDetails() {</span>
+<span class="source-line-no">123</span><span id="line-123">      return List.of(petDetail, soldDetail);</span>
+<span class="source-line-no">124</span><span id="line-124">   }</span>
+<span class="source-line-no">125</span><span id="line-125"></span>
+<span class="source-line-no">126</span><span id="line-126">   private Pet lookup(String id) {</span>
+<span class="source-line-no">127</span><span id="line-127">      try {</span>
+<span class="source-line-no">128</span><span id="line-128">         return store().getPet(Long.parseLong(id));</span>
+<span class="source-line-no">129</span><span id="line-129">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
+<span class="source-line-no">130</span><span id="line-130">         return null;</span>
+<span class="source-line-no">131</span><span id="line-131">      }</span>
+<span class="source-line-no">132</span><span id="line-132">   }</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">   /**</span>
+<span class="source-line-no">135</span><span id="line-135">    * The History tab of the pet row detail: one pet's audit rows, oldest first.</span>
+<span class="source-line-no">136</span><span id="line-136">    *</span>
+<span class="source-line-no">137</span><span id="line-137">    * @param petId The pet id.</span>
+<span class="source-line-no">138</span><span id="line-138">    * @return The audit rows.</span>
+<span class="source-line-no">139</span><span id="line-139">    * @throws NotFound If {@code petId} is missing or names no pet.</span>
+<span class="source-line-no">140</span><span id="line-140">    */</span>
+<span class="source-line-no">141</span><span id="line-141">   @RestGet(path="/history/rows")</span>
+<span class="source-line-no">142</span><span id="line-142">   public List&lt;AuditEntry&gt; scopedHistoryRows(@Query("petId") Long petId) {</span>
+<span class="source-line-no">143</span><span id="line-143">      return historyRows(requireScope(petId));</span>
+<span class="source-line-no">144</span><span id="line-144">   }</span>
+<span class="source-line-no">145</span><span id="line-145"></span>
+<span class="source-line-no">146</span><span id="line-146">   /**</span>
+<span class="source-line-no">147</span><span id="line-147">    * The Deals tab of the pet row detail: the deals that carry a line for this pet, by id.</span>
+<span class="source-line-no">148</span><span id="line-148">    *</span>
+<span class="source-line-no">149</span><span id="line-149">    * @param petId The pet id.</span>
+<span class="source-line-no">150</span><span id="line-150">    * @return The distinct deals, by id.</span>
+<span class="source-line-no">151</span><span id="line-151">    * @throws NotFound If {@code petId} is missing or names no pet.</span>
+<span class="source-line-no">152</span><span id="line-152">    */</span>
+<span class="source-line-no">153</span><span id="line-153">   @RestGet(path="/deals/rows")</span>
+<span class="source-line-no">154</span><span id="line-154">   public List&lt;Deal&gt; scopedDealRows(@Query("petId") Long petId) {</span>
+<span class="source-line-no">155</span><span id="line-155">      var id = requireScope(petId);</span>
+<span class="source-line-no">156</span><span id="line-156">      return store().linesByPet(id).stream().map(DealLine::getDealId).distinct().sorted().map(store()::getDeal).filter(Objects::nonNull).toList();</span>
 <span class="source-line-no">157</span><span id="line-157">   }</span>
 <span class="source-line-no">158</span><span id="line-158"></span>
 <span class="source-line-no">159</span><span id="line-159">   private long requireScope(Long petId) {</span>
@@ -364,153 +364,141 @@
 <span class="source-line-no">351</span><span id="line-351"></span>
 <span class="source-line-no">352</span><span id="line-352">   /**</span>
 <span class="source-line-no">353</span><span id="line-353">    * @param id The pet id.</span>
-<span class="source-line-no">354</span><span id="line-354">    * @return This pet's orders (the related list), by id.</span>
+<span class="source-line-no">354</span><span id="line-354">    * @return The audit rows for this pet, oldest first.</span>
 <span class="source-line-no">355</span><span id="line-355">    * @throws NotFound If the pet does not exist.</span>
 <span class="source-line-no">356</span><span id="line-356">    */</span>
-<span class="source-line-no">357</span><span id="line-357">   @RestGet(path="/{id}/orders/rows")</span>
-<span class="source-line-no">358</span><span id="line-358">   public List&lt;Order&gt; orderRows(@Path("id") long id) {</span>
+<span class="source-line-no">357</span><span id="line-357">   @RestGet(path="/{id}/history/rows")</span>
+<span class="source-line-no">358</span><span id="line-358">   public List&lt;AuditEntry&gt; historyRows(@Path("id") long id) {</span>
 <span class="source-line-no">359</span><span id="line-359">      require(id);</span>
-<span class="source-line-no">360</span><span id="line-360">      return store().getOrders().stream().filter(x -&gt; x.getPetId() == id).sorted(Comparator.comparingLong(Order::getId)).toList();</span>
-<span class="source-line-no">361</span><span id="line-361">   }</span>
-<span class="source-line-no">362</span><span id="line-362"></span>
-<span class="source-line-no">363</span><span id="line-363">   /**</span>
-<span class="source-line-no">364</span><span id="line-364">    * @param id The pet id.</span>
-<span class="source-line-no">365</span><span id="line-365">    * @return The audit rows for this pet, oldest first.</span>
-<span class="source-line-no">366</span><span id="line-366">    * @throws NotFound If the pet does not exist.</span>
-<span class="source-line-no">367</span><span id="line-367">    */</span>
-<span class="source-line-no">368</span><span id="line-368">   @RestGet(path="/{id}/history/rows")</span>
-<span class="source-line-no">369</span><span id="line-369">   public List&lt;AuditEntry&gt; historyRows(@Path("id") long id) {</span>
-<span class="source-line-no">370</span><span id="line-370">      require(id);</span>
-<span class="source-line-no">371</span><span id="line-371">      var t = String.valueOf(id);</span>
-<span class="source-line-no">372</span><span id="line-372">      return store().getAudit().stream().filter(x -&gt; "Pet".equals(x.getEntity()) &amp;&amp; t.equals(x.getEntityId())).toList();</span>
-<span class="source-line-no">373</span><span id="line-373">   }</span>
-<span class="source-line-no">374</span><span id="line-374"></span>
-<span class="source-line-no">375</span><span id="line-375">   /**</span>
-<span class="source-line-no">376</span><span id="line-376">    * The bare pet URL; lands on the first tab.</span>
-<span class="source-line-no">377</span><span id="line-377">    *</span>
-<span class="source-line-no">378</span><span id="line-378">    * @param req The request.</span>
-<span class="source-line-no">379</span><span id="line-379">    * @param id The pet id.</span>
-<span class="source-line-no">380</span><span id="line-380">    * @return A 303 to {@code /console/pets/{id}/summary}.</span>
-<span class="source-line-no">381</span><span id="line-381">    */</span>
-<span class="source-line-no">382</span><span id="line-382">   @RestGet(path="/{id}")</span>
-<span class="source-line-no">383</span><span id="line-383">   public SeeOther detail(RestRequest req, @Path("id") long id) {</span>
-<span class="source-line-no">384</span><span id="line-384">      return new SeeOther().setLocation(req.getUriResolver().resolve("servlet:/" + id + "/summary"));</span>
-<span class="source-line-no">385</span><span id="line-385">   }</span>
-<span class="source-line-no">386</span><span id="line-386"></span>
-<span class="source-line-no">387</span><span id="line-387">   /**</span>
-<span class="source-line-no">388</span><span id="line-388">    * P4, one tab.</span>
-<span class="source-line-no">389</span><span id="line-389">    *</span>
-<span class="source-line-no">390</span><span id="line-390">    * @param req The request (viewer roles).</span>
-<span class="source-line-no">391</span><span id="line-391">    * @param res The response (404 status for the not-found card).</span>
-<span class="source-line-no">392</span><span id="line-392">    * @param id The pet id.</span>
-<span class="source-line-no">393</span><span id="line-393">    * @param tab One of {@link #TABS}.</span>
-<span class="source-line-no">394</span><span id="line-394">    * @return The tab page, or the not-found card with a 404 status.</span>
-<span class="source-line-no">395</span><span id="line-395">    * @throws NotFound If the tab is unknown.</span>
-<span class="source-line-no">396</span><span id="line-396">    */</span>
-<span class="source-line-no">397</span><span id="line-397">   @RestGet(path="/{id}/{tab}")</span>
-<span class="source-line-no">398</span><span id="line-398">   public View detailTab(RestRequest req, RestResponse res, @Path("id") long id, @Path("tab") String tab) {</span>
-<span class="source-line-no">399</span><span id="line-399">      if (! TABS.contains(tab))</span>
-<span class="source-line-no">400</span><span id="line-400">         throw new NotFound("Unknown tab '%s'", tab);</span>
-<span class="source-line-no">401</span><span id="line-401">      return petPage(req, res, id, tab, null);</span>
-<span class="source-line-no">402</span><span id="line-402">   }</span>
-<span class="source-line-no">403</span><span id="line-403"></span>
-<span class="source-line-no">404</span><span id="line-404">   /**</span>
-<span class="source-line-no">405</span><span id="line-405">    * P4 at nav depth 4: the Orders tab with one of this pet's orders selected.</span>
-<span class="source-line-no">406</span><span id="line-406">    *</span>
-<span class="source-line-no">407</span><span id="line-407">    * @param req The request.</span>
-<span class="source-line-no">408</span><span id="line-408">    * @param res The response.</span>
-<span class="source-line-no">409</span><span id="line-409">    * @param id The pet id.</span>
-<span class="source-line-no">410</span><span id="line-410">    * @param orderId The order id.</span>
-<span class="source-line-no">411</span><span id="line-411">    * @return The Orders tab with the order card, or the not-found card with a 404 status if the pet does not exist.</span>
-<span class="source-line-no">412</span><span id="line-412">    * @throws NotFound If the order does not exist or is not this pet's.</span>
+<span class="source-line-no">360</span><span id="line-360">      var t = String.valueOf(id);</span>
+<span class="source-line-no">361</span><span id="line-361">      return store().getAudit().stream().filter(x -&gt; "Pet".equals(x.getEntity()) &amp;&amp; t.equals(x.getEntityId())).toList();</span>
+<span class="source-line-no">362</span><span id="line-362">   }</span>
+<span class="source-line-no">363</span><span id="line-363"></span>
+<span class="source-line-no">364</span><span id="line-364">   /**</span>
+<span class="source-line-no">365</span><span id="line-365">    * The bare pet URL; lands on the first tab.</span>
+<span class="source-line-no">366</span><span id="line-366">    *</span>
+<span class="source-line-no">367</span><span id="line-367">    * @param req The request.</span>
+<span class="source-line-no">368</span><span id="line-368">    * @param id The pet id.</span>
+<span class="source-line-no">369</span><span id="line-369">    * @return A 303 to {@code /console/pets/{id}/summary}.</span>
+<span class="source-line-no">370</span><span id="line-370">    */</span>
+<span class="source-line-no">371</span><span id="line-371">   @RestGet(path="/{id}")</span>
+<span class="source-line-no">372</span><span id="line-372">   public SeeOther detail(RestRequest req, @Path("id") long id) {</span>
+<span class="source-line-no">373</span><span id="line-373">      return new SeeOther().setLocation(req.getUriResolver().resolve("servlet:/" + id + "/summary"));</span>
+<span class="source-line-no">374</span><span id="line-374">   }</span>
+<span class="source-line-no">375</span><span id="line-375"></span>
+<span class="source-line-no">376</span><span id="line-376">   /**</span>
+<span class="source-line-no">377</span><span id="line-377">    * P4, one tab.</span>
+<span class="source-line-no">378</span><span id="line-378">    *</span>
+<span class="source-line-no">379</span><span id="line-379">    * @param req The request (viewer roles).</span>
+<span class="source-line-no">380</span><span id="line-380">    * @param res The response (404 status for the not-found card).</span>
+<span class="source-line-no">381</span><span id="line-381">    * @param id The pet id.</span>
+<span class="source-line-no">382</span><span id="line-382">    * @param tab One of {@link #TABS}.</span>
+<span class="source-line-no">383</span><span id="line-383">    * @return The tab page, or the not-found card with a 404 status.</span>
+<span class="source-line-no">384</span><span id="line-384">    * @throws NotFound If the tab is unknown.</span>
+<span class="source-line-no">385</span><span id="line-385">    */</span>
+<span class="source-line-no">386</span><span id="line-386">   @RestGet(path="/{id}/{tab}")</span>
+<span class="source-line-no">387</span><span id="line-387">   public View detailTab(RestRequest req, RestResponse res, @Path("id") long id, @Path("tab") String tab) {</span>
+<span class="source-line-no">388</span><span id="line-388">      if (! TABS.contains(tab))</span>
+<span class="source-line-no">389</span><span id="line-389">         throw new NotFound("Unknown tab '%s'", tab);</span>
+<span class="source-line-no">390</span><span id="line-390">      return petPage(req, res, id, tab, null);</span>
+<span class="source-line-no">391</span><span id="line-391">   }</span>
+<span class="source-line-no">392</span><span id="line-392"></span>
+<span class="source-line-no">393</span><span id="line-393">   /**</span>
+<span class="source-line-no">394</span><span id="line-394">    * P4, the Deals tab with one deal selected.</span>
+<span class="source-line-no">395</span><span id="line-395">    *</span>
+<span class="source-line-no">396</span><span id="line-396">    * @param req The request (viewer roles).</span>
+<span class="source-line-no">397</span><span id="line-397">    * @param res The response (404 status for the not-found card).</span>
+<span class="source-line-no">398</span><span id="line-398">    * @param id The pet id.</span>
+<span class="source-line-no">399</span><span id="line-399">    * @param dealId The deal id.</span>
+<span class="source-line-no">400</span><span id="line-400">    * @return The tab page, or the not-found card with a 404 status.</span>
+<span class="source-line-no">401</span><span id="line-401">    * @throws NotFound If the deal does not exist or has no line for this pet.</span>
+<span class="source-line-no">402</span><span id="line-402">    */</span>
+<span class="source-line-no">403</span><span id="line-403">   @RestGet(path="/{id}/deals/{dealId}")</span>
+<span class="source-line-no">404</span><span id="line-404">   public View detailDeal(RestRequest req, RestResponse res, @Path("id") long id, @Path("dealId") long dealId) {</span>
+<span class="source-line-no">405</span><span id="line-405">      // An unknown pet gets the not-found card, not the deal 404.</span>
+<span class="source-line-no">406</span><span id="line-406">      return petPage(req, res, id, "deals", store().getPet(id) == null ? null : requireDeal(id, dealId));</span>
+<span class="source-line-no">407</span><span id="line-407">   }</span>
+<span class="source-line-no">408</span><span id="line-408"></span>
+<span class="source-line-no">409</span><span id="line-409">   /**</span>
+<span class="source-line-no">410</span><span id="line-410">    * @param id The pet id.</span>
+<span class="source-line-no">411</span><span id="line-411">    * @return This pet's deals (the related list), by id.</span>
+<span class="source-line-no">412</span><span id="line-412">    * @throws NotFound If the pet does not exist.</span>
 <span class="source-line-no">413</span><span id="line-413">    */</span>
-<span class="source-line-no">414</span><span id="line-414">   @RestGet(path="/{id}/orders/{orderId}")</span>
-<span class="source-line-no">415</span><span id="line-415">   public View detailOrder(RestRequest req, RestResponse res, @Path("id") long id, @Path("orderId") long orderId) {</span>
-<span class="source-line-no">416</span><span id="line-416">      // An unknown pet gets the not-found card, not the order 404.</span>
-<span class="source-line-no">417</span><span id="line-417">      return petPage(req, res, id, "orders", store().getPet(id) == null ? null : requireOrder(id, orderId));</span>
-<span class="source-line-no">418</span><span id="line-418">   }</span>
-<span class="source-line-no">419</span><span id="line-419"></span>
-<span class="source-line-no">420</span><span id="line-420">   /**</span>
-<span class="source-line-no">421</span><span id="line-421">    * @param id The pet id.</span>
-<span class="source-line-no">422</span><span id="line-422">    * @return The Summary card's single row: this pet, as a one-element list (the card is client-mode).</span>
-<span class="source-line-no">423</span><span id="line-423">    * @throws NotFound If the pet does not exist.</span>
-<span class="source-line-no">424</span><span id="line-424">    */</span>
-<span class="source-line-no">425</span><span id="line-425">   @RestGet(path="/{id}/row")</span>
-<span class="source-line-no">426</span><span id="line-426">   public List&lt;Pet&gt; row(@Path("id") long id) {</span>
-<span class="source-line-no">427</span><span id="line-427">      return List.of(require(id));</span>
-<span class="source-line-no">428</span><span id="line-428">   }</span>
-<span class="source-line-no">429</span><span id="line-429"></span>
-<span class="source-line-no">430</span><span id="line-430">   /**</span>
-<span class="source-line-no">431</span><span id="line-431">    * The Orders tab's row-detail GET.</span>
-<span class="source-line-no">432</span><span id="line-432">    *</span>
-<span class="source-line-no">433</span><span id="line-433">    * @param id The pet id.</span>
-<span class="source-line-no">434</span><span id="line-434">    * @param orderId The order id.</span>
-<span class="source-line-no">435</span><span id="line-435">    * @return {@code {contractVersion, fields}} (see {@link RowDetail#response(Object)}).</span>
-<span class="source-line-no">436</span><span id="line-436">    * @throws NotFound If the order does not exist or is not this pet's.</span>
-<span class="source-line-no">437</span><span id="line-437">    */</span>
-<span class="source-line-no">438</span><span id="line-438">   @RestGet(path="/{id}/orders/{orderId}/detail")</span>
-<span class="source-line-no">439</span><span id="line-439">   public JsonMap orderDetail(@Path("id") long id, @Path("orderId") long orderId) {</span>
-<span class="source-line-no">440</span><span id="line-440">      return RowDetail.response(requireOrder(id, orderId));</span>
-<span class="source-line-no">441</span><span id="line-441">   }</span>
-<span class="source-line-no">442</span><span id="line-442"></span>
-<span class="source-line-no">443</span><span id="line-443">   private View petPage(RestRequest req, RestResponse res, long id, String tab, Order order) {</span>
-<span class="source-line-no">444</span><span id="line-444">      var p = store().getPet(id);</span>
-<span class="source-line-no">445</span><span id="line-445">      if (p == null) {</span>
-<span class="source-line-no">446</span><span id="line-446">         // A View, not a thrown NotFound, so the not-found card renders inside the chrome.</span>
-<span class="source-line-no">447</span><span id="line-447">         res.setStatus(404);</span>
-<span class="source-line-no">448</span><span id="line-448">         return FreemarkerView.of("pet-not-found.ftlh").attr("message", f("Unknown pet '%s'", id));</span>
-<span class="source-line-no">449</span><span id="line-449">      }</span>
-<span class="source-line-no">450</span><span id="line-450">      // Node ids must start with a letter, so the pet node is p&lt;id&gt; and the order node o&lt;id&gt;.</span>
-<span class="source-line-no">451</span><span id="line-451">      var nav = order == null ? f("pets/p%s/%s", id, tab) : f("pets/p%s/orders/o%s", id, order.getId());</span>
-<span class="source-line-no">452</span><span id="line-452">      // The API's CSRF token, published by the console boundary on allowed requests; absent means the upload form renders without one.</span>
-<span class="source-line-no">453</span><span id="line-453">      var servletReq = req.getHttpServletRequest();</span>
-<span class="source-line-no">454</span><span id="line-454">      var apiCsrf = servletReq.getAttribute(PetstoreApiBoundary.TOKEN_ATTRIBUTE) instanceof String s ? s : null;</span>
-<span class="source-line-no">455</span><span id="line-455">      if (builder(req))</span>
-<span class="source-line-no">456</span><span id="line-456">         return twin(req, PetsPageBuilders.pet(p, tab, nav, order, ConsoleWrites.roles(req), apiCsrf));</span>
-<span class="source-line-no">457</span><span id="line-457">      var v = FreemarkerView.of("pet.ftlh").attr("pet", p).attr("tab", tab).attr("activeNav", nav)</span>
-<span class="source-line-no">458</span><span id="line-458">         .attr("pageTitle", p.getName()).attr("roles", ConsoleWrites.roles(req));</span>
-<span class="source-line-no">459</span><span id="line-459">      if (apiCsrf != null)</span>
-<span class="source-line-no">460</span><span id="line-460">         v = v.attr("apiCsrf", apiCsrf);</span>
-<span class="source-line-no">461</span><span id="line-461">      return order == null ? v : v.attr("order", order);</span>
-<span class="source-line-no">462</span><span id="line-462">   }</span>
-<span class="source-line-no">463</span><span id="line-463"></span>
-<span class="source-line-no">464</span><span id="line-464">   private Order requireOrder(long id, long orderId) {</span>
-<span class="source-line-no">465</span><span id="line-465">      var o = store().getOrder(orderId);</span>
-<span class="source-line-no">466</span><span id="line-466">      if (o == null || o.getPetId() != id)</span>
-<span class="source-line-no">467</span><span id="line-467">         throw new NotFound("Unknown order '%s'", orderId);</span>
-<span class="source-line-no">468</span><span id="line-468">      return o;</span>
+<span class="source-line-no">414</span><span id="line-414">   @RestGet(path="/{id}/deals/rows")</span>
+<span class="source-line-no">415</span><span id="line-415">   public List&lt;Deal&gt; dealRows(@Path("id") long id) {</span>
+<span class="source-line-no">416</span><span id="line-416">      return scopedDealRows(id);</span>
+<span class="source-line-no">417</span><span id="line-417">   }</span>
+<span class="source-line-no">418</span><span id="line-418"></span>
+<span class="source-line-no">419</span><span id="line-419">   /**</span>
+<span class="source-line-no">420</span><span id="line-420">    * @param id The pet id.</span>
+<span class="source-line-no">421</span><span id="line-421">    * @return The Summary card's single row: this pet, as a one-element list (the card is client-mode).</span>
+<span class="source-line-no">422</span><span id="line-422">    * @throws NotFound If the pet does not exist.</span>
+<span class="source-line-no">423</span><span id="line-423">    */</span>
+<span class="source-line-no">424</span><span id="line-424">   @RestGet(path="/{id}/row")</span>
+<span class="source-line-no">425</span><span id="line-425">   public List&lt;Pet&gt; row(@Path("id") long id) {</span>
+<span class="source-line-no">426</span><span id="line-426">      return List.of(require(id));</span>
+<span class="source-line-no">427</span><span id="line-427">   }</span>
+<span class="source-line-no">428</span><span id="line-428"></span>
+<span class="source-line-no">429</span><span id="line-429">   private View petPage(RestRequest req, RestResponse res, long id, String tab, Deal deal) {</span>
+<span class="source-line-no">430</span><span id="line-430">      var p = store().getPet(id);</span>
+<span class="source-line-no">431</span><span id="line-431">      if (p == null) {</span>
+<span class="source-line-no">432</span><span id="line-432">         // A View, not a thrown NotFound, so the not-found card renders inside the chrome.</span>
+<span class="source-line-no">433</span><span id="line-433">         res.setStatus(404);</span>
+<span class="source-line-no">434</span><span id="line-434">         return FreemarkerView.of("pet-not-found.ftlh").attr("message", f("Unknown pet '%s'", id));</span>
+<span class="source-line-no">435</span><span id="line-435">      }</span>
+<span class="source-line-no">436</span><span id="line-436">      // Node ids must start with a letter, so the pet node is p&lt;id&gt;.</span>
+<span class="source-line-no">437</span><span id="line-437">      var nav = deal == null ? f("pets/p%s/%s", id, tab) : f("pets/p%s/%s/d%s", id, tab, deal.getId());</span>
+<span class="source-line-no">438</span><span id="line-438">      // The API's CSRF token, published by the console boundary on allowed requests; absent means the upload form renders without one.</span>
+<span class="source-line-no">439</span><span id="line-439">      var servletReq = req.getHttpServletRequest();</span>
+<span class="source-line-no">440</span><span id="line-440">      var apiCsrf = servletReq.getAttribute(PetstoreApiBoundary.TOKEN_ATTRIBUTE) instanceof String s ? s : null;</span>
+<span class="source-line-no">441</span><span id="line-441">      if (builder(req))</span>
+<span class="source-line-no">442</span><span id="line-442">         return twin(req, PetsPageBuilders.pet(p, tab, nav, deal, ConsoleWrites.roles(req), apiCsrf));</span>
+<span class="source-line-no">443</span><span id="line-443">      var v = FreemarkerView.of("pet.ftlh").attr("pet", p).attr("tab", tab).attr("activeNav", nav)</span>
+<span class="source-line-no">444</span><span id="line-444">         .attr("pageTitle", p.getName()).attr("roles", ConsoleWrites.roles(req));</span>
+<span class="source-line-no">445</span><span id="line-445">      if (deal != null)</span>
+<span class="source-line-no">446</span><span id="line-446">         v = v.attr("deal", deal);</span>
+<span class="source-line-no">447</span><span id="line-447">      if (apiCsrf != null)</span>
+<span class="source-line-no">448</span><span id="line-448">         v = v.attr("apiCsrf", apiCsrf);</span>
+<span class="source-line-no">449</span><span id="line-449">      return v;</span>
+<span class="source-line-no">450</span><span id="line-450">   }</span>
+<span class="source-line-no">451</span><span id="line-451"></span>
+<span class="source-line-no">452</span><span id="line-452">   private Deal requireDeal(long id, long dealId) {</span>
+<span class="source-line-no">453</span><span id="line-453">      var d = store().getDeal(dealId);</span>
+<span class="source-line-no">454</span><span id="line-454">      if (d == null || store().linesByPet(id).stream().noneMatch(l -&gt; l.getDealId() == dealId))</span>
+<span class="source-line-no">455</span><span id="line-455">         throw new NotFound("Unknown deal '%s'", dealId);</span>
+<span class="source-line-no">456</span><span id="line-456">      return d;</span>
+<span class="source-line-no">457</span><span id="line-457">   }</span>
+<span class="source-line-no">458</span><span id="line-458"></span>
+<span class="source-line-no">459</span><span id="line-459">   /**</span>
+<span class="source-line-no">460</span><span id="line-460">    * @param id The pet id.</span>
+<span class="source-line-no">461</span><span id="line-461">    * @return The live pet.</span>
+<span class="source-line-no">462</span><span id="line-462">    * @throws NotFound If it does not exist.</span>
+<span class="source-line-no">463</span><span id="line-463">    */</span>
+<span class="source-line-no">464</span><span id="line-464">   protected Pet require(long id) {</span>
+<span class="source-line-no">465</span><span id="line-465">      var p = store().getPet(id);</span>
+<span class="source-line-no">466</span><span id="line-466">      if (p == null)</span>
+<span class="source-line-no">467</span><span id="line-467">         throw new NotFound("Unknown pet '%s'", id);</span>
+<span class="source-line-no">468</span><span id="line-468">      return p;</span>
 <span class="source-line-no">469</span><span id="line-469">   }</span>
 <span class="source-line-no">470</span><span id="line-470"></span>
-<span class="source-line-no">471</span><span id="line-471">   /**</span>
-<span class="source-line-no">472</span><span id="line-472">    * @param id The pet id.</span>
-<span class="source-line-no">473</span><span id="line-473">    * @return The live pet.</span>
-<span class="source-line-no">474</span><span id="line-474">    * @throws NotFound If it does not exist.</span>
-<span class="source-line-no">475</span><span id="line-475">    */</span>
-<span class="source-line-no">476</span><span id="line-476">   protected Pet require(long id) {</span>
-<span class="source-line-no">477</span><span id="line-477">      var p = store().getPet(id);</span>
-<span class="source-line-no">478</span><span id="line-478">      if (p == null)</span>
-<span class="source-line-no">479</span><span id="line-479">         throw new NotFound("Unknown pet '%s'", id);</span>
-<span class="source-line-no">480</span><span id="line-480">      return p;</span>
-<span class="source-line-no">481</span><span id="line-481">   }</span>
-<span class="source-line-no">482</span><span id="line-482"></span>
-<span class="source-line-no">483</span><span id="line-483">   /** Unwraps the dialog envelope ({@code fields}) if present; otherwise the body is the pet itself. */</span>
-<span class="source-line-no">484</span><span id="line-484">   private static Pet toPet(JsonMap body) {</span>
-<span class="source-line-no">485</span><span id="line-485">      var fields = body.getMap("fields");</span>
-<span class="source-line-no">486</span><span id="line-486">      var src = fields != null ? fields : body;</span>
-<span class="source-line-no">487</span><span id="line-487">      try {</span>
-<span class="source-line-no">488</span><span id="line-488">         return Json.to(Json.of(src), Pet.class);</span>
-<span class="source-line-no">489</span><span id="line-489">      } catch (ParseException e) {</span>
-<span class="source-line-no">490</span><span id="line-490">         throw new BadRequest("Invalid pet: '%s'", e.getMessage());</span>
-<span class="source-line-no">491</span><span id="line-491">      }</span>
-<span class="source-line-no">492</span><span id="line-492">   }</span>
-<span class="source-line-no">493</span><span id="line-493"></span>
-<span class="source-line-no">494</span><span id="line-494">   private static void validate(Pet p) {</span>
-<span class="source-line-no">495</span><span id="line-495">      if (p.getName() == null || p.getName().isBlank())</span>
-<span class="source-line-no">496</span><span id="line-496">         throw new BadRequest("Name must not be blank");</span>
-<span class="source-line-no">497</span><span id="line-497">      if (Float.isNaN(p.getPrice()) || Float.isInfinite(p.getPrice()) || p.getPrice() &lt; 0)</span>
-<span class="source-line-no">498</span><span id="line-498">         throw new BadRequest("Price '%s' must be a non-negative number", p.getPrice());</span>
-<span class="source-line-no">499</span><span id="line-499">   }</span>
-<span class="source-line-no">500</span><span id="line-500">}</span>
+<span class="source-line-no">471</span><span id="line-471">   /** Unwraps the dialog envelope ({@code fields}) if present; otherwise the body is the pet itself. */</span>
+<span class="source-line-no">472</span><span id="line-472">   private static Pet toPet(JsonMap body) {</span>
+<span class="source-line-no">473</span><span id="line-473">      var fields = body.getMap("fields");</span>
+<span class="source-line-no">474</span><span id="line-474">      var src = fields != null ? fields : body;</span>
+<span class="source-line-no">475</span><span id="line-475">      try {</span>
+<span class="source-line-no">476</span><span id="line-476">         return Json.to(Json.of(src), Pet.class);</span>
+<span class="source-line-no">477</span><span id="line-477">      } catch (ParseException e) {</span>
+<span class="source-line-no">478</span><span id="line-478">         throw new BadRequest("Invalid pet: '%s'", e.getMessage());</span>
+<span class="source-line-no">479</span><span id="line-479">      }</span>
+<span class="source-line-no">480</span><span id="line-480">   }</span>
+<span class="source-line-no">481</span><span id="line-481"></span>
+<span class="source-line-no">482</span><span id="line-482">   private static void validate(Pet p) {</span>
+<span class="source-line-no">483</span><span id="line-483">      if (p.getName() == null || p.getName().isBlank())</span>
+<span class="source-line-no">484</span><span id="line-484">         throw new BadRequest("Name must not be blank");</span>
+<span class="source-line-no">485</span><span id="line-485">      if (Float.isNaN(p.getPrice()) || Float.isInfinite(p.getPrice()) || p.getPrice() &lt; 0)</span>
+<span class="source-line-no">486</span><span id="line-486">         throw new BadRequest("Price '%s' must be a non-negative number", p.getPrice());</span>
+<span class="source-line-no">487</span><span id="line-487">   }</span>
+<span class="source-line-no">488</span><span id="line-488">}</span>
 
 
 

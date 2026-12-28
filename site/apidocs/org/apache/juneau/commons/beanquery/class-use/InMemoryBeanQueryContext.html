@@ -97,6 +97,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#ACCOUNT_QUERY" class="member-name-link">ACCOUNT_QUERY</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Query context over accounts.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#ACTIVITY_QUERY" class="member-name-link">ACTIVITY_QUERY</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Query context over activities.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/service/AuditEntry.html" title="class in org.apache.juneau.petstore.service">AuditEntry</a>&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#AUDIT_QUERY" class="member-name-link">AUDIT_QUERY</a></code></div>
 <div class="col-last even-row-color">
@@ -107,20 +117,25 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Query context over staged changes.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/Order.html" title="class in org.apache.juneau.petstore.dto">Order</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#ORDER_QUERY" class="member-name-link">ORDER_QUERY</a></code></div>
+<div class="col-first even-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#CONTACT_QUERY" class="member-name-link">CONTACT_QUERY</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Query context over orders.</div>
+<div class="block">Query context over contacts.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#DEAL_LINE_QUERY" class="member-name-link">DEAL_LINE_QUERY</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Query context over deal lines.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#DEAL_QUERY" class="member-name-link">DEAL_QUERY</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Query context over deals.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#PET_QUERY" class="member-name-link">PET_QUERY</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">Query context over pets; <code>tags</code> and <code>photo</code> are not searchable.</div>
-</div>
-<div class="col-first even-row-color"><code>static final <a href="../InMemoryBeanQueryContext.html" title="class in org.apache.juneau.commons.beanquery">InMemoryBeanQueryContext</a>&lt;<a href="../../../petstore/dto/User.html" title="class in org.apache.juneau.petstore.dto">User</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PetStore.</span><code><a href="../../../petstore/service/PetStore.html#USER_QUERY" class="member-name-link">USER_QUERY</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Query context over users; <code>password</code> is write-only on <a href="../../../petstore/dto/User.html" title="class in org.apache.juneau.petstore.dto"><code>User</code></a>, so it is neither searchable nor a column.</div>
 </div>
 </div>
 </section>

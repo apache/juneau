@@ -37,7 +37,7 @@
 <a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment">/**</em>
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> * H2 tables holding a copy of a seeded {@link PetStore}, and the SQL query contexts over them.</em>
 <a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * &lt;h5 class='section'&gt;Example:&lt;/h5&gt;</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * &lt;p class='bjava'&gt;</em>
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;schema&lt;/jv&gt; = PetstoreSqlSchema.&lt;jsm&gt;load&lt;/jsm&gt;(&lt;js&gt;"jdbc:h2:mem:petstore;MODE=PostgreSQL;DB_CLOSE_DELAY=-1"&lt;/js&gt;, &lt;jv&gt;store&lt;/jv&gt;);</em>
 <a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;try&lt;/jk&gt; (&lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;s&lt;/jv&gt; = &lt;jv&gt;schema&lt;/jv&gt;.pets().getSession()) {</em>
@@ -57,7 +57,7 @@
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  	}
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  <em class="jxr_javadoccomment">	 * Creates the tables and copies every pet, order, user and audit row from the store.</em>
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  <em class="jxr_javadoccomment">	 * Creates the tables and copies every pet, account, contact, deal, deal line, activity and audit row from the store.</em>
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment">	 * @param url The H2 URL; must keep the database open between connections ({@code DB_CLOSE_DELAY=-1}).</em>
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment">	 * @param store The seeded store.</em>
@@ -66,162 +66,204 @@
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 */</em>
 <a class="jxr_linenumber" name="L59" href="#L59">59</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> PetstoreSqlSchema load(String url, PetStore store) <strong class="jxr_keyword">throws</strong> SQLException {
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> c = DriverManager.getConnection(url); <strong class="jxr_keyword">var</strong> s = c.createStatement()) {
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;pet\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;name\&quot; VARCHAR(200), \&quot;species\&quot; VARCHAR(20), \&quot;price\&quot; REAL, \&quot;status\&quot; VARCHAR(20))"</span>);
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;order\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;petId\&quot; BIGINT, \&quot;shipDate\&quot; VARCHAR(30), \&quot;status\&quot; VARCHAR(20), \&quot;total\&quot; DOUBLE PRECISION, \&quot;expedited\&quot; BOOLEAN)"</span>);
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  			<em class="jxr_comment">// USER is reserved in H2 and Postgres.</em>
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;app_user\&quot; (\&quot;username\&quot; VARCHAR(200) PRIMARY KEY, \&quot;firstName\&quot; VARCHAR(200), \&quot;lastName\&quot; VARCHAR(200), \&quot;email\&quot; VARCHAR(200), \&quot;phone\&quot; VARCHAR(50), \&quot;userStatus\&quot; VARCHAR(20))"</span>);
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;audit\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;at\&quot; TIMESTAMP WITH TIME ZONE, \&quot;actor\&quot; VARCHAR(200), \&quot;action\&quot; VARCHAR(50), \&quot;entity\&quot; VARCHAR(50), \&quot;entityId\&quot; VARCHAR(50), \&quot;detail\&quot; VARCHAR(2000))"</span>);
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;pet\&quot; VALUES (?, ?, ?, ?, ?)"</span>)) {
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getPets()) {
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  					p.setLong(1, x.getId());
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  					p.setString(2, x.getName());
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  					p.setString(3, x.getSpecies() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : x.getSpecies().name());
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  					p.setFloat(4, x.getPrice());
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  					p.setString(5, x.getStatus() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : x.getStatus().name());
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  					p.addBatch();
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  				}
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  				p.executeBatch();
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  			}
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;order\&quot; VALUES (?, ?, ?, ?, ?, ?)"</span>)) {
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getOrders()) {
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  					p.setLong(1, x.getId());
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  					p.setLong(2, x.getPetId());
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  					p.setString(3, x.getShipDate());
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  					p.setString(4, x.getStatus() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : x.getStatus().name());
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  					p.setDouble(5, x.getTotal());
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  					p.setBoolean(6, x.isExpedited());
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  					p.addBatch();
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  				}
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  				p.executeBatch();
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  			}
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;app_user\&quot; VALUES (?, ?, ?, ?, ?, ?)"</span>)) {
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getUsers()) {
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  					p.setString(1, x.getUsername());
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  					p.setString(2, x.getFirstName());
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  					p.setString(3, x.getLastName());
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  					p.setString(4, x.getEmail());
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  					p.setString(5, x.getPhone());
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  					p.setString(6, x.getUserStatus() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : x.getUserStatus().name());
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  					p.addBatch();
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  				}
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  				p.executeBatch();
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 			}
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;audit\&quot; VALUES (?, ?, ?, ?, ?, ?, ?)"</span>)) {
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getAudit()) {
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 					p.setLong(1, x.getId());
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 					p.setObject(2, x.getAt().atOffset(ZoneOffset.UTC));
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> 					p.setString(3, x.getActor());
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> 					p.setString(4, x.getAction());
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> 					p.setString(5, x.getEntity());
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 					p.setString(6, x.getEntityId());
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 					p.setString(7, x.getDetail());
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;pet\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;name\&quot; VARCHAR(200), \&quot;species\&quot; VARCHAR(20), \&quot;price\&quot; REAL, \&quot;status\&quot; VARCHAR(20), \&quot;stock\&quot; INTEGER)"</span>);
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;audit\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;at\&quot; TIMESTAMP WITH TIME ZONE, \&quot;actor\&quot; VARCHAR(200), \&quot;action\&quot; VARCHAR(50), \&quot;entity\&quot; VARCHAR(50), \&quot;entityId\&quot; VARCHAR(50), \&quot;detail\&quot; VARCHAR(2000))"</span>);
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;account\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;name\&quot; VARCHAR(200), \&quot;industry\&quot; VARCHAR(30), \&quot;tier\&quot; VARCHAR(20), \&quot;city\&quot; VARCHAR(100), \&quot;region\&quot; VARCHAR(50), \&quot;owner\&quot; VARCHAR(100), \&quot;status\&quot; VARCHAR(20), \&quot;annualRevenue\&quot; DOUBLE PRECISION, \&quot;createdAt\&quot; TIMESTAMP WITH TIME ZONE, \&quot;lastActivityAt\&quot; TIMESTAMP WITH TIME ZONE)"</span>);
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;contact\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;accountId\&quot; BIGINT, \&quot;firstName\&quot; VARCHAR(100), \&quot;lastName\&quot; VARCHAR(100), \&quot;title\&quot; VARCHAR(100), \&quot;email\&quot; VARCHAR(200), \&quot;phone\&quot; VARCHAR(50), \&quot;primary\&quot; BOOLEAN, \&quot;owner\&quot; VARCHAR(100), \&quot;status\&quot; VARCHAR(20), \&quot;lastContactedAt\&quot; TIMESTAMP WITH TIME ZONE)"</span>);
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;deal\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;accountId\&quot; BIGINT, \&quot;contactId\&quot; BIGINT, \&quot;name\&quot; VARCHAR(200), \&quot;stage\&quot; VARCHAR(20), \&quot;amount\&quot; DOUBLE PRECISION, \&quot;lineCount\&quot; INTEGER, \&quot;probability\&quot; INTEGER, \&quot;pendingApprovals\&quot; INTEGER, \&quot;expectedClose\&quot; DATE, \&quot;owner\&quot; VARCHAR(100), \&quot;priority\&quot; BOOLEAN, \&quot;lostReason\&quot; VARCHAR(500), \&quot;createdAt\&quot; TIMESTAMP WITH TIME ZONE, \&quot;stageChangedAt\&quot; TIMESTAMP WITH TIME ZONE)"</span>);
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;deal_line\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;dealId\&quot; BIGINT, \&quot;petId\&quot; BIGINT, \&quot;quantity\&quot; INTEGER, \&quot;unitPrice\&quot; DOUBLE PRECISION, \&quot;discountPct\&quot; DOUBLE PRECISION, \&quot;discountApproved\&quot; BOOLEAN, \&quot;approvedBy\&quot; VARCHAR(100), \&quot;lineTotal\&quot; DOUBLE PRECISION)"</span>);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  			s.execute(<span class="jxr_string">"CREATE TABLE \&quot;activity\&quot; (\&quot;id\&quot; BIGINT PRIMARY KEY, \&quot;kind\&quot; VARCHAR(20), \&quot;subject\&quot; VARCHAR(500), \&quot;body\&quot; VARCHAR(4000), \&quot;at\&quot; TIMESTAMP WITH TIME ZONE, \&quot;actor\&quot; VARCHAR(100), \&quot;accountId\&quot; BIGINT, \&quot;contactId\&quot; BIGINT, \&quot;dealId\&quot; BIGINT, \&quot;dueAt\&quot; TIMESTAMP WITH TIME ZONE, \&quot;done\&quot; BOOLEAN)"</span>);
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;pet\&quot; VALUES (?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getPets()) {
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  					p.setString(2, x.getName());
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  					p.setString(3, x.getSpecies() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : x.getSpecies().name());
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  					p.setFloat(4, x.getPrice());
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  					p.setString(5, x.getStatus() == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : x.getStatus().name());
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  					p.setInt(6, x.getStock());
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  					p.addBatch();
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  				}
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  				p.executeBatch();
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  			}
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;account\&quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getAccounts()) {
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  					p.setString(2, x.getName());
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  					p.setString(3, name(x.getIndustry()));
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  					p.setString(4, name(x.getTier()));
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  					p.setString(5, x.getCity());
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  					p.setString(6, x.getRegion());
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  					p.setString(7, x.getOwner());
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  					p.setString(8, name(x.getStatus()));
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  					p.setDouble(9, x.getAnnualRevenue());
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  					p.setObject(10, utc(x.getCreatedAt()));
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  					p.setObject(11, utc(x.getLastActivityAt()));
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  					p.addBatch();
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  				}
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  				p.executeBatch();
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  			}
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;contact\&quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getContacts()) {
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 					p.setLong(2, x.getAccountId());
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 					p.setString(3, x.getFirstName());
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 					p.setString(4, x.getLastName());
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 					p.setString(5, x.getTitle());
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 					p.setString(6, x.getEmail());
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 					p.setString(7, x.getPhone());
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 					p.setBoolean(8, x.isPrimary());
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 					p.setString(9, x.getOwner());
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 					p.setString(10, name(x.getStatus()));
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 					p.setObject(11, utc(x.getLastContactedAt()));
 <a class="jxr_linenumber" name="L110" href="#L110">110</a> 					p.addBatch();
 <a class="jxr_linenumber" name="L111" href="#L111">111</a> 				}
 <a class="jxr_linenumber" name="L112" href="#L112">112</a> 				p.executeBatch();
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 			}
-<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		}
-<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> PetstoreSqlSchema(url);
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 	}
-<a class="jxr_linenumber" name="L117" href="#L117">117</a> 
-<a class="jxr_linenumber" name="L118" href="#L118">118</a> 	<strong class="jxr_keyword">private</strong> Connection connect() {
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		<strong class="jxr_keyword">try</strong> {
-<a class="jxr_linenumber" name="L120" href="#L120">120</a> 			<strong class="jxr_keyword">return</strong> DriverManager.getConnection(url);
-<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		} <strong class="jxr_keyword">catch</strong> (SQLException e) {
-<a class="jxr_linenumber" name="L122" href="#L122">122</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(<span class="jxr_string">"Cannot connect to '"</span> + url + <span class="jxr_string">"'"</span>, e);
-<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		}
-<a class="jxr_linenumber" name="L124" href="#L124">124</a> 	}
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 	<em class="jxr_javadoccomment">/** @return A query context over the {@code pet} table, with the same columns as {@code PetStore.PET_QUERY}. */</em>
-<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	<strong class="jxr_keyword">public</strong> SqlBeanQueryContext&lt;Pet&gt; pets() {
-<a class="jxr_linenumber" name="L128" href="#L128">128</a> 		<strong class="jxr_keyword">return</strong> SqlBeanQueryContext.create(Pet.<strong class="jxr_keyword">class</strong>)
-<a class="jxr_linenumber" name="L129" href="#L129">129</a> 			.dialect(PostgresDialect.INSTANCE)
-<a class="jxr_linenumber" name="L130" href="#L130">130</a> 			.table(<span class="jxr_string">"pet"</span>)
-<a class="jxr_linenumber" name="L131" href="#L131">131</a> 			.column(<span class="jxr_string">"id"</span>, NUMERIC)
-<a class="jxr_linenumber" name="L132" href="#L132">132</a> 			.column(<span class="jxr_string">"name"</span>, TEXT)
-<a class="jxr_linenumber" name="L133" href="#L133">133</a> 			.column(<span class="jxr_string">"species"</span>, ENUM)
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			.column(<span class="jxr_string">"price"</span>, NUMERIC)
-<a class="jxr_linenumber" name="L135" href="#L135">135</a> 			.column(<span class="jxr_string">"status"</span>, ENUM)
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> 			.rowMapper((rs, cols) -&gt; <strong class="jxr_keyword">new</strong> Pet()
-<a class="jxr_linenumber" name="L137" href="#L137">137</a> 				.setId(rs.getLong(<span class="jxr_string">"id"</span>))
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 				.setName(rs.getString(<span class="jxr_string">"name"</span>))
-<a class="jxr_linenumber" name="L139" href="#L139">139</a> 				.setSpecies(rs.getString(<span class="jxr_string">"species"</span>) == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : Species.valueOf(rs.getString(<span class="jxr_string">"species"</span>)))
-<a class="jxr_linenumber" name="L140" href="#L140">140</a> 				.setPrice(rs.getFloat(<span class="jxr_string">"price"</span>))
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> 				.setStatus(rs.getString(<span class="jxr_string">"status"</span>) == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : PetStatus.valueOf(rs.getString(<span class="jxr_string">"status"</span>))))
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> 			.connectionSupplier(<strong class="jxr_keyword">this</strong>::connect)
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> 			.build();
-<a class="jxr_linenumber" name="L144" href="#L144">144</a> 	}
-<a class="jxr_linenumber" name="L145" href="#L145">145</a> 
-<a class="jxr_linenumber" name="L146" href="#L146">146</a> 	<em class="jxr_javadoccomment">/** @return A query context over the {@code order} table, with the same columns as {@code PetStore.ORDER_QUERY}. */</em>
-<a class="jxr_linenumber" name="L147" href="#L147">147</a> 	<strong class="jxr_keyword">public</strong> SqlBeanQueryContext&lt;Order&gt; orders() {
-<a class="jxr_linenumber" name="L148" href="#L148">148</a> 		<strong class="jxr_keyword">return</strong> SqlBeanQueryContext.create(Order.<strong class="jxr_keyword">class</strong>)
-<a class="jxr_linenumber" name="L149" href="#L149">149</a> 			.dialect(PostgresDialect.INSTANCE)
-<a class="jxr_linenumber" name="L150" href="#L150">150</a> 			.table(<span class="jxr_string">"order"</span>)
-<a class="jxr_linenumber" name="L151" href="#L151">151</a> 			.column(<span class="jxr_string">"id"</span>, NUMERIC)
-<a class="jxr_linenumber" name="L152" href="#L152">152</a> 			.column(<span class="jxr_string">"petId"</span>, NUMERIC)
-<a class="jxr_linenumber" name="L153" href="#L153">153</a> 			.column(<span class="jxr_string">"shipDate"</span>, TEXT)
-<a class="jxr_linenumber" name="L154" href="#L154">154</a> 			.column(<span class="jxr_string">"status"</span>, ENUM)
-<a class="jxr_linenumber" name="L155" href="#L155">155</a> 			.column(<span class="jxr_string">"total"</span>, NUMERIC)
-<a class="jxr_linenumber" name="L156" href="#L156">156</a> 			.column(<span class="jxr_string">"expedited"</span>, BOOLEAN)
-<a class="jxr_linenumber" name="L157" href="#L157">157</a> 			.rowMapper((rs, cols) -&gt; <strong class="jxr_keyword">new</strong> Order()
-<a class="jxr_linenumber" name="L158" href="#L158">158</a> 				.setId(rs.getLong(<span class="jxr_string">"id"</span>))
-<a class="jxr_linenumber" name="L159" href="#L159">159</a> 				.setPetId(rs.getLong(<span class="jxr_string">"petId"</span>))
-<a class="jxr_linenumber" name="L160" href="#L160">160</a> 				.setShipDate(rs.getString(<span class="jxr_string">"shipDate"</span>))
-<a class="jxr_linenumber" name="L161" href="#L161">161</a> 				.setStatus(rs.getString(<span class="jxr_string">"status"</span>) == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : OrderStatus.valueOf(rs.getString(<span class="jxr_string">"status"</span>)))
-<a class="jxr_linenumber" name="L162" href="#L162">162</a> 				.setTotal(rs.getDouble(<span class="jxr_string">"total"</span>))
-<a class="jxr_linenumber" name="L163" href="#L163">163</a> 				.setExpedited(rs.getBoolean(<span class="jxr_string">"expedited"</span>)))
-<a class="jxr_linenumber" name="L164" href="#L164">164</a> 			.connectionSupplier(<strong class="jxr_keyword">this</strong>::connect)
-<a class="jxr_linenumber" name="L165" href="#L165">165</a> 			.build();
-<a class="jxr_linenumber" name="L166" href="#L166">166</a> 	}
-<a class="jxr_linenumber" name="L167" href="#L167">167</a> 
-<a class="jxr_linenumber" name="L168" href="#L168">168</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L169" href="#L169">169</a> <em class="jxr_javadoccomment">	 * @return A query context over the {@code app_user} table, with the same columns as {@code PetStore.USER_QUERY}</em>
-<a class="jxr_linenumber" name="L170" href="#L170">170</a> <em class="jxr_javadoccomment">	 * 	(no {@code password}: it is write-only on {@link User}).</em>
-<a class="jxr_linenumber" name="L171" href="#L171">171</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L172" href="#L172">172</a> 	<strong class="jxr_keyword">public</strong> SqlBeanQueryContext&lt;User&gt; users() {
-<a class="jxr_linenumber" name="L173" href="#L173">173</a> 		<strong class="jxr_keyword">return</strong> SqlBeanQueryContext.create(User.<strong class="jxr_keyword">class</strong>)
-<a class="jxr_linenumber" name="L174" href="#L174">174</a> 			.dialect(PostgresDialect.INSTANCE)
-<a class="jxr_linenumber" name="L175" href="#L175">175</a> 			.table(<span class="jxr_string">"app_user"</span>)
-<a class="jxr_linenumber" name="L176" href="#L176">176</a> 			.column(<span class="jxr_string">"username"</span>, TEXT)
-<a class="jxr_linenumber" name="L177" href="#L177">177</a> 			.column(<span class="jxr_string">"firstName"</span>, TEXT)
-<a class="jxr_linenumber" name="L178" href="#L178">178</a> 			.column(<span class="jxr_string">"lastName"</span>, TEXT)
-<a class="jxr_linenumber" name="L179" href="#L179">179</a> 			.column(<span class="jxr_string">"email"</span>, TEXT)
-<a class="jxr_linenumber" name="L180" href="#L180">180</a> 			.column(<span class="jxr_string">"phone"</span>, TEXT)
-<a class="jxr_linenumber" name="L181" href="#L181">181</a> 			.column(<span class="jxr_string">"userStatus"</span>, ENUM)
-<a class="jxr_linenumber" name="L182" href="#L182">182</a> 			.rowMapper((rs, cols) -&gt; <strong class="jxr_keyword">new</strong> User()
-<a class="jxr_linenumber" name="L183" href="#L183">183</a> 				.setUsername(rs.getString(<span class="jxr_string">"username"</span>))
-<a class="jxr_linenumber" name="L184" href="#L184">184</a> 				.setFirstName(rs.getString(<span class="jxr_string">"firstName"</span>))
-<a class="jxr_linenumber" name="L185" href="#L185">185</a> 				.setLastName(rs.getString(<span class="jxr_string">"lastName"</span>))
-<a class="jxr_linenumber" name="L186" href="#L186">186</a> 				.setEmail(rs.getString(<span class="jxr_string">"email"</span>))
-<a class="jxr_linenumber" name="L187" href="#L187">187</a> 				.setPhone(rs.getString(<span class="jxr_string">"phone"</span>))
-<a class="jxr_linenumber" name="L188" href="#L188">188</a> 				.setUserStatus(rs.getString(<span class="jxr_string">"userStatus"</span>) == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : UserStatus.valueOf(rs.getString(<span class="jxr_string">"userStatus"</span>))))
-<a class="jxr_linenumber" name="L189" href="#L189">189</a> 			.connectionSupplier(<strong class="jxr_keyword">this</strong>::connect)
-<a class="jxr_linenumber" name="L190" href="#L190">190</a> 			.build();
-<a class="jxr_linenumber" name="L191" href="#L191">191</a> 	}
-<a class="jxr_linenumber" name="L192" href="#L192">192</a> 
-<a class="jxr_linenumber" name="L193" href="#L193">193</a> 	<em class="jxr_javadoccomment">/** @return A query context over the {@code audit} table, with the same columns as {@code PetStore.AUDIT_QUERY}. */</em>
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 	<strong class="jxr_keyword">public</strong> SqlBeanQueryContext&lt;AuditEntry&gt; audit() {
-<a class="jxr_linenumber" name="L195" href="#L195">195</a> 		<strong class="jxr_keyword">return</strong> SqlBeanQueryContext.create(AuditEntry.<strong class="jxr_keyword">class</strong>)
-<a class="jxr_linenumber" name="L196" href="#L196">196</a> 			.dialect(PostgresDialect.INSTANCE)
-<a class="jxr_linenumber" name="L197" href="#L197">197</a> 			.table(<span class="jxr_string">"audit"</span>)
-<a class="jxr_linenumber" name="L198" href="#L198">198</a> 			.column(<span class="jxr_string">"id"</span>, NUMERIC)
-<a class="jxr_linenumber" name="L199" href="#L199">199</a> 			.column(<span class="jxr_string">"at"</span>, TIMESTAMP)
-<a class="jxr_linenumber" name="L200" href="#L200">200</a> 			.column(<span class="jxr_string">"actor"</span>, TEXT)
-<a class="jxr_linenumber" name="L201" href="#L201">201</a> 			.column(<span class="jxr_string">"action"</span>, TEXT)
-<a class="jxr_linenumber" name="L202" href="#L202">202</a> 			.column(<span class="jxr_string">"entity"</span>, TEXT)
-<a class="jxr_linenumber" name="L203" href="#L203">203</a> 			.column(<span class="jxr_string">"entityId"</span>, TEXT)
-<a class="jxr_linenumber" name="L204" href="#L204">204</a> 			.column(<span class="jxr_string">"detail"</span>, TEXT)
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> 			.rowMapper((rs, cols) -&gt; <strong class="jxr_keyword">new</strong> AuditEntry()
-<a class="jxr_linenumber" name="L206" href="#L206">206</a> 				.setId(rs.getLong(<span class="jxr_string">"id"</span>))
-<a class="jxr_linenumber" name="L207" href="#L207">207</a> 				.setAt(rs.getObject(<span class="jxr_string">"at"</span>, OffsetDateTime.<strong class="jxr_keyword">class</strong>).toInstant())
-<a class="jxr_linenumber" name="L208" href="#L208">208</a> 				.setActor(rs.getString(<span class="jxr_string">"actor"</span>))
-<a class="jxr_linenumber" name="L209" href="#L209">209</a> 				.setAction(rs.getString(<span class="jxr_string">"action"</span>))
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 				.setEntity(rs.getString(<span class="jxr_string">"entity"</span>))
-<a class="jxr_linenumber" name="L211" href="#L211">211</a> 				.setEntityId(rs.getString(<span class="jxr_string">"entityId"</span>))
-<a class="jxr_linenumber" name="L212" href="#L212">212</a> 				.setDetail(rs.getString(<span class="jxr_string">"detail"</span>)))
-<a class="jxr_linenumber" name="L213" href="#L213">213</a> 			.connectionSupplier(<strong class="jxr_keyword">this</strong>::connect)
-<a class="jxr_linenumber" name="L214" href="#L214">214</a> 			.build();
-<a class="jxr_linenumber" name="L215" href="#L215">215</a> 	}
-<a class="jxr_linenumber" name="L216" href="#L216">216</a> }
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;deal\&quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getDeals()) {
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 					p.setLong(2, x.getAccountId());
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 					p.setLong(3, x.getContactId());
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 					p.setString(4, x.getName());
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 					p.setString(5, name(x.getStage()));
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 					p.setDouble(6, x.getAmount());
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 					p.setInt(7, x.getLineCount());
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 					p.setInt(8, x.getProbability());
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 					p.setInt(9, x.getPendingApprovals());
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 					p.setObject(10, x.getExpectedClose());
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 					p.setString(11, x.getOwner());
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 					p.setBoolean(12, x.isPriority());
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 					p.setString(13, x.getLostReason());
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 					p.setObject(14, utc(x.getCreatedAt()));
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 					p.setObject(15, utc(x.getStageChangedAt()));
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 					p.addBatch();
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 				}
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 				p.executeBatch();
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			}
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;deal_line\&quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getDealLines()) {
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 					p.setLong(2, x.getDealId());
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 					p.setLong(3, x.getPetId());
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 					p.setInt(4, x.getQuantity());
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 					p.setDouble(5, x.getUnitPrice());
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 					p.setDouble(6, x.getDiscountPct());
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 					p.setBoolean(7, x.isDiscountApproved());
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 					p.setString(8, x.getApprovedBy());
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 					p.setDouble(9, x.getLineTotal());
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 					p.addBatch();
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 				}
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 				p.executeBatch();
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 			}
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;activity\&quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getActivities()) {
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 					p.setString(2, name(x.getKind()));
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 					p.setString(3, x.getSubject());
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> 					p.setString(4, x.getBody());
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 					p.setObject(5, utc(x.getAt()));
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 					p.setString(6, x.getActor());
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 					p.setLong(7, x.getAccountId());
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 					p.setObject(8, x.getContactId());
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 					p.setObject(9, x.getDealId());
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 					p.setObject(10, utc(x.getDueAt()));
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 					p.setBoolean(11, x.isDone());
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 					p.addBatch();
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 				}
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 				p.executeBatch();
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 			}
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 			<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> p = c.prepareStatement(<span class="jxr_string">"INSERT INTO \&quot;audit\&quot; VALUES (?, ?, ?, ?, ?, ?, ?)"</span>)) {
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 				<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> x : store.getAudit()) {
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 					p.setLong(1, x.getId());
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 					p.setObject(2, x.getAt().atOffset(ZoneOffset.UTC));
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 					p.setString(3, x.getActor());
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 					p.setString(4, x.getAction());
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 					p.setString(5, x.getEntity());
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 					p.setString(6, x.getEntityId());
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 					p.setString(7, x.getDetail());
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 					p.addBatch();
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 				}
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 				p.executeBatch();
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 			}
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		}
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> PetstoreSqlSchema(url);
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 	}
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String name(Enum&lt;?&gt; value) {
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 		<strong class="jxr_keyword">return</strong> value == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : value.name();
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> 	}
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> OffsetDateTime utc(Instant value) {
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 		<strong class="jxr_keyword">return</strong> value == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : value.atOffset(ZoneOffset.UTC);
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 	}
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> <em class="jxr_javadoccomment">	 * Runs a query that returns one numeric value.</em>
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> <em class="jxr_javadoccomment">	 * @param sql The query; its first column of the first row is read.</em>
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> <em class="jxr_javadoccomment">	 * @return The value, or 0 if the query returns no row or a null.</em>
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> <em class="jxr_javadoccomment">	 * @throws SQLException On a query failure.</em>
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">double</strong> scalar(String sql) <strong class="jxr_keyword">throws</strong> SQLException {
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> c = connect(); <strong class="jxr_keyword">var</strong> st = c.createStatement(); <strong class="jxr_keyword">var</strong> rs = st.executeQuery(sql)) {
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 			<strong class="jxr_keyword">return</strong> rs.next() ? rs.getDouble(1) : 0;
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		}
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 	}
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	<strong class="jxr_keyword">private</strong> Connection connect() {
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 			<strong class="jxr_keyword">return</strong> DriverManager.getConnection(url);
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 		} <strong class="jxr_keyword">catch</strong> (SQLException e) {
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(<span class="jxr_string">"Cannot connect to '"</span> + url + <span class="jxr_string">"'"</span>, e);
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 		}
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 	}
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 	<em class="jxr_javadoccomment">/** @return A query context over the {@code pet} table, with the same columns as {@code PetStore.PET_QUERY}. */</em>
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 	<strong class="jxr_keyword">public</strong> SqlBeanQueryContext&lt;Pet&gt; pets() {
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 		<strong class="jxr_keyword">return</strong> SqlBeanQueryContext.create(Pet.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 			.dialect(PostgresDialect.INSTANCE)
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 			.table(<span class="jxr_string">"pet"</span>)
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 			.column(<span class="jxr_string">"id"</span>, NUMERIC)
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 			.column(<span class="jxr_string">"name"</span>, TEXT)
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 			.column(<span class="jxr_string">"species"</span>, ENUM)
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> 			.column(<span class="jxr_string">"price"</span>, NUMERIC)
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> 			.column(<span class="jxr_string">"status"</span>, ENUM)
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> 			.column(<span class="jxr_string">"stock"</span>, NUMERIC)
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 			.rowMapper((rs, cols) -&gt; <strong class="jxr_keyword">new</strong> Pet()
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 				.setId(rs.getLong(<span class="jxr_string">"id"</span>))
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> 				.setName(rs.getString(<span class="jxr_string">"name"</span>))
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> 				.setSpecies(rs.getString(<span class="jxr_string">"species"</span>) == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : Species.valueOf(rs.getString(<span class="jxr_string">"species"</span>)))
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 				.setPrice(rs.getFloat(<span class="jxr_string">"price"</span>))
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> 				.setStatus(rs.getString(<span class="jxr_string">"status"</span>) == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : PetStatus.valueOf(rs.getString(<span class="jxr_string">"status"</span>)))
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> 				.setStock(rs.getInt(<span class="jxr_string">"stock"</span>)))
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> 			.connectionSupplier(<strong class="jxr_keyword">this</strong>::connect)
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 			.build();
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 	}
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 	<em class="jxr_javadoccomment">/** @return A query context over the {@code audit} table, with the same columns as {@code PetStore.AUDIT_QUERY}. */</em>
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 	<strong class="jxr_keyword">public</strong> SqlBeanQueryContext&lt;AuditEntry&gt; audit() {
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 		<strong class="jxr_keyword">return</strong> SqlBeanQueryContext.create(AuditEntry.<strong class="jxr_keyword">class</strong>)
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 			.dialect(PostgresDialect.INSTANCE)
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 			.table(<span class="jxr_string">"audit"</span>)
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 			.column(<span class="jxr_string">"id"</span>, NUMERIC)
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 			.column(<span class="jxr_string">"at"</span>, TIMESTAMP)
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 			.column(<span class="jxr_string">"actor"</span>, TEXT)
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 			.column(<span class="jxr_string">"action"</span>, TEXT)
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 			.column(<span class="jxr_string">"entity"</span>, TEXT)
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 			.column(<span class="jxr_string">"entityId"</span>, TEXT)
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 			.column(<span class="jxr_string">"detail"</span>, TEXT)
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 			.rowMapper((rs, cols) -&gt; <strong class="jxr_keyword">new</strong> AuditEntry()
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 				.setId(rs.getLong(<span class="jxr_string">"id"</span>))
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 				.setAt(rs.getObject(<span class="jxr_string">"at"</span>, OffsetDateTime.<strong class="jxr_keyword">class</strong>).toInstant())
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 				.setActor(rs.getString(<span class="jxr_string">"actor"</span>))
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 				.setAction(rs.getString(<span class="jxr_string">"action"</span>))
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 				.setEntity(rs.getString(<span class="jxr_string">"entity"</span>))
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 				.setEntityId(rs.getString(<span class="jxr_string">"entityId"</span>))
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 				.setDetail(rs.getString(<span class="jxr_string">"detail"</span>)))
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 			.connectionSupplier(<strong class="jxr_keyword">this</strong>::connect)
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 			.build();
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 	}
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

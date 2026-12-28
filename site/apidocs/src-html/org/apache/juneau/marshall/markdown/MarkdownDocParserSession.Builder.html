@@ -112,7 +112,7 @@
 <span class="source-line-no">099</span><span id="line-99">   @Override /* Overridden from MarkdownParserSession */</span>
 <span class="source-line-no">100</span><span id="line-100">   protected &lt;T&gt; T doRead(ParserPipe pipe, ClassMeta&lt;T&gt; type) throws IOException, ParseException {</span>
 <span class="source-line-no">101</span><span id="line-101">      try (var r = new BufferedReader(pipe.getReader())) {</span>
-<span class="source-line-no">102</span><span id="line-102">         var lines = readAllLines(r);</span>
+<span class="source-line-no">102</span><span id="line-102">         var lines = stripLeadingComments(readAllLines(r));</span>
 <span class="source-line-no">103</span><span id="line-103">         return readDocAnything(lines, type, getOuter(), headingLevel);</span>
 <span class="source-line-no">104</span><span id="line-104">      }</span>
 <span class="source-line-no">105</span><span id="line-105">   }</span>

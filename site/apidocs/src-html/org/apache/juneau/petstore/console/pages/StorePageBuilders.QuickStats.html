@@ -31,226 +31,275 @@
 <span class="source-line-no">018</span><span id="line-18"></span>
 <span class="source-line-no">019</span><span id="line-19">import java.time.*;</span>
 <span class="source-line-no">020</span><span id="line-20">import java.util.*;</span>
-<span class="source-line-no">021</span><span id="line-21"></span>
-<span class="source-line-no">022</span><span id="line-22">import org.apache.juneau.petstore.dto.*;</span>
-<span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.petstore.service.*;</span>
-<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.console.freemarker.*;</span>
-<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.console.views.*;</span>
-<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.console.views.RowAction.*;</span>
-<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.console.views.TableSpec.*;</span>
-<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.widgets.*;</span>
-<span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">/**</span>
-<span class="source-line-no">031</span><span id="line-31"> * Builder twin of the Store page (P1, {@code store.ftlh}).</span>
-<span class="source-line-no">032</span><span id="line-32"> *</span>
-<span class="source-line-no">033</span><span id="line-33"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">034</span><span id="line-34"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> *    &lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, StorePageBuilders.&lt;jsm&gt;store&lt;/jsm&gt;(QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(store())));</span>
-<span class="source-line-no">036</span><span id="line-36"> * &lt;/p&gt;</span>
-<span class="source-line-no">037</span><span id="line-37"> */</span>
-<span class="source-line-no">038</span><span id="line-38">@SuppressWarnings({</span>
-<span class="source-line-no">039</span><span id="line-39">   "java:S1192" // Page-definition ids and labels repeat as inline literals by design.</span>
-<span class="source-line-no">040</span><span id="line-40">})</span>
-<span class="source-line-no">041</span><span id="line-41">public final class StorePageBuilders {</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   private StorePageBuilders() {}</span>
-<span class="source-line-no">044</span><span id="line-44"></span>
-<span class="source-line-no">045</span><span id="line-45">   /**</span>
-<span class="source-line-no">046</span><span id="line-46">    * The Store page's quick-stat tiles, shared by both render paths.</span>
-<span class="source-line-no">047</span><span id="line-47">    *</span>
-<span class="source-line-no">048</span><span id="line-48">    * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">049</span><span id="line-49">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">050</span><span id="line-50">    *    &lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;qs&lt;/jv&gt; = QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;jv&gt;store&lt;/jv&gt;);</span>
-<span class="source-line-no">051</span><span id="line-51">    * &lt;/p&gt;</span>
-<span class="source-line-no">052</span><span id="line-52">    *</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param available Available pets.</span>
-<span class="source-line-no">054</span><span id="line-54">    * @param pending Pending pets.</span>
-<span class="source-line-no">055</span><span id="line-55">    * @param sold Sold pets.</span>
-<span class="source-line-no">056</span><span id="line-56">    * @param ordersPlaced Placed orders.</span>
-<span class="source-line-no">057</span><span id="line-57">    * @param ordersApproved Approved orders.</span>
-<span class="source-line-no">058</span><span id="line-58">    * @param ordersDelivered Delivered orders.</span>
-<span class="source-line-no">059</span><span id="line-59">    * @param petTotal All pets, the inventory meter's maximum.</span>
-<span class="source-line-no">060</span><span id="line-60">    * @param deliveredTrend Delivered orders per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.</span>
-<span class="source-line-no">061</span><span id="line-61">    * @param revenueTrend Revenue per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.</span>
-<span class="source-line-no">062</span><span id="line-62">    */</span>
-<span class="source-line-no">063</span><span id="line-63">   public record QuickStats(long available, long pending, long sold, long ordersPlaced, long ordersApproved, long ordersDelivered, long petTotal,</span>
-<span class="source-line-no">064</span><span id="line-64">         List&lt;Long&gt; deliveredTrend, List&lt;Double&gt; revenueTrend) {</span>
-<span class="source-line-no">065</span><span id="line-65"></span>
-<span class="source-line-no">066</span><span id="line-66">      /** The number of days the delivered-orders trend tile covers. */</span>
-<span class="source-line-no">067</span><span id="line-67">      public static final int TREND_DAYS = 14;</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">      /**</span>
-<span class="source-line-no">070</span><span id="line-70">       * Counts the tiles from the store.</span>
-<span class="source-line-no">071</span><span id="line-71">       *</span>
-<span class="source-line-no">072</span><span id="line-72">       * @param store The store.</span>
-<span class="source-line-no">073</span><span id="line-73">       * @return The tiles.</span>
-<span class="source-line-no">074</span><span id="line-74">       */</span>
-<span class="source-line-no">075</span><span id="line-75">      public static QuickStats of(PetStore store) {</span>
-<span class="source-line-no">076</span><span id="line-76">         var pets = store.getPets();</span>
-<span class="source-line-no">077</span><span id="line-77">         var orders = store.getOrders();</span>
-<span class="source-line-no">078</span><span id="line-78">         return new QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD),</span>
-<span class="source-line-no">079</span><span id="line-79">            count(orders, OrderStatus.PLACED), count(orders, OrderStatus.APPROVED), count(orders, OrderStatus.DELIVERED), pets.size(),</span>
-<span class="source-line-no">080</span><span id="line-80">            deliveredPerDay(store, orders), new ArrayList&lt;&gt;(revenuePerDay(store, TREND_DAYS).values()));</span>
-<span class="source-line-no">081</span><span id="line-81">      }</span>
-<span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">      /** The sum of {@link #deliveredTrend()}: the trend tile's value. */</span>
-<span class="source-line-no">084</span><span id="line-84">      public long deliveredRecently() {</span>
-<span class="source-line-no">085</span><span id="line-85">         return deliveredTrend.stream().mapToLong(Long::longValue).sum();</span>
-<span class="source-line-no">086</span><span id="line-86">      }</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">      /** The stat card's value: revenue over the last seven days. */</span>
-<span class="source-line-no">089</span><span id="line-89">      public double revenueThisWeek() {</span>
-<span class="source-line-no">090</span><span id="line-90">         return round(revenueTrend.subList(revenueTrend.size() - 7, revenueTrend.size()).stream().mapToDouble(Double::doubleValue).sum());</span>
-<span class="source-line-no">091</span><span id="line-91">      }</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">      /** The stat card's prior: revenue over the seven days before those. */</span>
-<span class="source-line-no">094</span><span id="line-94">      public double revenueLastWeek() {</span>
-<span class="source-line-no">095</span><span id="line-95">         return round(revenueTrend.subList(revenueTrend.size() - 14, revenueTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());</span>
-<span class="source-line-no">096</span><span id="line-96">      }</span>
-<span class="source-line-no">097</span><span id="line-97"></span>
-<span class="source-line-no">098</span><span id="line-98">      private static double round(double v) {</span>
-<span class="source-line-no">099</span><span id="line-99">         return Math.round(v * 100) / 100d;</span>
-<span class="source-line-no">100</span><span id="line-100">      }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">      /**</span>
-<span class="source-line-no">103</span><span id="line-103">       * Revenue from delivered orders per day, oldest first, ending today.</span>
-<span class="source-line-no">104</span><span id="line-104">       *</span>
-<span class="source-line-no">105</span><span id="line-105">       * @param store The store.</span>
-<span class="source-line-no">106</span><span id="line-106">       * @param days How many days to cover.</span>
-<span class="source-line-no">107</span><span id="line-107">       * @return Day ({@code yyyy-MM-dd}) to revenue, in order.</span>
-<span class="source-line-no">108</span><span id="line-108">       */</span>
-<span class="source-line-no">109</span><span id="line-109">      public static Map&lt;String,Double&gt; revenuePerDay(PetStore store, int days) {</span>
-<span class="source-line-no">110</span><span id="line-110">         var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);</span>
-<span class="source-line-no">111</span><span id="line-111">         var totals = new HashMap&lt;String,Double&gt;();</span>
-<span class="source-line-no">112</span><span id="line-112">         for (var o : store.getOrders()) {</span>
-<span class="source-line-no">113</span><span id="line-113">            if (o.getStatus() == OrderStatus.DELIVERED) {</span>
-<span class="source-line-no">114</span><span id="line-114">               var p = store.getPet(o.getPetId());</span>
-<span class="source-line-no">115</span><span id="line-115">               if (p != null)</span>
-<span class="source-line-no">116</span><span id="line-116">                  totals.merge(o.getShipDate(), (double)p.getPrice(), Double::sum);</span>
-<span class="source-line-no">117</span><span id="line-117">            }</span>
-<span class="source-line-no">118</span><span id="line-118">         }</span>
-<span class="source-line-no">119</span><span id="line-119">         var rows = new LinkedHashMap&lt;String,Double&gt;();</span>
-<span class="source-line-no">120</span><span id="line-120">         for (var i = days - 1; i &gt;= 0; i--) {</span>
-<span class="source-line-no">121</span><span id="line-121">            var day = today.minusDays(i).toString();</span>
-<span class="source-line-no">122</span><span id="line-122">            rows.put(day, round(totals.getOrDefault(day, 0d)));</span>
-<span class="source-line-no">123</span><span id="line-123">         }</span>
-<span class="source-line-no">124</span><span id="line-124">         return rows;</span>
-<span class="source-line-no">125</span><span id="line-125">      }</span>
-<span class="source-line-no">126</span><span id="line-126"></span>
-<span class="source-line-no">127</span><span id="line-127">      private static List&lt;Long&gt; deliveredPerDay(PetStore store, Collection&lt;Order&gt; orders) {</span>
-<span class="source-line-no">128</span><span id="line-128">         var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);</span>
-<span class="source-line-no">129</span><span id="line-129">         var byDay = new HashMap&lt;String,Long&gt;();</span>
-<span class="source-line-no">130</span><span id="line-130">         for (var o : orders)</span>
-<span class="source-line-no">131</span><span id="line-131">            if (o.getStatus() == OrderStatus.DELIVERED)</span>
-<span class="source-line-no">132</span><span id="line-132">               byDay.merge(o.getShipDate(), 1L, Long::sum);</span>
-<span class="source-line-no">133</span><span id="line-133">         var days = new ArrayList&lt;Long&gt;();</span>
-<span class="source-line-no">134</span><span id="line-134">         for (var i = TREND_DAYS - 1; i &gt;= 0; i--)</span>
-<span class="source-line-no">135</span><span id="line-135">            days.add(byDay.getOrDefault(today.minusDays(i).toString(), 0L));</span>
-<span class="source-line-no">136</span><span id="line-136">         return List.copyOf(days);</span>
-<span class="source-line-no">137</span><span id="line-137">      }</span>
-<span class="source-line-no">138</span><span id="line-138"></span>
-<span class="source-line-no">139</span><span id="line-139">      private static long count(Collection&lt;Pet&gt; pets, PetStatus status) {</span>
-<span class="source-line-no">140</span><span id="line-140">         return pets.stream().filter(x -&gt; x.getStatus() == status).count();</span>
-<span class="source-line-no">141</span><span id="line-141">      }</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">      private static long count(Collection&lt;Order&gt; orders, OrderStatus status) {</span>
-<span class="source-line-no">144</span><span id="line-144">         return orders.stream().filter(x -&gt; x.getStatus() == status).count();</span>
-<span class="source-line-no">145</span><span id="line-145">      }</span>
-<span class="source-line-no">146</span><span id="line-146">   }</span>
-<span class="source-line-no">147</span><span id="line-147"></span>
-<span class="source-line-no">148</span><span id="line-148">   /** The store strip: three status tiles, an order breakdown, and an inventory meter (a tile when there are no pets). */</span>
-<span class="source-line-no">149</span><span id="line-149">   private static QuickStat[] storeQuickStats(QuickStats qs) {</span>
-<span class="source-line-no">150</span><span id="line-150">      var inventory = qs.petTotal() &gt; 0</span>
-<span class="source-line-no">151</span><span id="line-151">         ? QuickStat.meter("inventory", "Inventory", qs.available(), qs.petTotal()).text(qs.available() + " of " + qs.petTotal())</span>
-<span class="source-line-no">152</span><span id="line-152">         : QuickStat.of("inventory", "Inventory", "0 of 0");</span>
-<span class="source-line-no">153</span><span id="line-153">      return new QuickStat[] {</span>
-<span class="source-line-no">154</span><span id="line-154">         QuickStat.of("available", "Available", qs.available()),</span>
-<span class="source-line-no">155</span><span id="line-155">         QuickStat.of("pending", "Pending", qs.pending()),</span>
-<span class="source-line-no">156</span><span id="line-156">         QuickStat.of("sold", "Sold", qs.sold()),</span>
-<span class="source-line-no">157</span><span id="line-157">         QuickStat.segmented("orders", "Orders").segment("Placed", qs.ordersPlaced())</span>
-<span class="source-line-no">158</span><span id="line-158">            .segment("Approved", qs.ordersApproved(), StatusTone.INFO).segment("Delivered", qs.ordersDelivered(), StatusTone.SUCCESS),</span>
-<span class="source-line-no">159</span><span id="line-159">         inventory,</span>
-<span class="source-line-no">160</span><span id="line-160">         QuickStat.trend("delivered-trend", "Delivered, last " + QuickStats.TREND_DAYS + " days").value(qs.deliveredRecently()).series(qs.deliveredTrend())</span>
-<span class="source-line-no">161</span><span id="line-161">      };</span>
-<span class="source-line-no">162</span><span id="line-162">   }</span>
-<span class="source-line-no">163</span><span id="line-163"></span>
-<span class="source-line-no">164</span><span id="line-164">   /**</span>
-<span class="source-line-no">165</span><span id="line-165">    * P1 Store.</span>
-<span class="source-line-no">166</span><span id="line-166">    *</span>
-<span class="source-line-no">167</span><span id="line-167">    * @param qs The quick-stat tiles.</span>
-<span class="source-line-no">168</span><span id="line-168">    * @return The page spec.</span>
-<span class="source-line-no">169</span><span id="line-169">    */</span>
-<span class="source-line-no">170</span><span id="line-170">   public static PageSpec store(QuickStats qs) {</span>
-<span class="source-line-no">171</span><span id="line-171">      return PageSpec.create().tab("store").toolkit("views", "datatables-buttons", "datatables-export").init("/console/dev/cards/petstore-cards.js")</span>
-<span class="source-line-no">172</span><span id="line-172">         .html("welcome", "Welcome to the petstore", """</span>
-<span class="source-line-no">173</span><span id="line-173">            &lt;div class="jc-prose"&gt;&lt;p&gt;Browse pets, place orders and review what changed. Every page here is built from the same</span>
-<span class="source-line-no">174</span><span id="line-174">            Juneau console pieces your own app can use.&lt;/p&gt;</span>
-<span class="source-line-no">175</span><span id="line-175">            &lt;p data-slot="welcome-note"&gt;Signed in as a guest.&lt;/p&gt;&lt;/div&gt;""")</span>
-<span class="source-line-no">176</span><span id="line-176">         .card(StatDef.create("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.revenueTrend()).toCardSpec())</span>
-<span class="source-line-no">177</span><span id="line-177">         .card(SwitcherDef.create("store-sw").style(SwitcherDef.STYLE_SLIDER).initialView("recent")</span>
-<span class="source-line-no">178</span><span id="line-178">            .view("recent", "Recent orders", v -&gt; v.section(SwitcherCards.table(recentOrders(qs))))</span>
-<span class="source-line-no">179</span><span id="line-179">            .view("revenue", "Revenue", v -&gt; v</span>
-<span class="source-line-no">180</span><span id="line-180">               .section("chart", "Chart", ChartDef.line("revenue-chart").src("/console/store/stats/revenue")</span>
-<span class="source-line-no">181</span><span id="line-181">                  .x("day", null, "Day").series("revenue", "Revenue").a11y("Line chart of revenue per day", true).toCardSpec())</span>
-<span class="source-line-no">182</span><span id="line-182">               .section("data", "Data", dataCard("revenue-data", "/console/store/stats/revenue", "day", "Day", "revenue", "Revenue").body("columns", revenueColumns()))</span>
-<span class="source-line-no">183</span><span id="line-183">               .initialSection("chart"))</span>
-<span class="source-line-no">184</span><span id="line-184">            .view("orders", "Orders", v -&gt; v</span>
-<span class="source-line-no">185</span><span id="line-185">               .section("chart", "Chart", ChartDef.line("orders-trend").src("/console/store/stats/daily")</span>
-<span class="source-line-no">186</span><span id="line-186">                  .x("day", null, "Day").series("placed", "Placed").series("delivered", "Delivered", "ok")</span>
-<span class="source-line-no">187</span><span id="line-187">                  .onClickHref("/console/orders?state=day({day})").a11y("Line chart of orders placed and delivered per day", true).toCardSpec())</span>
-<span class="source-line-no">188</span><span id="line-188">               .section("data", "Data", dataCard("orders-data", "/console/store/stats/daily", "day", "Day", "placed", "Placed", "delivered", "Delivered"))</span>
-<span class="source-line-no">189</span><span id="line-189">               .initialSection("chart"))</span>
-<span class="source-line-no">190</span><span id="line-190">            .view("pets", "Pets", v -&gt; v</span>
-<span class="source-line-no">191</span><span id="line-191">               .section("species", "Species", ChartDef.donut("by-species").src("/console/store/stats/species")</span>
-<span class="source-line-no">192</span><span id="line-192">                  .label("species").value("count").center("total").dataTab().a11y("Donut chart of pets by species", true).toCardSpec())</span>
-<span class="source-line-no">193</span><span id="line-193">               .section("status", "Status", ChartDef.bar("by-status").src("/console/store/stats/status")</span>
-<span class="source-line-no">194</span><span id="line-194">                  .x("status").series("count", "Pets").dataTab().a11y("Bar chart of pets by status", true).toCardSpec())</span>
-<span class="source-line-no">195</span><span id="line-195">               .section("treemap", "Treemap", ChartDef.treemap("pets-map").src("/console/store/stats/pets")</span>
-<span class="source-line-no">196</span><span id="line-196">                  .groupBy("species", "status").label("name")</span>
-<span class="source-line-no">197</span><span id="line-197">                  .colorBy("status", ChartDef.legendItem("AVAILABLE", "Available", "ok"),</span>
-<span class="source-line-no">198</span><span id="line-198">                     ChartDef.legendItem("PENDING", "Pending", "warning"),</span>
-<span class="source-line-no">199</span><span id="line-199">                     ChartDef.legendItem("SOLD", "Sold", null))</span>
-<span class="source-line-no">200</span><span id="line-200">                  .tileFields("id", "name", "species", "status")</span>
-<span class="source-line-no">201</span><span id="line-201">                  .onClickAction(PetsPageBuilders.editPetAction(OnSuccess.REDRAW)).dataTab().a11y("Treemap of pets grouped by species and status", true).toCardSpec())</span>
-<span class="source-line-no">202</span><span id="line-202">               .initialSection("species"))</span>
-<span class="source-line-no">203</span><span id="line-203">            .view("hours", "Store hours", v -&gt; v.section(CardSpec.html("hours").title("Store hours").src("/console/store/fragments/hours")))</span>
-<span class="source-line-no">204</span><span id="line-204">            .toCardSpec());</span>
-<span class="source-line-no">205</span><span id="line-205">   }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">   /** The Recent orders table: ribbon, row details and the quick-stat strip. */</span>
-<span class="source-line-no">208</span><span id="line-208">   private static TableSpec recentOrders(QuickStats qs) {</span>
-<span class="source-line-no">209</span><span id="line-209">      return TableSpec.create("stats").rowType("Order").dataMode(DataMode.CLIENT).dataUrl("/console/store/recent-orders")</span>
-<span class="source-line-no">210</span><span id="line-210">            .detail(RowDetails.order())</span>
-<span class="source-line-no">211</span><span id="line-211">            .columns(</span>
-<span class="source-line-no">212</span><span id="line-212">               Column.create("id").label("Order").href("/console/pets/{petId}/orders/{id}"),</span>
-<span class="source-line-no">213</span><span id="line-213">               Column.create("petId").label("Pet").href("/console/pets/{petId}/summary"),</span>
-<span class="source-line-no">214</span><span id="line-214">               Column.create("shipDate").label("Ship date").render("date"),</span>
-<span class="source-line-no">215</span><span id="line-215">               Column.create("status").label("Status").render(PillRenders.orderStatus()))</span>
-<span class="source-line-no">216</span><span id="line-216">            .columnConfig(true)</span>
-<span class="source-line-no">217</span><span id="line-217">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
-<span class="source-line-no">218</span><span id="line-218">               .create(RibbonItem.dialog("new-order").title("+ New order").symbol("plus")</span>
-<span class="source-line-no">219</span><span id="line-219">                  .form("/console/orders/new-form").endpoint("/console/orders").method(Method.POST).onSuccess(OnSuccess.REDRAW))</span>
-<span class="source-line-no">220</span><span id="line-220">               .exportOptional("excel", "pdf")</span>
-<span class="source-line-no">221</span><span id="line-221">               .build())</span>
-<span class="source-line-no">222</span><span id="line-222">            .quickStats("store", storeQuickStats(qs));</span>
-<span class="source-line-no">223</span><span id="line-223">   }</span>
-<span class="source-line-no">224</span><span id="line-224"></span>
-<span class="source-line-no">225</span><span id="line-225">   /** The revenue data columns: the day, the revenue and a spark cell drawn from the trailing seven days. */</span>
-<span class="source-line-no">226</span><span id="line-226">   private static List&lt;Map&lt;String,Object&gt;&gt; revenueColumns() {</span>
-<span class="source-line-no">227</span><span id="line-227">      return List.of(</span>
-<span class="source-line-no">228</span><span id="line-228">         new LinkedHashMap&lt;&gt;(Map.of("key", "day", "label", "Day")),</span>
-<span class="source-line-no">229</span><span id="line-229">         new LinkedHashMap&lt;&gt;(Map.of("key", "revenue", "label", "Revenue")),</span>
-<span class="source-line-no">230</span><span id="line-230">         new LinkedHashMap&lt;&gt;(Map.of("key", "trend", "label", "7-day trend", "render", Map.of("id", "spark"))));</span>
-<span class="source-line-no">231</span><span id="line-231">   }</span>
-<span class="source-line-no">232</span><span id="line-232"></span>
-<span class="source-line-no">233</span><span id="line-233">   /** A datatables card for a nested switcher view: client-side rows from {@code dataUrl}, one plain column per {@code key,label} pair. */</span>
-<span class="source-line-no">234</span><span id="line-234">   private static CardSpec dataCard(String id, String dataUrl, String...keyLabelPairs) {</span>
-<span class="source-line-no">235</span><span id="line-235">      var columns = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
-<span class="source-line-no">236</span><span id="line-236">      for (var i = 0; i &lt; keyLabelPairs.length; i += 2)</span>
-<span class="source-line-no">237</span><span id="line-237">         columns.add(new LinkedHashMap&lt;&gt;(Map.of("key", keyLabelPairs[i], "label", keyLabelPairs[i + 1])));</span>
-<span class="source-line-no">238</span><span id="line-238">      return CardSpec.of("datatables", id).body("dataMode", "client").body("dataUrl", dataUrl).body("columns", columns);</span>
-<span class="source-line-no">239</span><span id="line-239">   }</span>
-<span class="source-line-no">240</span><span id="line-240">}</span>
+<span class="source-line-no">021</span><span id="line-21">import java.util.function.*;</span>
+<span class="source-line-no">022</span><span id="line-22"></span>
+<span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.petstore.dto.*;</span>
+<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.petstore.service.*;</span>
+<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.console.freemarker.*;</span>
+<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.console.views.*;</span>
+<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.console.views.RowAction.*;</span>
+<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.views.TableSpec.*;</span>
+<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.console.widgets.*;</span>
+<span class="source-line-no">030</span><span id="line-30"></span>
+<span class="source-line-no">031</span><span id="line-31">/**</span>
+<span class="source-line-no">032</span><span id="line-32"> * Builder twin of the Store page (P1, {@code store.ftlh}).</span>
+<span class="source-line-no">033</span><span id="line-33"> *</span>
+<span class="source-line-no">034</span><span id="line-34"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">035</span><span id="line-35"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">036</span><span id="line-36"> *    &lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, StorePageBuilders.&lt;jsm&gt;store&lt;/jsm&gt;(QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(store())));</span>
+<span class="source-line-no">037</span><span id="line-37"> * &lt;/p&gt;</span>
+<span class="source-line-no">038</span><span id="line-38"> */</span>
+<span class="source-line-no">039</span><span id="line-39">@SuppressWarnings({</span>
+<span class="source-line-no">040</span><span id="line-40">   "java:S1192" // Page-definition ids and labels repeat as inline literals by design.</span>
+<span class="source-line-no">041</span><span id="line-41">})</span>
+<span class="source-line-no">042</span><span id="line-42">public final class StorePageBuilders {</span>
+<span class="source-line-no">043</span><span id="line-43"></span>
+<span class="source-line-no">044</span><span id="line-44">   private StorePageBuilders() {}</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">   /**</span>
+<span class="source-line-no">047</span><span id="line-47">    * The Store page's tiles, aggregated from the store once per request and shared by both render paths.</span>
+<span class="source-line-no">048</span><span id="line-48">    *</span>
+<span class="source-line-no">049</span><span id="line-49">    * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">050</span><span id="line-50">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">051</span><span id="line-51">    *    &lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;qs&lt;/jv&gt; = QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;jv&gt;store&lt;/jv&gt;);</span>
+<span class="source-line-no">052</span><span id="line-52">    * &lt;/p&gt;</span>
+<span class="source-line-no">053</span><span id="line-53">    *</span>
+<span class="source-line-no">054</span><span id="line-54">    * @param available Available pets.</span>
+<span class="source-line-no">055</span><span id="line-55">    * @param pending Pending pets.</span>
+<span class="source-line-no">056</span><span id="line-56">    * @param sold Sold pets.</span>
+<span class="source-line-no">057</span><span id="line-57">    * @param petTotal All pets, the inventory meter's maximum.</span>
+<span class="source-line-no">058</span><span id="line-58">    * @param lead Deals at the lead stage.</span>
+<span class="source-line-no">059</span><span id="line-59">    * @param qualified Deals at the qualified stage.</span>
+<span class="source-line-no">060</span><span id="line-60">    * @param proposal Deals at the proposal stage.</span>
+<span class="source-line-no">061</span><span id="line-61">    * @param negotiation Deals at the negotiation stage.</span>
+<span class="source-line-no">062</span><span id="line-62">    * @param wonTrend Amount of deals won per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.</span>
+<span class="source-line-no">063</span><span id="line-63">    * @param createdTrend Deals created per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.</span>
+<span class="source-line-no">064</span><span id="line-64">    */</span>
+<span class="source-line-no">065</span><span id="line-65">   public record QuickStats(long available, long pending, long sold, long petTotal, long lead, long qualified, long proposal, long negotiation,</span>
+<span class="source-line-no">066</span><span id="line-66">         List&lt;Double&gt; wonTrend, List&lt;Long&gt; createdTrend) {</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">      /** The number of days the trend tiles cover. */</span>
+<span class="source-line-no">069</span><span id="line-69">      public static final int TREND_DAYS = 14;</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">      /**</span>
+<span class="source-line-no">072</span><span id="line-72">       * Aggregates the tiles from the store.</span>
+<span class="source-line-no">073</span><span id="line-73">       *</span>
+<span class="source-line-no">074</span><span id="line-74">       * @param store The store.</span>
+<span class="source-line-no">075</span><span id="line-75">       * @return The tiles.</span>
+<span class="source-line-no">076</span><span id="line-76">       */</span>
+<span class="source-line-no">077</span><span id="line-77">      public static QuickStats of(PetStore store) {</span>
+<span class="source-line-no">078</span><span id="line-78">         var pets = store.getPets();</span>
+<span class="source-line-no">079</span><span id="line-79">         var deals = store.getDeals();</span>
+<span class="source-line-no">080</span><span id="line-80">         return new QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD), pets.size(),</span>
+<span class="source-line-no">081</span><span id="line-81">            count(deals, DealStage.LEAD), count(deals, DealStage.QUALIFIED), count(deals, DealStage.PROPOSAL), count(deals, DealStage.NEGOTIATION),</span>
+<span class="source-line-no">082</span><span id="line-82">            new ArrayList&lt;&gt;(wonPerDay(store, TREND_DAYS).values()), createdPerDay(store));</span>
+<span class="source-line-no">083</span><span id="line-83">      }</span>
+<span class="source-line-no">084</span><span id="line-84"></span>
+<span class="source-line-no">085</span><span id="line-85">      /** The sum of {@link #createdTrend()}: the trend tile's value. */</span>
+<span class="source-line-no">086</span><span id="line-86">      public long createdRecently() {</span>
+<span class="source-line-no">087</span><span id="line-87">         return createdTrend.stream().mapToLong(Long::longValue).sum();</span>
+<span class="source-line-no">088</span><span id="line-88">      }</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">      /** The stat card's value: the amount of deals won over the last seven days. */</span>
+<span class="source-line-no">091</span><span id="line-91">      public double revenueThisWeek() {</span>
+<span class="source-line-no">092</span><span id="line-92">         return round(wonTrend.subList(wonTrend.size() - 7, wonTrend.size()).stream().mapToDouble(Double::doubleValue).sum());</span>
+<span class="source-line-no">093</span><span id="line-93">      }</span>
+<span class="source-line-no">094</span><span id="line-94"></span>
+<span class="source-line-no">095</span><span id="line-95">      /** The stat card's prior: the amount of deals won over the seven days before those. */</span>
+<span class="source-line-no">096</span><span id="line-96">      public double revenueLastWeek() {</span>
+<span class="source-line-no">097</span><span id="line-97">         return round(wonTrend.subList(wonTrend.size() - 14, wonTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());</span>
+<span class="source-line-no">098</span><span id="line-98">      }</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">      private static double round(double v) {</span>
+<span class="source-line-no">101</span><span id="line-101">         return Math.round(v * 100) / 100d;</span>
+<span class="source-line-no">102</span><span id="line-102">      }</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">      /**</span>
+<span class="source-line-no">105</span><span id="line-105">       * The amount of won deals per day, oldest first, ending today.</span>
+<span class="source-line-no">106</span><span id="line-106">       *</span>
+<span class="source-line-no">107</span><span id="line-107">       * &lt;p&gt;</span>
+<span class="source-line-no">108</span><span id="line-108">       * A deal counts on the day it reached the won stage.</span>
+<span class="source-line-no">109</span><span id="line-109">       *</span>
+<span class="source-line-no">110</span><span id="line-110">       * @param store The store.</span>
+<span class="source-line-no">111</span><span id="line-111">       * @param days How many days to cover.</span>
+<span class="source-line-no">112</span><span id="line-112">       * @return Day ({@code yyyy-MM-dd}) to the sum of won deal amounts, in order.</span>
+<span class="source-line-no">113</span><span id="line-113">       */</span>
+<span class="source-line-no">114</span><span id="line-114">      public static Map&lt;String,Double&gt; wonPerDay(PetStore store, int days) {</span>
+<span class="source-line-no">115</span><span id="line-115">         var totals = new HashMap&lt;String,Double&gt;();</span>
+<span class="source-line-no">116</span><span id="line-116">         for (var d : store.getDeals())</span>
+<span class="source-line-no">117</span><span id="line-117">            if (d.getStage() == DealStage.WON &amp;&amp; d.getStageChangedAt() != null)</span>
+<span class="source-line-no">118</span><span id="line-118">               totals.merge(day(d.getStageChangedAt()), d.getAmount(), Double::sum);</span>
+<span class="source-line-no">119</span><span id="line-119">         return perDay(store, days, totals, 0d, QuickStats::round);</span>
+<span class="source-line-no">120</span><span id="line-120">      }</span>
+<span class="source-line-no">121</span><span id="line-121"></span>
+<span class="source-line-no">122</span><span id="line-122">      /**</span>
+<span class="source-line-no">123</span><span id="line-123">       * The number of won deals per day, oldest first, ending today.</span>
+<span class="source-line-no">124</span><span id="line-124">       *</span>
+<span class="source-line-no">125</span><span id="line-125">       * @param store The store.</span>
+<span class="source-line-no">126</span><span id="line-126">       * @param days How many days to cover.</span>
+<span class="source-line-no">127</span><span id="line-127">       * @return Day ({@code yyyy-MM-dd}) to the number of deals won that day, in order.</span>
+<span class="source-line-no">128</span><span id="line-128">       */</span>
+<span class="source-line-no">129</span><span id="line-129">      public static Map&lt;String,Long&gt; wonCountPerDay(PetStore store, int days) {</span>
+<span class="source-line-no">130</span><span id="line-130">         var counts = new HashMap&lt;String,Long&gt;();</span>
+<span class="source-line-no">131</span><span id="line-131">         for (var d : store.getDeals())</span>
+<span class="source-line-no">132</span><span id="line-132">            if (d.getStage() == DealStage.WON &amp;&amp; d.getStageChangedAt() != null)</span>
+<span class="source-line-no">133</span><span id="line-133">               counts.merge(day(d.getStageChangedAt()), 1L, Long::sum);</span>
+<span class="source-line-no">134</span><span id="line-134">         return perDay(store, days, counts, 0L, x -&gt; x);</span>
+<span class="source-line-no">135</span><span id="line-135">      }</span>
+<span class="source-line-no">136</span><span id="line-136"></span>
+<span class="source-line-no">137</span><span id="line-137">      /**</span>
+<span class="source-line-no">138</span><span id="line-138">       * The number of created deals per day, oldest first, ending today.</span>
+<span class="source-line-no">139</span><span id="line-139">       *</span>
+<span class="source-line-no">140</span><span id="line-140">       * @param store The store.</span>
+<span class="source-line-no">141</span><span id="line-141">       * @param days How many days to cover.</span>
+<span class="source-line-no">142</span><span id="line-142">       * @return Day ({@code yyyy-MM-dd}) to the number of deals created that day, in order.</span>
+<span class="source-line-no">143</span><span id="line-143">       */</span>
+<span class="source-line-no">144</span><span id="line-144">      public static Map&lt;String,Long&gt; createdCountPerDay(PetStore store, int days) {</span>
+<span class="source-line-no">145</span><span id="line-145">         var counts = new HashMap&lt;String,Long&gt;();</span>
+<span class="source-line-no">146</span><span id="line-146">         for (var d : store.getDeals())</span>
+<span class="source-line-no">147</span><span id="line-147">            if (d.getCreatedAt() != null)</span>
+<span class="source-line-no">148</span><span id="line-148">               counts.merge(day(d.getCreatedAt()), 1L, Long::sum);</span>
+<span class="source-line-no">149</span><span id="line-149">         return perDay(store, days, counts, 0L, x -&gt; x);</span>
+<span class="source-line-no">150</span><span id="line-150">      }</span>
+<span class="source-line-no">151</span><span id="line-151"></span>
+<span class="source-line-no">152</span><span id="line-152">      /**</span>
+<span class="source-line-no">153</span><span id="line-153">       * The amount won per species, from the lines of won deals.</span>
+<span class="source-line-no">154</span><span id="line-154">       *</span>
+<span class="source-line-no">155</span><span id="line-155">       * @param store The store.</span>
+<span class="source-line-no">156</span><span id="line-156">       * @return Species name to the sum of won line totals, in species order; species with no won lines are left out.</span>
+<span class="source-line-no">157</span><span id="line-157">       */</span>
+<span class="source-line-no">158</span><span id="line-158">      public static Map&lt;String,Double&gt; wonBySpecies(PetStore store) {</span>
+<span class="source-line-no">159</span><span id="line-159">         var totals = new EnumMap&lt;Species,Double&gt;(Species.class);</span>
+<span class="source-line-no">160</span><span id="line-160">         for (var d : store.getDeals())</span>
+<span class="source-line-no">161</span><span id="line-161">            if (d.getStage() == DealStage.WON)</span>
+<span class="source-line-no">162</span><span id="line-162">               for (var l : store.linesByDeal(d.getId()))</span>
+<span class="source-line-no">163</span><span id="line-163">                  if (l.getSpecies() != null)</span>
+<span class="source-line-no">164</span><span id="line-164">                     totals.merge(l.getSpecies(), l.getLineTotal(), Double::sum);</span>
+<span class="source-line-no">165</span><span id="line-165">         var rows = new LinkedHashMap&lt;String,Double&gt;();</span>
+<span class="source-line-no">166</span><span id="line-166">         totals.forEach((k, v) -&gt; rows.put(k.name(), round(v)));</span>
+<span class="source-line-no">167</span><span id="line-167">         return rows;</span>
+<span class="source-line-no">168</span><span id="line-168">      }</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">      private static &lt;T&gt; Map&lt;String,T&gt; perDay(PetStore store, int days, Map&lt;String,T&gt; byDay, T zero, UnaryOperator&lt;T&gt; fix) {</span>
+<span class="source-line-no">171</span><span id="line-171">         var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);</span>
+<span class="source-line-no">172</span><span id="line-172">         var rows = new LinkedHashMap&lt;String,T&gt;();</span>
+<span class="source-line-no">173</span><span id="line-173">         for (var i = days - 1; i &gt;= 0; i--) {</span>
+<span class="source-line-no">174</span><span id="line-174">            var day = today.minusDays(i).toString();</span>
+<span class="source-line-no">175</span><span id="line-175">            rows.put(day, fix.apply(byDay.getOrDefault(day, zero)));</span>
+<span class="source-line-no">176</span><span id="line-176">         }</span>
+<span class="source-line-no">177</span><span id="line-177">         return rows;</span>
+<span class="source-line-no">178</span><span id="line-178">      }</span>
+<span class="source-line-no">179</span><span id="line-179"></span>
+<span class="source-line-no">180</span><span id="line-180">      private static String day(Instant at) {</span>
+<span class="source-line-no">181</span><span id="line-181">         return LocalDate.ofInstant(at, ZoneOffset.UTC).toString();</span>
+<span class="source-line-no">182</span><span id="line-182">      }</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">      private static List&lt;Long&gt; createdPerDay(PetStore store) {</span>
+<span class="source-line-no">185</span><span id="line-185">         return List.copyOf(createdCountPerDay(store, TREND_DAYS).values());</span>
+<span class="source-line-no">186</span><span id="line-186">      }</span>
+<span class="source-line-no">187</span><span id="line-187"></span>
+<span class="source-line-no">188</span><span id="line-188">      private static long count(Collection&lt;Pet&gt; pets, PetStatus status) {</span>
+<span class="source-line-no">189</span><span id="line-189">         return pets.stream().filter(x -&gt; x.getStatus() == status).count();</span>
+<span class="source-line-no">190</span><span id="line-190">      }</span>
+<span class="source-line-no">191</span><span id="line-191"></span>
+<span class="source-line-no">192</span><span id="line-192">      private static long count(Collection&lt;Deal&gt; deals, DealStage stage) {</span>
+<span class="source-line-no">193</span><span id="line-193">         return deals.stream().filter(x -&gt; x.getStage() == stage).count();</span>
+<span class="source-line-no">194</span><span id="line-194">      }</span>
+<span class="source-line-no">195</span><span id="line-195">   }</span>
+<span class="source-line-no">196</span><span id="line-196"></span>
+<span class="source-line-no">197</span><span id="line-197">   /** The store strip: three pet status tiles, the open pipeline by stage, and an inventory meter (a tile when there are no pets). */</span>
+<span class="source-line-no">198</span><span id="line-198">   private static QuickStat[] storeQuickStats(QuickStats qs) {</span>
+<span class="source-line-no">199</span><span id="line-199">      var inventory = qs.petTotal() &gt; 0</span>
+<span class="source-line-no">200</span><span id="line-200">         ? QuickStat.meter("inventory", "Inventory", qs.available(), qs.petTotal()).text(qs.available() + " of " + qs.petTotal())</span>
+<span class="source-line-no">201</span><span id="line-201">         : QuickStat.of("inventory", "Inventory", "0 of 0");</span>
+<span class="source-line-no">202</span><span id="line-202">      return new QuickStat[] {</span>
+<span class="source-line-no">203</span><span id="line-203">         QuickStat.of("available", "Available", qs.available()),</span>
+<span class="source-line-no">204</span><span id="line-204">         QuickStat.of("pending", "Pending", qs.pending()),</span>
+<span class="source-line-no">205</span><span id="line-205">         QuickStat.of("sold", "Sold", qs.sold()),</span>
+<span class="source-line-no">206</span><span id="line-206">         QuickStat.segmented("pipeline", "Open pipeline").segment("Lead", qs.lead())</span>
+<span class="source-line-no">207</span><span id="line-207">            .segment("Qualified", qs.qualified(), StatusTone.INFO).segment("Proposal", qs.proposal(), StatusTone.INFO)</span>
+<span class="source-line-no">208</span><span id="line-208">            .segment("Negotiation", qs.negotiation(), StatusTone.WARNING),</span>
+<span class="source-line-no">209</span><span id="line-209">         inventory,</span>
+<span class="source-line-no">210</span><span id="line-210">         QuickStat.trend("created-trend", "Created, last " + QuickStats.TREND_DAYS + " days").value(qs.createdRecently()).series(qs.createdTrend())</span>
+<span class="source-line-no">211</span><span id="line-211">      };</span>
+<span class="source-line-no">212</span><span id="line-212">   }</span>
+<span class="source-line-no">213</span><span id="line-213"></span>
+<span class="source-line-no">214</span><span id="line-214">   /**</span>
+<span class="source-line-no">215</span><span id="line-215">    * P1 Store.</span>
+<span class="source-line-no">216</span><span id="line-216">    *</span>
+<span class="source-line-no">217</span><span id="line-217">    * @param qs The tiles.</span>
+<span class="source-line-no">218</span><span id="line-218">    * @return The page spec.</span>
+<span class="source-line-no">219</span><span id="line-219">    */</span>
+<span class="source-line-no">220</span><span id="line-220">   public static PageSpec store(QuickStats qs) {</span>
+<span class="source-line-no">221</span><span id="line-221">      return PageSpec.create().tab("store").toolkit("views", "datatables-buttons", "datatables-export").init("/console/dev/cards/petstore-cards.js")</span>
+<span class="source-line-no">222</span><span id="line-222">         .html("welcome", "Welcome to the petstore", """</span>
+<span class="source-line-no">223</span><span id="line-223">            &lt;div class="jc-prose"&gt;&lt;p&gt;Browse pets and deals, and review what changed. Every page here is built from the same</span>
+<span class="source-line-no">224</span><span id="line-224">            Juneau console pieces your own app can use.&lt;/p&gt;</span>
+<span class="source-line-no">225</span><span id="line-225">            &lt;p data-slot="welcome-note"&gt;Signed in as a guest.&lt;/p&gt;&lt;/div&gt;""")</span>
+<span class="source-line-no">226</span><span id="line-226">         .card(StatDef.create("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.wonTrend()).toCardSpec())</span>
+<span class="source-line-no">227</span><span id="line-227">         .card(SwitcherDef.create("store-sw").style(SwitcherDef.STYLE_SLIDER).initialView("recent")</span>
+<span class="source-line-no">228</span><span id="line-228">            .view("recent", "Recent deals", v -&gt; v.section(SwitcherCards.table(recentDeals(qs))))</span>
+<span class="source-line-no">229</span><span id="line-229">            .view("revenue", "Revenue", v -&gt; v</span>
+<span class="source-line-no">230</span><span id="line-230">               .section("chart", "Chart", ChartDef.line("revenue-chart").src("/console/store/stats/revenue")</span>
+<span class="source-line-no">231</span><span id="line-231">                  .x("day", null, "Day").series("revenue", "Revenue").a11y("Line chart of won deal amounts per day", true).toCardSpec())</span>
+<span class="source-line-no">232</span><span id="line-232">               .section("species", "By species", ChartDef.treemap("won-map").src("/console/store/stats/won-species")</span>
+<span class="source-line-no">233</span><span id="line-233">                  .groupBy("species").label("species").size("total").dataTab().a11y("Treemap of won line totals by species", true).toCardSpec())</span>
+<span class="source-line-no">234</span><span id="line-234">               .section("data", "Data", dataCard("revenue-data", "/console/store/stats/revenue", "day", "Day", "revenue", "Revenue").body("columns", revenueColumns()))</span>
+<span class="source-line-no">235</span><span id="line-235">               .initialSection("chart"))</span>
+<span class="source-line-no">236</span><span id="line-236">            .view("deals", "Deals", v -&gt; v</span>
+<span class="source-line-no">237</span><span id="line-237">               .section("chart", "Chart", ChartDef.line("deals-trend").src("/console/store/stats/daily")</span>
+<span class="source-line-no">238</span><span id="line-238">                  .x("day", null, "Day").series("created", "Created").series("won", "Won", "ok")</span>
+<span class="source-line-no">239</span><span id="line-239">                  .a11y("Line chart of deals created and won per day", true).toCardSpec())</span>
+<span class="source-line-no">240</span><span id="line-240">               .section("data", "Data", dataCard("deals-data", "/console/store/stats/daily", "day", "Day", "created", "Created", "won", "Won"))</span>
+<span class="source-line-no">241</span><span id="line-241">               .initialSection("chart"))</span>
+<span class="source-line-no">242</span><span id="line-242">            .view("pipeline", "Pipeline", v -&gt; v.section(ChartDef.bar("by-stage").src("/console/store/stats/pipeline")</span>
+<span class="source-line-no">243</span><span id="line-243">               .x("stage").series("count", "Deals").dataTab().a11y("Bar chart of open deals by stage", true).toCardSpec()))</span>
+<span class="source-line-no">244</span><span id="line-244">            .view("pets", "Pets", v -&gt; v</span>
+<span class="source-line-no">245</span><span id="line-245">               .section("species", "Species", ChartDef.donut("by-species").src("/console/store/stats/species")</span>
+<span class="source-line-no">246</span><span id="line-246">                  .label("species").value("count").center("total").dataTab().a11y("Donut chart of pets by species", true).toCardSpec())</span>
+<span class="source-line-no">247</span><span id="line-247">               .section("status", "Status", ChartDef.bar("by-status").src("/console/store/stats/status")</span>
+<span class="source-line-no">248</span><span id="line-248">                  .x("status").series("count", "Pets").dataTab().a11y("Bar chart of pets by status", true).toCardSpec())</span>
+<span class="source-line-no">249</span><span id="line-249">               .section("treemap", "Treemap", ChartDef.treemap("pets-map").src("/console/store/stats/pets")</span>
+<span class="source-line-no">250</span><span id="line-250">                  .groupBy("species", "status").label("name")</span>
+<span class="source-line-no">251</span><span id="line-251">                  .colorBy("status", ChartDef.legendItem("AVAILABLE", "Available", "ok"),</span>
+<span class="source-line-no">252</span><span id="line-252">                     ChartDef.legendItem("PENDING", "Pending", "warning"),</span>
+<span class="source-line-no">253</span><span id="line-253">                     ChartDef.legendItem("SOLD", "Sold", null))</span>
+<span class="source-line-no">254</span><span id="line-254">                  .tileFields("id", "name", "species", "status")</span>
+<span class="source-line-no">255</span><span id="line-255">                  .onClickAction(PetsPageBuilders.editPetAction(OnSuccess.REDRAW)).dataTab().a11y("Treemap of pets grouped by species and status", true).toCardSpec())</span>
+<span class="source-line-no">256</span><span id="line-256">               .initialSection("species"))</span>
+<span class="source-line-no">257</span><span id="line-257">            .view("hours", "Store hours", v -&gt; v.section(CardSpec.html("hours").title("Store hours").src("/console/store/fragments/hours")))</span>
+<span class="source-line-no">258</span><span id="line-258">            .toCardSpec());</span>
+<span class="source-line-no">259</span><span id="line-259">   }</span>
+<span class="source-line-no">260</span><span id="line-260"></span>
+<span class="source-line-no">261</span><span id="line-261">   /** The Recent deals table: ribbon and the quick-stat strip. */</span>
+<span class="source-line-no">262</span><span id="line-262">   private static TableSpec recentDeals(QuickStats qs) {</span>
+<span class="source-line-no">263</span><span id="line-263">      return TableSpec.create("stats").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl("/console/store/recent-deals")</span>
+<span class="source-line-no">264</span><span id="line-264">            .columns(</span>
+<span class="source-line-no">265</span><span id="line-265">               Column.create("name").label("Deal").href("/console/deals/{id}/summary"),</span>
+<span class="source-line-no">266</span><span id="line-266">               Column.create("stage").label("Stage").render(PillRenders.dealStage()),</span>
+<span class="source-line-no">267</span><span id="line-267">               Column.create("amount").label("Amount (USD)").render(Render.of("decimal").meta("places", 2)),</span>
+<span class="source-line-no">268</span><span id="line-268">               Column.create("createdAt").label("Created").render("date"))</span>
+<span class="source-line-no">269</span><span id="line-269">            .columnConfig(true)</span>
+<span class="source-line-no">270</span><span id="line-270">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").exportOptional("excel", "pdf").build())</span>
+<span class="source-line-no">271</span><span id="line-271">            .quickStats("store", storeQuickStats(qs));</span>
+<span class="source-line-no">272</span><span id="line-272">   }</span>
+<span class="source-line-no">273</span><span id="line-273"></span>
+<span class="source-line-no">274</span><span id="line-274">   /** The revenue data columns: the day, the revenue and a spark cell drawn from the trailing seven days. */</span>
+<span class="source-line-no">275</span><span id="line-275">   private static List&lt;Map&lt;String,Object&gt;&gt; revenueColumns() {</span>
+<span class="source-line-no">276</span><span id="line-276">      return List.of(</span>
+<span class="source-line-no">277</span><span id="line-277">         new LinkedHashMap&lt;&gt;(Map.of("key", "day", "label", "Day")),</span>
+<span class="source-line-no">278</span><span id="line-278">         new LinkedHashMap&lt;&gt;(Map.of("key", "revenue", "label", "Revenue")),</span>
+<span class="source-line-no">279</span><span id="line-279">         new LinkedHashMap&lt;&gt;(Map.of("key", "trend", "label", "7-day trend", "render", Map.of("id", "spark"))));</span>
+<span class="source-line-no">280</span><span id="line-280">   }</span>
+<span class="source-line-no">281</span><span id="line-281"></span>
+<span class="source-line-no">282</span><span id="line-282">   /** A datatables card for a nested switcher view: client-side rows from {@code dataUrl}, one plain column per {@code key,label} pair. */</span>
+<span class="source-line-no">283</span><span id="line-283">   private static CardSpec dataCard(String id, String dataUrl, String...keyLabelPairs) {</span>
+<span class="source-line-no">284</span><span id="line-284">      var columns = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
+<span class="source-line-no">285</span><span id="line-285">      for (var i = 0; i &lt; keyLabelPairs.length; i += 2)</span>
+<span class="source-line-no">286</span><span id="line-286">         columns.add(new LinkedHashMap&lt;&gt;(Map.of("key", keyLabelPairs[i], "label", keyLabelPairs[i + 1])));</span>
+<span class="source-line-no">287</span><span id="line-287">      return CardSpec.of("datatables", id).body("dataMode", "client").body("dataUrl", dataUrl).body("columns", columns);</span>
+<span class="source-line-no">288</span><span id="line-288">   }</span>
+<span class="source-line-no">289</span><span id="line-289">}</span>
 
 
 

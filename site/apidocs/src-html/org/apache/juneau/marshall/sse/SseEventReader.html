@@ -224,100 +224,98 @@
 <span class="source-line-no">211</span><span id="line-211">   }</span>
 <span class="source-line-no">212</span><span id="line-212"></span>
 <span class="source-line-no">213</span><span id="line-213">   private void processField(String line) {</span>
-<span class="source-line-no">214</span><span id="line-214">      if (line.charAt(0) == ':') {</span>
-<span class="source-line-no">215</span><span id="line-215">         haveAnyField = true;</span>
-<span class="source-line-no">216</span><span id="line-216">         return;</span>
-<span class="source-line-no">217</span><span id="line-217">      }</span>
-<span class="source-line-no">218</span><span id="line-218">      String fieldName;</span>
-<span class="source-line-no">219</span><span id="line-219">      String fieldValue;</span>
-<span class="source-line-no">220</span><span id="line-220">      var colon = line.indexOf(':');</span>
-<span class="source-line-no">221</span><span id="line-221">      if (colon &lt; 0) {</span>
-<span class="source-line-no">222</span><span id="line-222">         fieldName = line;</span>
-<span class="source-line-no">223</span><span id="line-223">         fieldValue = "";</span>
-<span class="source-line-no">224</span><span id="line-224">      } else {</span>
-<span class="source-line-no">225</span><span id="line-225">         fieldName = line.substring(0, colon);</span>
-<span class="source-line-no">226</span><span id="line-226">         fieldValue = line.substring(colon + 1);</span>
-<span class="source-line-no">227</span><span id="line-227">         if (!fieldValue.isEmpty() &amp;&amp; fieldValue.charAt(0) == ' ')</span>
-<span class="source-line-no">228</span><span id="line-228">            fieldValue = fieldValue.substring(1);</span>
-<span class="source-line-no">229</span><span id="line-229">      }</span>
-<span class="source-line-no">230</span><span id="line-230">      haveAnyField = true;</span>
-<span class="source-line-no">231</span><span id="line-231">      applyField(fieldName, fieldValue);</span>
-<span class="source-line-no">232</span><span id="line-232">   }</span>
-<span class="source-line-no">233</span><span id="line-233"></span>
-<span class="source-line-no">234</span><span id="line-234">   private void applyField(String fieldName, String fieldValue) {</span>
-<span class="source-line-no">235</span><span id="line-235">      switch (fieldName) {</span>
-<span class="source-line-no">236</span><span id="line-236">         case "event":</span>
-<span class="source-line-no">237</span><span id="line-237">            eventName = fieldValue;</span>
-<span class="source-line-no">238</span><span id="line-238">            break;</span>
-<span class="source-line-no">239</span><span id="line-239">         case "data":</span>
-<span class="source-line-no">240</span><span id="line-240">            dataBuf.append(fieldValue).append('\n');</span>
-<span class="source-line-no">241</span><span id="line-241">            break;</span>
-<span class="source-line-no">242</span><span id="line-242">         case "id":</span>
-<span class="source-line-no">243</span><span id="line-243">            if (fieldValue.indexOf('\u0000') &lt; 0)</span>
-<span class="source-line-no">244</span><span id="line-244">               lastEventId = fieldValue;</span>
-<span class="source-line-no">245</span><span id="line-245">            break;</span>
-<span class="source-line-no">246</span><span id="line-246">         case "retry":</span>
-<span class="source-line-no">247</span><span id="line-247">            retryValue = parseRetry(fieldValue);</span>
+<span class="source-line-no">214</span><span id="line-214">      if (line.charAt(0) == ':')</span>
+<span class="source-line-no">215</span><span id="line-215">         return;</span>
+<span class="source-line-no">216</span><span id="line-216">      String fieldName;</span>
+<span class="source-line-no">217</span><span id="line-217">      String fieldValue;</span>
+<span class="source-line-no">218</span><span id="line-218">      var colon = line.indexOf(':');</span>
+<span class="source-line-no">219</span><span id="line-219">      if (colon &lt; 0) {</span>
+<span class="source-line-no">220</span><span id="line-220">         fieldName = line;</span>
+<span class="source-line-no">221</span><span id="line-221">         fieldValue = "";</span>
+<span class="source-line-no">222</span><span id="line-222">      } else {</span>
+<span class="source-line-no">223</span><span id="line-223">         fieldName = line.substring(0, colon);</span>
+<span class="source-line-no">224</span><span id="line-224">         fieldValue = line.substring(colon + 1);</span>
+<span class="source-line-no">225</span><span id="line-225">         if (!fieldValue.isEmpty() &amp;&amp; fieldValue.charAt(0) == ' ')</span>
+<span class="source-line-no">226</span><span id="line-226">            fieldValue = fieldValue.substring(1);</span>
+<span class="source-line-no">227</span><span id="line-227">      }</span>
+<span class="source-line-no">228</span><span id="line-228">      haveAnyField = true;</span>
+<span class="source-line-no">229</span><span id="line-229">      applyField(fieldName, fieldValue);</span>
+<span class="source-line-no">230</span><span id="line-230">   }</span>
+<span class="source-line-no">231</span><span id="line-231"></span>
+<span class="source-line-no">232</span><span id="line-232">   private void applyField(String fieldName, String fieldValue) {</span>
+<span class="source-line-no">233</span><span id="line-233">      switch (fieldName) {</span>
+<span class="source-line-no">234</span><span id="line-234">         case "event":</span>
+<span class="source-line-no">235</span><span id="line-235">            eventName = fieldValue;</span>
+<span class="source-line-no">236</span><span id="line-236">            break;</span>
+<span class="source-line-no">237</span><span id="line-237">         case "data":</span>
+<span class="source-line-no">238</span><span id="line-238">            dataBuf.append(fieldValue).append('\n');</span>
+<span class="source-line-no">239</span><span id="line-239">            break;</span>
+<span class="source-line-no">240</span><span id="line-240">         case "id":</span>
+<span class="source-line-no">241</span><span id="line-241">            if (fieldValue.indexOf('\u0000') &lt; 0)</span>
+<span class="source-line-no">242</span><span id="line-242">               lastEventId = fieldValue;</span>
+<span class="source-line-no">243</span><span id="line-243">            break;</span>
+<span class="source-line-no">244</span><span id="line-244">         case "retry":</span>
+<span class="source-line-no">245</span><span id="line-245">            retryValue = parseRetry(fieldValue);</span>
+<span class="source-line-no">246</span><span id="line-246">            break;</span>
+<span class="source-line-no">247</span><span id="line-247">         default:</span>
 <span class="source-line-no">248</span><span id="line-248">            break;</span>
-<span class="source-line-no">249</span><span id="line-249">         default:</span>
-<span class="source-line-no">250</span><span id="line-250">            break;</span>
-<span class="source-line-no">251</span><span id="line-251">      }</span>
-<span class="source-line-no">252</span><span id="line-252">   }</span>
-<span class="source-line-no">253</span><span id="line-253"></span>
-<span class="source-line-no">254</span><span id="line-254">   private static Long parseRetry(String s) {</span>
-<span class="source-line-no">255</span><span id="line-255">      if (s.isEmpty())</span>
-<span class="source-line-no">256</span><span id="line-256">         return null;</span>
-<span class="source-line-no">257</span><span id="line-257">      for (var i = 0; i &lt; s.length(); i++) {</span>
-<span class="source-line-no">258</span><span id="line-258">         var c = s.charAt(i);</span>
-<span class="source-line-no">259</span><span id="line-259">         if (c &lt; '0' || c &gt; '9')</span>
-<span class="source-line-no">260</span><span id="line-260">            return null;</span>
-<span class="source-line-no">261</span><span id="line-261">      }</span>
-<span class="source-line-no">262</span><span id="line-262">      try {</span>
-<span class="source-line-no">263</span><span id="line-263">         return Long.valueOf(s);</span>
-<span class="source-line-no">264</span><span id="line-264">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
-<span class="source-line-no">265</span><span id="line-265">         return null;</span>
-<span class="source-line-no">266</span><span id="line-266">      }</span>
-<span class="source-line-no">267</span><span id="line-267">   }</span>
-<span class="source-line-no">268</span><span id="line-268"></span>
-<span class="source-line-no">269</span><span id="line-269">   @SuppressWarnings({</span>
-<span class="source-line-no">270</span><span id="line-270">      "java:S3776" // SSE line parsing is a deliberate lexical state machine.</span>
-<span class="source-line-no">271</span><span id="line-271">   })</span>
-<span class="source-line-no">272</span><span id="line-272">   private String readLine() throws IOException {</span>
-<span class="source-line-no">273</span><span id="line-273">      var sb = new StringBuilder();</span>
-<span class="source-line-no">274</span><span id="line-274">      int c;</span>
-<span class="source-line-no">275</span><span id="line-275">      var sawAny = false;</span>
-<span class="source-line-no">276</span><span id="line-276">      while (true) {</span>
-<span class="source-line-no">277</span><span id="line-277">         if (pendingChar != -1) {</span>
-<span class="source-line-no">278</span><span id="line-278">            c = pendingChar;</span>
-<span class="source-line-no">279</span><span id="line-279">            pendingChar = -1;</span>
-<span class="source-line-no">280</span><span id="line-280">         } else {</span>
-<span class="source-line-no">281</span><span id="line-281">            c = in.read();</span>
-<span class="source-line-no">282</span><span id="line-282">         }</span>
-<span class="source-line-no">283</span><span id="line-283">         if (c == -1) {</span>
-<span class="source-line-no">284</span><span id="line-284">            if (!sawAny)</span>
-<span class="source-line-no">285</span><span id="line-285">               return null;</span>
-<span class="source-line-no">286</span><span id="line-286">            return sb.toString();</span>
-<span class="source-line-no">287</span><span id="line-287">         }</span>
-<span class="source-line-no">288</span><span id="line-288">         if (!bomChecked) {</span>
-<span class="source-line-no">289</span><span id="line-289">            bomChecked = true;</span>
-<span class="source-line-no">290</span><span id="line-290">            if (c == BOM)</span>
-<span class="source-line-no">291</span><span id="line-291">               continue;</span>
-<span class="source-line-no">292</span><span id="line-292">         }</span>
-<span class="source-line-no">293</span><span id="line-293">         sawAny = true;</span>
-<span class="source-line-no">294</span><span id="line-294">         if (c == '\n')</span>
-<span class="source-line-no">295</span><span id="line-295">            return sb.toString();</span>
-<span class="source-line-no">296</span><span id="line-296">         if (c == '\r') {</span>
-<span class="source-line-no">297</span><span id="line-297">            var next = in.read();</span>
-<span class="source-line-no">298</span><span id="line-298">            if (next != -1 &amp;&amp; next != '\n')</span>
-<span class="source-line-no">299</span><span id="line-299">               pendingChar = next;</span>
-<span class="source-line-no">300</span><span id="line-300">            return sb.toString();</span>
-<span class="source-line-no">301</span><span id="line-301">         }</span>
-<span class="source-line-no">302</span><span id="line-302">         if (sb.length() &gt;= maxLineLength)</span>
-<span class="source-line-no">303</span><span id="line-303">            throw new IOException("SSE line exceeds the maximum of " + maxLineLength + " characters");</span>
-<span class="source-line-no">304</span><span id="line-304">         sb.append((char) c);</span>
-<span class="source-line-no">305</span><span id="line-305">      }</span>
-<span class="source-line-no">306</span><span id="line-306">   }</span>
-<span class="source-line-no">307</span><span id="line-307">}</span>
+<span class="source-line-no">249</span><span id="line-249">      }</span>
+<span class="source-line-no">250</span><span id="line-250">   }</span>
+<span class="source-line-no">251</span><span id="line-251"></span>
+<span class="source-line-no">252</span><span id="line-252">   private static Long parseRetry(String s) {</span>
+<span class="source-line-no">253</span><span id="line-253">      if (s.isEmpty())</span>
+<span class="source-line-no">254</span><span id="line-254">         return null;</span>
+<span class="source-line-no">255</span><span id="line-255">      for (var i = 0; i &lt; s.length(); i++) {</span>
+<span class="source-line-no">256</span><span id="line-256">         var c = s.charAt(i);</span>
+<span class="source-line-no">257</span><span id="line-257">         if (c &lt; '0' || c &gt; '9')</span>
+<span class="source-line-no">258</span><span id="line-258">            return null;</span>
+<span class="source-line-no">259</span><span id="line-259">      }</span>
+<span class="source-line-no">260</span><span id="line-260">      try {</span>
+<span class="source-line-no">261</span><span id="line-261">         return Long.valueOf(s);</span>
+<span class="source-line-no">262</span><span id="line-262">      } catch (@SuppressWarnings("unused") NumberFormatException e) {</span>
+<span class="source-line-no">263</span><span id="line-263">         return null;</span>
+<span class="source-line-no">264</span><span id="line-264">      }</span>
+<span class="source-line-no">265</span><span id="line-265">   }</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">   @SuppressWarnings({</span>
+<span class="source-line-no">268</span><span id="line-268">      "java:S3776" // SSE line parsing is a deliberate lexical state machine.</span>
+<span class="source-line-no">269</span><span id="line-269">   })</span>
+<span class="source-line-no">270</span><span id="line-270">   private String readLine() throws IOException {</span>
+<span class="source-line-no">271</span><span id="line-271">      var sb = new StringBuilder();</span>
+<span class="source-line-no">272</span><span id="line-272">      int c;</span>
+<span class="source-line-no">273</span><span id="line-273">      var sawAny = false;</span>
+<span class="source-line-no">274</span><span id="line-274">      while (true) {</span>
+<span class="source-line-no">275</span><span id="line-275">         if (pendingChar != -1) {</span>
+<span class="source-line-no">276</span><span id="line-276">            c = pendingChar;</span>
+<span class="source-line-no">277</span><span id="line-277">            pendingChar = -1;</span>
+<span class="source-line-no">278</span><span id="line-278">         } else {</span>
+<span class="source-line-no">279</span><span id="line-279">            c = in.read();</span>
+<span class="source-line-no">280</span><span id="line-280">         }</span>
+<span class="source-line-no">281</span><span id="line-281">         if (c == -1) {</span>
+<span class="source-line-no">282</span><span id="line-282">            if (!sawAny)</span>
+<span class="source-line-no">283</span><span id="line-283">               return null;</span>
+<span class="source-line-no">284</span><span id="line-284">            return sb.toString();</span>
+<span class="source-line-no">285</span><span id="line-285">         }</span>
+<span class="source-line-no">286</span><span id="line-286">         if (!bomChecked) {</span>
+<span class="source-line-no">287</span><span id="line-287">            bomChecked = true;</span>
+<span class="source-line-no">288</span><span id="line-288">            if (c == BOM)</span>
+<span class="source-line-no">289</span><span id="line-289">               continue;</span>
+<span class="source-line-no">290</span><span id="line-290">         }</span>
+<span class="source-line-no">291</span><span id="line-291">         sawAny = true;</span>
+<span class="source-line-no">292</span><span id="line-292">         if (c == '\n')</span>
+<span class="source-line-no">293</span><span id="line-293">            return sb.toString();</span>
+<span class="source-line-no">294</span><span id="line-294">         if (c == '\r') {</span>
+<span class="source-line-no">295</span><span id="line-295">            var next = in.read();</span>
+<span class="source-line-no">296</span><span id="line-296">            if (next != -1 &amp;&amp; next != '\n')</span>
+<span class="source-line-no">297</span><span id="line-297">               pendingChar = next;</span>
+<span class="source-line-no">298</span><span id="line-298">            return sb.toString();</span>
+<span class="source-line-no">299</span><span id="line-299">         }</span>
+<span class="source-line-no">300</span><span id="line-300">         if (sb.length() &gt;= maxLineLength)</span>
+<span class="source-line-no">301</span><span id="line-301">            throw new IOException("SSE line exceeds the maximum of " + maxLineLength + " characters");</span>
+<span class="source-line-no">302</span><span id="line-302">         sb.append((char) c);</span>
+<span class="source-line-no">303</span><span id="line-303">      }</span>
+<span class="source-line-no">304</span><span id="line-304">   }</span>
+<span class="source-line-no">305</span><span id="line-305">}</span>
 
 
 

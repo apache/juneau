@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.html#line-38">StorePageBuilders</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.html#line-39">StorePageBuilders</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Builder twin of the Store page (P1, <code>store.ftlh</code>).
 
@@ -101,7 +101,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="StorePageBuilders.QuickStats.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The Store page's quick-stat tiles, shared by both render paths.</div>
+<div class="block">The Store page's tiles, aggregated from the store once per request and shared by both render paths.</div>
 </div>
 </div>
 </section>
@@ -142,11 +142,11 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="store(org.apache.juneau.petstore.console.pages.StorePageBuilders.QuickStats)">
 <h3>store</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.html#line-170">store</a></span><wbr><span class="parameters">(<a href="StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a>&nbsp;qs)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/StorePageBuilders.html#line-220">store</a></span><wbr><span class="parameters">(<a href="StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a>&nbsp;qs)</span></div>
 <div class="block">P1 Store.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>qs</code> - The quick-stat tiles.</dd>
+<dd><code>qs</code> - The tiles.</dd>
 <dt>Returns:</dt>
 <dd>The page spec.</dd>
 </dl>

@@ -51,7 +51,7 @@
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  @SuppressWarnings({
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<span class="jxr_string">"resource"</span> <em class="jxr_comment">// newClient() returns a Closeable owned by the caller (closed via try-with-resources in each test); Eclipse JDT @Owning warning is by design.</em>
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  })
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  <strong class="jxr_keyword">class</strong> PetStoreClient_Test {
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  <strong class="jxr_keyword">class</strong> <a name="PetStoreClient_Test" href="../../../../../org/apache/juneau/petstore/client/PetStoreClient_Test.html#PetStoreClient_Test">PetStoreClient_Test</a> {
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  	@RegisterExtension
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  	<strong class="jxr_keyword">static</strong> MicroserviceTestFixture fixture = MicroserviceTestFixture.create()
@@ -69,7 +69,7 @@
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  			.rootUrl(fixture.getRootUrl().toString())
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  			.parsers(ParserSet.create().add(JsonParser.DEFAULT).build())
 <a class="jxr_linenumber" name="L63" href="#L63">63</a>  			.defaultSerializer(JsonSerializer.DEFAULT)
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			<em class="jxr_comment">// The fixture is a real loopback-bound test server, so the @Remote SSRF guard's deny-private default</em>
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			<em class="jxr_comment">// The fixture is a real loopback-bound test server, so the @Remote private-address guard's deny-private default</em>
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  			<em class="jxr_comment">// (see RemoteUrlPolicy) must be opted out of here -- exactly the documented local-dev/test escape hatch.</em>
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  			.allowPrivateUrls(<strong class="jxr_keyword">true</strong>)
 <a class="jxr_linenumber" name="L67" href="#L67">67</a>  			.build();
@@ -102,7 +102,28 @@
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>  			assertEquals(<span class="jxr_string">"Fido"</span>, fetched.getName());
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>  		}
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  	}
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  }
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  	@Test <strong class="jxr_keyword">void</strong> a04_typedClientListsSeededDealsWithLines() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> client = newClient()) {
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 			<strong class="jxr_keyword">var</strong> svc = client.remote(PetStoreClient.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			<strong class="jxr_keyword">var</strong> deals = svc.getDeals();
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 			assertFalse(deals.isEmpty());
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 			<strong class="jxr_keyword">var</strong> deal = svc.getDeal(deals.get(0).getId());
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 			assertEquals(deals.get(0).getName(), deal.getName());
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 			assertFalse(deal.getLines().isEmpty());
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 			assertEquals(deal.getLines().size(), svc.getLines(deal.getId()).size());
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 		}
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 	}
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 	@Test <strong class="jxr_keyword">void</strong> a05_typedClientListsContactsAccountsAndActivities() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> client = newClient()) {
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 			<strong class="jxr_keyword">var</strong> svc = client.remote(PetStoreClient.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 			assertFalse(svc.getContacts().isEmpty());
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 			assertFalse(svc.getAccounts().isEmpty());
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 			assertFalse(svc.getActivities().isEmpty());
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 		}
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 	}
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

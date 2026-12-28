@@ -80,12 +80,12 @@
 <a class="jxr_linenumber" name="L72" href="#L72">72</a>  	}
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  	<em class="jxr_comment">// =================================================================================</em>
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	<em class="jxr_comment">// B. isParseable — block-comment branch coverage</em>
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	<em class="jxr_comment">// B. Comment filter — single-line block-comment branches</em>
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>  	<em class="jxr_comment">// =================================================================================</em>
 <a class="jxr_linenumber" name="L77" href="#L77">77</a>  
 <a class="jxr_linenumber" name="L78" href="#L78">78</a>  	@Test
 <a class="jxr_linenumber" name="L79" href="#L79">79</a>  	<strong class="jxr_keyword">void</strong> b01_blockCommentWithTrailingContentIsParseable() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<em class="jxr_comment">// `/* ... */ {a:1}` — closing */ is NOT at end of line, so the line IS parsed.</em>
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<em class="jxr_comment">// `/* ... */ {a:1}` — content follows the closing */ on the same line, so it is parsed.</em>
 <a class="jxr_linenumber" name="L81" href="#L81">81</a>  		<strong class="jxr_keyword">var</strong> in = <span class="jxr_string">"/* lead */ {name:'Alice',age:30}"</span>;
 <a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">var</strong> list = (List&lt;Person&gt;) Json5lParser.DEFAULT.read(in, List.<strong class="jxr_keyword">class</strong>, Person.<strong class="jxr_keyword">class</strong>);
 <a class="jxr_linenumber" name="L83" href="#L83">83</a>  		assertBean(list, <span class="jxr_string">"0{name,age}"</span>, <span class="jxr_string">"{Alice,30}"</span>);
@@ -180,30 +180,37 @@
 <a class="jxr_linenumber" name="L172" href="#L172">172</a> 	}
 <a class="jxr_linenumber" name="L173" href="#L173">173</a> 
 <a class="jxr_linenumber" name="L174" href="#L174">174</a> 	<em class="jxr_comment">// =================================================================================</em>
-<a class="jxr_linenumber" name="L175" href="#L175">175</a> 	<em class="jxr_comment">// G. isParseable — remaining branch coverage</em>
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 	<em class="jxr_comment">// G. Comment filter — remaining branch coverage</em>
 <a class="jxr_linenumber" name="L176" href="#L176">176</a> 	<em class="jxr_comment">// =================================================================================</em>
 <a class="jxr_linenumber" name="L177" href="#L177">177</a> 
 <a class="jxr_linenumber" name="L178" href="#L178">178</a> 	@Test
 <a class="jxr_linenumber" name="L179" href="#L179">179</a> 	<strong class="jxr_keyword">void</strong> g01_blankLinesOnlyBetweenRecords() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		<em class="jxr_comment">// Blank line in the array loop hits the isEmpty()==true branch.</em>
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		<em class="jxr_comment">// A whitespace-only line yields no record.</em>
 <a class="jxr_linenumber" name="L181" href="#L181">181</a> 		<strong class="jxr_keyword">var</strong> list = (List&lt;Person&gt;) Json5lParser.DEFAULT.read(<span class="jxr_string">"{name:'A'}\n   \n{name:'B'}"</span>, List.<strong class="jxr_keyword">class</strong>, Person.<strong class="jxr_keyword">class</strong>);
 <a class="jxr_linenumber" name="L182" href="#L182">182</a> 		assertBean(list, <span class="jxr_string">"0{name},1{name}"</span>, <span class="jxr_string">"{A},{B}"</span>);
 <a class="jxr_linenumber" name="L183" href="#L183">183</a> 	}
 <a class="jxr_linenumber" name="L184" href="#L184">184</a> 
 <a class="jxr_linenumber" name="L185" href="#L185">185</a> 	@Test
 <a class="jxr_linenumber" name="L186" href="#L186">186</a> 	<strong class="jxr_keyword">void</strong> g02_lineCommentInArrayLoopSkipped() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L187" href="#L187">187</a> 		<em class="jxr_comment">// `//`-prefixed line in the array loop hits the startsWith("//")==true branch.</em>
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 		<em class="jxr_comment">// A `//`-prefixed line yields no record.</em>
 <a class="jxr_linenumber" name="L188" href="#L188">188</a> 		<strong class="jxr_keyword">var</strong> list = (List&lt;Person&gt;) Json5lParser.DEFAULT.read(<span class="jxr_string">"{name:'A'}\n// skip\n{name:'B'}"</span>, List.<strong class="jxr_keyword">class</strong>, Person.<strong class="jxr_keyword">class</strong>);
 <a class="jxr_linenumber" name="L189" href="#L189">189</a> 		assertBean(list, <span class="jxr_string">"0{name},1{name}"</span>, <span class="jxr_string">"{A},{B}"</span>);
 <a class="jxr_linenumber" name="L190" href="#L190">190</a> 	}
 <a class="jxr_linenumber" name="L191" href="#L191">191</a> 
 <a class="jxr_linenumber" name="L192" href="#L192">192</a> 	@Test
-<a class="jxr_linenumber" name="L193" href="#L193">193</a> 	<strong class="jxr_keyword">void</strong> g03_blockCommentWithTextBeforeCloseIsParseable() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		<em class="jxr_comment">// `/* */ x` style: indexOf("*/") != end so the line is parsed (the &amp;&amp;-chain's last branch).</em>
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 	<strong class="jxr_keyword">void</strong> g03_blockCommentWithTextAfterCloseIsParseable() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		<em class="jxr_comment">// `/* */ x` style: text after the closing marker is parsed.</em>
 <a class="jxr_linenumber" name="L195" href="#L195">195</a> 		<strong class="jxr_keyword">var</strong> list = (List&lt;Person&gt;) Json5lParser.DEFAULT.read(<span class="jxr_string">"/* a */{name:'A'}"</span>, List.<strong class="jxr_keyword">class</strong>, Person.<strong class="jxr_keyword">class</strong>);
 <a class="jxr_linenumber" name="L196" href="#L196">196</a> 		assertBean(list, <span class="jxr_string">"0{name}"</span>, <span class="jxr_string">"{A}"</span>);
 <a class="jxr_linenumber" name="L197" href="#L197">197</a> 	}
-<a class="jxr_linenumber" name="L198" href="#L198">198</a> }
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 	@Test
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 	<strong class="jxr_keyword">void</strong> g04_blockCommentSpanningLinesSkipped() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 		<em class="jxr_comment">// A block comment may open and close on different lines; the lines it covers are skipped.</em>
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		<strong class="jxr_keyword">var</strong> list = (List&lt;Person&gt;) Json5lParser.DEFAULT.read(<span class="jxr_string">"{name:'A'}\n/* skip\n{name:'X'}\n*/\n{name:'B'}"</span>, List.<strong class="jxr_keyword">class</strong>, Person.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 		assertBean(list, <span class="jxr_string">"0{name},1{name}"</span>, <span class="jxr_string">"{A},{B}"</span>);
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 	}
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

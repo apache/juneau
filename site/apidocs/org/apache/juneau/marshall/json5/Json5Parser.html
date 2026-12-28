@@ -96,7 +96,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../json5l/Json5lParser.html" title="class in org.apache.juneau.marshall.json5l">Json5lParser</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-56">Json5Parser</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-60">Json5Parser</a></span>
 <span class="extends-implements">extends <a href="../json/JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></span></div>
 <div class="block">Parses any valid JSON text into a POJO model.
 
@@ -109,6 +109,10 @@ loadScripts(document, 'script');</script>
  Identical to <a href="../json/JsonParser.html" title="class in org.apache.juneau.marshall.json"><code>JsonParser</code></a> but accepts JSON5 syntax (single quotes, comments, trailing commas,
  unquoted keys) and uses media type <bc>application/json5</bc>. Use this parser when the input may
  contain JSON5-style syntax.
+
+ <p>
+ Comments are always accepted, so the <a href="../json/JsonParser.Builder.html#allowComments()"><code>allowComments</code></a> setting inherited
+ from <a href="../json/JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json"><code>JsonParser.Builder</code></a> has no effect on this parser.
 
  <h2 class='figure'>Example input (Map of name/age):</h2>
  <p class='bjson'>
@@ -171,7 +175,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.apache.juneau.marshall.json.JsonParser">Fields inherited from class&nbsp;org.apache.juneau.marshall.json.<a href="../json/JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></h3>
-<code><a href="../json/JsonParser.html#validateEnd">validateEnd</a></code></div>
+<code><a href="../json/JsonParser.html#allowComments">allowComments</a>, <a href="../json/JsonParser.html#validateEnd">validateEnd</a></code></div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.apache.juneau.marshall.parser.Parser">Fields inherited from class&nbsp;org.apache.juneau.marshall.parser.<a href="../parser/Parser.html" title="class in org.apache.juneau.marshall.parser">Parser</a></h3>
 <code><a href="../parser/Parser.html#autoCloseStreams">autoCloseStreams</a>, <a href="../parser/Parser.html#consumes">consumes</a>, <a href="../parser/Parser.html#debugOutputLines">debugOutputLines</a>, <a href="../parser/Parser.html#includeInputInErrors">includeInputInErrors</a>, <a href="../parser/Parser.html#listener">listener</a>, <a href="../parser/Parser.html#maxInput">maxInput</a>, <a href="../parser/Parser.html#nulls">nulls</a>, <a href="../parser/Parser.html#trimStrings">trimStrings</a>, <a href="../parser/Parser.html#unbuffered">unbuffered</a></code></div>
@@ -238,7 +242,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.marshall.json.JsonParser">Methods inherited from class&nbsp;org.apache.juneau.marshall.json.<a href="../json/JsonParser.html" title="class in org.apache.juneau.marshall.json">JsonParser</a></h3>
-<code><a href="../json/JsonParser.html#getJsonBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">getJsonBeanPropertyMeta</a>, <a href="../json/JsonParser.html#getJsonClassMeta(org.apache.juneau.marshall.ClassMeta)">getJsonClassMeta</a>, <a href="../json/JsonParser.html#isValidateEnd()">isValidateEnd</a>, <a href="../json/JsonParser.html#readArrayRecords(java.lang.Object)">readArrayRecords</a>, <a href="../json/JsonParser.html#readTokens(java.lang.Object)">readTokens</a></code></div>
+<code><a href="../json/JsonParser.html#getJsonBeanPropertyMeta(org.apache.juneau.commons.bean.BeanPropertyMeta)">getJsonBeanPropertyMeta</a>, <a href="../json/JsonParser.html#getJsonClassMeta(org.apache.juneau.marshall.ClassMeta)">getJsonClassMeta</a>, <a href="../json/JsonParser.html#isAllowComments()">isAllowComments</a>, <a href="../json/JsonParser.html#isValidateEnd()">isValidateEnd</a>, <a href="../json/JsonParser.html#readArrayRecords(java.lang.Object)">readArrayRecords</a>, <a href="../json/JsonParser.html#readTokens(java.lang.Object)">readTokens</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.apache.juneau.marshall.parser.ReaderParser">Methods inherited from class&nbsp;org.apache.juneau.marshall.parser.<a href="../parser/ReaderParser.html" title="class in org.apache.juneau.marshall.parser">ReaderParser</a></h3>
 <code><a href="../parser/ReaderParser.html#getStreamCharset()">getStreamCharset</a>, <a href="../parser/ReaderParser.html#isReaderParser()">isReaderParser</a>, <a href="../parser/ReaderParser.html#properties()">properties</a></code></div>
@@ -277,7 +281,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT">
 <h3>DEFAULT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Json5Parser.html" title="class in org.apache.juneau.marshall.json5">Json5Parser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-111">DEFAULT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Json5Parser.html" title="class in org.apache.juneau.marshall.json5">Json5Parser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-115">DEFAULT</a></span></div>
 <div class="block">Default parser, Accept=application/json5.</div>
 </section>
 </li>
@@ -292,7 +296,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.json5.Json5Parser.Builder)">
 <h3>Json5Parser</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-127">Json5Parser</a></span><wbr><span class="parameters">(<a href="Json5Parser.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5Parser.Builder</a>&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-131">Json5Parser</a></span><wbr><span class="parameters">(<a href="Json5Parser.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5Parser.Builder</a>&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -303,7 +307,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.json.JsonParser.Builder)">
 <h3>Json5Parser</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-136">Json5Parser</a></span><wbr><span class="parameters">(<a href="../json/JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;&nbsp;builder)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-140">Json5Parser</a></span><wbr><span class="parameters">(<a href="../json/JsonParser.Builder.html" title="class in org.apache.juneau.marshall.json">JsonParser.Builder</a>&lt;?&gt;&nbsp;builder)</span></div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -322,7 +326,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Json5Parser.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5Parser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-118">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Json5Parser.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5Parser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-122">create</a></span>()</div>
 <div class="block">Creates a new builder for this object.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -333,7 +337,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Json5Parser.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5Parser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-140">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Json5Parser.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5Parser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-144">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#copy()">Context</a></code></span></div>
 <div class="block">Creates a builder from this context object.
 
@@ -350,7 +354,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="createSession()">
 <h3>createSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Json5ParserSession.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5ParserSession.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-145">createSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Json5ParserSession.Builder.html" title="class in org.apache.juneau.marshall.json5">Json5ParserSession.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-149">createSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#createSession()">Context</a></code></span></div>
 <div class="block">Create a session builder based on the properties defined on this context.
 
@@ -368,7 +372,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getSession()">
 <h3>getSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Json5ParserSession.html" title="class in org.apache.juneau.marshall.json5">Json5ParserSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-150">getSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Json5ParserSession.html" title="class in org.apache.juneau.marshall.json5">Json5ParserSession</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json5/Json5Parser.html#line-154">getSession</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.html#getSession()">Context</a></code></span></div>
 <div class="block">Returns a session to use for this context.
 

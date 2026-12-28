@@ -143,7 +143,32 @@
 <span class="source-line-no">130</span><span id="line-130">    * @return The annotation value.</span>
 <span class="source-line-no">131</span><span id="line-131">    */</span>
 <span class="source-line-no">132</span><span id="line-132">   String validateEnd() default "";</span>
-<span class="source-line-no">133</span><span id="line-133">}</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">   /**</span>
+<span class="source-line-no">135</span><span id="line-135">    * Allow comments.</span>
+<span class="source-line-no">136</span><span id="line-136">    *</span>
+<span class="source-line-no">137</span><span id="line-137">    * &lt;p&gt;</span>
+<span class="source-line-no">138</span><span id="line-138">    * If &lt;js&gt;"true"&lt;/js&gt;, &lt;c&gt;//&lt;/c&gt; line comments and &lt;c&gt;/* *&amp;#47;&lt;/c&gt; block comments are skipped wherever whitespace</span>
+<span class="source-line-no">139</span><span id="line-139">    * is allowed between tokens.</span>
+<span class="source-line-no">140</span><span id="line-140">    *</span>
+<span class="source-line-no">141</span><span id="line-141">    * &lt;ul class='values'&gt;</span>
+<span class="source-line-no">142</span><span id="line-142">    *    &lt;li&gt;&lt;js&gt;"true"&lt;/js&gt;</span>
+<span class="source-line-no">143</span><span id="line-143">    *    &lt;li&gt;&lt;js&gt;"false"&lt;/js&gt; (default)</span>
+<span class="source-line-no">144</span><span id="line-144">    * &lt;/ul&gt;</span>
+<span class="source-line-no">145</span><span id="line-145">    *</span>
+<span class="source-line-no">146</span><span id="line-146">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">148</span><span id="line-148">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver"&gt;VarResolver.DEFAULT&lt;/a&gt; (e.g. &lt;js&gt;"${C:myConfigVar}"&lt;/js&gt;).</span>
+<span class="source-line-no">149</span><span id="line-149">    * &lt;/ul&gt;</span>
+<span class="source-line-no">150</span><span id="line-150">    *</span>
+<span class="source-line-no">151</span><span id="line-151">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">152</span><span id="line-152">    *    &lt;li class='jm'&gt;{@link JsonParser.Builder#allowComments()}</span>
+<span class="source-line-no">153</span><span id="line-153">    * &lt;/ul&gt;</span>
+<span class="source-line-no">154</span><span id="line-154">    *</span>
+<span class="source-line-no">155</span><span id="line-155">    * @return The annotation value.</span>
+<span class="source-line-no">156</span><span id="line-156">    */</span>
+<span class="source-line-no">157</span><span id="line-157">   String allowComments() default "";</span>
+<span class="source-line-no">158</span><span id="line-158">}</span>
 
 
 

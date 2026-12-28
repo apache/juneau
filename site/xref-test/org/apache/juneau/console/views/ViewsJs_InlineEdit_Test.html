@@ -167,7 +167,41 @@
 <a class="jxr_linenumber" name="L159" href="#L159">159</a> 	@Test <strong class="jxr_keyword">void</strong> f03_aSavedEditWithNoMessageShowsNoToast() {
 <a class="jxr_linenumber" name="L160" href="#L160">160</a> 		assertEquals(0, ((Number)report().get(<span class="jxr_string">"noMessageNoToast"</span>)).intValue());
 <a class="jxr_linenumber" name="L161" href="#L161">161</a> 	}
-<a class="jxr_linenumber" name="L162" href="#L162">162</a> }
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 	@Test <strong class="jxr_keyword">void</strong> g01_selectOptionsCanBeValueLabelPairs() {
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 		<strong class="jxr_keyword">var</strong> p = map(<span class="jxr_string">"pairs"</span>);
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 		assertEquals(List.of(<span class="jxr_string">"a"</span>, <span class="jxr_string">"b"</span>, <span class="jxr_string">"c"</span>), p.get(<span class="jxr_string">"values"</span>));
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 		assertEquals(List.of(<span class="jxr_string">"Alpha"</span>, <span class="jxr_string">"Beta"</span>, <span class="jxr_string">"c"</span>), p.get(<span class="jxr_string">"labels"</span>));
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 		assertEquals(<span class="jxr_string">"b"</span>, p.get(<span class="jxr_string">"value"</span>));
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 		<strong class="jxr_keyword">var</strong> c = map(<span class="jxr_string">"pairsCommit"</span>);
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 		assertEquals(Map.of(<span class="jxr_string">"owner"</span>, <span class="jxr_string">"a"</span>), c.get(<span class="jxr_string">"fields"</span>), <span class="jxr_string">"the value is sent, not the label"</span>);
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 		assertEquals(<span class="jxr_string">"Alpha"</span>, c.get(<span class="jxr_string">"shown"</span>), <span class="jxr_string">"the cell shows the label of the chosen option"</span>);
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 	}
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 	@Test <strong class="jxr_keyword">void</strong> g02_aRowsOwnOptionsWinOverTheSharedList() {
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 		<strong class="jxr_keyword">var</strong> r = map(<span class="jxr_string">"rowOptions"</span>);
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 		assertEquals(List.of(<span class="jxr_string">"LEAD"</span>, <span class="jxr_string">"QUALIFIED"</span>, <span class="jxr_string">"PROPOSAL"</span>), r.get(<span class="jxr_string">"values"</span>), <span class="jxr_string">"the current value stays selectable"</span>);
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 		assertEquals(<span class="jxr_string">"LEAD"</span>, r.get(<span class="jxr_string">"value"</span>));
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 	}
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 	@Test <strong class="jxr_keyword">void</strong> g03_aRowWithNoChoicesHidesThePencil() {
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		assertEquals(Boolean.TRUE, report().get(<span class="jxr_string">"emptyRowOptionsHides"</span>));
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 		assertEquals(Boolean.TRUE, report().get(<span class="jxr_string">"emptyRowOptionsNoEditor"</span>));
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 		assertEquals(Boolean.TRUE, report().get(<span class="jxr_string">"missingRowFieldFallsBack"</span>));
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 	}
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> 
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 	@Test <strong class="jxr_keyword">void</strong> g04_aRefusedSelectEditStaysInline() {
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> 		<strong class="jxr_keyword">var</strong> r = map(<span class="jxr_string">"selectRefused"</span>);
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 		assertEquals(Boolean.TRUE, r.get(<span class="jxr_string">"stillOpen"</span>));
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 		assertEquals(<span class="jxr_string">"Only a manager may reassign"</span>, r.get(<span class="jxr_string">"error"</span>));
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 	}
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 	@Test <strong class="jxr_keyword">void</strong> g05_theRendererShowsTheLabelAndNamesTheRowOptionsField() {
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 		assertEquals(Boolean.TRUE, report().get(<span class="jxr_string">"pairLabelShown"</span>));
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 		assertEquals(Boolean.TRUE, report().get(<span class="jxr_string">"pairValueNotShown"</span>));
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		assertEquals(Boolean.TRUE, report().get(<span class="jxr_string">"optionsFieldAttr"</span>));
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 	}
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

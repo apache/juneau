@@ -326,7 +326,7 @@
 <a class="jxr_linenumber" name="L318" href="#L318">318</a> 	}
 <a class="jxr_linenumber" name="L319" href="#L319">319</a> 
 <a class="jxr_linenumber" name="L320" href="#L320">320</a> 	@Test <strong class="jxr_keyword">void</strong> f02_secureEndpoint_validToken_200() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		<strong class="jxr_keyword">var</strong> resp = getWithAuth(<span class="jxr_string">"/console/dev/secure/api/pets"</span>, <span class="jxr_string">"application/json"</span>, <span class="jxr_string">"Bearer petstore-user"</span>);
+<a class="jxr_linenumber" name="L321" href="#L321">321</a> 		<strong class="jxr_keyword">var</strong> resp = getWithAuth(<span class="jxr_string">"/console/dev/secure/api/pets"</span>, <span class="jxr_string">"application/json"</span>, <span class="jxr_string">"Bearer petstore-rep"</span>);
 <a class="jxr_linenumber" name="L322" href="#L322">322</a> 		assertEquals(200, resp.statusCode(), <span class="jxr_string">"body: "</span> + resp.body());
 <a class="jxr_linenumber" name="L323" href="#L323">323</a> 		assertTrue(resp.body().contains(<span class="jxr_string">"Mr. Frisky"</span>), <span class="jxr_string">"body: "</span> + resp.body());
 <a class="jxr_linenumber" name="L324" href="#L324">324</a> 	}

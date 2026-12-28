@@ -56,25 +56,42 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.client">org.apache.juneau.petstore.client</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.auth">org.apache.juneau.petstore.auth</a></div>
 <div class="col-last even-row-color">
+<div class="block">Petstore auth helpers — stub validators and other glue used by the deployment-side
+ <code>AuthFilterChain</code> configurations.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.client">org.apache.juneau.petstore.client</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Typed <code>@Remote</code> client view of the petstore API.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console">org.apache.juneau.petstore.console</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console">org.apache.juneau.petstore.console</a></div>
+<div class="col-last even-row-color">
 <div class="block">Petstore admin console: the <code>/console</code> page tree.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.accounts">org.apache.juneau.petstore.console.accounts</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Accounts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
 <div class="col-last even-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.contacts">org.apache.juneau.petstore.console.contacts</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Contacts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Petstore console Developer pages: custom cards, themes, rendering flavors and the secure API demo.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.ops">org.apache.juneau.petstore.console.ops</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Petstore console operations pages: background jobs and the audit log.</div>
-</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.ops">org.apache.juneau.petstore.console.ops</a></div>
 <div class="col-last even-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
+<div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pages">org.apache.juneau.petstore.console.pages</a></div>
 <div class="col-last odd-row-color">
@@ -85,33 +102,66 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Petstore console pets pages and their JSON endpoints.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.users">org.apache.juneau.petstore.console.users</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.dto">org.apache.juneau.petstore.dto</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console users page and its JSON endpoints.</div>
-</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.dto">org.apache.juneau.petstore.dto</a></div>
-<div class="col-last even-row-color">
 <div class="block">Petstore domain beans (DTOs).</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.rest">org.apache.juneau.petstore.rest</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.rest">org.apache.juneau.petstore.rest</a></div>
+<div class="col-last even-row-color">
 <div class="block">Petstore REST resources.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.service">org.apache.juneau.petstore.service</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.service">org.apache.juneau.petstore.service</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Petstore service layer (in-memory store).</div>
 </div>
 </div>
 <section class="package-uses">
 <ul class="block-list">
 <li>
+<section class="detail" id="org.apache.juneau.petstore.auth">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../auth/package-summary.html">org.apache.juneau.petstore.auth</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.auth">Deal</a></div>
+<div class="col-last even-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.auth">DealLine</a></div>
+<div class="col-last odd-row-color">
+<div class="block">DealLine</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.petstore.client">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../client/package-summary.html">org.apache.juneau.petstore.client</a></span></div>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.client">Pet</a></div>
+<div class="col-first even-row-color"><a href="class-use/Account.html#org.apache.juneau.petstore.client">Account</a></div>
 <div class="col-last even-row-color">
+<div class="block">Account</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.client">Activity</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Contact.html#org.apache.juneau.petstore.client">Contact</a></div>
+<div class="col-last even-row-color">
+<div class="block">Contact</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.client">Deal</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.client">DealLine</a></div>
+<div class="col-last even-row-color">
+<div class="block">DealLine</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.client">Pet</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Pet domain bean.</div>
 </div>
 </div>
@@ -123,9 +173,117 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.console">Order</a></div>
+<div class="col-first even-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.console">Deal</a></div>
 <div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
+<div class="block">Deal</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.accounts">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Account.html#org.apache.juneau.petstore.console.accounts">Account</a></div>
+<div class="col-last even-row-color">
+<div class="block">Account</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/AccountIndustry.html#org.apache.juneau.petstore.console.accounts">AccountIndustry</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Kind of business an <a href="Account.html" title="class in org.apache.juneau.petstore.dto"><code>Account</code></a> runs.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/AccountStatus.html#org.apache.juneau.petstore.console.accounts">AccountStatus</a></div>
+<div class="col-last even-row-color">
+<div class="block">Lifecycle status of an <a href="Account.html" title="class in org.apache.juneau.petstore.dto"><code>Account</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/AccountTier.html#org.apache.juneau.petstore.console.accounts">AccountTier</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Service tier of an <a href="Account.html" title="class in org.apache.juneau.petstore.dto"><code>Account</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.console.accounts">Activity</a></div>
+<div class="col-last even-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ContactStatus.html#org.apache.juneau.petstore.console.accounts">ContactStatus</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Lifecycle status of a <a href="Contact.html" title="class in org.apache.juneau.petstore.dto"><code>Contact</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.console.accounts">Deal</a></div>
+<div class="col-last even-row-color">
+<div class="block">Deal</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.console.activities">Activity</a></div>
+<div class="col-last even-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ActivityKind.html#org.apache.juneau.petstore.console.activities">ActivityKind</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Kind of an <a href="Activity.html" title="class in org.apache.juneau.petstore.dto"><code>Activity</code></a>.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.contacts">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.console.contacts">Activity</a></div>
+<div class="col-last even-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Contact.html#org.apache.juneau.petstore.console.contacts">Contact</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Contact</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/ContactStatus.html#org.apache.juneau.petstore.console.contacts">ContactStatus</a></div>
+<div class="col-last even-row-color">
+<div class="block">Lifecycle status of a <a href="Contact.html" title="class in org.apache.juneau.petstore.dto"><code>Contact</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.console.contacts">Deal</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Deal</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.console.deals">Activity</a></div>
+<div class="col-last even-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.console.deals">Deal</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.console.deals">DealLine</a></div>
+<div class="col-last even-row-color">
+<div class="block">DealLine</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DealStage.html#org.apache.juneau.petstore.console.deals">DealStage</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Pipeline stage of a <a href="Deal.html" title="class in org.apache.juneau.petstore.dto"><code>Deal</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Species.html#org.apache.juneau.petstore.console.deals">Species</a></div>
+<div class="col-last even-row-color">
+<div class="block">Pet species enumeration.</div>
 </div>
 </div>
 </section>
@@ -157,34 +315,29 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.console.orders">Order</a></div>
-<div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.console.orders">Pet</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Pet domain bean.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="org.apache.juneau.petstore.console.pages">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/pages/package-summary.html">org.apache.juneau.petstore.console.pages</a></span></div>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.console.pages">Order</a></div>
+<div class="col-first even-row-color"><a href="class-use/Account.html#org.apache.juneau.petstore.console.pages">Account</a></div>
 <div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
+<div class="block">Account</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.console.pages">Pet</a></div>
+<div class="col-first odd-row-color"><a href="class-use/Contact.html#org.apache.juneau.petstore.console.pages">Contact</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Contact</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.console.pages">Deal</a></div>
+<div class="col-last even-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.console.pages">DealLine</a></div>
+<div class="col-last odd-row-color">
+<div class="block">DealLine</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.console.pages">Pet</a></div>
+<div class="col-last even-row-color">
 <div class="block">Pet domain bean.</div>
 </div>
 </div>
@@ -196,34 +349,13 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.console.pets">Order</a></div>
+<div class="col-first even-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.console.pets">Deal</a></div>
 <div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
+<div class="block">Deal</div>
 </div>
 <div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.console.pets">Pet</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Pet domain bean.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.users">
-<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.dto</a> used by <a href="../console/users/package-summary.html">org.apache.juneau.petstore.console.users</a></span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.console.users">Order</a></div>
-<div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/User.html#org.apache.juneau.petstore.console.users">User</a></div>
-<div class="col-last odd-row-color">
-<div class="block">User domain bean.</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/UserStatus.html#org.apache.juneau.petstore.console.users">UserStatus</a></div>
-<div class="col-last even-row-color">
-<div class="block">Lifecycle status of a <a href="User.html" title="class in org.apache.juneau.petstore.dto"><code>User</code></a>.</div>
 </div>
 </div>
 </section>
@@ -234,33 +366,61 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.dto">Order</a></div>
+<div class="col-first even-row-color"><a href="class-use/Account.html#org.apache.juneau.petstore.dto">Account</a></div>
 <div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
+<div class="block">Account</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/OrderStatus.html#org.apache.juneau.petstore.dto">OrderStatus</a></div>
+<div class="col-first odd-row-color"><a href="class-use/AccountIndustry.html#org.apache.juneau.petstore.dto">AccountIndustry</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Lifecycle status of an <a href="Order.html" title="class in org.apache.juneau.petstore.dto"><code>Order</code></a>.</div>
+<div class="block">Kind of business an <a href="Account.html" title="class in org.apache.juneau.petstore.dto"><code>Account</code></a> runs.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.dto">Pet</a></div>
+<div class="col-first even-row-color"><a href="class-use/AccountStatus.html#org.apache.juneau.petstore.dto">AccountStatus</a></div>
 <div class="col-last even-row-color">
+<div class="block">Lifecycle status of an <a href="Account.html" title="class in org.apache.juneau.petstore.dto"><code>Account</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/AccountTier.html#org.apache.juneau.petstore.dto">AccountTier</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Service tier of an <a href="Account.html" title="class in org.apache.juneau.petstore.dto"><code>Account</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.dto">Activity</a></div>
+<div class="col-last even-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ActivityKind.html#org.apache.juneau.petstore.dto">ActivityKind</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Kind of an <a href="Activity.html" title="class in org.apache.juneau.petstore.dto"><code>Activity</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Contact.html#org.apache.juneau.petstore.dto">Contact</a></div>
+<div class="col-last even-row-color">
+<div class="block">Contact</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ContactStatus.html#org.apache.juneau.petstore.dto">ContactStatus</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Lifecycle status of a <a href="Contact.html" title="class in org.apache.juneau.petstore.dto"><code>Contact</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.dto">Deal</a></div>
+<div class="col-last even-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.dto">DealLine</a></div>
+<div class="col-last odd-row-color">
+<div class="block">DealLine</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/DealStage.html#org.apache.juneau.petstore.dto">DealStage</a></div>
+<div class="col-last even-row-color">
+<div class="block">Pipeline stage of a <a href="Deal.html" title="class in org.apache.juneau.petstore.dto"><code>Deal</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.dto">Pet</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Pet domain bean.</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/PetStatus.html#org.apache.juneau.petstore.dto">PetStatus</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="class-use/PetStatus.html#org.apache.juneau.petstore.dto">PetStatus</a></div>
+<div class="col-last even-row-color">
 <div class="block">Lifecycle status of a <a href="Pet.html" title="class in org.apache.juneau.petstore.dto"><code>Pet</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/Species.html#org.apache.juneau.petstore.dto">Species</a></div>
-<div class="col-last even-row-color">
-<div class="block">Pet species enumeration.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/User.html#org.apache.juneau.petstore.dto">User</a></div>
+<div class="col-first odd-row-color"><a href="class-use/Species.html#org.apache.juneau.petstore.dto">Species</a></div>
 <div class="col-last odd-row-color">
-<div class="block">User domain bean.</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/UserStatus.html#org.apache.juneau.petstore.dto">UserStatus</a></div>
-<div class="col-last even-row-color">
-<div class="block">Lifecycle status of a <a href="User.html" title="class in org.apache.juneau.petstore.dto"><code>User</code></a>.</div>
+<div class="block">Pet species enumeration.</div>
 </div>
 </div>
 </section>
@@ -271,17 +431,33 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.rest">Order</a></div>
+<div class="col-first even-row-color"><a href="class-use/Account.html#org.apache.juneau.petstore.rest">Account</a></div>
 <div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
+<div class="block">Account</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.rest">Pet</a></div>
+<div class="col-first odd-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.rest">Activity</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Pet domain bean.</div>
+<div class="block">Activity</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/User.html#org.apache.juneau.petstore.rest">User</a></div>
+<div class="col-first even-row-color"><a href="class-use/Contact.html#org.apache.juneau.petstore.rest">Contact</a></div>
 <div class="col-last even-row-color">
-<div class="block">User domain bean.</div>
+<div class="block">Contact</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.rest">Deal</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.rest">DealLine</a></div>
+<div class="col-last even-row-color">
+<div class="block">DealLine</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DealStage.html#org.apache.juneau.petstore.rest">DealStage</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Pipeline stage of a <a href="Deal.html" title="class in org.apache.juneau.petstore.dto"><code>Deal</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.rest">Pet</a></div>
+<div class="col-last even-row-color">
+<div class="block">Pet domain bean.</div>
 </div>
 </div>
 </section>
@@ -292,21 +468,37 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/Order.html#org.apache.juneau.petstore.service">Order</a></div>
+<div class="col-first even-row-color"><a href="class-use/Account.html#org.apache.juneau.petstore.service">Account</a></div>
 <div class="col-last even-row-color">
-<div class="block">Order domain bean.</div>
+<div class="block">Account</div>
 </div>
-<div class="col-first odd-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.service">Pet</a></div>
+<div class="col-first odd-row-color"><a href="class-use/Activity.html#org.apache.juneau.petstore.service">Activity</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Activity</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Contact.html#org.apache.juneau.petstore.service">Contact</a></div>
+<div class="col-last even-row-color">
+<div class="block">Contact</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/Deal.html#org.apache.juneau.petstore.service">Deal</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Deal</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/DealLine.html#org.apache.juneau.petstore.service">DealLine</a></div>
+<div class="col-last even-row-color">
+<div class="block">DealLine</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/DealStage.html#org.apache.juneau.petstore.service">DealStage</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Pipeline stage of a <a href="Deal.html" title="class in org.apache.juneau.petstore.dto"><code>Deal</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/Pet.html#org.apache.juneau.petstore.service">Pet</a></div>
+<div class="col-last even-row-color">
 <div class="block">Pet domain bean.</div>
 </div>
-<div class="col-first even-row-color"><a href="class-use/Species.html#org.apache.juneau.petstore.service">Species</a></div>
-<div class="col-last even-row-color">
-<div class="block">Pet species enumeration.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/User.html#org.apache.juneau.petstore.service">User</a></div>
+<div class="col-first odd-row-color"><a href="class-use/Species.html#org.apache.juneau.petstore.service">Species</a></div>
 <div class="col-last odd-row-color">
-<div class="block">User domain bean.</div>
+<div class="block">Pet species enumeration.</div>
 </div>
 </div>
 </section>

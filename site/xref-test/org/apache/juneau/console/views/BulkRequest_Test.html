@@ -56,7 +56,22 @@
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  		assertEquals(List.of(<span class="jxr_string">"c-1"</span>, <span class="jxr_string">"c-2"</span>), r.ids);
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  		assertEquals(<span class="jxr_string">"a1b2c3"</span>, r.idempotencyKey);
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  	}
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  }
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	@Test <strong class="jxr_keyword">void</strong> a10_fieldsRoundTrip() {
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		<strong class="jxr_keyword">var</strong> r = Json.to(<span class="jxr_string">"{\&quot;ids\&quot;:[\&quot;1\&quot;,\&quot;2\&quot;],\&quot;idempotencyKey\&quot;:\&quot;k\&quot;,\&quot;fields\&quot;:{\&quot;owner\&quot;:\&quot;rep02\&quot;}}"</span>, BulkRequest.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  		assertEquals(List.of(<span class="jxr_string">"1"</span>, <span class="jxr_string">"2"</span>), r.ids);
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		assertEquals(<span class="jxr_string">"rep02"</span>, r.fields.get(<span class="jxr_string">"owner"</span>));
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">var</strong> m = Json.to(Json.of(r), Map.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		assertEquals(<strong class="jxr_keyword">new</strong> TreeSet&lt;&gt;(List.of(<span class="jxr_string">"ids"</span>, <span class="jxr_string">"idempotencyKey"</span>, <span class="jxr_string">"fields"</span>)), <strong class="jxr_keyword">new</strong> TreeSet&lt;&gt;(m.keySet()));
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		assertEquals(Map.of(<span class="jxr_string">"owner"</span>, <span class="jxr_string">"rep02"</span>), m.get(<span class="jxr_string">"fields"</span>));
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  	}
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	@Test <strong class="jxr_keyword">void</strong> a11_fieldsAbsentStaysOffTheWire() {
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		<strong class="jxr_keyword">var</strong> r = Json.to(<span class="jxr_string">"{\&quot;ids\&quot;:[\&quot;1\&quot;],\&quot;idempotencyKey\&quot;:\&quot;k\&quot;}"</span>, BulkRequest.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		assertNull(r.fields);
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		assertFalse(Json.to(Json.of(r), Map.<strong class="jxr_keyword">class</strong>).containsKey(<span class="jxr_string">"fields"</span>));
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	}
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

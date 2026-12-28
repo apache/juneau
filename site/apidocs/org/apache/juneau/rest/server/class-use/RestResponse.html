@@ -79,17 +79,25 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Petstore admin console: the <code>/console</code> page tree.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
 <div class="col-last odd-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.contacts">org.apache.juneau.petstore.console.contacts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Contacts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
+<div class="col-last even-row-color">
 <div class="block">Petstore console Developer pages: custom cards, themes, rendering flavors and the secure API demo.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.ops">org.apache.juneau.petstore.console.ops</a></div>
-<div class="col-last even-row-color">
-<div class="block">Petstore console operations pages: background jobs and the audit log.</div>
-</div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.ops">org.apache.juneau.petstore.console.ops</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
+<div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
 <div class="col-last even-row-color">
@@ -406,6 +414,74 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<h2>Uses of <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a> in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a> with parameters of type <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActivitiesRest.</span><code><a href="../../../petstore/console/activities/ActivitiesRest.html#export(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,org.apache.juneau.console.views.ExportRequest)" class="member-name-link">export</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res,
+ <a href="../../../console/views/ExportRequest.html" title="class in org.apache.juneau.console.views">ExportRequest</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Server-side export of the filtered activities.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.contacts">
+<h2>Uses of <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a> in <a href="../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a> with parameters of type <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#cacheHead(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">cacheHead</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</code></div>
+<div class="col-last even-row-color">
+<div class="block">What the browser would download to cache the table: the row count, an estimated size, a scope and an epoch.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#cacheSince(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">cacheSince</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The changes after a watermark.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#cacheSnapshot(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">cacheSnapshot</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Every row the caller may see, one JSON object per line.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<h2>Uses of <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a> in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a> with parameters of type <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#export(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,org.apache.juneau.console.views.ExportRequest,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">export</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res,
+ <a href="../../../console/views/ExportRequest.html" title="class in org.apache.juneau.console.views">ExportRequest</a>&nbsp;body,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;day,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;start,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;end)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Server-side export of the filtered deals.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.petstore.console.dev">
 <h2>Uses of <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a> in <a href="../../../petstore/console/dev/package-summary.html">org.apache.juneau.petstore.console.dev</a></h2>
 <div class="caption"><span>Methods in <a href="../../../petstore/console/dev/package-summary.html">org.apache.juneau.petstore.console.dev</a> with parameters of type <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a></span></div>
@@ -414,11 +490,11 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">DataRest.</span><code><a href="../../../petstore/console/dev/DataRest.html#orders(java.lang.String,java.lang.String,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">orders</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;start,
+<div class="col-second even-row-color"><span class="type-name-label">DataRest.</span><code><a href="../../../petstore/console/dev/DataRest.html#deals(java.lang.String,java.lang.String,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">deals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;start,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;end,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Hourly order counts in the window.</div>
+<div class="block">Hourly deal counts in the window.</div>
 </div>
 <div class="col-first odd-row-color"><code>void</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">CustomCardsRest.</span><code><a href="../../../petstore/console/dev/CustomCardsRest.html#script(org.apache.juneau.rest.server.RestResponse)" class="member-name-link">script</a><wbr>(<a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</code></div>
@@ -449,7 +525,7 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;end,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;lateOnly)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">The <code>orders</code> source: <code>day,reason,orders</code>, one row per UTC day.</div>
+<div class="block">The <code>deals</code> source: <code>day,reason,deals</code>, one row per UTC day.</div>
 </div>
 </div>
 </section>
@@ -489,27 +565,6 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<h2>Uses of <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a> in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
-<div class="caption"><span>Methods in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> with parameters of type <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#export(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,org.apache.juneau.console.views.ExportRequest,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">export</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res,
- <a href="../../../console/views/ExportRequest.html" title="class in org.apache.juneau.console.views">ExportRequest</a>&nbsp;body,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;day,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;start,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;end)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Server-side export of the filtered orders.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="org.apache.juneau.petstore.console.pets">
 <h2>Uses of <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a> in <a href="../../../petstore/console/pets/package-summary.html">org.apache.juneau.petstore.console.pets</a></h2>
 <div class="caption"><span>Methods in <a href="../../../petstore/console/pets/package-summary.html">org.apache.juneau.petstore.console.pets</a> with parameters of type <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a></span></div>
@@ -518,12 +573,12 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="../view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PetsRest.</span><code><a href="../../../petstore/console/pets/PetsRest.html#detailOrder(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,long,long)" class="member-name-link">detailOrder</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="col-second even-row-color"><span class="type-name-label">PetsRest.</span><code><a href="../../../petstore/console/pets/PetsRest.html#detailDeal(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,long,long)" class="member-name-link">detailDeal</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res,
  long&nbsp;id,
- long&nbsp;orderId)</code></div>
+ long&nbsp;dealId)</code></div>
 <div class="col-last even-row-color">
-<div class="block">P4 at nav depth 4: the Orders tab with one of this pet's orders selected.</div>
+<div class="block">P4, the Deals tab with one deal selected.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../view/View.html" title="interface in org.apache.juneau.rest.server.view">View</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">PetsRest.</span><code><a href="../../../petstore/console/pets/PetsRest.html#detailTab(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse,long,java.lang.String)" class="member-name-link">detailTab</a><wbr>(<a href="../RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,

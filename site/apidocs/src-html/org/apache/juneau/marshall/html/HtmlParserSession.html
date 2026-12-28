@@ -127,7 +127,7 @@
 <span class="source-line-no">114</span><span id="line-114"></span>
 <span class="source-line-no">115</span><span id="line-115">   private static int skipWs(XmlReader r) throws XMLStreamException {</span>
 <span class="source-line-no">116</span><span id="line-116">      int event = r.getEventType();</span>
-<span class="source-line-no">117</span><span id="line-117">      while (event != START_ELEMENT &amp;&amp; event != END_ELEMENT &amp;&amp; event != END_DOCUMENT &amp;&amp; r.isWhiteSpace())</span>
+<span class="source-line-no">117</span><span id="line-117">      while (event != START_ELEMENT &amp;&amp; event != END_ELEMENT &amp;&amp; event != END_DOCUMENT &amp;&amp; (event == COMMENT || event == PROCESSING_INSTRUCTION || r.isWhiteSpace()))</span>
 <span class="source-line-no">118</span><span id="line-118">         event = r.next();</span>
 <span class="source-line-no">119</span><span id="line-119">      return event;</span>
 <span class="source-line-no">120</span><span id="line-120">   }</span>

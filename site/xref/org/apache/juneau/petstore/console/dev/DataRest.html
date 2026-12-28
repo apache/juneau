@@ -45,13 +45,13 @@
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * Data sources: a demo page built with {@link DevPageBuilders#data()} only (it has no template twin).</em>
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> * {@code /orders} streams one CSV row per UTC hour in {@code [start, end)} with {@link SeriesSource}.  The browser</em>
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> * {@code /deals} streams one CSV row per UTC hour in {@code [start, end)} with {@link SeriesSource}.  The browser</em>
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  <em class="jxr_javadoccomment"> * requests it once per UTC day chunk and caches closed days in IndexedDB.</em>
 <a class="jxr_linenumber" name="L42" href="#L42">42</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  <em class="jxr_javadoccomment"> * &lt;p class='bcode'&gt;</em>
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * 	GET /console/dev/data</em>
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment"> * 	GET /console/dev/data/orders?start=2026-10-01T00:00:00Z&amp;amp;end=2026-10-02T00:00:00Z</em>
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment"> * 	GET /console/dev/data/deals?start=2026-10-01T00:00:00Z&amp;amp;end=2026-10-02T00:00:00Z</em>
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment"> * &lt;/p&gt;</em>
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  @Rest(path=<span class="jxr_string">"/data"</span>, title=<span class="jxr_string">"Data sources"</span>)
@@ -63,7 +63,7 @@
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  
 <a class="jxr_linenumber" name="L56" href="#L56">56</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
 <a class="jxr_linenumber" name="L57" href="#L57">57</a>  
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  	<em class="jxr_javadoccomment">/** The longest window {@code /orders} serves. */</em>
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  	<em class="jxr_javadoccomment">/** The longest window {@code /deals} serves. */</em>
 <a class="jxr_linenumber" name="L59" href="#L59">59</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Duration MAX_WINDOW = Duration.ofDays(31);
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  	<em class="jxr_javadoccomment">/**</em>
@@ -78,7 +78,7 @@
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  	}
 <a class="jxr_linenumber" name="L71" href="#L71">71</a>  
 <a class="jxr_linenumber" name="L72" href="#L72">72</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">	 * Hourly order counts in the window.</em>
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">	 * Hourly deal counts in the window.</em>
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment">	 * Writes one row for each UTC hour whose start falls in {@code [floor(start), end)}, where {@code floor(start)} is</em>
@@ -90,8 +90,8 @@
 <a class="jxr_linenumber" name="L82" href="#L82">82</a>  <em class="jxr_javadoccomment">	 * @param res The response.</em>
 <a class="jxr_linenumber" name="L83" href="#L83">83</a>  <em class="jxr_javadoccomment">	 * @throws IOException If the response can't be written.</em>
 <a class="jxr_linenumber" name="L84" href="#L84">84</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  	@RestGet(path=<span class="jxr_string">"/orders"</span>)
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> orders(@Query(<span class="jxr_string">"start"</span>) String start, @Query(<span class="jxr_string">"end"</span>) String end, RestResponse res) <strong class="jxr_keyword">throws</strong> IOException {
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  	@RestGet(path=<span class="jxr_string">"/deals"</span>)
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> deals(@Query(<span class="jxr_string">"start"</span>) String start, @Query(<span class="jxr_string">"end"</span>) String end, RestResponse res) <strong class="jxr_keyword">throws</strong> IOException {
 <a class="jxr_linenumber" name="L87" href="#L87">87</a>  		<strong class="jxr_keyword">var</strong> from = instant(<span class="jxr_string">"start"</span>, start);
 <a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">var</strong> to = instant(<span class="jxr_string">"end"</span>, end);
 <a class="jxr_linenumber" name="L89" href="#L89">89</a>  		<strong class="jxr_keyword">if</strong> (to.isBefore(from))
@@ -99,9 +99,9 @@
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<strong class="jxr_keyword">if</strong> (Duration.between(from, to).compareTo(MAX_WINDOW) &gt; 0)
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Window '%s' to '%s' is longer than %s days"</span>, start, end, MAX_WINDOW.toDays());
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  		<strong class="jxr_keyword">var</strong> first = from.truncatedTo(ChronoUnit.HOURS);
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		SeriesSource.csv(res).columns(<span class="jxr_string">"t"</span>, <span class="jxr_string">"placed"</span>).write(
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		SeriesSource.csv(res).columns(<span class="jxr_string">"t"</span>, <span class="jxr_string">"created"</span>).write(
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>  			Stream.iterate(first, t -&gt; t.isBefore(to), t -&gt; t.plus(1, ChronoUnit.HOURS))
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  				.map(t -&gt; SeriesSource.Row.of(Map.of(<span class="jxr_string">"t"</span>, t, <span class="jxr_string">"placed"</span>, placed(t)))));
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  				.map(t -&gt; SeriesSource.Row.of(Map.of(<span class="jxr_string">"t"</span>, t, <span class="jxr_string">"created"</span>, created(t)))));
 <a class="jxr_linenumber" name="L97" href="#L97">97</a>  	}
 <a class="jxr_linenumber" name="L98" href="#L98">98</a>  
 <a class="jxr_linenumber" name="L99" href="#L99">99</a>  	<em class="jxr_javadoccomment">/**</em>
@@ -121,7 +121,7 @@
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 		}
 <a class="jxr_linenumber" name="L114" href="#L114">114</a> 	}
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> placed(Instant t) {
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> created(Instant t) {
 <a class="jxr_linenumber" name="L117" href="#L117">117</a> 		<strong class="jxr_keyword">return</strong> (t.getEpochSecond() / 3600 * 7) % 10 + 1;
 <a class="jxr_linenumber" name="L118" href="#L118">118</a> 	}
 <a class="jxr_linenumber" name="L119" href="#L119">119</a> 

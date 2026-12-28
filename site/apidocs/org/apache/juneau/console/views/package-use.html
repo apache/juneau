@@ -68,6 +68,22 @@ loadScripts(document, 'script');</script>
 <div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
  contract consumed by the first-party client runtime.</div>
 </div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.accounts">org.apache.juneau.petstore.console.accounts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Accounts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.contacts">org.apache.juneau.petstore.console.contacts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Contacts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
 <div class="col-last even-row-color">
 <div class="block">Petstore console Developer pages: custom cards, themes, rendering flavors and the secure API demo.</div>
@@ -76,22 +92,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pages">org.apache.juneau.petstore.console.pages</a></div>
 <div class="col-last even-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
-</div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pages">org.apache.juneau.petstore.console.pages</a></div>
-<div class="col-last odd-row-color">
 <div class="block">Builder twins of the petstore console pages: each page's <code>.ftlh</code> file rebuilt with <code>PageSpec</code>, served
  when the page is requested with <code>?builder</code>.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
-<div class="col-last even-row-color">
-<div class="block">Petstore console pets pages and their JSON endpoints.</div>
-</div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.users">org.apache.juneau.petstore.console.users</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console users page and its JSON endpoints.</div>
+<div class="block">Petstore console pets pages and their JSON endpoints.</div>
 </div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.terminal.region">org.apache.juneau.terminal.region</a></div>
 <div class="col-last even-row-color">
@@ -536,6 +544,126 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="org.apache.juneau.petstore.console.accounts">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ActionResult.html#org.apache.juneau.petstore.console.accounts">ActionResult</a></div>
+<div class="col-last even-row-color">
+<div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.petstore.console.accounts">RowDetail</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/RowDetailMixin.html#org.apache.juneau.petstore.console.accounts">RowDetailMixin</a></div>
+<div class="col-last even-row-color">
+<div class="block">Mixin that serves the bean-backed row details of a resource.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ActionResult.html#org.apache.juneau.petstore.console.activities">ActionResult</a></div>
+<div class="col-last even-row-color">
+<div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/AsyncJobRegistry.html#org.apache.juneau.petstore.console.activities">AsyncJobRegistry</a></div>
+<div class="col-last odd-row-color">
+<div class="block">An in-memory, per-process registry of <a href="AsyncJob.html" title="class in org.apache.juneau.console.views"><code>async jobs</code></a> &mdash; the single-process job store a future
+ async write variant runs on.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/AsyncJobsMixin.html#org.apache.juneau.petstore.console.activities">AsyncJobsMixin</a></div>
+<div class="col-last even-row-color">
+<div class="block">Mixin interface that exposes the async-job SSE progress stream and cancel endpoint on any Juneau REST resource.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ExportRequest.html#org.apache.juneau.petstore.console.activities">ExportRequest</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The JSON envelope a server export is requested with: the file format, the columns to write and the table's own
+ DataTables request (so the export applies the same search, column filters and sort as the table on screen).</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.contacts">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ActionResult.html#org.apache.juneau.petstore.console.contacts">ActionResult</a></div>
+<div class="col-last even-row-color">
+<div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.petstore.console.contacts">RowDetail</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/RowDetailMixin.html#org.apache.juneau.petstore.console.contacts">RowDetailMixin</a></div>
+<div class="col-last even-row-color">
+<div class="block">Mixin that serves the bean-backed row details of a resource.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/ActionResult.html#org.apache.juneau.petstore.console.deals">ActionResult</a></div>
+<div class="col-last even-row-color">
+<div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/AsyncJobRegistry.html#org.apache.juneau.petstore.console.deals">AsyncJobRegistry</a></div>
+<div class="col-last odd-row-color">
+<div class="block">An in-memory, per-process registry of <a href="AsyncJob.html" title="class in org.apache.juneau.console.views"><code>async jobs</code></a> &mdash; the single-process job store a future
+ async write variant runs on.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/AsyncJobsMixin.html#org.apache.juneau.petstore.console.deals">AsyncJobsMixin</a></div>
+<div class="col-last even-row-color">
+<div class="block">Mixin interface that exposes the async-job SSE progress stream and cancel endpoint on any Juneau REST resource.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/BulkRequest.html#org.apache.juneau.petstore.console.deals">BulkRequest</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The request body of an <code>aggregate</code>-mode bulk action (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
+ every selected row's stable id, plus a client-generated idempotency key so a retried submit (e.g. after a
+ dropped connection) never double-applies, plus the values of the action's form when it declares one.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/BulkResult.html#org.apache.juneau.petstore.console.deals">BulkResult</a></div>
+<div class="col-last even-row-color">
+<div class="block">The response shape of an <code>aggregate</code>-mode bulk action (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
+ one outcome per id submitted in the matching <a href="BulkRequest.html" title="class in org.apache.juneau.console.views"><code>BulkRequest</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/ExportRequest.html#org.apache.juneau.petstore.console.deals">ExportRequest</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The JSON envelope a server export is requested with: the file format, the columns to write and the table's own
+ DataTables request (so the export applies the same search, column filters and sort as the table on screen).</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.petstore.console.deals">RowDetail</a></div>
+<div class="col-last even-row-color">
+<div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/RowDetailMixin.html#org.apache.juneau.petstore.console.deals">RowDetailMixin</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Mixin that serves the bean-backed row details of a resource.</div>
+</div>
+<div class="col-first even-row-color"><a href="class-use/TableSpec.html#org.apache.juneau.petstore.console.deals">TableSpec</a></div>
+<div class="col-last even-row-color">
+<div class="block">Java description of one datatables view: data source, columns, ribbon, row styling, row actions, row detail,
+ selection and bulk actions.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.petstore.console.dev">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/dev/package-summary.html">org.apache.juneau.petstore.console.dev</a></span></div>
 <div class="summary-table two-column-summary">
@@ -566,46 +694,6 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><a href="class-use/AsyncJobsMixin.html#org.apache.juneau.petstore.console.ops">AsyncJobsMixin</a></div>
 <div class="col-last even-row-color">
 <div class="block">Mixin interface that exposes the async-job SSE progress stream and cancel endpoint on any Juneau REST resource.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/ActionResult.html#org.apache.juneau.petstore.console.orders">ActionResult</a></div>
-<div class="col-last even-row-color">
-<div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/AsyncJobRegistry.html#org.apache.juneau.petstore.console.orders">AsyncJobRegistry</a></div>
-<div class="col-last odd-row-color">
-<div class="block">An in-memory, per-process registry of <a href="AsyncJob.html" title="class in org.apache.juneau.console.views"><code>async jobs</code></a> &mdash; the single-process job store a future
- async write variant runs on.</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/AsyncJobsMixin.html#org.apache.juneau.petstore.console.orders">AsyncJobsMixin</a></div>
-<div class="col-last even-row-color">
-<div class="block">Mixin interface that exposes the async-job SSE progress stream and cancel endpoint on any Juneau REST resource.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/ExportRequest.html#org.apache.juneau.petstore.console.orders">ExportRequest</a></div>
-<div class="col-last odd-row-color">
-<div class="block">The JSON envelope a server export is requested with: the file format, the columns to write and the table's own
- DataTables request (so the export applies the same search, column filters and sort as the table on screen).</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.petstore.console.orders">RowDetail</a></div>
-<div class="col-last even-row-color">
-<div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/RowDetailMixin.html#org.apache.juneau.petstore.console.orders">RowDetailMixin</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Mixin that serves the bean-backed row details of a resource.</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/TableSpec.html#org.apache.juneau.petstore.console.orders">TableSpec</a></div>
-<div class="col-last even-row-color">
-<div class="block">Java description of one datatables view: data source, columns, ribbon, row styling, row actions, row detail,
- selection and bulk actions.</div>
 </div>
 </div>
 </section>
@@ -642,7 +730,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">The request body of an <code>aggregate</code>-mode bulk action (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
  every selected row's stable id, plus a client-generated idempotency key so a retried submit (e.g. after a
- dropped connection) never double-applies.</div>
+ dropped connection) never double-applies, plus the values of the action's form when it declares one.</div>
 </div>
 <div class="col-first even-row-color"><a href="class-use/BulkResult.html#org.apache.juneau.petstore.console.pets">BulkResult</a></div>
 <div class="col-last even-row-color">
@@ -654,27 +742,6 @@ loadScripts(document, 'script');</script>
 <div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
 </div>
 <div class="col-first even-row-color"><a href="class-use/RowDetailMixin.html#org.apache.juneau.petstore.console.pets">RowDetailMixin</a></div>
-<div class="col-last even-row-color">
-<div class="block">Mixin that serves the bean-backed row details of a resource.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.users">
-<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.console.views</a> used by <a href="../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a></span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/ActionResult.html#org.apache.juneau.petstore.console.users">ActionResult</a></div>
-<div class="col-last even-row-color">
-<div class="block">The typed result a row action's submit returns &mdash; the load-bearing half of the write path.</div>
-</div>
-<div class="col-first odd-row-color"><a href="class-use/RowDetail.html#org.apache.juneau.petstore.console.users">RowDetail</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Row-detail panel for a table: the per-row GET endpoint, title template, icon and the row-detail region.</div>
-</div>
-<div class="col-first even-row-color"><a href="class-use/RowDetailMixin.html#org.apache.juneau.petstore.console.users">RowDetailMixin</a></div>
 <div class="col-last even-row-color">
 <div class="block">Mixin that serves the bean-backed row details of a resource.</div>
 </div>

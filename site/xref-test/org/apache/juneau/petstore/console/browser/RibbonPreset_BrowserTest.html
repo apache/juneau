@@ -106,7 +106,7 @@
 <a class="jxr_linenumber" name="L98" href="#L98">98</a>  			page(<span class="jxr_string">"store"</span>, <span class="jxr_string">"/console/store"</span>, <span class="jxr_string">"stats"</span>),
 <a class="jxr_linenumber" name="L99" href="#L99">99</a>  			page(<span class="jxr_string">"groom"</span>, <span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"groom-runs"</span>, select(<span class="jxr_string">"jobs-sw"</span>, <span class="jxr_string">"groom"</span>)),
 <a class="jxr_linenumber" name="L100" href="#L100">100</a> 			columnsCase(<span class="jxr_string">"petsColumns"</span>, <span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"pets"</span>, <span class="jxr_string">"price"</span>, <span class="jxr_string">"Price (USD)"</span>),
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			columnsCase(<span class="jxr_string">"storeColumns"</span>, <span class="jxr_string">"/console/store"</span>, <span class="jxr_string">"stats"</span>, <span class="jxr_string">"status"</span>, <span class="jxr_string">"Status"</span>),
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			columnsCase(<span class="jxr_string">"storeColumns"</span>, <span class="jxr_string">"/console/store"</span>, <span class="jxr_string">"stats"</span>, <span class="jxr_string">"stage"</span>, <span class="jxr_string">"Stage"</span>),
 <a class="jxr_linenumber" name="L102" href="#L102">102</a> 			geometry(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"pets"</span>)));
 <a class="jxr_linenumber" name="L103" href="#L103">103</a> 	}
 <a class="jxr_linenumber" name="L104" href="#L104">104</a> 
@@ -169,7 +169,7 @@
 <a class="jxr_linenumber" name="L161" href="#L161">161</a> 			assertFalse(c.get(<span class="jxr_string">"timeouts"</span>) != <strong class="jxr_keyword">null</strong> &amp;&amp; ! ((List&lt;?&gt;)c.get(<span class="jxr_string">"timeouts"</span>)).isEmpty(), () -&gt; n + <span class="jxr_string">" timeouts: "</span> + c.get(<span class="jxr_string">"timeouts"</span>));
 <a class="jxr_linenumber" name="L162" href="#L162">162</a> 			<strong class="jxr_keyword">var</strong> h = String.valueOf(query(c, <span class="jxr_string">"headers"</span>));
 <a class="jxr_linenumber" name="L163" href="#L163">163</a> 			assertFalse(h.contains(<span class="jxr_string">"Price (USD)"</span>) &amp;&amp; n.startsWith(<span class="jxr_string">"pets"</span>), () -&gt; n + <span class="jxr_string">": "</span> + h);
-<a class="jxr_linenumber" name="L164" href="#L164">164</a> 			assertFalse(h.contains(<span class="jxr_string">"Status"</span>) &amp;&amp; n.startsWith(<span class="jxr_string">"store"</span>), () -&gt; n + <span class="jxr_string">": "</span> + h);
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 			assertFalse(h.contains(<span class="jxr_string">"Stage"</span>) &amp;&amp; n.startsWith(<span class="jxr_string">"store"</span>), () -&gt; n + <span class="jxr_string">": "</span> + h);
 <a class="jxr_linenumber" name="L165" href="#L165">165</a> 		}
 <a class="jxr_linenumber" name="L166" href="#L166">166</a> 	}
 <a class="jxr_linenumber" name="L167" href="#L167">167</a> 

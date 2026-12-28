@@ -1,0 +1,325 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="" lang="">
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>ActivitiesRest xref</title>
+<link type="text/css" rel="stylesheet" href="../../../../../../stylesheet.css" />
+</head>
+<body>
+<div id="overview"><a href="../../../../../../../apidocs/org/apache/juneau/petstore/console/activities/ActivitiesRest.html">View Javadoc</a></div><pre>
+<a class="jxr_linenumber" name="L1" href="#L1">1</a>   <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L2" href="#L2">2</a>   <em class="jxr_comment"> * Licensed to the Apache Software Foundation (ASF) under one or more</em>
+<a class="jxr_linenumber" name="L3" href="#L3">3</a>   <em class="jxr_comment"> * contributor license agreements.  See the NOTICE file distributed with</em>
+<a class="jxr_linenumber" name="L4" href="#L4">4</a>   <em class="jxr_comment"> * this work for additional information regarding copyright ownership.</em>
+<a class="jxr_linenumber" name="L5" href="#L5">5</a>   <em class="jxr_comment"> * The ASF licenses this file to You under the Apache License, Version 2.0</em>
+<a class="jxr_linenumber" name="L6" href="#L6">6</a>   <em class="jxr_comment"> * (the "License"); you may not use this file except in compliance with</em>
+<a class="jxr_linenumber" name="L7" href="#L7">7</a>   <em class="jxr_comment"> * the License.  You may obtain a copy of the License at</em>
+<a class="jxr_linenumber" name="L8" href="#L8">8</a>   <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L9" href="#L9">9</a>   <em class="jxr_comment"> *      <a href="http://www.apache.org/licenses/LICENSE-2.0" target="alexandria_uri">http://www.apache.org/licenses/LICENSE-2.0</a></em>
+<a class="jxr_linenumber" name="L10" href="#L10">10</a>  <em class="jxr_comment"> *</em>
+<a class="jxr_linenumber" name="L11" href="#L11">11</a>  <em class="jxr_comment"> * Unless required by applicable law or agreed to in writing, software</em>
+<a class="jxr_linenumber" name="L12" href="#L12">12</a>  <em class="jxr_comment"> * distributed under the License is distributed on an "AS IS" BASIS,</em>
+<a class="jxr_linenumber" name="L13" href="#L13">13</a>  <em class="jxr_comment"> * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</em>
+<a class="jxr_linenumber" name="L14" href="#L14">14</a>  <em class="jxr_comment"> * See the License for the specific language governing permissions and</em>
+<a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
+<a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
+<a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.petstore.console.activities;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.commons.utils.Shorts.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> java.io.*;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.time.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> java.time.format.*;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> java.util.concurrent.atomic.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.beanquery.*;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.datatables.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.datatables.adapter.*;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.widgets.*;
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.http.*;
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.http.response.*;
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.marshall.collections.*;
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.console.*;
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.console.data.*;
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.console.pages.*;
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.dto.*;
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.service.*;
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.<strong class="jxr_keyword">rest</strong>.server.*;
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.<strong class="jxr_keyword">rest</strong>.server.view.*;
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  <em class="jxr_javadoccomment"> * The Activities page and its endpoints: the server-mode query over the activity rows with their overdue flag, the</em>
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * export (a background job above a size threshold), the create form and the create and complete writes.</em>
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment"> * The change log rows the store writes itself are read-only; only calls, emails, meetings, notes and tasks can be</em>
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  <em class="jxr_javadoccomment"> * added, and only a task can be marked done, by a manager or by the rep who recorded it.</em>
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  <em class="jxr_javadoccomment"> * &lt;p class='bjava'&gt;</em>
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment"> * 	&lt;jc&gt;// An open task, past its due date, shows as an overdue row.&lt;/jc&gt;</em>
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment"> * 	&lt;ja&gt;@RestPost&lt;/ja&gt;(path=&lt;js&gt;"/query"&lt;/js&gt;)</em>
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;public&lt;/jk&gt; DataTablesResults&amp;lt;ActivityView&amp;gt; query(RestRequest &lt;jv&gt;req&lt;/jv&gt;, &lt;ja&gt;@Content&lt;/ja&gt; DataTablesRequest &lt;jv&gt;query&lt;/jv&gt;) { ... }</em>
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment"> * &lt;/p&gt;</em>
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  @Rest(path=<span class="jxr_string">"/activities"</span>, title=<span class="jxr_string">"Activities"</span>)
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  	<span class="jxr_string">"java:S110"</span>, <em class="jxr_comment">// Inheritance depth comes from the BasicRestServlet hierarchy, not this page.</em>
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Route paths and field names repeat as inline literals by design.</em>
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  })
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">class</strong> ActivitiesRest <strong class="jxr_keyword">extends</strong> PetstoreConsolePage <strong class="jxr_keyword">implements</strong> AsyncJobsMixin {
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">long</strong> serialVersionUID = 1L;
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	<em class="jxr_javadoccomment">/** The query context over the activity rows the table shows. */</em>
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> InMemoryBeanQueryContext&lt;ActivityView&gt; VIEW_QUERY = InMemoryBeanQueryContext.create(ActivityView.<strong class="jxr_keyword">class</strong>).build();
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">transient</strong> AtomicReference&lt;AsyncJobRegistry&gt; jobs = <strong class="jxr_keyword">new</strong> AtomicReference&lt;&gt;();
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">transient</strong> <a name="ExportLimiter" href="../../../../../../org/apache/juneau/console/views/ExportLimiter.html#ExportLimiter">ExportLimiter</a> exportLimiter = <strong class="jxr_keyword">new</strong> <a name="ExportLimiter" href="../../../../../../org/apache/juneau/console/views/ExportLimiter.html#ExportLimiter">ExportLimiter</a>();
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  	<strong class="jxr_keyword">private</strong> List&lt;ActivityView&gt; views(RestRequest req) {
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		<strong class="jxr_keyword">var</strong> roles = ConsoleWrites.roles(req);
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		<strong class="jxr_keyword">var</strong> user = ConsoleWrites.currentUser(req);
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">var</strong> now = PetstoreSeed.now();
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">return</strong> store().getActivities().stream().sorted(Comparator.comparingLong(Activity::getId))
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  			.map(a -&gt; ActivityView.of(a, accountName(a.getAccountId()), dealName(a.getDealId()), now, roles, user)).toList();
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  	}
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  	<strong class="jxr_keyword">private</strong> String accountName(<strong class="jxr_keyword">long</strong> accountId) {
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		<strong class="jxr_keyword">var</strong> a = store().getAccount(accountId);
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">return</strong> a == <strong class="jxr_keyword">null</strong> ? <span class="jxr_string">""</span> : a.getName();
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  	}
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	<strong class="jxr_keyword">private</strong> String dealName(Long dealId) {
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">if</strong> (dealId == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  			<strong class="jxr_keyword">return</strong> <span class="jxr_string">""</span>;
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		<strong class="jxr_keyword">var</strong> d = store().getDeal(dealId);
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<strong class="jxr_keyword">return</strong> d == <strong class="jxr_keyword">null</strong> ? <span class="jxr_string">""</span> : d.getName();
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  	}
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  <em class="jxr_javadoccomment">	 * The Activities page.</em>
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  <em class="jxr_javadoccomment">	 * @param req The request.</em>
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  <em class="jxr_javadoccomment">	 * @return The page.</em>
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 	@RestGet(path=<span class="jxr_string">"/"</span>)
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 	<strong class="jxr_keyword">public</strong> <a name="View" href="../../../../../../org/apache/juneau/rest/server/view/View.html#View">View</a> page(RestRequest req) {
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		<strong class="jxr_keyword">return</strong> twin(req, ActivitiesPageBuilders.activities(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 	}
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> <em class="jxr_javadoccomment">	 * Server-mode DataTables query over all activities.</em>
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> <em class="jxr_javadoccomment">	 * @param req The request.</em>
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> <em class="jxr_javadoccomment">	 * @param query The DataTables request.</em>
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> <em class="jxr_javadoccomment">	 * @return One page of activity rows, or a 200 {@code error} envelope for a malformed search expression.</em>
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> <em class="jxr_javadoccomment">	 * @throws BadRequest If a filter uses {@code $me} and nobody is signed in.</em>
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 	@RestPost(path=<span class="jxr_string">"/query"</span>)
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 	<strong class="jxr_keyword">public</strong> DataTablesResults&lt;ActivityView&gt; query(RestRequest req, @Content <a name="DataTablesRequest" href="../../../../../../org/apache/juneau/console/datatables/DataTablesRequest.html#DataTablesRequest">DataTablesRequest</a> query) {
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		ConsoleWrites.resolveViewer(query, req);
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 		<strong class="jxr_keyword">try</strong> (<strong class="jxr_keyword">var</strong> s = VIEW_QUERY.getSession(views(req))) {
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 			<strong class="jxr_keyword">return</strong> DataTablesQuery.run(query, s);
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 		} <strong class="jxr_keyword">catch</strong> (<a name="BeanQuerySyntaxException" href="../../../../../../org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.html#BeanQuerySyntaxException">BeanQuerySyntaxException</a> e) {
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 			<em class="jxr_comment">// DataTablesQuery maps a bad expression to HTTP 400 by default; the table wants a 200 error envelope it can show.</em>
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 			<strong class="jxr_keyword">return</strong> DataTablesResults.error(query.getDraw(), e.getMessage());
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 		}
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 	}
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> <em class="jxr_javadoccomment">	 * Server-side export of the filtered activities.</em>
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> <em class="jxr_javadoccomment">	 * Pre-filters exactly like {@link #query}, then hands the session to {@link TableExport}; the framework adds column</em>
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> <em class="jxr_javadoccomment">	 * validation, paging, formatting, limits and the background-job path for large results.</em>
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> <em class="jxr_javadoccomment">	 * @param req The request.</em>
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> <em class="jxr_javadoccomment">	 * @param res The response.</em>
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> <em class="jxr_javadoccomment">	 * @param body The export envelope.</em>
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> <em class="jxr_javadoccomment">	 * @return {@code null} after a synchronous export (the output stream was already obtained, so nothing else is</em>
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> <em class="jxr_javadoccomment">	 * 	serialized), or the job reference answered 202.</em>
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> <em class="jxr_javadoccomment">	 * @throws IOException On a write failure.</em>
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 	@RestPost(path=<span class="jxr_string">"/export"</span>)
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> 	@SuppressWarnings({
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> 		<span class="jxr_string">"resource"</span> <em class="jxr_comment">// The session is closed by TableExport (ownSession) when the export ends, which may be on a worker thread after this method returns.</em>
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 	})
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 	<strong class="jxr_keyword">public</strong> Object export(RestRequest req, RestResponse res, @Content <a name="ExportRequest" href="../../../../../../org/apache/juneau/console/views/ExportRequest.html#ExportRequest">ExportRequest</a> body) <strong class="jxr_keyword">throws</strong> IOException {
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		ConsoleWrites.resolveViewer(body.getRequest(), req);
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		<strong class="jxr_keyword">var</strong> spec = ActivitiesPageBuilders.activitiesTable(ConsoleWrites.roles(req), labels(req));
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 		<strong class="jxr_keyword">var</strong> session = VIEW_QUERY.getSession(views(req));
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 		<strong class="jxr_keyword">return</strong> TableExport.of(session, spec)
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 			.ownSession()
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 			.store(exportArtifactStore())
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 			.registry(asyncJobRegistry())
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 			.limiter(exportLimiter)
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 			.run(body, req, res);
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 	}
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> <em class="jxr_javadoccomment">	 * The add dialog form.</em>
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> <em class="jxr_javadoccomment">	 * @param req The request.</em>
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> <em class="jxr_javadoccomment">	 * @return The modal.</em>
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> <em class="jxr_javadoccomment">	 * @throws Forbidden If the caller may not add activities.</em>
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 	@RestGet(path=<span class="jxr_string">"/form"</span>)
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 	<strong class="jxr_keyword">public</strong> ModalDef form(RestRequest req) {
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 		ConsoleWrites.requireEdit(req, ConsoleWrites.author(ConsoleWrites.actor(req)));
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 		<strong class="jxr_keyword">var</strong> kind = FormDef.Input.of(<span class="jxr_string">"kind"</span>, <span class="jxr_string">"Kind"</span>, <span class="jxr_string">"select"</span>);
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> v : ActivityKind.values())
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 			<strong class="jxr_keyword">if</strong> (v != ActivityKind.CHANGE)
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 				kind.option(v.name(), v.name().charAt(0) + v.name().substring(1).toLowerCase());
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 		kind.value(ActivityKind.NOTE.name());
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 		<strong class="jxr_keyword">var</strong> form = FormDef.create()
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 			.field(FormDef.Input.of(<span class="jxr_string">"accountId"</span>, <span class="jxr_string">"Account id"</span>, <span class="jxr_string">"text"</span>).required())
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 			.field(kind)
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 			.field(FormDef.Input.of(<span class="jxr_string">"subject"</span>, <span class="jxr_string">"Subject"</span>, <span class="jxr_string">"text"</span>).required())
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 			.field(FormDef.Input.of(<span class="jxr_string">"body"</span>, <span class="jxr_string">"Details"</span>, <span class="jxr_string">"textarea"</span>))
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 			.field(FormDef.Input.of(<span class="jxr_string">"dueAt"</span>, <span class="jxr_string">"Due date (tasks)"</span>, <span class="jxr_string">"date"</span>));
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 		<strong class="jxr_keyword">return</strong> ModalDef.create(labels(req).text(<span class="jxr_string">"petstore.activities.dialog.add"</span>)).form(form);
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 	}
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> <em class="jxr_javadoccomment">	 * Records an activity as the caller.  A manager or a rep may; a viewer may not.</em>
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> <em class="jxr_javadoccomment">	 * @param req The request (role check, audit actor).</em>
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> <em class="jxr_javadoccomment">	 * @param body The new activity, either as the plain fields or as the dialog envelope {@code {fields:{...}}}.</em>
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> <em class="jxr_javadoccomment">	 * @return The result toast, carrying the stored row.</em>
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> <em class="jxr_javadoccomment">	 * @throws Unauthorized If the gate is on and the request has no bearer token.</em>
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> <em class="jxr_javadoccomment">	 * @throws Forbidden If the caller may not add activities.</em>
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> <em class="jxr_javadoccomment">	 * @throws BadRequest On a missing subject, a bad account id, kind or due date, or the change-log kind.</em>
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> <em class="jxr_javadoccomment">	 * @throws NotFound If the account does not exist.</em>
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 	@RestPost(path=<span class="jxr_string">"/"</span>)
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 	<strong class="jxr_keyword">public</strong> ActionResult create(RestRequest req, @Content JsonMap body) {
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 		<strong class="jxr_keyword">var</strong> actor = ConsoleWrites.actor(req);
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 		ConsoleWrites.requireEdit(req, ConsoleWrites.author(actor));
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 		<strong class="jxr_keyword">var</strong> f = fields(body);
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		<strong class="jxr_keyword">var</strong> a = <strong class="jxr_keyword">new</strong> <a name="Activity" href="../../../../../../org/apache/juneau/petstore/dto/Activity.html#Activity">Activity</a>().setSubject(text(f, <span class="jxr_string">"subject"</span>)).setBody(text(f, <span class="jxr_string">"body"</span>));
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 		<strong class="jxr_keyword">if</strong> (ib(a.getSubject()))
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Subject is required"</span>);
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 		<strong class="jxr_keyword">var</strong> account = text(f, <span class="jxr_string">"accountId"</span>);
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 		<strong class="jxr_keyword">if</strong> (ib(account))
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Account id is required"</span>);
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 			a.setAccountId(Long.parseLong(account.trim()));
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		} <strong class="jxr_keyword">catch</strong> (NumberFormatException e) {
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Invalid account id '%s'"</span>, account);
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		}
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 		<strong class="jxr_keyword">var</strong> kind = text(f, <span class="jxr_string">"kind"</span>);
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 			a.setKind(ib(kind) ? ActivityKind.NOTE : ActivityKind.valueOf(kind.trim().toUpperCase(Locale.ROOT)));
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 		} <strong class="jxr_keyword">catch</strong> (IllegalArgumentException e) {
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Invalid kind '%s'"</span>, kind);
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 		}
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 		<strong class="jxr_keyword">if</strong> (a.getKind() == ActivityKind.CHANGE)
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"A change-log entry cannot be added by hand"</span>);
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 		a.setDueAt(dueAt(text(f, <span class="jxr_string">"dueAt"</span>)));
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> 			<strong class="jxr_keyword">var</strong> stored = store().addActivity(a, actor);
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> 			<strong class="jxr_keyword">return</strong> ActionResult.success(view(req, stored)).message(f(<span class="jxr_string">"Added '%s'"</span>, stored.getSubject()));
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> 		} <strong class="jxr_keyword">catch</strong> (<a name="PetstoreNotFoundException" href="../../../../../../org/apache/juneau/petstore/service/PetstoreNotFoundException.html#PetstoreNotFoundException">PetstoreNotFoundException</a> e) {
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> NotFound(e.getMessage());
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 		}
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 	}
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> 
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> <em class="jxr_javadoccomment">	 * Marks a task done.  A manager, or the rep who recorded it.</em>
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> <em class="jxr_javadoccomment">	 * @param req The request.</em>
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> <em class="jxr_javadoccomment">	 * @param id The activity id.</em>
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> <em class="jxr_javadoccomment">	 * @return The result toast, carrying the stored row.</em>
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> <em class="jxr_javadoccomment">	 * @throws Forbidden If the caller may not complete the task.</em>
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> <em class="jxr_javadoccomment">	 * @throws NotFound If the activity does not exist.</em>
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> <em class="jxr_javadoccomment">	 * @throws Conflict If the activity is not a task.</em>
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 	@RestPut(path=<span class="jxr_string">"/{id}/done"</span>)
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 	<strong class="jxr_keyword">public</strong> ActionResult done(RestRequest req, @Path(<span class="jxr_string">"id"</span>) <strong class="jxr_keyword">long</strong> id) {
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 		<strong class="jxr_keyword">var</strong> actor = ConsoleWrites.actor(req);
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 		<strong class="jxr_keyword">var</strong> a = store().getActivities().stream().filter(x -&gt; x.getId() == id).findFirst().orElseThrow(() -&gt; <strong class="jxr_keyword">new</strong> NotFound(<span class="jxr_string">"Unknown activity '%s'"</span>, id));
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 		ConsoleWrites.requireEdit(req, a.getActor() == <strong class="jxr_keyword">null</strong> ? <span class="jxr_string">""</span> : ConsoleWrites.author(a.getActor()));
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 			<strong class="jxr_keyword">var</strong> stored = store().completeTask(id, actor);
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 			<strong class="jxr_keyword">return</strong> ActionResult.success(view(req, stored)).message(f(<span class="jxr_string">"Completed '%s'"</span>, stored.getSubject()));
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 		} <strong class="jxr_keyword">catch</strong> (<a name="PetstoreNotFoundException" href="../../../../../../org/apache/juneau/petstore/service/PetstoreNotFoundException.html#PetstoreNotFoundException">PetstoreNotFoundException</a> e) {
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> NotFound(e.getMessage());
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 		} <strong class="jxr_keyword">catch</strong> (<a name="PetstoreConflictException" href="../../../../../../org/apache/juneau/petstore/service/PetstoreConflictException.html#PetstoreConflictException">PetstoreConflictException</a> e) {
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> Conflict(e.getMessage());
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 		}
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 	}
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 	<strong class="jxr_keyword">private</strong> <a name="ActivityView" href="../../../../../../org/apache/juneau/petstore/console/activities/ActivityView.html#ActivityView">ActivityView</a> view(RestRequest req, <a name="Activity" href="../../../../../../org/apache/juneau/petstore/dto/Activity.html#Activity">Activity</a> a) {
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 		<strong class="jxr_keyword">return</strong> ActivityView.of(a, accountName(a.getAccountId()), dealName(a.getDealId()), PetstoreSeed.now(), ConsoleWrites.roles(req), ConsoleWrites.currentUser(req));
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 	}
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 	<em class="jxr_javadoccomment">/** A due date is a plain date (start of that day, UTC) or a full ISO instant. */</em>
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Instant dueAt(String value) {
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 		<strong class="jxr_keyword">if</strong> (ib(value))
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 		<strong class="jxr_keyword">var</strong> v = value.trim();
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 			<strong class="jxr_keyword">return</strong> v.length() &lt;= 10 ? LocalDate.parse(v).atStartOfDay(ZoneOffset.UTC).toInstant() : Instant.parse(v);
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 		} <strong class="jxr_keyword">catch</strong> (@SuppressWarnings(<span class="jxr_string">"unused"</span>) DateTimeParseException e) {
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Invalid due date '%s'"</span>, value);
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 		}
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 	}
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 	<em class="jxr_javadoccomment">/** Unwraps the dialog envelope ({@code fields}) if present; otherwise the body is the activity itself. */</em>
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> JsonMap fields(JsonMap body) {
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 		<strong class="jxr_keyword">if</strong> (body == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Missing activity body"</span>);
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		JsonMap fields;
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 		<strong class="jxr_keyword">try</strong> {
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 			fields = body.getMap(<span class="jxr_string">"fields"</span>);
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 		} <strong class="jxr_keyword">catch</strong> (Exception e) {
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Invalid activity fields: '%s'"</span>, e.getMessage());
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		}
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 		<strong class="jxr_keyword">if</strong> (fields == <strong class="jxr_keyword">null</strong> &amp;&amp; body.get(<span class="jxr_string">"fields"</span>) != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> BadRequest(<span class="jxr_string">"Invalid activity fields: '%s'"</span>, body.get(<span class="jxr_string">"fields"</span>));
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 		<strong class="jxr_keyword">return</strong> fields != <strong class="jxr_keyword">null</strong> ? fields : body;
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 	}
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String text(JsonMap f, String name) {
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 		<strong class="jxr_keyword">var</strong> v = f.get(name);
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 		<strong class="jxr_keyword">return</strong> v == <strong class="jxr_keyword">null</strong> ? <strong class="jxr_keyword">null</strong> : String.valueOf(v);
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 	}
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 	@Override <em class="jxr_comment">/* AsyncJobsMixin */</em>
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 	@SuppressWarnings({
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		<span class="jxr_string">"java:S2654"</span>, <em class="jxr_comment">// The registry starts a scheduler thread, so it must be created exactly once.</em>
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 		<span class="jxr_string">"resource"</span> <em class="jxr_comment">// The registry is returned to the caller and closed by closeJobs() when the resource is destroyed.</em>
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 	})
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	<strong class="jxr_keyword">public</strong> <a name="AsyncJobRegistry" href="../../../../../../org/apache/juneau/console/views/AsyncJobRegistry.html#AsyncJobRegistry">AsyncJobRegistry</a> asyncJobRegistry() {
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		<strong class="jxr_keyword">var</strong> j = jobs.get();
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> 		<strong class="jxr_keyword">if</strong> (j == <strong class="jxr_keyword">null</strong>) {
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> 			<strong class="jxr_keyword">synchronized</strong> (<strong class="jxr_keyword">this</strong>) {
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 				j = jobs.get();
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 				<strong class="jxr_keyword">if</strong> (j == <strong class="jxr_keyword">null</strong>) {
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 					j = <strong class="jxr_keyword">new</strong> <a name="AsyncJobRegistry" href="../../../../../../org/apache/juneau/console/views/AsyncJobRegistry.html#AsyncJobRegistry">AsyncJobRegistry</a>();
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 					jobs.set(j);
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 				}
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 			}
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 		}
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 		<strong class="jxr_keyword">return</strong> j;
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 	}
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 	<em class="jxr_javadoccomment">/** Stops the registry's timeout scheduler when the resource is destroyed. */</em>
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 	@RestDestroy
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 	@SuppressWarnings({
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> 		<span class="jxr_string">"resource"</span> <em class="jxr_comment">// The registry is closed explicitly; a null check keeps a never-created registry from being created here.</em>
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> 	})
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> closeJobs() {
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> 		<strong class="jxr_keyword">var</strong> j = jobs.get();
+<a class="jxr_linenumber" name="L309" href="#L309">309</a> 		<strong class="jxr_keyword">if</strong> (j != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L310" href="#L310">310</a> 			j.close();
+<a class="jxr_linenumber" name="L311" href="#L311">311</a> 	}
+<a class="jxr_linenumber" name="L312" href="#L312">312</a> }
+</pre>
+<hr/>
+<div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
+</body>
+</html>

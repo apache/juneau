@@ -26,226 +26,275 @@
 <a class="jxr_linenumber" name="L18" href="#L18">18</a>  
 <a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> java.time.*;
 <a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> java.util.*;
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.dto.*;
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.service.*;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.freemarker.*;
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.RowAction.*;
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.TableSpec.*;
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.widgets.*;
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment"> * Builder twin of the Store page (P1, {@code store.ftlh}).</em>
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * &lt;p class='bjava'&gt;</em>
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, StorePageBuilders.&lt;jsm&gt;store&lt;/jsm&gt;(QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(store())));</em>
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * &lt;/p&gt;</em>
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  @SuppressWarnings({
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Page-definition ids and labels repeat as inline literals by design.</em>
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  })
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> StorePageBuilders {
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	<strong class="jxr_keyword">private</strong> StorePageBuilders() {}
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment">	 * The Store page's quick-stat tiles, shared by both render paths.</em>
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment">	 * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  <em class="jxr_javadoccomment">	 * &lt;p class='bjava'&gt;</em>
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  <em class="jxr_javadoccomment">	 * 	&lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;qs&lt;/jv&gt; = QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;jv&gt;store&lt;/jv&gt;);</em>
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  <em class="jxr_javadoccomment">	 * &lt;/p&gt;</em>
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment">	 * @param available Available pets.</em>
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment">	 * @param pending Pending pets.</em>
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment">	 * @param sold Sold pets.</em>
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment">	 * @param ordersPlaced Placed orders.</em>
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment">	 * @param ordersApproved Approved orders.</em>
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 * @param ordersDelivered Delivered orders.</em>
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment">	 * @param petTotal All pets, the inventory meter's maximum.</em>
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment">	 * @param deliveredTrend Delivered orders per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.</em>
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment">	 * @param revenueTrend Revenue per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.</em>
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	<strong class="jxr_keyword">public</strong> record QuickStats(<strong class="jxr_keyword">long</strong> available, <strong class="jxr_keyword">long</strong> pending, <strong class="jxr_keyword">long</strong> sold, <strong class="jxr_keyword">long</strong> ordersPlaced, <strong class="jxr_keyword">long</strong> ordersApproved, <strong class="jxr_keyword">long</strong> ordersDelivered, <strong class="jxr_keyword">long</strong> petTotal,
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			List&lt;Long&gt; deliveredTrend, List&lt;Double&gt; revenueTrend) {
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		<em class="jxr_javadoccomment">/** The number of days the delivered-orders trend tile covers. */</em>
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> TREND_DAYS = 14;
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  <em class="jxr_javadoccomment">		 * Counts the tiles from the store.</em>
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment">		 * @param store The store.</em>
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">		 * @return The tiles.</em>
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> QuickStats of(PetStore store) {
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  			<strong class="jxr_keyword">var</strong> pets = store.getPets();
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  			<strong class="jxr_keyword">var</strong> orders = store.getOrders();
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD),
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  				count(orders, OrderStatus.PLACED), count(orders, OrderStatus.APPROVED), count(orders, OrderStatus.DELIVERED), pets.size(),
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  				deliveredPerDay(store, orders), <strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;(revenuePerDay(store, TREND_DAYS).values()));
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		}
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		<em class="jxr_javadoccomment">/** The sum of {@link #deliveredTrend()}: the trend tile's value. */</em>
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">long</strong> deliveredRecently() {
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  			<strong class="jxr_keyword">return</strong> deliveredTrend.stream().mapToLong(Long::longValue).sum();
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		}
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<em class="jxr_javadoccomment">/** The stat card's value: revenue over the last seven days. */</em>
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">double</strong> revenueThisWeek() {
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  			<strong class="jxr_keyword">return</strong> round(revenueTrend.subList(revenueTrend.size() - 7, revenueTrend.size()).stream().mapToDouble(Double::doubleValue).sum());
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		}
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		<em class="jxr_javadoccomment">/** The stat card's prior: revenue over the seven days before those. */</em>
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">double</strong> revenueLastWeek() {
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			<strong class="jxr_keyword">return</strong> round(revenueTrend.subList(revenueTrend.size() - 14, revenueTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		}
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">double</strong> round(<strong class="jxr_keyword">double</strong> v) {
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  			<strong class="jxr_keyword">return</strong> Math.round(v * 100) / 100d;
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		}
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> <em class="jxr_javadoccomment">		 * Revenue from delivered orders per day, oldest first, ending today.</em>
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> <em class="jxr_javadoccomment">		 *</em>
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> <em class="jxr_javadoccomment">		 * @param store The store.</em>
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> <em class="jxr_javadoccomment">		 * @param days How many days to cover.</em>
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> <em class="jxr_javadoccomment">		 * @return Day ({@code yyyy-MM-dd}) to revenue, in order.</em>
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> <em class="jxr_javadoccomment">		 */</em>
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Double&gt; revenuePerDay(PetStore store, <strong class="jxr_keyword">int</strong> days) {
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> 			<strong class="jxr_keyword">var</strong> today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 			<strong class="jxr_keyword">var</strong> totals = <strong class="jxr_keyword">new</strong> HashMap&lt;String,Double&gt;();
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> o : store.getOrders()) {
-<a class="jxr_linenumber" name="L113" href="#L113">113</a> 				<strong class="jxr_keyword">if</strong> (o.getStatus() == OrderStatus.DELIVERED) {
-<a class="jxr_linenumber" name="L114" href="#L114">114</a> 					<strong class="jxr_keyword">var</strong> p = store.getPet(o.getPetId());
-<a class="jxr_linenumber" name="L115" href="#L115">115</a> 					<strong class="jxr_keyword">if</strong> (p != <strong class="jxr_keyword">null</strong>)
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 						totals.merge(o.getShipDate(), (<strong class="jxr_keyword">double</strong>)p.getPrice(), Double::sum);
-<a class="jxr_linenumber" name="L117" href="#L117">117</a> 				}
-<a class="jxr_linenumber" name="L118" href="#L118">118</a> 			}
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> 			<strong class="jxr_keyword">var</strong> rows = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Double&gt;();
-<a class="jxr_linenumber" name="L120" href="#L120">120</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = days - 1; i &gt;= 0; i--) {
-<a class="jxr_linenumber" name="L121" href="#L121">121</a> 				<strong class="jxr_keyword">var</strong> day = today.minusDays(i).toString();
-<a class="jxr_linenumber" name="L122" href="#L122">122</a> 				rows.put(day, round(totals.getOrDefault(day, 0d)));
-<a class="jxr_linenumber" name="L123" href="#L123">123</a> 			}
-<a class="jxr_linenumber" name="L124" href="#L124">124</a> 			<strong class="jxr_keyword">return</strong> rows;
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		}
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 
-<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> List&lt;Long&gt; deliveredPerDay(PetStore store, Collection&lt;Order&gt; orders) {
-<a class="jxr_linenumber" name="L128" href="#L128">128</a> 			<strong class="jxr_keyword">var</strong> today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
-<a class="jxr_linenumber" name="L129" href="#L129">129</a> 			<strong class="jxr_keyword">var</strong> byDay = <strong class="jxr_keyword">new</strong> HashMap&lt;String,Long&gt;();
-<a class="jxr_linenumber" name="L130" href="#L130">130</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> o : orders)
-<a class="jxr_linenumber" name="L131" href="#L131">131</a> 				<strong class="jxr_keyword">if</strong> (o.getStatus() == OrderStatus.DELIVERED)
-<a class="jxr_linenumber" name="L132" href="#L132">132</a> 					byDay.merge(o.getShipDate(), 1L, Long::sum);
-<a class="jxr_linenumber" name="L133" href="#L133">133</a> 			<strong class="jxr_keyword">var</strong> days = <strong class="jxr_keyword">new</strong> ArrayList&lt;Long&gt;();
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = TREND_DAYS - 1; i &gt;= 0; i--)
-<a class="jxr_linenumber" name="L135" href="#L135">135</a> 				days.add(byDay.getOrDefault(today.minusDays(i).toString(), 0L));
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> 			<strong class="jxr_keyword">return</strong> List.copyOf(days);
-<a class="jxr_linenumber" name="L137" href="#L137">137</a> 		}
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 
-<a class="jxr_linenumber" name="L139" href="#L139">139</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> count(Collection&lt;Pet&gt; pets, <a name="PetStatus" href="../../../../../../org/apache/juneau/petstore/dto/PetStatus.html#PetStatus">PetStatus</a> status) {
-<a class="jxr_linenumber" name="L140" href="#L140">140</a> 			<strong class="jxr_keyword">return</strong> pets.stream().filter(x -&gt; x.getStatus() == status).count();
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		}
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> 
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> count(Collection&lt;Order&gt; orders, <a name="OrderStatus" href="../../../../../../org/apache/juneau/petstore/dto/OrderStatus.html#OrderStatus">OrderStatus</a> status) {
-<a class="jxr_linenumber" name="L144" href="#L144">144</a> 			<strong class="jxr_keyword">return</strong> orders.stream().filter(x -&gt; x.getStatus() == status).count();
-<a class="jxr_linenumber" name="L145" href="#L145">145</a> 		}
-<a class="jxr_linenumber" name="L146" href="#L146">146</a> 	}
-<a class="jxr_linenumber" name="L147" href="#L147">147</a> 
-<a class="jxr_linenumber" name="L148" href="#L148">148</a> 	<em class="jxr_javadoccomment">/** The store strip: three status tiles, an order breakdown, and an inventory meter (a tile when there are no pets). */</em>
-<a class="jxr_linenumber" name="L149" href="#L149">149</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> QuickStat[] storeQuickStats(QuickStats qs) {
-<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		<strong class="jxr_keyword">var</strong> inventory = qs.petTotal() &gt; 0
-<a class="jxr_linenumber" name="L151" href="#L151">151</a> 			? QuickStat.meter(<span class="jxr_string">"inventory"</span>, <span class="jxr_string">"Inventory"</span>, qs.available(), qs.petTotal()).text(qs.available() + <span class="jxr_string">" of "</span> + qs.petTotal())
-<a class="jxr_linenumber" name="L152" href="#L152">152</a> 			: QuickStat.of(<span class="jxr_string">"inventory"</span>, <span class="jxr_string">"Inventory"</span>, <span class="jxr_string">"0 of 0"</span>);
-<a class="jxr_linenumber" name="L153" href="#L153">153</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> QuickStat[] {
-<a class="jxr_linenumber" name="L154" href="#L154">154</a> 			QuickStat.of(<span class="jxr_string">"available"</span>, <span class="jxr_string">"Available"</span>, qs.available()),
-<a class="jxr_linenumber" name="L155" href="#L155">155</a> 			QuickStat.of(<span class="jxr_string">"pending"</span>, <span class="jxr_string">"Pending"</span>, qs.pending()),
-<a class="jxr_linenumber" name="L156" href="#L156">156</a> 			QuickStat.of(<span class="jxr_string">"sold"</span>, <span class="jxr_string">"Sold"</span>, qs.sold()),
-<a class="jxr_linenumber" name="L157" href="#L157">157</a> 			QuickStat.segmented(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"Orders"</span>).segment(<span class="jxr_string">"Placed"</span>, qs.ordersPlaced())
-<a class="jxr_linenumber" name="L158" href="#L158">158</a> 				.segment(<span class="jxr_string">"Approved"</span>, qs.ordersApproved(), StatusTone.INFO).segment(<span class="jxr_string">"Delivered"</span>, qs.ordersDelivered(), StatusTone.SUCCESS),
-<a class="jxr_linenumber" name="L159" href="#L159">159</a> 			inventory,
-<a class="jxr_linenumber" name="L160" href="#L160">160</a> 			QuickStat.trend(<span class="jxr_string">"delivered-trend"</span>, <span class="jxr_string">"Delivered, last "</span> + QuickStats.TREND_DAYS + <span class="jxr_string">" days"</span>).value(qs.deliveredRecently()).series(qs.deliveredTrend())
-<a class="jxr_linenumber" name="L161" href="#L161">161</a> 		};
-<a class="jxr_linenumber" name="L162" href="#L162">162</a> 	}
-<a class="jxr_linenumber" name="L163" href="#L163">163</a> 
-<a class="jxr_linenumber" name="L164" href="#L164">164</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L165" href="#L165">165</a> <em class="jxr_javadoccomment">	 * P1 Store.</em>
-<a class="jxr_linenumber" name="L166" href="#L166">166</a> <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L167" href="#L167">167</a> <em class="jxr_javadoccomment">	 * @param qs The quick-stat tiles.</em>
-<a class="jxr_linenumber" name="L168" href="#L168">168</a> <em class="jxr_javadoccomment">	 * @return The page spec.</em>
-<a class="jxr_linenumber" name="L169" href="#L169">169</a> <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L170" href="#L170">170</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> PageSpec store(QuickStats qs) {
-<a class="jxr_linenumber" name="L171" href="#L171">171</a> 		<strong class="jxr_keyword">return</strong> PageSpec.create().tab(<span class="jxr_string">"store"</span>).toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"datatables-buttons"</span>, <span class="jxr_string">"datatables-export"</span>).init(<span class="jxr_string">"/console/dev/cards/petstore-cards.js"</span>)
-<a class="jxr_linenumber" name="L172" href="#L172">172</a> 			.html(<span class="jxr_string">"welcome"</span>, <span class="jxr_string">"Welcome to the petstore"</span>, <span class="jxr_string">""</span><span class="jxr_string">"
-<a class="jxr_linenumber" name="L173" href="#L173">173</a> 				&lt;div class=<span class="jxr_string">"jc-prose"</span>&gt;&lt;p&gt;Browse pets, place orders and review what changed. Every page here is built from the same
-<a class="jxr_linenumber" name="L174" href="#L174">174</a> 				Juneau console pieces your own app can use.&lt;/p&gt;
-<a class="jxr_linenumber" name="L175" href="#L175">175</a> 				&lt;p data-slot=<span class="jxr_string">"welcome-note"</span>&gt;Signed in as a guest.&lt;/p&gt;&lt;/div&gt;<span class="jxr_string">""</span><span class="jxr_string">")
-<a class="jxr_linenumber" name="L176" href="#L176">176</a> 			.card(StatDef.create(<span class="jxr_string">"revenue-stat"</span>).title(<span class="jxr_string">"Revenue, last 7 days"</span>).value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.revenueTrend()).toCardSpec())
-<a class="jxr_linenumber" name="L177" href="#L177">177</a> 			.card(SwitcherDef.create(<span class="jxr_string">"store-sw"</span>).style(SwitcherDef.STYLE_SLIDER).initialView(<span class="jxr_string">"recent"</span>)
-<a class="jxr_linenumber" name="L178" href="#L178">178</a> 				.view(<span class="jxr_string">"recent"</span>, <span class="jxr_string">"Recent orders"</span>, v -&gt; v.section(SwitcherCards.table(recentOrders(qs))))
-<a class="jxr_linenumber" name="L179" href="#L179">179</a> 				.view(<span class="jxr_string">"revenue"</span>, <span class="jxr_string">"Revenue"</span>, v -&gt; v
-<a class="jxr_linenumber" name="L180" href="#L180">180</a> 					.section(<span class="jxr_string">"chart"</span>, <span class="jxr_string">"Chart"</span>, ChartDef.line(<span class="jxr_string">"revenue-chart"</span>).src(<span class="jxr_string">"/console/store/stats/revenue"</span>)
-<a class="jxr_linenumber" name="L181" href="#L181">181</a> 						.x(<span class="jxr_string">"day"</span>, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"Day"</span>).series(<span class="jxr_string">"revenue"</span>, <span class="jxr_string">"Revenue"</span>).a11y(<span class="jxr_string">"Line chart of revenue per day"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
-<a class="jxr_linenumber" name="L182" href="#L182">182</a> 					.section(<span class="jxr_string">"data"</span>, <span class="jxr_string">"Data"</span>, dataCard(<span class="jxr_string">"revenue-data"</span>, <span class="jxr_string">"/console/store/stats/revenue"</span>, <span class="jxr_string">"day"</span>, <span class="jxr_string">"Day"</span>, <span class="jxr_string">"revenue"</span>, <span class="jxr_string">"Revenue"</span>).body(<span class="jxr_string">"columns"</span>, revenueColumns()))
-<a class="jxr_linenumber" name="L183" href="#L183">183</a> 					.initialSection(<span class="jxr_string">"chart"</span>))
-<a class="jxr_linenumber" name="L184" href="#L184">184</a> 				.view(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"Orders"</span>, v -&gt; v
-<a class="jxr_linenumber" name="L185" href="#L185">185</a> 					.section(<span class="jxr_string">"chart"</span>, <span class="jxr_string">"Chart"</span>, ChartDef.line(<span class="jxr_string">"orders-trend"</span>).src(<span class="jxr_string">"/console/store/stats/daily"</span>)
-<a class="jxr_linenumber" name="L186" href="#L186">186</a> 						.x(<span class="jxr_string">"day"</span>, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"Day"</span>).series(<span class="jxr_string">"placed"</span>, <span class="jxr_string">"Placed"</span>).series(<span class="jxr_string">"delivered"</span>, <span class="jxr_string">"Delivered"</span>, <span class="jxr_string">"ok"</span>)
-<a class="jxr_linenumber" name="L187" href="#L187">187</a> 						.onClickHref(<span class="jxr_string">"/console/orders?state=day({day})"</span>).a11y(<span class="jxr_string">"Line chart of orders placed and delivered per day"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
-<a class="jxr_linenumber" name="L188" href="#L188">188</a> 					.section(<span class="jxr_string">"data"</span>, <span class="jxr_string">"Data"</span>, dataCard(<span class="jxr_string">"orders-data"</span>, <span class="jxr_string">"/console/store/stats/daily"</span>, <span class="jxr_string">"day"</span>, <span class="jxr_string">"Day"</span>, <span class="jxr_string">"placed"</span>, <span class="jxr_string">"Placed"</span>, <span class="jxr_string">"delivered"</span>, <span class="jxr_string">"Delivered"</span>))
-<a class="jxr_linenumber" name="L189" href="#L189">189</a> 					.initialSection(<span class="jxr_string">"chart"</span>))
-<a class="jxr_linenumber" name="L190" href="#L190">190</a> 				.view(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"Pets"</span>, v -&gt; v
-<a class="jxr_linenumber" name="L191" href="#L191">191</a> 					.section(<span class="jxr_string">"species"</span>, <span class="jxr_string">"Species"</span>, ChartDef.donut(<span class="jxr_string">"by-species"</span>).src(<span class="jxr_string">"/console/store/stats/species"</span>)
-<a class="jxr_linenumber" name="L192" href="#L192">192</a> 						.label(<span class="jxr_string">"species"</span>).value(<span class="jxr_string">"count"</span>).center(<span class="jxr_string">"total"</span>).dataTab().a11y(<span class="jxr_string">"Donut chart of pets by species"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
-<a class="jxr_linenumber" name="L193" href="#L193">193</a> 					.section(<span class="jxr_string">"status"</span>, <span class="jxr_string">"Status"</span>, ChartDef.bar(<span class="jxr_string">"by-status"</span>).src(<span class="jxr_string">"/console/store/stats/status"</span>)
-<a class="jxr_linenumber" name="L194" href="#L194">194</a> 						.x(<span class="jxr_string">"status"</span>).series(<span class="jxr_string">"count"</span>, <span class="jxr_string">"Pets"</span>).dataTab().a11y(<span class="jxr_string">"Bar chart of pets by status"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
-<a class="jxr_linenumber" name="L195" href="#L195">195</a> 					.section(<span class="jxr_string">"treemap"</span>, <span class="jxr_string">"Treemap"</span>, ChartDef.treemap(<span class="jxr_string">"pets-map"</span>).src(<span class="jxr_string">"/console/store/stats/pets"</span>)
-<a class="jxr_linenumber" name="L196" href="#L196">196</a> 						.groupBy(<span class="jxr_string">"species"</span>, <span class="jxr_string">"status"</span>).label(<span class="jxr_string">"name"</span>)
-<a class="jxr_linenumber" name="L197" href="#L197">197</a> 						.colorBy(<span class="jxr_string">"status"</span>, ChartDef.legendItem(<span class="jxr_string">"AVAILABLE"</span>, <span class="jxr_string">"Available"</span>, <span class="jxr_string">"ok"</span>),
-<a class="jxr_linenumber" name="L198" href="#L198">198</a> 							ChartDef.legendItem(<span class="jxr_string">"PENDING"</span>, <span class="jxr_string">"Pending"</span>, <span class="jxr_string">"warning"</span>),
-<a class="jxr_linenumber" name="L199" href="#L199">199</a> 							ChartDef.legendItem(<span class="jxr_string">"SOLD"</span>, <span class="jxr_string">"Sold"</span>, <strong class="jxr_keyword">null</strong>))
-<a class="jxr_linenumber" name="L200" href="#L200">200</a> 						.tileFields(<span class="jxr_string">"id"</span>, <span class="jxr_string">"name"</span>, <span class="jxr_string">"species"</span>, <span class="jxr_string">"status"</span>)
-<a class="jxr_linenumber" name="L201" href="#L201">201</a> 						.onClickAction(PetsPageBuilders.editPetAction(OnSuccess.REDRAW)).dataTab().a11y(<span class="jxr_string">"Treemap of pets grouped by species and status"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
-<a class="jxr_linenumber" name="L202" href="#L202">202</a> 					.initialSection(<span class="jxr_string">"species"</span>))
-<a class="jxr_linenumber" name="L203" href="#L203">203</a> 				.view(<span class="jxr_string">"hours"</span>, <span class="jxr_string">"Store hours"</span>, v -&gt; v.section(CardSpec.html(<span class="jxr_string">"hours"</span>).title(<span class="jxr_string">"Store hours"</span>).src(<span class="jxr_string">"/console/store/fragments/hours"</span>)))
-<a class="jxr_linenumber" name="L204" href="#L204">204</a> 				.toCardSpec());
-<a class="jxr_linenumber" name="L205" href="#L205">205</a> 	}
-<a class="jxr_linenumber" name="L206" href="#L206">206</a> 
-<a class="jxr_linenumber" name="L207" href="#L207">207</a> 	<em class="jxr_javadoccomment">/** The Recent orders table: ribbon, row details and the quick-stat strip. */</em>
-<a class="jxr_linenumber" name="L208" href="#L208">208</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> TableSpec recentOrders(QuickStats qs) {
-<a class="jxr_linenumber" name="L209" href="#L209">209</a> 		<strong class="jxr_keyword">return</strong> TableSpec.create(<span class="jxr_string">"stats"</span>).rowType(<span class="jxr_string">"Order"</span>).dataMode(DataMode.CLIENT).dataUrl(<span class="jxr_string">"/console/store/recent-orders"</span>)
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 				.detail(RowDetails.order())
-<a class="jxr_linenumber" name="L211" href="#L211">211</a> 				.columns(
-<a class="jxr_linenumber" name="L212" href="#L212">212</a> 					Column.create(<span class="jxr_string">"id"</span>).label(<span class="jxr_string">"Order"</span>).href(<span class="jxr_string">"/console/pets/{petId}/orders/{id}"</span>),
-<a class="jxr_linenumber" name="L213" href="#L213">213</a> 					Column.create(<span class="jxr_string">"petId"</span>).label(<span class="jxr_string">"Pet"</span>).href(<span class="jxr_string">"/console/pets/{petId}/summary"</span>),
-<a class="jxr_linenumber" name="L214" href="#L214">214</a> 					Column.create(<span class="jxr_string">"shipDate"</span>).label(<span class="jxr_string">"Ship date"</span>).render(<span class="jxr_string">"date"</span>),
-<a class="jxr_linenumber" name="L215" href="#L215">215</a> 					Column.create(<span class="jxr_string">"status"</span>).label(<span class="jxr_string">"Status"</span>).render(PillRenders.orderStatus()))
-<a class="jxr_linenumber" name="L216" href="#L216">216</a> 				.columnConfig(<strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L217" href="#L217">217</a> 				.ribbon(Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>)
-<a class="jxr_linenumber" name="L218" href="#L218">218</a> 					.create(RibbonItem.dialog(<span class="jxr_string">"new-order"</span>).title(<span class="jxr_string">"+ New order"</span>).symbol(<span class="jxr_string">"plus"</span>)
-<a class="jxr_linenumber" name="L219" href="#L219">219</a> 						.form(<span class="jxr_string">"/console/orders/new-form"</span>).endpoint(<span class="jxr_string">"/console/orders"</span>).method(Method.POST).onSuccess(OnSuccess.REDRAW))
-<a class="jxr_linenumber" name="L220" href="#L220">220</a> 					.exportOptional(<span class="jxr_string">"excel"</span>, <span class="jxr_string">"pdf"</span>)
-<a class="jxr_linenumber" name="L221" href="#L221">221</a> 					.build())
-<a class="jxr_linenumber" name="L222" href="#L222">222</a> 				.quickStats(<span class="jxr_string">"store"</span>, storeQuickStats(qs));
-<a class="jxr_linenumber" name="L223" href="#L223">223</a> 	}
-<a class="jxr_linenumber" name="L224" href="#L224">224</a> 
-<a class="jxr_linenumber" name="L225" href="#L225">225</a> 	<em class="jxr_javadoccomment">/** The revenue data columns: the day, the revenue and a spark cell drawn from the trailing seven days. */</em>
-<a class="jxr_linenumber" name="L226" href="#L226">226</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> List&lt;Map&lt;String,Object&gt;&gt; revenueColumns() {
-<a class="jxr_linenumber" name="L227" href="#L227">227</a> 		<strong class="jxr_keyword">return</strong> List.of(
-<a class="jxr_linenumber" name="L228" href="#L228">228</a> 			<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, <span class="jxr_string">"day"</span>, <span class="jxr_string">"label"</span>, <span class="jxr_string">"Day"</span>)),
-<a class="jxr_linenumber" name="L229" href="#L229">229</a> 			<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, <span class="jxr_string">"revenue"</span>, <span class="jxr_string">"label"</span>, <span class="jxr_string">"Revenue"</span>)),
-<a class="jxr_linenumber" name="L230" href="#L230">230</a> 			<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, <span class="jxr_string">"trend"</span>, <span class="jxr_string">"label"</span>, <span class="jxr_string">"7-day trend"</span>, <span class="jxr_string">"render"</span>, Map.of(<span class="jxr_string">"id"</span>, <span class="jxr_string">"spark"</span>))));
-<a class="jxr_linenumber" name="L231" href="#L231">231</a> 	}
-<a class="jxr_linenumber" name="L232" href="#L232">232</a> 
-<a class="jxr_linenumber" name="L233" href="#L233">233</a> 	<em class="jxr_javadoccomment">/** A datatables card for a nested switcher view: client-side rows from {@code dataUrl}, one plain column per {@code key,label} pair. */</em>
-<a class="jxr_linenumber" name="L234" href="#L234">234</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <a name="CardSpec" href="../../../../../../org/apache/juneau/console/freemarker/CardSpec.html#CardSpec">CardSpec</a> dataCard(String id, String dataUrl, String...keyLabelPairs) {
-<a class="jxr_linenumber" name="L235" href="#L235">235</a> 		<strong class="jxr_keyword">var</strong> columns = <strong class="jxr_keyword">new</strong> ArrayList&lt;Map&lt;String,Object&gt;&gt;();
-<a class="jxr_linenumber" name="L236" href="#L236">236</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; keyLabelPairs.length; i += 2)
-<a class="jxr_linenumber" name="L237" href="#L237">237</a> 			columns.add(<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, keyLabelPairs[i], <span class="jxr_string">"label"</span>, keyLabelPairs[i + 1])));
-<a class="jxr_linenumber" name="L238" href="#L238">238</a> 		<strong class="jxr_keyword">return</strong> CardSpec.of(<span class="jxr_string">"datatables"</span>, id).body(<span class="jxr_string">"dataMode"</span>, <span class="jxr_string">"client"</span>).body(<span class="jxr_string">"dataUrl"</span>, dataUrl).body(<span class="jxr_string">"columns"</span>, columns);
-<a class="jxr_linenumber" name="L239" href="#L239">239</a> 	}
-<a class="jxr_linenumber" name="L240" href="#L240">240</a> }
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> java.util.function.*;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.dto.*;
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.service.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.freemarker.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.RowAction.*;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.TableSpec.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.widgets.*;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * Builder twin of the Store page (P1, {@code store.ftlh}).</em>
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * &lt;p class='bjava'&gt;</em>
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, StorePageBuilders.&lt;jsm&gt;store&lt;/jsm&gt;(QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(store())));</em>
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * &lt;/p&gt;</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Page-definition ids and labels repeat as inline literals by design.</em>
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  })
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> StorePageBuilders {
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<strong class="jxr_keyword">private</strong> StorePageBuilders() {}
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment">	 * The Store page's tiles, aggregated from the store once per request and shared by both render paths.</em>
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  <em class="jxr_javadoccomment">	 * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  <em class="jxr_javadoccomment">	 * &lt;p class='bjava'&gt;</em>
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  <em class="jxr_javadoccomment">	 * 	&lt;jk&gt;var&lt;/jk&gt; &lt;jv&gt;qs&lt;/jv&gt; = QuickStats.&lt;jsm&gt;of&lt;/jsm&gt;(&lt;jv&gt;store&lt;/jv&gt;);</em>
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  <em class="jxr_javadoccomment">	 * &lt;/p&gt;</em>
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  <em class="jxr_javadoccomment">	 * @param available Available pets.</em>
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment">	 * @param pending Pending pets.</em>
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment">	 * @param sold Sold pets.</em>
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment">	 * @param petTotal All pets, the inventory meter's maximum.</em>
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 * @param lead Deals at the lead stage.</em>
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment">	 * @param qualified Deals at the qualified stage.</em>
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment">	 * @param proposal Deals at the proposal stage.</em>
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment">	 * @param negotiation Deals at the negotiation stage.</em>
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment">	 * @param wonTrend Amount of deals won per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.</em>
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  <em class="jxr_javadoccomment">	 * @param createdTrend Deals created per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.</em>
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	<strong class="jxr_keyword">public</strong> record QuickStats(<strong class="jxr_keyword">long</strong> available, <strong class="jxr_keyword">long</strong> pending, <strong class="jxr_keyword">long</strong> sold, <strong class="jxr_keyword">long</strong> petTotal, <strong class="jxr_keyword">long</strong> lead, <strong class="jxr_keyword">long</strong> qualified, <strong class="jxr_keyword">long</strong> proposal, <strong class="jxr_keyword">long</strong> negotiation,
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  			List&lt;Double&gt; wonTrend, List&lt;Long&gt; createdTrend) {
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		<em class="jxr_javadoccomment">/** The number of days the trend tiles cover. */</em>
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> TREND_DAYS = 14;
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment">		 * Aggregates the tiles from the store.</em>
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">		 * @param store The store.</em>
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment">		 * @return The tiles.</em>
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> QuickStats of(PetStore store) {
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  			<strong class="jxr_keyword">var</strong> pets = store.getPets();
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  			<strong class="jxr_keyword">var</strong> deals = store.getDeals();
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD), pets.size(),
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  				count(deals, DealStage.LEAD), count(deals, DealStage.QUALIFIED), count(deals, DealStage.PROPOSAL), count(deals, DealStage.NEGOTIATION),
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  				<strong class="jxr_keyword">new</strong> ArrayList&lt;&gt;(wonPerDay(store, TREND_DAYS).values()), createdPerDay(store));
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		}
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<em class="jxr_javadoccomment">/** The sum of {@link #createdTrend()}: the trend tile's value. */</em>
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">long</strong> createdRecently() {
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  			<strong class="jxr_keyword">return</strong> createdTrend.stream().mapToLong(Long::longValue).sum();
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		}
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		<em class="jxr_javadoccomment">/** The stat card's value: the amount of deals won over the last seven days. */</em>
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">double</strong> revenueThisWeek() {
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  			<strong class="jxr_keyword">return</strong> round(wonTrend.subList(wonTrend.size() - 7, wonTrend.size()).stream().mapToDouble(Double::doubleValue).sum());
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  		}
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  		<em class="jxr_javadoccomment">/** The stat card's prior: the amount of deals won over the seven days before those. */</em>
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">double</strong> revenueLastWeek() {
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  			<strong class="jxr_keyword">return</strong> round(wonTrend.subList(wonTrend.size() - 14, wonTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		}
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">double</strong> round(<strong class="jxr_keyword">double</strong> v) {
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			<strong class="jxr_keyword">return</strong> Math.round(v * 100) / 100d;
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		}
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> <em class="jxr_javadoccomment">		 * The amount of won deals per day, oldest first, ending today.</em>
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> <em class="jxr_javadoccomment">		 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> <em class="jxr_javadoccomment">		 * A deal counts on the day it reached the won stage.</em>
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> <em class="jxr_javadoccomment">		 * @param store The store.</em>
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> <em class="jxr_javadoccomment">		 * @param days How many days to cover.</em>
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> <em class="jxr_javadoccomment">		 * @return Day ({@code yyyy-MM-dd}) to the sum of won deal amounts, in order.</em>
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Double&gt; wonPerDay(PetStore store, <strong class="jxr_keyword">int</strong> days) {
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 			<strong class="jxr_keyword">var</strong> totals = <strong class="jxr_keyword">new</strong> HashMap&lt;String,Double&gt;();
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> d : store.getDeals())
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 				<strong class="jxr_keyword">if</strong> (d.getStage() == DealStage.WON &amp;&amp; d.getStageChangedAt() != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 					totals.merge(day(d.getStageChangedAt()), d.getAmount(), Double::sum);
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 			<strong class="jxr_keyword">return</strong> perDay(store, days, totals, 0d, QuickStats::round);
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 		}
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> <em class="jxr_javadoccomment">		 * The number of won deals per day, oldest first, ending today.</em>
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> <em class="jxr_javadoccomment">		 * @param store The store.</em>
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> <em class="jxr_javadoccomment">		 * @param days How many days to cover.</em>
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> <em class="jxr_javadoccomment">		 * @return Day ({@code yyyy-MM-dd}) to the number of deals won that day, in order.</em>
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Long&gt; wonCountPerDay(PetStore store, <strong class="jxr_keyword">int</strong> days) {
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 			<strong class="jxr_keyword">var</strong> counts = <strong class="jxr_keyword">new</strong> HashMap&lt;String,Long&gt;();
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> d : store.getDeals())
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 				<strong class="jxr_keyword">if</strong> (d.getStage() == DealStage.WON &amp;&amp; d.getStageChangedAt() != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 					counts.merge(day(d.getStageChangedAt()), 1L, Long::sum);
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			<strong class="jxr_keyword">return</strong> perDay(store, days, counts, 0L, x -&gt; x);
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 		}
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> <em class="jxr_javadoccomment">		 * The number of created deals per day, oldest first, ending today.</em>
+<a class="jxr_linenumber" name="L139" href="#L139">139</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L140" href="#L140">140</a> <em class="jxr_javadoccomment">		 * @param store The store.</em>
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> <em class="jxr_javadoccomment">		 * @param days How many days to cover.</em>
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> <em class="jxr_javadoccomment">		 * @return Day ({@code yyyy-MM-dd}) to the number of deals created that day, in order.</em>
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Long&gt; createdCountPerDay(PetStore store, <strong class="jxr_keyword">int</strong> days) {
+<a class="jxr_linenumber" name="L145" href="#L145">145</a> 			<strong class="jxr_keyword">var</strong> counts = <strong class="jxr_keyword">new</strong> HashMap&lt;String,Long&gt;();
+<a class="jxr_linenumber" name="L146" href="#L146">146</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> d : store.getDeals())
+<a class="jxr_linenumber" name="L147" href="#L147">147</a> 				<strong class="jxr_keyword">if</strong> (d.getCreatedAt() != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L148" href="#L148">148</a> 					counts.merge(day(d.getCreatedAt()), 1L, Long::sum);
+<a class="jxr_linenumber" name="L149" href="#L149">149</a> 			<strong class="jxr_keyword">return</strong> perDay(store, days, counts, 0L, x -&gt; x);
+<a class="jxr_linenumber" name="L150" href="#L150">150</a> 		}
+<a class="jxr_linenumber" name="L151" href="#L151">151</a> 
+<a class="jxr_linenumber" name="L152" href="#L152">152</a> 		<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> <em class="jxr_javadoccomment">		 * The amount won per species, from the lines of won deals.</em>
+<a class="jxr_linenumber" name="L154" href="#L154">154</a> <em class="jxr_javadoccomment">		 *</em>
+<a class="jxr_linenumber" name="L155" href="#L155">155</a> <em class="jxr_javadoccomment">		 * @param store The store.</em>
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> <em class="jxr_javadoccomment">		 * @return Species name to the sum of won line totals, in species order; species with no won lines are left out.</em>
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> <em class="jxr_javadoccomment">		 */</em>
+<a class="jxr_linenumber" name="L158" href="#L158">158</a> 		<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Map&lt;String,Double&gt; wonBySpecies(PetStore store) {
+<a class="jxr_linenumber" name="L159" href="#L159">159</a> 			<strong class="jxr_keyword">var</strong> totals = <strong class="jxr_keyword">new</strong> EnumMap&lt;Species,Double&gt;(Species.<strong class="jxr_keyword">class</strong>);
+<a class="jxr_linenumber" name="L160" href="#L160">160</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> d : store.getDeals())
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> 				<strong class="jxr_keyword">if</strong> (d.getStage() == DealStage.WON)
+<a class="jxr_linenumber" name="L162" href="#L162">162</a> 					<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> l : store.linesByDeal(d.getId()))
+<a class="jxr_linenumber" name="L163" href="#L163">163</a> 						<strong class="jxr_keyword">if</strong> (l.getSpecies() != <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L164" href="#L164">164</a> 							totals.merge(l.getSpecies(), l.getLineTotal(), Double::sum);
+<a class="jxr_linenumber" name="L165" href="#L165">165</a> 			<strong class="jxr_keyword">var</strong> rows = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Double&gt;();
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> 			totals.forEach((k, v) -&gt; rows.put(k.name(), round(v)));
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> 			<strong class="jxr_keyword">return</strong> rows;
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> 		}
+<a class="jxr_linenumber" name="L169" href="#L169">169</a> 
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> &lt;T&gt; Map&lt;String,T&gt; perDay(PetStore store, <strong class="jxr_keyword">int</strong> days, Map&lt;String,T&gt; byDay, T zero, UnaryOperator&lt;T&gt; fix) {
+<a class="jxr_linenumber" name="L171" href="#L171">171</a> 			<strong class="jxr_keyword">var</strong> today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
+<a class="jxr_linenumber" name="L172" href="#L172">172</a> 			<strong class="jxr_keyword">var</strong> rows = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,T&gt;();
+<a class="jxr_linenumber" name="L173" href="#L173">173</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = days - 1; i &gt;= 0; i--) {
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 				<strong class="jxr_keyword">var</strong> day = today.minusDays(i).toString();
+<a class="jxr_linenumber" name="L175" href="#L175">175</a> 				rows.put(day, fix.apply(byDay.getOrDefault(day, zero)));
+<a class="jxr_linenumber" name="L176" href="#L176">176</a> 			}
+<a class="jxr_linenumber" name="L177" href="#L177">177</a> 			<strong class="jxr_keyword">return</strong> rows;
+<a class="jxr_linenumber" name="L178" href="#L178">178</a> 		}
+<a class="jxr_linenumber" name="L179" href="#L179">179</a> 
+<a class="jxr_linenumber" name="L180" href="#L180">180</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String day(Instant at) {
+<a class="jxr_linenumber" name="L181" href="#L181">181</a> 			<strong class="jxr_keyword">return</strong> LocalDate.ofInstant(at, ZoneOffset.UTC).toString();
+<a class="jxr_linenumber" name="L182" href="#L182">182</a> 		}
+<a class="jxr_linenumber" name="L183" href="#L183">183</a> 
+<a class="jxr_linenumber" name="L184" href="#L184">184</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> List&lt;Long&gt; createdPerDay(PetStore store) {
+<a class="jxr_linenumber" name="L185" href="#L185">185</a> 			<strong class="jxr_keyword">return</strong> List.copyOf(createdCountPerDay(store, TREND_DAYS).values());
+<a class="jxr_linenumber" name="L186" href="#L186">186</a> 		}
+<a class="jxr_linenumber" name="L187" href="#L187">187</a> 
+<a class="jxr_linenumber" name="L188" href="#L188">188</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> count(Collection&lt;Pet&gt; pets, <a name="PetStatus" href="../../../../../../org/apache/juneau/petstore/dto/PetStatus.html#PetStatus">PetStatus</a> status) {
+<a class="jxr_linenumber" name="L189" href="#L189">189</a> 			<strong class="jxr_keyword">return</strong> pets.stream().filter(x -&gt; x.getStatus() == status).count();
+<a class="jxr_linenumber" name="L190" href="#L190">190</a> 		}
+<a class="jxr_linenumber" name="L191" href="#L191">191</a> 
+<a class="jxr_linenumber" name="L192" href="#L192">192</a> 		<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">long</strong> count(Collection&lt;Deal&gt; deals, <a name="DealStage" href="../../../../../../org/apache/juneau/petstore/dto/DealStage.html#DealStage">DealStage</a> stage) {
+<a class="jxr_linenumber" name="L193" href="#L193">193</a> 			<strong class="jxr_keyword">return</strong> deals.stream().filter(x -&gt; x.getStage() == stage).count();
+<a class="jxr_linenumber" name="L194" href="#L194">194</a> 		}
+<a class="jxr_linenumber" name="L195" href="#L195">195</a> 	}
+<a class="jxr_linenumber" name="L196" href="#L196">196</a> 
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> 	<em class="jxr_javadoccomment">/** The store strip: three pet status tiles, the open pipeline by stage, and an inventory meter (a tile when there are no pets). */</em>
+<a class="jxr_linenumber" name="L198" href="#L198">198</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> QuickStat[] storeQuickStats(QuickStats qs) {
+<a class="jxr_linenumber" name="L199" href="#L199">199</a> 		<strong class="jxr_keyword">var</strong> inventory = qs.petTotal() &gt; 0
+<a class="jxr_linenumber" name="L200" href="#L200">200</a> 			? QuickStat.meter(<span class="jxr_string">"inventory"</span>, <span class="jxr_string">"Inventory"</span>, qs.available(), qs.petTotal()).text(qs.available() + <span class="jxr_string">" of "</span> + qs.petTotal())
+<a class="jxr_linenumber" name="L201" href="#L201">201</a> 			: QuickStat.of(<span class="jxr_string">"inventory"</span>, <span class="jxr_string">"Inventory"</span>, <span class="jxr_string">"0 of 0"</span>);
+<a class="jxr_linenumber" name="L202" href="#L202">202</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> QuickStat[] {
+<a class="jxr_linenumber" name="L203" href="#L203">203</a> 			QuickStat.of(<span class="jxr_string">"available"</span>, <span class="jxr_string">"Available"</span>, qs.available()),
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 			QuickStat.of(<span class="jxr_string">"pending"</span>, <span class="jxr_string">"Pending"</span>, qs.pending()),
+<a class="jxr_linenumber" name="L205" href="#L205">205</a> 			QuickStat.of(<span class="jxr_string">"sold"</span>, <span class="jxr_string">"Sold"</span>, qs.sold()),
+<a class="jxr_linenumber" name="L206" href="#L206">206</a> 			QuickStat.segmented(<span class="jxr_string">"pipeline"</span>, <span class="jxr_string">"Open pipeline"</span>).segment(<span class="jxr_string">"Lead"</span>, qs.lead())
+<a class="jxr_linenumber" name="L207" href="#L207">207</a> 				.segment(<span class="jxr_string">"Qualified"</span>, qs.qualified(), StatusTone.INFO).segment(<span class="jxr_string">"Proposal"</span>, qs.proposal(), StatusTone.INFO)
+<a class="jxr_linenumber" name="L208" href="#L208">208</a> 				.segment(<span class="jxr_string">"Negotiation"</span>, qs.negotiation(), StatusTone.WARNING),
+<a class="jxr_linenumber" name="L209" href="#L209">209</a> 			inventory,
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 			QuickStat.trend(<span class="jxr_string">"created-trend"</span>, <span class="jxr_string">"Created, last "</span> + QuickStats.TREND_DAYS + <span class="jxr_string">" days"</span>).value(qs.createdRecently()).series(qs.createdTrend())
+<a class="jxr_linenumber" name="L211" href="#L211">211</a> 		};
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 	}
+<a class="jxr_linenumber" name="L213" href="#L213">213</a> 
+<a class="jxr_linenumber" name="L214" href="#L214">214</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L215" href="#L215">215</a> <em class="jxr_javadoccomment">	 * P1 Store.</em>
+<a class="jxr_linenumber" name="L216" href="#L216">216</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L217" href="#L217">217</a> <em class="jxr_javadoccomment">	 * @param qs The tiles.</em>
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> <em class="jxr_javadoccomment">	 * @return The page spec.</em>
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L220" href="#L220">220</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> PageSpec store(QuickStats qs) {
+<a class="jxr_linenumber" name="L221" href="#L221">221</a> 		<strong class="jxr_keyword">return</strong> PageSpec.create().tab(<span class="jxr_string">"store"</span>).toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"datatables-buttons"</span>, <span class="jxr_string">"datatables-export"</span>).init(<span class="jxr_string">"/console/dev/cards/petstore-cards.js"</span>)
+<a class="jxr_linenumber" name="L222" href="#L222">222</a> 			.html(<span class="jxr_string">"welcome"</span>, <span class="jxr_string">"Welcome to the petstore"</span>, <span class="jxr_string">""</span><span class="jxr_string">"
+<a class="jxr_linenumber" name="L223" href="#L223">223</a> 				&lt;div class=<span class="jxr_string">"jc-prose"</span>&gt;&lt;p&gt;Browse pets and deals, and review what changed. Every page here is built from the same
+<a class="jxr_linenumber" name="L224" href="#L224">224</a> 				Juneau console pieces your own app can use.&lt;/p&gt;
+<a class="jxr_linenumber" name="L225" href="#L225">225</a> 				&lt;p data-slot=<span class="jxr_string">"welcome-note"</span>&gt;Signed in as a guest.&lt;/p&gt;&lt;/div&gt;<span class="jxr_string">""</span><span class="jxr_string">")
+<a class="jxr_linenumber" name="L226" href="#L226">226</a> 			.card(StatDef.create(<span class="jxr_string">"revenue-stat"</span>).title(<span class="jxr_string">"Revenue, last 7 days"</span>).value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.wonTrend()).toCardSpec())
+<a class="jxr_linenumber" name="L227" href="#L227">227</a> 			.card(SwitcherDef.create(<span class="jxr_string">"store-sw"</span>).style(SwitcherDef.STYLE_SLIDER).initialView(<span class="jxr_string">"recent"</span>)
+<a class="jxr_linenumber" name="L228" href="#L228">228</a> 				.view(<span class="jxr_string">"recent"</span>, <span class="jxr_string">"Recent deals"</span>, v -&gt; v.section(SwitcherCards.table(recentDeals(qs))))
+<a class="jxr_linenumber" name="L229" href="#L229">229</a> 				.view(<span class="jxr_string">"revenue"</span>, <span class="jxr_string">"Revenue"</span>, v -&gt; v
+<a class="jxr_linenumber" name="L230" href="#L230">230</a> 					.section(<span class="jxr_string">"chart"</span>, <span class="jxr_string">"Chart"</span>, ChartDef.line(<span class="jxr_string">"revenue-chart"</span>).src(<span class="jxr_string">"/console/store/stats/revenue"</span>)
+<a class="jxr_linenumber" name="L231" href="#L231">231</a> 						.x(<span class="jxr_string">"day"</span>, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"Day"</span>).series(<span class="jxr_string">"revenue"</span>, <span class="jxr_string">"Revenue"</span>).a11y(<span class="jxr_string">"Line chart of won deal amounts per day"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
+<a class="jxr_linenumber" name="L232" href="#L232">232</a> 					.section(<span class="jxr_string">"species"</span>, <span class="jxr_string">"By species"</span>, ChartDef.treemap(<span class="jxr_string">"won-map"</span>).src(<span class="jxr_string">"/console/store/stats/won-species"</span>)
+<a class="jxr_linenumber" name="L233" href="#L233">233</a> 						.groupBy(<span class="jxr_string">"species"</span>).label(<span class="jxr_string">"species"</span>).size(<span class="jxr_string">"total"</span>).dataTab().a11y(<span class="jxr_string">"Treemap of won line totals by species"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
+<a class="jxr_linenumber" name="L234" href="#L234">234</a> 					.section(<span class="jxr_string">"data"</span>, <span class="jxr_string">"Data"</span>, dataCard(<span class="jxr_string">"revenue-data"</span>, <span class="jxr_string">"/console/store/stats/revenue"</span>, <span class="jxr_string">"day"</span>, <span class="jxr_string">"Day"</span>, <span class="jxr_string">"revenue"</span>, <span class="jxr_string">"Revenue"</span>).body(<span class="jxr_string">"columns"</span>, revenueColumns()))
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 					.initialSection(<span class="jxr_string">"chart"</span>))
+<a class="jxr_linenumber" name="L236" href="#L236">236</a> 				.view(<span class="jxr_string">"deals"</span>, <span class="jxr_string">"Deals"</span>, v -&gt; v
+<a class="jxr_linenumber" name="L237" href="#L237">237</a> 					.section(<span class="jxr_string">"chart"</span>, <span class="jxr_string">"Chart"</span>, ChartDef.line(<span class="jxr_string">"deals-trend"</span>).src(<span class="jxr_string">"/console/store/stats/daily"</span>)
+<a class="jxr_linenumber" name="L238" href="#L238">238</a> 						.x(<span class="jxr_string">"day"</span>, <strong class="jxr_keyword">null</strong>, <span class="jxr_string">"Day"</span>).series(<span class="jxr_string">"created"</span>, <span class="jxr_string">"Created"</span>).series(<span class="jxr_string">"won"</span>, <span class="jxr_string">"Won"</span>, <span class="jxr_string">"ok"</span>)
+<a class="jxr_linenumber" name="L239" href="#L239">239</a> 						.a11y(<span class="jxr_string">"Line chart of deals created and won per day"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
+<a class="jxr_linenumber" name="L240" href="#L240">240</a> 					.section(<span class="jxr_string">"data"</span>, <span class="jxr_string">"Data"</span>, dataCard(<span class="jxr_string">"deals-data"</span>, <span class="jxr_string">"/console/store/stats/daily"</span>, <span class="jxr_string">"day"</span>, <span class="jxr_string">"Day"</span>, <span class="jxr_string">"created"</span>, <span class="jxr_string">"Created"</span>, <span class="jxr_string">"won"</span>, <span class="jxr_string">"Won"</span>))
+<a class="jxr_linenumber" name="L241" href="#L241">241</a> 					.initialSection(<span class="jxr_string">"chart"</span>))
+<a class="jxr_linenumber" name="L242" href="#L242">242</a> 				.view(<span class="jxr_string">"pipeline"</span>, <span class="jxr_string">"Pipeline"</span>, v -&gt; v.section(ChartDef.bar(<span class="jxr_string">"by-stage"</span>).src(<span class="jxr_string">"/console/store/stats/pipeline"</span>)
+<a class="jxr_linenumber" name="L243" href="#L243">243</a> 					.x(<span class="jxr_string">"stage"</span>).series(<span class="jxr_string">"count"</span>, <span class="jxr_string">"Deals"</span>).dataTab().a11y(<span class="jxr_string">"Bar chart of open deals by stage"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec()))
+<a class="jxr_linenumber" name="L244" href="#L244">244</a> 				.view(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"Pets"</span>, v -&gt; v
+<a class="jxr_linenumber" name="L245" href="#L245">245</a> 					.section(<span class="jxr_string">"species"</span>, <span class="jxr_string">"Species"</span>, ChartDef.donut(<span class="jxr_string">"by-species"</span>).src(<span class="jxr_string">"/console/store/stats/species"</span>)
+<a class="jxr_linenumber" name="L246" href="#L246">246</a> 						.label(<span class="jxr_string">"species"</span>).value(<span class="jxr_string">"count"</span>).center(<span class="jxr_string">"total"</span>).dataTab().a11y(<span class="jxr_string">"Donut chart of pets by species"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
+<a class="jxr_linenumber" name="L247" href="#L247">247</a> 					.section(<span class="jxr_string">"status"</span>, <span class="jxr_string">"Status"</span>, ChartDef.bar(<span class="jxr_string">"by-status"</span>).src(<span class="jxr_string">"/console/store/stats/status"</span>)
+<a class="jxr_linenumber" name="L248" href="#L248">248</a> 						.x(<span class="jxr_string">"status"</span>).series(<span class="jxr_string">"count"</span>, <span class="jxr_string">"Pets"</span>).dataTab().a11y(<span class="jxr_string">"Bar chart of pets by status"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
+<a class="jxr_linenumber" name="L249" href="#L249">249</a> 					.section(<span class="jxr_string">"treemap"</span>, <span class="jxr_string">"Treemap"</span>, ChartDef.treemap(<span class="jxr_string">"pets-map"</span>).src(<span class="jxr_string">"/console/store/stats/pets"</span>)
+<a class="jxr_linenumber" name="L250" href="#L250">250</a> 						.groupBy(<span class="jxr_string">"species"</span>, <span class="jxr_string">"status"</span>).label(<span class="jxr_string">"name"</span>)
+<a class="jxr_linenumber" name="L251" href="#L251">251</a> 						.colorBy(<span class="jxr_string">"status"</span>, ChartDef.legendItem(<span class="jxr_string">"AVAILABLE"</span>, <span class="jxr_string">"Available"</span>, <span class="jxr_string">"ok"</span>),
+<a class="jxr_linenumber" name="L252" href="#L252">252</a> 							ChartDef.legendItem(<span class="jxr_string">"PENDING"</span>, <span class="jxr_string">"Pending"</span>, <span class="jxr_string">"warning"</span>),
+<a class="jxr_linenumber" name="L253" href="#L253">253</a> 							ChartDef.legendItem(<span class="jxr_string">"SOLD"</span>, <span class="jxr_string">"Sold"</span>, <strong class="jxr_keyword">null</strong>))
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 						.tileFields(<span class="jxr_string">"id"</span>, <span class="jxr_string">"name"</span>, <span class="jxr_string">"species"</span>, <span class="jxr_string">"status"</span>)
+<a class="jxr_linenumber" name="L255" href="#L255">255</a> 						.onClickAction(PetsPageBuilders.editPetAction(OnSuccess.REDRAW)).dataTab().a11y(<span class="jxr_string">"Treemap of pets grouped by species and status"</span>, <strong class="jxr_keyword">true</strong>).toCardSpec())
+<a class="jxr_linenumber" name="L256" href="#L256">256</a> 					.initialSection(<span class="jxr_string">"species"</span>))
+<a class="jxr_linenumber" name="L257" href="#L257">257</a> 				.view(<span class="jxr_string">"hours"</span>, <span class="jxr_string">"Store hours"</span>, v -&gt; v.section(CardSpec.html(<span class="jxr_string">"hours"</span>).title(<span class="jxr_string">"Store hours"</span>).src(<span class="jxr_string">"/console/store/fragments/hours"</span>)))
+<a class="jxr_linenumber" name="L258" href="#L258">258</a> 				.toCardSpec());
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 	}
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 	<em class="jxr_javadoccomment">/** The Recent deals table: ribbon and the quick-stat strip. */</em>
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> TableSpec recentDeals(QuickStats qs) {
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 		<strong class="jxr_keyword">return</strong> TableSpec.create(<span class="jxr_string">"stats"</span>).rowType(<span class="jxr_string">"Deal"</span>).dataMode(DataMode.CLIENT).dataUrl(<span class="jxr_string">"/console/store/recent-deals"</span>)
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 				.columns(
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 					Column.create(<span class="jxr_string">"name"</span>).label(<span class="jxr_string">"Deal"</span>).href(<span class="jxr_string">"/console/deals/{id}/summary"</span>),
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 					Column.create(<span class="jxr_string">"stage"</span>).label(<span class="jxr_string">"Stage"</span>).render(PillRenders.dealStage()),
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 					Column.create(<span class="jxr_string">"amount"</span>).label(<span class="jxr_string">"Amount (USD)"</span>).render(Render.of(<span class="jxr_string">"decimal"</span>).meta(<span class="jxr_string">"places"</span>, 2)),
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 					Column.create(<span class="jxr_string">"createdAt"</span>).label(<span class="jxr_string">"Created"</span>).render(<span class="jxr_string">"date"</span>))
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 				.columnConfig(<strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 				.ribbon(Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>).exportOptional(<span class="jxr_string">"excel"</span>, <span class="jxr_string">"pdf"</span>).build())
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 				.quickStats(<span class="jxr_string">"store"</span>, storeQuickStats(qs));
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 	}
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 	<em class="jxr_javadoccomment">/** The revenue data columns: the day, the revenue and a spark cell drawn from the trailing seven days. */</em>
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> List&lt;Map&lt;String,Object&gt;&gt; revenueColumns() {
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 		<strong class="jxr_keyword">return</strong> List.of(
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 			<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, <span class="jxr_string">"day"</span>, <span class="jxr_string">"label"</span>, <span class="jxr_string">"Day"</span>)),
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 			<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, <span class="jxr_string">"revenue"</span>, <span class="jxr_string">"label"</span>, <span class="jxr_string">"Revenue"</span>)),
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 			<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, <span class="jxr_string">"trend"</span>, <span class="jxr_string">"label"</span>, <span class="jxr_string">"7-day trend"</span>, <span class="jxr_string">"render"</span>, Map.of(<span class="jxr_string">"id"</span>, <span class="jxr_string">"spark"</span>))));
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 	}
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 	<em class="jxr_javadoccomment">/** A datatables card for a nested switcher view: client-side rows from {@code dataUrl}, one plain column per {@code key,label} pair. */</em>
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <a name="CardSpec" href="../../../../../../org/apache/juneau/console/freemarker/CardSpec.html#CardSpec">CardSpec</a> dataCard(String id, String dataUrl, String...keyLabelPairs) {
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 		<strong class="jxr_keyword">var</strong> columns = <strong class="jxr_keyword">new</strong> ArrayList&lt;Map&lt;String,Object&gt;&gt;();
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; keyLabelPairs.length; i += 2)
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 			columns.add(<strong class="jxr_keyword">new</strong> LinkedHashMap&lt;&gt;(Map.of(<span class="jxr_string">"key"</span>, keyLabelPairs[i], <span class="jxr_string">"label"</span>, keyLabelPairs[i + 1])));
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 		<strong class="jxr_keyword">return</strong> CardSpec.of(<span class="jxr_string">"datatables"</span>, id).body(<span class="jxr_string">"dataMode"</span>, <span class="jxr_string">"client"</span>).body(<span class="jxr_string">"dataUrl"</span>, dataUrl).body(<span class="jxr_string">"columns"</span>, columns);
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 	}
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

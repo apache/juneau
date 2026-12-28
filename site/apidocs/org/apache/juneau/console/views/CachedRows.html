@@ -239,7 +239,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_SNAPSHOTS_PER_HOUR">
 <h3>DEFAULT_SNAPSHOTS_PER_HOUR</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-77">DEFAULT_SNAPSHOTS_PER_HOUR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-80">DEFAULT_SNAPSHOTS_PER_HOUR</a></span></div>
 <div class="block">Default for <a href="#snapshotsPerHour(int)"><code>snapshotsPerHour(int)</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -262,7 +262,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)">
 <h3>of</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-136">of</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-141">of</a></span><wbr><span class="parameters">(<a href="../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
  <a href="TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;spec)</span></div>
 <div class="block">Creates the helper over the given (already pre-filtered) session.</div>
 <dl class="notes">
@@ -279,7 +279,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="invalidate(java.lang.String)">
 <h3>invalidate</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-148">invalidate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tableId)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-153">invalidate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tableId)</span></div>
 <div class="block">Bumps the epoch of a table so every browser discards its copy and reloads.
 
  <p>
@@ -293,7 +293,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tenantGuard(java.util.function.UnaryOperator)">
 <h3>tenantGuard</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-158">tenantGuard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-163">tenantGuard</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</span></div>
 <div class="block">Adds a condition every read must also satisfy (for example a tenant filter).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -306,7 +306,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="secret(byte[])">
 <h3>secret</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-170">secret</a></span><wbr><span class="parameters">(byte[]&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-175">secret</a></span><wbr><span class="parameters">(byte[]&nbsp;value)</span></div>
 <div class="block">Sets the key that signs the cache scope.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -321,7 +321,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tenant(java.util.function.Function)">
 <h3>tenant</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-183">tenant</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-188">tenant</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
 <div class="block">Sets how the tenant is read from the principal, so one user in two tenants gets two copies.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -334,7 +334,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="scope(java.util.function.Function)">
 <h3>scope</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-195">scope</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-200">scope</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</span></div>
 <div class="block">Sets a tag that changes whenever the principal's visibility of this table changes (a role, a permission set), so
  the browser drops a copy made under the old permissions.</div>
 <dl class="notes">
@@ -348,7 +348,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="changes(org.apache.juneau.console.views.ChangeSource)">
 <h3>changes</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-206">changes</a></span><wbr><span class="parameters">(<a href="ChangeSource.html" title="interface in org.apache.juneau.console.views">ChangeSource</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-211">changes</a></span><wbr><span class="parameters">(<a href="ChangeSource.html" title="interface in org.apache.juneau.console.views">ChangeSource</a>&nbsp;value)</span></div>
 <div class="block">Sets the source of row changes that backs <a href="#since(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)"><code>since(org.apache.juneau.rest.server.RestRequest, org.apache.juneau.rest.server.RestResponse)</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -361,7 +361,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="limiter(org.apache.juneau.console.views.ExportLimiter)">
 <h3>limiter</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-217">limiter</a></span><wbr><span class="parameters">(<a href="ExportLimiter.html" title="class in org.apache.juneau.console.views">ExportLimiter</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-222">limiter</a></span><wbr><span class="parameters">(<a href="ExportLimiter.html" title="class in org.apache.juneau.console.views">ExportLimiter</a>&nbsp;value)</span></div>
 <div class="block">Sets the limiter that admits one running snapshot per principal per table.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -374,7 +374,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="snapshotsPerHour(int)">
 <h3>snapshotsPerHour</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-228">snapshotsPerHour</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-233">snapshotsPerHour</a></span><wbr><span class="parameters">(int&nbsp;value)</span></div>
 <div class="block">Sets how many snapshots one principal may start per hour on this table.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -387,7 +387,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="audit(java.util.function.BiConsumer)">
 <h3>audit</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-241">audit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BiConsumer.html" title="class or interface in java.util.function" class="external-link">BiConsumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-246">audit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BiConsumer.html" title="class or interface in java.util.function" class="external-link">BiConsumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;&nbsp;value)</span></div>
 <div class="block">Sets a listener told of each request, for an audit trail.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -400,7 +400,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="ownSession()">
 <h3>ownSession</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-251">ownSession</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-256">ownSession</a></span>()</div>
 <div class="block">Makes this helper close the session when each call ends.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -411,7 +411,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="head(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>head</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-273">head</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-278">head</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span></div>
 <div class="block">Answers the head request.</div>
 <dl class="notes">
@@ -426,7 +426,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="snapshot(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>snapshot</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-308">snapshot</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-313">snapshot</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Streams the snapshot as NDJSON.
@@ -449,7 +449,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="since(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)">
 <h3>since</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-377">since</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/CachedRows.html#line-381">since</a></span><wbr><span class="parameters">(<a href="../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
  <a href="../../rest/server/RestResponse.html" title="class in org.apache.juneau.rest.server">RestResponse</a>&nbsp;res)</span>
              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Streams the changes since a watermark as NDJSON.

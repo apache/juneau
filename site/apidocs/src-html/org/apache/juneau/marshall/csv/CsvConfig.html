@@ -58,7 +58,31 @@
 <span class="source-line-no">045</span><span id="line-45">    * @return The annotation value.</span>
 <span class="source-line-no">046</span><span id="line-46">    */</span>
 <span class="source-line-no">047</span><span id="line-47">   int rank() default 0;</span>
-<span class="source-line-no">048</span><span id="line-48">}</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">   /**</span>
+<span class="source-line-no">050</span><span id="line-50">    * Comment line prefix.</span>
+<span class="source-line-no">051</span><span id="line-51">    *</span>
+<span class="source-line-no">052</span><span id="line-52">    * &lt;p&gt;</span>
+<span class="source-line-no">053</span><span id="line-53">    * When set, any physical line that begins with this prefix at the first column of a record is skipped by the parser.</span>
+<span class="source-line-no">054</span><span id="line-54">    *</span>
+<span class="source-line-no">055</span><span id="line-55">    * &lt;ul class='values'&gt;</span>
+<span class="source-line-no">056</span><span id="line-56">    *    &lt;li&gt;A prefix such as &lt;js&gt;"#"&lt;/js&gt;.</span>
+<span class="source-line-no">057</span><span id="line-57">    *    &lt;li&gt;An empty string (default) disables comment lines.</span>
+<span class="source-line-no">058</span><span id="line-58">    * &lt;/ul&gt;</span>
+<span class="source-line-no">059</span><span id="line-59">    *</span>
+<span class="source-line-no">060</span><span id="line-60">    * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">061</span><span id="line-61">    *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">062</span><span id="line-62">    *       Supports &lt;a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver"&gt;VarResolver.DEFAULT&lt;/a&gt; (e.g. &lt;js&gt;"${C:myConfigVar}"&lt;/js&gt;).</span>
+<span class="source-line-no">063</span><span id="line-63">    * &lt;/ul&gt;</span>
+<span class="source-line-no">064</span><span id="line-64">    *</span>
+<span class="source-line-no">065</span><span id="line-65">    * &lt;h4 class='section'&gt;See Also:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">066</span><span id="line-66">    *    &lt;li class='jm'&gt;{@link CsvParser.Builder#commentPrefix(String)}</span>
+<span class="source-line-no">067</span><span id="line-67">    * &lt;/ul&gt;</span>
+<span class="source-line-no">068</span><span id="line-68">    *</span>
+<span class="source-line-no">069</span><span id="line-69">    * @return The annotation value.</span>
+<span class="source-line-no">070</span><span id="line-70">    */</span>
+<span class="source-line-no">071</span><span id="line-71">   String commentPrefix() default "";</span>
+<span class="source-line-no">072</span><span id="line-72">}</span>
 
 
 

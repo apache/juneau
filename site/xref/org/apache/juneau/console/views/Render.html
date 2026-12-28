@@ -40,7 +40,7 @@
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> * {@code juneau-renders.js} registry looks up {@link #id} and invokes the matching renderer, passing the</em>
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * {@link #meta} map through as per-column context (and painting {@link #popover}, when present, from row data</em>
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * already on the client).  Typed factories exist for the renderers that take structured metadata:</em>
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * {@link #progress(int)}, {@link #pill(String)} and {@link #spark()}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})</em>
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * {@link #progress(int)}, {@link #pill(String)}, {@link #spark()} and {@link #editSelect(String,String)}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})</em>
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * honor {@code meta.popup}: {@code off} disables the local/California hover popup; {@code ts-zulu} defaults</em>
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * the popup on, {@code datetime} defaults it off.</em>
 <a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> *</em>
@@ -479,18 +479,116 @@
 <a class="jxr_linenumber" name="L471" href="#L471">471</a> 		<strong class="jxr_keyword">return</strong> meta(<span class="jxr_string">"maxPoints"</span>, value);
 <a class="jxr_linenumber" name="L472" href="#L472">472</a> 	}
 <a class="jxr_linenumber" name="L473" href="#L473">473</a> 
-<a class="jxr_linenumber" name="L474" href="#L474">474</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Set&lt;String&gt; SPARK_KINDS = <strong class="jxr_keyword">new</strong> LinkedHashSet&lt;&gt;(List.of(<span class="jxr_string">"line"</span>, <span class="jxr_string">"area"</span>, <span class="jxr_string">"bar"</span>));
-<a class="jxr_linenumber" name="L475" href="#L475">475</a> 
-<a class="jxr_linenumber" name="L476" href="#L476">476</a> 	<em class="jxr_javadoccomment">/** A whole-number bound goes on the wire as an integer ({@code 0}, not {@code 0.0}). */</em>
-<a class="jxr_linenumber" name="L477" href="#L477">477</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Number bound(<strong class="jxr_keyword">double</strong> value) {
-<a class="jxr_linenumber" name="L478" href="#L478">478</a> 		<strong class="jxr_keyword">return</strong> value == Math.rint(value) &amp;&amp; Math.abs(value) &lt; 1e15 ? (Number)Long.valueOf((<strong class="jxr_keyword">long</strong>)value) : (Number)Double.valueOf(value);
-<a class="jxr_linenumber" name="L479" href="#L479">479</a> 	}
-<a class="jxr_linenumber" name="L480" href="#L480">480</a> 
-<a class="jxr_linenumber" name="L481" href="#L481">481</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> requireSpark(String method) {
-<a class="jxr_linenumber" name="L482" href="#L482">482</a> 		<strong class="jxr_keyword">if</strong> (! eq(id, <span class="jxr_string">"spark"</span>))
-<a class="jxr_linenumber" name="L483" href="#L483">483</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(method + <span class="jxr_string">"(...) is only valid on a spark renderer, not '"</span> + id + <span class="jxr_string">"'"</span>);
-<a class="jxr_linenumber" name="L484" href="#L484">484</a> 	}
-<a class="jxr_linenumber" name="L485" href="#L485">485</a> }
+<a class="jxr_linenumber" name="L474" href="#L474">474</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L475" href="#L475">475</a> <em class="jxr_javadoccomment">	 * Creates an {@code edit} renderer whose pencil swaps the cell for a drop-down and commits through a row action.</em>
+<a class="jxr_linenumber" name="L476" href="#L476">476</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L477" href="#L477">477</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L478" href="#L478">478</a> <em class="jxr_javadoccomment">	 * Emits {@code {id:"edit", meta:{action, column, input:"select"}}}.  The pencil shows only on rows where the action's</em>
+<a class="jxr_linenumber" name="L479" href="#L479">479</a> <em class="jxr_javadoccomment">	 * {@code visibleWhen} passes, and is disabled with the reason when its {@code enabledWhen} fails; the commit sends</em>
+<a class="jxr_linenumber" name="L480" href="#L480">480</a> <em class="jxr_javadoccomment">	 * {@code {fields:{&lt;column&gt;:&lt;chosen value&gt;}}} through the action, and a server refusal stays in the editor.  Chain</em>
+<a class="jxr_linenumber" name="L481" href="#L481">481</a> <em class="jxr_javadoccomment">	 * {@link #options(String...)} or {@link #options(Map)} for one list shared by every row, and</em>
+<a class="jxr_linenumber" name="L482" href="#L482">482</a> <em class="jxr_javadoccomment">	 * {@link #optionsField(String)} for a list that comes from each row.</em>
+<a class="jxr_linenumber" name="L483" href="#L483">483</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L484" href="#L484">484</a> <em class="jxr_javadoccomment">	 * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</em>
+<a class="jxr_linenumber" name="L485" href="#L485">485</a> <em class="jxr_javadoccomment">	 * &lt;p class='bjava'&gt;</em>
+<a class="jxr_linenumber" name="L486" href="#L486">486</a> <em class="jxr_javadoccomment">	 * 	&lt;jc&gt;// Renders as {id:"edit",meta:{action:"set-stage",column:"stage",input:"select",optionsField:"stageOptions"}}.&lt;/jc&gt;</em>
+<a class="jxr_linenumber" name="L487" href="#L487">487</a> <em class="jxr_javadoccomment">	 * 	Render &lt;jv&gt;r&lt;/jv&gt; = Render.&lt;jsm&gt;editSelect&lt;/jsm&gt;(&lt;js&gt;"set-stage"&lt;/js&gt;, &lt;js&gt;"stage"&lt;/js&gt;).optionsField(&lt;js&gt;"stageOptions"&lt;/js&gt;);</em>
+<a class="jxr_linenumber" name="L488" href="#L488">488</a> <em class="jxr_javadoccomment">	 * &lt;/p&gt;</em>
+<a class="jxr_linenumber" name="L489" href="#L489">489</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L490" href="#L490">490</a> <em class="jxr_javadoccomment">	 * @param action The {@code rowActions} id the edit commits through.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
+<a class="jxr_linenumber" name="L491" href="#L491">491</a> <em class="jxr_javadoccomment">	 * @param column The row field the chosen value is sent as.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
+<a class="jxr_linenumber" name="L492" href="#L492">492</a> <em class="jxr_javadoccomment">	 * @return A new {@link Render}.</em>
+<a class="jxr_linenumber" name="L493" href="#L493">493</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L494" href="#L494">494</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> Render editSelect(String action, String column) {
+<a class="jxr_linenumber" name="L495" href="#L495">495</a> 		<strong class="jxr_keyword">if</strong> (ib(action) || ib(column))
+<a class="jxr_linenumber" name="L496" href="#L496">496</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"editSelect(action, column) requires a non-blank action and column"</span>);
+<a class="jxr_linenumber" name="L497" href="#L497">497</a> 		<strong class="jxr_keyword">return</strong> of(<span class="jxr_string">"edit"</span>).meta(<span class="jxr_string">"action"</span>, action).meta(<span class="jxr_string">"column"</span>, column).meta(<span class="jxr_string">"input"</span>, <span class="jxr_string">"select"</span>);
+<a class="jxr_linenumber" name="L498" href="#L498">498</a> 	}
+<a class="jxr_linenumber" name="L499" href="#L499">499</a> 
+<a class="jxr_linenumber" name="L500" href="#L500">500</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L501" href="#L501">501</a> <em class="jxr_javadoccomment">	 * Sets the list every row of an {@code edit} select offers; each value is also its label.</em>
+<a class="jxr_linenumber" name="L502" href="#L502">502</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L503" href="#L503">503</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L504" href="#L504">504</a> <em class="jxr_javadoccomment">	 * Emits {@code meta.options} as an array of strings.  A row's own list (see {@link #optionsField(String)}) wins over</em>
+<a class="jxr_linenumber" name="L505" href="#L505">505</a> <em class="jxr_javadoccomment">	 * this one.</em>
+<a class="jxr_linenumber" name="L506" href="#L506">506</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L507" href="#L507">507</a> <em class="jxr_javadoccomment">	 * @param values The values, in display order.  Must not be empty, and must not hold a &lt;jk&gt;null&lt;/jk&gt;.</em>
+<a class="jxr_linenumber" name="L508" href="#L508">508</a> <em class="jxr_javadoccomment">	 * @return This object.</em>
+<a class="jxr_linenumber" name="L509" href="#L509">509</a> <em class="jxr_javadoccomment">	 * @throws IllegalStateException If this is not an {@code edit} renderer.</em>
+<a class="jxr_linenumber" name="L510" href="#L510">510</a> <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If {@code values} is empty or holds a &lt;jk&gt;null&lt;/jk&gt;.</em>
+<a class="jxr_linenumber" name="L511" href="#L511">511</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L512" href="#L512">512</a> 	<strong class="jxr_keyword">public</strong> Render options(String...values) {
+<a class="jxr_linenumber" name="L513" href="#L513">513</a> 		requireEdit(<span class="jxr_string">"options"</span>);
+<a class="jxr_linenumber" name="L514" href="#L514">514</a> 		<strong class="jxr_keyword">if</strong> (values == <strong class="jxr_keyword">null</strong> || values.length == 0 || Arrays.stream(values).anyMatch(Objects::isNull))
+<a class="jxr_linenumber" name="L515" href="#L515">515</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"options(values) requires at least one value and no nulls"</span>);
+<a class="jxr_linenumber" name="L516" href="#L516">516</a> 		<strong class="jxr_keyword">return</strong> meta(<span class="jxr_string">"options"</span>, List.of(values));
+<a class="jxr_linenumber" name="L517" href="#L517">517</a> 	}
+<a class="jxr_linenumber" name="L518" href="#L518">518</a> 
+<a class="jxr_linenumber" name="L519" href="#L519">519</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L520" href="#L520">520</a> <em class="jxr_javadoccomment">	 * Sets the list every row of an {@code edit} select offers, with a label for each value.</em>
+<a class="jxr_linenumber" name="L521" href="#L521">521</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L522" href="#L522">522</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L523" href="#L523">523</a> <em class="jxr_javadoccomment">	 * Emits {@code meta.options} as an array of {@code {value, label}} pairs, in the map's iteration order: the editor</em>
+<a class="jxr_linenumber" name="L524" href="#L524">524</a> <em class="jxr_javadoccomment">	 * shows the label and sends the value.  Use a {@link LinkedHashMap} to keep an order.</em>
+<a class="jxr_linenumber" name="L525" href="#L525">525</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L526" href="#L526">526</a> <em class="jxr_javadoccomment">	 * @param valuesToLabels The value-to-label pairs.  Must not be empty, and must not hold a &lt;jk&gt;null&lt;/jk&gt; value or label.</em>
+<a class="jxr_linenumber" name="L527" href="#L527">527</a> <em class="jxr_javadoccomment">	 * @return This object.</em>
+<a class="jxr_linenumber" name="L528" href="#L528">528</a> <em class="jxr_javadoccomment">	 * @throws IllegalStateException If this is not an {@code edit} renderer.</em>
+<a class="jxr_linenumber" name="L529" href="#L529">529</a> <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If the map is empty or holds a &lt;jk&gt;null&lt;/jk&gt;.</em>
+<a class="jxr_linenumber" name="L530" href="#L530">530</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L531" href="#L531">531</a> 	<strong class="jxr_keyword">public</strong> Render options(Map&lt;String,String&gt; valuesToLabels) {
+<a class="jxr_linenumber" name="L532" href="#L532">532</a> 		requireEdit(<span class="jxr_string">"options"</span>);
+<a class="jxr_linenumber" name="L533" href="#L533">533</a> 		<strong class="jxr_keyword">if</strong> (valuesToLabels == <strong class="jxr_keyword">null</strong> || valuesToLabels.isEmpty())
+<a class="jxr_linenumber" name="L534" href="#L534">534</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"options(map) requires at least one value"</span>);
+<a class="jxr_linenumber" name="L535" href="#L535">535</a> 		<strong class="jxr_keyword">var</strong> list = <strong class="jxr_keyword">new</strong> ArrayList&lt;Map&lt;String,Object&gt;&gt;();
+<a class="jxr_linenumber" name="L536" href="#L536">536</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> e : valuesToLabels.entrySet()) {
+<a class="jxr_linenumber" name="L537" href="#L537">537</a> 			<strong class="jxr_keyword">if</strong> (e.getKey() == <strong class="jxr_keyword">null</strong> || e.getValue() == <strong class="jxr_keyword">null</strong>)
+<a class="jxr_linenumber" name="L538" href="#L538">538</a> 				<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"options(map) must not hold a null value or label"</span>);
+<a class="jxr_linenumber" name="L539" href="#L539">539</a> 			<strong class="jxr_keyword">var</strong> pair = <strong class="jxr_keyword">new</strong> LinkedHashMap&lt;String,Object&gt;();
+<a class="jxr_linenumber" name="L540" href="#L540">540</a> 			pair.put(<span class="jxr_string">"value"</span>, e.getKey());
+<a class="jxr_linenumber" name="L541" href="#L541">541</a> 			pair.put(<span class="jxr_string">"label"</span>, e.getValue());
+<a class="jxr_linenumber" name="L542" href="#L542">542</a> 			list.add(pair);
+<a class="jxr_linenumber" name="L543" href="#L543">543</a> 		}
+<a class="jxr_linenumber" name="L544" href="#L544">544</a> 		<strong class="jxr_keyword">return</strong> meta(<span class="jxr_string">"options"</span>, list);
+<a class="jxr_linenumber" name="L545" href="#L545">545</a> 	}
+<a class="jxr_linenumber" name="L546" href="#L546">546</a> 
+<a class="jxr_linenumber" name="L547" href="#L547">547</a> 	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L548" href="#L548">548</a> <em class="jxr_javadoccomment">	 * Names the row field that holds the list this row's {@code edit} select offers.</em>
+<a class="jxr_linenumber" name="L549" href="#L549">549</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L550" href="#L550">550</a> <em class="jxr_javadoccomment">	 * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L551" href="#L551">551</a> <em class="jxr_javadoccomment">	 * Emits {@code meta.optionsField}.  The field holds an array of strings or {@code {value, label}} pairs, so each row</em>
+<a class="jxr_linenumber" name="L552" href="#L552">552</a> <em class="jxr_javadoccomment">	 * can offer its own choices.  A row whose field holds an empty array shows no pencil at all, and a row without the</em>
+<a class="jxr_linenumber" name="L553" href="#L553">553</a> <em class="jxr_javadoccomment">	 * field falls back to the shared {@link #options(String...) options}.</em>
+<a class="jxr_linenumber" name="L554" href="#L554">554</a> <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L555" href="#L555">555</a> <em class="jxr_javadoccomment">	 * @param rowField The row field name.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
+<a class="jxr_linenumber" name="L556" href="#L556">556</a> <em class="jxr_javadoccomment">	 * @return This object.</em>
+<a class="jxr_linenumber" name="L557" href="#L557">557</a> <em class="jxr_javadoccomment">	 * @throws IllegalStateException If this is not an {@code edit} renderer.</em>
+<a class="jxr_linenumber" name="L558" href="#L558">558</a> <em class="jxr_javadoccomment">	 * @throws IllegalArgumentException If {@code rowField} is &lt;jk&gt;null&lt;/jk&gt; or blank.</em>
+<a class="jxr_linenumber" name="L559" href="#L559">559</a> <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L560" href="#L560">560</a> 	<strong class="jxr_keyword">public</strong> Render optionsField(String rowField) {
+<a class="jxr_linenumber" name="L561" href="#L561">561</a> 		requireEdit(<span class="jxr_string">"optionsField"</span>);
+<a class="jxr_linenumber" name="L562" href="#L562">562</a> 		<strong class="jxr_keyword">if</strong> (ib(rowField))
+<a class="jxr_linenumber" name="L563" href="#L563">563</a> 			<strong class="jxr_keyword">throw</strong> iaex(<span class="jxr_string">"optionsField(rowField) requires a non-blank row field"</span>);
+<a class="jxr_linenumber" name="L564" href="#L564">564</a> 		<strong class="jxr_keyword">return</strong> meta(<span class="jxr_string">"optionsField"</span>, rowField);
+<a class="jxr_linenumber" name="L565" href="#L565">565</a> 	}
+<a class="jxr_linenumber" name="L566" href="#L566">566</a> 
+<a class="jxr_linenumber" name="L567" href="#L567">567</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> requireEdit(String method) {
+<a class="jxr_linenumber" name="L568" href="#L568">568</a> 		<strong class="jxr_keyword">if</strong> (! eq(id, <span class="jxr_string">"edit"</span>))
+<a class="jxr_linenumber" name="L569" href="#L569">569</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(method + <span class="jxr_string">"(...) is only valid on an edit renderer, not '"</span> + id + <span class="jxr_string">"'"</span>);
+<a class="jxr_linenumber" name="L570" href="#L570">570</a> 	}
+<a class="jxr_linenumber" name="L571" href="#L571">571</a> 
+<a class="jxr_linenumber" name="L572" href="#L572">572</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Set&lt;String&gt; SPARK_KINDS = <strong class="jxr_keyword">new</strong> LinkedHashSet&lt;&gt;(List.of(<span class="jxr_string">"line"</span>, <span class="jxr_string">"area"</span>, <span class="jxr_string">"bar"</span>));
+<a class="jxr_linenumber" name="L573" href="#L573">573</a> 
+<a class="jxr_linenumber" name="L574" href="#L574">574</a> 	<em class="jxr_javadoccomment">/** A whole-number bound goes on the wire as an integer ({@code 0}, not {@code 0.0}). */</em>
+<a class="jxr_linenumber" name="L575" href="#L575">575</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Number bound(<strong class="jxr_keyword">double</strong> value) {
+<a class="jxr_linenumber" name="L576" href="#L576">576</a> 		<strong class="jxr_keyword">return</strong> value == Math.rint(value) &amp;&amp; Math.abs(value) &lt; 1e15 ? (Number)Long.valueOf((<strong class="jxr_keyword">long</strong>)value) : (Number)Double.valueOf(value);
+<a class="jxr_linenumber" name="L577" href="#L577">577</a> 	}
+<a class="jxr_linenumber" name="L578" href="#L578">578</a> 
+<a class="jxr_linenumber" name="L579" href="#L579">579</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> requireSpark(String method) {
+<a class="jxr_linenumber" name="L580" href="#L580">580</a> 		<strong class="jxr_keyword">if</strong> (! eq(id, <span class="jxr_string">"spark"</span>))
+<a class="jxr_linenumber" name="L581" href="#L581">581</a> 			<strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalStateException(method + <span class="jxr_string">"(...) is only valid on a spark renderer, not '"</span> + id + <span class="jxr_string">"'"</span>);
+<a class="jxr_linenumber" name="L582" href="#L582">582</a> 	}
+<a class="jxr_linenumber" name="L583" href="#L583">583</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

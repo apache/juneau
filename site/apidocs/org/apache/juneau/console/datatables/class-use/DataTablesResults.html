@@ -66,21 +66,29 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">The DataTables &harr; <a href="../../../commons/beanquery/BeanQuery.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQuery</code></a> adapter.</div>
 </div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.accounts">org.apache.juneau.petstore.console.accounts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Accounts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.contacts">org.apache.juneau.petstore.console.contacts</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Contacts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.ops">org.apache.juneau.petstore.console.ops</a></div>
 <div class="col-last even-row-color">
 <div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
-</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
-<div class="col-last even-row-color">
 <div class="block">Petstore console pets pages and their JSON endpoints.</div>
-</div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.users">org.apache.juneau.petstore.console.users</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Petstore console users page and its JSON endpoints.</div>
 </div>
 </div>
 <section class="class-uses">
@@ -190,10 +198,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Runs the DataTables request against the session and builds the response envelope.</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../adapter/DataTablesQuery.html#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
- <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session)</code></div>
+<div class="col-first even-row-color"><code>static &lt;T&gt;&nbsp;<a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../adapter/DataTablesQuery.html#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,java.lang.String)" class="member-name-link">run</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Runs the DataTables request on behalf of a known viewer, so a per-column <code>$me</code> token resolves to the viewer.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../adapter/DataTablesQuery.html#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Runs the DataTables request against the session and builds the response envelope with array rows.</div>
 </div>
 </div>
@@ -230,6 +245,77 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="org.apache.juneau.petstore.console.accounts">
+<h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="../../../petstore/console/accounts/AccountView.html" title="class in org.apache.juneau.petstore.console.accounts">AccountView</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AccountsRest.</span><code><a href="../../../petstore/console/accounts/AccountsRest.html#query(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.datatables.DataTablesRequest)" class="member-name-link">query</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;query)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Server-mode DataTables query over all accounts.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="../../../petstore/console/activities/ActivityView.html" title="class in org.apache.juneau.petstore.console.activities">ActivityView</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActivitiesRest.</span><code><a href="../../../petstore/console/activities/ActivitiesRest.html#query(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.datatables.DataTablesRequest)" class="member-name-link">query</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;query)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Server-mode DataTables query over all activities.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.contacts">
+<h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="../../../petstore/console/contacts/ContactView.html" title="class in org.apache.juneau.petstore.console.contacts">ContactView</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#query(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.datatables.DataTablesRequest)" class="member-name-link">query</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;query)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Server-mode DataTables query over all contacts, the fallback for a browser that does not cache the table.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="../../../petstore/console/deals/DealView.html" title="class in org.apache.juneau.petstore.console.deals">DealView</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#query(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.datatables.DataTablesRequest,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">query</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;query,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;day,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;start,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;end)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Server-mode DataTables query over all deals.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.petstore.console.ops">
 <h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/ops/package-summary.html">org.apache.juneau.petstore.console.ops</a></h2>
 <div class="caption"><span>Methods in <a href="../../../petstore/console/ops/package-summary.html">org.apache.juneau.petstore.console.ops</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
@@ -241,25 +327,6 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">AuditRest.</span><code><a href="../../../petstore/console/ops/AuditRest.html#query(org.apache.juneau.console.datatables.DataTablesRequest)" class="member-name-link">query</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;req)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Server-mode DataTables query over the audit trail.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
-<div class="caption"><span>Methods in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="../../../petstore/dto/Order.html" title="class in org.apache.juneau.petstore.dto">Order</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#query(org.apache.juneau.console.datatables.DataTablesRequest,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">query</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;req,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;day,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;start,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;end)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Server-mode DataTables query over all orders.</div>
 </div>
 </div>
 </section>
@@ -282,22 +349,6 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;ids)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Server-mode DataTables query over all pets.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.users">
-<h2>Uses of <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a> in <a href="../../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a></h2>
-<div class="caption"><span>Methods in <a href="../../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a> that return <a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="../../../petstore/console/users/UsersRest.UserView.html" title="class in org.apache.juneau.petstore.console.users">UsersRest.UserView</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">UsersRest.</span><code><a href="../../../petstore/console/users/UsersRest.html#query(org.apache.juneau.console.datatables.DataTablesRequest)" class="member-name-link">query</a><wbr>(<a href="../DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;req)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Server-mode DataTables query over all users, as password-free views.</div>
 </div>
 </div>
 </section>

@@ -56,7 +56,7 @@
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  		<strong class="jxr_keyword">var</strong> html = page(client(), <span class="jxr_string">"/console/dev/secure"</span>);
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  		assertPage(html).isValid().hasActiveNav(<span class="jxr_string">"dev"</span>, <span class="jxr_string">"secure"</span>).hasCardOrder(<span class="jxr_string">"about"</span>, <span class="jxr_string">"try"</span>);
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  		assertContainsAll(html,
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  			<span class="jxr_string">"data-secure-call=\&quot;none\&quot;"</span>, <span class="jxr_string">"data-secure-call=\&quot;petstore-user\&quot;"</span>, <span class="jxr_string">"data-secure-call=\&quot;wrong-token\&quot;"</span>,
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  			<span class="jxr_string">"data-secure-call=\&quot;none\&quot;"</span>, <span class="jxr_string">"data-secure-call=\&quot;petstore-rep\&quot;"</span>, <span class="jxr_string">"data-secure-call=\&quot;wrong-token\&quot;"</span>,
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  			<span class="jxr_string">"id=\&quot;secure-result\&quot;"</span>, <span class="jxr_string">"/console/dev/secure/secure.js"</span>, <span class="jxr_string">"/console/dev/secure/api/whoami"</span>);
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  	}
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  
@@ -78,7 +78,7 @@
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  	}
 <a class="jxr_linenumber" name="L71" href="#L71">71</a>  
 <a class="jxr_linenumber" name="L72" href="#L72">72</a>  	@Test <strong class="jxr_keyword">void</strong> b02_demoToken200() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		json().get(API + <span class="jxr_string">"/pets"</span>).header(<span class="jxr_string">"Authorization"</span>, <span class="jxr_string">"Bearer petstore-user"</span>).run()
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  		json().get(API + <span class="jxr_string">"/pets"</span>).header(<span class="jxr_string">"Authorization"</span>, <span class="jxr_string">"Bearer petstore-rep"</span>).run()
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  			.assertStatus(200).assertContent().isContains(<span class="jxr_string">"Mr. Frisky"</span>);
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>  	}
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>  
@@ -94,9 +94,9 @@
 <a class="jxr_linenumber" name="L86" href="#L86">86</a>  
 <a class="jxr_linenumber" name="L87" href="#L87">87</a>  	@Test <strong class="jxr_keyword">void</strong> b05_petByIdAndUnknown404() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">var</strong> c = json();
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		assertBean(<strong class="jxr_keyword">new</strong> JsonMap(c.get(API + <span class="jxr_string">"/pets/1"</span>).header(<span class="jxr_string">"Authorization"</span>, <span class="jxr_string">"Bearer petstore-user"</span>).run()
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		assertBean(<strong class="jxr_keyword">new</strong> JsonMap(c.get(API + <span class="jxr_string">"/pets/1"</span>).header(<span class="jxr_string">"Authorization"</span>, <span class="jxr_string">"Bearer petstore-rep"</span>).run()
 <a class="jxr_linenumber" name="L90" href="#L90">90</a>  			.assertStatus(200).getContent().asString()), <span class="jxr_string">"id,name"</span>, <span class="jxr_string">"1,Mr. Frisky"</span>);
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		c.get(API + <span class="jxr_string">"/pets/99999"</span>).header(<span class="jxr_string">"Authorization"</span>, <span class="jxr_string">"Bearer petstore-user"</span>).run()
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		c.get(API + <span class="jxr_string">"/pets/99999"</span>).header(<span class="jxr_string">"Authorization"</span>, <span class="jxr_string">"Bearer petstore-rep"</span>).run()
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  			.assertStatus(404).assertContent().isContains(<span class="jxr_string">"Unknown pet '99999'"</span>);
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  	}
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>  

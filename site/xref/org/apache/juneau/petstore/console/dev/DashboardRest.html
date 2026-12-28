@@ -47,10 +47,10 @@
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> * Dashboard: the dashboard-chrome demo page, built with {@link DevPageBuilders#dashboard(String, int)} only.</em>
 <a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <em class="jxr_javadoccomment"> * {@code ?variant=} picks how the {@code orders} source behaves ({@code ok}, {@code slow}, {@code truncated} or</em>
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <em class="jxr_javadoccomment"> * {@code ?variant=} picks how the {@code deals} source behaves ({@code ok}, {@code slow}, {@code truncated} or</em>
 <a class="jxr_linenumber" name="L43" href="#L43">43</a>  <em class="jxr_javadoccomment"> * {@code error}; {@code right} behaves as {@code ok} and puts the rail on the right) and {@code ?v=} sets the persist version.  {@code /series/&lt;variant&gt;} serves one CSV row per UTC day in</em>
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  <em class="jxr_javadoccomment"> * {@code [start, end)}, filtered by {@code reasons}, {@code q} and {@code lateOnly}; {@code /requests} counts the series</em>
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Orders per day chart</em>
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  <em class="jxr_javadoccomment"> * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Deals per day chart</em>
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  <em class="jxr_javadoccomment"> * is required, so it cannot be hidden).</em>
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  <em class="jxr_javadoccomment"> *</em>
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
@@ -72,7 +72,7 @@
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> AtomicInteger SERIES_REQUESTS = <strong class="jxr_keyword">new</strong> AtomicInteger();
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> List&lt;String&gt; VARIANTS = List.of(<span class="jxr_string">"ok"</span>, <span class="jxr_string">"slow"</span>, <span class="jxr_string">"truncated"</span>, <span class="jxr_string">"error"</span>, <span class="jxr_string">"right"</span>);
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> List&lt;String&gt; REASONS = List.of(<span class="jxr_string">"late"</span>, <span class="jxr_string">"lost"</span>, <span class="jxr_string">"damaged"</span>, <span class="jxr_string">"wrong-item"</span>);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> List&lt;String&gt; REASONS = List.of(<span class="jxr_string">"late"</span>, <span class="jxr_string">"lost"</span>, <span class="jxr_string">"stalled"</span>, <span class="jxr_string">"discounted"</span>);
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String[] WEEKDAYS = {<span class="jxr_string">"Mon"</span>, <span class="jxr_string">"Tue"</span>, <span class="jxr_string">"Wed"</span>, <span class="jxr_string">"Thu"</span>, <span class="jxr_string">"Fri"</span>, <span class="jxr_string">"Sat"</span>, <span class="jxr_string">"Sun"</span>};
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> LocalDate FIXED_START = LocalDate.of(2026, 9, 1);
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> FIXED_DAYS = 28;
@@ -94,7 +94,7 @@
 <a class="jxr_linenumber" name="L86" href="#L86">86</a>  	}
 <a class="jxr_linenumber" name="L87" href="#L87">87</a>  
 <a class="jxr_linenumber" name="L88" href="#L88">88</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  <em class="jxr_javadoccomment">	 * The {@code orders} source: {@code day,reason,orders}, one row per UTC day.</em>
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  <em class="jxr_javadoccomment">	 * The {@code deals} source: {@code day,reason,deals}, one row per UTC day.</em>
 <a class="jxr_linenumber" name="L90" href="#L90">90</a>  <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  <em class="jxr_javadoccomment">	 * @param req The request (for the repeated {@code reasons} parameter).</em>
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  <em class="jxr_javadoccomment">	 * @param res The response.</em>
@@ -128,7 +128,7 @@
 <a class="jxr_linenumber" name="L120" href="#L120">120</a> 		res.setContentType(<span class="jxr_string">"text/csv;charset=utf-8"</span>);
 <a class="jxr_linenumber" name="L121" href="#L121">121</a> 		res.setHeader(<span class="jxr_string">"X-Content-Type-Options"</span>, <span class="jxr_string">"nosniff"</span>);
 <a class="jxr_linenumber" name="L122" href="#L122">122</a> 		<strong class="jxr_keyword">var</strong> w = res.getWriter();
-<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		w.write(<span class="jxr_string">"day,reason,orders\n"</span>);
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		w.write(<span class="jxr_string">"day,reason,deals\n"</span>);
 <a class="jxr_linenumber" name="L124" href="#L124">124</a> 		<strong class="jxr_keyword">var</strong> half = <span class="jxr_string">"slow"</span>.equals(variant) ? rows.size() / 2 : rows.size();
 <a class="jxr_linenumber" name="L125" href="#L125">125</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; rows.size(); i++) {
 <a class="jxr_linenumber" name="L126" href="#L126">126</a> 			<strong class="jxr_keyword">if</strong> (i == half &amp;&amp; i &gt; 0) {
@@ -148,7 +148,7 @@
 <a class="jxr_linenumber" name="L140" href="#L140">140</a> 	}
 <a class="jxr_linenumber" name="L141" href="#L141">141</a> 
 <a class="jxr_linenumber" name="L142" href="#L142">142</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L143" href="#L143">143</a> <em class="jxr_javadoccomment">	 * Orders by reason over a fixed 28 days, for the {@code by-reason} bar and the {@code share} donut.</em>
+<a class="jxr_linenumber" name="L143" href="#L143">143</a> <em class="jxr_javadoccomment">	 * Deals by reason over a fixed 28 days, for the {@code by-reason} bar and the {@code share} donut.</em>
 <a class="jxr_linenumber" name="L144" href="#L144">144</a> <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L145" href="#L145">145</a> <em class="jxr_javadoccomment">	 * @return One row per reason.</em>
 <a class="jxr_linenumber" name="L146" href="#L146">146</a> <em class="jxr_javadoccomment">	 */</em>
@@ -158,15 +158,15 @@
 <a class="jxr_linenumber" name="L150" href="#L150">150</a> 		REASONS.forEach(r -&gt; totals.put(r, 0));
 <a class="jxr_linenumber" name="L151" href="#L151">151</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; FIXED_DAYS; i++) {
 <a class="jxr_linenumber" name="L152" href="#L152">152</a> 			<strong class="jxr_keyword">var</strong> n = FIXED_START.plusDays(i).toEpochDay();
-<a class="jxr_linenumber" name="L153" href="#L153">153</a> 			totals.merge(reason(n), orders(n), Integer::sum);
+<a class="jxr_linenumber" name="L153" href="#L153">153</a> 			totals.merge(reason(n), deals(n), Integer::sum);
 <a class="jxr_linenumber" name="L154" href="#L154">154</a> 		}
 <a class="jxr_linenumber" name="L155" href="#L155">155</a> 		<strong class="jxr_keyword">var</strong> l = <strong class="jxr_keyword">new</strong> ArrayList&lt;JsonMap&gt;();
-<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		totals.forEach((r, o) -&gt; l.add(JsonMap.of(<span class="jxr_string">"reason"</span>, r, <span class="jxr_string">"orders"</span>, o)));
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 		totals.forEach((r, o) -&gt; l.add(JsonMap.of(<span class="jxr_string">"reason"</span>, r, <span class="jxr_string">"deals"</span>, o)));
 <a class="jxr_linenumber" name="L157" href="#L157">157</a> 		<strong class="jxr_keyword">return</strong> l;
 <a class="jxr_linenumber" name="L158" href="#L158">158</a> 	}
 <a class="jxr_linenumber" name="L159" href="#L159">159</a> 
 <a class="jxr_linenumber" name="L160" href="#L160">160</a> 	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L161" href="#L161">161</a> <em class="jxr_javadoccomment">	 * Orders by weekday over the same fixed 28 days, for the {@code by-weekday} bar.</em>
+<a class="jxr_linenumber" name="L161" href="#L161">161</a> <em class="jxr_javadoccomment">	 * Deals by weekday over the same fixed 28 days, for the {@code by-weekday} bar.</em>
 <a class="jxr_linenumber" name="L162" href="#L162">162</a> <em class="jxr_javadoccomment">	 *</em>
 <a class="jxr_linenumber" name="L163" href="#L163">163</a> <em class="jxr_javadoccomment">	 * @return One row per weekday, Monday first.</em>
 <a class="jxr_linenumber" name="L164" href="#L164">164</a> <em class="jxr_javadoccomment">	 */</em>
@@ -175,11 +175,11 @@
 <a class="jxr_linenumber" name="L167" href="#L167">167</a> 		<strong class="jxr_keyword">var</strong> totals = <strong class="jxr_keyword">new</strong> <strong class="jxr_keyword">int</strong>[7];
 <a class="jxr_linenumber" name="L168" href="#L168">168</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; FIXED_DAYS; i++) {
 <a class="jxr_linenumber" name="L169" href="#L169">169</a> 			<strong class="jxr_keyword">var</strong> day = FIXED_START.plusDays(i);
-<a class="jxr_linenumber" name="L170" href="#L170">170</a> 			totals[day.getDayOfWeek().getValue() - 1] += orders(day.toEpochDay());
+<a class="jxr_linenumber" name="L170" href="#L170">170</a> 			totals[day.getDayOfWeek().getValue() - 1] += deals(day.toEpochDay());
 <a class="jxr_linenumber" name="L171" href="#L171">171</a> 		}
 <a class="jxr_linenumber" name="L172" href="#L172">172</a> 		<strong class="jxr_keyword">var</strong> l = <strong class="jxr_keyword">new</strong> ArrayList&lt;JsonMap&gt;();
 <a class="jxr_linenumber" name="L173" href="#L173">173</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; 7; i++)
-<a class="jxr_linenumber" name="L174" href="#L174">174</a> 			l.add(JsonMap.of(<span class="jxr_string">"weekday"</span>, WEEKDAYS[i], <span class="jxr_string">"orders"</span>, totals[i]));
+<a class="jxr_linenumber" name="L174" href="#L174">174</a> 			l.add(JsonMap.of(<span class="jxr_string">"weekday"</span>, WEEKDAYS[i], <span class="jxr_string">"deals"</span>, totals[i]));
 <a class="jxr_linenumber" name="L175" href="#L175">175</a> 		<strong class="jxr_keyword">return</strong> l;
 <a class="jxr_linenumber" name="L176" href="#L176">176</a> 	}
 <a class="jxr_linenumber" name="L177" href="#L177">177</a> 
@@ -215,7 +215,7 @@
 <a class="jxr_linenumber" name="L207" href="#L207">207</a> 			<strong class="jxr_keyword">var</strong> n = day.toEpochDay();
 <a class="jxr_linenumber" name="L208" href="#L208">208</a> 			<strong class="jxr_keyword">var</strong> r = reason(n);
 <a class="jxr_linenumber" name="L209" href="#L209">209</a> 			<strong class="jxr_keyword">if</strong> ((reasons.isEmpty() || reasons.contains(r)) &amp;&amp; (q == <strong class="jxr_keyword">null</strong> || r.contains(q)) &amp;&amp; (! lateOnly || <span class="jxr_string">"late"</span>.equals(r)))
-<a class="jxr_linenumber" name="L210" href="#L210">210</a> 				out.add(day.atStartOfDay(ZoneOffset.UTC).toInstant() + <span class="jxr_string">","</span> + r + <span class="jxr_string">","</span> + orders(n) + <span class="jxr_string">"\n"</span>);
+<a class="jxr_linenumber" name="L210" href="#L210">210</a> 				out.add(day.atStartOfDay(ZoneOffset.UTC).toInstant() + <span class="jxr_string">","</span> + r + <span class="jxr_string">","</span> + deals(n) + <span class="jxr_string">"\n"</span>);
 <a class="jxr_linenumber" name="L211" href="#L211">211</a> 		}
 <a class="jxr_linenumber" name="L212" href="#L212">212</a> 		<strong class="jxr_keyword">return</strong> out;
 <a class="jxr_linenumber" name="L213" href="#L213">213</a> 	}
@@ -224,7 +224,7 @@
 <a class="jxr_linenumber" name="L216" href="#L216">216</a> 		<strong class="jxr_keyword">return</strong> REASONS.get((<strong class="jxr_keyword">int</strong>) Math.floorMod(epochDay, 4L));
 <a class="jxr_linenumber" name="L217" href="#L217">217</a> 	}
 <a class="jxr_linenumber" name="L218" href="#L218">218</a> 
-<a class="jxr_linenumber" name="L219" href="#L219">219</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> orders(<strong class="jxr_keyword">long</strong> epochDay) {
+<a class="jxr_linenumber" name="L219" href="#L219">219</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> deals(<strong class="jxr_keyword">long</strong> epochDay) {
 <a class="jxr_linenumber" name="L220" href="#L220">220</a> 		<strong class="jxr_keyword">return</strong> 10 + (<strong class="jxr_keyword">int</strong>) Math.floorMod(epochDay * 7, 23L);
 <a class="jxr_linenumber" name="L221" href="#L221">221</a> 	}
 <a class="jxr_linenumber" name="L222" href="#L222">222</a> 

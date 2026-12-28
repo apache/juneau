@@ -68,9 +68,9 @@ loadScripts(document, 'script');</script>
 <div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
  contract consumed by the first-party client runtime.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
 <div class="col-last even-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
+<div class="block">The Deals console page and its JSON endpoints.</div>
 </div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pages">org.apache.juneau.petstore.console.pages</a></div>
 <div class="col-last odd-row-color">
@@ -431,17 +431,18 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<h2>Uses of <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a> in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
-<div class="caption"><span>Fields in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> with type parameters of type <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span></div>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<h2>Uses of <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a> in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></h2>
+<div class="caption"><span>Fields in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a> with type parameters of type <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#exportSpecHook" class="member-name-link">exportSpecHook</a></code></div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html" title="class or interface in java.util.concurrent.atomic" class="external-link">AtomicReference</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&gt;&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#EXPORT_SPEC_HOOK" class="member-name-link">EXPORT_SPEC_HOOK</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Adjusts the Orders table spec the export endpoint uses; <jk>null</jk> (the default) leaves it as the page builds it.</div>
+<div class="block">Test hook: when set, the export applies it to the table spec (for example to lower the row limit or the size
+ above which an export runs as a background job).</div>
 </div>
 </div>
 </section>
@@ -455,9 +456,61 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersPageBuilders.</span><code><a href="../../../petstore/console/pages/OrdersPageBuilders.html#ordersTable()" class="member-name-link">ordersTable</a>()</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AccountsPageBuilders.</span><code><a href="../../../petstore/console/pages/AccountsPageBuilders.html#accountsTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">accountsTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
 <div class="col-last even-row-color">
-<div class="block">The Orders table: the page builds it, and the export endpoint reuses it so both agree on columns and limits.</div>
+<div class="block">The Accounts table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on
+ columns, labels and limits.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActivitiesPageBuilders.</span><code><a href="../../../petstore/console/pages/ActivitiesPageBuilders.html#activitiesTable(java.util.List,java.lang.String,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">activitiesTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;user,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The Activities table for a known viewer: as <a href="../../../petstore/console/pages/ActivitiesPageBuilders.html#activitiesTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)"><code>ActivitiesPageBuilders.activitiesTable(List, Labels)</code></a>, plus the "mine" preset when a user is signed in,
+ because its <code>$me</code> filter means nothing without one.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActivitiesPageBuilders.</span><code><a href="../../../petstore/console/pages/ActivitiesPageBuilders.html#activitiesTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">activitiesTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last even-row-color">
+<div class="block">The Activities table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on
+ columns, labels and limits.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ContactsPageBuilders.</span><code><a href="../../../petstore/console/pages/ContactsPageBuilders.html#contactsTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">contactsTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The Contacts table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on
+ columns, labels and limits.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsPageBuilders.</span><code><a href="../../../petstore/console/pages/DealsPageBuilders.html#dealsTable(java.util.List,java.lang.String,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">dealsTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;user,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last even-row-color">
+<div class="block">The Deals table for a known viewer: as <a href="../../../petstore/console/pages/DealsPageBuilders.html#dealsTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)"><code>DealsPageBuilders.dealsTable(List, Labels)</code></a>, plus the "mine" preset when a user is signed in,
+ because its <code>$me</code> filter means nothing without one.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DealsPageBuilders.</span><code><a href="../../../petstore/console/pages/DealsPageBuilders.html#dealsTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">dealsTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The Deals table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on
+ columns, labels and limits.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsPageBuilders.</span><code><a href="../../../petstore/console/pages/DealsPageBuilders.html#linesTable(java.util.List,java.lang.Long,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">linesTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;dealId,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last even-row-color">
+<div class="block">The Lines table, for the row detail or for the page of one deal.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DealsPageBuilders.</span><code><a href="../../../petstore/console/pages/DealsPageBuilders.html#linesTable(java.util.List,org.apache.juneau.petstore.console.pages.Labels)" class="member-name-link">linesTable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
+ <a href="../../../petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a>&nbsp;labels)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The Lines table of the row detail: the lines of the deal the detail opened from.</div>
 </div>
 </div>
 </section>

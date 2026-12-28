@@ -76,14 +76,15 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="type-signature"><span class="annotations"><a href="../../http/remote/Remote.html" title="annotation interface in org.apache.juneau.http.remote">@Remote</a>(<a href="../../http/remote/Remote.html#path()">path</a>="/petstore")
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-39">PetStoreClient</a></span></div>
-<div class="block">Typed client view of the petstore pet CRUD surface, consumed via <code>org.apache.juneau.rest.client.RestClient#remote(Class)</code>.
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-42">PetStoreClient</a></span></div>
+<div class="block">Typed client view of the petstore pet and CRM surface, consumed via <code>org.apache.juneau.rest.client.RestClient#remote(Class)</code>.
 
  <p>
- Mirrors the pet endpoints of <a href="../rest/PetStoreResource.html" title="class in org.apache.juneau.petstore.rest"><code>PetStoreResource</code></a> (mounted at
+ Mirrors the pet, deal, contact, account and activity endpoints of <a href="../rest/PetStoreResource.html" title="class in org.apache.juneau.petstore.rest"><code>PetStoreResource</code></a> (mounted at
  <code>/petstore</code> in both the Jetty and Spring Boot deployments). Demonstrates Juneau's REST client consuming
  a REST resource written with Juneau's REST server — the client interface and the server resource live in
- different modules but share nothing but the wire protocol and the <a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto"><code>Pet</code></a> DTO.
+ different modules but share nothing but the wire protocol and the DTOs.  Requests carry no bearer token, so
+ the server treats them as an anonymous manager unless <code>petstore.secure</code> is on.
 
  <h2 class='section'>See Also:</h2><ul>
    <li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestProxies">REST Proxies</a>
@@ -103,20 +104,80 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addPet(org.apache.juneau.petstore.dto.Pet)" class="member-name-link">addPet</a><wbr>(<a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&nbsp;pet)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addLine(long,org.apache.juneau.petstore.dto.DealLine)" class="member-name-link">addLine</a><wbr>(long&nbsp;dealId,
+ <a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&nbsp;line)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Creates a new pet.</div>
+<div class="block">Adds a line to an open deal.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPet(long)" class="member-name-link">getPet</a><wbr>(long&nbsp;id)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addPet(org.apache.juneau.petstore.dto.Pet)" class="member-name-link">addPet</a><wbr>(<a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&nbsp;pet)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Creates a new pet.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#approveDiscount(long,long)" class="member-name-link">approveDiscount</a><wbr>(long&nbsp;dealId,
+ long&nbsp;lineId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Approves the discount on a line.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../rest/DealWithLines.html" title="class in org.apache.juneau.petstore.rest">DealWithLines</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#createDeal(org.apache.juneau.petstore.rest.DealWithLines)" class="member-name-link">createDeal</a><wbr>(<a href="../rest/DealWithLines.html" title="class in org.apache.juneau.petstore.rest">DealWithLines</a>&nbsp;deal)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Creates a deal, with optional first lines.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getAccounts()" class="member-name-link">getAccounts</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Lists all accounts.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getActivities()" class="member-name-link">getActivities</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Lists all activities.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getContacts()" class="member-name-link">getContacts</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Lists all contacts.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../rest/DealWithLines.html" title="class in org.apache.juneau.petstore.rest">DealWithLines</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDeal(long)" class="member-name-link">getDeal</a><wbr>(long&nbsp;id)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Retrieves a deal, with its lines.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDeals()" class="member-name-link">getDeals</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Lists all deals.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLines(long)" class="member-name-link">getLines</a><wbr>(long&nbsp;dealId)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Lists the lines of a deal.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPet(long)" class="member-name-link">getPet</a><wbr>(long&nbsp;id)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Retrieves a pet by ID.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPets()" class="member-name-link">getPets</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPets()" class="member-name-link">getPets</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Lists all pets.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeLine(long,long)" class="member-name-link">removeLine</a><wbr>(long&nbsp;dealId,
+ long&nbsp;lineId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Removes a line from an open deal.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#updateLine(long,long,org.apache.juneau.petstore.dto.DealLine)" class="member-name-link">updateLine</a><wbr>(long&nbsp;dealId,
+ long&nbsp;lineId,
+ <a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&nbsp;line)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Changes a line of an open deal.</div>
 </div>
 </div>
 </div>
@@ -136,7 +197,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getPets()">
 <h3>getPets</h3>
 <div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/pets")
-</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-47">getPets</a></span>()</div>
+</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-50">getPets</a></span>()</div>
 <div class="block">Lists all pets.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -148,7 +209,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getPet(long)">
 <h3>getPet</h3>
 <div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/pets/{id}")
-</span><span class="return-type"><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-56">getPet</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
+</span><span class="return-type"><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-59">getPet</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
  long&nbsp;id)</span></div>
 <div class="block">Retrieves a pet by ID.</div>
 <dl class="notes">
@@ -163,7 +224,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="addPet(org.apache.juneau.petstore.dto.Pet)">
 <h3>addPet</h3>
 <div class="member-signature"><span class="annotations"><a href="../../http/remote/RemotePost.html" title="annotation interface in org.apache.juneau.http.remote">@RemotePost</a>("/pets")
-</span><span class="return-type"><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-65">addPet</a></span><wbr><span class="parameters">(<a href="../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
+</span><span class="return-type"><a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-68">addPet</a></span><wbr><span class="parameters">(<a href="../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
  <a href="../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&nbsp;pet)</span></div>
 <div class="block">Creates a new pet.</div>
 <dl class="notes">
@@ -171,6 +232,172 @@ loadScripts(document, 'script');</script>
 <dd><code>pet</code> - The pet to create.</dd>
 <dt>Returns:</dt>
 <dd>The created pet (with assigned ID).</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getDeals()">
+<h3>getDeals</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/deals")
+</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-76">getDeals</a></span>()</div>
+<div class="block">Lists all deals.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>All deals, without their lines.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getDeal(long)">
+<h3>getDeal</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/deals/{id}")
+</span><span class="return-type"><a href="../rest/DealWithLines.html" title="class in org.apache.juneau.petstore.rest">DealWithLines</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-85">getDeal</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("id")
+ long&nbsp;id)</span></div>
+<div class="block">Retrieves a deal, with its lines.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - The deal ID.</dd>
+<dt>Returns:</dt>
+<dd>The deal.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="createDeal(org.apache.juneau.petstore.rest.DealWithLines)">
+<h3>createDeal</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemotePost.html" title="annotation interface in org.apache.juneau.http.remote">@RemotePost</a>("/deals")
+</span><span class="return-type"><a href="../rest/DealWithLines.html" title="class in org.apache.juneau.petstore.rest">DealWithLines</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-94">createDeal</a></span><wbr><span class="parameters">(<a href="../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
+ <a href="../rest/DealWithLines.html" title="class in org.apache.juneau.petstore.rest">DealWithLines</a>&nbsp;deal)</span></div>
+<div class="block">Creates a deal, with optional first lines.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>deal</code> - The deal.  Its amount and other derived values are ignored.</dd>
+<dt>Returns:</dt>
+<dd>The created deal, with its lines.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getLines(long)">
+<h3>getLines</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/deals/{dealId}/lines")
+</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-103">getLines</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("dealId")
+ long&nbsp;dealId)</span></div>
+<div class="block">Lists the lines of a deal.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dealId</code> - The deal ID.</dd>
+<dt>Returns:</dt>
+<dd>The lines.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="addLine(long,org.apache.juneau.petstore.dto.DealLine)">
+<h3>addLine</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemotePost.html" title="annotation interface in org.apache.juneau.http.remote">@RemotePost</a>("/deals/{dealId}/lines")
+</span><span class="return-type"><a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-113">addLine</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("dealId")
+ long&nbsp;dealId,
+ <a href="../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
+ <a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&nbsp;line)</span></div>
+<div class="block">Adds a line to an open deal.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dealId</code> - The deal ID.</dd>
+<dd><code>line</code> - The line: pet, quantity and optionally unit price and discount.</dd>
+<dt>Returns:</dt>
+<dd>The new line.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="updateLine(long,long,org.apache.juneau.petstore.dto.DealLine)">
+<h3>updateLine</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemotePut.html" title="annotation interface in org.apache.juneau.http.remote">@RemotePut</a>("/deals/{dealId}/lines/{lineId}")
+</span><span class="return-type"><a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-124">updateLine</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("dealId")
+ long&nbsp;dealId,
+ <a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("lineId")
+ long&nbsp;lineId,
+ <a href="../../http/Content.html" title="annotation interface in org.apache.juneau.http">@Content</a>
+ <a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a>&nbsp;line)</span></div>
+<div class="block">Changes a line of an open deal.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dealId</code> - The deal ID.</dd>
+<dd><code>lineId</code> - The line ID.</dd>
+<dd><code>line</code> - The new values.</dd>
+<dt>Returns:</dt>
+<dd>The line.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="removeLine(long,long)">
+<h3>removeLine</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteDelete.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteDelete</a>("/deals/{dealId}/lines/{lineId}")
+</span><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-133">removeLine</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("dealId")
+ long&nbsp;dealId,
+ <a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("lineId")
+ long&nbsp;lineId)</span></div>
+<div class="block">Removes a line from an open deal.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dealId</code> - The deal ID.</dd>
+<dd><code>lineId</code> - The line ID.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="approveDiscount(long,long)">
+<h3>approveDiscount</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemotePut.html" title="annotation interface in org.apache.juneau.http.remote">@RemotePut</a>("/deals/{dealId}/lines/{lineId}/approve")
+</span><span class="return-type"><a href="../dto/DealLine.html" title="class in org.apache.juneau.petstore.dto">DealLine</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-143">approveDiscount</a></span><wbr><span class="parameters">(<a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("dealId")
+ long&nbsp;dealId,
+ <a href="../../http/Path.html" title="annotation interface in org.apache.juneau.http">@Path</a>("lineId")
+ long&nbsp;lineId)</span></div>
+<div class="block">Approves the discount on a line.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dealId</code> - The deal ID.</dd>
+<dd><code>lineId</code> - The line ID.</dd>
+<dt>Returns:</dt>
+<dd>The line.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getContacts()">
+<h3>getContacts</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/contacts")
+</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Contact.html" title="class in org.apache.juneau.petstore.dto">Contact</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-151">getContacts</a></span>()</div>
+<div class="block">Lists all contacts.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>All contacts.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getAccounts()">
+<h3>getAccounts</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/accounts")
+</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Account.html" title="class in org.apache.juneau.petstore.dto">Account</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-159">getAccounts</a></span>()</div>
+<div class="block">Lists all accounts.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>All accounts.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getActivities()">
+<h3>getActivities</h3>
+<div class="member-signature"><span class="annotations"><a href="../../http/remote/RemoteGet.html" title="annotation interface in org.apache.juneau.http.remote">@RemoteGet</a>("/activities")
+</span><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../dto/Activity.html" title="class in org.apache.juneau.petstore.dto">Activity</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/client/PetStoreClient.html#line-167">getActivities</a></span>()</div>
+<div class="block">Lists all activities.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>All activities.</dd>
 </dl>
 </section>
 </li>

@@ -32,194 +32,509 @@
 <span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.commons.utils.Shorts.*;</span>
 <span class="source-line-no">020</span><span id="line-20"></span>
 <span class="source-line-no">021</span><span id="line-21">import java.time.*;</span>
-<span class="source-line-no">022</span><span id="line-22">import java.time.format.*;</span>
-<span class="source-line-no">023</span><span id="line-23">import java.util.*;</span>
-<span class="source-line-no">024</span><span id="line-24"></span>
-<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.petstore.dto.*;</span>
-<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.petstore.service.*;</span>
-<span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">/**</span>
-<span class="source-line-no">029</span><span id="line-29"> * Deterministic demo data for the petstore console: about 500 pets, 2,000 orders, 50 users and 300 audit rows,</span>
-<span class="source-line-no">030</span><span id="line-30"> * generated from a fixed {@link Random} seed and a fixed {@link Clock} so tests and screenshots are repeatable.</span>
-<span class="source-line-no">031</span><span id="line-31"> *</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;p&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> * The classic rows a {@code new PetStore()} loads (pets 1-9, orders 101-103, three users) stay first with their ids;</span>
-<span class="source-line-no">034</span><span id="line-34"> * generated rows follow.  Both runners seed this way on startup.</span>
+<span class="source-line-no">022</span><span id="line-22">import java.util.*;</span>
+<span class="source-line-no">023</span><span id="line-23"></span>
+<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.petstore.dto.*;</span>
+<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.petstore.service.*;</span>
+<span class="source-line-no">026</span><span id="line-26"></span>
+<span class="source-line-no">027</span><span id="line-27">/**</span>
+<span class="source-line-no">028</span><span id="line-28"> * Deterministic demo data for the petstore console: pets, accounts, contacts, deals with their lines, activities and</span>
+<span class="source-line-no">029</span><span id="line-29"> * audit rows, generated from a fixed {@link Random} seed and a fixed {@link Clock} so tests and screenshots are repeatable.</span>
+<span class="source-line-no">030</span><span id="line-30"> *</span>
+<span class="source-line-no">031</span><span id="line-31"> * &lt;p&gt;</span>
+<span class="source-line-no">032</span><span id="line-32"> * The classic rows a {@code new PetStore()} loads (pets 1-9, accounts 1-3, contacts 1-5, deals 101-103 with their lines</span>
+<span class="source-line-no">033</span><span id="line-33"> * and five activities) stay first with their ids; generated rows follow.  Every count in a {@link SeedScale} is a</span>
+<span class="source-line-no">034</span><span id="line-34"> * total that includes the classic rows.  Both runners seed this way on startup.</span>
 <span class="source-line-no">035</span><span id="line-35"> *</span>
-<span class="source-line-no">036</span><span id="line-36"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">037</span><span id="line-37"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">038</span><span id="line-38"> *    &lt;jc&gt;// Default seed and clock (what the runners use).&lt;/jc&gt;</span>
-<span class="source-line-no">039</span><span id="line-39"> *    PetStore &lt;jv&gt;store&lt;/jv&gt; = PetstoreSeed.&lt;jsm&gt;create&lt;/jsm&gt;().populate(&lt;jk&gt;new&lt;/jk&gt; PetStore());</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;p&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> * Each generated WON deal is built open and then moved to WON through {@link PetStore#setStage}, so the stock rule</span>
+<span class="source-line-no">038</span><span id="line-38"> * applies to seeded data exactly as it does to live data.  Its lines draw only from generated pets with enough stock</span>
+<span class="source-line-no">039</span><span id="line-39"> * left.  When no pet of the account's usual species has enough, the deal stays open in NEGOTIATION instead.</span>
 <span class="source-line-no">040</span><span id="line-40"> *</span>
-<span class="source-line-no">041</span><span id="line-41"> *    &lt;jc&gt;// A different but still repeatable data set.&lt;/jc&gt;</span>
-<span class="source-line-no">042</span><span id="line-42"> *    PetStore &lt;jv&gt;other&lt;/jv&gt; = PetstoreSeed.&lt;jsm&gt;create&lt;/jsm&gt;()</span>
-<span class="source-line-no">043</span><span id="line-43"> *       .randomSeed(42L)</span>
-<span class="source-line-no">044</span><span id="line-44"> *       .clock(Clock.&lt;jsm&gt;fixed&lt;/jsm&gt;(Instant.&lt;jsm&gt;parse&lt;/jsm&gt;(&lt;js&gt;"2027-01-01T00:00:00Z"&lt;/js&gt;), ZoneOffset.&lt;jsf&gt;UTC&lt;/jsf&gt;))</span>
-<span class="source-line-no">045</span><span id="line-45"> *       .populate(&lt;jk&gt;new&lt;/jk&gt; PetStore());</span>
-<span class="source-line-no">046</span><span id="line-46"> * &lt;/p&gt;</span>
-<span class="source-line-no">047</span><span id="line-47"> */</span>
-<span class="source-line-no">048</span><span id="line-48">public final class PetstoreSeed {</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /** Default random seed. */</span>
-<span class="source-line-no">051</span><span id="line-51">   public static final long DEFAULT_SEED = 20261004L;</span>
-<span class="source-line-no">052</span><span id="line-52"></span>
-<span class="source-line-no">053</span><span id="line-53">   /** Default clock: fixed at 2026-10-01T12:00:00Z, UTC. */</span>
-<span class="source-line-no">054</span><span id="line-54">   public static final Clock DEFAULT_CLOCK = Clock.fixed(Instant.parse("2026-10-01T12:00:00Z"), ZoneOffset.UTC);</span>
-<span class="source-line-no">055</span><span id="line-55"></span>
-<span class="source-line-no">056</span><span id="line-56">   /** Environment variable that pins the petstore's "now"; see {@link #fixedNowClock()}. */</span>
-<span class="source-line-no">057</span><span id="line-57">   public static final String FIXED_NOW_ENV = "PETSTORE_FIXED_NOW";</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   /** Total pets after {@link #populate(PetStore)}. */</span>
-<span class="source-line-no">060</span><span id="line-60">   public static final int PETS = 500;</span>
-<span class="source-line-no">061</span><span id="line-61">   /** Total orders after {@link #populate(PetStore)}. */</span>
-<span class="source-line-no">062</span><span id="line-62">   public static final int ORDERS = 2000;</span>
-<span class="source-line-no">063</span><span id="line-63">   /** Total users after {@link #populate(PetStore)}. */</span>
-<span class="source-line-no">064</span><span id="line-64">   public static final int USERS = 50;</span>
-<span class="source-line-no">065</span><span id="line-65">   /** Audit rows written by {@link #populate(PetStore)}. */</span>
-<span class="source-line-no">066</span><span id="line-66">   public static final int AUDIT = 300;</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">   private static final String[] NAMES = {</span>
-<span class="source-line-no">069</span><span id="line-69">      "Biscuit", "Pepper", "Mango", "Nori", "Juniper", "Clover", "Pickle", "Waffles", "Sprout", "Maple",</span>
-<span class="source-line-no">070</span><span id="line-70">      "Pebble", "Olive", "Tofu", "Ziggy", "Hazel", "Basil", "Comet", "Dot", "Fig", "Rusty"</span>
-<span class="source-line-no">071</span><span id="line-71">   };</span>
-<span class="source-line-no">072</span><span id="line-72">   private static final String[] FIRST = { "Ana", "Ben", "Cleo", "Dev", "Eli", "Fay", "Gus", "Hana", "Ivo", "Jo" };</span>
-<span class="source-line-no">073</span><span id="line-73">   private static final String[] LAST = { "Abbott", "Brooks", "Chen", "Diaz", "Evans", "Fischer", "Gray", "Hale" };</span>
-<span class="source-line-no">074</span><span id="line-74">   private static final String USER_FMT = "user%02d";</span>
-<span class="source-line-no">075</span><span id="line-75">   private static final String[] ENTITIES = { "Pet", "Order", "User" };</span>
-<span class="source-line-no">076</span><span id="line-76">   private static final String[] ACTIONS = { "CREATE", "UPDATE", "DELETE" };</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">   private long seed = DEFAULT_SEED;</span>
-<span class="source-line-no">079</span><span id="line-79">   private Clock clock = DEFAULT_CLOCK;</span>
+<span class="source-line-no">041</span><span id="line-41"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">042</span><span id="line-42"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">043</span><span id="line-43"> *    &lt;jc&gt;// Default seed, scale and clock (what the runners use).&lt;/jc&gt;</span>
+<span class="source-line-no">044</span><span id="line-44"> *    PetStore &lt;jv&gt;store&lt;/jv&gt; = PetstoreSeed.&lt;jsm&gt;create&lt;/jsm&gt;().populate(&lt;jk&gt;new&lt;/jk&gt; PetStore());</span>
+<span class="source-line-no">045</span><span id="line-45"> *</span>
+<span class="source-line-no">046</span><span id="line-46"> *    &lt;jc&gt;// A tenth of the rows, as the tests use.&lt;/jc&gt;</span>
+<span class="source-line-no">047</span><span id="line-47"> *    PetStore &lt;jv&gt;small&lt;/jv&gt; = PetstoreSeed.&lt;jsm&gt;create&lt;/jsm&gt;().scale(SeedScale.&lt;jsf&gt;SMALL&lt;/jsf&gt;).populate(&lt;jk&gt;new&lt;/jk&gt; PetStore());</span>
+<span class="source-line-no">048</span><span id="line-48"> *</span>
+<span class="source-line-no">049</span><span id="line-49"> *    &lt;jc&gt;// A different but still repeatable data set.&lt;/jc&gt;</span>
+<span class="source-line-no">050</span><span id="line-50"> *    PetStore &lt;jv&gt;other&lt;/jv&gt; = PetstoreSeed.&lt;jsm&gt;create&lt;/jsm&gt;()</span>
+<span class="source-line-no">051</span><span id="line-51"> *       .randomSeed(42L)</span>
+<span class="source-line-no">052</span><span id="line-52"> *       .clock(Clock.&lt;jsm&gt;fixed&lt;/jsm&gt;(Instant.&lt;jsm&gt;parse&lt;/jsm&gt;(&lt;js&gt;"2027-01-01T00:00:00Z"&lt;/js&gt;), ZoneOffset.&lt;jsf&gt;UTC&lt;/jsf&gt;))</span>
+<span class="source-line-no">053</span><span id="line-53"> *       .populate(&lt;jk&gt;new&lt;/jk&gt; PetStore());</span>
+<span class="source-line-no">054</span><span id="line-54"> * &lt;/p&gt;</span>
+<span class="source-line-no">055</span><span id="line-55"> */</span>
+<span class="source-line-no">056</span><span id="line-56">@SuppressWarnings({</span>
+<span class="source-line-no">057</span><span id="line-57">   "java:S1192" // Repeated region names are demo data values; constants would obscure the table.</span>
+<span class="source-line-no">058</span><span id="line-58">})</span>
+<span class="source-line-no">059</span><span id="line-59">public final class PetstoreSeed {</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">   /** Default random seed. */</span>
+<span class="source-line-no">062</span><span id="line-62">   public static final long DEFAULT_SEED = 20261004L;</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">   /** Default clock: fixed at 2026-10-01T12:00:00Z, UTC. */</span>
+<span class="source-line-no">065</span><span id="line-65">   public static final Clock DEFAULT_CLOCK = Clock.fixed(Instant.parse("2026-10-01T12:00:00Z"), ZoneOffset.UTC);</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   /** Environment variable that pins the petstore's "now"; see {@link #fixedNowClock()}. */</span>
+<span class="source-line-no">068</span><span id="line-68">   public static final String FIXED_NOW_ENV = "PETSTORE_FIXED_NOW";</span>
+<span class="source-line-no">069</span><span id="line-69"></span>
+<span class="source-line-no">070</span><span id="line-70">   /** The record owners: six sales reps and two managers. */</span>
+<span class="source-line-no">071</span><span id="line-71">   public static final List&lt;String&gt; OWNERS = List.of("rep01", "rep02", "rep03", "rep04", "rep05", "rep06", "mgr01", "mgr02");</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">   private static final int CLASSIC_PETS = 9;</span>
+<span class="source-line-no">074</span><span id="line-74">   private static final int CLASSIC_ACCOUNTS = 3;</span>
+<span class="source-line-no">075</span><span id="line-75">   private static final int CLASSIC_CONTACTS = 5;</span>
+<span class="source-line-no">076</span><span id="line-76">   private static final int CLASSIC_DEALS = 3;</span>
+<span class="source-line-no">077</span><span id="line-77">   private static final int CLASSIC_LINES = 5;</span>
+<span class="source-line-no">078</span><span id="line-78">   private static final int CLASSIC_ACTIVITIES = 5;</span>
+<span class="source-line-no">079</span><span id="line-79">   private static final int MINUTES_90_DAYS = 90 * 24 * 60;</span>
 <span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">   private PetstoreSeed() {}</span>
-<span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">   /** @return A new seed builder with the default seed and clock. */</span>
-<span class="source-line-no">084</span><span id="line-84">   public static PetstoreSeed create() {</span>
-<span class="source-line-no">085</span><span id="line-85">      return new PetstoreSeed();</span>
-<span class="source-line-no">086</span><span id="line-86">   }</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">   /**</span>
-<span class="source-line-no">089</span><span id="line-89">    * @param value The {@link Random} seed.</span>
-<span class="source-line-no">090</span><span id="line-90">    * @return This object.</span>
-<span class="source-line-no">091</span><span id="line-91">    */</span>
-<span class="source-line-no">092</span><span id="line-92">   public PetstoreSeed randomSeed(long value) {</span>
-<span class="source-line-no">093</span><span id="line-93">      seed = value;</span>
-<span class="source-line-no">094</span><span id="line-94">      return this;</span>
-<span class="source-line-no">095</span><span id="line-95">   }</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">   /**</span>
-<span class="source-line-no">098</span><span id="line-98">    * The clock the {@value #FIXED_NOW_ENV} environment variable pins "now" to, so screenshots of the day-relative store</span>
-<span class="source-line-no">099</span><span id="line-99">    * and jobs pages repeat from run to run.</span>
-<span class="source-line-no">100</span><span id="line-100">    *</span>
-<span class="source-line-no">101</span><span id="line-101">    * @return The clock, or &lt;jk&gt;null&lt;/jk&gt; when the variable is unset, meaning the system clock.</span>
-<span class="source-line-no">102</span><span id="line-102">    */</span>
-<span class="source-line-no">103</span><span id="line-103">   public static Clock fixedNowClock() {</span>
-<span class="source-line-no">104</span><span id="line-104">      return fixedNowClock(System.getenv(FIXED_NOW_ENV));</span>
-<span class="source-line-no">105</span><span id="line-105">   }</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">   /** @return The pinned "now" when {@value #FIXED_NOW_ENV} is set, else the current instant. */</span>
-<span class="source-line-no">108</span><span id="line-108">   public static Instant now() {</span>
-<span class="source-line-no">109</span><span id="line-109">      var c = fixedNowClock();</span>
-<span class="source-line-no">110</span><span id="line-110">      return c == null ? Instant.now() : c.instant();</span>
-<span class="source-line-no">111</span><span id="line-111">   }</span>
-<span class="source-line-no">112</span><span id="line-112"></span>
-<span class="source-line-no">113</span><span id="line-113">   /**</span>
-<span class="source-line-no">114</span><span id="line-114">    * @param value The variable's value: an ISO-8601 instant such as {@code 2026-10-01T12:00:00Z}, {@code seed} for</span>
-<span class="source-line-no">115</span><span id="line-115">    *    {@link #DEFAULT_CLOCK}, or &lt;jk&gt;null&lt;/jk&gt; or blank for none.</span>
-<span class="source-line-no">116</span><span id="line-116">    * @return The clock it pins "now" to, or &lt;jk&gt;null&lt;/jk&gt; for none.</span>
-<span class="source-line-no">117</span><span id="line-117">    */</span>
-<span class="source-line-no">118</span><span id="line-118">   static Clock fixedNowClock(String value) {</span>
-<span class="source-line-no">119</span><span id="line-119">      if (ib(value))</span>
-<span class="source-line-no">120</span><span id="line-120">         return null;</span>
-<span class="source-line-no">121</span><span id="line-121">      var v = value.trim();</span>
-<span class="source-line-no">122</span><span id="line-122">      return "seed".equals(v) ? DEFAULT_CLOCK : Clock.fixed(Instant.parse(v), ZoneOffset.UTC);</span>
-<span class="source-line-no">123</span><span id="line-123">   }</span>
-<span class="source-line-no">124</span><span id="line-124"></span>
-<span class="source-line-no">125</span><span id="line-125">   /**</span>
-<span class="source-line-no">126</span><span id="line-126">    * @param value The clock that dates orders and audit rows.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">127</span><span id="line-127">    * @return This object.</span>
-<span class="source-line-no">128</span><span id="line-128">    */</span>
-<span class="source-line-no">129</span><span id="line-129">   public PetstoreSeed clock(Clock value) {</span>
-<span class="source-line-no">130</span><span id="line-130">      clock = Objects.requireNonNull(value, "value");</span>
-<span class="source-line-no">131</span><span id="line-131">      return this;</span>
-<span class="source-line-no">132</span><span id="line-132">   }</span>
-<span class="source-line-no">133</span><span id="line-133"></span>
-<span class="source-line-no">134</span><span id="line-134">   /**</span>
-<span class="source-line-no">135</span><span id="line-135">    * Adds the generated rows to a store that holds only the classic rows.</span>
-<span class="source-line-no">136</span><span id="line-136">    *</span>
-<span class="source-line-no">137</span><span id="line-137">    * @param store A freshly constructed store.</span>
-<span class="source-line-no">138</span><span id="line-138">    * @return The same store, for chaining.</span>
-<span class="source-line-no">139</span><span id="line-139">    * @throws IllegalArgumentException If the store already holds more than the classic rows.</span>
-<span class="source-line-no">140</span><span id="line-140">    */</span>
-<span class="source-line-no">141</span><span id="line-141">   @SuppressWarnings({</span>
-<span class="source-line-no">142</span><span id="line-142">      "java:S2245" // Demo seed data only; a fixed-seed Random is required for repeatability and is not security-sensitive.</span>
-<span class="source-line-no">143</span><span id="line-143">   })</span>
-<span class="source-line-no">144</span><span id="line-144">   public PetStore populate(PetStore store) {</span>
-<span class="source-line-no">145</span><span id="line-145">      var existing = store.getPets().size();</span>
-<span class="source-line-no">146</span><span id="line-146">      if (existing &gt; 9)</span>
-<span class="source-line-no">147</span><span id="line-147">         throw iaex("PetstoreSeed.populate expects a store holding only the classic rows; found '%s' pets", existing);</span>
-<span class="source-line-no">148</span><span id="line-148">      var r = new Random(seed);</span>
-<span class="source-line-no">149</span><span id="line-149">      var now = clock.instant();</span>
-<span class="source-line-no">150</span><span id="line-150">      var species = Species.values();</span>
-<span class="source-line-no">151</span><span id="line-151">      var orderStatus = OrderStatus.values();</span>
-<span class="source-line-no">152</span><span id="line-152"></span>
-<span class="source-line-no">153</span><span id="line-153">      var pets = new ArrayList&lt;Pet&gt;();</span>
-<span class="source-line-no">154</span><span id="line-154">      for (long id = 10; id &lt;= PETS; id++) {</span>
-<span class="source-line-no">155</span><span id="line-155">         var sp = species[(int)(id % species.length)];</span>
-<span class="source-line-no">156</span><span id="line-156">         var roll = r.nextInt(10);</span>
-<span class="source-line-no">157</span><span id="line-157">         var status = petStatus(roll);</span>
-<span class="source-line-no">158</span><span id="line-158">         pets.add(new Pet().setId(id).setSpecies(sp).setStatus(status)</span>
-<span class="source-line-no">159</span><span id="line-159">            .setName(NAMES[r.nextInt(NAMES.length)] + " " + id)</span>
-<span class="source-line-no">160</span><span id="line-160">            .setPrice(5 + r.nextInt(9_500) / 100f)</span>
-<span class="source-line-no">161</span><span id="line-161">            .setTags(List.of(sp.name().toLowerCase(Locale.ROOT))));</span>
-<span class="source-line-no">162</span><span id="line-162">      }</span>
-<span class="source-line-no">163</span><span id="line-163"></span>
-<span class="source-line-no">164</span><span id="line-164">      var users = new ArrayList&lt;User&gt;();</span>
-<span class="source-line-no">165</span><span id="line-165">      for (var n = 4; n &lt;= USERS; n++) {</span>
-<span class="source-line-no">166</span><span id="line-166">         var username = f(USER_FMT, n);</span>
-<span class="source-line-no">167</span><span id="line-167">         users.add(new User().setUsername(username)</span>
-<span class="source-line-no">168</span><span id="line-168">            .setFirstName(FIRST[r.nextInt(FIRST.length)]).setLastName(LAST[r.nextInt(LAST.length)])</span>
-<span class="source-line-no">169</span><span id="line-169">            .setEmail(username + "@example.org").setPassword("demo").setPhone(f("555-01%02d", n))</span>
-<span class="source-line-no">170</span><span id="line-170">            .setUserStatus(r.nextInt(10) == 0 ? UserStatus.INACTIVE : UserStatus.ACTIVE));</span>
-<span class="source-line-no">171</span><span id="line-171">      }</span>
-<span class="source-line-no">172</span><span id="line-172"></span>
-<span class="source-line-no">173</span><span id="line-173">      var day = DateTimeFormatter.ISO_LOCAL_DATE.withZone(ZoneOffset.UTC);</span>
-<span class="source-line-no">174</span><span id="line-174">      var orders = new ArrayList&lt;Order&gt;();</span>
-<span class="source-line-no">175</span><span id="line-175">      for (long id = 104; id &lt;= 2100; id++)</span>
-<span class="source-line-no">176</span><span id="line-176">         orders.add(new Order().setId(id).setPetId(1L + r.nextInt(PETS))</span>
-<span class="source-line-no">177</span><span id="line-177">            .setShipDate(day.format(now.minus(Duration.ofDays(r.nextInt(90)))))</span>
-<span class="source-line-no">178</span><span id="line-178">            .setStatus(orderStatus[r.nextInt(orderStatus.length)])</span>
-<span class="source-line-no">179</span><span id="line-179">            .setTotal(5 + r.nextInt(49500) / 100.0)</span>
-<span class="source-line-no">180</span><span id="line-180">            .setExpedited(r.nextInt(5) == 0));</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182">      var stamps = new ArrayList&lt;Instant&gt;();</span>
-<span class="source-line-no">183</span><span id="line-183">      for (var i = 0; i &lt; AUDIT; i++)</span>
-<span class="source-line-no">184</span><span id="line-184">         stamps.add(now.minus(Duration.ofMinutes(1L + r.nextInt(90 * 24 * 60))));</span>
-<span class="source-line-no">185</span><span id="line-185">      stamps.sort(Comparator.naturalOrder());</span>
-<span class="source-line-no">186</span><span id="line-186">      var audit = new ArrayList&lt;AuditEntry&gt;();</span>
-<span class="source-line-no">187</span><span id="line-187">      for (var i = 0; i &lt; AUDIT; i++) {</span>
-<span class="source-line-no">188</span><span id="line-188">         var kind = r.nextInt(3);</span>
-<span class="source-line-no">189</span><span id="line-189">         var entity = ENTITIES[kind];</span>
-<span class="source-line-no">190</span><span id="line-190">         var entityId = switch (kind) {</span>
-<span class="source-line-no">191</span><span id="line-191">            case 0 -&gt; String.valueOf(1 + r.nextInt(PETS));</span>
-<span class="source-line-no">192</span><span id="line-192">            case 1 -&gt; String.valueOf(101 + r.nextInt(ORDERS));</span>
-<span class="source-line-no">193</span><span id="line-193">            default -&gt; f(USER_FMT, 4 + r.nextInt(USERS - 3));</span>
-<span class="source-line-no">194</span><span id="line-194">         };</span>
-<span class="source-line-no">195</span><span id="line-195">         var actor = r.nextInt(4) == 0 ? PetStore.ACTOR_API : "console:" + f(USER_FMT, 4 + r.nextInt(USERS - 3));</span>
-<span class="source-line-no">196</span><span id="line-196">         audit.add(new AuditEntry().setId(i + 1L).setAt(stamps.get(i)).setActor(actor)</span>
-<span class="source-line-no">197</span><span id="line-197">            .setEntity(entity).setEntityId(entityId).setAction(ACTIONS[r.nextInt(ACTIONS.length)]));</span>
-<span class="source-line-no">198</span><span id="line-198">      }</span>
-<span class="source-line-no">199</span><span id="line-199"></span>
-<span class="source-line-no">200</span><span id="line-200">      store.load(pets, orders, users, audit);</span>
-<span class="source-line-no">201</span><span id="line-201">      return store;</span>
-<span class="source-line-no">202</span><span id="line-202">   }</span>
-<span class="source-line-no">203</span><span id="line-203"></span>
-<span class="source-line-no">204</span><span id="line-204">   private static PetStatus petStatus(int roll) {</span>
-<span class="source-line-no">205</span><span id="line-205">      if (roll &lt; 6)</span>
-<span class="source-line-no">206</span><span id="line-206">         return PetStatus.AVAILABLE;</span>
-<span class="source-line-no">207</span><span id="line-207">      return roll &lt; 8 ? PetStatus.PENDING : PetStatus.SOLD;</span>
-<span class="source-line-no">208</span><span id="line-208">   }</span>
-<span class="source-line-no">209</span><span id="line-209">}</span>
+<span class="source-line-no">081</span><span id="line-81">   private static final String[] NAMES = {</span>
+<span class="source-line-no">082</span><span id="line-82">      "Biscuit", "Pepper", "Mango", "Nori", "Juniper", "Clover", "Pickle", "Waffles", "Sprout", "Maple",</span>
+<span class="source-line-no">083</span><span id="line-83">      "Pebble", "Olive", "Tofu", "Ziggy", "Hazel", "Basil", "Comet", "Dot", "Fig", "Rusty"</span>
+<span class="source-line-no">084</span><span id="line-84">   };</span>
+<span class="source-line-no">085</span><span id="line-85">   private static final String[] FIRST = { "Ana", "Ben", "Cleo", "Dev", "Eli", "Fay", "Gus", "Hana", "Ivo", "Jo", "Kai", "Lena", "Milo", "Nia", "Omar", "Pia" };</span>
+<span class="source-line-no">086</span><span id="line-86">   private static final String[] LAST = { "Abbott", "Brooks", "Chen", "Diaz", "Evans", "Fischer", "Gray", "Hale", "Ito", "Jensen", "Khan", "Lopez" };</span>
+<span class="source-line-no">087</span><span id="line-87">   private static final String[] TITLES = { "Owner", "Operations Manager", "Purchasing Lead", "Veterinarian", "Office Manager", "Adoption Coordinator", "Buyer" };</span>
+<span class="source-line-no">088</span><span id="line-88">   private static final String[] PLACE = { "Riverside", "Maple", "Harbor", "Summit", "Cedar", "Willow", "Lakeview", "Sunset", "Pine", "Oak", "Meadow", "Bayview" };</span>
+<span class="source-line-no">089</span><span id="line-89">   private static final String[] CITIES = { "Portland", "Austin", "Burlington", "Denver", "Raleigh", "Madison", "Tucson", "Savannah", "Boise", "Albany" };</span>
+<span class="source-line-no">090</span><span id="line-90">   private static final String[] REGIONS = { "West", "South", "Northeast", "West", "South", "Midwest", "West", "South", "West", "Northeast" };</span>
+<span class="source-line-no">091</span><span id="line-91">   private static final String[] DEAL_NAMES = {</span>
+<span class="source-line-no">092</span><span id="line-92">      "Spring adoption drive", "Stock refresh", "Waiting-room tank", "Quarterly restock", "Grooming add-on", "Rescue partnership", "Starter kit order", "Seasonal display"</span>
+<span class="source-line-no">093</span><span id="line-93">   };</span>
+<span class="source-line-no">094</span><span id="line-94">   private static final String[] LOST_REASONS = { "Price", "Chose a competitor", "No budget this year", "Timing", "No response" };</span>
+<span class="source-line-no">095</span><span id="line-95">   private static final String[] OPEN_SUBJECTS = {</span>
+<span class="source-line-no">096</span><span id="line-96">      "Intro call", "Follow-up call", "Sent a quote", "Sent product list", "Site visit", "Pricing review", "Left a voicemail", "Checked the delivery date"</span>
+<span class="source-line-no">097</span><span id="line-97">   };</span>
+<span class="source-line-no">098</span><span id="line-98">   private static final String[] TASK_SUBJECTS = { "Send a revised quote", "Confirm delivery date", "Call back", "Share the care guide", "Prepare the contract" };</span>
+<span class="source-line-no">099</span><span id="line-99">   private static final String[] ENTITIES = { "Pet", PetStore.ENTITY_ACCOUNT, PetStore.ENTITY_CONTACT, PetStore.ENTITY_DEAL };</span>
+<span class="source-line-no">100</span><span id="line-100">   private static final String[] ACTIONS = { "CREATE", "UPDATE", "DELETE" };</span>
+<span class="source-line-no">101</span><span id="line-101">   private static final int[] LINE_COUNT_WEIGHTS = { 22, 32, 28, 11, 7 };</span>
+<span class="source-line-no">102</span><span id="line-102">   private static final double[] DISCOUNTS = { 5, 10, 15, 20, 25 };</span>
+<span class="source-line-no">103</span><span id="line-103">   private static final DealStage[] OPEN_STAGES = { DealStage.LEAD, DealStage.QUALIFIED, DealStage.PROPOSAL, DealStage.NEGOTIATION };</span>
+<span class="source-line-no">104</span><span id="line-104">   private static final int[] OPEN_STAGE_WEIGHTS = { 30, 25, 25, 20 };</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">   private long seed = DEFAULT_SEED;</span>
+<span class="source-line-no">107</span><span id="line-107">   private Clock clock = DEFAULT_CLOCK;</span>
+<span class="source-line-no">108</span><span id="line-108">   private SeedScale scale = SeedScale.FULL;</span>
+<span class="source-line-no">109</span><span id="line-109"></span>
+<span class="source-line-no">110</span><span id="line-110">   private PetstoreSeed() {}</span>
+<span class="source-line-no">111</span><span id="line-111"></span>
+<span class="source-line-no">112</span><span id="line-112">   /** @return A new seed builder with the default seed, scale and clock. */</span>
+<span class="source-line-no">113</span><span id="line-113">   public static PetstoreSeed create() {</span>
+<span class="source-line-no">114</span><span id="line-114">      return new PetstoreSeed();</span>
+<span class="source-line-no">115</span><span id="line-115">   }</span>
+<span class="source-line-no">116</span><span id="line-116"></span>
+<span class="source-line-no">117</span><span id="line-117">   /**</span>
+<span class="source-line-no">118</span><span id="line-118">    * @param value The {@link Random} seed.</span>
+<span class="source-line-no">119</span><span id="line-119">    * @return This object.</span>
+<span class="source-line-no">120</span><span id="line-120">    */</span>
+<span class="source-line-no">121</span><span id="line-121">   public PetstoreSeed randomSeed(long value) {</span>
+<span class="source-line-no">122</span><span id="line-122">      seed = value;</span>
+<span class="source-line-no">123</span><span id="line-123">      return this;</span>
+<span class="source-line-no">124</span><span id="line-124">   }</span>
+<span class="source-line-no">125</span><span id="line-125"></span>
+<span class="source-line-no">126</span><span id="line-126">   /**</span>
+<span class="source-line-no">127</span><span id="line-127">    * @param value How many rows to generate.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">128</span><span id="line-128">    * @return This object.</span>
+<span class="source-line-no">129</span><span id="line-129">    */</span>
+<span class="source-line-no">130</span><span id="line-130">   public PetstoreSeed scale(SeedScale value) {</span>
+<span class="source-line-no">131</span><span id="line-131">      scale = Objects.requireNonNull(value, "value");</span>
+<span class="source-line-no">132</span><span id="line-132">      return this;</span>
+<span class="source-line-no">133</span><span id="line-133">   }</span>
+<span class="source-line-no">134</span><span id="line-134"></span>
+<span class="source-line-no">135</span><span id="line-135">   /** @return How many rows this builder generates.  {@link SeedScale#FULL} unless set. */</span>
+<span class="source-line-no">136</span><span id="line-136">   public SeedScale scale() {</span>
+<span class="source-line-no">137</span><span id="line-137">      return scale;</span>
+<span class="source-line-no">138</span><span id="line-138">   }</span>
+<span class="source-line-no">139</span><span id="line-139"></span>
+<span class="source-line-no">140</span><span id="line-140">   /**</span>
+<span class="source-line-no">141</span><span id="line-141">    * The clock the {@value #FIXED_NOW_ENV} environment variable pins "now" to, so screenshots of the day-relative store</span>
+<span class="source-line-no">142</span><span id="line-142">    * and jobs pages repeat from run to run.</span>
+<span class="source-line-no">143</span><span id="line-143">    *</span>
+<span class="source-line-no">144</span><span id="line-144">    * @return The clock, or &lt;jk&gt;null&lt;/jk&gt; when the variable is unset, meaning the system clock.</span>
+<span class="source-line-no">145</span><span id="line-145">    */</span>
+<span class="source-line-no">146</span><span id="line-146">   public static Clock fixedNowClock() {</span>
+<span class="source-line-no">147</span><span id="line-147">      return fixedNowClock(System.getenv(FIXED_NOW_ENV));</span>
+<span class="source-line-no">148</span><span id="line-148">   }</span>
+<span class="source-line-no">149</span><span id="line-149"></span>
+<span class="source-line-no">150</span><span id="line-150">   /** @return The pinned "now" when {@value #FIXED_NOW_ENV} is set, else the current instant. */</span>
+<span class="source-line-no">151</span><span id="line-151">   public static Instant now() {</span>
+<span class="source-line-no">152</span><span id="line-152">      var c = fixedNowClock();</span>
+<span class="source-line-no">153</span><span id="line-153">      return c == null ? Instant.now() : c.instant();</span>
+<span class="source-line-no">154</span><span id="line-154">   }</span>
+<span class="source-line-no">155</span><span id="line-155"></span>
+<span class="source-line-no">156</span><span id="line-156">   /**</span>
+<span class="source-line-no">157</span><span id="line-157">    * @param value The variable's value: an ISO-8601 instant such as {@code 2026-10-01T12:00:00Z}, {@code seed} for</span>
+<span class="source-line-no">158</span><span id="line-158">    *    {@link #DEFAULT_CLOCK}, or &lt;jk&gt;null&lt;/jk&gt; or blank for none.</span>
+<span class="source-line-no">159</span><span id="line-159">    * @return The clock it pins "now" to, or &lt;jk&gt;null&lt;/jk&gt; for none.</span>
+<span class="source-line-no">160</span><span id="line-160">    */</span>
+<span class="source-line-no">161</span><span id="line-161">   static Clock fixedNowClock(String value) {</span>
+<span class="source-line-no">162</span><span id="line-162">      if (ib(value))</span>
+<span class="source-line-no">163</span><span id="line-163">         return null;</span>
+<span class="source-line-no">164</span><span id="line-164">      var v = value.trim();</span>
+<span class="source-line-no">165</span><span id="line-165">      return "seed".equals(v) ? DEFAULT_CLOCK : Clock.fixed(Instant.parse(v), ZoneOffset.UTC);</span>
+<span class="source-line-no">166</span><span id="line-166">   }</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">   /**</span>
+<span class="source-line-no">169</span><span id="line-169">    * @param value The clock that dates deals, activities and audit rows.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">170</span><span id="line-170">    * @return This object.</span>
+<span class="source-line-no">171</span><span id="line-171">    */</span>
+<span class="source-line-no">172</span><span id="line-172">   public PetstoreSeed clock(Clock value) {</span>
+<span class="source-line-no">173</span><span id="line-173">      clock = Objects.requireNonNull(value, "value");</span>
+<span class="source-line-no">174</span><span id="line-174">      return this;</span>
+<span class="source-line-no">175</span><span id="line-175">   }</span>
+<span class="source-line-no">176</span><span id="line-176"></span>
+<span class="source-line-no">177</span><span id="line-177">   /**</span>
+<span class="source-line-no">178</span><span id="line-178">    * Adds the generated rows to a store that holds only the classic rows.</span>
+<span class="source-line-no">179</span><span id="line-179">    *</span>
+<span class="source-line-no">180</span><span id="line-180">    * @param store A freshly constructed store.</span>
+<span class="source-line-no">181</span><span id="line-181">    * @return The same store, for chaining.</span>
+<span class="source-line-no">182</span><span id="line-182">    * @throws IllegalArgumentException If the store already holds more than the classic rows.</span>
+<span class="source-line-no">183</span><span id="line-183">    */</span>
+<span class="source-line-no">184</span><span id="line-184">   public PetStore populate(PetStore store) {</span>
+<span class="source-line-no">185</span><span id="line-185">      var existing = store.getPets().size();</span>
+<span class="source-line-no">186</span><span id="line-186">      if (existing &gt; CLASSIC_PETS || store.getAccounts().size() &gt; CLASSIC_ACCOUNTS || store.getContacts().size() &gt; CLASSIC_CONTACTS</span>
+<span class="source-line-no">187</span><span id="line-187">         || store.getDeals().size() &gt; CLASSIC_DEALS || store.getDealLines().size() &gt; CLASSIC_LINES || store.getActivities().size() &gt; CLASSIC_ACTIVITIES)</span>
+<span class="source-line-no">188</span><span id="line-188">         throw iaex("PetstoreSeed.populate expects a store holding only the classic rows; found '%s' pets, '%s' accounts, '%s' contacts, '%s' deals, '%s' activities",</span>
+<span class="source-line-no">189</span><span id="line-189">            existing, store.getAccounts().size(), store.getContacts().size(), store.getDeals().size(), store.getActivities().size());</span>
+<span class="source-line-no">190</span><span id="line-190">      new Run(store).generate();</span>
+<span class="source-line-no">191</span><span id="line-191">      return store;</span>
+<span class="source-line-no">192</span><span id="line-192">   }</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">   // One population run: holds the random source and the rows generated so far.</span>
+<span class="source-line-no">195</span><span id="line-195">   @SuppressWarnings({</span>
+<span class="source-line-no">196</span><span id="line-196">      "java:S2140", // The fraction of a duration is drawn with nextDouble; a different draw would change the seeded data.</span>
+<span class="source-line-no">197</span><span id="line-197">      "java:S2245", // Demo seed data only; a fixed-seed Random is required for repeatability and is not security-sensitive.</span>
+<span class="source-line-no">198</span><span id="line-198">      "java:S3776" // The generators are flat sequences of draws; their order fixes the seeded data, so they are not split.</span>
+<span class="source-line-no">199</span><span id="line-199">   })</span>
+<span class="source-line-no">200</span><span id="line-200">   private final class Run {</span>
+<span class="source-line-no">201</span><span id="line-201">      private final PetStore store;</span>
+<span class="source-line-no">202</span><span id="line-202">      private final Random r = new Random(seed);</span>
+<span class="source-line-no">203</span><span id="line-203">      private final Instant now = clock.instant();</span>
+<span class="source-line-no">204</span><span id="line-204">      private final Species[] species = Species.values();</span>
+<span class="source-line-no">205</span><span id="line-205"></span>
+<span class="source-line-no">206</span><span id="line-206">      private final List&lt;Pet&gt; pets = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">207</span><span id="line-207">      private final List&lt;Account&gt; accounts = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">208</span><span id="line-208">      private final List&lt;Contact&gt; contacts = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">209</span><span id="line-209">      private final List&lt;Deal&gt; deals = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">210</span><span id="line-210">      private final List&lt;DealLine&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">211</span><span id="line-211"></span>
+<span class="source-line-no">212</span><span id="line-212">      private final Map&lt;Species,List&lt;Pet&gt;&gt; petsBySpecies = new EnumMap&lt;&gt;(Species.class);</span>
+<span class="source-line-no">213</span><span id="line-213">      private final Map&lt;Species,List&lt;Pet&gt;&gt; wonPool = new EnumMap&lt;&gt;(Species.class);</span>
+<span class="source-line-no">214</span><span id="line-214">      private final Map&lt;Long,List&lt;Contact&gt;&gt; contactsByAccount = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">215</span><span id="line-215">      private final Map&lt;Long,List&lt;Deal&gt;&gt; dealsByAccount = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">216</span><span id="line-216">      private final Map&lt;Long,Instant&gt; wonChangedAt = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">217</span><span id="line-217">      private int[] stockLeft;</span>
+<span class="source-line-no">218</span><span id="line-218"></span>
+<span class="source-line-no">219</span><span id="line-219">      Run(PetStore store) {</span>
+<span class="source-line-no">220</span><span id="line-220">         this.store = store;</span>
+<span class="source-line-no">221</span><span id="line-221">      }</span>
+<span class="source-line-no">222</span><span id="line-222"></span>
+<span class="source-line-no">223</span><span id="line-223">      void generate() {</span>
+<span class="source-line-no">224</span><span id="line-224">         genPets();</span>
+<span class="source-line-no">225</span><span id="line-225">         genAccountsAndContacts();</span>
+<span class="source-line-no">226</span><span id="line-226">         genDeals();</span>
+<span class="source-line-no">227</span><span id="line-227">         var wonActivities = settleWonDeals();</span>
+<span class="source-line-no">228</span><span id="line-228">         var activities = new ArrayList&lt;&gt;(wonActivities);</span>
+<span class="source-line-no">229</span><span id="line-229">         genActivities(activities);</span>
+<span class="source-line-no">230</span><span id="line-230">         store.load(pets, accounts, contacts, deals, lines, activities, genAudit());</span>
+<span class="source-line-no">231</span><span id="line-231">      }</span>
+<span class="source-line-no">232</span><span id="line-232"></span>
+<span class="source-line-no">233</span><span id="line-233">      private int petIdMax() {</span>
+<span class="source-line-no">234</span><span id="line-234">         return scale.pets();</span>
+<span class="source-line-no">235</span><span id="line-235">      }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">      private void genPets() {</span>
+<span class="source-line-no">238</span><span id="line-238">         for (var p : store.getPets())</span>
+<span class="source-line-no">239</span><span id="line-239">            petsBySpecies.computeIfAbsent(p.getSpecies(), k -&gt; new ArrayList&lt;&gt;()).add(p);</span>
+<span class="source-line-no">240</span><span id="line-240">         petsBySpecies.values().forEach(l -&gt; l.sort(Comparator.comparingLong(Pet::getId)));</span>
+<span class="source-line-no">241</span><span id="line-241">         for (long id = CLASSIC_PETS + 1L; id &lt;= petIdMax(); id++) {</span>
+<span class="source-line-no">242</span><span id="line-242">            var sp = species[(int)(id % species.length)];</span>
+<span class="source-line-no">243</span><span id="line-243">            var status = petStatus(r.nextInt(10));</span>
+<span class="source-line-no">244</span><span id="line-244">            var pet = new Pet().setId(id).setSpecies(sp).setStatus(status)</span>
+<span class="source-line-no">245</span><span id="line-245">               .setName(NAMES[r.nextInt(NAMES.length)] + " " + id)</span>
+<span class="source-line-no">246</span><span id="line-246">               .setPrice(5 + r.nextInt(9_500) / 100f)</span>
+<span class="source-line-no">247</span><span id="line-247">               .setTags(List.of(sp.name().toLowerCase(Locale.ROOT)))</span>
+<span class="source-line-no">248</span><span id="line-248">               .setStock(3 + r.nextInt(10));</span>
+<span class="source-line-no">249</span><span id="line-249">            pets.add(pet);</span>
+<span class="source-line-no">250</span><span id="line-250">            petsBySpecies.computeIfAbsent(sp, k -&gt; new ArrayList&lt;&gt;()).add(pet);</span>
+<span class="source-line-no">251</span><span id="line-251">            if (status != PetStatus.SOLD)</span>
+<span class="source-line-no">252</span><span id="line-252">               wonPool.computeIfAbsent(sp, k -&gt; new ArrayList&lt;&gt;()).add(pet);</span>
+<span class="source-line-no">253</span><span id="line-253">         }</span>
+<span class="source-line-no">254</span><span id="line-254">         stockLeft = new int[petIdMax() + 1];</span>
+<span class="source-line-no">255</span><span id="line-255">         for (var p : pets)</span>
+<span class="source-line-no">256</span><span id="line-256">            stockLeft[(int)p.getId()] = p.getStock();</span>
+<span class="source-line-no">257</span><span id="line-257">      }</span>
+<span class="source-line-no">258</span><span id="line-258"></span>
+<span class="source-line-no">259</span><span id="line-259">      private void genAccountsAndContacts() {</span>
+<span class="source-line-no">260</span><span id="line-260">         var industries = AccountIndustry.values();</span>
+<span class="source-line-no">261</span><span id="line-261">         var firstId = CLASSIC_ACCOUNTS + 1L;</span>
+<span class="source-line-no">262</span><span id="line-262">         for (var id = firstId; id &lt;= scale.accounts(); id++) {</span>
+<span class="source-line-no">263</span><span id="line-263">            var industry = industries[r.nextInt(industries.length)];</span>
+<span class="source-line-no">264</span><span id="line-264">            var city = r.nextInt(CITIES.length);</span>
+<span class="source-line-no">265</span><span id="line-265">            var roll = r.nextInt(100);</span>
+<span class="source-line-no">266</span><span id="line-266">            var created = now.minus(Duration.ofDays(30L + r.nextInt(370))).minusSeconds(r.nextInt(86_400));</span>
+<span class="source-line-no">267</span><span id="line-267">            accounts.add(new Account().setId(id).setName(PLACE[r.nextInt(PLACE.length)] + " " + noun(industry) + " " + id)</span>
+<span class="source-line-no">268</span><span id="line-268">               .setIndustry(industry).setTier(tierOf(roll))</span>
+<span class="source-line-no">269</span><span id="line-269">               .setCity(CITIES[city]).setRegion(REGIONS[city]).setOwner(OWNERS.get(r.nextInt(OWNERS.size())))</span>
+<span class="source-line-no">270</span><span id="line-270">               .setStatus(statusOf(roll % 20))</span>
+<span class="source-line-no">271</span><span id="line-271">               .setAnnualRevenue(50_000 + 1_000.0 * r.nextInt(2_000)).setCreatedAt(created));</span>
+<span class="source-line-no">272</span><span id="line-272">         }</span>
+<span class="source-line-no">273</span><span id="line-273">         var newAccounts = accounts.size();</span>
+<span class="source-line-no">274</span><span id="line-274">         var firstContact = CLASSIC_CONTACTS + 1L;</span>
+<span class="source-line-no">275</span><span id="line-275">         for (var k = 0; k &lt; scale.contacts() - CLASSIC_CONTACTS; k++) {</span>
+<span class="source-line-no">276</span><span id="line-276">            var primary = k &lt; newAccounts;</span>
+<span class="source-line-no">277</span><span id="line-277">            var account = primary ? accounts.get(k) : accounts.get(r.nextInt(newAccounts));</span>
+<span class="source-line-no">278</span><span id="line-278">            var first = FIRST[r.nextInt(FIRST.length)];</span>
+<span class="source-line-no">279</span><span id="line-279">            var last = LAST[r.nextInt(LAST.length)];</span>
+<span class="source-line-no">280</span><span id="line-280">            var id = firstContact + k;</span>
+<span class="source-line-no">281</span><span id="line-281">            var contact = new Contact().setId(id).setAccountId(account.getId()).setFirstName(first).setLastName(last)</span>
+<span class="source-line-no">282</span><span id="line-282">               .setTitle(TITLES[r.nextInt(TITLES.length)])</span>
+<span class="source-line-no">283</span><span id="line-283">               .setEmail((first + "." + last + "." + id + "@example.org").toLowerCase(Locale.ROOT)).setPhone(f("555-01%02d", id % 100))</span>
+<span class="source-line-no">284</span><span id="line-284">               .setPrimary(primary).setOwner(account.getOwner())</span>
+<span class="source-line-no">285</span><span id="line-285">               .setStatus(r.nextInt(10) == 0 ? ContactStatus.INACTIVE : ContactStatus.ACTIVE);</span>
+<span class="source-line-no">286</span><span id="line-286">            contacts.add(contact);</span>
+<span class="source-line-no">287</span><span id="line-287">            contactsByAccount.computeIfAbsent(account.getId(), x -&gt; new ArrayList&lt;&gt;()).add(contact);</span>
+<span class="source-line-no">288</span><span id="line-288">         }</span>
+<span class="source-line-no">289</span><span id="line-289">      }</span>
+<span class="source-line-no">290</span><span id="line-290"></span>
+<span class="source-line-no">291</span><span id="line-291">      private static AccountTier tierOf(int roll) {</span>
+<span class="source-line-no">292</span><span id="line-292">         if (roll &lt; 15)</span>
+<span class="source-line-no">293</span><span id="line-293">            return AccountTier.GOLD;</span>
+<span class="source-line-no">294</span><span id="line-294">         return roll &lt; 50 ? AccountTier.SILVER : AccountTier.BRONZE;</span>
+<span class="source-line-no">295</span><span id="line-295">      }</span>
+<span class="source-line-no">296</span><span id="line-296"></span>
+<span class="source-line-no">297</span><span id="line-297">      private static AccountStatus statusOf(int bucket) {</span>
+<span class="source-line-no">298</span><span id="line-298">         if (bucket &lt; 12)</span>
+<span class="source-line-no">299</span><span id="line-299">            return AccountStatus.ACTIVE;</span>
+<span class="source-line-no">300</span><span id="line-300">         return bucket &lt; 17 ? AccountStatus.PROSPECT : AccountStatus.DORMANT;</span>
+<span class="source-line-no">301</span><span id="line-301">      }</span>
+<span class="source-line-no">302</span><span id="line-302"></span>
+<span class="source-line-no">303</span><span id="line-303">      private static String noun(AccountIndustry industry) {</span>
+<span class="source-line-no">304</span><span id="line-304">         return switch (industry) {</span>
+<span class="source-line-no">305</span><span id="line-305">            case SHELTER -&gt; "Animal Shelter";</span>
+<span class="source-line-no">306</span><span id="line-306">            case BREEDER -&gt; "Breeders";</span>
+<span class="source-line-no">307</span><span id="line-307">            case VET_CLINIC -&gt; "Vet Clinic";</span>
+<span class="source-line-no">308</span><span id="line-308">            case PET_SHOP -&gt; "Pet Shop";</span>
+<span class="source-line-no">309</span><span id="line-309">            case GROOMER -&gt; "Grooming";</span>
+<span class="source-line-no">310</span><span id="line-310">         };</span>
+<span class="source-line-no">311</span><span id="line-311">      }</span>
+<span class="source-line-no">312</span><span id="line-312"></span>
+<span class="source-line-no">313</span><span id="line-313">      private Species speciesOf(Account a) {</span>
+<span class="source-line-no">314</span><span id="line-314">         return species[(int)(a.getId() % species.length)];</span>
+<span class="source-line-no">315</span><span id="line-315">      }</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">      private void genDeals() {</span>
+<span class="source-line-no">318</span><span id="line-318">         var nextLine = 1000L + CLASSIC_LINES + 1;</span>
+<span class="source-line-no">319</span><span id="line-319">         var newDeals = scale.deals() - CLASSIC_DEALS;</span>
+<span class="source-line-no">320</span><span id="line-320">         for (var k = 0; k &lt; newDeals; k++) {</span>
+<span class="source-line-no">321</span><span id="line-321">            var id = 100L + CLASSIC_DEALS + 1 + k;</span>
+<span class="source-line-no">322</span><span id="line-322">            var account = accounts.get(r.nextInt(accounts.size()));</span>
+<span class="source-line-no">323</span><span id="line-323">            var accountContacts = contactsByAccount.get(account.getId());</span>
+<span class="source-line-no">324</span><span id="line-324">            var contact = accountContacts.get(r.nextInt(accountContacts.size()));</span>
+<span class="source-line-no">325</span><span id="line-325">            var owner = r.nextInt(5) == 0 ? OWNERS.get(r.nextInt(OWNERS.size())) : account.getOwner();</span>
+<span class="source-line-no">326</span><span id="line-326">            var stage = pickStage();</span>
+<span class="source-line-no">327</span><span id="line-327">            var created = now.minus(Duration.ofDays(10L + r.nextInt(190))).minusSeconds(r.nextInt(86_400));</span>
+<span class="source-line-no">328</span><span id="line-328">            var changed = stage == DealStage.LEAD ? created : created.plusSeconds((long)(Duration.between(created, now).getSeconds() * r.nextDouble()));</span>
+<span class="source-line-no">329</span><span id="line-329">            var n = lineCount();</span>
+<span class="source-line-no">330</span><span id="line-330">            var drawn = stage == DealStage.WON ? wonLines(account, n) : List.&lt;DealLine&gt;of();</span>
+<span class="source-line-no">331</span><span id="line-331">            if (stage == DealStage.WON &amp;&amp; drawn.isEmpty())</span>
+<span class="source-line-no">332</span><span id="line-332">               stage = DealStage.NEGOTIATION;</span>
+<span class="source-line-no">333</span><span id="line-333">            var dealLines = drawn.isEmpty() ? openLines(account, n) : drawn;</span>
+<span class="source-line-no">334</span><span id="line-334">            var deal = new Deal().setId(id).setAccountId(account.getId()).setContactId(contact.getId())</span>
+<span class="source-line-no">335</span><span id="line-335">               .setName(DEAL_NAMES[r.nextInt(DEAL_NAMES.length)] + " " + id).setStage(stage == DealStage.WON ? DealStage.NEGOTIATION : stage)</span>
+<span class="source-line-no">336</span><span id="line-336">               .setOwner(owner).setPriority(r.nextInt(10) == 0).setCreatedAt(created).setStageChangedAt(changed)</span>
+<span class="source-line-no">337</span><span id="line-337">               .setExpectedClose(LocalDate.ofInstant(now, ZoneOffset.UTC).plusDays(r.nextInt(120) - 20L));</span>
+<span class="source-line-no">338</span><span id="line-338">            if (stage == DealStage.LOST)</span>
+<span class="source-line-no">339</span><span id="line-339">               deal.setLostReason(LOST_REASONS[r.nextInt(LOST_REASONS.length)]);</span>
+<span class="source-line-no">340</span><span id="line-340">            if (stage == DealStage.WON)</span>
+<span class="source-line-no">341</span><span id="line-341">               wonChangedAt.put(id, changed);</span>
+<span class="source-line-no">342</span><span id="line-342">            deals.add(deal);</span>
+<span class="source-line-no">343</span><span id="line-343">            dealsByAccount.computeIfAbsent(account.getId(), x -&gt; new ArrayList&lt;&gt;()).add(deal);</span>
+<span class="source-line-no">344</span><span id="line-344">            for (var line : dealLines) {</span>
+<span class="source-line-no">345</span><span id="line-345">               line.setId(nextLine++).setDealId(id);</span>
+<span class="source-line-no">346</span><span id="line-346">               lines.add(line);</span>
+<span class="source-line-no">347</span><span id="line-347">            }</span>
+<span class="source-line-no">348</span><span id="line-348">         }</span>
+<span class="source-line-no">349</span><span id="line-349">      }</span>
+<span class="source-line-no">350</span><span id="line-350"></span>
+<span class="source-line-no">351</span><span id="line-351">      private DealStage pickStage() {</span>
+<span class="source-line-no">352</span><span id="line-352">         if (r.nextInt(3) &lt; 2) {</span>
+<span class="source-line-no">353</span><span id="line-353">            var roll = r.nextInt(100);</span>
+<span class="source-line-no">354</span><span id="line-354">            var sum = 0;</span>
+<span class="source-line-no">355</span><span id="line-355">            for (var i = 0; i &lt; OPEN_STAGES.length; i++) {</span>
+<span class="source-line-no">356</span><span id="line-356">               sum += OPEN_STAGE_WEIGHTS[i];</span>
+<span class="source-line-no">357</span><span id="line-357">               if (roll &lt; sum)</span>
+<span class="source-line-no">358</span><span id="line-358">                  return OPEN_STAGES[i];</span>
+<span class="source-line-no">359</span><span id="line-359">            }</span>
+<span class="source-line-no">360</span><span id="line-360">            return DealStage.NEGOTIATION;</span>
+<span class="source-line-no">361</span><span id="line-361">         }</span>
+<span class="source-line-no">362</span><span id="line-362">         return r.nextInt(10) &lt; 6 ? DealStage.WON : DealStage.LOST;</span>
+<span class="source-line-no">363</span><span id="line-363">      }</span>
+<span class="source-line-no">364</span><span id="line-364"></span>
+<span class="source-line-no">365</span><span id="line-365">      private int lineCount() {</span>
+<span class="source-line-no">366</span><span id="line-366">         var roll = r.nextInt(100);</span>
+<span class="source-line-no">367</span><span id="line-367">         var sum = 0;</span>
+<span class="source-line-no">368</span><span id="line-368">         for (var i = 0; i &lt; LINE_COUNT_WEIGHTS.length; i++) {</span>
+<span class="source-line-no">369</span><span id="line-369">            sum += LINE_COUNT_WEIGHTS[i];</span>
+<span class="source-line-no">370</span><span id="line-370">            if (roll &lt; sum)</span>
+<span class="source-line-no">371</span><span id="line-371">               return i + 1;</span>
+<span class="source-line-no">372</span><span id="line-372">         }</span>
+<span class="source-line-no">373</span><span id="line-373">         return LINE_COUNT_WEIGHTS.length;</span>
+<span class="source-line-no">374</span><span id="line-374">      }</span>
+<span class="source-line-no">375</span><span id="line-375"></span>
+<span class="source-line-no">376</span><span id="line-376">      private int quantity() {</span>
+<span class="source-line-no">377</span><span id="line-377">         var roll = r.nextInt(100);</span>
+<span class="source-line-no">378</span><span id="line-378">         if (roll &lt; 70)</span>
+<span class="source-line-no">379</span><span id="line-379">            return 1;</span>
+<span class="source-line-no">380</span><span id="line-380">         return roll &lt; 95 ? 2 : 3;</span>
+<span class="source-line-no">381</span><span id="line-381">      }</span>
+<span class="source-line-no">382</span><span id="line-382"></span>
+<span class="source-line-no">383</span><span id="line-383">      // Lines for a deal that stays open or is lost: any pet of the account's species, classic pets included.</span>
+<span class="source-line-no">384</span><span id="line-384">      private List&lt;DealLine&gt; openLines(Account account, int n) {</span>
+<span class="source-line-no">385</span><span id="line-385">         var pool = petsBySpecies.get(speciesOf(account));</span>
+<span class="source-line-no">386</span><span id="line-386">         var out = new ArrayList&lt;DealLine&gt;();</span>
+<span class="source-line-no">387</span><span id="line-387">         for (var i = 0; i &lt; n; i++)</span>
+<span class="source-line-no">388</span><span id="line-388">            out.add(line(pool.get(r.nextInt(pool.size())), quantity(), false));</span>
+<span class="source-line-no">389</span><span id="line-389">         return out;</span>
+<span class="source-line-no">390</span><span id="line-390">      }</span>
+<span class="source-line-no">391</span><span id="line-391"></span>
+<span class="source-line-no">392</span><span id="line-392">      // Lines for a WON deal: distinct generated pets whose remaining stock covers the line; empty when one cannot be found.</span>
+<span class="source-line-no">393</span><span id="line-393">      private List&lt;DealLine&gt; wonLines(Account account, int n) {</span>
+<span class="source-line-no">394</span><span id="line-394">         var pool = wonPool.getOrDefault(speciesOf(account), List.of());</span>
+<span class="source-line-no">395</span><span id="line-395">         var out = new ArrayList&lt;DealLine&gt;();</span>
+<span class="source-line-no">396</span><span id="line-396">         var used = new HashSet&lt;Long&gt;();</span>
+<span class="source-line-no">397</span><span id="line-397">         if (pool.isEmpty())</span>
+<span class="source-line-no">398</span><span id="line-398">            return List.of();</span>
+<span class="source-line-no">399</span><span id="line-399">         for (var i = 0; i &lt; n; i++) {</span>
+<span class="source-line-no">400</span><span id="line-400">            var qty = quantity();</span>
+<span class="source-line-no">401</span><span id="line-401">            var start = r.nextInt(pool.size());</span>
+<span class="source-line-no">402</span><span id="line-402">            Pet found = null;</span>
+<span class="source-line-no">403</span><span id="line-403">            for (var k = 0; k &lt; pool.size() &amp;&amp; found == null; k++) {</span>
+<span class="source-line-no">404</span><span id="line-404">               var candidate = pool.get((start + k) % pool.size());</span>
+<span class="source-line-no">405</span><span id="line-405">               if (! used.contains(candidate.getId()) &amp;&amp; stockLeft[(int)candidate.getId()] &gt;= qty)</span>
+<span class="source-line-no">406</span><span id="line-406">                  found = candidate;</span>
+<span class="source-line-no">407</span><span id="line-407">            }</span>
+<span class="source-line-no">408</span><span id="line-408">            if (found == null) {</span>
+<span class="source-line-no">409</span><span id="line-409">               for (var l : out)</span>
+<span class="source-line-no">410</span><span id="line-410">                  stockLeft[(int)l.getPetId()] += l.getQuantity();</span>
+<span class="source-line-no">411</span><span id="line-411">               return List.of();</span>
+<span class="source-line-no">412</span><span id="line-412">            }</span>
+<span class="source-line-no">413</span><span id="line-413">            stockLeft[(int)found.getId()] -= qty;</span>
+<span class="source-line-no">414</span><span id="line-414">            used.add(found.getId());</span>
+<span class="source-line-no">415</span><span id="line-415">            out.add(line(found, qty, true));</span>
+<span class="source-line-no">416</span><span id="line-416">         }</span>
+<span class="source-line-no">417</span><span id="line-417">         return out;</span>
+<span class="source-line-no">418</span><span id="line-418">      }</span>
+<span class="source-line-no">419</span><span id="line-419"></span>
+<span class="source-line-no">420</span><span id="line-420">      // About 15% of lines carry a discount; above the limit it needs approval, which a WON deal always has.</span>
+<span class="source-line-no">421</span><span id="line-421">      private DealLine line(Pet pet, int qty, boolean approveAbove) {</span>
+<span class="source-line-no">422</span><span id="line-422">         var line = new DealLine().setPetId(pet.getId()).setQuantity(qty).setUnitPrice(DealRules.round2(pet.getPrice()));</span>
+<span class="source-line-no">423</span><span id="line-423">         if (r.nextInt(100) &lt; 15) {</span>
+<span class="source-line-no">424</span><span id="line-424">            var discount = DISCOUNTS[r.nextInt(DISCOUNTS.length)];</span>
+<span class="source-line-no">425</span><span id="line-425">            line.setDiscountPct(discount);</span>
+<span class="source-line-no">426</span><span id="line-426">            if (discount &gt; DealRules.DISCOUNT_LIMIT &amp;&amp; (approveAbove || r.nextBoolean()))</span>
+<span class="source-line-no">427</span><span id="line-427">               line.setDiscountApproved(true).setApprovedBy(r.nextBoolean() ? "mgr01" : "mgr02");</span>
+<span class="source-line-no">428</span><span id="line-428">         }</span>
+<span class="source-line-no">429</span><span id="line-429">         return line;</span>
+<span class="source-line-no">430</span><span id="line-430">      }</span>
+<span class="source-line-no">431</span><span id="line-431"></span>
+<span class="source-line-no">432</span><span id="line-432">      // Moves the deals drawn as WON through the store's own stage rule, on a scratch store that holds the generated rows</span>
+<span class="source-line-no">433</span><span id="line-433">      // so the real store gets no audit or activity from it.  Returns the CHANGE activities that produced, dated at the stage change.</span>
+<span class="source-line-no">434</span><span id="line-434">      private List&lt;Activity&gt; settleWonDeals() {</span>
+<span class="source-line-no">435</span><span id="line-435">         var scratch = new PetStore(clock);</span>
+<span class="source-line-no">436</span><span id="line-436">         scratch.load(pets, accounts, contacts, deals, lines, List.of(), List.of());</span>
+<span class="source-line-no">437</span><span id="line-437">         for (var d : deals)</span>
+<span class="source-line-no">438</span><span id="line-438">            if (wonChangedAt.containsKey(d.getId())) {</span>
+<span class="source-line-no">439</span><span id="line-439">               scratch.setStage(d.getId(), DealStage.WON, null, d.getOwner());</span>
+<span class="source-line-no">440</span><span id="line-440">               d.setStageChangedAt(wonChangedAt.get(d.getId()));</span>
+<span class="source-line-no">441</span><span id="line-441">            }</span>
+<span class="source-line-no">442</span><span id="line-442">         var produced = new ArrayList&lt;Activity&gt;();</span>
+<span class="source-line-no">443</span><span id="line-443">         for (var a : scratch.getActivities())</span>
+<span class="source-line-no">444</span><span id="line-444">            if (a.getId() &gt; CLASSIC_ACTIVITIES) {</span>
+<span class="source-line-no">445</span><span id="line-445">               a.setAt(wonChangedAt.get(a.getDealId()));</span>
+<span class="source-line-no">446</span><span id="line-446">               produced.add(a);</span>
+<span class="source-line-no">447</span><span id="line-447">            }</span>
+<span class="source-line-no">448</span><span id="line-448">         produced.sort(Comparator.comparingLong(Activity::getId));</span>
+<span class="source-line-no">449</span><span id="line-449">         // The scratch store stamped these accounts' last-activity times with its own clock; the real store re-derives them.</span>
+<span class="source-line-no">450</span><span id="line-450">         accounts.forEach(a -&gt; a.setLastActivityAt(null));</span>
+<span class="source-line-no">451</span><span id="line-451">         contacts.forEach(c -&gt; c.setLastContactedAt(null));</span>
+<span class="source-line-no">452</span><span id="line-452">         return produced;</span>
+<span class="source-line-no">453</span><span id="line-453">      }</span>
+<span class="source-line-no">454</span><span id="line-454"></span>
+<span class="source-line-no">455</span><span id="line-455">      private void genActivities(List&lt;Activity&gt; out) {</span>
+<span class="source-line-no">456</span><span id="line-456">         var nextId = CLASSIC_ACTIVITIES + 1L + out.size();</span>
+<span class="source-line-no">457</span><span id="line-457">         var count = scale.activities() - CLASSIC_ACTIVITIES - out.size();</span>
+<span class="source-line-no">458</span><span id="line-458">         var kinds = new ActivityKind[] { ActivityKind.CALL, ActivityKind.EMAIL, ActivityKind.MEETING, ActivityKind.NOTE, ActivityKind.TASK };</span>
+<span class="source-line-no">459</span><span id="line-459">         var kindEdges = new int[] { 25, 50, 60, 80, 100 };</span>
+<span class="source-line-no">460</span><span id="line-460">         for (var i = 0; i &lt; count; i++) {</span>
+<span class="source-line-no">461</span><span id="line-461">            var account = accounts.get(r.nextInt(accounts.size()));</span>
+<span class="source-line-no">462</span><span id="line-462">            var accountContacts = contactsByAccount.get(account.getId());</span>
+<span class="source-line-no">463</span><span id="line-463">            var accountDeals = dealsByAccount.get(account.getId());</span>
+<span class="source-line-no">464</span><span id="line-464">            var deal = accountDeals != null &amp;&amp; r.nextInt(10) &lt; 6 ? accountDeals.get(r.nextInt(accountDeals.size())) : null;</span>
+<span class="source-line-no">465</span><span id="line-465">            Long contactId = null;</span>
+<span class="source-line-no">466</span><span id="line-466">            if (deal != null)</span>
+<span class="source-line-no">467</span><span id="line-467">               contactId = deal.getContactId();</span>
+<span class="source-line-no">468</span><span id="line-468">            else if (r.nextInt(10) &lt; 7)</span>
+<span class="source-line-no">469</span><span id="line-469">               contactId = accountContacts.get(r.nextInt(accountContacts.size())).getId();</span>
+<span class="source-line-no">470</span><span id="line-470">            var roll = r.nextInt(100);</span>
+<span class="source-line-no">471</span><span id="line-471">            var kind = kinds[0];</span>
+<span class="source-line-no">472</span><span id="line-472">            for (var k = 0; k &lt; kinds.length; k++)</span>
+<span class="source-line-no">473</span><span id="line-473">               if (roll &lt; kindEdges[k]) {</span>
+<span class="source-line-no">474</span><span id="line-474">                  kind = kinds[k];</span>
+<span class="source-line-no">475</span><span id="line-475">                  break;</span>
+<span class="source-line-no">476</span><span id="line-476">               }</span>
+<span class="source-line-no">477</span><span id="line-477">            var a = new Activity().setId(nextId++).setKind(kind).setActor(account.getOwner()).setAccountId(account.getId())</span>
+<span class="source-line-no">478</span><span id="line-478">               .setContactId(contactId).setDealId(deal == null ? null : deal.getId());</span>
+<span class="source-line-no">479</span><span id="line-479">            var at = now.minus(Duration.ofMinutes(1L + r.nextInt(MINUTES_90_DAYS - 1)));</span>
+<span class="source-line-no">480</span><span id="line-480">            if (kind == ActivityKind.TASK) {</span>
+<span class="source-line-no">481</span><span id="line-481">               a.setSubject(TASK_SUBJECTS[r.nextInt(TASK_SUBJECTS.length)]);</span>
+<span class="source-line-no">482</span><span id="line-482">               if (r.nextInt(100) &lt; 35) {</span>
+<span class="source-line-no">483</span><span id="line-483">                  at = now.minus(Duration.ofHours(r.nextInt(240)));</span>
+<span class="source-line-no">484</span><span id="line-484">                  a.setDueAt(now.plus(Duration.ofHours(24L + r.nextInt(30 * 24)))).setDone(false);</span>
+<span class="source-line-no">485</span><span id="line-485">               } else {</span>
+<span class="source-line-no">486</span><span id="line-486">                  a.setDueAt(at.plus(Duration.ofHours(24L + r.nextInt(14 * 24)))).setDone(r.nextInt(100) &lt; 45);</span>
+<span class="source-line-no">487</span><span id="line-487">               }</span>
+<span class="source-line-no">488</span><span id="line-488">            } else {</span>
+<span class="source-line-no">489</span><span id="line-489">               a.setSubject(OPEN_SUBJECTS[r.nextInt(OPEN_SUBJECTS.length)]);</span>
+<span class="source-line-no">490</span><span id="line-490">               if (r.nextInt(3) == 0)</span>
+<span class="source-line-no">491</span><span id="line-491">                  a.setBody("Notes from the " + kind.name().toLowerCase(Locale.ROOT) + " on " + at.atZone(ZoneOffset.UTC).toLocalDate() + ".");</span>
+<span class="source-line-no">492</span><span id="line-492">            }</span>
+<span class="source-line-no">493</span><span id="line-493">            out.add(a.setAt(at));</span>
+<span class="source-line-no">494</span><span id="line-494">         }</span>
+<span class="source-line-no">495</span><span id="line-495">      }</span>
+<span class="source-line-no">496</span><span id="line-496"></span>
+<span class="source-line-no">497</span><span id="line-497">      private List&lt;AuditEntry&gt; genAudit() {</span>
+<span class="source-line-no">498</span><span id="line-498">         var stamps = new ArrayList&lt;Instant&gt;();</span>
+<span class="source-line-no">499</span><span id="line-499">         for (var i = 0; i &lt; scale.audit(); i++)</span>
+<span class="source-line-no">500</span><span id="line-500">            stamps.add(now.minus(Duration.ofMinutes(1L + r.nextInt(MINUTES_90_DAYS))));</span>
+<span class="source-line-no">501</span><span id="line-501">         stamps.sort(Comparator.naturalOrder());</span>
+<span class="source-line-no">502</span><span id="line-502">         var audit = new ArrayList&lt;AuditEntry&gt;();</span>
+<span class="source-line-no">503</span><span id="line-503">         for (var i = 0; i &lt; scale.audit(); i++) {</span>
+<span class="source-line-no">504</span><span id="line-504">            var kind = r.nextInt(ENTITIES.length);</span>
+<span class="source-line-no">505</span><span id="line-505">            var entityId = switch (kind) {</span>
+<span class="source-line-no">506</span><span id="line-506">               case 0 -&gt; 1 + r.nextInt(scale.pets());</span>
+<span class="source-line-no">507</span><span id="line-507">               case 1 -&gt; 1 + r.nextInt(scale.accounts());</span>
+<span class="source-line-no">508</span><span id="line-508">               case 2 -&gt; 1 + r.nextInt(scale.contacts());</span>
+<span class="source-line-no">509</span><span id="line-509">               default -&gt; 101 + r.nextInt(scale.deals());</span>
+<span class="source-line-no">510</span><span id="line-510">            };</span>
+<span class="source-line-no">511</span><span id="line-511">            var actor = r.nextInt(4) == 0 ? PetStore.ACTOR_API : "console:" + OWNERS.get(r.nextInt(OWNERS.size()));</span>
+<span class="source-line-no">512</span><span id="line-512">            audit.add(new AuditEntry().setId(i + 1L).setAt(stamps.get(i)).setActor(actor)</span>
+<span class="source-line-no">513</span><span id="line-513">               .setEntity(ENTITIES[kind]).setEntityId(String.valueOf(entityId)).setAction(ACTIONS[r.nextInt(ACTIONS.length)]));</span>
+<span class="source-line-no">514</span><span id="line-514">         }</span>
+<span class="source-line-no">515</span><span id="line-515">         return audit;</span>
+<span class="source-line-no">516</span><span id="line-516">      }</span>
+<span class="source-line-no">517</span><span id="line-517">   }</span>
+<span class="source-line-no">518</span><span id="line-518"></span>
+<span class="source-line-no">519</span><span id="line-519">   private static PetStatus petStatus(int roll) {</span>
+<span class="source-line-no">520</span><span id="line-520">      if (roll &lt; 6)</span>
+<span class="source-line-no">521</span><span id="line-521">         return PetStatus.AVAILABLE;</span>
+<span class="source-line-no">522</span><span id="line-522">      return roll &lt; 8 ? PetStatus.PENDING : PetStatus.SOLD;</span>
+<span class="source-line-no">523</span><span id="line-523">   }</span>
+<span class="source-line-no">524</span><span id="line-524">}</span>
 
 
 

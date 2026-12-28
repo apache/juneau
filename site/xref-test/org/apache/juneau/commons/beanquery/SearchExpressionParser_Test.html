@@ -264,7 +264,53 @@
 <a class="jxr_linenumber" name="L256" href="#L256">256</a> 		<strong class="jxr_keyword">var</strong> node = parse(<span class="jxr_string">"\&quot;\&quot;"</span>);
 <a class="jxr_linenumber" name="L257" href="#L257">257</a> 		assertBean(node, <span class="jxr_string">"value,quoted"</span>, <span class="jxr_string">",true"</span>);
 <a class="jxr_linenumber" name="L258" href="#L258">258</a> 	}
-<a class="jxr_linenumber" name="L259" href="#L259">259</a> }
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 
+<a class="jxr_linenumber" name="L260" href="#L260">260</a> 	<em class="jxr_comment">//====================================================================================================</em>
+<a class="jxr_linenumber" name="L261" href="#L261">261</a> 	<em class="jxr_comment">// resolveViewer: the $me token</em>
+<a class="jxr_linenumber" name="L262" href="#L262">262</a> 	<em class="jxr_comment">//====================================================================================================</em>
+<a class="jxr_linenumber" name="L263" href="#L263">263</a> 
+<a class="jxr_linenumber" name="L264" href="#L264">264</a> 	@Test
+<a class="jxr_linenumber" name="L265" href="#L265">265</a> 	<strong class="jxr_keyword">void</strong> h01_meResolvesToAQuotedLiteral() {
+<a class="jxr_linenumber" name="L266" href="#L266">266</a> 		assertEquals(<span class="jxr_string">"$eq(\&quot;rep01\&quot;)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq($me)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L267" href="#L267">267</a> 		assertEquals(<span class="jxr_string">"$in(\&quot;rep01\&quot;,\&quot;x\&quot;)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$in($me,\&quot;x\&quot;)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L268" href="#L268">268</a> 	}
+<a class="jxr_linenumber" name="L269" href="#L269">269</a> 
+<a class="jxr_linenumber" name="L270" href="#L270">270</a> 	@Test
+<a class="jxr_linenumber" name="L271" href="#L271">271</a> 	<strong class="jxr_keyword">void</strong> h02_theResolvedTextParsesAsAnEqualityOnTheViewer() {
+<a class="jxr_linenumber" name="L272" href="#L272">272</a> 		<strong class="jxr_keyword">var</strong> node = parse(SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq($me)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L273" href="#L273">273</a> 		assertEquals(<span class="jxr_string">"rep01"</span>, node.args().get(0).value());
+<a class="jxr_linenumber" name="L274" href="#L274">274</a> 	}
+<a class="jxr_linenumber" name="L275" href="#L275">275</a> 
+<a class="jxr_linenumber" name="L276" href="#L276">276</a> 	@Test
+<a class="jxr_linenumber" name="L277" href="#L277">277</a> 	<strong class="jxr_keyword">void</strong> h03_quotedAndEscapedFormsAreLeftAlone() {
+<a class="jxr_linenumber" name="L278" href="#L278">278</a> 		assertEquals(<span class="jxr_string">"$eq(\&quot;$me\&quot;)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq(\&quot;$me\&quot;)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L279" href="#L279">279</a> 		assertEquals(<span class="jxr_string">"$eq($$me)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq($$me)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L280" href="#L280">280</a> 		assertEquals(<span class="jxr_string">"$member(x)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$member(x)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L281" href="#L281">281</a> 		assertEquals(<span class="jxr_string">"$eq($me_x)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq($me_x)"</span>, <span class="jxr_string">"rep01"</span>));
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 	}
+<a class="jxr_linenumber" name="L283" href="#L283">283</a> 
+<a class="jxr_linenumber" name="L284" href="#L284">284</a> 	@Test
+<a class="jxr_linenumber" name="L285" href="#L285">285</a> 	<strong class="jxr_keyword">void</strong> h04_aViewerWithSpecialCharactersStaysOneLiteral() {
+<a class="jxr_linenumber" name="L286" href="#L286">286</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> viewer : List.of(<span class="jxr_string">"a\&quot;b"</span>, <span class="jxr_string">"a$b"</span>, <span class="jxr_string">"x,y"</span>, <span class="jxr_string">"(z)"</span>, <span class="jxr_string">"a b"</span>)) {
+<a class="jxr_linenumber" name="L287" href="#L287">287</a> 			<strong class="jxr_keyword">var</strong> resolved = SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq($me)"</span>, viewer);
+<a class="jxr_linenumber" name="L288" href="#L288">288</a> 			assertDoesNotThrow(() -&gt; parse(resolved), resolved);
+<a class="jxr_linenumber" name="L289" href="#L289">289</a> 		}
+<a class="jxr_linenumber" name="L290" href="#L290">290</a> 	}
+<a class="jxr_linenumber" name="L291" href="#L291">291</a> 
+<a class="jxr_linenumber" name="L292" href="#L292">292</a> 	@Test
+<a class="jxr_linenumber" name="L293" href="#L293">293</a> 	<strong class="jxr_keyword">void</strong> h05_meWithNoViewerIsRejectedWithItsOwnCode() {
+<a class="jxr_linenumber" name="L294" href="#L294">294</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> viewer : <strong class="jxr_keyword">new</strong> String[] {<strong class="jxr_keyword">null</strong>, <span class="jxr_string">""</span>, <span class="jxr_string">"  "</span>}) {
+<a class="jxr_linenumber" name="L295" href="#L295">295</a> 			<strong class="jxr_keyword">var</strong> e = assertThrows(BeanQuerySyntaxException.<strong class="jxr_keyword">class</strong>, () -&gt; SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq($me)"</span>, viewer));
+<a class="jxr_linenumber" name="L296" href="#L296">296</a> 			assertEquals(BeanQuerySyntaxException.Code.UNKNOWN_VIEWER, e.code());
+<a class="jxr_linenumber" name="L297" href="#L297">297</a> 		}
+<a class="jxr_linenumber" name="L298" href="#L298">298</a> 	}
+<a class="jxr_linenumber" name="L299" href="#L299">299</a> 
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> 	@Test
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> 	<strong class="jxr_keyword">void</strong> h06_textWithNoTokenNeedsNoViewer() {
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> 		assertNull(SearchExpressionParser.resolveViewer(<strong class="jxr_keyword">null</strong>, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> 		assertEquals(<span class="jxr_string">"$eq(x)"</span>, SearchExpressionParser.resolveViewer(<span class="jxr_string">"$eq(x)"</span>, <strong class="jxr_keyword">null</strong>));
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> 	}
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../json5/Json5TokenReader.html" title="class in org.apache.juneau.marshall.json5">Json5TokenReader</a></code>, <code><a href="../jsonl/JsonlTokenReader.html" title="class in org.apache.juneau.marshall.jsonl">JsonlTokenReader</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-50">JsonTokenReader</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-51">JsonTokenReader</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream">TokenReader</a></span></div>
 <div class="block">Reference implementation of the public <a href="../stream/TokenReader.html" title="interface in org.apache.juneau.marshall.stream"><code>TokenReader</code></a> surface for the JSON format.
@@ -99,12 +99,13 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
  <p>
  Pipe-level settings (charset, auto-close, unbuffered) are configured on the
  <a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser"><code>ParserPipe</code></a> the caller hands in.  Cursor-level behavior is driven by a small
- <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json"><code>JsonTokenReader.Settings</code></a> bundle &mdash; currently just <c>trimStrings</c>.
+ <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json"><code>JsonTokenReader.Settings</code></a> bundle &mdash; <c>trimStrings</c> and <c>allowComments</c>.
 
  <h2 class='section'>Notes:</h2><ul>
    <li class='warn'>This class is not thread safe.
-   <li>Whitespace and JSON comments are tolerated &mdash; comments are silently skipped to mirror
-      Juneau's existing JSON parser behavior.
+   <li>Whitespace is tolerated.  Comments are rejected with a <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser"><code>ParseException</code></a> unless
+      <a href="JsonTokenReader.Settings.html#allowComments()"><code>JsonTokenReader.Settings.allowComments()</code></a> is enabled (mirroring <a href="JsonParser.Builder.html#allowComments()"><code>JsonParser.Builder.allowComments()</code></a>); the
+      JSON5-family readers always accept them.
    <li>The cursor is purely structural; object swaps and <code>@Schema</code> annotations have no
       effect.  Use the POJO databind path on <a href="JsonParser.html" title="class in org.apache.juneau.marshall.json"><code>JsonParser</code></a> for those.
  </ul></div>
@@ -206,7 +207,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <div class="col-first odd-row-color"><code>protected final <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json">JsonTokenReader.Settings</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#settings" class="member-name-link">settings</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Cursor-level settings (currently just <c>trimStrings</c>).</div>
+<div class="block">Cursor-level settings (<c>trimStrings</c> and <c>allowComments</c>).</div>
 </div>
 <div class="col-first even-row-color"><code>protected int</code></div>
 <div class="col-second even-row-color"><code><a href="#state" class="member-name-link">state</a></code></div>
@@ -263,163 +264,168 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <div class="block">Sets the post-value state based on the enclosing container.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#allowsTrailingComma()" class="member-name-link">allowsTrailingComma</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#allowsComments()" class="member-name-link">allowsComments</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether comments are skipped between tokens.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#allowsTrailingComma()" class="member-name-link">allowsTrailingComma</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Subclass extension point: returns whether trailing commas are accepted before <c>]</c> /
  <c>}</c>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canRead()" class="member-name-link">canRead</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canRead()" class="member-name-link">canRead</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns <jk>true</jk> if <a href="../stream/TokenReader.html#read(java.lang.Class)"><code>TokenReader.read(Class)</code></a> is currently callable on this cursor &mdash;
  i.e. the cursor is positioned at a value boundary.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Closes the underlying stream.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>byte[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBinary()" class="member-name-link">getBinary</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>byte[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBinary()" class="member-name-link">getBinary</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current binary value.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBool()" class="member-name-link">getBool</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBool()" class="member-name-link">getBool</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current boolean value.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentToken()" class="member-name-link">getCurrentToken</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentToken()" class="member-name-link">getCurrentToken</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current token type without advancing.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDepth()" class="member-name-link">getDepth</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDepth()" class="member-name-link">getDepth</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current depth of the cursor.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFieldName()" class="member-name-link">getFieldName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFieldName()" class="member-name-link">getFieldName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the field name when the current token is <a href="../stream/TokenType.html#FIELD_NAME"><code>TokenType.FIELD_NAME</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumber()" class="member-name-link">getNumber</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumber()" class="member-name-link">getNumber</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current numeric value as a parsed <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link"><code>Number</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumberLexeme()" class="member-name-link">getNumberLexeme</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumberLexeme()" class="member-name-link">getNumberLexeme</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the original numeric lexeme for the current numeric token.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getString()" class="member-name-link">getString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getString()" class="member-name-link">getString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current scalar value as a string.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isDigit(int)" class="member-name-link">isDigit</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isDigit(int)" class="member-name-link">isDigit</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns whether the given character is an ASCII decimal digit.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInArray()" class="member-name-link">isInArray</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInArray()" class="member-name-link">isInArray</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the cursor's current container (the one most recently pushed) is an array.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isNumberStart(int)" class="member-name-link">isNumberStart</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isNumberStart(int)" class="member-name-link">isNumberStart</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns whether the given character could start a JSON number lexeme (digit or minus sign).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#next()" class="member-name-link">next</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#next()" class="member-name-link">next</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Advances the cursor to the next token.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#parseException(java.lang.String,java.lang.Object...)" class="member-name-link">parseException</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#parseException(java.lang.String,java.lang.Object...)" class="member-name-link">parseException</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Builds a <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser"><code>ParseException</code></a> with the given message + <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format</code></a>-style
  (<c>%s</c>) arguments.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#popContainer()" class="member-name-link">popContainer</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#popContainer()" class="member-name-link">popContainer</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Pops the top container off the cursor's depth stack.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pushContainer(boolean)" class="member-name-link">pushContainer</a><wbr>(boolean&nbsp;isArray)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pushContainer(boolean)" class="member-name-link">pushContainer</a><wbr>(boolean&nbsp;isArray)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Pushes a new container onto the cursor's depth stack.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(java.lang.Class)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(java.lang.Class)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Consumes the upcoming value (object, array, or scalar) and binds it to a POJO via the
  format's existing parser.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(java.lang.reflect.Type,java.lang.reflect.Type...)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(java.lang.reflect.Type,java.lang.reflect.Type...)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>...&nbsp;args)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Same as <a href="../stream/TokenReader.html#read(java.lang.Class)"><code>TokenReader.read(Class)</code></a> but accepts a parameterized <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link"><code>Type</code></a> and optional type
  arguments (the same shape as <a href="../parser/Parser.html#read(java.lang.Object,java.lang.reflect.Type,java.lang.reflect.Type...)"><code>Parser.read(Object, Type, Type...)</code></a>).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(org.apache.juneau.marshall.ClassMeta)" class="member-name-link">read</a><wbr>(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;T&gt;&nbsp;type)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(org.apache.juneau.marshall.ClassMeta)" class="member-name-link">read</a><wbr>(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Same as <a href="../stream/TokenReader.html#read(java.lang.Class)"><code>TokenReader.read(Class)</code></a> but accepts a pre-resolved <a href="../ClassMeta.html" title="class in org.apache.juneau.marshall"><code>ClassMeta</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readCommaOrEndArray(int)" class="member-name-link">readCommaOrEndArray</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readCommaOrEndArray(int)" class="member-name-link">readCommaOrEndArray</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">State-machine dispatch: handles the next character at
  <a href="#S04_expectCommaOrEndArray"><code>S04_expectCommaOrEndArray</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readCommaOrEndObject(int)" class="member-name-link">readCommaOrEndObject</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readCommaOrEndObject(int)" class="member-name-link">readCommaOrEndObject</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">State-machine dispatch: handles the next character at
  <a href="#S03_expectCommaOrEndObject"><code>S03_expectCommaOrEndObject</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readFieldNameOrEndObject(int)" class="member-name-link">readFieldNameOrEndObject</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readFieldNameOrEndObject(int)" class="member-name-link">readFieldNameOrEndObject</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">State-machine dispatch: handles the next character at <a href="#S01_expectFieldName"><code>S01_expectFieldName</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readKeywordValue(int)" class="member-name-link">readKeywordValue</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readKeywordValue(int)" class="member-name-link">readKeywordValue</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads one of the JSON keyword literals (<c>true</c>, <c>false</c>, <c>null</c>) starting
  with the given lookahead character.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readNumberValue()" class="member-name-link">readNumberValue</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readNumberValue()" class="member-name-link">readNumberValue</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads a JSON number from the current input position.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readSkipWsAndComments()" class="member-name-link">readSkipWsAndComments</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readSkipWsAndComments()" class="member-name-link">readSkipWsAndComments</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads the next non-whitespace, non-comment character or -1 at end of stream.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readString()" class="member-name-link">readString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readString()" class="member-name-link">readString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads a double-quoted JSON string from the current input position.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readValueStart(int)" class="member-name-link">readValueStart</a><wbr>(int&nbsp;c)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readValueStart(int)" class="member-name-link">readValueStart</a><wbr>(int&nbsp;c)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">State-machine dispatch: handles the next character at <a href="#S00_expectValue"><code>S00_expectValue</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#skipChildren()" class="member-name-link">skipChildren</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#skipChildren()" class="member-name-link">skipChildren</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Skips over the children of the current structural token.</div>
 </div>
 </div>
@@ -448,7 +454,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="S00_expectValue">
 <h3>S00_expectValue</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-97">S00_expectValue</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-110">S00_expectValue</a></span></div>
 <div class="block">State-machine state: at root, after <c>[</c>, after <c>:</c>, or after <c>,</c> inside an
  array.  The next read should be a JSON value (object, array, or scalar).</div>
 <dl class="notes">
@@ -464,7 +470,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="S01_expectFieldName">
 <h3>S01_expectFieldName</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-103">S01_expectFieldName</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-116">S01_expectFieldName</a></span></div>
 <div class="block">State-machine state: after <c>{</c> or after <c>,</c> inside an object.  The next read
  should be a field name (string).</div>
 <dl class="notes">
@@ -480,7 +486,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="S02_expectColon">
 <h3>S02_expectColon</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-109">S02_expectColon</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-122">S02_expectColon</a></span></div>
 <div class="block">State-machine state: just emitted a <a href="../stream/TokenType.html#FIELD_NAME"><code>TokenType.FIELD_NAME</code></a>.  The next char should be
  <c>:</c>.</div>
 <dl class="notes">
@@ -496,7 +502,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="S03_expectCommaOrEndObject">
 <h3>S03_expectCommaOrEndObject</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-115">S03_expectCommaOrEndObject</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-128">S03_expectCommaOrEndObject</a></span></div>
 <div class="block">State-machine state: just emitted a value inside an object.  The next char should be
  <c>,</c> (followed by another field name) or <c>}</c>.</div>
 <dl class="notes">
@@ -512,7 +518,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="S04_expectCommaOrEndArray">
 <h3>S04_expectCommaOrEndArray</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-121">S04_expectCommaOrEndArray</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-134">S04_expectCommaOrEndArray</a></span></div>
 <div class="block">State-machine state: just emitted a value inside an array.  The next char should be
  <c>,</c> (followed by another value) or <c>]</c>.</div>
 <dl class="notes">
@@ -528,7 +534,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="S05_end">
 <h3>S05_end</h3>
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-127">S05_end</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-140">S05_end</a></span></div>
 <div class="block">State-machine state: the root document has been fully consumed.  The next call to
  <a href="#next()"><code>next()</code></a> returns <a href="../stream/TokenType.html#END_OF_STREAM"><code>TokenType.END_OF_STREAM</code></a>.</div>
 <dl class="notes">
@@ -544,63 +550,63 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="r">
 <h3>r</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="../parser/ParserReader.html" title="class in org.apache.juneau.marshall.parser">ParserReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-130">r</a></span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="../parser/ParserReader.html" title="class in org.apache.juneau.marshall.parser">ParserReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-143">r</a></span></div>
 <div class="block">Underlying character-level reader; subclasses use this for direct <code>read</code>/<code>unread</code>/<code>mark</code>/<code>getMarked</code> calls during dialect-specific tokenization.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="settings">
 <h3>settings</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json">JsonTokenReader.Settings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-135">settings</a></span></div>
-<div class="block">Cursor-level settings (currently just <c>trimStrings</c>).</div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json">JsonTokenReader.Settings</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-148">settings</a></span></div>
+<div class="block">Cursor-level settings (<c>trimStrings</c> and <c>allowComments</c>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="currentToken">
 <h3>currentToken</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-140">currentToken</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-153">currentToken</a></span></div>
 <div class="block">The token most recently emitted by <a href="#next()"><code>next()</code></a>.  Subclasses set this when overriding state-machine dispatch methods.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="state">
 <h3>state</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-143">state</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-156">state</a></span></div>
 <div class="block">Current state-machine state; one of the <code>STATE_*</code> constants.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="depth">
 <h3>depth</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-151">depth</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-164">depth</a></span></div>
 <div class="block">Current container nesting depth (0 = root).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="currentFieldName">
 <h3>currentFieldName</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-154">currentFieldName</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-167">currentFieldName</a></span></div>
 <div class="block">Field name buffer for the current <a href="../stream/TokenType.html#FIELD_NAME"><code>TokenType.FIELD_NAME</code></a> token.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="currentString">
 <h3>currentString</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-157">currentString</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-170">currentString</a></span></div>
 <div class="block">String value buffer for the current <a href="../stream/TokenType.html#VALUE_STRING"><code>TokenType.VALUE_STRING</code></a> token.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="currentNumberLexeme">
 <h3>currentNumberLexeme</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-160">currentNumberLexeme</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-173">currentNumberLexeme</a></span></div>
 <div class="block">Numeric lexeme buffer for the current <a href="../stream/TokenType.html#VALUE_NUMBER"><code>TokenType.VALUE_NUMBER</code></a> token (preserved verbatim from the input).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="currentBoolean">
 <h3>currentBoolean</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-165">currentBoolean</a></span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-178">currentBoolean</a></span></div>
 <div class="block">Boolean value buffer for the current <a href="../stream/TokenType.html#VALUE_BOOLEAN"><code>TokenType.VALUE_BOOLEAN</code></a> token.</div>
 </section>
 </li>
@@ -615,7 +621,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.parser.ParserPipe)">
 <h3>JsonTokenReader</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-173">JsonTokenReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-186">JsonTokenReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe)</span>
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Constructor with default <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json"><code>JsonTokenReader.Settings</code></a>.</div>
 <dl class="notes">
@@ -629,7 +635,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.parser.ParserPipe,org.apache.juneau.marshall.json.JsonTokenReader.Settings)">
 <h3>JsonTokenReader</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-184">JsonTokenReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-197">JsonTokenReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
  <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json">JsonTokenReader.Settings</a>&nbsp;settings)</span>
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Constructor with explicit <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json"><code>JsonTokenReader.Settings</code></a>.</div>
@@ -645,7 +651,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.parser.ParserPipe,org.apache.juneau.marshall.json.JsonTokenReader.Settings,org.apache.juneau.marshall.json.JsonParserSession)">
 <h3>JsonTokenReader</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-199">JsonTokenReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-212">JsonTokenReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
  <a href="JsonTokenReader.Settings.html" title="class in org.apache.juneau.marshall.json">JsonTokenReader.Settings</a>&nbsp;settings,
  <a href="JsonParserSession.html" title="class in org.apache.juneau.marshall.json">JsonParserSession</a>&nbsp;session)</span>
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
@@ -674,7 +680,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="next()">
 <h3>next</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-230">next</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-243">next</a></span>()
                throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#next()">TokenReader</a></code></span></div>
@@ -695,7 +701,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getCurrentToken()">
 <h3>getCurrentToken</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-263">getCurrentToken</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../stream/TokenType.html" title="enum class in org.apache.juneau.marshall.stream">TokenType</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-276">getCurrentToken</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getCurrentToken()">TokenReader</a></code></span></div>
 <div class="block">Returns the current token type without advancing.</div>
 <dl class="notes">
@@ -710,7 +716,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getDepth()">
 <h3>getDepth</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-268">getDepth</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-281">getDepth</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getDepth()">TokenReader</a></code></span></div>
 <div class="block">Returns the current depth of the cursor.
 
@@ -729,7 +735,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getFieldName()">
 <h3>getFieldName</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-273">getFieldName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-286">getFieldName</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getFieldName()">TokenReader</a></code></span></div>
 <div class="block">Returns the field name when the current token is <a href="../stream/TokenType.html#FIELD_NAME"><code>TokenType.FIELD_NAME</code></a>.</div>
 <dl class="notes">
@@ -743,7 +749,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getString()">
 <h3>getString</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-280">getString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-293">getString</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getString()">TokenReader</a></code></span></div>
 <div class="block">Returns the current scalar value as a string.
 
@@ -763,7 +769,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getNumber()">
 <h3>getNumber</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-293">getNumber</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-306">getNumber</a></span>()
                  throws <span class="exceptions"><a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getNumber()">TokenReader</a></code></span></div>
 <div class="block">Returns the current numeric value as a parsed <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link"><code>Number</code></a>.
@@ -785,7 +791,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getNumberLexeme()">
 <h3>getNumberLexeme</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-303">getNumberLexeme</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-316">getNumberLexeme</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getNumberLexeme()">TokenReader</a></code></span></div>
 <div class="block">Returns the original numeric lexeme for the current numeric token.
 
@@ -803,7 +809,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getBool()">
 <h3>getBool</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-311">getBool</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-324">getBool</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getBool()">TokenReader</a></code></span></div>
 <div class="block">Returns the current boolean value.</div>
 <dl class="notes">
@@ -817,7 +823,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="getBinary()">
 <h3>getBinary</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-319">getBinary</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-332">getBinary</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#getBinary()">TokenReader</a></code></span></div>
 <div class="block">Returns the current binary value.
 
@@ -835,7 +841,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="canRead()">
 <h3>canRead</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-324">canRead</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-337">canRead</a></span>()
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#canRead()">TokenReader</a></code></span></div>
@@ -871,7 +877,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="allowsTrailingComma()">
 <h3>allowsTrailingComma</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-418">allowsTrailingComma</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-431">allowsTrailingComma</a></span>()</div>
 <div class="block">Subclass extension point: returns whether trailing commas are accepted before <c>]</c> /
  <c>}</c>.
 
@@ -888,7 +894,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="read(java.lang.Class)">
 <h3>read</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-422">read</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-435">read</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span>
            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#read(java.lang.Class)">TokenReader</a></code></span></div>
@@ -933,7 +939,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="read(org.apache.juneau.marshall.ClassMeta)">
 <h3>read</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-427">read</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;T&gt;&nbsp;type)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-440">read</a></span><wbr><span class="parameters">(<a href="../ClassMeta.html" title="class in org.apache.juneau.marshall">ClassMeta</a>&lt;T&gt;&nbsp;type)</span>
            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#read(org.apache.juneau.marshall.ClassMeta)">TokenReader</a></code></span></div>
@@ -958,7 +964,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="read(java.lang.reflect.Type,java.lang.reflect.Type...)">
 <h3>read</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-443">read</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-456">read</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>...&nbsp;args)</span>
            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
@@ -986,7 +992,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="skipChildren()">
 <h3>skipChildren</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-481">skipChildren</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-494">skipChildren</a></span>()
                   throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#skipChildren()">TokenReader</a></code></span></div>
@@ -1009,7 +1015,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="close()">
 <h3>close</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-493">close</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-506">close</a></span>()
            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../stream/TokenReader.html#close()">TokenReader</a></code></span></div>
 <div class="block">Closes the underlying stream.
@@ -1033,7 +1039,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readValueStart(int)">
 <h3>readValueStart</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-511">readValueStart</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-524">readValueStart</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">State-machine dispatch: handles the next character at <a href="#S00_expectValue"><code>S00_expectValue</code></a>.
@@ -1053,7 +1059,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readFieldNameOrEndObject(int)">
 <h3>readFieldNameOrEndObject</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-564">readFieldNameOrEndObject</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-577">readFieldNameOrEndObject</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
                                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">State-machine dispatch: handles the next character at <a href="#S01_expectFieldName"><code>S01_expectFieldName</code></a>.
@@ -1073,7 +1079,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readCommaOrEndObject(int)">
 <h3>readCommaOrEndObject</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-606">readCommaOrEndObject</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-619">readCommaOrEndObject</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
                              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">State-machine dispatch: handles the next character at
@@ -1093,7 +1099,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readCommaOrEndArray(int)">
 <h3>readCommaOrEndArray</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-634">readCommaOrEndArray</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-647">readCommaOrEndArray</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
                             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">State-machine dispatch: handles the next character at
@@ -1113,7 +1119,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="afterValue()">
 <h3>afterValue</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-658">afterValue</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-671">afterValue</a></span>()</div>
 <div class="block">Sets the post-value state based on the enclosing container.
 
  <p>
@@ -1125,7 +1131,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readString()">
 <h3>readString</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-681">readString</a></span>()
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-694">readString</a></span>()
                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">Reads a double-quoted JSON string from the current input position.
@@ -1146,7 +1152,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readKeywordValue(int)">
 <h3>readKeywordValue</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-741">readKeywordValue</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-754">readKeywordValue</a></span><wbr><span class="parameters">(int&nbsp;c)</span>
                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">Reads one of the JSON keyword literals (<c>true</c>, <c>false</c>, <c>null</c>) starting
@@ -1164,7 +1170,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readNumberValue()">
 <h3>readNumberValue</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-776">readNumberValue</a></span>()
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-789">readNumberValue</a></span>()
                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">Reads a JSON number from the current input position.  Captures the lexeme via
@@ -1180,7 +1186,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="readSkipWsAndComments()">
 <h3>readSkipWsAndComments</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-817">readSkipWsAndComments</a></span>()
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-830">readSkipWsAndComments</a></span>()
                              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">Reads the next non-whitespace, non-comment character or -1 at end of stream.</div>
@@ -1189,14 +1195,28 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <dd>The next significant character, or <c>-1</c> at end of input.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - If a problem occurred reading from the underlying stream.</dd>
-<dd><code><a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></code> - If a JSON comment is malformed.</dd>
+<dd><code><a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></code> - If a JSON comment is malformed, or a comment is found and comments are not allowed.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="allowsComments()">
+<h3>allowsComments</h3>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-852">allowsComments</a></span>()</div>
+<div class="block">Returns whether comments are skipped between tokens.
+
+ <p>
+ Default returns <a href="JsonTokenReader.Settings.html#allowComments()"><code>JsonTokenReader.Settings.allowComments()</code></a>.  The JSON5 family overrides this to always return <jk>true</jk>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><jk>true</jk> if comments are skipped; <jk>false</jk> if they raise a <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser"><code>ParseException</code></a>.</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="isNumberStart(int)">
 <h3>isNumberStart</h3>
-<div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-861">isNumberStart</a></span><wbr><span class="parameters">(int&nbsp;c)</span></div>
+<div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-888">isNumberStart</a></span><wbr><span class="parameters">(int&nbsp;c)</span></div>
 <div class="block">Returns whether the given character could start a JSON number lexeme (digit or minus sign).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1209,7 +1229,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="isDigit(int)">
 <h3>isDigit</h3>
-<div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-871">isDigit</a></span><wbr><span class="parameters">(int&nbsp;c)</span></div>
+<div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-898">isDigit</a></span><wbr><span class="parameters">(int&nbsp;c)</span></div>
 <div class="block">Returns whether the given character is an ASCII decimal digit.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1222,7 +1242,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="pushContainer(boolean)">
 <h3>pushContainer</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-882">pushContainer</a></span><wbr><span class="parameters">(boolean&nbsp;isArray)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-909">pushContainer</a></span><wbr><span class="parameters">(boolean&nbsp;isArray)</span></div>
 <div class="block">Pushes a new container onto the cursor's depth stack.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -1233,7 +1253,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="popContainer()">
 <h3>popContainer</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-902">popContainer</a></span>()
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-929">popContainer</a></span>()
                      throws <span class="exceptions"><a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">Pops the top container off the cursor's depth stack.</div>
 <dl class="notes">
@@ -1246,7 +1266,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="isInArray()">
 <h3>isInArray</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-913">isInArray</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-940">isInArray</a></span>()</div>
 <div class="block">Returns whether the cursor's current container (the one most recently pushed) is an array.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -1257,7 +1277,7 @@ implements <a href="../stream/TokenReader.html" title="interface in org.apache.j
 <li>
 <section class="detail" id="parseException(java.lang.String,java.lang.Object...)">
 <h3>parseException</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-937">parseException</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonTokenReader.html#line-964">parseException</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</span></div>
 <div class="block">Builds a <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser"><code>ParseException</code></a> with the given message + <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format</code></a>-style
  (<c>%s</c>) arguments.  Used by all dispatch methods to surface input-malformed errors with consistent

@@ -100,18 +100,23 @@ loadScripts(document, 'script');</script>
 <div class="block">Add <js>"_type"</js> properties when needed.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#escapeSolidus()" class="member-name-link">escapeSolidus</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#allowComments()" class="member-name-link">allowComments</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">Allow comments.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#escapeSolidus()" class="member-name-link">escapeSolidus</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Prefix solidus <js>'/'</js> characters with escapes.</div>
 </div>
-<div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#rank()" class="member-name-link">rank</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>int</code></div>
+<div class="col-second odd-row-color"><code><a href="#rank()" class="member-name-link">rank</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Optional rank for this config.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#validateEnd()" class="member-name-link">validateEnd</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#validateEnd()" class="member-name-link">validateEnd</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Validate end.</div>
 </div>
 </div>
@@ -238,6 +243,39 @@ loadScripts(document, 'script');</script>
 
  <h4 class='section'>See Also:</h4><ul>
    <li class='jm'><a href="JsonParser.Builder.html#validateEnd()"><code>JsonParser.Builder.validateEnd()</code></a>
+ </ul></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The annotation value.</dd>
+</dl>
+<dl class="notes">
+<dt>Default:</dt>
+<dd>""</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="allowComments()">
+<h3>allowComments</h3>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/json/JsonConfig.html#line-157">allowComments</a></span></div>
+<div class="block">Allow comments.
+
+ <p>
+ If <js>"true"</js>, <c>//</c> line comments and <c>/* *&#47;</c> block comments are skipped wherever whitespace
+ is allowed between tokens.
+
+ <ul class='values'>
+   <li><js>"true"</js>
+   <li><js>"false"</js> (default)
+ </ul>
+
+ <h4 class='section'>Notes:</h4><ul>
+   <li class='note'>
+      Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver">VarResolver.DEFAULT</a> (e.g. <js>"${C:myConfigVar}"</js>).
+ </ul>
+
+ <h4 class='section'>See Also:</h4><ul>
+   <li class='jm'><a href="JsonParser.Builder.html#allowComments()"><code>JsonParser.Builder.allowComments()</code></a>
  </ul></div>
 <dl class="notes">
 <dt>Returns:</dt>

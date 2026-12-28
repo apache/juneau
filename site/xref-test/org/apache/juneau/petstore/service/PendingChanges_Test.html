@@ -223,7 +223,7 @@
 <a class="jxr_linenumber" name="L215" href="#L215">215</a> 		<strong class="jxr_keyword">var</strong> removed = s.getPet(2);
 <a class="jxr_linenumber" name="L216" href="#L216">216</a> 		s.deletePet(2);
 <a class="jxr_linenumber" name="L217" href="#L217">217</a> 		s.pendingChanges().apply(c.getId(), <span class="jxr_string">"a"</span>);
-<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		s.load(List.of(removed), List.of(), List.of(), List.of());
+<a class="jxr_linenumber" name="L218" href="#L218">218</a> 		s.load(List.of(removed), List.of(), List.of(), List.of(), List.of(), List.of(), List.of());
 <a class="jxr_linenumber" name="L219" href="#L219">219</a> 		<strong class="jxr_keyword">var</strong> r = s.pendingChanges().retry(c.getId(), <span class="jxr_string">"a"</span>);
 <a class="jxr_linenumber" name="L220" href="#L220">220</a> 		assertBean(r, <span class="jxr_string">"state,message"</span>, <span class="jxr_string">"APPLIED,&lt;null&gt;"</span>);
 <a class="jxr_linenumber" name="L221" href="#L221">221</a> 		assertBean(s.getPet(2), <span class="jxr_string">"name"</span>, <span class="jxr_string">"Back"</span>);

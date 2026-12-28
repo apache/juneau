@@ -1478,232 +1478,234 @@
 <span class="source-line-no">1465</span><span id="line-1465"></span>
 <span class="source-line-no">1466</span><span id="line-1466">   /** @return The cache settings of a cached table (every default when none were set), or &lt;jk&gt;null&lt;/jk&gt; for any other mode. */</span>
 <span class="source-line-no">1467</span><span id="line-1467">   CacheDef cacheDef() {</span>
-<span class="source-line-no">1468</span><span id="line-1468">      return cached() ? (cache == null ? CacheDef.create() : cache) : null;</span>
-<span class="source-line-no">1469</span><span id="line-1469">   }</span>
-<span class="source-line-no">1470</span><span id="line-1470"></span>
-<span class="source-line-no">1471</span><span id="line-1471">   private boolean hasServerExport() {</span>
-<span class="source-line-no">1472</span><span id="line-1472">      return ribbon.stream().anyMatch(RibbonItem::isServerExport);</span>
-<span class="source-line-no">1473</span><span id="line-1473">   }</span>
-<span class="source-line-no">1474</span><span id="line-1474"></span>
-<span class="source-line-no">1475</span><span id="line-1475">   /** The file formats offered by this table's server export ribbon items, as wire ids (declaration order, no repeats). */</span>
-<span class="source-line-no">1476</span><span id="line-1476">   Set&lt;String&gt; serverExportFormats() {</span>
-<span class="source-line-no">1477</span><span id="line-1477">      var ids = new LinkedHashSet&lt;String&gt;();</span>
-<span class="source-line-no">1478</span><span id="line-1478">      ribbon.stream().filter(RibbonItem::isServerExport).forEach(r -&gt; ids.addAll(r.formats()));</span>
-<span class="source-line-no">1479</span><span id="line-1479">      return ids;</span>
-<span class="source-line-no">1480</span><span id="line-1480">   }</span>
-<span class="source-line-no">1481</span><span id="line-1481"></span>
-<span class="source-line-no">1482</span><span id="line-1482">   /** The row-id column used as the export tiebreaker: {@code rowIdField}, else the selection's. */</span>
-<span class="source-line-no">1483</span><span id="line-1483">   String effectiveRowIdField() {</span>
-<span class="source-line-no">1484</span><span id="line-1484">      if (rowIdField != null)</span>
-<span class="source-line-no">1485</span><span id="line-1485">         return rowIdField;</span>
-<span class="source-line-no">1486</span><span id="line-1486">      return nm(selection, s -&gt; s.rowIdField());</span>
-<span class="source-line-no">1487</span><span id="line-1487">   }</span>
-<span class="source-line-no">1488</span><span id="line-1488"></span>
-<span class="source-line-no">1489</span><span id="line-1489">   private void validateFilterPresets(List&lt;String&gt; names) {</span>
-<span class="source-line-no">1490</span><span id="line-1490">      if ((ine(filterPresets) || defaultFilter != null) &amp;&amp; columnConfig == null)</span>
-<span class="source-line-no">1491</span><span id="line-1491">         throw isex("TableSpec '%s' filterPreset requires columnConfig (the Saved filters control lives with the View Settings feature).", id);</span>
-<span class="source-line-no">1492</span><span id="line-1492">      var ids = new HashSet&lt;String&gt;();</span>
-<span class="source-line-no">1493</span><span id="line-1493">      var labels = new HashSet&lt;String&gt;();</span>
-<span class="source-line-no">1494</span><span id="line-1494">      for (var p : filterPresets) {</span>
-<span class="source-line-no">1495</span><span id="line-1495">         var pid = p.id();</span>
-<span class="source-line-no">1496</span><span id="line-1496">         if (p.label() == null)</span>
-<span class="source-line-no">1497</span><span id="line-1497">            throw isex("TableSpec '%s' filterPreset '%s' needs a label.", id, pid);</span>
-<span class="source-line-no">1498</span><span id="line-1498">         if (! ids.add(pid))</span>
-<span class="source-line-no">1499</span><span id="line-1499">            throw isex("TableSpec '%s' declares duplicate filterPreset id '%s'.", id, pid);</span>
-<span class="source-line-no">1500</span><span id="line-1500">         var label = p.label();</span>
-<span class="source-line-no">1501</span><span id="line-1501">         if (label.length() &gt; FilterPreset.MAX_LABEL_LENGTH)</span>
-<span class="source-line-no">1502</span><span id="line-1502">            throw isex("TableSpec '%s' filterPreset '%s' label is longer than %s characters.", id, pid, FilterPreset.MAX_LABEL_LENGTH);</span>
-<span class="source-line-no">1503</span><span id="line-1503">         if (eqic("default", label))</span>
-<span class="source-line-no">1504</span><span id="line-1504">            throw isex("TableSpec '%s' filterPreset '%s' label must not be the reserved name 'Default'.", id, pid);</span>
-<span class="source-line-no">1505</span><span id="line-1505">         if (! labels.add(lcr(label)))</span>
-<span class="source-line-no">1506</span><span id="line-1506">            throw isex("TableSpec '%s' filterPreset '%s' label '%s' is already used by another preset.", id, pid, label);</span>
-<span class="source-line-no">1507</span><span id="line-1507">         if (p.sortKeyCount() &gt; FilterPreset.MAX_SORT_KEYS)</span>
-<span class="source-line-no">1508</span><span id="line-1508">            throw isex("TableSpec '%s' filterPreset '%s' has more than %s sort keys.", id, pid, FilterPreset.MAX_SORT_KEYS);</span>
-<span class="source-line-no">1509</span><span id="line-1509">         if (p.sortKeyCount() &gt; maxSortKeys())</span>
-<span class="source-line-no">1510</span><span id="line-1510">            throw isex("TableSpec '%s' filterPreset '%s' has %s sort keys but maxSortKeys is %s.", id, pid, p.sortKeyCount(), maxSortKeys());</span>
-<span class="source-line-no">1511</span><span id="line-1511">         for (var c : p.referencedColumns())</span>
-<span class="source-line-no">1512</span><span id="line-1512">            if (! names.contains(c))</span>
-<span class="source-line-no">1513</span><span id="line-1513">               throw isex("TableSpec '%s' filterPreset '%s' references unknown column '%s'; columns: '%s'.",</span>
-<span class="source-line-no">1514</span><span id="line-1514">                  id, pid, c, String.join(", ", names));</span>
-<span class="source-line-no">1515</span><span id="line-1515">      }</span>
-<span class="source-line-no">1516</span><span id="line-1516">      if (defaultFilter != null &amp;&amp; ! ids.contains(defaultFilter))</span>
-<span class="source-line-no">1517</span><span id="line-1517">         throw isex("TableSpec '%s' defaultFilter '%s' is not a declared filterPreset.", id, defaultFilter);</span>
-<span class="source-line-no">1518</span><span id="line-1518">   }</span>
-<span class="source-line-no">1519</span><span id="line-1519"></span>
-<span class="source-line-no">1520</span><span id="line-1520">   // Dev-mode aid: a SERVER table with the search box but no typed column falls back to popover help that advertises</span>
-<span class="source-line-no">1521</span><span id="line-1521">   // operators the server rejects.  Logged once per table; never throws and never runs outside dev mode.</span>
-<span class="source-line-no">1522</span><span id="line-1522">   private void warnIfSearchWithoutTypes() {</span>
-<span class="source-line-no">1523</span><span id="line-1523">      if (noSearchTypesWarned || ! serverQueried() || ! Boolean.getBoolean("juneau.console.devMode"))</span>
-<span class="source-line-no">1524</span><span id="line-1524">         return;</span>
-<span class="source-line-no">1525</span><span id="line-1525">      if (ribbon.stream().noneMatch(i -&gt; eq("search", i.toMap().get("type"))) || columns.stream().anyMatch(Column::searchable))</span>
+<span class="source-line-no">1468</span><span id="line-1468">      if (! cached())</span>
+<span class="source-line-no">1469</span><span id="line-1469">         return null;</span>
+<span class="source-line-no">1470</span><span id="line-1470">      return cache == null ? CacheDef.create() : cache;</span>
+<span class="source-line-no">1471</span><span id="line-1471">   }</span>
+<span class="source-line-no">1472</span><span id="line-1472"></span>
+<span class="source-line-no">1473</span><span id="line-1473">   private boolean hasServerExport() {</span>
+<span class="source-line-no">1474</span><span id="line-1474">      return ribbon.stream().anyMatch(RibbonItem::isServerExport);</span>
+<span class="source-line-no">1475</span><span id="line-1475">   }</span>
+<span class="source-line-no">1476</span><span id="line-1476"></span>
+<span class="source-line-no">1477</span><span id="line-1477">   /** The file formats offered by this table's server export ribbon items, as wire ids (declaration order, no repeats). */</span>
+<span class="source-line-no">1478</span><span id="line-1478">   Set&lt;String&gt; serverExportFormats() {</span>
+<span class="source-line-no">1479</span><span id="line-1479">      var ids = new LinkedHashSet&lt;String&gt;();</span>
+<span class="source-line-no">1480</span><span id="line-1480">      ribbon.stream().filter(RibbonItem::isServerExport).forEach(r -&gt; ids.addAll(r.formats()));</span>
+<span class="source-line-no">1481</span><span id="line-1481">      return ids;</span>
+<span class="source-line-no">1482</span><span id="line-1482">   }</span>
+<span class="source-line-no">1483</span><span id="line-1483"></span>
+<span class="source-line-no">1484</span><span id="line-1484">   /** The row-id column used as the export tiebreaker: {@code rowIdField}, else the selection's. */</span>
+<span class="source-line-no">1485</span><span id="line-1485">   String effectiveRowIdField() {</span>
+<span class="source-line-no">1486</span><span id="line-1486">      if (rowIdField != null)</span>
+<span class="source-line-no">1487</span><span id="line-1487">         return rowIdField;</span>
+<span class="source-line-no">1488</span><span id="line-1488">      return nm(selection, s -&gt; s.rowIdField());</span>
+<span class="source-line-no">1489</span><span id="line-1489">   }</span>
+<span class="source-line-no">1490</span><span id="line-1490"></span>
+<span class="source-line-no">1491</span><span id="line-1491">   private void validateFilterPresets(List&lt;String&gt; names) {</span>
+<span class="source-line-no">1492</span><span id="line-1492">      if ((ine(filterPresets) || defaultFilter != null) &amp;&amp; columnConfig == null)</span>
+<span class="source-line-no">1493</span><span id="line-1493">         throw isex("TableSpec '%s' filterPreset requires columnConfig (the Saved filters control lives with the View Settings feature).", id);</span>
+<span class="source-line-no">1494</span><span id="line-1494">      var ids = new HashSet&lt;String&gt;();</span>
+<span class="source-line-no">1495</span><span id="line-1495">      var labels = new HashSet&lt;String&gt;();</span>
+<span class="source-line-no">1496</span><span id="line-1496">      for (var p : filterPresets) {</span>
+<span class="source-line-no">1497</span><span id="line-1497">         var pid = p.id();</span>
+<span class="source-line-no">1498</span><span id="line-1498">         if (p.label() == null)</span>
+<span class="source-line-no">1499</span><span id="line-1499">            throw isex("TableSpec '%s' filterPreset '%s' needs a label.", id, pid);</span>
+<span class="source-line-no">1500</span><span id="line-1500">         if (! ids.add(pid))</span>
+<span class="source-line-no">1501</span><span id="line-1501">            throw isex("TableSpec '%s' declares duplicate filterPreset id '%s'.", id, pid);</span>
+<span class="source-line-no">1502</span><span id="line-1502">         var label = p.label();</span>
+<span class="source-line-no">1503</span><span id="line-1503">         if (label.length() &gt; FilterPreset.MAX_LABEL_LENGTH)</span>
+<span class="source-line-no">1504</span><span id="line-1504">            throw isex("TableSpec '%s' filterPreset '%s' label is longer than %s characters.", id, pid, FilterPreset.MAX_LABEL_LENGTH);</span>
+<span class="source-line-no">1505</span><span id="line-1505">         if (eqic("default", label))</span>
+<span class="source-line-no">1506</span><span id="line-1506">            throw isex("TableSpec '%s' filterPreset '%s' label must not be the reserved name 'Default'.", id, pid);</span>
+<span class="source-line-no">1507</span><span id="line-1507">         if (! labels.add(lcr(label)))</span>
+<span class="source-line-no">1508</span><span id="line-1508">            throw isex("TableSpec '%s' filterPreset '%s' label '%s' is already used by another preset.", id, pid, label);</span>
+<span class="source-line-no">1509</span><span id="line-1509">         if (p.sortKeyCount() &gt; FilterPreset.MAX_SORT_KEYS)</span>
+<span class="source-line-no">1510</span><span id="line-1510">            throw isex("TableSpec '%s' filterPreset '%s' has more than %s sort keys.", id, pid, FilterPreset.MAX_SORT_KEYS);</span>
+<span class="source-line-no">1511</span><span id="line-1511">         if (p.sortKeyCount() &gt; maxSortKeys())</span>
+<span class="source-line-no">1512</span><span id="line-1512">            throw isex("TableSpec '%s' filterPreset '%s' has %s sort keys but maxSortKeys is %s.", id, pid, p.sortKeyCount(), maxSortKeys());</span>
+<span class="source-line-no">1513</span><span id="line-1513">         for (var c : p.referencedColumns())</span>
+<span class="source-line-no">1514</span><span id="line-1514">            if (! names.contains(c))</span>
+<span class="source-line-no">1515</span><span id="line-1515">               throw isex("TableSpec '%s' filterPreset '%s' references unknown column '%s'; columns: '%s'.",</span>
+<span class="source-line-no">1516</span><span id="line-1516">                  id, pid, c, String.join(", ", names));</span>
+<span class="source-line-no">1517</span><span id="line-1517">      }</span>
+<span class="source-line-no">1518</span><span id="line-1518">      if (defaultFilter != null &amp;&amp; ! ids.contains(defaultFilter))</span>
+<span class="source-line-no">1519</span><span id="line-1519">         throw isex("TableSpec '%s' defaultFilter '%s' is not a declared filterPreset.", id, defaultFilter);</span>
+<span class="source-line-no">1520</span><span id="line-1520">   }</span>
+<span class="source-line-no">1521</span><span id="line-1521"></span>
+<span class="source-line-no">1522</span><span id="line-1522">   // Dev-mode aid: a SERVER table with the search box but no typed column falls back to popover help that advertises</span>
+<span class="source-line-no">1523</span><span id="line-1523">   // operators the server rejects.  Logged once per table; never throws and never runs outside dev mode.</span>
+<span class="source-line-no">1524</span><span id="line-1524">   private void warnIfSearchWithoutTypes() {</span>
+<span class="source-line-no">1525</span><span id="line-1525">      if (noSearchTypesWarned || ! serverQueried() || ! Boolean.getBoolean("juneau.console.devMode"))</span>
 <span class="source-line-no">1526</span><span id="line-1526">         return;</span>
-<span class="source-line-no">1527</span><span id="line-1527">      noSearchTypesWarned = true;</span>
-<span class="source-line-no">1528</span><span id="line-1528">      LOG.log(Level.WARNING, () -&gt; "TableSpec '" + id + "' is SERVER mode with search on but no column declares a search type or operators; "</span>
-<span class="source-line-no">1529</span><span id="line-1529">         + "the column-search help will advertise operators the server rejects.");</span>
-<span class="source-line-no">1530</span><span id="line-1530">   }</span>
-<span class="source-line-no">1531</span><span id="line-1531"></span>
-<span class="source-line-no">1532</span><span id="line-1532">   /**</span>
-<span class="source-line-no">1533</span><span id="line-1533">    * Builds this table's catalog-form card body, with no {@code contractVersion} anywhere (the client stamps every</span>
-<span class="source-line-no">1534</span><span id="line-1534">    * contract version).  This is the only place in this type that knows the datatables wire shape.  The result is</span>
-<span class="source-line-no">1535</span><span id="line-1535">    * the unwrapped catalog the {@code datatables} card type reads, and is rendered the same single way</span>
-<span class="source-line-no">1536</span><span id="line-1536">    * {@code &lt;@card&gt;} is, by the page mixin's {@code cardTypes.toCard(CardSource.create("datatables", id())</span>
-<span class="source-line-no">1537</span><span id="line-1537">    * .bodyMap(toCardBody()).build())}; this type never calls a card-type handler directly.</span>
-<span class="source-line-no">1538</span><span id="line-1538">    *</span>
-<span class="source-line-no">1539</span><span id="line-1539">    * &lt;p&gt;</span>
-<span class="source-line-no">1540</span><span id="line-1540">    * The body holds only plain data (maps, lists, strings, numbers, booleans), the same shape a parsed body has.</span>
-<span class="source-line-no">1541</span><span id="line-1541">    *</span>
-<span class="source-line-no">1542</span><span id="line-1542">    * &lt;p&gt;</span>
-<span class="source-line-no">1543</span><span id="line-1543">    * Each column carries its effective operator set (its own, else {@link #operators(SearchOperatorSet)}).</span>
-<span class="source-line-no">1544</span><span id="line-1544">    *</span>
-<span class="source-line-no">1545</span><span id="line-1545">    * @return The catalog, with keys in a fixed order and absent optional values omitted.</span>
-<span class="source-line-no">1546</span><span id="line-1546">    */</span>
-<span class="source-line-no">1547</span><span id="line-1547">   public JsonMap toCardBody() {</span>
-<span class="source-line-no">1548</span><span id="line-1548">      var t = new JsonMap();</span>
-<span class="source-line-no">1549</span><span id="line-1549">      t.put("dataUrl", dataUrl);</span>
-<span class="source-line-no">1550</span><span id="line-1550">      t.put("columns", plain(columns.stream().map(this::columnMap).toList()));</span>
-<span class="source-line-no">1551</span><span id="line-1551">      if (dataMode != null)</span>
-<span class="source-line-no">1552</span><span id="line-1552">         t.put("dataMode", dataMode.wire());</span>
-<span class="source-line-no">1553</span><span id="line-1553">      if (cached()) {</span>
-<span class="source-line-no">1554</span><span id="line-1554">         var cache = cacheDef().toMap();</span>
-<span class="source-line-no">1555</span><span id="line-1555">         cache.put("rowIdField", effectiveRowIdField());</span>
-<span class="source-line-no">1556</span><span id="line-1556">         t.put("cache", cache);</span>
-<span class="source-line-no">1557</span><span id="line-1557">      }</span>
-<span class="source-line-no">1558</span><span id="line-1558">      if (! defaultOrder.isEmpty())</span>
-<span class="source-line-no">1559</span><span id="line-1559">         t.put("defaultOrder", List.copyOf(defaultOrder));</span>
-<span class="source-line-no">1560</span><span id="line-1560">      if (! ribbon.isEmpty())</span>
-<span class="source-line-no">1561</span><span id="line-1561">         t.put("ribbon", ribbon.stream().map(RibbonItem::toMap).toList());</span>
-<span class="source-line-no">1562</span><span id="line-1562">      if (rowType != null)</span>
-<span class="source-line-no">1563</span><span id="line-1563">         t.put("rowType", rowType);</span>
-<span class="source-line-no">1564</span><span id="line-1564">      if (pollIntervalMs != null)</span>
-<span class="source-line-no">1565</span><span id="line-1565">         t.put("pollIntervalMs", pollIntervalMs);</span>
-<span class="source-line-no">1566</span><span id="line-1566">      if (columnSearchHelpUrl != null)</span>
-<span class="source-line-no">1567</span><span id="line-1567">         t.put("columnSearchHelpUrl", columnSearchHelpUrl);</span>
-<span class="source-line-no">1568</span><span id="line-1568">      if (primary)</span>
-<span class="source-line-no">1569</span><span id="line-1569">         t.put("primary", true);</span>
-<span class="source-line-no">1570</span><span id="line-1570">      if (columnConfig != null)</span>
-<span class="source-line-no">1571</span><span id="line-1571">         t.put("columnConfig", columnConfig);</span>
-<span class="source-line-no">1572</span><span id="line-1572">      if (copyLink != null)</span>
-<span class="source-line-no">1573</span><span id="line-1573">         t.put("copyLink", copyLink);</span>
-<span class="source-line-no">1574</span><span id="line-1574">      if (stickyHeader != null)</span>
-<span class="source-line-no">1575</span><span id="line-1575">         t.put("stickyHeader", stickyHeader);</span>
-<span class="source-line-no">1576</span><span id="line-1576">      if (maxSortKeys != null)</span>
-<span class="source-line-no">1577</span><span id="line-1577">         t.put("maxSortKeys", maxSortKeys);</span>
-<span class="source-line-no">1578</span><span id="line-1578">      if (keyboardGrid != null &amp;&amp; ! keyboardGrid)</span>
-<span class="source-line-no">1579</span><span id="line-1579">         t.put("keyboardGrid", false);</span>
-<span class="source-line-no">1580</span><span id="line-1580">      if (freezeColumns != null &amp;&amp; freezeColumns &gt; 0)</span>
-<span class="source-line-no">1581</span><span id="line-1581">         t.put("freezeColumns", freezeColumns);</span>
-<span class="source-line-no">1582</span><span id="line-1582">      if (columnResize != null &amp;&amp; ! columnResize)</span>
-<span class="source-line-no">1583</span><span id="line-1583">         t.put("columnResize", false);</span>
-<span class="source-line-no">1584</span><span id="line-1584">      if (responsive != null &amp;&amp; responsive)</span>
-<span class="source-line-no">1585</span><span id="line-1585">         t.put("responsive", true);</span>
-<span class="source-line-no">1586</span><span id="line-1586">      if (copyMaxRows != null)</span>
-<span class="source-line-no">1587</span><span id="line-1587">         t.put("copyMaxRows", copyMaxRows);</span>
-<span class="source-line-no">1588</span><span id="line-1588">      if (hasFooter()) {</span>
-<span class="source-line-no">1589</span><span id="line-1589">         var f = new JsonMap();</span>
-<span class="source-line-no">1590</span><span id="line-1590">         f.put("label", footerLabel());</span>
-<span class="source-line-no">1591</span><span id="line-1591">         f.put("scope", footerScope().wire());</span>
-<span class="source-line-no">1592</span><span id="line-1592">         f.put("maxRows", aggregateMaxRows());</span>
-<span class="source-line-no">1593</span><span id="line-1593">         t.put("footer", f);</span>
-<span class="source-line-no">1594</span><span id="line-1594">      }</span>
-<span class="source-line-no">1595</span><span id="line-1595">      if (hasGrouping()) {</span>
-<span class="source-line-no">1596</span><span id="line-1596">         var g = new JsonMap();</span>
-<span class="source-line-no">1597</span><span id="line-1597">         if (ine(groupBy))</span>
-<span class="source-line-no">1598</span><span id="line-1598">            g.put("by", List.copyOf(groupBy));</span>
-<span class="source-line-no">1599</span><span id="line-1599">         if (groupCollapsedByDefault())</span>
-<span class="source-line-no">1600</span><span id="line-1600">            g.put("collapsed", true);</span>
-<span class="source-line-no">1601</span><span id="line-1601">         if (! groupHeaderCount())</span>
-<span class="source-line-no">1602</span><span id="line-1602">            g.put("count", false);</span>
-<span class="source-line-no">1603</span><span id="line-1603">         g.put("maxGroups", groupMaxGroups());</span>
-<span class="source-line-no">1604</span><span id="line-1604">         t.put("group", g);</span>
-<span class="source-line-no">1605</span><span id="line-1605">      }</span>
-<span class="source-line-no">1606</span><span id="line-1606">      if (ine(filterPresets))</span>
-<span class="source-line-no">1607</span><span id="line-1607">         t.put("filterPresets", filterPresets.stream().map(FilterPreset::toMap).toList());</span>
-<span class="source-line-no">1608</span><span id="line-1608">      if (defaultFilter != null)</span>
-<span class="source-line-no">1609</span><span id="line-1609">         t.put("defaultFilter", defaultFilter);</span>
-<span class="source-line-no">1610</span><span id="line-1610">      if (savedFiltersInRibbon != null &amp;&amp; ! savedFiltersInRibbon)</span>
-<span class="source-line-no">1611</span><span id="line-1611">         t.put("savedFiltersInRibbon", false);</span>
-<span class="source-line-no">1612</span><span id="line-1612">      if (cleanAddress != null)</span>
-<span class="source-line-no">1613</span><span id="line-1613">         t.put("cleanAddress", cleanAddress);</span>
-<span class="source-line-no">1614</span><span id="line-1614">      if (pausePollingWhileEditing != null)</span>
-<span class="source-line-no">1615</span><span id="line-1615">         t.put("pausePollingWhileEditing", pausePollingWhileEditing);</span>
-<span class="source-line-no">1616</span><span id="line-1616">      if (! urlState.isEmpty()) {</span>
-<span class="source-line-no">1617</span><span id="line-1617">         var u = new JsonMap();</span>
-<span class="source-line-no">1618</span><span id="line-1618">         urlState.forEach((n, cfg) -&gt; u.put(n, copyUrlStateConfig(cfg)));</span>
-<span class="source-line-no">1619</span><span id="line-1619">         t.put("urlState", u);</span>
-<span class="source-line-no">1620</span><span id="line-1620">      }</span>
-<span class="source-line-no">1621</span><span id="line-1621">      if (! rowClassRules.isEmpty())</span>
-<span class="source-line-no">1622</span><span id="line-1622">         t.put("rowClassRules", List.copyOf(rowClassRules));</span>
-<span class="source-line-no">1623</span><span id="line-1623">      if (rowActions.stream().anyMatch(a -&gt; a.href == null))</span>
-<span class="source-line-no">1624</span><span id="line-1624">         t.put("rowActions", plain(rowActions.stream().filter(a -&gt; a.href == null).toList()));</span>
-<span class="source-line-no">1625</span><span id="line-1625">      if (rowIdField != null)</span>
-<span class="source-line-no">1626</span><span id="line-1626">         t.put("rowIdField", rowIdField);</span>
-<span class="source-line-no">1627</span><span id="line-1627">      if (exportUrl != null)</span>
-<span class="source-line-no">1628</span><span id="line-1628">         t.put("exportUrl", exportUrl);</span>
-<span class="source-line-no">1629</span><span id="line-1629">      if (exportAsyncAbove != null)</span>
-<span class="source-line-no">1630</span><span id="line-1630">         t.put("exportAsyncAbove", exportAsyncAbove);</span>
-<span class="source-line-no">1631</span><span id="line-1631">      if (exportMaxRows != null)</span>
-<span class="source-line-no">1632</span><span id="line-1632">         t.put("exportMaxRows", exportMaxRows);</span>
-<span class="source-line-no">1633</span><span id="line-1633">      if (exportFilename != null)</span>
-<span class="source-line-no">1634</span><span id="line-1634">         t.put("exportFilename", exportFilename);</span>
-<span class="source-line-no">1635</span><span id="line-1635">      if (selection != null) {</span>
-<span class="source-line-no">1636</span><span id="line-1636">         var s = new JsonMap();</span>
-<span class="source-line-no">1637</span><span id="line-1637">         s.put("rowIdField", selection.rowIdField());</span>
-<span class="source-line-no">1638</span><span id="line-1638">         s.put("selectAll", selection.selectAll());</span>
-<span class="source-line-no">1639</span><span id="line-1639">         s.put("scope", selection.scope().wire());</span>
-<span class="source-line-no">1640</span><span id="line-1640">         if (selection.labelField() != null)</span>
-<span class="source-line-no">1641</span><span id="line-1641">            s.put("labelField", selection.labelField());</span>
-<span class="source-line-no">1642</span><span id="line-1642">         if (selection.selectableWhen() != null)</span>
-<span class="source-line-no">1643</span><span id="line-1643">            s.put("selectableWhen", plain(selection.selectableWhen()));</span>
-<span class="source-line-no">1644</span><span id="line-1644">         t.put("selection", s);</span>
-<span class="source-line-no">1645</span><span id="line-1645">      }</span>
-<span class="source-line-no">1646</span><span id="line-1646">      if (bulk != null) {</span>
-<span class="source-line-no">1647</span><span id="line-1647">         var b = new JsonMap();</span>
-<span class="source-line-no">1648</span><span id="line-1648">         b.put("actions", plain(bulk.actions));</span>
-<span class="source-line-no">1649</span><span id="line-1649">         t.put("bulk", b);</span>
-<span class="source-line-no">1650</span><span id="line-1650">      }</span>
-<span class="source-line-no">1651</span><span id="line-1651">      if (detail != null) {</span>
-<span class="source-line-no">1652</span><span id="line-1652">         var detailRowIdField = rowIdField;</span>
-<span class="source-line-no">1653</span><span id="line-1653">         if (detailRowIdField == null &amp;&amp; selection != null)</span>
-<span class="source-line-no">1654</span><span id="line-1654">            detailRowIdField = selection.rowIdField();</span>
-<span class="source-line-no">1655</span><span id="line-1655">         t.put("detail", detail.toMap(id, columns, detailRowIdField));</span>
-<span class="source-line-no">1656</span><span id="line-1656">      }</span>
-<span class="source-line-no">1657</span><span id="line-1657">      var mm = model.toMap();</span>
-<span class="source-line-no">1658</span><span id="line-1658">      if (mm != null)</span>
-<span class="source-line-no">1659</span><span id="line-1659">         t.put("model", mm);</span>
-<span class="source-line-no">1660</span><span id="line-1660">      if (quickStats != null) {</span>
-<span class="source-line-no">1661</span><span id="line-1661">         var q = new JsonMap();</span>
-<span class="source-line-no">1662</span><span id="line-1662">         q.put("id", quickStatsId);</span>
-<span class="source-line-no">1663</span><span id="line-1663">         q.put("items", quickStats.stream().map(QuickStat::toMap).toList());</span>
-<span class="source-line-no">1664</span><span id="line-1664">         t.put("quickStats", q);</span>
-<span class="source-line-no">1665</span><span id="line-1665">      }</span>
-<span class="source-line-no">1666</span><span id="line-1666">      return t;</span>
-<span class="source-line-no">1667</span><span id="line-1667">   }</span>
-<span class="source-line-no">1668</span><span id="line-1668"></span>
-<span class="source-line-no">1669</span><span id="line-1669">   /** Converts a bean (or list of beans) to the plain maps, lists and scalars a parsed JSON body would hold. */</span>
-<span class="source-line-no">1670</span><span id="line-1670">   private static Object plain(Object bean) {</span>
-<span class="source-line-no">1671</span><span id="line-1671">      return Json.to(Json.of(bean), Object.class);</span>
-<span class="source-line-no">1672</span><span id="line-1672">   }</span>
-<span class="source-line-no">1673</span><span id="line-1673"></span>
-<span class="source-line-no">1674</span><span id="line-1674">   /** One column's catalog map; a date column with no export format of its own carries {@code iso}, read from the row type. */</span>
-<span class="source-line-no">1675</span><span id="line-1675">   private Map&lt;String,Object&gt; columnMap(Column c) {</span>
-<span class="source-line-no">1676</span><span id="line-1676">      var m = c.toCatalogMap(operators);</span>
-<span class="source-line-no">1677</span><span id="line-1677">      if (c.exportFormat() == null &amp;&amp; rowTypeClass != null &amp;&amp; ExportFormat.defaultFor(propertyType(c.name())) == ExportFormat.ISO)</span>
-<span class="source-line-no">1678</span><span id="line-1678">         m.put("exportFormat", ExportFormat.ISO.id());</span>
-<span class="source-line-no">1679</span><span id="line-1679">      return m;</span>
-<span class="source-line-no">1680</span><span id="line-1680">   }</span>
-<span class="source-line-no">1681</span><span id="line-1681"></span>
-<span class="source-line-no">1682</span><span id="line-1682">   /** The declared type of the row type's readable bean property of that name, or &lt;jk&gt;null&lt;/jk&gt; when it has none. */</span>
-<span class="source-line-no">1683</span><span id="line-1683">   private Class&lt;?&gt; propertyType(String name) {</span>
-<span class="source-line-no">1684</span><span id="line-1684">      var bm = MarshallingContext.DEFAULT.getBeanMeta(rowTypeClass);</span>
-<span class="source-line-no">1685</span><span id="line-1685">      var pm = nm(bm, b -&gt; b.getProperties().get(name));</span>
-<span class="source-line-no">1686</span><span id="line-1686">      if (pm == null || ! pm.canRead())</span>
-<span class="source-line-no">1687</span><span id="line-1687">         return null;</span>
-<span class="source-line-no">1688</span><span id="line-1688">      // The declared type: the property's own bean info reports the swapped (serialized) type, which is Object for a date.</span>
-<span class="source-line-no">1689</span><span id="line-1689">      if (pm.getGetter() != null)</span>
-<span class="source-line-no">1690</span><span id="line-1690">         return pm.getGetter().inner().getReturnType();</span>
-<span class="source-line-no">1691</span><span id="line-1691">      return nm(pm.getField(), f -&gt; f.inner().getType());</span>
-<span class="source-line-no">1692</span><span id="line-1692">   }</span>
-<span class="source-line-no">1693</span><span id="line-1693">}</span>
+<span class="source-line-no">1527</span><span id="line-1527">      if (ribbon.stream().noneMatch(i -&gt; eq("search", i.toMap().get("type"))) || columns.stream().anyMatch(Column::searchable))</span>
+<span class="source-line-no">1528</span><span id="line-1528">         return;</span>
+<span class="source-line-no">1529</span><span id="line-1529">      noSearchTypesWarned = true;</span>
+<span class="source-line-no">1530</span><span id="line-1530">      LOG.log(Level.WARNING, () -&gt; "TableSpec '" + id + "' is SERVER mode with search on but no column declares a search type or operators; "</span>
+<span class="source-line-no">1531</span><span id="line-1531">         + "the column-search help will advertise operators the server rejects.");</span>
+<span class="source-line-no">1532</span><span id="line-1532">   }</span>
+<span class="source-line-no">1533</span><span id="line-1533"></span>
+<span class="source-line-no">1534</span><span id="line-1534">   /**</span>
+<span class="source-line-no">1535</span><span id="line-1535">    * Builds this table's catalog-form card body, with no {@code contractVersion} anywhere (the client stamps every</span>
+<span class="source-line-no">1536</span><span id="line-1536">    * contract version).  This is the only place in this type that knows the datatables wire shape.  The result is</span>
+<span class="source-line-no">1537</span><span id="line-1537">    * the unwrapped catalog the {@code datatables} card type reads, and is rendered the same single way</span>
+<span class="source-line-no">1538</span><span id="line-1538">    * {@code &lt;@card&gt;} is, by the page mixin's {@code cardTypes.toCard(CardSource.create("datatables", id())</span>
+<span class="source-line-no">1539</span><span id="line-1539">    * .bodyMap(toCardBody()).build())}; this type never calls a card-type handler directly.</span>
+<span class="source-line-no">1540</span><span id="line-1540">    *</span>
+<span class="source-line-no">1541</span><span id="line-1541">    * &lt;p&gt;</span>
+<span class="source-line-no">1542</span><span id="line-1542">    * The body holds only plain data (maps, lists, strings, numbers, booleans), the same shape a parsed body has.</span>
+<span class="source-line-no">1543</span><span id="line-1543">    *</span>
+<span class="source-line-no">1544</span><span id="line-1544">    * &lt;p&gt;</span>
+<span class="source-line-no">1545</span><span id="line-1545">    * Each column carries its effective operator set (its own, else {@link #operators(SearchOperatorSet)}).</span>
+<span class="source-line-no">1546</span><span id="line-1546">    *</span>
+<span class="source-line-no">1547</span><span id="line-1547">    * @return The catalog, with keys in a fixed order and absent optional values omitted.</span>
+<span class="source-line-no">1548</span><span id="line-1548">    */</span>
+<span class="source-line-no">1549</span><span id="line-1549">   public JsonMap toCardBody() {</span>
+<span class="source-line-no">1550</span><span id="line-1550">      var t = new JsonMap();</span>
+<span class="source-line-no">1551</span><span id="line-1551">      t.put("dataUrl", dataUrl);</span>
+<span class="source-line-no">1552</span><span id="line-1552">      t.put("columns", plain(columns.stream().map(this::columnMap).toList()));</span>
+<span class="source-line-no">1553</span><span id="line-1553">      if (dataMode != null)</span>
+<span class="source-line-no">1554</span><span id="line-1554">         t.put("dataMode", dataMode.wire());</span>
+<span class="source-line-no">1555</span><span id="line-1555">      if (cached()) {</span>
+<span class="source-line-no">1556</span><span id="line-1556">         var cacheMap = cacheDef().toMap();</span>
+<span class="source-line-no">1557</span><span id="line-1557">         cacheMap.put("rowIdField", effectiveRowIdField());</span>
+<span class="source-line-no">1558</span><span id="line-1558">         t.put("cache", cacheMap);</span>
+<span class="source-line-no">1559</span><span id="line-1559">      }</span>
+<span class="source-line-no">1560</span><span id="line-1560">      if (! defaultOrder.isEmpty())</span>
+<span class="source-line-no">1561</span><span id="line-1561">         t.put("defaultOrder", List.copyOf(defaultOrder));</span>
+<span class="source-line-no">1562</span><span id="line-1562">      if (! ribbon.isEmpty())</span>
+<span class="source-line-no">1563</span><span id="line-1563">         t.put("ribbon", ribbon.stream().map(RibbonItem::toMap).toList());</span>
+<span class="source-line-no">1564</span><span id="line-1564">      if (rowType != null)</span>
+<span class="source-line-no">1565</span><span id="line-1565">         t.put("rowType", rowType);</span>
+<span class="source-line-no">1566</span><span id="line-1566">      if (pollIntervalMs != null)</span>
+<span class="source-line-no">1567</span><span id="line-1567">         t.put("pollIntervalMs", pollIntervalMs);</span>
+<span class="source-line-no">1568</span><span id="line-1568">      if (columnSearchHelpUrl != null)</span>
+<span class="source-line-no">1569</span><span id="line-1569">         t.put("columnSearchHelpUrl", columnSearchHelpUrl);</span>
+<span class="source-line-no">1570</span><span id="line-1570">      if (primary)</span>
+<span class="source-line-no">1571</span><span id="line-1571">         t.put("primary", true);</span>
+<span class="source-line-no">1572</span><span id="line-1572">      if (columnConfig != null)</span>
+<span class="source-line-no">1573</span><span id="line-1573">         t.put("columnConfig", columnConfig);</span>
+<span class="source-line-no">1574</span><span id="line-1574">      if (copyLink != null)</span>
+<span class="source-line-no">1575</span><span id="line-1575">         t.put("copyLink", copyLink);</span>
+<span class="source-line-no">1576</span><span id="line-1576">      if (stickyHeader != null)</span>
+<span class="source-line-no">1577</span><span id="line-1577">         t.put("stickyHeader", stickyHeader);</span>
+<span class="source-line-no">1578</span><span id="line-1578">      if (maxSortKeys != null)</span>
+<span class="source-line-no">1579</span><span id="line-1579">         t.put("maxSortKeys", maxSortKeys);</span>
+<span class="source-line-no">1580</span><span id="line-1580">      if (keyboardGrid != null &amp;&amp; ! keyboardGrid)</span>
+<span class="source-line-no">1581</span><span id="line-1581">         t.put("keyboardGrid", false);</span>
+<span class="source-line-no">1582</span><span id="line-1582">      if (freezeColumns != null &amp;&amp; freezeColumns &gt; 0)</span>
+<span class="source-line-no">1583</span><span id="line-1583">         t.put("freezeColumns", freezeColumns);</span>
+<span class="source-line-no">1584</span><span id="line-1584">      if (columnResize != null &amp;&amp; ! columnResize)</span>
+<span class="source-line-no">1585</span><span id="line-1585">         t.put("columnResize", false);</span>
+<span class="source-line-no">1586</span><span id="line-1586">      if (responsive != null &amp;&amp; responsive)</span>
+<span class="source-line-no">1587</span><span id="line-1587">         t.put("responsive", true);</span>
+<span class="source-line-no">1588</span><span id="line-1588">      if (copyMaxRows != null)</span>
+<span class="source-line-no">1589</span><span id="line-1589">         t.put("copyMaxRows", copyMaxRows);</span>
+<span class="source-line-no">1590</span><span id="line-1590">      if (hasFooter()) {</span>
+<span class="source-line-no">1591</span><span id="line-1591">         var f = new JsonMap();</span>
+<span class="source-line-no">1592</span><span id="line-1592">         f.put("label", footerLabel());</span>
+<span class="source-line-no">1593</span><span id="line-1593">         f.put("scope", footerScope().wire());</span>
+<span class="source-line-no">1594</span><span id="line-1594">         f.put("maxRows", aggregateMaxRows());</span>
+<span class="source-line-no">1595</span><span id="line-1595">         t.put("footer", f);</span>
+<span class="source-line-no">1596</span><span id="line-1596">      }</span>
+<span class="source-line-no">1597</span><span id="line-1597">      if (hasGrouping()) {</span>
+<span class="source-line-no">1598</span><span id="line-1598">         var g = new JsonMap();</span>
+<span class="source-line-no">1599</span><span id="line-1599">         if (ine(groupBy))</span>
+<span class="source-line-no">1600</span><span id="line-1600">            g.put("by", List.copyOf(groupBy));</span>
+<span class="source-line-no">1601</span><span id="line-1601">         if (groupCollapsedByDefault())</span>
+<span class="source-line-no">1602</span><span id="line-1602">            g.put("collapsed", true);</span>
+<span class="source-line-no">1603</span><span id="line-1603">         if (! groupHeaderCount())</span>
+<span class="source-line-no">1604</span><span id="line-1604">            g.put("count", false);</span>
+<span class="source-line-no">1605</span><span id="line-1605">         g.put("maxGroups", groupMaxGroups());</span>
+<span class="source-line-no">1606</span><span id="line-1606">         t.put("group", g);</span>
+<span class="source-line-no">1607</span><span id="line-1607">      }</span>
+<span class="source-line-no">1608</span><span id="line-1608">      if (ine(filterPresets))</span>
+<span class="source-line-no">1609</span><span id="line-1609">         t.put("filterPresets", filterPresets.stream().map(FilterPreset::toMap).toList());</span>
+<span class="source-line-no">1610</span><span id="line-1610">      if (defaultFilter != null)</span>
+<span class="source-line-no">1611</span><span id="line-1611">         t.put("defaultFilter", defaultFilter);</span>
+<span class="source-line-no">1612</span><span id="line-1612">      if (savedFiltersInRibbon != null &amp;&amp; ! savedFiltersInRibbon)</span>
+<span class="source-line-no">1613</span><span id="line-1613">         t.put("savedFiltersInRibbon", false);</span>
+<span class="source-line-no">1614</span><span id="line-1614">      if (cleanAddress != null)</span>
+<span class="source-line-no">1615</span><span id="line-1615">         t.put("cleanAddress", cleanAddress);</span>
+<span class="source-line-no">1616</span><span id="line-1616">      if (pausePollingWhileEditing != null)</span>
+<span class="source-line-no">1617</span><span id="line-1617">         t.put("pausePollingWhileEditing", pausePollingWhileEditing);</span>
+<span class="source-line-no">1618</span><span id="line-1618">      if (! urlState.isEmpty()) {</span>
+<span class="source-line-no">1619</span><span id="line-1619">         var u = new JsonMap();</span>
+<span class="source-line-no">1620</span><span id="line-1620">         urlState.forEach((n, cfg) -&gt; u.put(n, copyUrlStateConfig(cfg)));</span>
+<span class="source-line-no">1621</span><span id="line-1621">         t.put("urlState", u);</span>
+<span class="source-line-no">1622</span><span id="line-1622">      }</span>
+<span class="source-line-no">1623</span><span id="line-1623">      if (! rowClassRules.isEmpty())</span>
+<span class="source-line-no">1624</span><span id="line-1624">         t.put("rowClassRules", List.copyOf(rowClassRules));</span>
+<span class="source-line-no">1625</span><span id="line-1625">      if (rowActions.stream().anyMatch(a -&gt; a.href == null))</span>
+<span class="source-line-no">1626</span><span id="line-1626">         t.put("rowActions", plain(rowActions.stream().filter(a -&gt; a.href == null).toList()));</span>
+<span class="source-line-no">1627</span><span id="line-1627">      if (rowIdField != null)</span>
+<span class="source-line-no">1628</span><span id="line-1628">         t.put("rowIdField", rowIdField);</span>
+<span class="source-line-no">1629</span><span id="line-1629">      if (exportUrl != null)</span>
+<span class="source-line-no">1630</span><span id="line-1630">         t.put("exportUrl", exportUrl);</span>
+<span class="source-line-no">1631</span><span id="line-1631">      if (exportAsyncAbove != null)</span>
+<span class="source-line-no">1632</span><span id="line-1632">         t.put("exportAsyncAbove", exportAsyncAbove);</span>
+<span class="source-line-no">1633</span><span id="line-1633">      if (exportMaxRows != null)</span>
+<span class="source-line-no">1634</span><span id="line-1634">         t.put("exportMaxRows", exportMaxRows);</span>
+<span class="source-line-no">1635</span><span id="line-1635">      if (exportFilename != null)</span>
+<span class="source-line-no">1636</span><span id="line-1636">         t.put("exportFilename", exportFilename);</span>
+<span class="source-line-no">1637</span><span id="line-1637">      if (selection != null) {</span>
+<span class="source-line-no">1638</span><span id="line-1638">         var s = new JsonMap();</span>
+<span class="source-line-no">1639</span><span id="line-1639">         s.put("rowIdField", selection.rowIdField());</span>
+<span class="source-line-no">1640</span><span id="line-1640">         s.put("selectAll", selection.selectAll());</span>
+<span class="source-line-no">1641</span><span id="line-1641">         s.put("scope", selection.scope().wire());</span>
+<span class="source-line-no">1642</span><span id="line-1642">         if (selection.labelField() != null)</span>
+<span class="source-line-no">1643</span><span id="line-1643">            s.put("labelField", selection.labelField());</span>
+<span class="source-line-no">1644</span><span id="line-1644">         if (selection.selectableWhen() != null)</span>
+<span class="source-line-no">1645</span><span id="line-1645">            s.put("selectableWhen", plain(selection.selectableWhen()));</span>
+<span class="source-line-no">1646</span><span id="line-1646">         t.put("selection", s);</span>
+<span class="source-line-no">1647</span><span id="line-1647">      }</span>
+<span class="source-line-no">1648</span><span id="line-1648">      if (bulk != null) {</span>
+<span class="source-line-no">1649</span><span id="line-1649">         var b = new JsonMap();</span>
+<span class="source-line-no">1650</span><span id="line-1650">         b.put("actions", plain(bulk.actions));</span>
+<span class="source-line-no">1651</span><span id="line-1651">         t.put("bulk", b);</span>
+<span class="source-line-no">1652</span><span id="line-1652">      }</span>
+<span class="source-line-no">1653</span><span id="line-1653">      if (detail != null) {</span>
+<span class="source-line-no">1654</span><span id="line-1654">         var detailRowIdField = rowIdField;</span>
+<span class="source-line-no">1655</span><span id="line-1655">         if (detailRowIdField == null &amp;&amp; selection != null)</span>
+<span class="source-line-no">1656</span><span id="line-1656">            detailRowIdField = selection.rowIdField();</span>
+<span class="source-line-no">1657</span><span id="line-1657">         t.put("detail", detail.toMap(id, columns, detailRowIdField));</span>
+<span class="source-line-no">1658</span><span id="line-1658">      }</span>
+<span class="source-line-no">1659</span><span id="line-1659">      var mm = model.toMap();</span>
+<span class="source-line-no">1660</span><span id="line-1660">      if (mm != null)</span>
+<span class="source-line-no">1661</span><span id="line-1661">         t.put("model", mm);</span>
+<span class="source-line-no">1662</span><span id="line-1662">      if (quickStats != null) {</span>
+<span class="source-line-no">1663</span><span id="line-1663">         var q = new JsonMap();</span>
+<span class="source-line-no">1664</span><span id="line-1664">         q.put("id", quickStatsId);</span>
+<span class="source-line-no">1665</span><span id="line-1665">         q.put("items", quickStats.stream().map(QuickStat::toMap).toList());</span>
+<span class="source-line-no">1666</span><span id="line-1666">         t.put("quickStats", q);</span>
+<span class="source-line-no">1667</span><span id="line-1667">      }</span>
+<span class="source-line-no">1668</span><span id="line-1668">      return t;</span>
+<span class="source-line-no">1669</span><span id="line-1669">   }</span>
+<span class="source-line-no">1670</span><span id="line-1670"></span>
+<span class="source-line-no">1671</span><span id="line-1671">   /** Converts a bean (or list of beans) to the plain maps, lists and scalars a parsed JSON body would hold. */</span>
+<span class="source-line-no">1672</span><span id="line-1672">   private static Object plain(Object bean) {</span>
+<span class="source-line-no">1673</span><span id="line-1673">      return Json.to(Json.of(bean), Object.class);</span>
+<span class="source-line-no">1674</span><span id="line-1674">   }</span>
+<span class="source-line-no">1675</span><span id="line-1675"></span>
+<span class="source-line-no">1676</span><span id="line-1676">   /** One column's catalog map; a date column with no export format of its own carries {@code iso}, read from the row type. */</span>
+<span class="source-line-no">1677</span><span id="line-1677">   private Map&lt;String,Object&gt; columnMap(Column c) {</span>
+<span class="source-line-no">1678</span><span id="line-1678">      var m = c.toCatalogMap(operators);</span>
+<span class="source-line-no">1679</span><span id="line-1679">      if (c.exportFormat() == null &amp;&amp; rowTypeClass != null &amp;&amp; ExportFormat.defaultFor(propertyType(c.name())) == ExportFormat.ISO)</span>
+<span class="source-line-no">1680</span><span id="line-1680">         m.put("exportFormat", ExportFormat.ISO.id());</span>
+<span class="source-line-no">1681</span><span id="line-1681">      return m;</span>
+<span class="source-line-no">1682</span><span id="line-1682">   }</span>
+<span class="source-line-no">1683</span><span id="line-1683"></span>
+<span class="source-line-no">1684</span><span id="line-1684">   /** The declared type of the row type's readable bean property of that name, or &lt;jk&gt;null&lt;/jk&gt; when it has none. */</span>
+<span class="source-line-no">1685</span><span id="line-1685">   private Class&lt;?&gt; propertyType(String name) {</span>
+<span class="source-line-no">1686</span><span id="line-1686">      var bm = MarshallingContext.DEFAULT.getBeanMeta(rowTypeClass);</span>
+<span class="source-line-no">1687</span><span id="line-1687">      var pm = nm(bm, b -&gt; b.getProperties().get(name));</span>
+<span class="source-line-no">1688</span><span id="line-1688">      if (pm == null || ! pm.canRead())</span>
+<span class="source-line-no">1689</span><span id="line-1689">         return null;</span>
+<span class="source-line-no">1690</span><span id="line-1690">      // The declared type: the property's own bean info reports the swapped (serialized) type, which is Object for a date.</span>
+<span class="source-line-no">1691</span><span id="line-1691">      if (pm.getGetter() != null)</span>
+<span class="source-line-no">1692</span><span id="line-1692">         return pm.getGetter().inner().getReturnType();</span>
+<span class="source-line-no">1693</span><span id="line-1693">      return nm(pm.getField(), f -&gt; f.inner().getType());</span>
+<span class="source-line-no">1694</span><span id="line-1694">   }</span>
+<span class="source-line-no">1695</span><span id="line-1695">}</span>
 
 
 

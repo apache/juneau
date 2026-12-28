@@ -100,7 +100,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
 <div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
@@ -109,9 +109,27 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Builder twin of the About page (<code>about.ftlh</code>).</div>
 </div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="AccountsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">AccountsPageBuilders</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Builder-only Accounts page (<code>/console/accounts</code>): a server-mode table of the customer businesses.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ActivitiesPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">ActivitiesPageBuilders</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Builder-only Activities page (<code>/console/activities</code>): a server-mode table of calls, emails, meetings, notes,
+ tasks and the change log, with the open tasks as the default view and overdue tasks highlighted.</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ChangesPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">ChangesPageBuilders</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builder twin of the Pending changes page (P10, <code>changes.ftlh</code>).</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ContactsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">ContactsPageBuilders</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Builder-only Contacts page (<code>/console/contacts</code>): a cached table of the people at the customer accounts.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="DealsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">DealsPageBuilders</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Builder-only Deals page (<code>/console/deals</code>): a server-mode table of the sales deals, grouped by stage with the
+ amounts totalled, and the page of one deal.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="DevPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">DevPageBuilders</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
@@ -119,35 +137,35 @@ loadScripts(document, 'script');</script>
  <code>flavors-react.ftlh</code>), Secure (<code>secure.ftlh</code>), Themes (<code>themes.ftlh</code>), Charts (builder only),
  Data sources (builder only), Dialogs (builder only) and Dashboard (builder only).</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="OpsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">OpsPageBuilders</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Builder twins of the Operations pages: P6 Jobs (<code>jobs.ftlh</code>) and P7 Audit (<code>audit.ftlh</code>).</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Looks up a page label in the request language.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="OrdersPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">OrdersPageBuilders</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="OpsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">OpsPageBuilders</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Builder twin of the Orders page (P5, <code>orders.ftlh</code>).</div>
+<div class="block">Builder twins of the Operations pages: P6 Jobs (<code>jobs.ftlh</code>) and P7 Audit (<code>audit.ftlh</code>).</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PetsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">PetsPageBuilders</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Builder twins of the Pets pages: P2 Pets (<code>pets.ftlh</code>), its <code>?mixed</code> variant, P3 Sold
  (<code>pets-sold.ftlh</code>) and P4 one pet (<code>pet.ftlh</code>).</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PillRenders.html" title="class in org.apache.juneau.petstore.console.pages">PillRenders</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">One pill renderer per enum column, so a value has the same colour on every page.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RowDetails.html" title="class in org.apache.juneau.petstore.console.pages">RowDetails</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The expandable row details of the console tables, shared by the page builders (which only need the declaration) and
  the resources that serve them (which pass a real lookup).</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="StorePageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="StorePageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Builder twin of the Store page (P1, <code>store.ftlh</code>).</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab4"><a href="StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block">The Store page's quick-stat tiles, shared by both render paths.</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="UsersPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">UsersPageBuilders</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Builder twin of the Users page (P11, <code>users.ftlh</code>).</div>
+<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="StorePageBuilders.QuickStats.html" title="class in org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab4">
+<div class="block">The Store page's tiles, aggregated from the store once per request and shared by both render paths.</div>
 </div>
 </div>
 </div>

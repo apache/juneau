@@ -202,8 +202,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">The operator name is well-formed but not registered in the operator set in use.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#UNTERMINATED_QUOTE" class="member-name-link">UNTERMINATED_QUOTE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#UNKNOWN_VIEWER" class="member-name-link">UNKNOWN_VIEWER</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The <code>$me</code> viewer token was used but no viewer is known.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#UNTERMINATED_QUOTE" class="member-name-link">UNTERMINATED_QUOTE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">A quoted literal never finds its closing quote.</div>
 </div>
 </div>
@@ -410,6 +414,13 @@ the order they are declared.</div>
 <h3>BAD_VALUE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-102">BAD_VALUE</a></span></div>
 <div class="block">A literal argument or bare literal is not a parseable <code>numeric</code>, <code>boolean</code> or <code>timestamp</code> value for its column's type (see <a href="SearchType.html#parse(java.lang.String)"><code>SearchType.parse(String)</code></a>).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="UNKNOWN_VIEWER">
+<h3>UNKNOWN_VIEWER</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="BeanQuerySyntaxException.Code.html" title="enum class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException.Code</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.Code.html#line-104">UNKNOWN_VIEWER</a></span></div>
+<div class="block">The <code>$me</code> viewer token was used but no viewer is known.</div>
 </section>
 </li>
 </ul>

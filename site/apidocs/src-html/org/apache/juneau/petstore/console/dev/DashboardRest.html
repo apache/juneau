@@ -52,10 +52,10 @@
 <span class="source-line-no">039</span><span id="line-39"> * Dashboard: the dashboard-chrome demo page, built with {@link DevPageBuilders#dashboard(String, int)} only.</span>
 <span class="source-line-no">040</span><span id="line-40"> *</span>
 <span class="source-line-no">041</span><span id="line-41"> * &lt;p&gt;</span>
-<span class="source-line-no">042</span><span id="line-42"> * {@code ?variant=} picks how the {@code orders} source behaves ({@code ok}, {@code slow}, {@code truncated} or</span>
+<span class="source-line-no">042</span><span id="line-42"> * {@code ?variant=} picks how the {@code deals} source behaves ({@code ok}, {@code slow}, {@code truncated} or</span>
 <span class="source-line-no">043</span><span id="line-43"> * {@code error}; {@code right} behaves as {@code ok} and puts the rail on the right) and {@code ?v=} sets the persist version.  {@code /series/&lt;variant&gt;} serves one CSV row per UTC day in</span>
 <span class="source-line-no">044</span><span id="line-44"> * {@code [start, end)}, filtered by {@code reasons}, {@code q} and {@code lateOnly}; {@code /requests} counts the series</span>
-<span class="source-line-no">045</span><span id="line-45"> * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Orders per day chart</span>
+<span class="source-line-no">045</span><span id="line-45"> * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Deals per day chart</span>
 <span class="source-line-no">046</span><span id="line-46"> * is required, so it cannot be hidden).</span>
 <span class="source-line-no">047</span><span id="line-47"> *</span>
 <span class="source-line-no">048</span><span id="line-48"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
@@ -77,7 +77,7 @@
 <span class="source-line-no">064</span><span id="line-64">   static final AtomicInteger SERIES_REQUESTS = new AtomicInteger();</span>
 <span class="source-line-no">065</span><span id="line-65"></span>
 <span class="source-line-no">066</span><span id="line-66">   private static final List&lt;String&gt; VARIANTS = List.of("ok", "slow", "truncated", "error", "right");</span>
-<span class="source-line-no">067</span><span id="line-67">   private static final List&lt;String&gt; REASONS = List.of("late", "lost", "damaged", "wrong-item");</span>
+<span class="source-line-no">067</span><span id="line-67">   private static final List&lt;String&gt; REASONS = List.of("late", "lost", "stalled", "discounted");</span>
 <span class="source-line-no">068</span><span id="line-68">   private static final String[] WEEKDAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};</span>
 <span class="source-line-no">069</span><span id="line-69">   private static final LocalDate FIXED_START = LocalDate.of(2026, 9, 1);</span>
 <span class="source-line-no">070</span><span id="line-70">   private static final int FIXED_DAYS = 28;</span>
@@ -99,7 +99,7 @@
 <span class="source-line-no">086</span><span id="line-86">   }</span>
 <span class="source-line-no">087</span><span id="line-87"></span>
 <span class="source-line-no">088</span><span id="line-88">   /**</span>
-<span class="source-line-no">089</span><span id="line-89">    * The {@code orders} source: {@code day,reason,orders}, one row per UTC day.</span>
+<span class="source-line-no">089</span><span id="line-89">    * The {@code deals} source: {@code day,reason,deals}, one row per UTC day.</span>
 <span class="source-line-no">090</span><span id="line-90">    *</span>
 <span class="source-line-no">091</span><span id="line-91">    * @param req The request (for the repeated {@code reasons} parameter).</span>
 <span class="source-line-no">092</span><span id="line-92">    * @param res The response.</span>
@@ -133,7 +133,7 @@
 <span class="source-line-no">120</span><span id="line-120">      res.setContentType("text/csv;charset=utf-8");</span>
 <span class="source-line-no">121</span><span id="line-121">      res.setHeader("X-Content-Type-Options", "nosniff");</span>
 <span class="source-line-no">122</span><span id="line-122">      var w = res.getWriter();</span>
-<span class="source-line-no">123</span><span id="line-123">      w.write("day,reason,orders\n");</span>
+<span class="source-line-no">123</span><span id="line-123">      w.write("day,reason,deals\n");</span>
 <span class="source-line-no">124</span><span id="line-124">      var half = "slow".equals(variant) ? rows.size() / 2 : rows.size();</span>
 <span class="source-line-no">125</span><span id="line-125">      for (var i = 0; i &lt; rows.size(); i++) {</span>
 <span class="source-line-no">126</span><span id="line-126">         if (i == half &amp;&amp; i &gt; 0) {</span>
@@ -153,7 +153,7 @@
 <span class="source-line-no">140</span><span id="line-140">   }</span>
 <span class="source-line-no">141</span><span id="line-141"></span>
 <span class="source-line-no">142</span><span id="line-142">   /**</span>
-<span class="source-line-no">143</span><span id="line-143">    * Orders by reason over a fixed 28 days, for the {@code by-reason} bar and the {@code share} donut.</span>
+<span class="source-line-no">143</span><span id="line-143">    * Deals by reason over a fixed 28 days, for the {@code by-reason} bar and the {@code share} donut.</span>
 <span class="source-line-no">144</span><span id="line-144">    *</span>
 <span class="source-line-no">145</span><span id="line-145">    * @return One row per reason.</span>
 <span class="source-line-no">146</span><span id="line-146">    */</span>
@@ -163,15 +163,15 @@
 <span class="source-line-no">150</span><span id="line-150">      REASONS.forEach(r -&gt; totals.put(r, 0));</span>
 <span class="source-line-no">151</span><span id="line-151">      for (var i = 0; i &lt; FIXED_DAYS; i++) {</span>
 <span class="source-line-no">152</span><span id="line-152">         var n = FIXED_START.plusDays(i).toEpochDay();</span>
-<span class="source-line-no">153</span><span id="line-153">         totals.merge(reason(n), orders(n), Integer::sum);</span>
+<span class="source-line-no">153</span><span id="line-153">         totals.merge(reason(n), deals(n), Integer::sum);</span>
 <span class="source-line-no">154</span><span id="line-154">      }</span>
 <span class="source-line-no">155</span><span id="line-155">      var l = new ArrayList&lt;JsonMap&gt;();</span>
-<span class="source-line-no">156</span><span id="line-156">      totals.forEach((r, o) -&gt; l.add(JsonMap.of("reason", r, "orders", o)));</span>
+<span class="source-line-no">156</span><span id="line-156">      totals.forEach((r, o) -&gt; l.add(JsonMap.of("reason", r, "deals", o)));</span>
 <span class="source-line-no">157</span><span id="line-157">      return l;</span>
 <span class="source-line-no">158</span><span id="line-158">   }</span>
 <span class="source-line-no">159</span><span id="line-159"></span>
 <span class="source-line-no">160</span><span id="line-160">   /**</span>
-<span class="source-line-no">161</span><span id="line-161">    * Orders by weekday over the same fixed 28 days, for the {@code by-weekday} bar.</span>
+<span class="source-line-no">161</span><span id="line-161">    * Deals by weekday over the same fixed 28 days, for the {@code by-weekday} bar.</span>
 <span class="source-line-no">162</span><span id="line-162">    *</span>
 <span class="source-line-no">163</span><span id="line-163">    * @return One row per weekday, Monday first.</span>
 <span class="source-line-no">164</span><span id="line-164">    */</span>
@@ -180,11 +180,11 @@
 <span class="source-line-no">167</span><span id="line-167">      var totals = new int[7];</span>
 <span class="source-line-no">168</span><span id="line-168">      for (var i = 0; i &lt; FIXED_DAYS; i++) {</span>
 <span class="source-line-no">169</span><span id="line-169">         var day = FIXED_START.plusDays(i);</span>
-<span class="source-line-no">170</span><span id="line-170">         totals[day.getDayOfWeek().getValue() - 1] += orders(day.toEpochDay());</span>
+<span class="source-line-no">170</span><span id="line-170">         totals[day.getDayOfWeek().getValue() - 1] += deals(day.toEpochDay());</span>
 <span class="source-line-no">171</span><span id="line-171">      }</span>
 <span class="source-line-no">172</span><span id="line-172">      var l = new ArrayList&lt;JsonMap&gt;();</span>
 <span class="source-line-no">173</span><span id="line-173">      for (var i = 0; i &lt; 7; i++)</span>
-<span class="source-line-no">174</span><span id="line-174">         l.add(JsonMap.of("weekday", WEEKDAYS[i], "orders", totals[i]));</span>
+<span class="source-line-no">174</span><span id="line-174">         l.add(JsonMap.of("weekday", WEEKDAYS[i], "deals", totals[i]));</span>
 <span class="source-line-no">175</span><span id="line-175">      return l;</span>
 <span class="source-line-no">176</span><span id="line-176">   }</span>
 <span class="source-line-no">177</span><span id="line-177"></span>
@@ -220,7 +220,7 @@
 <span class="source-line-no">207</span><span id="line-207">         var n = day.toEpochDay();</span>
 <span class="source-line-no">208</span><span id="line-208">         var r = reason(n);</span>
 <span class="source-line-no">209</span><span id="line-209">         if ((reasons.isEmpty() || reasons.contains(r)) &amp;&amp; (q == null || r.contains(q)) &amp;&amp; (! lateOnly || "late".equals(r)))</span>
-<span class="source-line-no">210</span><span id="line-210">            out.add(day.atStartOfDay(ZoneOffset.UTC).toInstant() + "," + r + "," + orders(n) + "\n");</span>
+<span class="source-line-no">210</span><span id="line-210">            out.add(day.atStartOfDay(ZoneOffset.UTC).toInstant() + "," + r + "," + deals(n) + "\n");</span>
 <span class="source-line-no">211</span><span id="line-211">      }</span>
 <span class="source-line-no">212</span><span id="line-212">      return out;</span>
 <span class="source-line-no">213</span><span id="line-213">   }</span>
@@ -229,7 +229,7 @@
 <span class="source-line-no">216</span><span id="line-216">      return REASONS.get((int) Math.floorMod(epochDay, 4L));</span>
 <span class="source-line-no">217</span><span id="line-217">   }</span>
 <span class="source-line-no">218</span><span id="line-218"></span>
-<span class="source-line-no">219</span><span id="line-219">   private static int orders(long epochDay) {</span>
+<span class="source-line-no">219</span><span id="line-219">   private static int deals(long epochDay) {</span>
 <span class="source-line-no">220</span><span id="line-220">      return 10 + (int) Math.floorMod(epochDay * 7, 23L);</span>
 <span class="source-line-no">221</span><span id="line-221">   }</span>
 <span class="source-line-no">222</span><span id="line-222"></span>

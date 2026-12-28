@@ -147,6 +147,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Parses a raw column-search expression.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolveViewer(java.lang.String,java.lang.String)" class="member-name-link">resolveViewer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;raw,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Replaces every viewer token (<code>$me</code>) in a raw column-search expression with the viewer's identity.</div>
+</div>
 </div>
 </div>
 </div>
@@ -178,6 +184,36 @@ loadScripts(document, 'script');</script>
 <dd>The parsed expression, never <jk>null</jk>.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - If the expression is empty, names an unknown operator, or is malformed.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="resolveViewer(java.lang.String,java.lang.String)">
+<h3>resolveViewer</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/commons/beanquery/SearchExpressionParser.html#line-114">resolveViewer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;raw,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</span></div>
+<div class="block">Replaces every viewer token (<code>$me</code>) in a raw column-search expression with the viewer's identity.
+
+ <p>
+ The token is a value, not an operator: it stands for the identity of whoever is looking at the data, so one saved
+ preset or shared link means "mine" for each person who opens it.  A <code>$me</code> outside a quoted literal, that is
+ not part of a longer name and not followed by <code>(</code>, becomes the viewer id as a double-quoted literal, so the
+ id is always read as plain text whatever characters it holds.  <code>$$me</code> is the literal text <code>$me</code> (the
+ <code>$$</code> escape), and <code>$me</code> inside a quoted literal is left alone.  An expression with no token comes back
+ unchanged, so the call is safe to apply to every expression.
+
+ <p>
+ An expression that uses the token while no viewer is known is rejected rather than silently matching everything
+ or nothing.  <code>juneau-search.js</code> implements the same rules; both are held to one shared corpus.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>raw</code> - The raw expression.  Blank and <jk>null</jk> come back unchanged.</dd>
+<dd><code>viewer</code> - The viewer's identity, or <jk>null</jk> or blank when none is known.</dd>
+<dt>Returns:</dt>
+<dd>The expression with each token replaced.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="BeanQuerySyntaxException.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySyntaxException</a></code> - With <a href="BeanQuerySyntaxException.Code.html#UNKNOWN_VIEWER"><code>BeanQuerySyntaxException.Code.UNKNOWN_VIEWER</code></a> if the expression uses
+   <code>$me</code> and <code>viewer</code> is <jk>null</jk> or blank.</dd>
 </dl>
 </section>
 </li>

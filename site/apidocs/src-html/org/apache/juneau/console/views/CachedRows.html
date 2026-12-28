@@ -84,484 +84,488 @@
 <span class="source-line-no">071</span><span id="line-71"> *    &lt;li class='jc'&gt;{@link ChangeLog}</span>
 <span class="source-line-no">072</span><span id="line-72"> * &lt;/ul&gt;</span>
 <span class="source-line-no">073</span><span id="line-73"> */</span>
-<span class="source-line-no">074</span><span id="line-74">public final class CachedRows {</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">   /** Default for {@link #snapshotsPerHour(int)}. */</span>
-<span class="source-line-no">077</span><span id="line-77">   public static final int DEFAULT_SNAPSHOTS_PER_HOUR = 6;</span>
+<span class="source-line-no">074</span><span id="line-74">@SuppressWarnings({</span>
+<span class="source-line-no">075</span><span id="line-75">   "java:S1192" // Repeated literals are wire-format keys; constants would obscure the response shapes.</span>
+<span class="source-line-no">076</span><span id="line-76">})</span>
+<span class="source-line-no">077</span><span id="line-77">public final class CachedRows {</span>
 <span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">   /** Rows read per page while streaming. */</span>
-<span class="source-line-no">080</span><span id="line-80">   private static final int PAGE_SIZE = 1_000;</span>
+<span class="source-line-no">079</span><span id="line-79">   /** Default for {@link #snapshotsPerHour(int)}. */</span>
+<span class="source-line-no">080</span><span id="line-80">   public static final int DEFAULT_SNAPSHOTS_PER_HOUR = 6;</span>
 <span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">   /** Rows sampled to estimate the download size. */</span>
-<span class="source-line-no">083</span><span id="line-83">   private static final int SAMPLE_ROWS = 50;</span>
+<span class="source-line-no">082</span><span id="line-82">   /** Rows read per page while streaming. */</span>
+<span class="source-line-no">083</span><span id="line-83">   private static final int PAGE_SIZE = 1_000;</span>
 <span class="source-line-no">084</span><span id="line-84"></span>
-<span class="source-line-no">085</span><span id="line-85">   private static final long HOUR_MS = 3_600_000L;</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   private static final ExportLimiter DEFAULT_LIMITER = new ExportLimiter();</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">   private static final byte[] PROCESS_SECRET = randomSecret();</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91">   private static final long STARTED_AT = System.currentTimeMillis();</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">   private static final ConcurrentMap&lt;String,AtomicLong&gt; EPOCHS = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="source-line-no">094</span><span id="line-94"></span>
-<span class="source-line-no">095</span><span id="line-95">   private static final ConcurrentMap&lt;List&lt;String&gt;,Deque&lt;Long&gt;&gt; WINDOWS = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="source-line-no">096</span><span id="line-96"></span>
-<span class="source-line-no">097</span><span id="line-97">   private static byte[] randomSecret() {</span>
-<span class="source-line-no">098</span><span id="line-98">      var b = new byte[32];</span>
-<span class="source-line-no">099</span><span id="line-99">      new SecureRandom().nextBytes(b);</span>
-<span class="source-line-no">100</span><span id="line-100">      return b;</span>
-<span class="source-line-no">101</span><span id="line-101">   }</span>
-<span class="source-line-no">102</span><span id="line-102"></span>
-<span class="source-line-no">103</span><span id="line-103">   private final BeanQuerySession&lt;?&gt; session;</span>
-<span class="source-line-no">104</span><span id="line-104">   private final TableSpec spec;</span>
-<span class="source-line-no">105</span><span id="line-105">   private final CacheDef cache;</span>
-<span class="source-line-no">106</span><span id="line-106">   private UnaryOperator&lt;BeanQuery.Builder&gt; tenantGuard = q -&gt; q;</span>
-<span class="source-line-no">107</span><span id="line-107">   private Function&lt;Principal,String&gt; tenant = p -&gt; "";</span>
-<span class="source-line-no">108</span><span id="line-108">   private Function&lt;Principal,String&gt; aclTag = p -&gt; "";</span>
-<span class="source-line-no">109</span><span id="line-109">   private byte[] secret = PROCESS_SECRET;</span>
-<span class="source-line-no">110</span><span id="line-110">   private ChangeSource changes;</span>
-<span class="source-line-no">111</span><span id="line-111">   private ExportLimiter limiter = DEFAULT_LIMITER;</span>
-<span class="source-line-no">112</span><span id="line-112">   private int snapshotsPerHour = DEFAULT_SNAPSHOTS_PER_HOUR;</span>
-<span class="source-line-no">113</span><span id="line-113">   private BiConsumer&lt;String,Map&lt;String,Object&gt;&gt; audit = (event, details) -&gt; {};</span>
-<span class="source-line-no">114</span><span id="line-114">   private boolean ownsSession;</span>
-<span class="source-line-no">115</span><span id="line-115">   private final AtomicBoolean sessionClosed = new AtomicBoolean();</span>
-<span class="source-line-no">116</span><span id="line-116">   private Clock clock = Clock.systemUTC();</span>
-<span class="source-line-no">117</span><span id="line-117"></span>
-<span class="source-line-no">118</span><span id="line-118">   private CachedRows(BeanQuerySession&lt;?&gt; session, TableSpec spec) {</span>
-<span class="source-line-no">119</span><span id="line-119">      this.session = reqnn("session", session);</span>
-<span class="source-line-no">120</span><span id="line-120">      this.spec = reqnn("spec", spec);</span>
-<span class="source-line-no">121</span><span id="line-121">      if (! spec.cached())</span>
-<span class="source-line-no">122</span><span id="line-122">         throw iaex("TableSpec '%s' is not dataMode cached.", spec.id());</span>
-<span class="source-line-no">123</span><span id="line-123">      if (spec.effectiveRowIdField() == null)</span>
-<span class="source-line-no">124</span><span id="line-124">         throw iaex("TableSpec '%s' needs a row id for a cached table.", spec.id());</span>
-<span class="source-line-no">125</span><span id="line-125">      this.cache = spec.cacheDef();</span>
-<span class="source-line-no">126</span><span id="line-126">   }</span>
-<span class="source-line-no">127</span><span id="line-127"></span>
-<span class="source-line-no">128</span><span id="line-128">   /**</span>
-<span class="source-line-no">129</span><span id="line-129">    * Creates the helper over the given (already pre-filtered) session.</span>
-<span class="source-line-no">130</span><span id="line-130">    *</span>
-<span class="source-line-no">131</span><span id="line-131">    * @param session The session the table's own query endpoint uses.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">132</span><span id="line-132">    * @param spec A table with {@link TableSpec.DataMode#CACHED} mode.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">133</span><span id="line-133">    * @return A new helper.</span>
-<span class="source-line-no">134</span><span id="line-134">    * @throws IllegalArgumentException If the table is not cached or has no row id.</span>
-<span class="source-line-no">135</span><span id="line-135">    */</span>
-<span class="source-line-no">136</span><span id="line-136">   public static CachedRows of(BeanQuerySession&lt;?&gt; session, TableSpec spec) {</span>
-<span class="source-line-no">137</span><span id="line-137">      return new CachedRows(session, spec);</span>
-<span class="source-line-no">138</span><span id="line-138">   }</span>
-<span class="source-line-no">139</span><span id="line-139"></span>
-<span class="source-line-no">140</span><span id="line-140">   /**</span>
-<span class="source-line-no">141</span><span id="line-141">    * Bumps the epoch of a table so every browser discards its copy and reloads.</span>
-<span class="source-line-no">142</span><span id="line-142">    *</span>
-<span class="source-line-no">143</span><span id="line-143">    * &lt;p&gt;</span>
-<span class="source-line-no">144</span><span id="line-144">    * Call it after a bulk change that the {@link ChangeSource} cannot describe (a migration, a restore, a schema change).</span>
-<span class="source-line-no">145</span><span id="line-145">    *</span>
-<span class="source-line-no">146</span><span id="line-146">    * @param tableId The table id.</span>
-<span class="source-line-no">147</span><span id="line-147">    */</span>
-<span class="source-line-no">148</span><span id="line-148">   public static void invalidate(String tableId) {</span>
-<span class="source-line-no">149</span><span id="line-149">      EPOCHS.computeIfAbsent(tableId, k -&gt; new AtomicLong()).incrementAndGet();</span>
-<span class="source-line-no">150</span><span id="line-150">   }</span>
-<span class="source-line-no">151</span><span id="line-151"></span>
-<span class="source-line-no">152</span><span id="line-152">   /**</span>
-<span class="source-line-no">153</span><span id="line-153">    * Adds a condition every read must also satisfy (for example a tenant filter).</span>
-<span class="source-line-no">154</span><span id="line-154">    *</span>
-<span class="source-line-no">155</span><span id="line-155">    * @param guard Receives a builder and returns the narrowed builder.  &lt;jk&gt;null&lt;/jk&gt; removes the guard.</span>
-<span class="source-line-no">156</span><span id="line-156">    * @return This object.</span>
-<span class="source-line-no">157</span><span id="line-157">    */</span>
-<span class="source-line-no">158</span><span id="line-158">   public CachedRows tenantGuard(UnaryOperator&lt;BeanQuery.Builder&gt; guard) {</span>
-<span class="source-line-no">159</span><span id="line-159">      this.tenantGuard = guard == null ? q -&gt; q : guard;</span>
-<span class="source-line-no">160</span><span id="line-160">      return this;</span>
-<span class="source-line-no">161</span><span id="line-161">   }</span>
-<span class="source-line-no">162</span><span id="line-162"></span>
-<span class="source-line-no">163</span><span id="line-163">   /**</span>
-<span class="source-line-no">164</span><span id="line-164">    * Sets the key that signs the cache scope.</span>
-<span class="source-line-no">165</span><span id="line-165">    *</span>
-<span class="source-line-no">166</span><span id="line-166">    * @param value At least 16 bytes.  Use a stable value to keep browser copies valid across restarts and nodes.</span>
-<span class="source-line-no">167</span><span id="line-167">    * @return This object.</span>
-<span class="source-line-no">168</span><span id="line-168">    * @throws IllegalArgumentException If the key is shorter than 16 bytes.</span>
-<span class="source-line-no">169</span><span id="line-169">    */</span>
-<span class="source-line-no">170</span><span id="line-170">   public CachedRows secret(byte[] value) {</span>
-<span class="source-line-no">171</span><span id="line-171">      if (value == null || value.length &lt; 16)</span>
-<span class="source-line-no">172</span><span id="line-172">         throw iaex("The cache secret must be at least 16 bytes.");</span>
-<span class="source-line-no">173</span><span id="line-173">      this.secret = value.clone();</span>
-<span class="source-line-no">174</span><span id="line-174">      return this;</span>
-<span class="source-line-no">175</span><span id="line-175">   }</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">   /**</span>
-<span class="source-line-no">178</span><span id="line-178">    * Sets how the tenant is read from the principal, so one user in two tenants gets two copies.</span>
-<span class="source-line-no">179</span><span id="line-179">    *</span>
-<span class="source-line-no">180</span><span id="line-180">    * @param value Returns the tenant id, or &lt;jk&gt;null&lt;/jk&gt; for none.</span>
-<span class="source-line-no">181</span><span id="line-181">    * @return This object.</span>
-<span class="source-line-no">182</span><span id="line-182">    */</span>
-<span class="source-line-no">183</span><span id="line-183">   public CachedRows tenant(Function&lt;Principal,String&gt; value) {</span>
-<span class="source-line-no">184</span><span id="line-184">      this.tenant = reqnn("tenant", value);</span>
-<span class="source-line-no">185</span><span id="line-185">      return this;</span>
-<span class="source-line-no">186</span><span id="line-186">   }</span>
-<span class="source-line-no">187</span><span id="line-187"></span>
-<span class="source-line-no">188</span><span id="line-188">   /**</span>
-<span class="source-line-no">189</span><span id="line-189">    * Sets a tag that changes whenever the principal's visibility of this table changes (a role, a permission set), so</span>
-<span class="source-line-no">190</span><span id="line-190">    * the browser drops a copy made under the old permissions.</span>
-<span class="source-line-no">191</span><span id="line-191">    *</span>
-<span class="source-line-no">192</span><span id="line-192">    * @param value Returns the tag, or &lt;jk&gt;null&lt;/jk&gt; for none.</span>
-<span class="source-line-no">193</span><span id="line-193">    * @return This object.</span>
-<span class="source-line-no">194</span><span id="line-194">    */</span>
-<span class="source-line-no">195</span><span id="line-195">   public CachedRows scope(Function&lt;Principal,String&gt; value) {</span>
-<span class="source-line-no">196</span><span id="line-196">      this.aclTag = reqnn("scope", value);</span>
-<span class="source-line-no">197</span><span id="line-197">      return this;</span>
-<span class="source-line-no">198</span><span id="line-198">   }</span>
-<span class="source-line-no">199</span><span id="line-199"></span>
-<span class="source-line-no">200</span><span id="line-200">   /**</span>
-<span class="source-line-no">201</span><span id="line-201">    * Sets the source of row changes that backs {@link #since}.</span>
-<span class="source-line-no">202</span><span id="line-202">    *</span>
-<span class="source-line-no">203</span><span id="line-203">    * @param value The source, or &lt;jk&gt;null&lt;/jk&gt; for none (the browser then reloads instead of catching up).</span>
-<span class="source-line-no">204</span><span id="line-204">    * @return This object.</span>
-<span class="source-line-no">205</span><span id="line-205">    */</span>
-<span class="source-line-no">206</span><span id="line-206">   public CachedRows changes(ChangeSource value) {</span>
-<span class="source-line-no">207</span><span id="line-207">      this.changes = value;</span>
-<span class="source-line-no">208</span><span id="line-208">      return this;</span>
-<span class="source-line-no">209</span><span id="line-209">   }</span>
-<span class="source-line-no">210</span><span id="line-210"></span>
-<span class="source-line-no">211</span><span id="line-211">   /**</span>
-<span class="source-line-no">212</span><span id="line-212">    * Sets the limiter that admits one running snapshot per principal per table.</span>
-<span class="source-line-no">213</span><span id="line-213">    *</span>
-<span class="source-line-no">214</span><span id="line-214">    * @param value The limiter.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">215</span><span id="line-215">    * @return This object.</span>
-<span class="source-line-no">216</span><span id="line-216">    */</span>
-<span class="source-line-no">217</span><span id="line-217">   public CachedRows limiter(ExportLimiter value) {</span>
-<span class="source-line-no">218</span><span id="line-218">      this.limiter = reqnn("limiter", value);</span>
-<span class="source-line-no">219</span><span id="line-219">      return this;</span>
-<span class="source-line-no">220</span><span id="line-220">   }</span>
-<span class="source-line-no">221</span><span id="line-221"></span>
-<span class="source-line-no">222</span><span id="line-222">   /**</span>
-<span class="source-line-no">223</span><span id="line-223">    * Sets how many snapshots one principal may start per hour on this table.</span>
-<span class="source-line-no">224</span><span id="line-224">    *</span>
-<span class="source-line-no">225</span><span id="line-225">    * @param value The cap.  Defaults to {@value #DEFAULT_SNAPSHOTS_PER_HOUR}.  Must be positive.</span>
-<span class="source-line-no">226</span><span id="line-226">    * @return This object.</span>
-<span class="source-line-no">227</span><span id="line-227">    */</span>
-<span class="source-line-no">228</span><span id="line-228">   public CachedRows snapshotsPerHour(int value) {</span>
-<span class="source-line-no">229</span><span id="line-229">      if (value &lt; 1)</span>
-<span class="source-line-no">230</span><span id="line-230">         throw iaex("snapshotsPerHour must be positive (was %s).", value);</span>
-<span class="source-line-no">231</span><span id="line-231">      this.snapshotsPerHour = value;</span>
-<span class="source-line-no">232</span><span id="line-232">      return this;</span>
-<span class="source-line-no">233</span><span id="line-233">   }</span>
-<span class="source-line-no">234</span><span id="line-234"></span>
-<span class="source-line-no">235</span><span id="line-235">   /**</span>
-<span class="source-line-no">236</span><span id="line-236">    * Sets a listener told of each request, for an audit trail.</span>
-<span class="source-line-no">237</span><span id="line-237">    *</span>
-<span class="source-line-no">238</span><span id="line-238">    * @param value Receives the event name (&lt;js&gt;"head"&lt;/js&gt;, &lt;js&gt;"snapshot"&lt;/js&gt; or &lt;js&gt;"since"&lt;/js&gt;) and details (table, principal, row count).  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">239</span><span id="line-239">    * @return This object.</span>
-<span class="source-line-no">240</span><span id="line-240">    */</span>
-<span class="source-line-no">241</span><span id="line-241">   public CachedRows audit(BiConsumer&lt;String,Map&lt;String,Object&gt;&gt; value) {</span>
-<span class="source-line-no">242</span><span id="line-242">      this.audit = reqnn("audit", value);</span>
-<span class="source-line-no">243</span><span id="line-243">      return this;</span>
-<span class="source-line-no">244</span><span id="line-244">   }</span>
-<span class="source-line-no">245</span><span id="line-245"></span>
-<span class="source-line-no">246</span><span id="line-246">   /**</span>
-<span class="source-line-no">247</span><span id="line-247">    * Makes this helper close the session when each call ends.</span>
-<span class="source-line-no">248</span><span id="line-248">    *</span>
-<span class="source-line-no">249</span><span id="line-249">    * @return This object.</span>
-<span class="source-line-no">250</span><span id="line-250">    */</span>
-<span class="source-line-no">251</span><span id="line-251">   public CachedRows ownSession() {</span>
-<span class="source-line-no">252</span><span id="line-252">      this.ownsSession = true;</span>
-<span class="source-line-no">253</span><span id="line-253">      return this;</span>
-<span class="source-line-no">254</span><span id="line-254">   }</span>
-<span class="source-line-no">255</span><span id="line-255"></span>
-<span class="source-line-no">256</span><span id="line-256">   /** Test seam. */</span>
-<span class="source-line-no">257</span><span id="line-257">   CachedRows clock(Clock value) {</span>
-<span class="source-line-no">258</span><span id="line-258">      this.clock = value;</span>
-<span class="source-line-no">259</span><span id="line-259">      return this;</span>
-<span class="source-line-no">260</span><span id="line-260">   }</span>
-<span class="source-line-no">261</span><span id="line-261"></span>
-<span class="source-line-no">262</span><span id="line-262">   //------------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">263</span><span id="line-263">   // Endpoints</span>
-<span class="source-line-no">264</span><span id="line-264">   //------------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">265</span><span id="line-265"></span>
-<span class="source-line-no">266</span><span id="line-266">   /**</span>
-<span class="source-line-no">267</span><span id="line-267">    * Answers the head request.</span>
-<span class="source-line-no">268</span><span id="line-268">    *</span>
-<span class="source-line-no">269</span><span id="line-269">    * @param req The request.</span>
-<span class="source-line-no">270</span><span id="line-270">    * @param res The response.</span>
-<span class="source-line-no">271</span><span id="line-271">    * @return The head document, serialized by the REST layer.</span>
-<span class="source-line-no">272</span><span id="line-272">    */</span>
-<span class="source-line-no">273</span><span id="line-273">   public Map&lt;String,Object&gt; head(RestRequest req, RestResponse res) {</span>
-<span class="source-line-no">274</span><span id="line-274">      try {</span>
-<span class="source-line-no">275</span><span id="line-275">         var principal = nm(req.getUserPrincipal(), Principal::getName);</span>
-<span class="source-line-no">276</span><span id="line-276">         noStore(res);</span>
-<span class="source-line-no">277</span><span id="line-277">         var builder = builder();</span>
-<span class="source-line-no">278</span><span id="line-278">         var rows = session.count(builder.build()).matched();</span>
-<span class="source-line-no">279</span><span id="line-279">         var out = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">280</span><span id="line-280">         out.put("schemaVersion", 1);</span>
-<span class="source-line-no">281</span><span id="line-281">         out.put("scope", scope(req.getUserPrincipal()));</span>
-<span class="source-line-no">282</span><span id="line-282">         out.put("epoch", epoch());</span>
-<span class="source-line-no">283</span><span id="line-283">         out.put("rows", rows);</span>
-<span class="source-line-no">284</span><span id="line-284">         out.put("estimatedBytes", estimatedBytes(builder, rows));</span>
-<span class="source-line-no">285</span><span id="line-285">         out.put("watermark", changes == null ? null : changes.watermark());</span>
-<span class="source-line-no">286</span><span id="line-286">         out.put("since", changes != null);</span>
-<span class="source-line-no">287</span><span id="line-287">         out.put("ttlMs", cache.ttl().toMillis());</span>
-<span class="source-line-no">288</span><span id="line-288">         audit("head", principal, rows);</span>
-<span class="source-line-no">289</span><span id="line-289">         return out;</span>
-<span class="source-line-no">290</span><span id="line-290">      } finally {</span>
-<span class="source-line-no">291</span><span id="line-291">         closeSession();</span>
-<span class="source-line-no">292</span><span id="line-292">      }</span>
-<span class="source-line-no">293</span><span id="line-293">   }</span>
-<span class="source-line-no">294</span><span id="line-294"></span>
-<span class="source-line-no">295</span><span id="line-295">   /**</span>
-<span class="source-line-no">296</span><span id="line-296">    * Streams the snapshot as NDJSON.</span>
-<span class="source-line-no">297</span><span id="line-297">    *</span>
-<span class="source-line-no">298</span><span id="line-298">    * &lt;p&gt;</span>
-<span class="source-line-no">299</span><span id="line-299">    * Query parameters &lt;c&gt;offset&lt;/c&gt; and &lt;c&gt;limit&lt;/c&gt; select a chunk, for a browser that loads a large table in parts.</span>
-<span class="source-line-no">300</span><span id="line-300">    *</span>
-<span class="source-line-no">301</span><span id="line-301">    * @param req The request.</span>
-<span class="source-line-no">302</span><span id="line-302">    * @param res The response.</span>
-<span class="source-line-no">303</span><span id="line-303">    * @return &lt;jk&gt;null&lt;/jk&gt; once the rows are streamed (the stream is obtained first so the REST layer does not add a second body).</span>
-<span class="source-line-no">304</span><span id="line-304">    * @throws IOException On a write failure.</span>
-<span class="source-line-no">305</span><span id="line-305">    * @throws PayloadTooLarge If the table has more rows than {@link CacheDef#maxRows()}.</span>
-<span class="source-line-no">306</span><span id="line-306">    * @throws TooManyRequests If this principal already has a snapshot running, or took too many this hour.</span>
-<span class="source-line-no">307</span><span id="line-307">    */</span>
-<span class="source-line-no">308</span><span id="line-308">   public Object snapshot(RestRequest req, RestResponse res) throws IOException {</span>
-<span class="source-line-no">309</span><span id="line-309">      var principal = nm(req.getUserPrincipal(), Principal::getName);</span>
-<span class="source-line-no">310</span><span id="line-310">      var offset = longParam(req, "offset", 0);</span>
-<span class="source-line-no">311</span><span id="line-311">      var chunkLimit = longParam(req, "limit", Long.MAX_VALUE);</span>
-<span class="source-line-no">312</span><span id="line-312">      ExportLimiter.Lease lease;</span>
-<span class="source-line-no">313</span><span id="line-313">      try {</span>
-<span class="source-line-no">314</span><span id="line-314">         lease = limiter.tryAcquire(principal, spec.id()).orElseThrow(</span>
-<span class="source-line-no">315</span><span id="line-315">            () -&gt; new TooManyRequests("A snapshot of this table is already running; wait for it to finish."));</span>
-<span class="source-line-no">316</span><span id="line-316">      } catch (RuntimeException e) {</span>
-<span class="source-line-no">317</span><span id="line-317">         closeSession();</span>
-<span class="source-line-no">318</span><span id="line-318">         throw e;</span>
-<span class="source-line-no">319</span><span id="line-319">      }</span>
-<span class="source-line-no">320</span><span id="line-320">      try {</span>
-<span class="source-line-no">321</span><span id="line-321">         if (offset == 0)</span>
-<span class="source-line-no">322</span><span id="line-322">            takeWindowSlot(principal);</span>
-<span class="source-line-no">323</span><span id="line-323">         // The watermark comes first: a change made while the rows stream is then replayed by the next since call.</span>
-<span class="source-line-no">324</span><span id="line-324">         var watermark = changes == null ? null : changes.watermark();</span>
-<span class="source-line-no">325</span><span id="line-325">         var builder = builder();</span>
-<span class="source-line-no">326</span><span id="line-326">         var total = session.count(builder.build()).matched();</span>
-<span class="source-line-no">327</span><span id="line-327">         if (total &gt; cache.maxRows())</span>
-<span class="source-line-no">328</span><span id="line-328">            throw new PayloadTooLarge("%s rows match; a cached table is limited to %s.", f("%,d", total), f("%,d", cache.maxRows()));</span>
-<span class="source-line-no">329</span><span id="line-329">         var limit = Math.max(0, Math.min(chunkLimit, total - offset));</span>
-<span class="source-line-no">330</span><span id="line-330">         var out = res.getOutputStream();</span>
-<span class="source-line-no">331</span><span id="line-331">         noStore(res);</span>
-<span class="source-line-no">332</span><span id="line-332">         res.setContentType("application/x-ndjson");</span>
-<span class="source-line-no">333</span><span id="line-333">         res.setHeader("X-Content-Type-Options", "nosniff");</span>
-<span class="source-line-no">334</span><span id="line-334">         var w = new OutputStreamWriter(out, StandardCharsets.UTF_8);</span>
-<span class="source-line-no">335</span><span id="line-335">         var meta = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">336</span><span id="line-336">         meta.put("juneauCache", 1);</span>
-<span class="source-line-no">337</span><span id="line-337">         meta.put("scope", scope(req.getUserPrincipal()));</span>
-<span class="source-line-no">338</span><span id="line-338">         meta.put("epoch", epoch());</span>
-<span class="source-line-no">339</span><span id="line-339">         meta.put("watermark", watermark);</span>
-<span class="source-line-no">340</span><span id="line-340">         meta.put("rows", total);</span>
-<span class="source-line-no">341</span><span id="line-341">         meta.put("offset", offset);</span>
-<span class="source-line-no">342</span><span id="line-342">         line(w, meta);</span>
-<span class="source-line-no">343</span><span id="line-343">         var written = new long[] {0L};</span>
-<span class="source-line-no">344</span><span id="line-344">         if (limit &gt; 0)</span>
-<span class="source-line-no">345</span><span id="line-345">            session.scanValues(builder.position((int) offset).build(), PAGE_SIZE, limit, rows -&gt; {</span>
-<span class="source-line-no">346</span><span id="line-346">               for (var row : rows) {</span>
-<span class="source-line-no">347</span><span id="line-347">                  uncheckedLine(w, row);</span>
-<span class="source-line-no">348</span><span id="line-348">                  written[0]++;</span>
-<span class="source-line-no">349</span><span id="line-349">               }</span>
-<span class="source-line-no">350</span><span id="line-350">               return true;</span>
-<span class="source-line-no">351</span><span id="line-351">            });</span>
-<span class="source-line-no">352</span><span id="line-352">         var end = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">353</span><span id="line-353">         end.put("juneauCacheEnd", 1);</span>
-<span class="source-line-no">354</span><span id="line-354">         end.put("rows", written[0]);</span>
-<span class="source-line-no">355</span><span id="line-355">         line(w, end);</span>
-<span class="source-line-no">356</span><span id="line-356">         w.flush();</span>
-<span class="source-line-no">357</span><span id="line-357">         audit("snapshot", principal, written[0]);</span>
-<span class="source-line-no">358</span><span id="line-358">         return null;</span>
-<span class="source-line-no">359</span><span id="line-359">      } finally {</span>
-<span class="source-line-no">360</span><span id="line-360">         lease.close();</span>
-<span class="source-line-no">361</span><span id="line-361">         closeSession();</span>
-<span class="source-line-no">362</span><span id="line-362">      }</span>
-<span class="source-line-no">363</span><span id="line-363">   }</span>
-<span class="source-line-no">364</span><span id="line-364"></span>
-<span class="source-line-no">365</span><span id="line-365">   /**</span>
-<span class="source-line-no">366</span><span id="line-366">    * Streams the changes since a watermark as NDJSON.</span>
-<span class="source-line-no">367</span><span id="line-367">    *</span>
-<span class="source-line-no">368</span><span id="line-368">    * &lt;p&gt;</span>
-<span class="source-line-no">369</span><span id="line-369">    * The first line says whether the watermark is still answerable (&lt;c&gt;tooOld&lt;/c&gt;); the browser reloads the table when it is not.</span>
-<span class="source-line-no">370</span><span id="line-370">    * A principal sees only changes the {@link ChangeSource} allows it to see.</span>
+<span class="source-line-no">085</span><span id="line-85">   /** Rows sampled to estimate the download size. */</span>
+<span class="source-line-no">086</span><span id="line-86">   private static final int SAMPLE_ROWS = 50;</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">   private static final long HOUR_MS = 3_600_000L;</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   private static final ExportLimiter DEFAULT_LIMITER = new ExportLimiter();</span>
+<span class="source-line-no">091</span><span id="line-91"></span>
+<span class="source-line-no">092</span><span id="line-92">   private static final long STARTED_AT = System.currentTimeMillis();</span>
+<span class="source-line-no">093</span><span id="line-93"></span>
+<span class="source-line-no">094</span><span id="line-94">   private static final ConcurrentMap&lt;String,AtomicLong&gt; EPOCHS = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96">   private static final ConcurrentMap&lt;List&lt;String&gt;,Deque&lt;Long&gt;&gt; WINDOWS = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">   private static final SecureRandom RANDOM = new SecureRandom();</span>
+<span class="source-line-no">099</span><span id="line-99"></span>
+<span class="source-line-no">100</span><span id="line-100">   private static final byte[] PROCESS_SECRET = randomSecret();</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">   private static byte[] randomSecret() {</span>
+<span class="source-line-no">103</span><span id="line-103">      var b = new byte[32];</span>
+<span class="source-line-no">104</span><span id="line-104">      RANDOM.nextBytes(b);</span>
+<span class="source-line-no">105</span><span id="line-105">      return b;</span>
+<span class="source-line-no">106</span><span id="line-106">   }</span>
+<span class="source-line-no">107</span><span id="line-107"></span>
+<span class="source-line-no">108</span><span id="line-108">   private final BeanQuerySession&lt;?&gt; session;</span>
+<span class="source-line-no">109</span><span id="line-109">   private final TableSpec spec;</span>
+<span class="source-line-no">110</span><span id="line-110">   private final CacheDef cache;</span>
+<span class="source-line-no">111</span><span id="line-111">   private UnaryOperator&lt;BeanQuery.Builder&gt; tenantGuard = q -&gt; q;</span>
+<span class="source-line-no">112</span><span id="line-112">   private Function&lt;Principal,String&gt; tenant = p -&gt; "";</span>
+<span class="source-line-no">113</span><span id="line-113">   private Function&lt;Principal,String&gt; aclTag = p -&gt; "";</span>
+<span class="source-line-no">114</span><span id="line-114">   private byte[] secret = PROCESS_SECRET;</span>
+<span class="source-line-no">115</span><span id="line-115">   private ChangeSource changes;</span>
+<span class="source-line-no">116</span><span id="line-116">   private ExportLimiter limiter = DEFAULT_LIMITER;</span>
+<span class="source-line-no">117</span><span id="line-117">   private int snapshotsPerHour = DEFAULT_SNAPSHOTS_PER_HOUR;</span>
+<span class="source-line-no">118</span><span id="line-118">   private BiConsumer&lt;String,Map&lt;String,Object&gt;&gt; audit = (event, details) -&gt; {};</span>
+<span class="source-line-no">119</span><span id="line-119">   private boolean ownsSession;</span>
+<span class="source-line-no">120</span><span id="line-120">   private final AtomicBoolean sessionClosed = new AtomicBoolean();</span>
+<span class="source-line-no">121</span><span id="line-121">   private Clock clock = Clock.systemUTC();</span>
+<span class="source-line-no">122</span><span id="line-122"></span>
+<span class="source-line-no">123</span><span id="line-123">   private CachedRows(BeanQuerySession&lt;?&gt; session, TableSpec spec) {</span>
+<span class="source-line-no">124</span><span id="line-124">      this.session = reqnn("session", session);</span>
+<span class="source-line-no">125</span><span id="line-125">      this.spec = reqnn("spec", spec);</span>
+<span class="source-line-no">126</span><span id="line-126">      if (! spec.cached())</span>
+<span class="source-line-no">127</span><span id="line-127">         throw iaex("TableSpec '%s' is not dataMode cached.", spec.id());</span>
+<span class="source-line-no">128</span><span id="line-128">      if (spec.effectiveRowIdField() == null)</span>
+<span class="source-line-no">129</span><span id="line-129">         throw iaex("TableSpec '%s' needs a row id for a cached table.", spec.id());</span>
+<span class="source-line-no">130</span><span id="line-130">      this.cache = spec.cacheDef();</span>
+<span class="source-line-no">131</span><span id="line-131">   }</span>
+<span class="source-line-no">132</span><span id="line-132"></span>
+<span class="source-line-no">133</span><span id="line-133">   /**</span>
+<span class="source-line-no">134</span><span id="line-134">    * Creates the helper over the given (already pre-filtered) session.</span>
+<span class="source-line-no">135</span><span id="line-135">    *</span>
+<span class="source-line-no">136</span><span id="line-136">    * @param session The session the table's own query endpoint uses.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">137</span><span id="line-137">    * @param spec A table with {@link TableSpec.DataMode#CACHED} mode.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">138</span><span id="line-138">    * @return A new helper.</span>
+<span class="source-line-no">139</span><span id="line-139">    * @throws IllegalArgumentException If the table is not cached or has no row id.</span>
+<span class="source-line-no">140</span><span id="line-140">    */</span>
+<span class="source-line-no">141</span><span id="line-141">   public static CachedRows of(BeanQuerySession&lt;?&gt; session, TableSpec spec) {</span>
+<span class="source-line-no">142</span><span id="line-142">      return new CachedRows(session, spec);</span>
+<span class="source-line-no">143</span><span id="line-143">   }</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">   /**</span>
+<span class="source-line-no">146</span><span id="line-146">    * Bumps the epoch of a table so every browser discards its copy and reloads.</span>
+<span class="source-line-no">147</span><span id="line-147">    *</span>
+<span class="source-line-no">148</span><span id="line-148">    * &lt;p&gt;</span>
+<span class="source-line-no">149</span><span id="line-149">    * Call it after a bulk change that the {@link ChangeSource} cannot describe (a migration, a restore, a schema change).</span>
+<span class="source-line-no">150</span><span id="line-150">    *</span>
+<span class="source-line-no">151</span><span id="line-151">    * @param tableId The table id.</span>
+<span class="source-line-no">152</span><span id="line-152">    */</span>
+<span class="source-line-no">153</span><span id="line-153">   public static void invalidate(String tableId) {</span>
+<span class="source-line-no">154</span><span id="line-154">      EPOCHS.computeIfAbsent(tableId, k -&gt; new AtomicLong()).incrementAndGet();</span>
+<span class="source-line-no">155</span><span id="line-155">   }</span>
+<span class="source-line-no">156</span><span id="line-156"></span>
+<span class="source-line-no">157</span><span id="line-157">   /**</span>
+<span class="source-line-no">158</span><span id="line-158">    * Adds a condition every read must also satisfy (for example a tenant filter).</span>
+<span class="source-line-no">159</span><span id="line-159">    *</span>
+<span class="source-line-no">160</span><span id="line-160">    * @param guard Receives a builder and returns the narrowed builder.  &lt;jk&gt;null&lt;/jk&gt; removes the guard.</span>
+<span class="source-line-no">161</span><span id="line-161">    * @return This object.</span>
+<span class="source-line-no">162</span><span id="line-162">    */</span>
+<span class="source-line-no">163</span><span id="line-163">   public CachedRows tenantGuard(UnaryOperator&lt;BeanQuery.Builder&gt; guard) {</span>
+<span class="source-line-no">164</span><span id="line-164">      this.tenantGuard = guard == null ? q -&gt; q : guard;</span>
+<span class="source-line-no">165</span><span id="line-165">      return this;</span>
+<span class="source-line-no">166</span><span id="line-166">   }</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">   /**</span>
+<span class="source-line-no">169</span><span id="line-169">    * Sets the key that signs the cache scope.</span>
+<span class="source-line-no">170</span><span id="line-170">    *</span>
+<span class="source-line-no">171</span><span id="line-171">    * @param value At least 16 bytes.  Use a stable value to keep browser copies valid across restarts and nodes.</span>
+<span class="source-line-no">172</span><span id="line-172">    * @return This object.</span>
+<span class="source-line-no">173</span><span id="line-173">    * @throws IllegalArgumentException If the key is shorter than 16 bytes.</span>
+<span class="source-line-no">174</span><span id="line-174">    */</span>
+<span class="source-line-no">175</span><span id="line-175">   public CachedRows secret(byte[] value) {</span>
+<span class="source-line-no">176</span><span id="line-176">      if (value == null || value.length &lt; 16)</span>
+<span class="source-line-no">177</span><span id="line-177">         throw iaex("The cache secret must be at least 16 bytes.");</span>
+<span class="source-line-no">178</span><span id="line-178">      this.secret = value.clone();</span>
+<span class="source-line-no">179</span><span id="line-179">      return this;</span>
+<span class="source-line-no">180</span><span id="line-180">   }</span>
+<span class="source-line-no">181</span><span id="line-181"></span>
+<span class="source-line-no">182</span><span id="line-182">   /**</span>
+<span class="source-line-no">183</span><span id="line-183">    * Sets how the tenant is read from the principal, so one user in two tenants gets two copies.</span>
+<span class="source-line-no">184</span><span id="line-184">    *</span>
+<span class="source-line-no">185</span><span id="line-185">    * @param value Returns the tenant id, or &lt;jk&gt;null&lt;/jk&gt; for none.</span>
+<span class="source-line-no">186</span><span id="line-186">    * @return This object.</span>
+<span class="source-line-no">187</span><span id="line-187">    */</span>
+<span class="source-line-no">188</span><span id="line-188">   public CachedRows tenant(Function&lt;Principal,String&gt; value) {</span>
+<span class="source-line-no">189</span><span id="line-189">      this.tenant = reqnn("tenant", value);</span>
+<span class="source-line-no">190</span><span id="line-190">      return this;</span>
+<span class="source-line-no">191</span><span id="line-191">   }</span>
+<span class="source-line-no">192</span><span id="line-192"></span>
+<span class="source-line-no">193</span><span id="line-193">   /**</span>
+<span class="source-line-no">194</span><span id="line-194">    * Sets a tag that changes whenever the principal's visibility of this table changes (a role, a permission set), so</span>
+<span class="source-line-no">195</span><span id="line-195">    * the browser drops a copy made under the old permissions.</span>
+<span class="source-line-no">196</span><span id="line-196">    *</span>
+<span class="source-line-no">197</span><span id="line-197">    * @param value Returns the tag, or &lt;jk&gt;null&lt;/jk&gt; for none.</span>
+<span class="source-line-no">198</span><span id="line-198">    * @return This object.</span>
+<span class="source-line-no">199</span><span id="line-199">    */</span>
+<span class="source-line-no">200</span><span id="line-200">   public CachedRows scope(Function&lt;Principal,String&gt; value) {</span>
+<span class="source-line-no">201</span><span id="line-201">      this.aclTag = reqnn("scope", value);</span>
+<span class="source-line-no">202</span><span id="line-202">      return this;</span>
+<span class="source-line-no">203</span><span id="line-203">   }</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">   /**</span>
+<span class="source-line-no">206</span><span id="line-206">    * Sets the source of row changes that backs {@link #since}.</span>
+<span class="source-line-no">207</span><span id="line-207">    *</span>
+<span class="source-line-no">208</span><span id="line-208">    * @param value The source, or &lt;jk&gt;null&lt;/jk&gt; for none (the browser then reloads instead of catching up).</span>
+<span class="source-line-no">209</span><span id="line-209">    * @return This object.</span>
+<span class="source-line-no">210</span><span id="line-210">    */</span>
+<span class="source-line-no">211</span><span id="line-211">   public CachedRows changes(ChangeSource value) {</span>
+<span class="source-line-no">212</span><span id="line-212">      this.changes = value;</span>
+<span class="source-line-no">213</span><span id="line-213">      return this;</span>
+<span class="source-line-no">214</span><span id="line-214">   }</span>
+<span class="source-line-no">215</span><span id="line-215"></span>
+<span class="source-line-no">216</span><span id="line-216">   /**</span>
+<span class="source-line-no">217</span><span id="line-217">    * Sets the limiter that admits one running snapshot per principal per table.</span>
+<span class="source-line-no">218</span><span id="line-218">    *</span>
+<span class="source-line-no">219</span><span id="line-219">    * @param value The limiter.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">220</span><span id="line-220">    * @return This object.</span>
+<span class="source-line-no">221</span><span id="line-221">    */</span>
+<span class="source-line-no">222</span><span id="line-222">   public CachedRows limiter(ExportLimiter value) {</span>
+<span class="source-line-no">223</span><span id="line-223">      this.limiter = reqnn("limiter", value);</span>
+<span class="source-line-no">224</span><span id="line-224">      return this;</span>
+<span class="source-line-no">225</span><span id="line-225">   }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">   /**</span>
+<span class="source-line-no">228</span><span id="line-228">    * Sets how many snapshots one principal may start per hour on this table.</span>
+<span class="source-line-no">229</span><span id="line-229">    *</span>
+<span class="source-line-no">230</span><span id="line-230">    * @param value The cap.  Defaults to {@value #DEFAULT_SNAPSHOTS_PER_HOUR}.  Must be positive.</span>
+<span class="source-line-no">231</span><span id="line-231">    * @return This object.</span>
+<span class="source-line-no">232</span><span id="line-232">    */</span>
+<span class="source-line-no">233</span><span id="line-233">   public CachedRows snapshotsPerHour(int value) {</span>
+<span class="source-line-no">234</span><span id="line-234">      if (value &lt; 1)</span>
+<span class="source-line-no">235</span><span id="line-235">         throw iaex("snapshotsPerHour must be positive (was %s).", value);</span>
+<span class="source-line-no">236</span><span id="line-236">      this.snapshotsPerHour = value;</span>
+<span class="source-line-no">237</span><span id="line-237">      return this;</span>
+<span class="source-line-no">238</span><span id="line-238">   }</span>
+<span class="source-line-no">239</span><span id="line-239"></span>
+<span class="source-line-no">240</span><span id="line-240">   /**</span>
+<span class="source-line-no">241</span><span id="line-241">    * Sets a listener told of each request, for an audit trail.</span>
+<span class="source-line-no">242</span><span id="line-242">    *</span>
+<span class="source-line-no">243</span><span id="line-243">    * @param value Receives the event name (&lt;js&gt;"head"&lt;/js&gt;, &lt;js&gt;"snapshot"&lt;/js&gt; or &lt;js&gt;"since"&lt;/js&gt;) and details (table, principal, row count).  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">244</span><span id="line-244">    * @return This object.</span>
+<span class="source-line-no">245</span><span id="line-245">    */</span>
+<span class="source-line-no">246</span><span id="line-246">   public CachedRows audit(BiConsumer&lt;String,Map&lt;String,Object&gt;&gt; value) {</span>
+<span class="source-line-no">247</span><span id="line-247">      this.audit = reqnn("audit", value);</span>
+<span class="source-line-no">248</span><span id="line-248">      return this;</span>
+<span class="source-line-no">249</span><span id="line-249">   }</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">   /**</span>
+<span class="source-line-no">252</span><span id="line-252">    * Makes this helper close the session when each call ends.</span>
+<span class="source-line-no">253</span><span id="line-253">    *</span>
+<span class="source-line-no">254</span><span id="line-254">    * @return This object.</span>
+<span class="source-line-no">255</span><span id="line-255">    */</span>
+<span class="source-line-no">256</span><span id="line-256">   public CachedRows ownSession() {</span>
+<span class="source-line-no">257</span><span id="line-257">      this.ownsSession = true;</span>
+<span class="source-line-no">258</span><span id="line-258">      return this;</span>
+<span class="source-line-no">259</span><span id="line-259">   }</span>
+<span class="source-line-no">260</span><span id="line-260"></span>
+<span class="source-line-no">261</span><span id="line-261">   /** Test seam. */</span>
+<span class="source-line-no">262</span><span id="line-262">   CachedRows clock(Clock value) {</span>
+<span class="source-line-no">263</span><span id="line-263">      this.clock = value;</span>
+<span class="source-line-no">264</span><span id="line-264">      return this;</span>
+<span class="source-line-no">265</span><span id="line-265">   }</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">   //------------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">268</span><span id="line-268">   // Endpoints</span>
+<span class="source-line-no">269</span><span id="line-269">   //------------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">270</span><span id="line-270"></span>
+<span class="source-line-no">271</span><span id="line-271">   /**</span>
+<span class="source-line-no">272</span><span id="line-272">    * Answers the head request.</span>
+<span class="source-line-no">273</span><span id="line-273">    *</span>
+<span class="source-line-no">274</span><span id="line-274">    * @param req The request.</span>
+<span class="source-line-no">275</span><span id="line-275">    * @param res The response.</span>
+<span class="source-line-no">276</span><span id="line-276">    * @return The head document, serialized by the REST layer.</span>
+<span class="source-line-no">277</span><span id="line-277">    */</span>
+<span class="source-line-no">278</span><span id="line-278">   public Map&lt;String,Object&gt; head(RestRequest req, RestResponse res) {</span>
+<span class="source-line-no">279</span><span id="line-279">      try {</span>
+<span class="source-line-no">280</span><span id="line-280">         var principal = nm(req.getUserPrincipal(), Principal::getName);</span>
+<span class="source-line-no">281</span><span id="line-281">         noStore(res);</span>
+<span class="source-line-no">282</span><span id="line-282">         var builder = builder();</span>
+<span class="source-line-no">283</span><span id="line-283">         var rows = session.count(builder.build()).matched();</span>
+<span class="source-line-no">284</span><span id="line-284">         var out = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">285</span><span id="line-285">         out.put("schemaVersion", 1);</span>
+<span class="source-line-no">286</span><span id="line-286">         out.put("scope", scope(req.getUserPrincipal()));</span>
+<span class="source-line-no">287</span><span id="line-287">         out.put("epoch", epoch());</span>
+<span class="source-line-no">288</span><span id="line-288">         out.put("rows", rows);</span>
+<span class="source-line-no">289</span><span id="line-289">         out.put("estimatedBytes", estimatedBytes(builder, rows));</span>
+<span class="source-line-no">290</span><span id="line-290">         out.put("watermark", changes == null ? null : changes.watermark());</span>
+<span class="source-line-no">291</span><span id="line-291">         out.put("since", changes != null);</span>
+<span class="source-line-no">292</span><span id="line-292">         out.put("ttlMs", cache.ttl().toMillis());</span>
+<span class="source-line-no">293</span><span id="line-293">         audit("head", principal, rows);</span>
+<span class="source-line-no">294</span><span id="line-294">         return out;</span>
+<span class="source-line-no">295</span><span id="line-295">      } finally {</span>
+<span class="source-line-no">296</span><span id="line-296">         closeSession();</span>
+<span class="source-line-no">297</span><span id="line-297">      }</span>
+<span class="source-line-no">298</span><span id="line-298">   }</span>
+<span class="source-line-no">299</span><span id="line-299"></span>
+<span class="source-line-no">300</span><span id="line-300">   /**</span>
+<span class="source-line-no">301</span><span id="line-301">    * Streams the snapshot as NDJSON.</span>
+<span class="source-line-no">302</span><span id="line-302">    *</span>
+<span class="source-line-no">303</span><span id="line-303">    * &lt;p&gt;</span>
+<span class="source-line-no">304</span><span id="line-304">    * Query parameters &lt;c&gt;offset&lt;/c&gt; and &lt;c&gt;limit&lt;/c&gt; select a chunk, for a browser that loads a large table in parts.</span>
+<span class="source-line-no">305</span><span id="line-305">    *</span>
+<span class="source-line-no">306</span><span id="line-306">    * @param req The request.</span>
+<span class="source-line-no">307</span><span id="line-307">    * @param res The response.</span>
+<span class="source-line-no">308</span><span id="line-308">    * @return &lt;jk&gt;null&lt;/jk&gt; once the rows are streamed (the stream is obtained first so the REST layer does not add a second body).</span>
+<span class="source-line-no">309</span><span id="line-309">    * @throws IOException On a write failure.</span>
+<span class="source-line-no">310</span><span id="line-310">    * @throws PayloadTooLarge If the table has more rows than {@link CacheDef#maxRows()}.</span>
+<span class="source-line-no">311</span><span id="line-311">    * @throws TooManyRequests If this principal already has a snapshot running, or took too many this hour.</span>
+<span class="source-line-no">312</span><span id="line-312">    */</span>
+<span class="source-line-no">313</span><span id="line-313">   public Object snapshot(RestRequest req, RestResponse res) throws IOException {</span>
+<span class="source-line-no">314</span><span id="line-314">      var principal = nm(req.getUserPrincipal(), Principal::getName);</span>
+<span class="source-line-no">315</span><span id="line-315">      var offset = longParam(req, "offset", 0);</span>
+<span class="source-line-no">316</span><span id="line-316">      var chunkLimit = longParam(req, "limit", Long.MAX_VALUE);</span>
+<span class="source-line-no">317</span><span id="line-317">      ExportLimiter.Lease lease;</span>
+<span class="source-line-no">318</span><span id="line-318">      try {</span>
+<span class="source-line-no">319</span><span id="line-319">         lease = limiter.tryAcquire(principal, spec.id()).orElseThrow(</span>
+<span class="source-line-no">320</span><span id="line-320">            () -&gt; new TooManyRequests("A snapshot of this table is already running; wait for it to finish."));</span>
+<span class="source-line-no">321</span><span id="line-321">      } catch (RuntimeException e) {</span>
+<span class="source-line-no">322</span><span id="line-322">         closeSession();</span>
+<span class="source-line-no">323</span><span id="line-323">         throw e;</span>
+<span class="source-line-no">324</span><span id="line-324">      }</span>
+<span class="source-line-no">325</span><span id="line-325">      try (lease) {</span>
+<span class="source-line-no">326</span><span id="line-326">         if (offset == 0)</span>
+<span class="source-line-no">327</span><span id="line-327">            takeWindowSlot(principal);</span>
+<span class="source-line-no">328</span><span id="line-328">         // The watermark comes first: a change made while the rows stream is then replayed by the next since call.</span>
+<span class="source-line-no">329</span><span id="line-329">         var watermark = changes == null ? null : changes.watermark();</span>
+<span class="source-line-no">330</span><span id="line-330">         var builder = builder();</span>
+<span class="source-line-no">331</span><span id="line-331">         var total = session.count(builder.build()).matched();</span>
+<span class="source-line-no">332</span><span id="line-332">         if (total &gt; cache.maxRows())</span>
+<span class="source-line-no">333</span><span id="line-333">            throw new PayloadTooLarge("%s rows match; a cached table is limited to %s.", f("%,d", total), f("%,d", cache.maxRows()));</span>
+<span class="source-line-no">334</span><span id="line-334">         var limit = Math.max(0, Math.min(chunkLimit, total - offset));</span>
+<span class="source-line-no">335</span><span id="line-335">         var out = res.getOutputStream();</span>
+<span class="source-line-no">336</span><span id="line-336">         noStore(res);</span>
+<span class="source-line-no">337</span><span id="line-337">         res.setContentType("application/x-ndjson");</span>
+<span class="source-line-no">338</span><span id="line-338">         res.setHeader("X-Content-Type-Options", "nosniff");</span>
+<span class="source-line-no">339</span><span id="line-339">         var w = new OutputStreamWriter(out, StandardCharsets.UTF_8);</span>
+<span class="source-line-no">340</span><span id="line-340">         var meta = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">341</span><span id="line-341">         meta.put("juneauCache", 1);</span>
+<span class="source-line-no">342</span><span id="line-342">         meta.put("scope", scope(req.getUserPrincipal()));</span>
+<span class="source-line-no">343</span><span id="line-343">         meta.put("epoch", epoch());</span>
+<span class="source-line-no">344</span><span id="line-344">         meta.put("watermark", watermark);</span>
+<span class="source-line-no">345</span><span id="line-345">         meta.put("rows", total);</span>
+<span class="source-line-no">346</span><span id="line-346">         meta.put("offset", offset);</span>
+<span class="source-line-no">347</span><span id="line-347">         line(w, meta);</span>
+<span class="source-line-no">348</span><span id="line-348">         var written = new long[] {0L};</span>
+<span class="source-line-no">349</span><span id="line-349">         if (limit &gt; 0)</span>
+<span class="source-line-no">350</span><span id="line-350">            session.scanValues(builder.position((int) offset).build(), PAGE_SIZE, limit, rows -&gt; {</span>
+<span class="source-line-no">351</span><span id="line-351">               for (var row : rows) {</span>
+<span class="source-line-no">352</span><span id="line-352">                  uncheckedLine(w, row);</span>
+<span class="source-line-no">353</span><span id="line-353">                  written[0]++;</span>
+<span class="source-line-no">354</span><span id="line-354">               }</span>
+<span class="source-line-no">355</span><span id="line-355">               return true;</span>
+<span class="source-line-no">356</span><span id="line-356">            });</span>
+<span class="source-line-no">357</span><span id="line-357">         var end = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">358</span><span id="line-358">         end.put("juneauCacheEnd", 1);</span>
+<span class="source-line-no">359</span><span id="line-359">         end.put("rows", written[0]);</span>
+<span class="source-line-no">360</span><span id="line-360">         line(w, end);</span>
+<span class="source-line-no">361</span><span id="line-361">         w.flush();</span>
+<span class="source-line-no">362</span><span id="line-362">         audit("snapshot", principal, written[0]);</span>
+<span class="source-line-no">363</span><span id="line-363">         return null;</span>
+<span class="source-line-no">364</span><span id="line-364">      } finally {</span>
+<span class="source-line-no">365</span><span id="line-365">         closeSession();</span>
+<span class="source-line-no">366</span><span id="line-366">      }</span>
+<span class="source-line-no">367</span><span id="line-367">   }</span>
+<span class="source-line-no">368</span><span id="line-368"></span>
+<span class="source-line-no">369</span><span id="line-369">   /**</span>
+<span class="source-line-no">370</span><span id="line-370">    * Streams the changes since a watermark as NDJSON.</span>
 <span class="source-line-no">371</span><span id="line-371">    *</span>
-<span class="source-line-no">372</span><span id="line-372">    * @param req The request.  The &lt;c&gt;watermark&lt;/c&gt; query parameter is the position the browser last saw.</span>
-<span class="source-line-no">373</span><span id="line-373">    * @param res The response.</span>
-<span class="source-line-no">374</span><span id="line-374">    * @return &lt;jk&gt;null&lt;/jk&gt; once the changes are streamed.</span>
-<span class="source-line-no">375</span><span id="line-375">    * @throws IOException On a write failure.</span>
-<span class="source-line-no">376</span><span id="line-376">    */</span>
-<span class="source-line-no">377</span><span id="line-377">   public Object since(RestRequest req, RestResponse res) throws IOException {</span>
-<span class="source-line-no">378</span><span id="line-378">      try {</span>
-<span class="source-line-no">379</span><span id="line-379">         var principal = nm(req.getUserPrincipal(), Principal::getName);</span>
-<span class="source-line-no">380</span><span id="line-380">         var mark = req.getQueryParam("watermark").asString().orElse(null);</span>
-<span class="source-line-no">381</span><span id="line-381">         var found = changes == null || mark == null ? Optional.&lt;List&lt;ChangeSource.Change&gt;&gt;empty() : changes.since(mark, principal);</span>
-<span class="source-line-no">382</span><span id="line-382">         var out = res.getOutputStream();</span>
-<span class="source-line-no">383</span><span id="line-383">         noStore(res);</span>
-<span class="source-line-no">384</span><span id="line-384">         res.setContentType("application/x-ndjson");</span>
-<span class="source-line-no">385</span><span id="line-385">         res.setHeader("X-Content-Type-Options", "nosniff");</span>
-<span class="source-line-no">386</span><span id="line-386">         var w = new OutputStreamWriter(out, StandardCharsets.UTF_8);</span>
-<span class="source-line-no">387</span><span id="line-387">         var meta = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">388</span><span id="line-388">         meta.put("juneauCache", 1);</span>
-<span class="source-line-no">389</span><span id="line-389">         meta.put("scope", scope(req.getUserPrincipal()));</span>
-<span class="source-line-no">390</span><span id="line-390">         meta.put("epoch", epoch());</span>
-<span class="source-line-no">391</span><span id="line-391">         meta.put("tooOld", found.isEmpty());</span>
-<span class="source-line-no">392</span><span id="line-392">         meta.put("watermark", found.isEmpty() ? null : changes.watermark());</span>
-<span class="source-line-no">393</span><span id="line-393">         line(w, meta);</span>
-<span class="source-line-no">394</span><span id="line-394">         var count = 0;</span>
-<span class="source-line-no">395</span><span id="line-395">         if (found.isPresent()) {</span>
-<span class="source-line-no">396</span><span id="line-396">            var names = names();</span>
-<span class="source-line-no">397</span><span id="line-397">            for (var c : found.get()) {</span>
-<span class="source-line-no">398</span><span id="line-398">               var op = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">399</span><span id="line-399">               op.put("op", c.remove() ? "remove" : "upsert");</span>
-<span class="source-line-no">400</span><span id="line-400">               op.put("key", c.key());</span>
-<span class="source-line-no">401</span><span id="line-401">               if (! c.remove())</span>
-<span class="source-line-no">402</span><span id="line-402">                  op.put("row", project(c.row(), names));</span>
-<span class="source-line-no">403</span><span id="line-403">               line(w, op);</span>
-<span class="source-line-no">404</span><span id="line-404">               count++;</span>
-<span class="source-line-no">405</span><span id="line-405">            }</span>
-<span class="source-line-no">406</span><span id="line-406">         }</span>
-<span class="source-line-no">407</span><span id="line-407">         var end = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">408</span><span id="line-408">         end.put("juneauCacheEnd", 1);</span>
-<span class="source-line-no">409</span><span id="line-409">         end.put("ops", count);</span>
-<span class="source-line-no">410</span><span id="line-410">         line(w, end);</span>
-<span class="source-line-no">411</span><span id="line-411">         w.flush();</span>
-<span class="source-line-no">412</span><span id="line-412">         audit("since", principal, count);</span>
-<span class="source-line-no">413</span><span id="line-413">         return null;</span>
-<span class="source-line-no">414</span><span id="line-414">      } finally {</span>
-<span class="source-line-no">415</span><span id="line-415">         closeSession();</span>
-<span class="source-line-no">416</span><span id="line-416">      }</span>
-<span class="source-line-no">417</span><span id="line-417">   }</span>
-<span class="source-line-no">418</span><span id="line-418"></span>
-<span class="source-line-no">419</span><span id="line-419">   //------------------------------------------------------------------------------------------------------------------</span>
-<span class="source-line-no">420</span><span id="line-420">   // Internals</span>
-<span class="source-line-no">421</span><span id="line-421">   //------------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">372</span><span id="line-372">    * &lt;p&gt;</span>
+<span class="source-line-no">373</span><span id="line-373">    * The first line says whether the watermark is still answerable (&lt;c&gt;tooOld&lt;/c&gt;); the browser reloads the table when it is not.</span>
+<span class="source-line-no">374</span><span id="line-374">    * A principal sees only changes the {@link ChangeSource} allows it to see.</span>
+<span class="source-line-no">375</span><span id="line-375">    *</span>
+<span class="source-line-no">376</span><span id="line-376">    * @param req The request.  The &lt;c&gt;watermark&lt;/c&gt; query parameter is the position the browser last saw.</span>
+<span class="source-line-no">377</span><span id="line-377">    * @param res The response.</span>
+<span class="source-line-no">378</span><span id="line-378">    * @return &lt;jk&gt;null&lt;/jk&gt; once the changes are streamed.</span>
+<span class="source-line-no">379</span><span id="line-379">    * @throws IOException On a write failure.</span>
+<span class="source-line-no">380</span><span id="line-380">    */</span>
+<span class="source-line-no">381</span><span id="line-381">   public Object since(RestRequest req, RestResponse res) throws IOException {</span>
+<span class="source-line-no">382</span><span id="line-382">      try {</span>
+<span class="source-line-no">383</span><span id="line-383">         var principal = nm(req.getUserPrincipal(), Principal::getName);</span>
+<span class="source-line-no">384</span><span id="line-384">         var mark = req.getQueryParam("watermark").asString().orElse(null);</span>
+<span class="source-line-no">385</span><span id="line-385">         var found = changes == null || mark == null ? Optional.&lt;List&lt;ChangeSource.Change&gt;&gt;empty() : changes.since(mark, principal);</span>
+<span class="source-line-no">386</span><span id="line-386">         var out = res.getOutputStream();</span>
+<span class="source-line-no">387</span><span id="line-387">         noStore(res);</span>
+<span class="source-line-no">388</span><span id="line-388">         res.setContentType("application/x-ndjson");</span>
+<span class="source-line-no">389</span><span id="line-389">         res.setHeader("X-Content-Type-Options", "nosniff");</span>
+<span class="source-line-no">390</span><span id="line-390">         var w = new OutputStreamWriter(out, StandardCharsets.UTF_8);</span>
+<span class="source-line-no">391</span><span id="line-391">         var meta = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">392</span><span id="line-392">         meta.put("juneauCache", 1);</span>
+<span class="source-line-no">393</span><span id="line-393">         meta.put("scope", scope(req.getUserPrincipal()));</span>
+<span class="source-line-no">394</span><span id="line-394">         meta.put("epoch", epoch());</span>
+<span class="source-line-no">395</span><span id="line-395">         meta.put("tooOld", found.isEmpty());</span>
+<span class="source-line-no">396</span><span id="line-396">         meta.put("watermark", found.isEmpty() ? null : changes.watermark());</span>
+<span class="source-line-no">397</span><span id="line-397">         line(w, meta);</span>
+<span class="source-line-no">398</span><span id="line-398">         var count = 0;</span>
+<span class="source-line-no">399</span><span id="line-399">         if (found.isPresent()) {</span>
+<span class="source-line-no">400</span><span id="line-400">            var names = names();</span>
+<span class="source-line-no">401</span><span id="line-401">            for (var c : found.get()) {</span>
+<span class="source-line-no">402</span><span id="line-402">               var op = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">403</span><span id="line-403">               op.put("op", c.remove() ? "remove" : "upsert");</span>
+<span class="source-line-no">404</span><span id="line-404">               op.put("key", c.key());</span>
+<span class="source-line-no">405</span><span id="line-405">               if (! c.remove())</span>
+<span class="source-line-no">406</span><span id="line-406">                  op.put("row", project(c.row(), names));</span>
+<span class="source-line-no">407</span><span id="line-407">               line(w, op);</span>
+<span class="source-line-no">408</span><span id="line-408">               count++;</span>
+<span class="source-line-no">409</span><span id="line-409">            }</span>
+<span class="source-line-no">410</span><span id="line-410">         }</span>
+<span class="source-line-no">411</span><span id="line-411">         var end = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">412</span><span id="line-412">         end.put("juneauCacheEnd", 1);</span>
+<span class="source-line-no">413</span><span id="line-413">         end.put("ops", count);</span>
+<span class="source-line-no">414</span><span id="line-414">         line(w, end);</span>
+<span class="source-line-no">415</span><span id="line-415">         w.flush();</span>
+<span class="source-line-no">416</span><span id="line-416">         audit("since", principal, count);</span>
+<span class="source-line-no">417</span><span id="line-417">         return null;</span>
+<span class="source-line-no">418</span><span id="line-418">      } finally {</span>
+<span class="source-line-no">419</span><span id="line-419">         closeSession();</span>
+<span class="source-line-no">420</span><span id="line-420">      }</span>
+<span class="source-line-no">421</span><span id="line-421">   }</span>
 <span class="source-line-no">422</span><span id="line-422"></span>
-<span class="source-line-no">423</span><span id="line-423">   private static void noStore(RestResponse res) {</span>
-<span class="source-line-no">424</span><span id="line-424">      res.setHeader("Cache-Control", "private, no-store");</span>
-<span class="source-line-no">425</span><span id="line-425">   }</span>
+<span class="source-line-no">423</span><span id="line-423">   //------------------------------------------------------------------------------------------------------------------</span>
+<span class="source-line-no">424</span><span id="line-424">   // Internals</span>
+<span class="source-line-no">425</span><span id="line-425">   //------------------------------------------------------------------------------------------------------------------</span>
 <span class="source-line-no">426</span><span id="line-426"></span>
-<span class="source-line-no">427</span><span id="line-427">   private static long longParam(RestRequest req, String name, long dflt) {</span>
-<span class="source-line-no">428</span><span id="line-428">      var v = req.getQueryParam(name).asString().orElse(null);</span>
-<span class="source-line-no">429</span><span id="line-429">      if (v == null)</span>
-<span class="source-line-no">430</span><span id="line-430">         return dflt;</span>
-<span class="source-line-no">431</span><span id="line-431">      try {</span>
-<span class="source-line-no">432</span><span id="line-432">         var n = Long.parseLong(v.strip());</span>
-<span class="source-line-no">433</span><span id="line-433">         if (n &lt; 0)</span>
-<span class="source-line-no">434</span><span id="line-434">            throw new BadRequest("%s must not be negative.", name);</span>
-<span class="source-line-no">435</span><span id="line-435">         return n;</span>
-<span class="source-line-no">436</span><span id="line-436">      } catch (NumberFormatException e) {</span>
-<span class="source-line-no">437</span><span id="line-437">         throw new BadRequest("%s is not a number.", name);</span>
-<span class="source-line-no">438</span><span id="line-438">      }</span>
-<span class="source-line-no">439</span><span id="line-439">   }</span>
-<span class="source-line-no">440</span><span id="line-440"></span>
-<span class="source-line-no">441</span><span id="line-441">   private static void uncheckedLine(Writer w, Object value) {</span>
-<span class="source-line-no">442</span><span id="line-442">      try {</span>
-<span class="source-line-no">443</span><span id="line-443">         line(w, value);</span>
-<span class="source-line-no">444</span><span id="line-444">      } catch (IOException e) {</span>
-<span class="source-line-no">445</span><span id="line-445">         throw new UncheckedIOException(e);</span>
-<span class="source-line-no">446</span><span id="line-446">      }</span>
-<span class="source-line-no">447</span><span id="line-447">   }</span>
-<span class="source-line-no">448</span><span id="line-448"></span>
-<span class="source-line-no">449</span><span id="line-449">   private static void line(Writer w, Object value) throws IOException {</span>
-<span class="source-line-no">450</span><span id="line-450">      w.write(Json.of(value));</span>
-<span class="source-line-no">451</span><span id="line-451">      w.write('\n');</span>
-<span class="source-line-no">452</span><span id="line-452">   }</span>
-<span class="source-line-no">453</span><span id="line-453"></span>
-<span class="source-line-no">454</span><span id="line-454">   /** The column names a cached row carries: the spec's columns the session knows, plus the row id. */</span>
-<span class="source-line-no">455</span><span id="line-455">   private List&lt;String&gt; names() {</span>
-<span class="source-line-no">456</span><span id="line-456">      var available = new HashSet&lt;&gt;(session.columns());</span>
-<span class="source-line-no">457</span><span id="line-457">      var out = new ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">458</span><span id="line-458">      for (var c : spec.columns())</span>
-<span class="source-line-no">459</span><span id="line-459">         if (available.contains(c.name()) &amp;&amp; ! out.contains(c.name()))</span>
-<span class="source-line-no">460</span><span id="line-460">            out.add(c.name());</span>
-<span class="source-line-no">461</span><span id="line-461">      var rowId = spec.effectiveRowIdField();</span>
-<span class="source-line-no">462</span><span id="line-462">      if (! out.contains(rowId))</span>
-<span class="source-line-no">463</span><span id="line-463">         out.add(rowId);</span>
-<span class="source-line-no">464</span><span id="line-464">      return out;</span>
-<span class="source-line-no">465</span><span id="line-465">   }</span>
-<span class="source-line-no">466</span><span id="line-466"></span>
-<span class="source-line-no">467</span><span id="line-467">   private BeanQuery.Builder builder() {</span>
-<span class="source-line-no">468</span><span id="line-468">      var b = tenantGuard.apply(BeanQuery.create().sort(spec.effectiveRowIdField()));</span>
-<span class="source-line-no">469</span><span id="line-469">      b.counts(CountRequest.NONE);</span>
-<span class="source-line-no">470</span><span id="line-470">      b.view(names().toArray(String[]::new));</span>
-<span class="source-line-no">471</span><span id="line-471">      return b;</span>
-<span class="source-line-no">472</span><span id="line-472">   }</span>
-<span class="source-line-no">473</span><span id="line-473"></span>
-<span class="source-line-no">474</span><span id="line-474">   private long estimatedBytes(BeanQuery.Builder builder, long rows) {</span>
-<span class="source-line-no">475</span><span id="line-475">      if (rows == 0)</span>
-<span class="source-line-no">476</span><span id="line-476">         return 0;</span>
-<span class="source-line-no">477</span><span id="line-477">      var sampled = new long[] {0L, 0L};</span>
-<span class="source-line-no">478</span><span id="line-478">      session.scanValues(builder.position(0).build(), SAMPLE_ROWS, SAMPLE_ROWS, page -&gt; {</span>
-<span class="source-line-no">479</span><span id="line-479">         for (var row : page) {</span>
-<span class="source-line-no">480</span><span id="line-480">            sampled[0] += Json.of(row).length() + 1L;</span>
-<span class="source-line-no">481</span><span id="line-481">            sampled[1]++;</span>
-<span class="source-line-no">482</span><span id="line-482">         }</span>
-<span class="source-line-no">483</span><span id="line-483">         return false;</span>
-<span class="source-line-no">484</span><span id="line-484">      });</span>
-<span class="source-line-no">485</span><span id="line-485">      if (sampled[1] == 0)</span>
-<span class="source-line-no">486</span><span id="line-486">         return 0;</span>
-<span class="source-line-no">487</span><span id="line-487">      var perRow = Math.max(1L, sampled[0] / sampled[1]);</span>
-<span class="source-line-no">488</span><span id="line-488">      return rows &gt; Long.MAX_VALUE / perRow ? Long.MAX_VALUE : rows * perRow;</span>
-<span class="source-line-no">489</span><span id="line-489">   }</span>
-<span class="source-line-no">490</span><span id="line-490"></span>
-<span class="source-line-no">491</span><span id="line-491">   private Map&lt;String,Object&gt; project(Object row, List&lt;String&gt; names) {</span>
-<span class="source-line-no">492</span><span id="line-492">      if (row == null)</span>
-<span class="source-line-no">493</span><span id="line-493">         return new LinkedHashMap&lt;&gt;();</span>
-<span class="source-line-no">494</span><span id="line-494">      var full = Json.to(Json.of(row), JsonMap.class);</span>
-<span class="source-line-no">495</span><span id="line-495">      var out = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">496</span><span id="line-496">      for (var n : names)</span>
-<span class="source-line-no">497</span><span id="line-497">         if (full.containsKey(n))</span>
-<span class="source-line-no">498</span><span id="line-498">            out.put(n, full.get(n));</span>
-<span class="source-line-no">499</span><span id="line-499">      return out;</span>
-<span class="source-line-no">500</span><span id="line-500">   }</span>
-<span class="source-line-no">501</span><span id="line-501"></span>
-<span class="source-line-no">502</span><span id="line-502">   private String epoch() {</span>
-<span class="source-line-no">503</span><span id="line-503">      return STARTED_AT + "#" + EPOCHS.computeIfAbsent(spec.id(), k -&gt; new AtomicLong()).get();</span>
+<span class="source-line-no">427</span><span id="line-427">   private static void noStore(RestResponse res) {</span>
+<span class="source-line-no">428</span><span id="line-428">      res.setHeader("Cache-Control", "private, no-store");</span>
+<span class="source-line-no">429</span><span id="line-429">   }</span>
+<span class="source-line-no">430</span><span id="line-430"></span>
+<span class="source-line-no">431</span><span id="line-431">   private static long longParam(RestRequest req, String name, long dflt) {</span>
+<span class="source-line-no">432</span><span id="line-432">      var v = req.getQueryParam(name).asString().orElse(null);</span>
+<span class="source-line-no">433</span><span id="line-433">      if (v == null)</span>
+<span class="source-line-no">434</span><span id="line-434">         return dflt;</span>
+<span class="source-line-no">435</span><span id="line-435">      try {</span>
+<span class="source-line-no">436</span><span id="line-436">         var n = Long.parseLong(v.strip());</span>
+<span class="source-line-no">437</span><span id="line-437">         if (n &lt; 0)</span>
+<span class="source-line-no">438</span><span id="line-438">            throw new BadRequest("%s must not be negative.", name);</span>
+<span class="source-line-no">439</span><span id="line-439">         return n;</span>
+<span class="source-line-no">440</span><span id="line-440">      } catch (NumberFormatException e) {</span>
+<span class="source-line-no">441</span><span id="line-441">         throw new BadRequest("%s is not a number.", name);</span>
+<span class="source-line-no">442</span><span id="line-442">      }</span>
+<span class="source-line-no">443</span><span id="line-443">   }</span>
+<span class="source-line-no">444</span><span id="line-444"></span>
+<span class="source-line-no">445</span><span id="line-445">   private static void uncheckedLine(Writer w, Object value) {</span>
+<span class="source-line-no">446</span><span id="line-446">      try {</span>
+<span class="source-line-no">447</span><span id="line-447">         line(w, value);</span>
+<span class="source-line-no">448</span><span id="line-448">      } catch (IOException e) {</span>
+<span class="source-line-no">449</span><span id="line-449">         throw new UncheckedIOException(e);</span>
+<span class="source-line-no">450</span><span id="line-450">      }</span>
+<span class="source-line-no">451</span><span id="line-451">   }</span>
+<span class="source-line-no">452</span><span id="line-452"></span>
+<span class="source-line-no">453</span><span id="line-453">   private static void line(Writer w, Object value) throws IOException {</span>
+<span class="source-line-no">454</span><span id="line-454">      w.write(Json.of(value));</span>
+<span class="source-line-no">455</span><span id="line-455">      w.write('\n');</span>
+<span class="source-line-no">456</span><span id="line-456">   }</span>
+<span class="source-line-no">457</span><span id="line-457"></span>
+<span class="source-line-no">458</span><span id="line-458">   /** The column names a cached row carries: the spec's columns the session knows, plus the row id. */</span>
+<span class="source-line-no">459</span><span id="line-459">   private List&lt;String&gt; names() {</span>
+<span class="source-line-no">460</span><span id="line-460">      var available = new HashSet&lt;&gt;(session.columns());</span>
+<span class="source-line-no">461</span><span id="line-461">      var out = new ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">462</span><span id="line-462">      for (var c : spec.columns())</span>
+<span class="source-line-no">463</span><span id="line-463">         if (available.contains(c.name()) &amp;&amp; ! out.contains(c.name()))</span>
+<span class="source-line-no">464</span><span id="line-464">            out.add(c.name());</span>
+<span class="source-line-no">465</span><span id="line-465">      var rowId = spec.effectiveRowIdField();</span>
+<span class="source-line-no">466</span><span id="line-466">      if (! out.contains(rowId))</span>
+<span class="source-line-no">467</span><span id="line-467">         out.add(rowId);</span>
+<span class="source-line-no">468</span><span id="line-468">      return out;</span>
+<span class="source-line-no">469</span><span id="line-469">   }</span>
+<span class="source-line-no">470</span><span id="line-470"></span>
+<span class="source-line-no">471</span><span id="line-471">   private BeanQuery.Builder builder() {</span>
+<span class="source-line-no">472</span><span id="line-472">      var b = tenantGuard.apply(BeanQuery.create().sort(spec.effectiveRowIdField()));</span>
+<span class="source-line-no">473</span><span id="line-473">      b.counts(CountRequest.NONE);</span>
+<span class="source-line-no">474</span><span id="line-474">      b.view(names().toArray(String[]::new));</span>
+<span class="source-line-no">475</span><span id="line-475">      return b;</span>
+<span class="source-line-no">476</span><span id="line-476">   }</span>
+<span class="source-line-no">477</span><span id="line-477"></span>
+<span class="source-line-no">478</span><span id="line-478">   private long estimatedBytes(BeanQuery.Builder builder, long rows) {</span>
+<span class="source-line-no">479</span><span id="line-479">      if (rows == 0)</span>
+<span class="source-line-no">480</span><span id="line-480">         return 0;</span>
+<span class="source-line-no">481</span><span id="line-481">      var sampled = new long[] {0L, 0L};</span>
+<span class="source-line-no">482</span><span id="line-482">      session.scanValues(builder.position(0).build(), SAMPLE_ROWS, SAMPLE_ROWS, page -&gt; {</span>
+<span class="source-line-no">483</span><span id="line-483">         for (var row : page) {</span>
+<span class="source-line-no">484</span><span id="line-484">            sampled[0] += Json.of(row).length() + 1L;</span>
+<span class="source-line-no">485</span><span id="line-485">            sampled[1]++;</span>
+<span class="source-line-no">486</span><span id="line-486">         }</span>
+<span class="source-line-no">487</span><span id="line-487">         return false;</span>
+<span class="source-line-no">488</span><span id="line-488">      });</span>
+<span class="source-line-no">489</span><span id="line-489">      if (sampled[1] == 0)</span>
+<span class="source-line-no">490</span><span id="line-490">         return 0;</span>
+<span class="source-line-no">491</span><span id="line-491">      var perRow = Math.max(1L, sampled[0] / sampled[1]);</span>
+<span class="source-line-no">492</span><span id="line-492">      return rows &gt; Long.MAX_VALUE / perRow ? Long.MAX_VALUE : rows * perRow;</span>
+<span class="source-line-no">493</span><span id="line-493">   }</span>
+<span class="source-line-no">494</span><span id="line-494"></span>
+<span class="source-line-no">495</span><span id="line-495">   private Map&lt;String,Object&gt; project(Object row, List&lt;String&gt; names) {</span>
+<span class="source-line-no">496</span><span id="line-496">      if (row == null)</span>
+<span class="source-line-no">497</span><span id="line-497">         return new LinkedHashMap&lt;&gt;();</span>
+<span class="source-line-no">498</span><span id="line-498">      var full = Json.to(Json.of(row), JsonMap.class);</span>
+<span class="source-line-no">499</span><span id="line-499">      var out = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">500</span><span id="line-500">      for (var n : names)</span>
+<span class="source-line-no">501</span><span id="line-501">         if (full.containsKey(n))</span>
+<span class="source-line-no">502</span><span id="line-502">            out.put(n, full.get(n));</span>
+<span class="source-line-no">503</span><span id="line-503">      return out;</span>
 <span class="source-line-no">504</span><span id="line-504">   }</span>
 <span class="source-line-no">505</span><span id="line-505"></span>
-<span class="source-line-no">506</span><span id="line-506">   private String scope(Principal p) {</span>
-<span class="source-line-no">507</span><span id="line-507">      var parts = new String[] {</span>
-<span class="source-line-no">508</span><span id="line-508">         nm(p, Principal::getName) == null ? "" : p.getName(),</span>
-<span class="source-line-no">509</span><span id="line-509">         or(tenant.apply(p), ""),</span>
-<span class="source-line-no">510</span><span id="line-510">         spec.id(),</span>
-<span class="source-line-no">511</span><span id="line-511">         or(aclTag.apply(p), "")</span>
-<span class="source-line-no">512</span><span id="line-512">      };</span>
-<span class="source-line-no">513</span><span id="line-513">      try {</span>
-<span class="source-line-no">514</span><span id="line-514">         var mac = Mac.getInstance("HmacSHA256");</span>
-<span class="source-line-no">515</span><span id="line-515">         mac.init(new SecretKeySpec(secret, "HmacSHA256"));</span>
-<span class="source-line-no">516</span><span id="line-516">         var sb = new StringBuilder();</span>
-<span class="source-line-no">517</span><span id="line-517">         for (var s : parts)</span>
-<span class="source-line-no">518</span><span id="line-518">            sb.append(s.length()).append(':').append(s).append('|');</span>
-<span class="source-line-no">519</span><span id="line-519">         var digest = mac.doFinal(sb.toString().getBytes(StandardCharsets.UTF_8));</span>
-<span class="source-line-no">520</span><span id="line-520">         return Base64.getUrlEncoder().withoutPadding().encodeToString(digest).substring(0, 22);</span>
-<span class="source-line-no">521</span><span id="line-521">      } catch (GeneralSecurityException e) {</span>
-<span class="source-line-no">522</span><span id="line-522">         throw new IllegalStateException(e);</span>
-<span class="source-line-no">523</span><span id="line-523">      }</span>
-<span class="source-line-no">524</span><span id="line-524">   }</span>
-<span class="source-line-no">525</span><span id="line-525"></span>
-<span class="source-line-no">526</span><span id="line-526">   private void takeWindowSlot(String principal) {</span>
-<span class="source-line-no">527</span><span id="line-527">      var key = List.of(principal == null ? "" : principal, spec.id());</span>
-<span class="source-line-no">528</span><span id="line-528">      var q = WINDOWS.computeIfAbsent(key, k -&gt; new ArrayDeque&lt;&gt;());</span>
-<span class="source-line-no">529</span><span id="line-529">      var now = clock.millis();</span>
-<span class="source-line-no">530</span><span id="line-530">      synchronized (q) {</span>
-<span class="source-line-no">531</span><span id="line-531">         while (! q.isEmpty() &amp;&amp; q.peekFirst() &lt;= now - HOUR_MS)</span>
-<span class="source-line-no">532</span><span id="line-532">            q.removeFirst();</span>
-<span class="source-line-no">533</span><span id="line-533">         if (q.size() &gt;= snapshotsPerHour)</span>
-<span class="source-line-no">534</span><span id="line-534">            throw new TooManyRequests("Too many snapshots of this table this hour; try again later.");</span>
-<span class="source-line-no">535</span><span id="line-535">         q.addLast(now);</span>
-<span class="source-line-no">536</span><span id="line-536">      }</span>
-<span class="source-line-no">537</span><span id="line-537">   }</span>
-<span class="source-line-no">538</span><span id="line-538"></span>
-<span class="source-line-no">539</span><span id="line-539">   private void audit(String event, String principal, long rows) {</span>
-<span class="source-line-no">540</span><span id="line-540">      var d = new LinkedHashMap&lt;String,Object&gt;();</span>
-<span class="source-line-no">541</span><span id="line-541">      d.put("table", spec.id());</span>
-<span class="source-line-no">542</span><span id="line-542">      d.put("principal", principal);</span>
-<span class="source-line-no">543</span><span id="line-543">      d.put("rows", rows);</span>
-<span class="source-line-no">544</span><span id="line-544">      audit.accept(event, d);</span>
-<span class="source-line-no">545</span><span id="line-545">   }</span>
-<span class="source-line-no">546</span><span id="line-546"></span>
-<span class="source-line-no">547</span><span id="line-547">   private void closeSession() {</span>
-<span class="source-line-no">548</span><span id="line-548">      if (ownsSession &amp;&amp; sessionClosed.compareAndSet(false, true))</span>
-<span class="source-line-no">549</span><span id="line-549">         session.close();</span>
-<span class="source-line-no">550</span><span id="line-550">   }</span>
-<span class="source-line-no">551</span><span id="line-551">}</span>
+<span class="source-line-no">506</span><span id="line-506">   private String epoch() {</span>
+<span class="source-line-no">507</span><span id="line-507">      return STARTED_AT + "#" + EPOCHS.computeIfAbsent(spec.id(), k -&gt; new AtomicLong()).get();</span>
+<span class="source-line-no">508</span><span id="line-508">   }</span>
+<span class="source-line-no">509</span><span id="line-509"></span>
+<span class="source-line-no">510</span><span id="line-510">   private String scope(Principal p) {</span>
+<span class="source-line-no">511</span><span id="line-511">      var parts = new String[] {</span>
+<span class="source-line-no">512</span><span id="line-512">         nm(p, Principal::getName) == null ? "" : p.getName(),</span>
+<span class="source-line-no">513</span><span id="line-513">         or(tenant.apply(p), ""),</span>
+<span class="source-line-no">514</span><span id="line-514">         spec.id(),</span>
+<span class="source-line-no">515</span><span id="line-515">         or(aclTag.apply(p), "")</span>
+<span class="source-line-no">516</span><span id="line-516">      };</span>
+<span class="source-line-no">517</span><span id="line-517">      try {</span>
+<span class="source-line-no">518</span><span id="line-518">         var mac = Mac.getInstance("HmacSHA256");</span>
+<span class="source-line-no">519</span><span id="line-519">         mac.init(new SecretKeySpec(secret, "HmacSHA256"));</span>
+<span class="source-line-no">520</span><span id="line-520">         var sb = new StringBuilder();</span>
+<span class="source-line-no">521</span><span id="line-521">         for (var s : parts)</span>
+<span class="source-line-no">522</span><span id="line-522">            sb.append(s.length()).append(':').append(s).append('|');</span>
+<span class="source-line-no">523</span><span id="line-523">         var digest = mac.doFinal(sb.toString().getBytes(StandardCharsets.UTF_8));</span>
+<span class="source-line-no">524</span><span id="line-524">         return Base64.getUrlEncoder().withoutPadding().encodeToString(digest).substring(0, 22);</span>
+<span class="source-line-no">525</span><span id="line-525">      } catch (GeneralSecurityException e) {</span>
+<span class="source-line-no">526</span><span id="line-526">         throw new IllegalStateException(e);</span>
+<span class="source-line-no">527</span><span id="line-527">      }</span>
+<span class="source-line-no">528</span><span id="line-528">   }</span>
+<span class="source-line-no">529</span><span id="line-529"></span>
+<span class="source-line-no">530</span><span id="line-530">   private void takeWindowSlot(String principal) {</span>
+<span class="source-line-no">531</span><span id="line-531">      var key = List.of(principal == null ? "" : principal, spec.id());</span>
+<span class="source-line-no">532</span><span id="line-532">      var q = WINDOWS.computeIfAbsent(key, k -&gt; new ArrayDeque&lt;&gt;());</span>
+<span class="source-line-no">533</span><span id="line-533">      var now = clock.millis();</span>
+<span class="source-line-no">534</span><span id="line-534">      synchronized (q) {</span>
+<span class="source-line-no">535</span><span id="line-535">         while (! q.isEmpty() &amp;&amp; q.peekFirst() &lt;= now - HOUR_MS)</span>
+<span class="source-line-no">536</span><span id="line-536">            q.removeFirst();</span>
+<span class="source-line-no">537</span><span id="line-537">         if (q.size() &gt;= snapshotsPerHour)</span>
+<span class="source-line-no">538</span><span id="line-538">            throw new TooManyRequests("Too many snapshots of this table this hour; try again later.");</span>
+<span class="source-line-no">539</span><span id="line-539">         q.addLast(now);</span>
+<span class="source-line-no">540</span><span id="line-540">      }</span>
+<span class="source-line-no">541</span><span id="line-541">   }</span>
+<span class="source-line-no">542</span><span id="line-542"></span>
+<span class="source-line-no">543</span><span id="line-543">   private void audit(String event, String principal, long rows) {</span>
+<span class="source-line-no">544</span><span id="line-544">      var d = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">545</span><span id="line-545">      d.put("table", spec.id());</span>
+<span class="source-line-no">546</span><span id="line-546">      d.put("principal", principal);</span>
+<span class="source-line-no">547</span><span id="line-547">      d.put("rows", rows);</span>
+<span class="source-line-no">548</span><span id="line-548">      audit.accept(event, d);</span>
+<span class="source-line-no">549</span><span id="line-549">   }</span>
+<span class="source-line-no">550</span><span id="line-550"></span>
+<span class="source-line-no">551</span><span id="line-551">   private void closeSession() {</span>
+<span class="source-line-no">552</span><span id="line-552">      if (ownsSession &amp;&amp; sessionClosed.compareAndSet(false, true))</span>
+<span class="source-line-no">553</span><span id="line-553">         session.close();</span>
+<span class="source-line-no">554</span><span id="line-554">   }</span>
+<span class="source-line-no">555</span><span id="line-555">}</span>
 
 
 

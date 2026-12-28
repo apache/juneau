@@ -34,50 +34,152 @@
 <span class="source-line-no">021</span><span id="line-21">import org.apache.juneau.http.*;</span>
 <span class="source-line-no">022</span><span id="line-22">import org.apache.juneau.http.remote.*;</span>
 <span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.petstore.dto.*;</span>
-<span class="source-line-no">024</span><span id="line-24"></span>
-<span class="source-line-no">025</span><span id="line-25">/**</span>
-<span class="source-line-no">026</span><span id="line-26"> * Typed client view of the petstore pet CRUD surface, consumed via {@code org.apache.juneau.rest.client.RestClient#remote(Class)}.</span>
-<span class="source-line-no">027</span><span id="line-27"> *</span>
-<span class="source-line-no">028</span><span id="line-28"> * &lt;p&gt;</span>
-<span class="source-line-no">029</span><span id="line-29"> * Mirrors the pet endpoints of {@link org.apache.juneau.petstore.rest.PetStoreResource} (mounted at</span>
-<span class="source-line-no">030</span><span id="line-30"> * {@code /petstore} in both the Jetty and Spring Boot deployments). Demonstrates Juneau's REST client consuming</span>
-<span class="source-line-no">031</span><span id="line-31"> * a REST resource written with Juneau's REST server — the client interface and the server resource live in</span>
-<span class="source-line-no">032</span><span id="line-32"> * different modules but share nothing but the wire protocol and the {@link Pet} DTO.</span>
-<span class="source-line-no">033</span><span id="line-33"> *</span>
-<span class="source-line-no">034</span><span id="line-34"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestProxies"&gt;REST Proxies&lt;/a&gt;</span>
-<span class="source-line-no">036</span><span id="line-36"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauPetstore"&gt;juneau-petstore&lt;/a&gt;</span>
-<span class="source-line-no">037</span><span id="line-37"> * &lt;/ul&gt;</span>
-<span class="source-line-no">038</span><span id="line-38"> */</span>
-<span class="source-line-no">039</span><span id="line-39">@Remote(path="/petstore")</span>
-<span class="source-line-no">040</span><span id="line-40">public interface PetStoreClient {</span>
-<span class="source-line-no">041</span><span id="line-41"></span>
-<span class="source-line-no">042</span><span id="line-42">   /**</span>
-<span class="source-line-no">043</span><span id="line-43">    * Lists all pets.</span>
-<span class="source-line-no">044</span><span id="line-44">    *</span>
-<span class="source-line-no">045</span><span id="line-45">    * @return All pets.</span>
-<span class="source-line-no">046</span><span id="line-46">    */</span>
-<span class="source-line-no">047</span><span id="line-47">   @RemoteGet("/pets")</span>
-<span class="source-line-no">048</span><span id="line-48">   List&lt;Pet&gt; getPets();</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">   /**</span>
-<span class="source-line-no">051</span><span id="line-51">    * Retrieves a pet by ID.</span>
-<span class="source-line-no">052</span><span id="line-52">    *</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param id The pet ID.</span>
-<span class="source-line-no">054</span><span id="line-54">    * @return The pet.</span>
-<span class="source-line-no">055</span><span id="line-55">    */</span>
-<span class="source-line-no">056</span><span id="line-56">   @RemoteGet("/pets/{id}")</span>
-<span class="source-line-no">057</span><span id="line-57">   Pet getPet(@Path("id") long id);</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">   /**</span>
-<span class="source-line-no">060</span><span id="line-60">    * Creates a new pet.</span>
-<span class="source-line-no">061</span><span id="line-61">    *</span>
-<span class="source-line-no">062</span><span id="line-62">    * @param pet The pet to create.</span>
-<span class="source-line-no">063</span><span id="line-63">    * @return The created pet (with assigned ID).</span>
-<span class="source-line-no">064</span><span id="line-64">    */</span>
-<span class="source-line-no">065</span><span id="line-65">   @RemotePost("/pets")</span>
-<span class="source-line-no">066</span><span id="line-66">   Pet addPet(@Content Pet pet);</span>
-<span class="source-line-no">067</span><span id="line-67">}</span>
+<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.petstore.dto.Contact;</span>
+<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.petstore.rest.*;</span>
+<span class="source-line-no">026</span><span id="line-26"></span>
+<span class="source-line-no">027</span><span id="line-27">/**</span>
+<span class="source-line-no">028</span><span id="line-28"> * Typed client view of the petstore pet and CRM surface, consumed via {@code org.apache.juneau.rest.client.RestClient#remote(Class)}.</span>
+<span class="source-line-no">029</span><span id="line-29"> *</span>
+<span class="source-line-no">030</span><span id="line-30"> * &lt;p&gt;</span>
+<span class="source-line-no">031</span><span id="line-31"> * Mirrors the pet, deal, contact, account and activity endpoints of {@link org.apache.juneau.petstore.rest.PetStoreResource} (mounted at</span>
+<span class="source-line-no">032</span><span id="line-32"> * {@code /petstore} in both the Jetty and Spring Boot deployments). Demonstrates Juneau's REST client consuming</span>
+<span class="source-line-no">033</span><span id="line-33"> * a REST resource written with Juneau's REST server — the client interface and the server resource live in</span>
+<span class="source-line-no">034</span><span id="line-34"> * different modules but share nothing but the wire protocol and the DTOs.  Requests carry no bearer token, so</span>
+<span class="source-line-no">035</span><span id="line-35"> * the server treats them as an anonymous manager unless {@code petstore.secure} is on.</span>
+<span class="source-line-no">036</span><span id="line-36"> *</span>
+<span class="source-line-no">037</span><span id="line-37"> * &lt;h2 class='section'&gt;See Also:&lt;/h2&gt;&lt;ul&gt;</span>
+<span class="source-line-no">038</span><span id="line-38"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/RestProxies"&gt;REST Proxies&lt;/a&gt;</span>
+<span class="source-line-no">039</span><span id="line-39"> *    &lt;li class='link'&gt;&lt;a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauPetstore"&gt;juneau-petstore&lt;/a&gt;</span>
+<span class="source-line-no">040</span><span id="line-40"> * &lt;/ul&gt;</span>
+<span class="source-line-no">041</span><span id="line-41"> */</span>
+<span class="source-line-no">042</span><span id="line-42">@Remote(path="/petstore")</span>
+<span class="source-line-no">043</span><span id="line-43">public interface PetStoreClient {</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   /**</span>
+<span class="source-line-no">046</span><span id="line-46">    * Lists all pets.</span>
+<span class="source-line-no">047</span><span id="line-47">    *</span>
+<span class="source-line-no">048</span><span id="line-48">    * @return All pets.</span>
+<span class="source-line-no">049</span><span id="line-49">    */</span>
+<span class="source-line-no">050</span><span id="line-50">   @RemoteGet("/pets")</span>
+<span class="source-line-no">051</span><span id="line-51">   List&lt;Pet&gt; getPets();</span>
+<span class="source-line-no">052</span><span id="line-52"></span>
+<span class="source-line-no">053</span><span id="line-53">   /**</span>
+<span class="source-line-no">054</span><span id="line-54">    * Retrieves a pet by ID.</span>
+<span class="source-line-no">055</span><span id="line-55">    *</span>
+<span class="source-line-no">056</span><span id="line-56">    * @param id The pet ID.</span>
+<span class="source-line-no">057</span><span id="line-57">    * @return The pet.</span>
+<span class="source-line-no">058</span><span id="line-58">    */</span>
+<span class="source-line-no">059</span><span id="line-59">   @RemoteGet("/pets/{id}")</span>
+<span class="source-line-no">060</span><span id="line-60">   Pet getPet(@Path("id") long id);</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">   /**</span>
+<span class="source-line-no">063</span><span id="line-63">    * Creates a new pet.</span>
+<span class="source-line-no">064</span><span id="line-64">    *</span>
+<span class="source-line-no">065</span><span id="line-65">    * @param pet The pet to create.</span>
+<span class="source-line-no">066</span><span id="line-66">    * @return The created pet (with assigned ID).</span>
+<span class="source-line-no">067</span><span id="line-67">    */</span>
+<span class="source-line-no">068</span><span id="line-68">   @RemotePost("/pets")</span>
+<span class="source-line-no">069</span><span id="line-69">   Pet addPet(@Content Pet pet);</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">   /**</span>
+<span class="source-line-no">072</span><span id="line-72">    * Lists all deals.</span>
+<span class="source-line-no">073</span><span id="line-73">    *</span>
+<span class="source-line-no">074</span><span id="line-74">    * @return All deals, without their lines.</span>
+<span class="source-line-no">075</span><span id="line-75">    */</span>
+<span class="source-line-no">076</span><span id="line-76">   @RemoteGet("/deals")</span>
+<span class="source-line-no">077</span><span id="line-77">   List&lt;Deal&gt; getDeals();</span>
+<span class="source-line-no">078</span><span id="line-78"></span>
+<span class="source-line-no">079</span><span id="line-79">   /**</span>
+<span class="source-line-no">080</span><span id="line-80">    * Retrieves a deal, with its lines.</span>
+<span class="source-line-no">081</span><span id="line-81">    *</span>
+<span class="source-line-no">082</span><span id="line-82">    * @param id The deal ID.</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return The deal.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   @RemoteGet("/deals/{id}")</span>
+<span class="source-line-no">086</span><span id="line-86">   DealWithLines getDeal(@Path("id") long id);</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">   /**</span>
+<span class="source-line-no">089</span><span id="line-89">    * Creates a deal, with optional first lines.</span>
+<span class="source-line-no">090</span><span id="line-90">    *</span>
+<span class="source-line-no">091</span><span id="line-91">    * @param deal The deal.  Its amount and other derived values are ignored.</span>
+<span class="source-line-no">092</span><span id="line-92">    * @return The created deal, with its lines.</span>
+<span class="source-line-no">093</span><span id="line-93">    */</span>
+<span class="source-line-no">094</span><span id="line-94">   @RemotePost("/deals")</span>
+<span class="source-line-no">095</span><span id="line-95">   DealWithLines createDeal(@Content DealWithLines deal);</span>
+<span class="source-line-no">096</span><span id="line-96"></span>
+<span class="source-line-no">097</span><span id="line-97">   /**</span>
+<span class="source-line-no">098</span><span id="line-98">    * Lists the lines of a deal.</span>
+<span class="source-line-no">099</span><span id="line-99">    *</span>
+<span class="source-line-no">100</span><span id="line-100">    * @param dealId The deal ID.</span>
+<span class="source-line-no">101</span><span id="line-101">    * @return The lines.</span>
+<span class="source-line-no">102</span><span id="line-102">    */</span>
+<span class="source-line-no">103</span><span id="line-103">   @RemoteGet("/deals/{dealId}/lines")</span>
+<span class="source-line-no">104</span><span id="line-104">   List&lt;DealLine&gt; getLines(@Path("dealId") long dealId);</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">   /**</span>
+<span class="source-line-no">107</span><span id="line-107">    * Adds a line to an open deal.</span>
+<span class="source-line-no">108</span><span id="line-108">    *</span>
+<span class="source-line-no">109</span><span id="line-109">    * @param dealId The deal ID.</span>
+<span class="source-line-no">110</span><span id="line-110">    * @param line The line: pet, quantity and optionally unit price and discount.</span>
+<span class="source-line-no">111</span><span id="line-111">    * @return The new line.</span>
+<span class="source-line-no">112</span><span id="line-112">    */</span>
+<span class="source-line-no">113</span><span id="line-113">   @RemotePost("/deals/{dealId}/lines")</span>
+<span class="source-line-no">114</span><span id="line-114">   DealLine addLine(@Path("dealId") long dealId, @Content DealLine line);</span>
+<span class="source-line-no">115</span><span id="line-115"></span>
+<span class="source-line-no">116</span><span id="line-116">   /**</span>
+<span class="source-line-no">117</span><span id="line-117">    * Changes a line of an open deal.</span>
+<span class="source-line-no">118</span><span id="line-118">    *</span>
+<span class="source-line-no">119</span><span id="line-119">    * @param dealId The deal ID.</span>
+<span class="source-line-no">120</span><span id="line-120">    * @param lineId The line ID.</span>
+<span class="source-line-no">121</span><span id="line-121">    * @param line The new values.</span>
+<span class="source-line-no">122</span><span id="line-122">    * @return The line.</span>
+<span class="source-line-no">123</span><span id="line-123">    */</span>
+<span class="source-line-no">124</span><span id="line-124">   @RemotePut("/deals/{dealId}/lines/{lineId}")</span>
+<span class="source-line-no">125</span><span id="line-125">   DealLine updateLine(@Path("dealId") long dealId, @Path("lineId") long lineId, @Content DealLine line);</span>
+<span class="source-line-no">126</span><span id="line-126"></span>
+<span class="source-line-no">127</span><span id="line-127">   /**</span>
+<span class="source-line-no">128</span><span id="line-128">    * Removes a line from an open deal.</span>
+<span class="source-line-no">129</span><span id="line-129">    *</span>
+<span class="source-line-no">130</span><span id="line-130">    * @param dealId The deal ID.</span>
+<span class="source-line-no">131</span><span id="line-131">    * @param lineId The line ID.</span>
+<span class="source-line-no">132</span><span id="line-132">    */</span>
+<span class="source-line-no">133</span><span id="line-133">   @RemoteDelete("/deals/{dealId}/lines/{lineId}")</span>
+<span class="source-line-no">134</span><span id="line-134">   void removeLine(@Path("dealId") long dealId, @Path("lineId") long lineId);</span>
+<span class="source-line-no">135</span><span id="line-135"></span>
+<span class="source-line-no">136</span><span id="line-136">   /**</span>
+<span class="source-line-no">137</span><span id="line-137">    * Approves the discount on a line.</span>
+<span class="source-line-no">138</span><span id="line-138">    *</span>
+<span class="source-line-no">139</span><span id="line-139">    * @param dealId The deal ID.</span>
+<span class="source-line-no">140</span><span id="line-140">    * @param lineId The line ID.</span>
+<span class="source-line-no">141</span><span id="line-141">    * @return The line.</span>
+<span class="source-line-no">142</span><span id="line-142">    */</span>
+<span class="source-line-no">143</span><span id="line-143">   @RemotePut("/deals/{dealId}/lines/{lineId}/approve")</span>
+<span class="source-line-no">144</span><span id="line-144">   DealLine approveDiscount(@Path("dealId") long dealId, @Path("lineId") long lineId);</span>
+<span class="source-line-no">145</span><span id="line-145"></span>
+<span class="source-line-no">146</span><span id="line-146">   /**</span>
+<span class="source-line-no">147</span><span id="line-147">    * Lists all contacts.</span>
+<span class="source-line-no">148</span><span id="line-148">    *</span>
+<span class="source-line-no">149</span><span id="line-149">    * @return All contacts.</span>
+<span class="source-line-no">150</span><span id="line-150">    */</span>
+<span class="source-line-no">151</span><span id="line-151">   @RemoteGet("/contacts")</span>
+<span class="source-line-no">152</span><span id="line-152">   List&lt;Contact&gt; getContacts();</span>
+<span class="source-line-no">153</span><span id="line-153"></span>
+<span class="source-line-no">154</span><span id="line-154">   /**</span>
+<span class="source-line-no">155</span><span id="line-155">    * Lists all accounts.</span>
+<span class="source-line-no">156</span><span id="line-156">    *</span>
+<span class="source-line-no">157</span><span id="line-157">    * @return All accounts.</span>
+<span class="source-line-no">158</span><span id="line-158">    */</span>
+<span class="source-line-no">159</span><span id="line-159">   @RemoteGet("/accounts")</span>
+<span class="source-line-no">160</span><span id="line-160">   List&lt;Account&gt; getAccounts();</span>
+<span class="source-line-no">161</span><span id="line-161"></span>
+<span class="source-line-no">162</span><span id="line-162">   /**</span>
+<span class="source-line-no">163</span><span id="line-163">    * Lists all activities.</span>
+<span class="source-line-no">164</span><span id="line-164">    *</span>
+<span class="source-line-no">165</span><span id="line-165">    * @return All activities.</span>
+<span class="source-line-no">166</span><span id="line-166">    */</span>
+<span class="source-line-no">167</span><span id="line-167">   @RemoteGet("/activities")</span>
+<span class="source-line-no">168</span><span id="line-168">   List&lt;Activity&gt; getActivities();</span>
+<span class="source-line-no">169</span><span id="line-169">}</span>
 
 
 

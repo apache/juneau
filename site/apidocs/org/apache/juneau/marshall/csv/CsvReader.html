@@ -119,6 +119,14 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <div class="col-last even-row-color">
 <div class="block">Constructor.</div>
 </div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.apache.juneau.marshall.parser.ParserReader,char,char,boolean,java.lang.String)" class="member-name-link">CsvReader</a><wbr>(<a href="../parser/ParserReader.html" title="class in org.apache.juneau.marshall.parser">ParserReader</a>&nbsp;r,
+ char&nbsp;delimiter,
+ char&nbsp;quoteChar,
+ boolean&nbsp;trimStrings,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commentPrefix)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Constructor with a comment prefix.</div>
+</div>
 </div>
 </section>
 </li>
@@ -144,14 +152,23 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a <a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv"><code>CsvReader</code></a> from a <a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser"><code>ParserPipe</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEof()" class="member-name-link">isEof</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv">CsvReader</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#from(org.apache.juneau.marshall.parser.ParserPipe,char,char,boolean,java.lang.String)" class="member-name-link">from</a><wbr>(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
+ char&nbsp;delimiter,
+ char&nbsp;quoteChar,
+ boolean&nbsp;trimStrings,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commentPrefix)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a <a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv"><code>CsvReader</code></a> from a <a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser"><code>ParserPipe</code></a> that skips comment lines.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEof()" class="member-name-link">isEof</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the end of input has been reached.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readRow()" class="member-name-link">readRow</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readRow()" class="member-name-link">readRow</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reads a single row of CSV data, returning <jk>null</jk> at end of input.</div>
 </div>
 </div>
@@ -174,7 +191,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.parser.ParserReader,char,char,boolean)">
 <h3>CsvReader</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-70">CsvReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserReader.html" title="class in org.apache.juneau.marshall.parser">ParserReader</a>&nbsp;r,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-71">CsvReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserReader.html" title="class in org.apache.juneau.marshall.parser">ParserReader</a>&nbsp;r,
  char&nbsp;delimiter,
  char&nbsp;quoteChar,
  boolean&nbsp;trimStrings)</span></div>
@@ -189,6 +206,27 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 </dl>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.parser.ParserReader,char,char,boolean,java.lang.String)">
+<h3>CsvReader</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-91">CsvReader</a></span><wbr><span class="parameters">(<a href="../parser/ParserReader.html" title="class in org.apache.juneau.marshall.parser">ParserReader</a>&nbsp;r,
+ char&nbsp;delimiter,
+ char&nbsp;quoteChar,
+ boolean&nbsp;trimStrings,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commentPrefix)</span></div>
+<div class="block">Constructor with a comment prefix.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>r</code> - The parser reader to wrap.
+   <br>Must not be <jk>null</jk>.</dd>
+<dd><code>delimiter</code> - The field delimiter character (typically <js>','</js>).</dd>
+<dd><code>quoteChar</code> - The quote character (typically <js>'"'</js>).</dd>
+<dd><code>trimStrings</code> - If <jk>true</jk>, field values are trimmed of surrounding whitespace.</dd>
+<dd><code>commentPrefix</code> - Lines that start with this prefix (at the first column of a record) are skipped.
+   <br>Can be <jk>null</jk> or empty to disable comment lines.</dd>
+</dl>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -200,7 +238,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="from(org.apache.juneau.marshall.parser.ParserPipe,char,char,boolean)">
 <h3>from</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv">CsvReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-94">from</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv">CsvReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-116">from</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
  char&nbsp;delimiter,
  char&nbsp;quoteChar,
  boolean&nbsp;trimStrings)</span>
@@ -221,9 +259,35 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 </section>
 </li>
 <li>
+<section class="detail" id="from(org.apache.juneau.marshall.parser.ParserPipe,char,char,boolean,java.lang.String)">
+<h3>from</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv">CsvReader</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-137">from</a></span><wbr><span class="parameters">(<a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser">ParserPipe</a>&nbsp;pipe,
+ char&nbsp;delimiter,
+ char&nbsp;quoteChar,
+ boolean&nbsp;trimStrings,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commentPrefix)</span>
+                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Creates a <a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv"><code>CsvReader</code></a> from a <a href="../parser/ParserPipe.html" title="class in org.apache.juneau.marshall.parser"><code>ParserPipe</code></a> that skips comment lines.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pipe</code> - The parser pipe.
+   <br>Must not be <jk>null</jk>.</dd>
+<dd><code>delimiter</code> - The delimiter character.</dd>
+<dd><code>quoteChar</code> - The quote character.</dd>
+<dd><code>trimStrings</code> - Whether to trim strings.</dd>
+<dd><code>commentPrefix</code> - Lines that start with this prefix (at the first column of a record) are skipped.
+   <br>Can be <jk>null</jk> or empty to disable comment lines.</dd>
+<dt>Returns:</dt>
+<dd>A new <a href="CsvReader.html" title="class in org.apache.juneau.marshall.csv"><code>CsvReader</code></a>, or <jk>null</jk> if the pipe has no input.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - Thrown by underlying stream.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="readRow()">
 <h3>readRow</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-112">readRow</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-155">readRow</a></span>()
                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
 <a href="../parser/ParseException.html" title="class in org.apache.juneau.marshall.parser">ParseException</a></span></div>
 <div class="block">Reads a single row of CSV data, returning <jk>null</jk> at end of input.
@@ -243,7 +307,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="isEof()">
 <h3>isEof</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-249">isEof</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-349">isEof</a></span>()</div>
 <div class="block">Returns whether the end of input has been reached.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -254,7 +318,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <li>
 <section class="detail" id="close()">
 <h3>close</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-253">close</a></span>()
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvReader.html#line-353">close</a></span>()
            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <dl class="notes">
 <dt>Specified by:</dt>

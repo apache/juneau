@@ -90,9 +90,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Optional Element</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#rank()" class="member-name-link">rank</a></code></div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#commentPrefix()" class="member-name-link">commentPrefix</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Comment line prefix.</div>
+</div>
+<div class="col-first odd-row-color"><code>int</code></div>
+<div class="col-second odd-row-color"><code><a href="#rank()" class="member-name-link">rank</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Optional rank for this config.</div>
 </div>
 </div>
@@ -122,6 +127,38 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Default:</dt>
 <dd>0</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="commentPrefix()">
+<h3>commentPrefix</h3>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvConfig.html#line-71">commentPrefix</a></span></div>
+<div class="block">Comment line prefix.
+
+ <p>
+ When set, any physical line that begins with this prefix at the first column of a record is skipped by the parser.
+
+ <ul class='values'>
+   <li>A prefix such as <js>"#"</js>.
+   <li>An empty string (default) disables comment lines.
+ </ul>
+
+ <h4 class='section'>Notes:</h4><ul>
+   <li class='note'>
+      Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver">VarResolver.DEFAULT</a> (e.g. <js>"${C:myConfigVar}"</js>).
+ </ul>
+
+ <h4 class='section'>See Also:</h4><ul>
+   <li class='jm'><a href="CsvParser.Builder.html#commentPrefix(java.lang.String)"><code>CsvParser.Builder.commentPrefix(String)</code></a>
+ </ul></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The annotation value.</dd>
+</dl>
+<dl class="notes">
+<dt>Default:</dt>
+<dd>""</dd>
 </dl>
 </section>
 </li>

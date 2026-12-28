@@ -27,98 +27,119 @@
 <a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.petstore.console.PetstoreConsoleFixture.*;
 <a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.console.test.PageContractAssert.*;
 <a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bct.BctAssertions.*;
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  @SuppressWarnings({
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  	<span class="jxr_string">"resource"</span> <em class="jxr_comment">// MockRestClient is a no-op close.</em>
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  })
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">class</strong> PetstoreConsoleShell_Test <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assertions.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> java.util.regex.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.*;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.marshall.collections.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.junit.jupiter.api.*;
 <a class="jxr_linenumber" name="L30" href="#L30">30</a>  
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  	@Test <strong class="jxr_keyword">void</strong> a01_storeRendersInChrome() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  		assertPage(page(client(), <span class="jxr_string">"/console/store"</span>))
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  			.isValid()
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  			.hasContractVersion(<span class="jxr_string">"1"</span>)
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  			.hasActiveNav(<span class="jxr_string">"store"</span>)
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  			.hasHeaderTitle(<span class="jxr_string">"Juneau Petstore"</span>)
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>  			.hasFooterText(<span class="jxr_string">"Apache Juneau petstore sample"</span>);
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  	}
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  	@Test <strong class="jxr_keyword">void</strong> a02_staticNavTree() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		assertPage(page(client(), <span class="jxr_string">"/console/store"</span>))
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  			.hasNavPath(<span class="jxr_string">"store"</span>).hasNavPath(<span class="jxr_string">"pets"</span>).hasNavPath(<span class="jxr_string">"orders"</span>).hasNavPath(<span class="jxr_string">"users"</span>).hasNavPath(<span class="jxr_string">"ops"</span>).hasNavPath(<span class="jxr_string">"dev"</span>).hasNavPath(<span class="jxr_string">"about"</span>)
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  			.hasNavChildren(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"sold"</span>, <span class="jxr_string">"changes"</span>)
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  			.hasNavChildren(<span class="jxr_string">"ops"</span>, <span class="jxr_string">"jobs"</span>, <span class="jxr_string">"audit"</span>)
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  			.hasNavHref(<span class="jxr_string">"pets/sold"</span>, <span class="jxr_string">"/console/pets/sold"</span>);
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  	}
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	@Test <strong class="jxr_keyword">void</strong> a03_consoleRootRedirectsToStore() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		rawClient().get(<span class="jxr_string">"/console"</span>).run().assertStatus(303).assertHeader(<span class="jxr_string">"Location"</span>).isMatches(<span class="jxr_string">"*/console/store"</span>);
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	}
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	@Test <strong class="jxr_keyword">void</strong> a04_unknownConsolePage404() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  		client().get(<span class="jxr_string">"/console/nope"</span>).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(404);
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	}
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  	@Test <strong class="jxr_keyword">void</strong> a05_everyNavLinkIs200() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">var</strong> c = client();
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> nav = assertPage(page(c, <span class="jxr_string">"/console/store"</span>));
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">var</strong> links = <strong class="jxr_keyword">new</strong> java.util.LinkedHashMap&lt;String,String&gt;();
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		links.put(<span class="jxr_string">"store"</span>, <span class="jxr_string">"/console/store"</span>);
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		links.put(<span class="jxr_string">"ops/jobs"</span>, <span class="jxr_string">"/console/ops/jobs"</span>);
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  		links.put(<span class="jxr_string">"ops/audit"</span>, <span class="jxr_string">"/console/ops/audit"</span>);
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> f : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"html"</span>, <span class="jxr_string">"freemarker"</span>, <span class="jxr_string">"mustache"</span>, <span class="jxr_string">"react"</span>})
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			links.put(<span class="jxr_string">"dev/flavors/"</span> + f, <span class="jxr_string">"/console/dev/flavors/"</span> + f);
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  		links.put(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"/console/pets"</span>);
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  		links.put(<span class="jxr_string">"pets/sold"</span>, <span class="jxr_string">"/console/pets/sold"</span>);
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		links.put(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/console/orders"</span>);
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		links.put(<span class="jxr_string">"users"</span>, <span class="jxr_string">"/console/users"</span>);
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  		links.put(<span class="jxr_string">"dev/cards"</span>, <span class="jxr_string">"/console/dev/cards"</span>);
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  		links.forEach(nav::hasNavHref);
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> href : links.values())
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  			c.get(href).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  	<span class="jxr_string">"resource"</span> <em class="jxr_comment">// MockRestClient is a no-op close.</em>
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  })
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <strong class="jxr_keyword">class</strong> PetstoreConsoleShell_Test <strong class="jxr_keyword">extends</strong> TestBase {
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  	@Test <strong class="jxr_keyword">void</strong> a01_storeRendersInChrome() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  		assertPage(page(client(), <span class="jxr_string">"/console/store"</span>))
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  			.isValid()
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  			.hasContractVersion(<span class="jxr_string">"1"</span>)
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  			.hasActiveNav(<span class="jxr_string">"store"</span>)
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  			.hasHeaderTitle(<span class="jxr_string">"Juneau Petstore"</span>)
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  			.hasFooterText(<span class="jxr_string">"Apache Juneau petstore sample"</span>);
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  	}
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	@Test <strong class="jxr_keyword">void</strong> a02_staticNavTree() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		assertPage(page(client(), <span class="jxr_string">"/console/store"</span>))
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  			.hasNavPath(<span class="jxr_string">"store"</span>).hasNavPath(<span class="jxr_string">"pets"</span>).hasNavPath(<span class="jxr_string">"deals"</span>).hasNavPath(<span class="jxr_string">"accounts"</span>).hasNavPath(<span class="jxr_string">"contacts"</span>)
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  			.hasNavPath(<span class="jxr_string">"activities"</span>).hasNavPath(<span class="jxr_string">"ops"</span>).hasNavPath(<span class="jxr_string">"dev"</span>).hasNavPath(<span class="jxr_string">"about"</span>)
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  			.hasNavChildren(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"sold"</span>, <span class="jxr_string">"changes"</span>)
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  			.hasNavChildren(<span class="jxr_string">"ops"</span>, <span class="jxr_string">"jobs"</span>, <span class="jxr_string">"audit"</span>)
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  			.hasNavHref(<span class="jxr_string">"pets/sold"</span>, <span class="jxr_string">"/console/pets/sold"</span>);
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	}
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	@Test <strong class="jxr_keyword">void</strong> a02b_navOrderFollowsTheCrmLayout() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  		<strong class="jxr_keyword">var</strong> html = page(client(), <span class="jxr_string">"/console/store"</span>);
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  		<strong class="jxr_keyword">var</strong> m = Pattern.compile(<span class="jxr_string">"&lt;script type=\&quot;application/json\&quot; id=\&quot;juneau-page\&quot;&gt;(.*?)&lt;/script&gt;"</span>, Pattern.DOTALL).matcher(html);
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  		assertTrue(m.find(), <span class="jxr_string">"no page contract island"</span>);
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  		<strong class="jxr_keyword">var</strong> ids = JsonMap.ofString(m.group(1)).getList(<span class="jxr_string">"nav"</span>).stream().map(n -&gt; ((JsonMap)n).getString(<span class="jxr_string">"id"</span>)).toList();
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  		assertEquals(List.of(<span class="jxr_string">"store"</span>, <span class="jxr_string">"pets"</span>, <span class="jxr_string">"deals"</span>, <span class="jxr_string">"accounts"</span>, <span class="jxr_string">"contacts"</span>, <span class="jxr_string">"activities"</span>, <span class="jxr_string">"ops"</span>, <span class="jxr_string">"dev"</span>, <span class="jxr_string">"about"</span>), ids);
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  	}
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	@Test <strong class="jxr_keyword">void</strong> a02c_retiredOrderAndUserPagesAre404() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : List.of(<span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"/console/users"</span>))
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			client().get(path).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(404);
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  	}
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  	@Test <strong class="jxr_keyword">void</strong> a03_consoleRootRedirectsToStore() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  		rawClient().get(<span class="jxr_string">"/console"</span>).run().assertStatus(303).assertHeader(<span class="jxr_string">"Location"</span>).isMatches(<span class="jxr_string">"*/console/store"</span>);
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  	@Test <strong class="jxr_keyword">void</strong> a04_unknownConsolePage404() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  		client().get(<span class="jxr_string">"/console/nope"</span>).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(404);
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  	}
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	@Test <strong class="jxr_keyword">void</strong> a06_customCardsPageIsNotAComingSoonStub() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		assertNotContains(<span class="jxr_string">"Coming soon"</span>, page(client(), <span class="jxr_string">"/console/dev/cards"</span>));
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  	}
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  	@Test <strong class="jxr_keyword">void</strong> a08_headerUsesPawPrintSymbol() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">var</strong> html = client().get(<span class="jxr_string">"/console/store"</span>).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(200).getContent().asString();
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		assertContains(<span class="jxr_string">"rel=\&quot;icon\&quot;"</span>, html);
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		assertContains(<span class="jxr_string">"juneau-symbol/paw_print.svg"</span>, html);
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		assertContains(<span class="jxr_string">"paw_print"</span>, html);
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		assertContains(<span class="jxr_string">"\&quot;logo\&quot;:{\&quot;symbol\&quot;:\&quot;paw_print\&quot;"</span>, html);
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  	}
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	<em class="jxr_comment">// The value of the first href="..." attribute whose value contains the needle, or null.</em>
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String firstHrefContaining(String html, String needle) {
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		<strong class="jxr_keyword">var</strong> marker = <span class="jxr_string">"href=\&quot;"</span>;
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> at = html.indexOf(marker); at &gt;= 0; at = html.indexOf(marker, at + marker.length())) {
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			<strong class="jxr_keyword">var</strong> end = html.indexOf('&quot;', at + marker.length());
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  			<strong class="jxr_keyword">if</strong> (end &lt; 0)
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  				<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  			<strong class="jxr_keyword">var</strong> value = html.substring(at + marker.length(), end);
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			<strong class="jxr_keyword">if</strong> (value.contains(needle))
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  				<strong class="jxr_keyword">return</strong> value;
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  		}
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  	}
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 	@Test <strong class="jxr_keyword">void</strong> a09_petPageFaviconResolves() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		<strong class="jxr_keyword">var</strong> html = client().get(<span class="jxr_string">"/console/pets/1/summary"</span>).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(200).getContent().asString();
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">var</strong> href = firstHrefContaining(html, <span class="jxr_string">"paw_print"</span>);
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		org.junit.jupiter.api.Assertions.assertNotNull(href, html.substring(0, Math.min(html.length(), 1500)));
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		client().get(href).accept(<span class="jxr_string">"image/svg+xml"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  	@Test <strong class="jxr_keyword">void</strong> a05_everyNavLinkIs200() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  		<strong class="jxr_keyword">var</strong> c = client();
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">var</strong> nav = assertPage(page(c, <span class="jxr_string">"/console/store"</span>));
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		<strong class="jxr_keyword">var</strong> links = <strong class="jxr_keyword">new</strong> java.util.LinkedHashMap&lt;String,String&gt;();
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		links.put(<span class="jxr_string">"store"</span>, <span class="jxr_string">"/console/store"</span>);
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		links.put(<span class="jxr_string">"ops/jobs"</span>, <span class="jxr_string">"/console/ops/jobs"</span>);
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		links.put(<span class="jxr_string">"ops/audit"</span>, <span class="jxr_string">"/console/ops/audit"</span>);
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> f : <strong class="jxr_keyword">new</strong> String[]{<span class="jxr_string">"html"</span>, <span class="jxr_string">"freemarker"</span>, <span class="jxr_string">"mustache"</span>, <span class="jxr_string">"react"</span>})
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  			links.put(<span class="jxr_string">"dev/flavors/"</span> + f, <span class="jxr_string">"/console/dev/flavors/"</span> + f);
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		links.put(<span class="jxr_string">"pets"</span>, <span class="jxr_string">"/console/pets"</span>);
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		links.put(<span class="jxr_string">"pets/sold"</span>, <span class="jxr_string">"/console/pets/sold"</span>);
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		links.put(<span class="jxr_string">"dev/cards"</span>, <span class="jxr_string">"/console/dev/cards"</span>);
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		links.put(<span class="jxr_string">"deals"</span>, <span class="jxr_string">"/console/deals"</span>);
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		links.put(<span class="jxr_string">"accounts"</span>, <span class="jxr_string">"/console/accounts"</span>);
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  		links.put(<span class="jxr_string">"contacts"</span>, <span class="jxr_string">"/console/contacts"</span>);
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  		links.put(<span class="jxr_string">"activities"</span>, <span class="jxr_string">"/console/activities"</span>);
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  		links.forEach(nav::hasNavHref);
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> href : links.values())
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  			c.get(href).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  	}
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  	@Test <strong class="jxr_keyword">void</strong> a06_customCardsPageIsNotAComingSoonStub() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  		assertNotContains(<span class="jxr_string">"Coming soon"</span>, page(client(), <span class="jxr_string">"/console/dev/cards"</span>));
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  	}
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 	@Test <strong class="jxr_keyword">void</strong> a08_headerUsesPawPrintSymbol() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 		<strong class="jxr_keyword">var</strong> html = client().get(<span class="jxr_string">"/console/store"</span>).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(200).getContent().asString();
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 		assertContains(<span class="jxr_string">"rel=\&quot;icon\&quot;"</span>, html);
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		assertContains(<span class="jxr_string">"juneau-symbol/paw_print.svg"</span>, html);
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 		assertContains(<span class="jxr_string">"paw_print"</span>, html);
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 		assertContains(<span class="jxr_string">"\&quot;logo\&quot;:{\&quot;symbol\&quot;:\&quot;paw_print\&quot;"</span>, html);
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 	}
 <a class="jxr_linenumber" name="L107" href="#L107">107</a> 
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 	@Test <strong class="jxr_keyword">void</strong> a07_missingStoreBeanFailsLoudly() {
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> StoreRest();
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		<strong class="jxr_keyword">var</strong> e = org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.<strong class="jxr_keyword">class</strong>, r::store);
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertContains(<span class="jxr_string">"No PetStore bean is wired"</span>, e.getMessage());
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 	}
-<a class="jxr_linenumber" name="L113" href="#L113">113</a> }
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 	<em class="jxr_comment">// The value of the first href="..." attribute whose value contains the needle, or null.</em>
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> String firstHrefContaining(String html, String needle) {
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		<strong class="jxr_keyword">var</strong> marker = <span class="jxr_string">"href=\&quot;"</span>;
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> at = html.indexOf(marker); at &gt;= 0; at = html.indexOf(marker, at + marker.length())) {
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 			<strong class="jxr_keyword">var</strong> end = html.indexOf('&quot;', at + marker.length());
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 			<strong class="jxr_keyword">if</strong> (end &lt; 0)
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 				<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 			<strong class="jxr_keyword">var</strong> value = html.substring(at + marker.length(), end);
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 			<strong class="jxr_keyword">if</strong> (value.contains(needle))
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 				<strong class="jxr_keyword">return</strong> value;
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 		}
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 	}
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 	@Test <strong class="jxr_keyword">void</strong> a09_petPageFaviconResolves() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 		<strong class="jxr_keyword">var</strong> html = client().get(<span class="jxr_string">"/console/pets/1/summary"</span>).accept(<span class="jxr_string">"text/html"</span>).run().assertStatus(200).getContent().asString();
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		<strong class="jxr_keyword">var</strong> href = firstHrefContaining(html, <span class="jxr_string">"paw_print"</span>);
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		org.junit.jupiter.api.Assertions.assertNotNull(href, html.substring(0, Math.min(html.length(), 1500)));
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 		client().get(href).accept(<span class="jxr_string">"image/svg+xml"</span>).run().assertStatus(200);
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	}
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 	@Test <strong class="jxr_keyword">void</strong> a07_missingStoreBeanFailsLoudly() {
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 		<strong class="jxr_keyword">var</strong> r = <strong class="jxr_keyword">new</strong> StoreRest();
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 		<strong class="jxr_keyword">var</strong> e = org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.<strong class="jxr_keyword">class</strong>, r::store);
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 		assertContains(<span class="jxr_string">"No PetStore bean is wired"</span>, e.getMessage());
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 	}
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

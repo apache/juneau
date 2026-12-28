@@ -81,67 +81,48 @@
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  		assertRibbon(<span class="jxr_string">"/console/pets/sold"</span>, <span class="jxr_string">"sold"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"species"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  	}
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>  
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	@Test <strong class="jxr_keyword">void</strong> b03_orders() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		<strong class="jxr_keyword">var</strong> a = org.apache.juneau.console.test.PageContractAssert.assertPage(page(client(), <span class="jxr_string">"/console/orders?builder"</span>));
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  		a.hasCardKey(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/table/ribbon/0/id"</span>, <span class="jxr_string">"search"</span>).hasCardKey(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/table/ribbon/1/id"</span>, <span class="jxr_string">"new-order"</span>)
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  			.hasCardKey(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/table/ribbon/2/id"</span>, <span class="jxr_string">"status"</span>).hasCardKey(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/table/ribbon/3/id"</span>, <span class="jxr_string">"export"</span>)
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  			.hasCardKey(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/table/ribbon/4/id"</span>, <span class="jxr_string">"copy"</span>).hasCardKey(<span class="jxr_string">"orders"</span>, <span class="jxr_string">"/table/ribbon/9/id"</span>, <span class="jxr_string">"refresh"</span>);
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  	}
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  	@Test <strong class="jxr_keyword">void</strong> b04_users() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		assertRibbon(<span class="jxr_string">"/console/users"</span>, <span class="jxr_string">"users"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"add-user"</span>, <span class="jxr_string">"userStatus"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  	@Test <strong class="jxr_keyword">void</strong> b05_changes() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  		assertRibbon(<span class="jxr_string">"/console/pets/changes"</span>, <span class="jxr_string">"changes"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"pending-only"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  	}
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  	@Test <strong class="jxr_keyword">void</strong> b07_ops() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		assertRibbon(<span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"jobs"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"restock"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		assertRibbon(<span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"species"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  		assertRibbon(<span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"groom-runs"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"groom"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"groom-refresh"</span>);
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		assertRibbon(<span class="jxr_string">"/console/ops/audit"</span>, <span class="jxr_string">"audit"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
 <a class="jxr_linenumber" name="L85" href="#L85">85</a>  	}
 <a class="jxr_linenumber" name="L86" href="#L86">86</a>  
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	@Test <strong class="jxr_keyword">void</strong> b05_changes() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		assertRibbon(<span class="jxr_string">"/console/pets/changes"</span>, <span class="jxr_string">"changes"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"pending-only"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  	}
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  	@Test <strong class="jxr_keyword">void</strong> b06_store() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  		assertRibbon(<span class="jxr_string">"/console/store"</span>, <span class="jxr_string">"stats"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"new-order"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  	}
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  	@Test <strong class="jxr_keyword">void</strong> b07_ops() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		assertRibbon(<span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"jobs"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"restock"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  		assertRibbon(<span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"species"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  		assertRibbon(<span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"groom-runs"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"groom"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"groom-refresh"</span>);
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  		assertRibbon(<span class="jxr_string">"/console/ops/audit"</span>, <span class="jxr_string">"audit"</span>, <span class="jxr_string">"search"</span>, <span class="jxr_string">"export-buttons"</span>, <span class="jxr_string">"link"</span>, <span class="jxr_string">"collapse"</span>, <span class="jxr_string">"columns"</span>, <span class="jxr_string">"reset"</span>, <span class="jxr_string">"refresh"</span>);
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 	}
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 	@Test <strong class="jxr_keyword">void</strong> b08_toolkits() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> suffix : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">""</span>, <span class="jxr_string">"?builder"</span>}) {
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"/console/users"</span>, <span class="jxr_string">"/console/store"</span>})
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> 				assertContains(<span class="jxr_string">"jszip.min.js"</span>, page(client(), path + suffix));
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> 			<em class="jxr_comment">// Orders exports on the server, so it loads no DataTables Buttons libraries at all.</em>
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> 			<strong class="jxr_keyword">var</strong> orders = page(client(), <span class="jxr_string">"/console/orders"</span> + suffix);
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 			assertNotContains(() -&gt; <span class="jxr_string">"orders must not load the export libraries"</span>, <span class="jxr_string">"jszip.min.js"</span>, orders);
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 			assertNotContains(() -&gt; <span class="jxr_string">"orders must not load the buttons library"</span>, <span class="jxr_string">"buttons.html5.min.js"</span>, orders);
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> 			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"/console/pets/sold"</span>, <span class="jxr_string">"/console/pets/changes"</span>, <span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"/console/ops/audit"</span>}) {
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 				<strong class="jxr_keyword">var</strong> html = page(client(), path + suffix);
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 				assertContains(<span class="jxr_string">"buttons.html5.min.js"</span>, html);
-<a class="jxr_linenumber" name="L113" href="#L113">113</a> 				assertNotContains(() -&gt; path + <span class="jxr_string">" must not load the export libraries"</span>, <span class="jxr_string">"jszip.min.js"</span>, html);
-<a class="jxr_linenumber" name="L114" href="#L114">114</a> 			}
-<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		}
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  	@Test <strong class="jxr_keyword">void</strong> b08_toolkits() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> suffix : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">""</span>, <span class="jxr_string">"?builder"</span>}) {
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"/console/store"</span>})
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  				assertContains(<span class="jxr_string">"jszip.min.js"</span>, page(client(), path + suffix));
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"/console/pets/sold"</span>, <span class="jxr_string">"/console/pets/changes"</span>, <span class="jxr_string">"/console/ops/jobs"</span>, <span class="jxr_string">"/console/ops/audit"</span>}) {
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  				<strong class="jxr_keyword">var</strong> html = page(client(), path + suffix);
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  				assertContains(<span class="jxr_string">"buttons.html5.min.js"</span>, html);
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  				assertNotContains(() -&gt; path + <span class="jxr_string">" must not load the export libraries"</span>, <span class="jxr_string">"jszip.min.js"</span>, html);
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			}
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  		}
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  	}
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  	@Test <strong class="jxr_keyword">void</strong> b09_filterSymbols() <strong class="jxr_keyword">throws</strong> Exception {
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"/console/pets/sold"</span>}) {
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			<strong class="jxr_keyword">var</strong> html = page(client(), path + <span class="jxr_string">"?builder"</span>);
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 			<strong class="jxr_keyword">var</strong> syms = <strong class="jxr_keyword">new</strong> java.util.ArrayList&lt;String&gt;();
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 			<strong class="jxr_keyword">var</strong> m = java.util.regex.Pattern.compile(<span class="jxr_string">"&#92;&#92;\&quot;id&#92;&#92;\&quot;:&#92;&#92;\&quot;(?:[a-z-]+)&#92;&#92;\&quot;,&#92;&#92;\&quot;title&#92;&#92;\&quot;:&#92;&#92;\&quot;[^&#92;&#92;\&quot;]+&#92;&#92;\&quot;,&#92;&#92;\&quot;symbol&#92;&#92;\&quot;:&#92;&#92;\&quot;([a-z_]+)&#92;&#92;\&quot;"</span>).matcher(html);
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 			<strong class="jxr_keyword">while</strong> (m.find())
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 				syms.add(m.group(1));
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 			org.junit.jupiter.api.Assertions.assertFalse(syms.isEmpty(), path + <span class="jxr_string">" has filter symbols"</span>);
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 			org.junit.jupiter.api.Assertions.assertEquals(syms.size(), <strong class="jxr_keyword">new</strong> java.util.HashSet&lt;&gt;(syms).size(), path + <span class="jxr_string">" symbols: "</span> + syms);
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		}
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 	}
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> indexOf(java.util.List&lt;String&gt; urls, String part) {
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; urls.size(); i++)
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 			<strong class="jxr_keyword">if</strong> (urls.get(i).contains(part))
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 				<strong class="jxr_keyword">return</strong> i;
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 		<strong class="jxr_keyword">return</strong> -1;
 <a class="jxr_linenumber" name="L116" href="#L116">116</a> 	}
-<a class="jxr_linenumber" name="L117" href="#L117">117</a> 
-<a class="jxr_linenumber" name="L118" href="#L118">118</a> 	@Test <strong class="jxr_keyword">void</strong> b09_filterSymbols() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> path : <strong class="jxr_keyword">new</strong> String[] {<span class="jxr_string">"/console/pets"</span>, <span class="jxr_string">"/console/pets/sold"</span>, <span class="jxr_string">"/console/orders"</span>, <span class="jxr_string">"/console/users"</span>}) {
-<a class="jxr_linenumber" name="L120" href="#L120">120</a> 			<strong class="jxr_keyword">var</strong> html = page(client(), path + <span class="jxr_string">"?builder"</span>);
-<a class="jxr_linenumber" name="L121" href="#L121">121</a> 			<strong class="jxr_keyword">var</strong> syms = <strong class="jxr_keyword">new</strong> java.util.ArrayList&lt;String&gt;();
-<a class="jxr_linenumber" name="L122" href="#L122">122</a> 			<strong class="jxr_keyword">var</strong> m = java.util.regex.Pattern.compile(<span class="jxr_string">"&#92;&#92;\&quot;id&#92;&#92;\&quot;:&#92;&#92;\&quot;(?:[a-z-]+)&#92;&#92;\&quot;,&#92;&#92;\&quot;title&#92;&#92;\&quot;:&#92;&#92;\&quot;[^&#92;&#92;\&quot;]+&#92;&#92;\&quot;,&#92;&#92;\&quot;symbol&#92;&#92;\&quot;:&#92;&#92;\&quot;([a-z_]+)&#92;&#92;\&quot;"</span>).matcher(html);
-<a class="jxr_linenumber" name="L123" href="#L123">123</a> 			<strong class="jxr_keyword">while</strong> (m.find())
-<a class="jxr_linenumber" name="L124" href="#L124">124</a> 				syms.add(m.group(1));
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 			org.junit.jupiter.api.Assertions.assertFalse(syms.isEmpty(), path + <span class="jxr_string">" has filter symbols"</span>);
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 			org.junit.jupiter.api.Assertions.assertEquals(syms.size(), <strong class="jxr_keyword">new</strong> java.util.HashSet&lt;&gt;(syms).size(), path + <span class="jxr_string">" symbols: "</span> + syms);
-<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		}
-<a class="jxr_linenumber" name="L128" href="#L128">128</a> 	}
-<a class="jxr_linenumber" name="L129" href="#L129">129</a> 
-<a class="jxr_linenumber" name="L130" href="#L130">130</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">int</strong> indexOf(java.util.List&lt;String&gt; urls, String part) {
-<a class="jxr_linenumber" name="L131" href="#L131">131</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> i = 0; i &lt; urls.size(); i++)
-<a class="jxr_linenumber" name="L132" href="#L132">132</a> 			<strong class="jxr_keyword">if</strong> (urls.get(i).contains(part))
-<a class="jxr_linenumber" name="L133" href="#L133">133</a> 				<strong class="jxr_keyword">return</strong> i;
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 		<strong class="jxr_keyword">return</strong> -1;
-<a class="jxr_linenumber" name="L135" href="#L135">135</a> 	}
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> }
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

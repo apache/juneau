@@ -84,8 +84,8 @@
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>  					<em class="jxr_comment">// Switcher views are built on first selection, so select each before reading its chart.</em>
 <a class="jxr_linenumber" name="L77" href="#L77">77</a>  					Map.of(<span class="jxr_string">"evaluate"</span>, select(<span class="jxr_string">"store-sw"</span>, <span class="jxr_string">"revenue"</span>)),
 <a class="jxr_linenumber" name="L78" href="#L78">78</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, drawn(<span class="jxr_string">"revenue-chart"</span>)),
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  					Map.of(<span class="jxr_string">"evaluate"</span>, select(<span class="jxr_string">"store-sw"</span>, <span class="jxr_string">"orders"</span>)),
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, drawn(<span class="jxr_string">"orders-trend"</span>)),
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  					Map.of(<span class="jxr_string">"evaluate"</span>, select(<span class="jxr_string">"store-sw"</span>, <span class="jxr_string">"deals"</span>)),
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, drawn(<span class="jxr_string">"deals-trend"</span>)),
 <a class="jxr_linenumber" name="L81" href="#L81">81</a>  					Map.of(<span class="jxr_string">"evaluate"</span>, select(<span class="jxr_string">"store-sw"</span>, <span class="jxr_string">"pets.species"</span>)),
 <a class="jxr_linenumber" name="L82" href="#L82">82</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, drawn(<span class="jxr_string">"by-species"</span>)),
 <a class="jxr_linenumber" name="L83" href="#L83">83</a>  					Map.of(<span class="jxr_string">"evaluate"</span>, select(<span class="jxr_string">"store-sw"</span>, <span class="jxr_string">"pets.status"</span>)),
@@ -97,7 +97,7 @@
 <a class="jxr_linenumber" name="L89" href="#L89">89</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, <span class="jxr_string">"!!document.querySelector('.jc-logo-symbol use')"</span>)),
 <a class="jxr_linenumber" name="L90" href="#L90">90</a>  				<span class="jxr_string">"queries"</span>, Map.ofEntries(
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  					Map.entry(<span class="jxr_string">"logoHref"</span>, <span class="jxr_string">"document.querySelector('.jc-logo-symbol use').getAttribute('href')"</span>),
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  					Map.entry(<span class="jxr_string">"trend"</span>, option(<span class="jxr_string">"orders-trend"</span>) + <span class="jxr_string">".series.map(function (s) { return s.name; })"</span>),
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  					Map.entry(<span class="jxr_string">"trend"</span>, option(<span class="jxr_string">"deals-trend"</span>) + <span class="jxr_string">".series.map(function (s) { return s.name; })"</span>),
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  					Map.entry(<span class="jxr_string">"speciesType"</span>, option(<span class="jxr_string">"by-species"</span>) + <span class="jxr_string">".series[0].type"</span>),
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>  					Map.entry(<span class="jxr_string">"statusType"</span>, option(<span class="jxr_string">"by-status"</span>) + <span class="jxr_string">".series[0].type"</span>),
 <a class="jxr_linenumber" name="L95" href="#L95">95</a>  					Map.entry(<span class="jxr_string">"live"</span>, <span class="jxr_string">"window.JuneauConsole.charts.__liveCount()"</span>),
@@ -143,11 +143,11 @@
 <a class="jxr_linenumber" name="L135" href="#L135">135</a> 
 <a class="jxr_linenumber" name="L136" href="#L136">136</a> 	@Test <strong class="jxr_keyword">void</strong> a01_storeChartsDraw() {
 <a class="jxr_linenumber" name="L137" href="#L137">137</a> 		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"store"</span>);
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 		assertList(query(c, <span class="jxr_string">"trend"</span>), <span class="jxr_string">"Placed"</span>, <span class="jxr_string">"Delivered"</span>);
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 		assertList(query(c, <span class="jxr_string">"trend"</span>), <span class="jxr_string">"Created"</span>, <span class="jxr_string">"Won"</span>);
 <a class="jxr_linenumber" name="L139" href="#L139">139</a> 		assertString(<span class="jxr_string">"pie"</span>, query(c, <span class="jxr_string">"speciesType"</span>));
 <a class="jxr_linenumber" name="L140" href="#L140">140</a> 		assertString(<span class="jxr_string">"bar"</span>, query(c, <span class="jxr_string">"statusType"</span>));
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		<em class="jxr_comment">// Revenue, orders and the three pets views: a view the switcher has built stays alive when hidden.</em>
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		assertEquals(5, ((Number)query(c, <span class="jxr_string">"live"</span>)).intValue());
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		<em class="jxr_comment">// Revenue, deals and the three pets views: a view the switcher has built stays alive when hidden.</em>
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 		assertEquals(6, ((Number)query(c, <span class="jxr_string">"live"</span>)).intValue());
 <a class="jxr_linenumber" name="L143" href="#L143">143</a> 	}
 <a class="jxr_linenumber" name="L144" href="#L144">144</a> 
 <a class="jxr_linenumber" name="L145" href="#L145">145</a> 	@Test <strong class="jxr_keyword">void</strong> a02_headerDrawsThePawPrintLogo() {

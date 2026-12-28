@@ -45,7 +45,7 @@
 <span class="source-line-no">032</span><span id="line-32"> * {@code juneau-renders.js} registry looks up {@link #id} and invokes the matching renderer, passing the</span>
 <span class="source-line-no">033</span><span id="line-33"> * {@link #meta} map through as per-column context (and painting {@link #popover}, when present, from row data</span>
 <span class="source-line-no">034</span><span id="line-34"> * already on the client).  Typed factories exist for the renderers that take structured metadata:</span>
-<span class="source-line-no">035</span><span id="line-35"> * {@link #progress(int)}, {@link #pill(String)} and {@link #spark()}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})</span>
+<span class="source-line-no">035</span><span id="line-35"> * {@link #progress(int)}, {@link #pill(String)}, {@link #spark()} and {@link #editSelect(String,String)}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})</span>
 <span class="source-line-no">036</span><span id="line-36"> * honor {@code meta.popup}: {@code off} disables the local/California hover popup; {@code ts-zulu} defaults</span>
 <span class="source-line-no">037</span><span id="line-37"> * the popup on, {@code datetime} defaults it off.</span>
 <span class="source-line-no">038</span><span id="line-38"> *</span>
@@ -484,18 +484,116 @@
 <span class="source-line-no">471</span><span id="line-471">      return meta("maxPoints", value);</span>
 <span class="source-line-no">472</span><span id="line-472">   }</span>
 <span class="source-line-no">473</span><span id="line-473"></span>
-<span class="source-line-no">474</span><span id="line-474">   private static final Set&lt;String&gt; SPARK_KINDS = new LinkedHashSet&lt;&gt;(List.of("line", "area", "bar"));</span>
-<span class="source-line-no">475</span><span id="line-475"></span>
-<span class="source-line-no">476</span><span id="line-476">   /** A whole-number bound goes on the wire as an integer ({@code 0}, not {@code 0.0}). */</span>
-<span class="source-line-no">477</span><span id="line-477">   private static Number bound(double value) {</span>
-<span class="source-line-no">478</span><span id="line-478">      return value == Math.rint(value) &amp;&amp; Math.abs(value) &lt; 1e15 ? (Number)Long.valueOf((long)value) : (Number)Double.valueOf(value);</span>
-<span class="source-line-no">479</span><span id="line-479">   }</span>
-<span class="source-line-no">480</span><span id="line-480"></span>
-<span class="source-line-no">481</span><span id="line-481">   private void requireSpark(String method) {</span>
-<span class="source-line-no">482</span><span id="line-482">      if (! eq(id, "spark"))</span>
-<span class="source-line-no">483</span><span id="line-483">         throw new IllegalStateException(method + "(...) is only valid on a spark renderer, not '" + id + "'");</span>
-<span class="source-line-no">484</span><span id="line-484">   }</span>
-<span class="source-line-no">485</span><span id="line-485">}</span>
+<span class="source-line-no">474</span><span id="line-474">   /**</span>
+<span class="source-line-no">475</span><span id="line-475">    * Creates an {@code edit} renderer whose pencil swaps the cell for a drop-down and commits through a row action.</span>
+<span class="source-line-no">476</span><span id="line-476">    *</span>
+<span class="source-line-no">477</span><span id="line-477">    * &lt;p&gt;</span>
+<span class="source-line-no">478</span><span id="line-478">    * Emits {@code {id:"edit", meta:{action, column, input:"select"}}}.  The pencil shows only on rows where the action's</span>
+<span class="source-line-no">479</span><span id="line-479">    * {@code visibleWhen} passes, and is disabled with the reason when its {@code enabledWhen} fails; the commit sends</span>
+<span class="source-line-no">480</span><span id="line-480">    * {@code {fields:{&lt;column&gt;:&lt;chosen value&gt;}}} through the action, and a server refusal stays in the editor.  Chain</span>
+<span class="source-line-no">481</span><span id="line-481">    * {@link #options(String...)} or {@link #options(Map)} for one list shared by every row, and</span>
+<span class="source-line-no">482</span><span id="line-482">    * {@link #optionsField(String)} for a list that comes from each row.</span>
+<span class="source-line-no">483</span><span id="line-483">    *</span>
+<span class="source-line-no">484</span><span id="line-484">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">485</span><span id="line-485">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">486</span><span id="line-486">    *    &lt;jc&gt;// Renders as {id:"edit",meta:{action:"set-stage",column:"stage",input:"select",optionsField:"stageOptions"}}.&lt;/jc&gt;</span>
+<span class="source-line-no">487</span><span id="line-487">    *    Render &lt;jv&gt;r&lt;/jv&gt; = Render.&lt;jsm&gt;editSelect&lt;/jsm&gt;(&lt;js&gt;"set-stage"&lt;/js&gt;, &lt;js&gt;"stage"&lt;/js&gt;).optionsField(&lt;js&gt;"stageOptions"&lt;/js&gt;);</span>
+<span class="source-line-no">488</span><span id="line-488">    * &lt;/p&gt;</span>
+<span class="source-line-no">489</span><span id="line-489">    *</span>
+<span class="source-line-no">490</span><span id="line-490">    * @param action The {@code rowActions} id the edit commits through.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">491</span><span id="line-491">    * @param column The row field the chosen value is sent as.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">492</span><span id="line-492">    * @return A new {@link Render}.</span>
+<span class="source-line-no">493</span><span id="line-493">    */</span>
+<span class="source-line-no">494</span><span id="line-494">   public static Render editSelect(String action, String column) {</span>
+<span class="source-line-no">495</span><span id="line-495">      if (ib(action) || ib(column))</span>
+<span class="source-line-no">496</span><span id="line-496">         throw iaex("editSelect(action, column) requires a non-blank action and column");</span>
+<span class="source-line-no">497</span><span id="line-497">      return of("edit").meta("action", action).meta("column", column).meta("input", "select");</span>
+<span class="source-line-no">498</span><span id="line-498">   }</span>
+<span class="source-line-no">499</span><span id="line-499"></span>
+<span class="source-line-no">500</span><span id="line-500">   /**</span>
+<span class="source-line-no">501</span><span id="line-501">    * Sets the list every row of an {@code edit} select offers; each value is also its label.</span>
+<span class="source-line-no">502</span><span id="line-502">    *</span>
+<span class="source-line-no">503</span><span id="line-503">    * &lt;p&gt;</span>
+<span class="source-line-no">504</span><span id="line-504">    * Emits {@code meta.options} as an array of strings.  A row's own list (see {@link #optionsField(String)}) wins over</span>
+<span class="source-line-no">505</span><span id="line-505">    * this one.</span>
+<span class="source-line-no">506</span><span id="line-506">    *</span>
+<span class="source-line-no">507</span><span id="line-507">    * @param values The values, in display order.  Must not be empty, and must not hold a &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">508</span><span id="line-508">    * @return This object.</span>
+<span class="source-line-no">509</span><span id="line-509">    * @throws IllegalStateException If this is not an {@code edit} renderer.</span>
+<span class="source-line-no">510</span><span id="line-510">    * @throws IllegalArgumentException If {@code values} is empty or holds a &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">511</span><span id="line-511">    */</span>
+<span class="source-line-no">512</span><span id="line-512">   public Render options(String...values) {</span>
+<span class="source-line-no">513</span><span id="line-513">      requireEdit("options");</span>
+<span class="source-line-no">514</span><span id="line-514">      if (values == null || values.length == 0 || Arrays.stream(values).anyMatch(Objects::isNull))</span>
+<span class="source-line-no">515</span><span id="line-515">         throw iaex("options(values) requires at least one value and no nulls");</span>
+<span class="source-line-no">516</span><span id="line-516">      return meta("options", List.of(values));</span>
+<span class="source-line-no">517</span><span id="line-517">   }</span>
+<span class="source-line-no">518</span><span id="line-518"></span>
+<span class="source-line-no">519</span><span id="line-519">   /**</span>
+<span class="source-line-no">520</span><span id="line-520">    * Sets the list every row of an {@code edit} select offers, with a label for each value.</span>
+<span class="source-line-no">521</span><span id="line-521">    *</span>
+<span class="source-line-no">522</span><span id="line-522">    * &lt;p&gt;</span>
+<span class="source-line-no">523</span><span id="line-523">    * Emits {@code meta.options} as an array of {@code {value, label}} pairs, in the map's iteration order: the editor</span>
+<span class="source-line-no">524</span><span id="line-524">    * shows the label and sends the value.  Use a {@link LinkedHashMap} to keep an order.</span>
+<span class="source-line-no">525</span><span id="line-525">    *</span>
+<span class="source-line-no">526</span><span id="line-526">    * @param valuesToLabels The value-to-label pairs.  Must not be empty, and must not hold a &lt;jk&gt;null&lt;/jk&gt; value or label.</span>
+<span class="source-line-no">527</span><span id="line-527">    * @return This object.</span>
+<span class="source-line-no">528</span><span id="line-528">    * @throws IllegalStateException If this is not an {@code edit} renderer.</span>
+<span class="source-line-no">529</span><span id="line-529">    * @throws IllegalArgumentException If the map is empty or holds a &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">530</span><span id="line-530">    */</span>
+<span class="source-line-no">531</span><span id="line-531">   public Render options(Map&lt;String,String&gt; valuesToLabels) {</span>
+<span class="source-line-no">532</span><span id="line-532">      requireEdit("options");</span>
+<span class="source-line-no">533</span><span id="line-533">      if (valuesToLabels == null || valuesToLabels.isEmpty())</span>
+<span class="source-line-no">534</span><span id="line-534">         throw iaex("options(map) requires at least one value");</span>
+<span class="source-line-no">535</span><span id="line-535">      var list = new ArrayList&lt;Map&lt;String,Object&gt;&gt;();</span>
+<span class="source-line-no">536</span><span id="line-536">      for (var e : valuesToLabels.entrySet()) {</span>
+<span class="source-line-no">537</span><span id="line-537">         if (e.getKey() == null || e.getValue() == null)</span>
+<span class="source-line-no">538</span><span id="line-538">            throw iaex("options(map) must not hold a null value or label");</span>
+<span class="source-line-no">539</span><span id="line-539">         var pair = new LinkedHashMap&lt;String,Object&gt;();</span>
+<span class="source-line-no">540</span><span id="line-540">         pair.put("value", e.getKey());</span>
+<span class="source-line-no">541</span><span id="line-541">         pair.put("label", e.getValue());</span>
+<span class="source-line-no">542</span><span id="line-542">         list.add(pair);</span>
+<span class="source-line-no">543</span><span id="line-543">      }</span>
+<span class="source-line-no">544</span><span id="line-544">      return meta("options", list);</span>
+<span class="source-line-no">545</span><span id="line-545">   }</span>
+<span class="source-line-no">546</span><span id="line-546"></span>
+<span class="source-line-no">547</span><span id="line-547">   /**</span>
+<span class="source-line-no">548</span><span id="line-548">    * Names the row field that holds the list this row's {@code edit} select offers.</span>
+<span class="source-line-no">549</span><span id="line-549">    *</span>
+<span class="source-line-no">550</span><span id="line-550">    * &lt;p&gt;</span>
+<span class="source-line-no">551</span><span id="line-551">    * Emits {@code meta.optionsField}.  The field holds an array of strings or {@code {value, label}} pairs, so each row</span>
+<span class="source-line-no">552</span><span id="line-552">    * can offer its own choices.  A row whose field holds an empty array shows no pencil at all, and a row without the</span>
+<span class="source-line-no">553</span><span id="line-553">    * field falls back to the shared {@link #options(String...) options}.</span>
+<span class="source-line-no">554</span><span id="line-554">    *</span>
+<span class="source-line-no">555</span><span id="line-555">    * @param rowField The row field name.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">556</span><span id="line-556">    * @return This object.</span>
+<span class="source-line-no">557</span><span id="line-557">    * @throws IllegalStateException If this is not an {@code edit} renderer.</span>
+<span class="source-line-no">558</span><span id="line-558">    * @throws IllegalArgumentException If {@code rowField} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">559</span><span id="line-559">    */</span>
+<span class="source-line-no">560</span><span id="line-560">   public Render optionsField(String rowField) {</span>
+<span class="source-line-no">561</span><span id="line-561">      requireEdit("optionsField");</span>
+<span class="source-line-no">562</span><span id="line-562">      if (ib(rowField))</span>
+<span class="source-line-no">563</span><span id="line-563">         throw iaex("optionsField(rowField) requires a non-blank row field");</span>
+<span class="source-line-no">564</span><span id="line-564">      return meta("optionsField", rowField);</span>
+<span class="source-line-no">565</span><span id="line-565">   }</span>
+<span class="source-line-no">566</span><span id="line-566"></span>
+<span class="source-line-no">567</span><span id="line-567">   private void requireEdit(String method) {</span>
+<span class="source-line-no">568</span><span id="line-568">      if (! eq(id, "edit"))</span>
+<span class="source-line-no">569</span><span id="line-569">         throw new IllegalStateException(method + "(...) is only valid on an edit renderer, not '" + id + "'");</span>
+<span class="source-line-no">570</span><span id="line-570">   }</span>
+<span class="source-line-no">571</span><span id="line-571"></span>
+<span class="source-line-no">572</span><span id="line-572">   private static final Set&lt;String&gt; SPARK_KINDS = new LinkedHashSet&lt;&gt;(List.of("line", "area", "bar"));</span>
+<span class="source-line-no">573</span><span id="line-573"></span>
+<span class="source-line-no">574</span><span id="line-574">   /** A whole-number bound goes on the wire as an integer ({@code 0}, not {@code 0.0}). */</span>
+<span class="source-line-no">575</span><span id="line-575">   private static Number bound(double value) {</span>
+<span class="source-line-no">576</span><span id="line-576">      return value == Math.rint(value) &amp;&amp; Math.abs(value) &lt; 1e15 ? (Number)Long.valueOf((long)value) : (Number)Double.valueOf(value);</span>
+<span class="source-line-no">577</span><span id="line-577">   }</span>
+<span class="source-line-no">578</span><span id="line-578"></span>
+<span class="source-line-no">579</span><span id="line-579">   private void requireSpark(String method) {</span>
+<span class="source-line-no">580</span><span id="line-580">      if (! eq(id, "spark"))</span>
+<span class="source-line-no">581</span><span id="line-581">         throw new IllegalStateException(method + "(...) is only valid on a spark renderer, not '" + id + "'");</span>
+<span class="source-line-no">582</span><span id="line-582">   }</span>
+<span class="source-line-no">583</span><span id="line-583">}</span>
 
 
 

@@ -287,7 +287,7 @@
 <a class="jxr_linenumber" name="L279" href="#L279">279</a> 	}
 <a class="jxr_linenumber" name="L280" href="#L280">280</a> 
 <a class="jxr_linenumber" name="L281" href="#L281">281</a> 	@Test <strong class="jxr_keyword">void</strong> i04_confirmBulkAction_prefersWindowDialogsConfirm_fallsBackToBuiltIn() <strong class="jxr_keyword">throws</strong> Exception {
-<a class="jxr_linenumber" name="L282" href="#L282">282</a> 		<strong class="jxr_keyword">var</strong> fn = functionBody(viewsJs(), <span class="jxr_string">"function confirmBulkAction("</span>);
+<a class="jxr_linenumber" name="L282" href="#L282">282</a> 		<strong class="jxr_keyword">var</strong> fn = functionBody(viewsJs(), <span class="jxr_string">"function openBulkConfirm("</span>);
 <a class="jxr_linenumber" name="L283" href="#L283">283</a> 		assertTrue(fn.contains(<span class="jxr_string">"window.JuneauViews?.dialogs?.confirm"</span>), fn);
 <a class="jxr_linenumber" name="L284" href="#L284">284</a> 		assertTrue(fn.contains(<span class="jxr_string">"buildFallbackConfirmModal("</span>), fn);
 <a class="jxr_linenumber" name="L285" href="#L285">285</a> 		assertTrue(functionBody(viewsJs(), <span class="jxr_string">"function buildFallbackConfirmModal("</span>).contains(<span class="jxr_string">"pushLayer"</span>));
@@ -338,7 +338,7 @@
 <a class="jxr_linenumber" name="L330" href="#L330">330</a> 	@Test <strong class="jxr_keyword">void</strong> j06_aggregateTransportFailure_raisesEJS26() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L331" href="#L331">331</a> 		<strong class="jxr_keyword">var</strong> fn = functionBody(viewsJs(), <span class="jxr_string">"async function submitAggregateBulk("</span>);
 <a class="jxr_linenumber" name="L332" href="#L332">332</a> 		assertTrue(fn.contains(<span class="jxr_string">"E-JS-26"</span>), fn);
-<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		assertTrue(fn.contains(<span class="jxr_string">"JSON.stringify({ ids: ids, idempotencyKey: idempotencyKey })"</span>), fn);
+<a class="jxr_linenumber" name="L333" href="#L333">333</a> 		assertTrue(fn.contains(<span class="jxr_string">"{ ids: ids, idempotencyKey: idempotencyKey }"</span>), fn);
 <a class="jxr_linenumber" name="L334" href="#L334">334</a> 	}
 <a class="jxr_linenumber" name="L335" href="#L335">335</a> 
 <a class="jxr_linenumber" name="L336" href="#L336">336</a> 	@Test <strong class="jxr_keyword">void</strong> j07_aggregateNonBulkResultResponse_raisesEJS27() <strong class="jxr_keyword">throws</strong> Exception {

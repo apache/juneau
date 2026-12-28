@@ -55,7 +55,7 @@
 <a class="jxr_linenumber" name="L47" href="#L47">47</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String PARAM = <span class="jxr_string">"lang"</span>;
 <a class="jxr_linenumber" name="L48" href="#L48">48</a>  
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  	<em class="jxr_javadoccomment">/** The languages offered, keyed by BCP 47 tag, in the order the switcher lists them. */</em>
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Map&lt;String,String&gt; CHOICES = choices();
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Map&lt;String,String&gt; CHOICES = Collections.unmodifiableMap(choices());
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  
 <a class="jxr_linenumber" name="L52" href="#L52">52</a>  	<strong class="jxr_keyword">private</strong> <a name="PetstoreLanguage" href="../../../../../org/apache/juneau/petstore/console/PetstoreLanguage.html#PetstoreLanguage">PetstoreLanguage</a>() {}
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  
@@ -72,7 +72,7 @@
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  		m.put(<span class="jxr_string">"ru"</span>, <span class="jxr_string">"Russian"</span>);
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  		m.put(<span class="jxr_string">"ar"</span>, <span class="jxr_string">"Arabic"</span>);
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  		m.put(<span class="jxr_string">"he"</span>, <span class="jxr_string">"Hebrew"</span>);
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">return</strong> Collections.unmodifiableMap(m);
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  		<strong class="jxr_keyword">return</strong> m;
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  	}
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  	<em class="jxr_javadoccomment">/**</em>
@@ -130,10 +130,11 @@
 <a class="jxr_linenumber" name="L122" href="#L122">122</a> 			<strong class="jxr_keyword">var</strong> c = <strong class="jxr_keyword">new</strong> Cookie(COOKIE, tag);
 <a class="jxr_linenumber" name="L123" href="#L123">123</a> 			c.setPath(PetstoreConsoleBoundary.PATH);
 <a class="jxr_linenumber" name="L124" href="#L124">124</a> 			c.setHttpOnly(<strong class="jxr_keyword">true</strong>);
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 			res.addCookie(c);
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 		}
-<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	}
-<a class="jxr_linenumber" name="L128" href="#L128">128</a> }
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 			c.setSecure(req.isSecure());
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 			res.addCookie(c);
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 		}
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 	}
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

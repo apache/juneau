@@ -78,19 +78,28 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-48">PetstoreSeed</a></span>
+<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-56">PetstoreSeed</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Deterministic demo data for the petstore console: about 500 pets, 2,000 orders, 50 users and 300 audit rows,
- generated from a fixed <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link"><code>Random</code></a> seed and a fixed <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link"><code>Clock</code></a> so tests and screenshots are repeatable.
+<div class="block">Deterministic demo data for the petstore console: pets, accounts, contacts, deals with their lines, activities and
+ audit rows, generated from a fixed <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link"><code>Random</code></a> seed and a fixed <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link"><code>Clock</code></a> so tests and screenshots are repeatable.
 
  <p>
- The classic rows a <code>new PetStore()</code> loads (pets 1-9, orders 101-103, three users) stay first with their ids;
- generated rows follow.  Both runners seed this way on startup.
+ The classic rows a <code>new PetStore()</code> loads (pets 1-9, accounts 1-3, contacts 1-5, deals 101-103 with their lines
+ and five activities) stay first with their ids; generated rows follow.  Every count in a <a href="SeedScale.html" title="enum class in org.apache.juneau.petstore.console.data"><code>SeedScale</code></a> is a
+ total that includes the classic rows.  Both runners seed this way on startup.
+
+ <p>
+ Each generated WON deal is built open and then moved to WON through <a href="../../service/PetStore.html#setStage(long,org.apache.juneau.petstore.dto.DealStage,java.lang.String)"><code>PetStore.setStage(long, org.apache.juneau.petstore.dto.DealStage, java.lang.String)</code></a>, so the stock rule
+ applies to seeded data exactly as it does to live data.  Its lines draw only from generated pets with enough stock
+ left.  When no pet of the account's usual species has enough, the deal stays open in NEGOTIATION instead.
 
  <h2 class='section'>Example:</h2>
  <p class='bjava'>
-   <jc>// Default seed and clock (what the runners use).</jc>
+   <jc>// Default seed, scale and clock (what the runners use).</jc>
    PetStore <jv>store</jv> = PetstoreSeed.<jsm>create</jsm>().populate(<jk>new</jk> PetStore());
+
+   <jc>// A tenth of the rows, as the tests use.</jc>
+   PetStore <jv>small</jv> = PetstoreSeed.<jsm>create</jsm>().scale(SeedScale.<jsf>SMALL</jsf>).populate(<jk>new</jk> PetStore());
 
    <jc>// A different but still repeatable data set.</jc>
    PetStore <jv>other</jv> = PetstoreSeed.<jsm>create</jsm>()
@@ -110,40 +119,25 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#AUDIT" class="member-name-link">AUDIT</a></code></div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_CLOCK" class="member-name-link">DEFAULT_CLOCK</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Audit rows written by <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#DEFAULT_CLOCK" class="member-name-link">DEFAULT_CLOCK</a></code></div>
-<div class="col-last odd-row-color">
 <div class="block">Default clock: fixed at 2026-10-01T12:00:00Z, UTC.</div>
 </div>
-<div class="col-first even-row-color"><code>static final long</code></div>
-<div class="col-second even-row-color"><code><a href="#DEFAULT_SEED" class="member-name-link">DEFAULT_SEED</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final long</code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT_SEED" class="member-name-link">DEFAULT_SEED</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Default random seed.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#FIXED_NOW_ENV" class="member-name-link">FIXED_NOW_ENV</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#FIXED_NOW_ENV" class="member-name-link">FIXED_NOW_ENV</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Environment variable that pins the petstore's "now"; see <a href="#fixedNowClock()"><code>fixedNowClock()</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#ORDERS" class="member-name-link">ORDERS</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Total orders after <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#PETS" class="member-name-link">PETS</a></code></div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#OWNERS" class="member-name-link">OWNERS</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Total pets after <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#USERS" class="member-name-link">USERS</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Total users after <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
+<div class="block">The record owners: six sales reps and two managers.</div>
 </div>
 </div>
 </section>
@@ -182,6 +176,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#randomSeed(long)" class="member-name-link">randomSeed</a><wbr>(long&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SeedScale.html" title="enum class in org.apache.juneau.petstore.console.data">SeedScale</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scale()" class="member-name-link">scale</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scale(org.apache.juneau.petstore.console.data.SeedScale)" class="member-name-link">scale</a><wbr>(<a href="SeedScale.html" title="enum class in org.apache.juneau.petstore.console.data">SeedScale</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -202,7 +202,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_SEED">
 <h3>DEFAULT_SEED</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-51">DEFAULT_SEED</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-62">DEFAULT_SEED</a></span></div>
 <div class="block">Default random seed.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -217,14 +217,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="DEFAULT_CLOCK">
 <h3>DEFAULT_CLOCK</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-54">DEFAULT_CLOCK</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-65">DEFAULT_CLOCK</a></span></div>
 <div class="block">Default clock: fixed at 2026-10-01T12:00:00Z, UTC.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="FIXED_NOW_ENV">
 <h3>FIXED_NOW_ENV</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-57">FIXED_NOW_ENV</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-68">FIXED_NOW_ENV</a></span></div>
 <div class="block">Environment variable that pins the petstore's "now"; see <a href="#fixedNowClock()"><code>fixedNowClock()</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -237,63 +237,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="PETS">
-<h3>PETS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-60">PETS</a></span></div>
-<div class="block">Total pets after <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../../../../../constant-values.html#org.apache.juneau.petstore.console.data.PetstoreSeed.PETS">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="ORDERS">
-<h3>ORDERS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-62">ORDERS</a></span></div>
-<div class="block">Total orders after <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../../../../../constant-values.html#org.apache.juneau.petstore.console.data.PetstoreSeed.ORDERS">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="USERS">
-<h3>USERS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-64">USERS</a></span></div>
-<div class="block">Total users after <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../../../../../constant-values.html#org.apache.juneau.petstore.console.data.PetstoreSeed.USERS">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="AUDIT">
-<h3>AUDIT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-66">AUDIT</a></span></div>
-<div class="block">Audit rows written by <a href="#populate(org.apache.juneau.petstore.service.PetStore)"><code>populate(PetStore)</code></a>.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../../../../../constant-values.html#org.apache.juneau.petstore.console.data.PetstoreSeed.AUDIT">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
+<section class="detail" id="OWNERS">
+<h3>OWNERS</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-71">OWNERS</a></span></div>
+<div class="block">The record owners: six sales reps and two managers.</div>
 </section>
 </li>
 </ul>
@@ -307,17 +254,17 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create()">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-84">create</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-113">create</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>A new seed builder with the default seed and clock.</dd>
+<dd>A new seed builder with the default seed, scale and clock.</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="randomSeed(long)">
 <h3>randomSeed</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-92">randomSeed</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-121">randomSeed</a></span><wbr><span class="parameters">(long&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link"><code>Random</code></a> seed.</dd>
@@ -327,9 +274,31 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="scale(org.apache.juneau.petstore.console.data.SeedScale)">
+<h3>scale</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-130">scale</a></span><wbr><span class="parameters">(<a href="SeedScale.html" title="enum class in org.apache.juneau.petstore.console.data">SeedScale</a>&nbsp;value)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - How many rows to generate.  Must not be <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="scale()">
+<h3>scale</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SeedScale.html" title="enum class in org.apache.juneau.petstore.console.data">SeedScale</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-136">scale</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>How many rows this builder generates.  <a href="SeedScale.html#FULL"><code>SeedScale.FULL</code></a> unless set.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="fixedNowClock()">
 <h3>fixedNowClock</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-103">fixedNowClock</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-146">fixedNowClock</a></span>()</div>
 <div class="block">The clock the <a href="#FIXED_NOW_ENV">"PETSTORE_FIXED_NOW"</a> environment variable pins "now" to, so screenshots of the day-relative store
  and jobs pages repeat from run to run.</div>
 <dl class="notes">
@@ -341,7 +310,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="now()">
 <h3>now</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-108">now</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-151">now</a></span>()</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The pinned "now" when <a href="#FIXED_NOW_ENV">"PETSTORE_FIXED_NOW"</a> is set, else the current instant.</dd>
@@ -351,10 +320,10 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="clock(java.time.Clock)">
 <h3>clock</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-129">clock</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PetstoreSeed.html" title="class in org.apache.juneau.petstore.console.data">PetstoreSeed</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-172">clock</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;value)</span></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>value</code> - The clock that dates orders and audit rows.  Must not be <jk>null</jk>.</dd>
+<dd><code>value</code> - The clock that dates deals, activities and audit rows.  Must not be <jk>null</jk>.</dd>
 <dt>Returns:</dt>
 <dd>This object.</dd>
 </dl>
@@ -363,7 +332,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="populate(org.apache.juneau.petstore.service.PetStore)">
 <h3>populate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-141">populate</a></span><wbr><span class="parameters">(<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&nbsp;store)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/data/PetstoreSeed.html#line-184">populate</a></span><wbr><span class="parameters">(<a href="../../service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a>&nbsp;store)</span></div>
 <div class="block">Adds the generated rows to a store that holds only the classic rows.</div>
 <dl class="notes">
 <dt>Parameters:</dt>

@@ -96,7 +96,7 @@
 <span class="source-line-no">083</span><span id="line-83"> *    &lt;li class='jc'&gt;{@link IdempotencyKey}</span>
 <span class="source-line-no">084</span><span id="line-84"> * &lt;/ul&gt;</span>
 <span class="source-line-no">085</span><span id="line-85"> */</span>
-<span class="source-line-no">086</span><span id="line-86">@BeanType(properties="contractVersion,outcome,replay,refusalCode,message,row,resultForm")</span>
+<span class="source-line-no">086</span><span id="line-86">@BeanType(properties="contractVersion,outcome,replay,refusalCode,message,row,resultForm,navigateTo")</span>
 <span class="source-line-no">087</span><span id="line-87">@SuppressWarnings({</span>
 <span class="source-line-no">088</span><span id="line-88">   "java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).</span>
 <span class="source-line-no">089</span><span id="line-89">})</span>
@@ -208,144 +208,170 @@
 <span class="source-line-no">195</span><span id="line-195">   public String resultForm;</span>
 <span class="source-line-no">196</span><span id="line-196"></span>
 <span class="source-line-no">197</span><span id="line-197">   /**</span>
-<span class="source-line-no">198</span><span id="line-198">    * Starts a {@link Outcome#SUCCESS success} result carrying the authoritative row read back from the remote system.</span>
-<span class="source-line-no">199</span><span id="line-199">    *</span>
-<span class="source-line-no">200</span><span id="line-200">    * @param row The authoritative row payload to re-render from.  Can be &lt;jk&gt;null&lt;/jk&gt; (e.g. a navigate/redraw</span>
-<span class="source-line-no">201</span><span id="line-201">    *    action that carries no row).</span>
-<span class="source-line-no">202</span><span id="line-202">    * @return A new {@link ActionResult}.</span>
-<span class="source-line-no">203</span><span id="line-203">    */</span>
-<span class="source-line-no">204</span><span id="line-204">   public static ActionResult success(Object row) {</span>
-<span class="source-line-no">205</span><span id="line-205">      var r = new ActionResult();</span>
-<span class="source-line-no">206</span><span id="line-206">      r.outcome = Outcome.SUCCESS.wire();</span>
-<span class="source-line-no">207</span><span id="line-207">      r.row = row;</span>
-<span class="source-line-no">208</span><span id="line-208">      return r;</span>
-<span class="source-line-no">209</span><span id="line-209">   }</span>
-<span class="source-line-no">210</span><span id="line-210"></span>
-<span class="source-line-no">211</span><span id="line-211">   /**</span>
-<span class="source-line-no">212</span><span id="line-212">    * Readability alias for {@link #success(Object) success(null)} &amp;mdash; a {@link Outcome#SUCCESS success} result</span>
-<span class="source-line-no">213</span><span id="line-213">    * that carries no row (e.g. a delete, or a navigate/redraw action).</span>
-<span class="source-line-no">214</span><span id="line-214">    *</span>
-<span class="source-line-no">215</span><span id="line-215">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">216</span><span id="line-216">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">217</span><span id="line-217">    *    &lt;jc&gt;// Equivalent to ActionResult.success(null).message(...)&lt;/jc&gt;</span>
-<span class="source-line-no">218</span><span id="line-218">    *    &lt;jk&gt;return&lt;/jk&gt; ActionResult.&lt;jsm&gt;ok&lt;/jsm&gt;().message(&lt;js&gt;"Deleted"&lt;/js&gt;);</span>
-<span class="source-line-no">219</span><span id="line-219">    * &lt;/p&gt;</span>
-<span class="source-line-no">220</span><span id="line-220">    *</span>
-<span class="source-line-no">221</span><span id="line-221">    * @return A new {@link ActionResult}.</span>
-<span class="source-line-no">222</span><span id="line-222">    */</span>
-<span class="source-line-no">223</span><span id="line-223">   public static ActionResult ok() {</span>
-<span class="source-line-no">224</span><span id="line-224">      return success(null);</span>
-<span class="source-line-no">225</span><span id="line-225">   }</span>
-<span class="source-line-no">226</span><span id="line-226"></span>
-<span class="source-line-no">227</span><span id="line-227">   /**</span>
-<span class="source-line-no">228</span><span id="line-228">    * Readability alias for {@link #success(Object)}.</span>
-<span class="source-line-no">229</span><span id="line-229">    *</span>
-<span class="source-line-no">230</span><span id="line-230">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
-<span class="source-line-no">231</span><span id="line-231">    * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">232</span><span id="line-232">    *    &lt;jk&gt;return&lt;/jk&gt; ActionResult.&lt;jsm&gt;ok&lt;/jsm&gt;(&lt;jv&gt;store&lt;/jv&gt;.updatePet(&lt;jv&gt;pet&lt;/jv&gt;)).message(&lt;js&gt;"Saved"&lt;/js&gt;);</span>
-<span class="source-line-no">233</span><span id="line-233">    * &lt;/p&gt;</span>
-<span class="source-line-no">234</span><span id="line-234">    *</span>
-<span class="source-line-no">235</span><span id="line-235">    * @param row The authoritative row payload to re-render from.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">236</span><span id="line-236">    * @return A new {@link ActionResult}.</span>
-<span class="source-line-no">237</span><span id="line-237">    */</span>
-<span class="source-line-no">238</span><span id="line-238">   public static ActionResult ok(Object row) {</span>
-<span class="source-line-no">239</span><span id="line-239">      return success(row);</span>
-<span class="source-line-no">240</span><span id="line-240">   }</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">   /**</span>
-<span class="source-line-no">243</span><span id="line-243">    * Starts a {@link Outcome#FAILURE failure} result.</span>
+<span class="source-line-no">198</span><span id="line-198">    * The same-origin path the runtime navigates to when the action is declared {@link RowAction.OnSuccess#NAVIGATE navigate};</span>
+<span class="source-line-no">199</span><span id="line-199">    * omitted from the wire when unset.</span>
+<span class="source-line-no">200</span><span id="line-200">    *</span>
+<span class="source-line-no">201</span><span id="line-201">    * &lt;p&gt;</span>
+<span class="source-line-no">202</span><span id="line-202">    * Honored on {@link Outcome#SUCCESS success} only.  The runtime checks the path again before it moves the page,</span>
+<span class="source-line-no">203</span><span id="line-203">    * and redraws the table instead when the path is missing or is not same-origin.</span>
+<span class="source-line-no">204</span><span id="line-204">    */</span>
+<span class="source-line-no">205</span><span id="line-205">   public String navigateTo;</span>
+<span class="source-line-no">206</span><span id="line-206"></span>
+<span class="source-line-no">207</span><span id="line-207">   /**</span>
+<span class="source-line-no">208</span><span id="line-208">    * Starts a {@link Outcome#SUCCESS success} result carrying the authoritative row read back from the remote system.</span>
+<span class="source-line-no">209</span><span id="line-209">    *</span>
+<span class="source-line-no">210</span><span id="line-210">    * @param row The authoritative row payload to re-render from.  Can be &lt;jk&gt;null&lt;/jk&gt; (e.g. a navigate/redraw</span>
+<span class="source-line-no">211</span><span id="line-211">    *    action that carries no row).</span>
+<span class="source-line-no">212</span><span id="line-212">    * @return A new {@link ActionResult}.</span>
+<span class="source-line-no">213</span><span id="line-213">    */</span>
+<span class="source-line-no">214</span><span id="line-214">   public static ActionResult success(Object row) {</span>
+<span class="source-line-no">215</span><span id="line-215">      var r = new ActionResult();</span>
+<span class="source-line-no">216</span><span id="line-216">      r.outcome = Outcome.SUCCESS.wire();</span>
+<span class="source-line-no">217</span><span id="line-217">      r.row = row;</span>
+<span class="source-line-no">218</span><span id="line-218">      return r;</span>
+<span class="source-line-no">219</span><span id="line-219">   }</span>
+<span class="source-line-no">220</span><span id="line-220"></span>
+<span class="source-line-no">221</span><span id="line-221">   /**</span>
+<span class="source-line-no">222</span><span id="line-222">    * Readability alias for {@link #success(Object) success(null)} &amp;mdash; a {@link Outcome#SUCCESS success} result</span>
+<span class="source-line-no">223</span><span id="line-223">    * that carries no row (e.g. a delete, or a navigate/redraw action).</span>
+<span class="source-line-no">224</span><span id="line-224">    *</span>
+<span class="source-line-no">225</span><span id="line-225">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">226</span><span id="line-226">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">227</span><span id="line-227">    *    &lt;jc&gt;// Equivalent to ActionResult.success(null).message(...)&lt;/jc&gt;</span>
+<span class="source-line-no">228</span><span id="line-228">    *    &lt;jk&gt;return&lt;/jk&gt; ActionResult.&lt;jsm&gt;ok&lt;/jsm&gt;().message(&lt;js&gt;"Deleted"&lt;/js&gt;);</span>
+<span class="source-line-no">229</span><span id="line-229">    * &lt;/p&gt;</span>
+<span class="source-line-no">230</span><span id="line-230">    *</span>
+<span class="source-line-no">231</span><span id="line-231">    * @return A new {@link ActionResult}.</span>
+<span class="source-line-no">232</span><span id="line-232">    */</span>
+<span class="source-line-no">233</span><span id="line-233">   public static ActionResult ok() {</span>
+<span class="source-line-no">234</span><span id="line-234">      return success(null);</span>
+<span class="source-line-no">235</span><span id="line-235">   }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">   /**</span>
+<span class="source-line-no">238</span><span id="line-238">    * Readability alias for {@link #success(Object)}.</span>
+<span class="source-line-no">239</span><span id="line-239">    *</span>
+<span class="source-line-no">240</span><span id="line-240">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">241</span><span id="line-241">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">242</span><span id="line-242">    *    &lt;jk&gt;return&lt;/jk&gt; ActionResult.&lt;jsm&gt;ok&lt;/jsm&gt;(&lt;jv&gt;store&lt;/jv&gt;.updatePet(&lt;jv&gt;pet&lt;/jv&gt;)).message(&lt;js&gt;"Saved"&lt;/js&gt;);</span>
+<span class="source-line-no">243</span><span id="line-243">    * &lt;/p&gt;</span>
 <span class="source-line-no">244</span><span id="line-244">    *</span>
-<span class="source-line-no">245</span><span id="line-245">    * @return A new {@link ActionResult}.</span>
-<span class="source-line-no">246</span><span id="line-246">    */</span>
-<span class="source-line-no">247</span><span id="line-247">   public static ActionResult failure() {</span>
-<span class="source-line-no">248</span><span id="line-248">      var r = new ActionResult();</span>
-<span class="source-line-no">249</span><span id="line-249">      r.outcome = Outcome.FAILURE.wire();</span>
-<span class="source-line-no">250</span><span id="line-250">      return r;</span>
-<span class="source-line-no">251</span><span id="line-251">   }</span>
-<span class="source-line-no">252</span><span id="line-252"></span>
-<span class="source-line-no">253</span><span id="line-253">   /**</span>
-<span class="source-line-no">254</span><span id="line-254">    * Starts a {@link Outcome#REFUSAL refusal} result carrying the named, opaque refusal code.</span>
-<span class="source-line-no">255</span><span id="line-255">    *</span>
-<span class="source-line-no">256</span><span id="line-256">    * @param refusalCode The opaque, namespaced refusal code.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank (a refusal with no</span>
-<span class="source-line-no">257</span><span id="line-257">    *    code is exactly the free-text-message anti-pattern this contract forbids).</span>
-<span class="source-line-no">258</span><span id="line-258">    * @return A new {@link ActionResult}.</span>
-<span class="source-line-no">259</span><span id="line-259">    * @throws IllegalArgumentException If {@code refusalCode} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
-<span class="source-line-no">260</span><span id="line-260">    */</span>
-<span class="source-line-no">261</span><span id="line-261">   public static ActionResult refusal(String refusalCode) {</span>
-<span class="source-line-no">262</span><span id="line-262">      if (ib(refusalCode))</span>
-<span class="source-line-no">263</span><span id="line-263">         throw iaex("ActionResult refusalCode must not be null or blank.");</span>
-<span class="source-line-no">264</span><span id="line-264">      var r = new ActionResult();</span>
-<span class="source-line-no">265</span><span id="line-265">      r.outcome = Outcome.REFUSAL.wire();</span>
-<span class="source-line-no">266</span><span id="line-266">      r.refusalCode = refusalCode;</span>
-<span class="source-line-no">267</span><span id="line-267">      return r;</span>
-<span class="source-line-no">268</span><span id="line-268">   }</span>
-<span class="source-line-no">269</span><span id="line-269"></span>
-<span class="source-line-no">270</span><span id="line-270">   /**</span>
-<span class="source-line-no">271</span><span id="line-271">    * Starts an {@link Outcome#UNKNOWN unknown} result &amp;mdash; an honest, non-optimistic terminal state.</span>
-<span class="source-line-no">272</span><span id="line-272">    *</span>
-<span class="source-line-no">273</span><span id="line-273">    * @return A new {@link ActionResult}.</span>
-<span class="source-line-no">274</span><span id="line-274">    */</span>
-<span class="source-line-no">275</span><span id="line-275">   public static ActionResult unknown() {</span>
-<span class="source-line-no">276</span><span id="line-276">      var r = new ActionResult();</span>
-<span class="source-line-no">277</span><span id="line-277">      r.outcome = Outcome.UNKNOWN.wire();</span>
-<span class="source-line-no">278</span><span id="line-278">      return r;</span>
-<span class="source-line-no">279</span><span id="line-279">   }</span>
-<span class="source-line-no">280</span><span id="line-280"></span>
-<span class="source-line-no">281</span><span id="line-281">   /**</span>
-<span class="source-line-no">282</span><span id="line-282">    * Sets the authoritative row payload to re-render from.</span>
-<span class="source-line-no">283</span><span id="line-283">    *</span>
-<span class="source-line-no">284</span><span id="line-284">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
-<span class="source-line-no">285</span><span id="line-285">    * @return This object.</span>
-<span class="source-line-no">286</span><span id="line-286">    */</span>
-<span class="source-line-no">287</span><span id="line-287">   public ActionResult row(Object value) {</span>
-<span class="source-line-no">288</span><span id="line-288">      row = value;</span>
-<span class="source-line-no">289</span><span id="line-289">      return this;</span>
-<span class="source-line-no">290</span><span id="line-290">   }</span>
-<span class="source-line-no">291</span><span id="line-291"></span>
-<span class="source-line-no">292</span><span id="line-292">   /**</span>
-<span class="source-line-no">293</span><span id="line-293">    * Marks this result as a recorded prior outcome replayed rather than re-executed.</span>
-<span class="source-line-no">294</span><span id="line-294">    *</span>
-<span class="source-line-no">295</span><span id="line-295">    * @param value &lt;jk&gt;true&lt;/jk&gt; to mark this a replay; &lt;jk&gt;false&lt;/jk&gt;/&lt;jk&gt;null&lt;/jk&gt; to unset (omitting it from the wire).</span>
-<span class="source-line-no">296</span><span id="line-296">    * @return This object.</span>
-<span class="source-line-no">297</span><span id="line-297">    */</span>
-<span class="source-line-no">298</span><span id="line-298">   public ActionResult replay(Boolean value) {</span>
-<span class="source-line-no">299</span><span id="line-299">      replay = (value != null &amp;&amp; value) ? Boolean.TRUE : null;</span>
-<span class="source-line-no">300</span><span id="line-300">      return this;</span>
-<span class="source-line-no">301</span><span id="line-301">   }</span>
-<span class="source-line-no">302</span><span id="line-302"></span>
-<span class="source-line-no">303</span><span id="line-303">   /**</span>
-<span class="source-line-no">304</span><span id="line-304">    * Sets the optional human-readable supplementary message.</span>
-<span class="source-line-no">305</span><span id="line-305">    *</span>
-<span class="source-line-no">306</span><span id="line-306">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
-<span class="source-line-no">307</span><span id="line-307">    * @return This object.</span>
-<span class="source-line-no">308</span><span id="line-308">    */</span>
-<span class="source-line-no">309</span><span id="line-309">   public ActionResult message(String value) {</span>
-<span class="source-line-no">310</span><span id="line-310">      message = value;</span>
-<span class="source-line-no">311</span><span id="line-311">      return this;</span>
-<span class="source-line-no">312</span><span id="line-312">   }</span>
-<span class="source-line-no">313</span><span id="line-313"></span>
-<span class="source-line-no">314</span><span id="line-314">   /**</span>
-<span class="source-line-no">315</span><span id="line-315">    * Sets the opaque, namespaced refusal code (see {@link #refusalCode}).</span>
-<span class="source-line-no">316</span><span id="line-316">    *</span>
-<span class="source-line-no">317</span><span id="line-317">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
-<span class="source-line-no">318</span><span id="line-318">    * @return This object.</span>
-<span class="source-line-no">319</span><span id="line-319">    */</span>
-<span class="source-line-no">320</span><span id="line-320">   public ActionResult refusalCode(String value) {</span>
-<span class="source-line-no">321</span><span id="line-321">      refusalCode = value;</span>
-<span class="source-line-no">322</span><span id="line-322">      return this;</span>
-<span class="source-line-no">323</span><span id="line-323">   }</span>
-<span class="source-line-no">324</span><span id="line-324"></span>
-<span class="source-line-no">325</span><span id="line-325">   /**</span>
-<span class="source-line-no">326</span><span id="line-326">    * Sets the follow-up read-only form-source URL a receipt is painted from (see {@link #resultForm}).</span>
-<span class="source-line-no">327</span><span id="line-327">    *</span>
-<span class="source-line-no">328</span><span id="line-328">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
-<span class="source-line-no">329</span><span id="line-329">    * @return This object.</span>
-<span class="source-line-no">330</span><span id="line-330">    */</span>
-<span class="source-line-no">331</span><span id="line-331">   public ActionResult resultForm(String value) {</span>
-<span class="source-line-no">332</span><span id="line-332">      resultForm = value;</span>
-<span class="source-line-no">333</span><span id="line-333">      return this;</span>
-<span class="source-line-no">334</span><span id="line-334">   }</span>
-<span class="source-line-no">335</span><span id="line-335">}</span>
+<span class="source-line-no">245</span><span id="line-245">    * @param row The authoritative row payload to re-render from.  Can be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">246</span><span id="line-246">    * @return A new {@link ActionResult}.</span>
+<span class="source-line-no">247</span><span id="line-247">    */</span>
+<span class="source-line-no">248</span><span id="line-248">   public static ActionResult ok(Object row) {</span>
+<span class="source-line-no">249</span><span id="line-249">      return success(row);</span>
+<span class="source-line-no">250</span><span id="line-250">   }</span>
+<span class="source-line-no">251</span><span id="line-251"></span>
+<span class="source-line-no">252</span><span id="line-252">   /**</span>
+<span class="source-line-no">253</span><span id="line-253">    * Starts a {@link Outcome#FAILURE failure} result.</span>
+<span class="source-line-no">254</span><span id="line-254">    *</span>
+<span class="source-line-no">255</span><span id="line-255">    * @return A new {@link ActionResult}.</span>
+<span class="source-line-no">256</span><span id="line-256">    */</span>
+<span class="source-line-no">257</span><span id="line-257">   public static ActionResult failure() {</span>
+<span class="source-line-no">258</span><span id="line-258">      var r = new ActionResult();</span>
+<span class="source-line-no">259</span><span id="line-259">      r.outcome = Outcome.FAILURE.wire();</span>
+<span class="source-line-no">260</span><span id="line-260">      return r;</span>
+<span class="source-line-no">261</span><span id="line-261">   }</span>
+<span class="source-line-no">262</span><span id="line-262"></span>
+<span class="source-line-no">263</span><span id="line-263">   /**</span>
+<span class="source-line-no">264</span><span id="line-264">    * Starts a {@link Outcome#REFUSAL refusal} result carrying the named, opaque refusal code.</span>
+<span class="source-line-no">265</span><span id="line-265">    *</span>
+<span class="source-line-no">266</span><span id="line-266">    * @param refusalCode The opaque, namespaced refusal code.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank (a refusal with no</span>
+<span class="source-line-no">267</span><span id="line-267">    *    code is exactly the free-text-message anti-pattern this contract forbids).</span>
+<span class="source-line-no">268</span><span id="line-268">    * @return A new {@link ActionResult}.</span>
+<span class="source-line-no">269</span><span id="line-269">    * @throws IllegalArgumentException If {@code refusalCode} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">270</span><span id="line-270">    */</span>
+<span class="source-line-no">271</span><span id="line-271">   public static ActionResult refusal(String refusalCode) {</span>
+<span class="source-line-no">272</span><span id="line-272">      if (ib(refusalCode))</span>
+<span class="source-line-no">273</span><span id="line-273">         throw iaex("ActionResult refusalCode must not be null or blank.");</span>
+<span class="source-line-no">274</span><span id="line-274">      var r = new ActionResult();</span>
+<span class="source-line-no">275</span><span id="line-275">      r.outcome = Outcome.REFUSAL.wire();</span>
+<span class="source-line-no">276</span><span id="line-276">      r.refusalCode = refusalCode;</span>
+<span class="source-line-no">277</span><span id="line-277">      return r;</span>
+<span class="source-line-no">278</span><span id="line-278">   }</span>
+<span class="source-line-no">279</span><span id="line-279"></span>
+<span class="source-line-no">280</span><span id="line-280">   /**</span>
+<span class="source-line-no">281</span><span id="line-281">    * Starts an {@link Outcome#UNKNOWN unknown} result &amp;mdash; an honest, non-optimistic terminal state.</span>
+<span class="source-line-no">282</span><span id="line-282">    *</span>
+<span class="source-line-no">283</span><span id="line-283">    * @return A new {@link ActionResult}.</span>
+<span class="source-line-no">284</span><span id="line-284">    */</span>
+<span class="source-line-no">285</span><span id="line-285">   public static ActionResult unknown() {</span>
+<span class="source-line-no">286</span><span id="line-286">      var r = new ActionResult();</span>
+<span class="source-line-no">287</span><span id="line-287">      r.outcome = Outcome.UNKNOWN.wire();</span>
+<span class="source-line-no">288</span><span id="line-288">      return r;</span>
+<span class="source-line-no">289</span><span id="line-289">   }</span>
+<span class="source-line-no">290</span><span id="line-290"></span>
+<span class="source-line-no">291</span><span id="line-291">   /**</span>
+<span class="source-line-no">292</span><span id="line-292">    * Sets the authoritative row payload to re-render from.</span>
+<span class="source-line-no">293</span><span id="line-293">    *</span>
+<span class="source-line-no">294</span><span id="line-294">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
+<span class="source-line-no">295</span><span id="line-295">    * @return This object.</span>
+<span class="source-line-no">296</span><span id="line-296">    */</span>
+<span class="source-line-no">297</span><span id="line-297">   public ActionResult row(Object value) {</span>
+<span class="source-line-no">298</span><span id="line-298">      row = value;</span>
+<span class="source-line-no">299</span><span id="line-299">      return this;</span>
+<span class="source-line-no">300</span><span id="line-300">   }</span>
+<span class="source-line-no">301</span><span id="line-301"></span>
+<span class="source-line-no">302</span><span id="line-302">   /**</span>
+<span class="source-line-no">303</span><span id="line-303">    * Marks this result as a recorded prior outcome replayed rather than re-executed.</span>
+<span class="source-line-no">304</span><span id="line-304">    *</span>
+<span class="source-line-no">305</span><span id="line-305">    * @param value &lt;jk&gt;true&lt;/jk&gt; to mark this a replay; &lt;jk&gt;false&lt;/jk&gt;/&lt;jk&gt;null&lt;/jk&gt; to unset (omitting it from the wire).</span>
+<span class="source-line-no">306</span><span id="line-306">    * @return This object.</span>
+<span class="source-line-no">307</span><span id="line-307">    */</span>
+<span class="source-line-no">308</span><span id="line-308">   public ActionResult replay(Boolean value) {</span>
+<span class="source-line-no">309</span><span id="line-309">      replay = (value != null &amp;&amp; value) ? Boolean.TRUE : null;</span>
+<span class="source-line-no">310</span><span id="line-310">      return this;</span>
+<span class="source-line-no">311</span><span id="line-311">   }</span>
+<span class="source-line-no">312</span><span id="line-312"></span>
+<span class="source-line-no">313</span><span id="line-313">   /**</span>
+<span class="source-line-no">314</span><span id="line-314">    * Sets the optional human-readable supplementary message.</span>
+<span class="source-line-no">315</span><span id="line-315">    *</span>
+<span class="source-line-no">316</span><span id="line-316">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
+<span class="source-line-no">317</span><span id="line-317">    * @return This object.</span>
+<span class="source-line-no">318</span><span id="line-318">    */</span>
+<span class="source-line-no">319</span><span id="line-319">   public ActionResult message(String value) {</span>
+<span class="source-line-no">320</span><span id="line-320">      message = value;</span>
+<span class="source-line-no">321</span><span id="line-321">      return this;</span>
+<span class="source-line-no">322</span><span id="line-322">   }</span>
+<span class="source-line-no">323</span><span id="line-323"></span>
+<span class="source-line-no">324</span><span id="line-324">   /**</span>
+<span class="source-line-no">325</span><span id="line-325">    * Sets the opaque, namespaced refusal code (see {@link #refusalCode}).</span>
+<span class="source-line-no">326</span><span id="line-326">    *</span>
+<span class="source-line-no">327</span><span id="line-327">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
+<span class="source-line-no">328</span><span id="line-328">    * @return This object.</span>
+<span class="source-line-no">329</span><span id="line-329">    */</span>
+<span class="source-line-no">330</span><span id="line-330">   public ActionResult refusalCode(String value) {</span>
+<span class="source-line-no">331</span><span id="line-331">      refusalCode = value;</span>
+<span class="source-line-no">332</span><span id="line-332">      return this;</span>
+<span class="source-line-no">333</span><span id="line-333">   }</span>
+<span class="source-line-no">334</span><span id="line-334"></span>
+<span class="source-line-no">335</span><span id="line-335">   /**</span>
+<span class="source-line-no">336</span><span id="line-336">    * Sets the follow-up read-only form-source URL a receipt is painted from (see {@link #resultForm}).</span>
+<span class="source-line-no">337</span><span id="line-337">    *</span>
+<span class="source-line-no">338</span><span id="line-338">    * @param value The new value.  Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
+<span class="source-line-no">339</span><span id="line-339">    * @return This object.</span>
+<span class="source-line-no">340</span><span id="line-340">    */</span>
+<span class="source-line-no">341</span><span id="line-341">   public ActionResult resultForm(String value) {</span>
+<span class="source-line-no">342</span><span id="line-342">      resultForm = value;</span>
+<span class="source-line-no">343</span><span id="line-343">      return this;</span>
+<span class="source-line-no">344</span><span id="line-344">   }</span>
+<span class="source-line-no">345</span><span id="line-345"></span>
+<span class="source-line-no">346</span><span id="line-346">   /**</span>
+<span class="source-line-no">347</span><span id="line-347">    * Sets the same-origin path the runtime navigates to for an action declared</span>
+<span class="source-line-no">348</span><span id="line-348">    * {@link RowAction.OnSuccess#NAVIGATE navigate} (see {@link #navigateTo}).</span>
+<span class="source-line-no">349</span><span id="line-349">    *</span>
+<span class="source-line-no">350</span><span id="line-350">    * @param value The target path.  Must start with {@code /} and be a same-origin path, like {@link RowAction#href(String)}.</span>
+<span class="source-line-no">351</span><span id="line-351">    *    Can be &lt;jk&gt;null&lt;/jk&gt; to unset.</span>
+<span class="source-line-no">352</span><span id="line-352">    * @return This object.</span>
+<span class="source-line-no">353</span><span id="line-353">    * @throws IllegalArgumentException If the value is not &lt;jk&gt;null&lt;/jk&gt; and is not a same-origin path.</span>
+<span class="source-line-no">354</span><span id="line-354">    */</span>
+<span class="source-line-no">355</span><span id="line-355">   public ActionResult navigateTo(String value) {</span>
+<span class="source-line-no">356</span><span id="line-356">      if (value != null &amp;&amp; (! value.startsWith("/") || ! RegionDef.isSafeDetailEndpoint(value)))</span>
+<span class="source-line-no">357</span><span id="line-357">         throw iaex("ActionResult navigateTo '%s' must be a same-origin path starting with '/'.", value);</span>
+<span class="source-line-no">358</span><span id="line-358">      navigateTo = value;</span>
+<span class="source-line-no">359</span><span id="line-359">      return this;</span>
+<span class="source-line-no">360</span><span id="line-360">   }</span>
+<span class="source-line-no">361</span><span id="line-361">}</span>
 
 
 

@@ -161,8 +161,8 @@
 <a class="jxr_linenumber" name="L153" href="#L153">153</a> 			m(<span class="jxr_string">"name"</span>, <span class="jxr_string">"refresh"</span>, <span class="jxr_string">"path"</span>, PAGE,
 <a class="jxr_linenumber" name="L154" href="#L154">154</a> 				<span class="jxr_string">"actions"</span>, List.of(waitFor(READY),
 <a class="jxr_linenumber" name="L155" href="#L155">155</a> 					m(<span class="jxr_string">"evaluate"</span>, <span class="jxr_string">"window.__ready = 0; window.__cmds = [];"</span>
-<a class="jxr_linenumber" name="L156" href="#L156">156</a> 						+ <span class="jxr_string">" JuneauViews.bus.subscribe('data:orders', h =&gt; { if (h &amp;&amp; h.status === 'ready') window.__ready++; });"</span>
-<a class="jxr_linenumber" name="L157" href="#L157">157</a> 						+ <span class="jxr_string">" JuneauViews.bus.subscribe('cmd:orders', p =&gt; window.__cmds.push(p.op + ':' + !!(p.options &amp;&amp; p.options.clearCache)));"</span>),
+<a class="jxr_linenumber" name="L156" href="#L156">156</a> 						+ <span class="jxr_string">" JuneauViews.bus.subscribe('data:deals', h =&gt; { if (h &amp;&amp; h.status === 'ready') window.__ready++; });"</span>
+<a class="jxr_linenumber" name="L157" href="#L157">157</a> 						+ <span class="jxr_string">" JuneauViews.bus.subscribe('cmd:deals', p =&gt; window.__cmds.push(p.op + ':' + !!(p.options &amp;&amp; p.options.clearCache)));"</span>),
 <a class="jxr_linenumber" name="L158" href="#L158">158</a> 					pause(500),
 <a class="jxr_linenumber" name="L159" href="#L159">159</a> 					m(<span class="jxr_string">"evaluate"</span>, <span class="jxr_string">"window.__r0 = window.__ready;"</span>
 <a class="jxr_linenumber" name="L160" href="#L160">160</a> 						+ <span class="jxr_string">" fetch('/console/dev/dashboard/requests', {headers: {Accept: 'application/json'}}).then(x =&gt; x.json()).then(j =&gt; { window.__n0 = j.series; })"</span>),
@@ -217,7 +217,7 @@
 <a class="jxr_linenumber" name="L209" href="#L209">209</a> 					pause(600), waitFor(READY),
 <a class="jxr_linenumber" name="L210" href="#L210">210</a> 					m(<span class="jxr_string">"evaluate"</span>, <span class="jxr_string">"sessionStorage.setItem('mid', "</span> + CHOICES + <span class="jxr_string">")"</span>),
 <a class="jxr_linenumber" name="L211" href="#L211">211</a> 					m(<span class="jxr_string">"click"</span>, <span class="jxr_string">".jc-dash-presets button:nth-child(1)"</span>),
-<a class="jxr_linenumber" name="L212" href="#L212">212</a> 					m(<span class="jxr_string">"fill"</span>, List.of(<span class="jxr_string">".jc-dash-rail input[type=search]"</span>, <span class="jxr_string">"t"</span>)),
+<a class="jxr_linenumber" name="L212" href="#L212">212</a> 					m(<span class="jxr_string">"fill"</span>, List.of(<span class="jxr_string">".jc-dash-rail input[type=search]"</span>, <span class="jxr_string">"e"</span>)),
 <a class="jxr_linenumber" name="L213" href="#L213">213</a> 					pause(600), waitFor(READY),
 <a class="jxr_linenumber" name="L214" href="#L214">214</a> 					m(<span class="jxr_string">"evaluate"</span>, CHART + <span class="jxr_string">".dispatchAction({type: 'dataZoom', start: 20, end: 80})"</span>),
 <a class="jxr_linenumber" name="L215" href="#L215">215</a> 					pause(1500),
@@ -259,7 +259,7 @@
 <a class="jxr_linenumber" name="L251" href="#L251">251</a> 		assertString(<span class="jxr_string">"7d:false|30d:true|YTD:false"</span>, query(c, <span class="jxr_string">"presets"</span>));
 <a class="jxr_linenumber" name="L252" href="#L252">252</a> 		assertString(<span class="jxr_string">"2"</span>, String.valueOf(query(c, <span class="jxr_string">"utcInputs"</span>)));
 <a class="jxr_linenumber" name="L253" href="#L253">253</a> 		assertString(<span class="jxr_string">"Reason contains"</span>, query(c, <span class="jxr_string">"placeholder"</span>));
-<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		assertString(<span class="jxr_string">"damaged:true|late:true|lost:true|wrong-item:true"</span>, query(c, <span class="jxr_string">"choices"</span>));
+<a class="jxr_linenumber" name="L254" href="#L254">254</a> 		assertString(<span class="jxr_string">"discounted:true|late:true|lost:true|stalled:true"</span>, query(c, <span class="jxr_string">"choices"</span>));
 <a class="jxr_linenumber" name="L255" href="#L255">255</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, query(c, <span class="jxr_string">"cardSection"</span>));
 <a class="jxr_linenumber" name="L256" href="#L256">256</a> 		assertEquals(<strong class="jxr_keyword">true</strong>, query(c, <span class="jxr_string">"custom"</span>));
 <a class="jxr_linenumber" name="L257" href="#L257">257</a> 		assertString(<span class="jxr_string">"0"</span>, String.valueOf(query(c, <span class="jxr_string">"errorBoxes"</span>)));
@@ -331,7 +331,7 @@
 <a class="jxr_linenumber" name="L323" href="#L323">323</a> 		<strong class="jxr_keyword">var</strong> failures = (List&lt;?&gt;) e.get(<span class="jxr_string">"jsFailures"</span>);
 <a class="jxr_linenumber" name="L324" href="#L324">324</a> 		assertFalse(failures.isEmpty(), <span class="jxr_string">"the source logged nothing for a failed load"</span>);
 <a class="jxr_linenumber" name="L325" href="#L325">325</a> 		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> f : failures)
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> 			assertTrue(String.valueOf(f).startsWith(<span class="jxr_string">"[juneau-data] E-JS-62: data source 'orders' fetch failed: "</span>)
+<a class="jxr_linenumber" name="L326" href="#L326">326</a> 			assertTrue(String.valueOf(f).startsWith(<span class="jxr_string">"[juneau-data] E-JS-62: data source 'deals' fetch failed: "</span>)
 <a class="jxr_linenumber" name="L327" href="#L327">327</a> 				|| String.valueOf(f).startsWith(<span class="jxr_string">"[juneau-charts] E-JS-62: chart card 'daily' fetch failed: "</span>), () -&gt; <span class="jxr_string">"unexpected failure: "</span> + f);
 <a class="jxr_linenumber" name="L328" href="#L328">328</a> 	}
 <a class="jxr_linenumber" name="L329" href="#L329">329</a> 
@@ -361,12 +361,12 @@
 <a class="jxr_linenumber" name="L353" href="#L353">353</a> 	@Test <strong class="jxr_keyword">void</strong> a10_stateRoundTripsThroughAReload() {
 <a class="jxr_linenumber" name="L354" href="#L354">354</a> 		<strong class="jxr_keyword">var</strong> c = assertClean(report, <span class="jxr_string">"roundtrip"</span>);
 <a class="jxr_linenumber" name="L355" href="#L355">355</a> 		assertString(<span class="jxr_string">"7d:true|30d:false|YTD:false"</span>, query(c, <span class="jxr_string">"presets"</span>));
-<a class="jxr_linenumber" name="L356" href="#L356">356</a> 		assertString(<span class="jxr_string">"t"</span>, query(c, <span class="jxr_string">"search"</span>));
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> 		assertString(<span class="jxr_string">"e"</span>, query(c, <span class="jxr_string">"search"</span>));
 <a class="jxr_linenumber" name="L357" href="#L357">357</a> 		<em class="jxr_comment">// late was unticked while all four were present, so it leaves the frame and stays as a greyed, unticked row.</em>
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> 		assertString(<span class="jxr_string">"damaged:true|late:false:missing|lost:true|wrong-item:true"</span>, query(c, <span class="jxr_string">"mid"</span>));
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> 		assertString(<span class="jxr_string">"discounted:true|late:false:missing|lost:true|stalled:true"</span>, query(c, <span class="jxr_string">"mid"</span>));
 <a class="jxr_linenumber" name="L359" href="#L359">359</a> 		<em class="jxr_comment">// After the reload the unticked value is restored from the saved state, so late is still listed, unticked. The</em>
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		<em class="jxr_comment">// search then drops damaged from the frame, so it stays as a ticked, greyed row.</em>
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		assertString(<span class="jxr_string">"damaged:true:missing|late:false:missing|lost:true|wrong-item:true"</span>, query(c, <span class="jxr_string">"choices"</span>));
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> 		<em class="jxr_comment">// search then drops lost from the frame, so it stays as a ticked, greyed row.</em>
+<a class="jxr_linenumber" name="L361" href="#L361">361</a> 		assertString(<span class="jxr_string">"discounted:true|late:false:missing|lost:true:missing|stalled:true"</span>, query(c, <span class="jxr_string">"choices"</span>));
 <a class="jxr_linenumber" name="L362" href="#L362">362</a> 		assertString(<span class="jxr_string">"20-80"</span>, query(c, <span class="jxr_string">"zoom"</span>));
 <a class="jxr_linenumber" name="L363" href="#L363">363</a> 		assertString(<span class="jxr_string">"1"</span>, String.valueOf(query(c, <span class="jxr_string">"savedV"</span>)));
 <a class="jxr_linenumber" name="L364" href="#L364">364</a> 	}

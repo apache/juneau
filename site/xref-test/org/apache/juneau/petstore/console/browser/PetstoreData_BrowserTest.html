@@ -52,8 +52,8 @@
 <a class="jxr_linenumber" name="L44" href="#L44">44</a>  	<strong class="jxr_keyword">static</strong> MicroserviceTestFixture server = PetstoreTestServer.fixture();
 <a class="jxr_linenumber" name="L45" href="#L45">45</a>  
 <a class="jxr_linenumber" name="L46" href="#L46">46</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String READY =
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		<span class="jxr_string">"(() =&gt; { const h = JuneauViews.bus.get('data:orders'); return h &amp;&amp; h.status === 'ready'; })()"</span>;
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String ROWS = <span class="jxr_string">"JuneauViews.data.get(JuneauViews.bus.get('data:orders')).rowCount"</span>;
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		<span class="jxr_string">"(() =&gt; { const h = JuneauViews.bus.get('data:deals'); return h &amp;&amp; h.status === 'ready'; })()"</span>;
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String ROWS = <span class="jxr_string">"JuneauViews.data.get(JuneauViews.bus.get('data:deals')).rowCount"</span>;
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<em class="jxr_javadoccomment">/** The pinned window end (exclusive): the window is the four UTC days before it, all closed. */</em>
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> Instant END = Instant.parse(<span class="jxr_string">"2026-10-01T00:00:00Z"</span>);
@@ -64,7 +64,7 @@
 <a class="jxr_linenumber" name="L56" href="#L56">56</a>  	<strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">void</strong> probe() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L57" href="#L57">57</a>  		<strong class="jxr_keyword">var</strong> base = PetstoreTestServer.awaitReady(server);
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  		report = run(<span class="jxr_string">"data"</span>, base, List.of(
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  			Map.of(<span class="jxr_string">"name"</span>, <span class="jxr_string">"data"</span>, <span class="jxr_string">"path"</span>, <span class="jxr_string">"/console/dev/data?end=2026-10-01"</span>, <span class="jxr_string">"capture"</span>, <span class="jxr_string">"/console/dev/data/orders"</span>,
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  			Map.of(<span class="jxr_string">"name"</span>, <span class="jxr_string">"data"</span>, <span class="jxr_string">"path"</span>, <span class="jxr_string">"/console/dev/data?end=2026-10-01"</span>, <span class="jxr_string">"capture"</span>, <span class="jxr_string">"/console/dev/data/deals"</span>,
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  				<span class="jxr_string">"actions"</span>, List.of(
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  					Map.of(<span class="jxr_string">"waitFor"</span>, READY, <span class="jxr_string">"timeoutMs"</span>, 15000),
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  					Map.of(<span class="jxr_string">"reload"</span>, <strong class="jxr_keyword">true</strong>),
@@ -72,7 +72,7 @@
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  				<span class="jxr_string">"queries"</span>, Map.of(
 <a class="jxr_linenumber" name="L65" href="#L65">65</a>  					<span class="jxr_string">"range"</span>, <span class="jxr_string">"JuneauViews.bus.get('petstore.range') != null"</span>,
 <a class="jxr_linenumber" name="L66" href="#L66">66</a>  					<span class="jxr_string">"rows"</span>, ROWS,
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  					<span class="jxr_string">"cache"</span>, <span class="jxr_string">"JuneauViews.bus.get('data:orders').cache"</span>,
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  					<span class="jxr_string">"cache"</span>, <span class="jxr_string">"JuneauViews.bus.get('data:deals').cache"</span>,
 <a class="jxr_linenumber" name="L68" href="#L68">68</a>  					<span class="jxr_string">"echarts"</span>, <span class="jxr_string">"document.querySelectorAll('canvas').length &gt; 0"</span>))));
 <a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>  

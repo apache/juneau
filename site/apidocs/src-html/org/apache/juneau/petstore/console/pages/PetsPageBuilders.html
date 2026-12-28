@@ -166,14 +166,14 @@
 <span class="source-line-no">153</span><span id="line-153">    * P4 one pet, on one tab.</span>
 <span class="source-line-no">154</span><span id="line-154">    *</span>
 <span class="source-line-no">155</span><span id="line-155">    * @param pet The pet.</span>
-<span class="source-line-no">156</span><span id="line-156">    * @param tab The tab: {@code summary}, {@code photo}, {@code orders} or {@code history}.</span>
-<span class="source-line-no">157</span><span id="line-157">    * @param activeNav The active nav path, {@code pets/p&lt;id&gt;/&lt;tab&gt;} or {@code pets/p&lt;id&gt;/orders/o&lt;orderId&gt;}.</span>
-<span class="source-line-no">158</span><span id="line-158">    * @param order The selected order on the orders tab, or &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">156</span><span id="line-156">    * @param tab The tab: {@code summary}, {@code photo}, {@code deals} or {@code history}.</span>
+<span class="source-line-no">157</span><span id="line-157">    * @param activeNav The active nav path, {@code pets/p&lt;id&gt;/&lt;tab&gt;} or {@code pets/p&lt;id&gt;/deals/d&lt;dealId&gt;}.</span>
+<span class="source-line-no">158</span><span id="line-158">    * @param deal The selected deal on the deals tab, or &lt;jk&gt;null&lt;/jk&gt;.</span>
 <span class="source-line-no">159</span><span id="line-159">    * @param roles The viewer's roles.</span>
 <span class="source-line-no">160</span><span id="line-160">    * @param apiCsrf The API's CSRF token for the photo upload form, or &lt;jk&gt;null&lt;/jk&gt; to render the form without one.</span>
 <span class="source-line-no">161</span><span id="line-161">    * @return The page spec.</span>
 <span class="source-line-no">162</span><span id="line-162">    */</span>
-<span class="source-line-no">163</span><span id="line-163">   public static PageSpec pet(Pet pet, String tab, String activeNav, Order order, List&lt;String&gt; roles, String apiCsrf) {</span>
+<span class="source-line-no">163</span><span id="line-163">   public static PageSpec pet(Pet pet, String tab, String activeNav, Deal deal, List&lt;String&gt; roles, String apiCsrf) {</span>
 <span class="source-line-no">164</span><span id="line-164">      var id = pet.getId();</span>
 <span class="source-line-no">165</span><span id="line-165">      var href = "/console/pets/" + id;</span>
 <span class="source-line-no">166</span><span id="line-166">      var p = PageSpec.create().tab(activeNav).toolkit("views").title(pet.getName())</span>
@@ -182,9 +182,9 @@
 <span class="source-line-no">169</span><span id="line-169">            var node = n.add("p" + id, pet.getName(), href + "/summary");</span>
 <span class="source-line-no">170</span><span id="line-170">            node.add("summary", "Summary", href + "/summary");</span>
 <span class="source-line-no">171</span><span id="line-171">            node.add("photo", "Photo", href + "/photo");</span>
-<span class="source-line-no">172</span><span id="line-172">            var orders = node.add("orders", "Orders", href + "/orders");</span>
-<span class="source-line-no">173</span><span id="line-173">            if (order != null)</span>
-<span class="source-line-no">174</span><span id="line-174">               orders.add("o" + order.getId(), "Order " + order.getId(), href + "/orders/" + order.getId());</span>
+<span class="source-line-no">172</span><span id="line-172">            var deals = node.add("deals", "Deals", href + "/deals");</span>
+<span class="source-line-no">173</span><span id="line-173">            if (deal != null)</span>
+<span class="source-line-no">174</span><span id="line-174">               deals.add("d" + deal.getId(), deal.getName(), href + "/deals/" + deal.getId());</span>
 <span class="source-line-no">175</span><span id="line-175">            node.add("history", "History", href + "/history");</span>
 <span class="source-line-no">176</span><span id="line-176">         });</span>
 <span class="source-line-no">177</span><span id="line-177">      var name = escapeHtml(pet.getName());</span>
@@ -195,60 +195,61 @@
 <span class="source-line-no">182</span><span id="line-182">               Column.create("name").label("Name").render(Render.of("edit").meta("action", "rename").meta("column", "name").meta("input", "text")),</span>
 <span class="source-line-no">183</span><span id="line-183">               Column.create("species").label("Species").render(PillRenders.species()),</span>
 <span class="source-line-no">184</span><span id="line-184">               Column.create("status").label("Status").render(PillRenders.petStatus()),</span>
-<span class="source-line-no">185</span><span id="line-185">               Column.create("price").label("Price (USD)").render(Render.of("edit").meta("action", "reprice").meta("column", "price").meta("input", "number")))</span>
-<span class="source-line-no">186</span><span id="line-186">            .rowActions(</span>
-<span class="source-line-no">187</span><span id="line-187">               stage("rename", "Rename"),</span>
-<span class="source-line-no">188</span><span id="line-188">               stage("reprice", "Reprice"),</span>
-<span class="source-line-no">189</span><span id="line-189">               RowAction.create("sell").label("Mark sold").endpoint("/console/pets/{id}/sell").method(Method.POST).onSuccess(OnSuccess.REDRAW)</span>
-<span class="source-line-no">190</span><span id="line-190">                  .confirm("Mark '{name}' sold?").visibleWhen(VisibilityRule.when("status").ne("SOLD")))</span>
-<span class="source-line-no">191</span><span id="line-191">            .ribbon(RibbonItem.refresh()), pet.getName());</span>
-<span class="source-line-no">192</span><span id="line-192">         case "photo" -&gt; {</span>
-<span class="source-line-no">193</span><span id="line-193">            p.html("photo", "Photo", """</span>
-<span class="source-line-no">194</span><span id="line-194">               &lt;figure class="jc-figure"&gt;</span>
-<span class="source-line-no">195</span><span id="line-195">               &lt;object data="/petstore/pets/%1$s/photo" type="image/png" aria-label="Photo of %2$s"&gt;&lt;p&gt;No photo uploaded for %2$s yet.&lt;/p&gt;&lt;/object&gt;</span>
-<span class="source-line-no">196</span><span id="line-196">               &lt;figcaption&gt;Served by &lt;code&gt;PetPhotoSerializer&lt;/code&gt; from &lt;code&gt;GET /petstore/pets/%1$s/photo&lt;/code&gt;.&lt;/figcaption&gt;</span>
-<span class="source-line-no">197</span><span id="line-197">               &lt;/figure&gt;""".formatted(id, name));</span>
-<span class="source-line-no">198</span><span id="line-198">            if (roles.contains("admin")) {</span>
-<span class="source-line-no">199</span><span id="line-199">               var csrf = apiCsrf == null ? "" : " data-petstore-csrf=\"%s\"".formatted(escapeHtml(apiCsrf));</span>
-<span class="source-line-no">200</span><span id="line-200">               p.html("photo-upload", "Upload photo", """</span>
-<span class="source-line-no">201</span><span id="line-201">                  &lt;form class="jc-form" data-petstore-upload="/petstore/pets/%s/photo"%s&gt;</span>
-<span class="source-line-no">202</span><span id="line-202">                  &lt;input type="file" name="photo" accept="image/png,image/jpeg" aria-label="Photo file"&gt;</span>
-<span class="source-line-no">203</span><span id="line-203">                  &lt;button type="submit" class="jc-button"&gt;Upload&lt;/button&gt;</span>
-<span class="source-line-no">204</span><span id="line-204">                  &lt;/form&gt;""".formatted(id, csrf));</span>
-<span class="source-line-no">205</span><span id="line-205">            }</span>
-<span class="source-line-no">206</span><span id="line-206">         }</span>
-<span class="source-line-no">207</span><span id="line-207">         case "orders" -&gt; {</span>
-<span class="source-line-no">208</span><span id="line-208">            p.table(TableSpec.create("pet-orders").rowType("Order").dataMode(DataMode.CLIENT).dataUrl(href + "/orders/rows")</span>
-<span class="source-line-no">209</span><span id="line-209">               .columns(</span>
-<span class="source-line-no">210</span><span id="line-210">                  Column.create("id").label("Order").href(href + "/orders/{id}"),</span>
-<span class="source-line-no">211</span><span id="line-211">                  Column.create("shipDate").label("Ship date"),</span>
-<span class="source-line-no">212</span><span id="line-212">                  Column.create("status").label("Status").render(PillRenders.orderStatus()))</span>
-<span class="source-line-no">213</span><span id="line-213">               .detail(RowDetail.create(href + "/orders/{id}/detail").title("Order {id}")), "Orders");</span>
-<span class="source-line-no">214</span><span id="line-214">            if (order != null)</span>
-<span class="source-line-no">215</span><span id="line-215">               p.html("order", "Order " + order.getId(),</span>
-<span class="source-line-no">216</span><span id="line-216">                  "&lt;dl class=\"jc-details\"&gt;&lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;dt&gt;Ship date&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;dt&gt;Pet&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;/dl&gt;"</span>
-<span class="source-line-no">217</span><span id="line-217">                     .formatted(order.getStatus(), escapeHtml(order.getShipDate() == null ? "" : order.getShipDate()), name));</span>
-<span class="source-line-no">218</span><span id="line-218">         }</span>
-<span class="source-line-no">219</span><span id="line-219">         default -&gt; p.table(TableSpec.create("history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl(href + "/history/rows")</span>
-<span class="source-line-no">220</span><span id="line-220">            .defaultOrder("at", Sort.DESC)</span>
-<span class="source-line-no">221</span><span id="line-221">            .detail(RowDetails.history())</span>
-<span class="source-line-no">222</span><span id="line-222">            .columns(</span>
-<span class="source-line-no">223</span><span id="line-223">               Column.create("id").label("Id").defaultVisible(false),</span>
-<span class="source-line-no">224</span><span id="line-224">               Column.create("at").label("When").render("timestamp"),</span>
-<span class="source-line-no">225</span><span id="line-225">               Column.create("actor").label("Actor"),</span>
-<span class="source-line-no">226</span><span id="line-226">               Column.create("action").label("Action").render(PillRenders.auditAction()),</span>
-<span class="source-line-no">227</span><span id="line-227">               Column.create("detail").label("Detail")), "History");</span>
-<span class="source-line-no">228</span><span id="line-228">      }</span>
-<span class="source-line-no">229</span><span id="line-229">      return p;</span>
-<span class="source-line-no">230</span><span id="line-230">   }</span>
-<span class="source-line-no">231</span><span id="line-231"></span>
-<span class="source-line-no">232</span><span id="line-232">   // The pencil edit cell commits it; present=inline keeps it out of the row menu.</span>
-<span class="source-line-no">233</span><span id="line-233">   private static RowAction stage(String id, String label) {</span>
-<span class="source-line-no">234</span><span id="line-234">      return RowAction.create(id).label(label).endpoint("/console/pets/{id}/stage").method(Method.POST).noConfirm()</span>
-<span class="source-line-no">235</span><span id="line-235">         .present(Present.INLINE)</span>
-<span class="source-line-no">236</span><span id="line-236">         .visibleWhen(VisibilityRule.when("status").ne("SOLD"));</span>
-<span class="source-line-no">237</span><span id="line-237">   }</span>
-<span class="source-line-no">238</span><span id="line-238">}</span>
+<span class="source-line-no">185</span><span id="line-185">               Column.create("price").label("Price (USD)").render(Render.of("edit").meta("action", "reprice").meta("column", "price").meta("input", "number")),</span>
+<span class="source-line-no">186</span><span id="line-186">               Column.create("stock").label("In stock"))</span>
+<span class="source-line-no">187</span><span id="line-187">            .rowActions(</span>
+<span class="source-line-no">188</span><span id="line-188">               stage("rename", "Rename"),</span>
+<span class="source-line-no">189</span><span id="line-189">               stage("reprice", "Reprice"),</span>
+<span class="source-line-no">190</span><span id="line-190">               RowAction.create("sell").label("Mark sold").endpoint("/console/pets/{id}/sell").method(Method.POST).onSuccess(OnSuccess.REDRAW)</span>
+<span class="source-line-no">191</span><span id="line-191">                  .confirm("Mark '{name}' sold?").visibleWhen(VisibilityRule.when("status").ne("SOLD")))</span>
+<span class="source-line-no">192</span><span id="line-192">            .ribbon(RibbonItem.refresh()), pet.getName());</span>
+<span class="source-line-no">193</span><span id="line-193">         case "photo" -&gt; {</span>
+<span class="source-line-no">194</span><span id="line-194">            p.html("photo", "Photo", """</span>
+<span class="source-line-no">195</span><span id="line-195">               &lt;figure class="jc-figure"&gt;</span>
+<span class="source-line-no">196</span><span id="line-196">               &lt;object data="/petstore/pets/%1$s/photo" type="image/png" aria-label="Photo of %2$s"&gt;&lt;p&gt;No photo uploaded for %2$s yet.&lt;/p&gt;&lt;/object&gt;</span>
+<span class="source-line-no">197</span><span id="line-197">               &lt;figcaption&gt;Served by &lt;code&gt;PetPhotoSerializer&lt;/code&gt; from &lt;code&gt;GET /petstore/pets/%1$s/photo&lt;/code&gt;.&lt;/figcaption&gt;</span>
+<span class="source-line-no">198</span><span id="line-198">               &lt;/figure&gt;""".formatted(id, name));</span>
+<span class="source-line-no">199</span><span id="line-199">            if (roles.contains("admin")) {</span>
+<span class="source-line-no">200</span><span id="line-200">               var csrf = apiCsrf == null ? "" : " data-petstore-csrf=\"%s\"".formatted(escapeHtml(apiCsrf));</span>
+<span class="source-line-no">201</span><span id="line-201">               p.html("photo-upload", "Upload photo", """</span>
+<span class="source-line-no">202</span><span id="line-202">                  &lt;form class="jc-form" data-petstore-upload="/petstore/pets/%s/photo"%s&gt;</span>
+<span class="source-line-no">203</span><span id="line-203">                  &lt;input type="file" name="photo" accept="image/png,image/jpeg" aria-label="Photo file"&gt;</span>
+<span class="source-line-no">204</span><span id="line-204">                  &lt;button type="submit" class="jc-button"&gt;Upload&lt;/button&gt;</span>
+<span class="source-line-no">205</span><span id="line-205">                  &lt;/form&gt;""".formatted(id, csrf));</span>
+<span class="source-line-no">206</span><span id="line-206">            }</span>
+<span class="source-line-no">207</span><span id="line-207">         }</span>
+<span class="source-line-no">208</span><span id="line-208">         case "deals" -&gt; {</span>
+<span class="source-line-no">209</span><span id="line-209">            p.table(TableSpec.create("pet-deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/deals/rows")</span>
+<span class="source-line-no">210</span><span id="line-210">               .columns(</span>
+<span class="source-line-no">211</span><span id="line-211">                  Column.create("name").label("Deal").href(href + "/deals/{id}"),</span>
+<span class="source-line-no">212</span><span id="line-212">                  Column.create("stage").label("Stage").render(PillRenders.dealStage()),</span>
+<span class="source-line-no">213</span><span id="line-213">                  Column.create("amount").label("Amount (USD)").render(Render.of("decimal").meta("places", 2)),</span>
+<span class="source-line-no">214</span><span id="line-214">                  Column.create("owner").label("Owner")), "Deals");</span>
+<span class="source-line-no">215</span><span id="line-215">            if (deal != null)</span>
+<span class="source-line-no">216</span><span id="line-216">               p.html("deal", deal.getName(),</span>
+<span class="source-line-no">217</span><span id="line-217">                  "&lt;dl class=\"jc-details\"&gt;&lt;dt&gt;Stage&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;dt&gt;Amount (USD)&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;dt&gt;Owner&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;dt&gt;Pet&lt;/dt&gt;&lt;dd&gt;%s&lt;/dd&gt;&lt;/dl&gt;"</span>
+<span class="source-line-no">218</span><span id="line-218">                     .formatted(deal.getStage(), "%.2f".formatted(deal.getAmount()), escapeHtml(deal.getOwner() == null ? "" : deal.getOwner()), name));</span>
+<span class="source-line-no">219</span><span id="line-219">         }</span>
+<span class="source-line-no">220</span><span id="line-220">         default -&gt; p.table(TableSpec.create("history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl(href + "/history/rows")</span>
+<span class="source-line-no">221</span><span id="line-221">            .defaultOrder("at", Sort.DESC)</span>
+<span class="source-line-no">222</span><span id="line-222">            .detail(RowDetails.history())</span>
+<span class="source-line-no">223</span><span id="line-223">            .columns(</span>
+<span class="source-line-no">224</span><span id="line-224">               Column.create("id").label("Id").defaultVisible(false),</span>
+<span class="source-line-no">225</span><span id="line-225">               Column.create("at").label("When").render("timestamp"),</span>
+<span class="source-line-no">226</span><span id="line-226">               Column.create("actor").label("Actor"),</span>
+<span class="source-line-no">227</span><span id="line-227">               Column.create("action").label("Action").render(PillRenders.auditAction()),</span>
+<span class="source-line-no">228</span><span id="line-228">               Column.create("detail").label("Detail")), "History");</span>
+<span class="source-line-no">229</span><span id="line-229">      }</span>
+<span class="source-line-no">230</span><span id="line-230">      return p;</span>
+<span class="source-line-no">231</span><span id="line-231">   }</span>
+<span class="source-line-no">232</span><span id="line-232"></span>
+<span class="source-line-no">233</span><span id="line-233">   // The pencil edit cell commits it; present=inline keeps it out of the row menu.</span>
+<span class="source-line-no">234</span><span id="line-234">   private static RowAction stage(String id, String label) {</span>
+<span class="source-line-no">235</span><span id="line-235">      return RowAction.create(id).label(label).endpoint("/console/pets/{id}/stage").method(Method.POST).noConfirm()</span>
+<span class="source-line-no">236</span><span id="line-236">         .present(Present.INLINE)</span>
+<span class="source-line-no">237</span><span id="line-237">         .visibleWhen(VisibilityRule.when("status").ne("SOLD"));</span>
+<span class="source-line-no">238</span><span id="line-238">   }</span>
+<span class="source-line-no">239</span><span id="line-239">}</span>
 
 
 

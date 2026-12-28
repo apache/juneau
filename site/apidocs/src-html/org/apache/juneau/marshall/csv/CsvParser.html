@@ -105,206 +105,265 @@
 <span class="source-line-no">092</span><span id="line-92">      private CsvByteArrayCellFormat byteArrayFormat;</span>
 <span class="source-line-no">093</span><span id="line-93">      private boolean allowNestedStructures;</span>
 <span class="source-line-no">094</span><span id="line-94">      private String nullValue;</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">      /**</span>
-<span class="source-line-no">097</span><span id="line-97">       * Constructor, default settings.</span>
-<span class="source-line-no">098</span><span id="line-98">       */</span>
-<span class="source-line-no">099</span><span id="line-99">      protected Builder() {</span>
-<span class="source-line-no">100</span><span id="line-100">         consumes("text/csv");</span>
-<span class="source-line-no">101</span><span id="line-101">         byteArrayFormat = CsvByteArrayCellFormat.BASE64;</span>
-<span class="source-line-no">102</span><span id="line-102">         nullValue = "&lt;NULL&gt;";</span>
-<span class="source-line-no">103</span><span id="line-103">      }</span>
-<span class="source-line-no">104</span><span id="line-104"></span>
-<span class="source-line-no">105</span><span id="line-105">      /**</span>
-<span class="source-line-no">106</span><span id="line-106">       * Copy constructor.</span>
-<span class="source-line-no">107</span><span id="line-107">       *</span>
-<span class="source-line-no">108</span><span id="line-108">       * @param copyFrom The builder to copy from.</span>
-<span class="source-line-no">109</span><span id="line-109">       *    &lt;br&gt;Cannot be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">110</span><span id="line-110">       */</span>
-<span class="source-line-no">111</span><span id="line-111">      protected Builder(Builder copyFrom) {</span>
-<span class="source-line-no">112</span><span id="line-112">         super(reqnn("copyFrom", copyFrom));</span>
-<span class="source-line-no">113</span><span id="line-113">         byteArrayFormat = copyFrom.byteArrayFormat;</span>
-<span class="source-line-no">114</span><span id="line-114">         allowNestedStructures = copyFrom.allowNestedStructures;</span>
-<span class="source-line-no">115</span><span id="line-115">         nullValue = copyFrom.nullValue;</span>
-<span class="source-line-no">116</span><span id="line-116">      }</span>
-<span class="source-line-no">117</span><span id="line-117"></span>
-<span class="source-line-no">118</span><span id="line-118">      /**</span>
-<span class="source-line-no">119</span><span id="line-119">       * Copy constructor.</span>
-<span class="source-line-no">120</span><span id="line-120">       *</span>
-<span class="source-line-no">121</span><span id="line-121">       * @param copyFrom The bean to copy from.</span>
-<span class="source-line-no">122</span><span id="line-122">       *    &lt;br&gt;Cannot be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">123</span><span id="line-123">       */</span>
-<span class="source-line-no">124</span><span id="line-124">      protected Builder(CsvParser copyFrom) {</span>
-<span class="source-line-no">125</span><span id="line-125">         super(reqnn("copyFrom", copyFrom));</span>
-<span class="source-line-no">126</span><span id="line-126">         byteArrayFormat = copyFrom.byteArrayFormat;</span>
-<span class="source-line-no">127</span><span id="line-127">         allowNestedStructures = copyFrom.allowNestedStructures;</span>
-<span class="source-line-no">128</span><span id="line-128">         nullValue = copyFrom.nullValue;</span>
-<span class="source-line-no">129</span><span id="line-129">      }</span>
-<span class="source-line-no">130</span><span id="line-130"></span>
-<span class="source-line-no">131</span><span id="line-131">      /**</span>
-<span class="source-line-no">132</span><span id="line-132">       * String that denotes null when parsing. Must match the serializer's nullValue.</span>
-<span class="source-line-no">133</span><span id="line-133">       *</span>
-<span class="source-line-no">134</span><span id="line-134">       * @param value The null marker string.</span>
-<span class="source-line-no">135</span><span id="line-135">       * @return This object.</span>
-<span class="source-line-no">136</span><span id="line-136">       */</span>
-<span class="source-line-no">137</span><span id="line-137">      public Builder nullValue(String value) {</span>
-<span class="source-line-no">138</span><span id="line-138">         nullValue = value;</span>
-<span class="source-line-no">139</span><span id="line-139">         return this;</span>
-<span class="source-line-no">140</span><span id="line-140">      }</span>
-<span class="source-line-no">141</span><span id="line-141"></span>
-<span class="source-line-no">142</span><span id="line-142">      /**</span>
-<span class="source-line-no">143</span><span id="line-143">       * Enables parsing of inline {@code {key:val}} and {@code [val;val]} notation in cells.</span>
-<span class="source-line-no">144</span><span id="line-144">       *</span>
-<span class="source-line-no">145</span><span id="line-145">       * @param value Whether to allow nested structures.</span>
-<span class="source-line-no">146</span><span id="line-146">       * @return This object.</span>
-<span class="source-line-no">147</span><span id="line-147">       */</span>
-<span class="source-line-no">148</span><span id="line-148">      public Builder allowNestedStructures(boolean value) {</span>
-<span class="source-line-no">149</span><span id="line-149">         allowNestedStructures = value;</span>
-<span class="source-line-no">150</span><span id="line-150">         return this;</span>
-<span class="source-line-no">151</span><span id="line-151">      }</span>
-<span class="source-line-no">152</span><span id="line-152"></span>
-<span class="source-line-no">153</span><span id="line-153">      /**</span>
-<span class="source-line-no">154</span><span id="line-154">       * Format for parsing {@code byte[]} arrays from CSV cells.</span>
-<span class="source-line-no">155</span><span id="line-155">       *</span>
-<span class="source-line-no">156</span><span id="line-156">       * &lt;p&gt;</span>
-<span class="source-line-no">157</span><span id="line-157">       * Must match the format used by the serializer. Default is {@link CsvByteArrayCellFormat#BASE64}.</span>
-<span class="source-line-no">158</span><span id="line-158">       *</span>
-<span class="source-line-no">159</span><span id="line-159">       * @param value The format to use.</span>
-<span class="source-line-no">160</span><span id="line-160">       * @return This object.</span>
-<span class="source-line-no">161</span><span id="line-161">       */</span>
-<span class="source-line-no">162</span><span id="line-162">      public Builder byteArrayFormat(CsvByteArrayCellFormat value) {</span>
-<span class="source-line-no">163</span><span id="line-163">         byteArrayFormat = value;</span>
-<span class="source-line-no">164</span><span id="line-164">         return this;</span>
-<span class="source-line-no">165</span><span id="line-165">      }</span>
-<span class="source-line-no">166</span><span id="line-166"></span>
-<span class="source-line-no">167</span><span id="line-167">      @Override /* Overridden from Context.Builder&lt;?&gt; */</span>
-<span class="source-line-no">168</span><span id="line-168">      public HashKey hashKey() {</span>
-<span class="source-line-no">169</span><span id="line-169">         return HashKey.of(super.hashKey(), byteArrayFormat, allowNestedStructures, nullValue);</span>
-<span class="source-line-no">170</span><span id="line-170">      }</span>
-<span class="source-line-no">171</span><span id="line-171"></span>
-<span class="source-line-no">172</span><span id="line-172">      @Override /* Overridden from Context.Builder&lt;?&gt; */</span>
-<span class="source-line-no">173</span><span id="line-173">      public CsvParser build() {</span>
-<span class="source-line-no">174</span><span id="line-174">         return cache(CACHE).build(CsvParser.class);</span>
-<span class="source-line-no">175</span><span id="line-175">      }</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">      @Override /* Overridden from Context.Builder&lt;?&gt; */</span>
-<span class="source-line-no">178</span><span id="line-178">      public Builder copy() {</span>
-<span class="source-line-no">179</span><span id="line-179">         return new Builder(this);</span>
-<span class="source-line-no">180</span><span id="line-180">      }</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182"></span>
-<span class="source-line-no">183</span><span id="line-183">   }</span>
-<span class="source-line-no">184</span><span id="line-184"></span>
-<span class="source-line-no">185</span><span id="line-185">   /** Default parser, all default settings.*/</span>
-<span class="source-line-no">186</span><span id="line-186">   public static final CsvParser DEFAULT = new CsvParser(create());</span>
-<span class="source-line-no">187</span><span id="line-187"></span>
-<span class="source-line-no">188</span><span id="line-188">   /**</span>
-<span class="source-line-no">189</span><span id="line-189">    * Creates a new builder for this object.</span>
-<span class="source-line-no">190</span><span id="line-190">    *</span>
-<span class="source-line-no">191</span><span id="line-191">    * @return A new builder.</span>
-<span class="source-line-no">192</span><span id="line-192">    */</span>
-<span class="source-line-no">193</span><span id="line-193">   public static Builder create() {</span>
-<span class="source-line-no">194</span><span id="line-194">      return new Builder();</span>
-<span class="source-line-no">195</span><span id="line-195">   }</span>
-<span class="source-line-no">196</span><span id="line-196"></span>
-<span class="source-line-no">197</span><span id="line-197">   private final Map&lt;ClassMeta&lt;?&gt;,CsvClassMeta&gt; csvClassMetas = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="source-line-no">198</span><span id="line-198">   private final Map&lt;BeanPropertyMeta,CsvBeanPropertyMeta&gt; csvBeanPropertyMetas = new ConcurrentHashMap&lt;&gt;();</span>
-<span class="source-line-no">199</span><span id="line-199">   private final CsvByteArrayCellFormat byteArrayFormat;</span>
-<span class="source-line-no">200</span><span id="line-200">   private final boolean allowNestedStructures;</span>
-<span class="source-line-no">201</span><span id="line-201">   private final String nullValue;</span>
-<span class="source-line-no">202</span><span id="line-202"></span>
-<span class="source-line-no">203</span><span id="line-203">   /**</span>
-<span class="source-line-no">204</span><span id="line-204">    * Constructor.</span>
-<span class="source-line-no">205</span><span id="line-205">    *</span>
-<span class="source-line-no">206</span><span id="line-206">    * @param builder The builder for this object.</span>
-<span class="source-line-no">207</span><span id="line-207">    */</span>
-<span class="source-line-no">208</span><span id="line-208">   public CsvParser(Builder builder) {</span>
-<span class="source-line-no">209</span><span id="line-209">      super(builder);</span>
-<span class="source-line-no">210</span><span id="line-210">      byteArrayFormat = or(builder.byteArrayFormat, CsvByteArrayCellFormat.BASE64);</span>
-<span class="source-line-no">211</span><span id="line-211">      allowNestedStructures = builder.allowNestedStructures;</span>
-<span class="source-line-no">212</span><span id="line-212">      nullValue = or(builder.nullValue, "&lt;NULL&gt;");</span>
-<span class="source-line-no">213</span><span id="line-213">   }</span>
-<span class="source-line-no">214</span><span id="line-214"></span>
-<span class="source-line-no">215</span><span id="line-215">   /**</span>
-<span class="source-line-no">216</span><span id="line-216">    * Returns the format for parsing {@code byte[]} arrays from CSV cells.</span>
-<span class="source-line-no">217</span><span id="line-217">    *</span>
-<span class="source-line-no">218</span><span id="line-218">    * @return The byte array format.</span>
-<span class="source-line-no">219</span><span id="line-219">    */</span>
-<span class="source-line-no">220</span><span id="line-220">   public CsvByteArrayCellFormat getByteArrayFormat() {</span>
-<span class="source-line-no">221</span><span id="line-221">      return byteArrayFormat;</span>
-<span class="source-line-no">222</span><span id="line-222">   }</span>
-<span class="source-line-no">223</span><span id="line-223"></span>
-<span class="source-line-no">224</span><span id="line-224">   /**</span>
-<span class="source-line-no">225</span><span id="line-225">    * Returns whether inline {@code {key:val}} and {@code [val;val]} notation parsing is enabled.</span>
-<span class="source-line-no">226</span><span id="line-226">    *</span>
-<span class="source-line-no">227</span><span id="line-227">    * @return Whether nested structures are allowed.</span>
-<span class="source-line-no">228</span><span id="line-228">    */</span>
-<span class="source-line-no">229</span><span id="line-229">   public boolean isAllowNestedStructures() {</span>
-<span class="source-line-no">230</span><span id="line-230">      return allowNestedStructures;</span>
-<span class="source-line-no">231</span><span id="line-231">   }</span>
+<span class="source-line-no">095</span><span id="line-95">      private String commentPrefix;</span>
+<span class="source-line-no">096</span><span id="line-96"></span>
+<span class="source-line-no">097</span><span id="line-97">      /**</span>
+<span class="source-line-no">098</span><span id="line-98">       * Constructor, default settings.</span>
+<span class="source-line-no">099</span><span id="line-99">       */</span>
+<span class="source-line-no">100</span><span id="line-100">      protected Builder() {</span>
+<span class="source-line-no">101</span><span id="line-101">         consumes("text/csv");</span>
+<span class="source-line-no">102</span><span id="line-102">         byteArrayFormat = CsvByteArrayCellFormat.BASE64;</span>
+<span class="source-line-no">103</span><span id="line-103">         nullValue = "&lt;NULL&gt;";</span>
+<span class="source-line-no">104</span><span id="line-104">      }</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">      /**</span>
+<span class="source-line-no">107</span><span id="line-107">       * Copy constructor.</span>
+<span class="source-line-no">108</span><span id="line-108">       *</span>
+<span class="source-line-no">109</span><span id="line-109">       * @param copyFrom The builder to copy from.</span>
+<span class="source-line-no">110</span><span id="line-110">       *    &lt;br&gt;Cannot be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">111</span><span id="line-111">       */</span>
+<span class="source-line-no">112</span><span id="line-112">      protected Builder(Builder copyFrom) {</span>
+<span class="source-line-no">113</span><span id="line-113">         super(reqnn("copyFrom", copyFrom));</span>
+<span class="source-line-no">114</span><span id="line-114">         byteArrayFormat = copyFrom.byteArrayFormat;</span>
+<span class="source-line-no">115</span><span id="line-115">         allowNestedStructures = copyFrom.allowNestedStructures;</span>
+<span class="source-line-no">116</span><span id="line-116">         nullValue = copyFrom.nullValue;</span>
+<span class="source-line-no">117</span><span id="line-117">         commentPrefix = copyFrom.commentPrefix;</span>
+<span class="source-line-no">118</span><span id="line-118">      }</span>
+<span class="source-line-no">119</span><span id="line-119"></span>
+<span class="source-line-no">120</span><span id="line-120">      /**</span>
+<span class="source-line-no">121</span><span id="line-121">       * Copy constructor.</span>
+<span class="source-line-no">122</span><span id="line-122">       *</span>
+<span class="source-line-no">123</span><span id="line-123">       * @param copyFrom The bean to copy from.</span>
+<span class="source-line-no">124</span><span id="line-124">       *    &lt;br&gt;Cannot be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">125</span><span id="line-125">       */</span>
+<span class="source-line-no">126</span><span id="line-126">      protected Builder(CsvParser copyFrom) {</span>
+<span class="source-line-no">127</span><span id="line-127">         super(reqnn("copyFrom", copyFrom));</span>
+<span class="source-line-no">128</span><span id="line-128">         byteArrayFormat = copyFrom.byteArrayFormat;</span>
+<span class="source-line-no">129</span><span id="line-129">         allowNestedStructures = copyFrom.allowNestedStructures;</span>
+<span class="source-line-no">130</span><span id="line-130">         nullValue = copyFrom.nullValue;</span>
+<span class="source-line-no">131</span><span id="line-131">         commentPrefix = copyFrom.commentPrefix;</span>
+<span class="source-line-no">132</span><span id="line-132">      }</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">      /**</span>
+<span class="source-line-no">135</span><span id="line-135">       * String that denotes null when parsing. Must match the serializer's nullValue.</span>
+<span class="source-line-no">136</span><span id="line-136">       *</span>
+<span class="source-line-no">137</span><span id="line-137">       * @param value The null marker string.</span>
+<span class="source-line-no">138</span><span id="line-138">       * @return This object.</span>
+<span class="source-line-no">139</span><span id="line-139">       */</span>
+<span class="source-line-no">140</span><span id="line-140">      public Builder nullValue(String value) {</span>
+<span class="source-line-no">141</span><span id="line-141">         nullValue = value;</span>
+<span class="source-line-no">142</span><span id="line-142">         return this;</span>
+<span class="source-line-no">143</span><span id="line-143">      }</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">      /**</span>
+<span class="source-line-no">146</span><span id="line-146">       * Comment line prefix.</span>
+<span class="source-line-no">147</span><span id="line-147">       *</span>
+<span class="source-line-no">148</span><span id="line-148">       * &lt;p&gt;</span>
+<span class="source-line-no">149</span><span id="line-149">       * When set, any physical line that begins with this prefix at the first column of a record is skipped, including</span>
+<span class="source-line-no">150</span><span id="line-150">       * before the header row, between data rows, and after the last row.</span>
+<span class="source-line-no">151</span><span id="line-151">       *</span>
+<span class="source-line-no">152</span><span id="line-152">       * &lt;h4 class='section'&gt;Notes:&lt;/h4&gt;&lt;ul&gt;</span>
+<span class="source-line-no">153</span><span id="line-153">       *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">154</span><span id="line-154">       *       Disabled by default.</span>
+<span class="source-line-no">155</span><span id="line-155">       *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">156</span><span id="line-156">       *       The prefix must match at column 0.  Leading whitespace is not skipped, so &lt;js&gt;"  # x"&lt;/js&gt; is a data row.</span>
+<span class="source-line-no">157</span><span id="line-157">       *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">158</span><span id="line-158">       *       Text inside a quoted field is never treated as a comment, even if a line within a multi-line quoted field</span>
+<span class="source-line-no">159</span><span id="line-159">       *       starts with the prefix.  A prefix that appears after the first column of a row is data.</span>
+<span class="source-line-no">160</span><span id="line-160">       *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">161</span><span id="line-161">       *       A prefix that starts with the delimiter (&lt;js&gt;','&lt;/js&gt;) is allowed but is ambiguous with rows whose first cell is empty.</span>
+<span class="source-line-no">162</span><span id="line-162">       *    &lt;li class='note'&gt;</span>
+<span class="source-line-no">163</span><span id="line-163">       *       Comments end at the line terminator (LF, CRLF, or CR).  Inline (end-of-row) comments are not supported.</span>
+<span class="source-line-no">164</span><span id="line-164">       * &lt;/ul&gt;</span>
+<span class="source-line-no">165</span><span id="line-165">       *</span>
+<span class="source-line-no">166</span><span id="line-166">       * @param value</span>
+<span class="source-line-no">167</span><span id="line-167">       *    The comment prefix.</span>
+<span class="source-line-no">168</span><span id="line-168">       *    &lt;br&gt;Can be &lt;jk&gt;null&lt;/jk&gt; or empty to disable comment lines (default).</span>
+<span class="source-line-no">169</span><span id="line-169">       *    &lt;br&gt;Cannot contain a CR or LF character, cannot start with a double-quote character, and cannot be longer</span>
+<span class="source-line-no">170</span><span id="line-170">       *    than 16 characters.</span>
+<span class="source-line-no">171</span><span id="line-171">       * @return This object.</span>
+<span class="source-line-no">172</span><span id="line-172">       * @throws IllegalArgumentException If the prefix is not valid.</span>
+<span class="source-line-no">173</span><span id="line-173">       */</span>
+<span class="source-line-no">174</span><span id="line-174">      public Builder commentPrefix(String value) {</span>
+<span class="source-line-no">175</span><span id="line-175">         if (value != null &amp;&amp; ! value.isEmpty()) {</span>
+<span class="source-line-no">176</span><span id="line-176">            if (value.indexOf('\r') &gt;= 0 || value.indexOf('\n') &gt;= 0)</span>
+<span class="source-line-no">177</span><span id="line-177">               throw new IllegalArgumentException("CSV comment prefix cannot contain a line terminator.");</span>
+<span class="source-line-no">178</span><span id="line-178">            if (value.charAt(0) == '"')</span>
+<span class="source-line-no">179</span><span id="line-179">               throw new IllegalArgumentException("CSV comment prefix cannot start with the quote character.");</span>
+<span class="source-line-no">180</span><span id="line-180">            if (value.length() &gt; MAX_COMMENT_PREFIX_LENGTH)</span>
+<span class="source-line-no">181</span><span id="line-181">               throw new IllegalArgumentException("CSV comment prefix cannot be longer than " + MAX_COMMENT_PREFIX_LENGTH + " characters.");</span>
+<span class="source-line-no">182</span><span id="line-182">         }</span>
+<span class="source-line-no">183</span><span id="line-183">         commentPrefix = value == null || value.isEmpty() ? null : value;</span>
+<span class="source-line-no">184</span><span id="line-184">         return this;</span>
+<span class="source-line-no">185</span><span id="line-185">      }</span>
+<span class="source-line-no">186</span><span id="line-186"></span>
+<span class="source-line-no">187</span><span id="line-187">      /**</span>
+<span class="source-line-no">188</span><span id="line-188">       * Enables parsing of inline {@code {key:val}} and {@code [val;val]} notation in cells.</span>
+<span class="source-line-no">189</span><span id="line-189">       *</span>
+<span class="source-line-no">190</span><span id="line-190">       * @param value Whether to allow nested structures.</span>
+<span class="source-line-no">191</span><span id="line-191">       * @return This object.</span>
+<span class="source-line-no">192</span><span id="line-192">       */</span>
+<span class="source-line-no">193</span><span id="line-193">      public Builder allowNestedStructures(boolean value) {</span>
+<span class="source-line-no">194</span><span id="line-194">         allowNestedStructures = value;</span>
+<span class="source-line-no">195</span><span id="line-195">         return this;</span>
+<span class="source-line-no">196</span><span id="line-196">      }</span>
+<span class="source-line-no">197</span><span id="line-197"></span>
+<span class="source-line-no">198</span><span id="line-198">      /**</span>
+<span class="source-line-no">199</span><span id="line-199">       * Format for parsing {@code byte[]} arrays from CSV cells.</span>
+<span class="source-line-no">200</span><span id="line-200">       *</span>
+<span class="source-line-no">201</span><span id="line-201">       * &lt;p&gt;</span>
+<span class="source-line-no">202</span><span id="line-202">       * Must match the format used by the serializer. Default is {@link CsvByteArrayCellFormat#BASE64}.</span>
+<span class="source-line-no">203</span><span id="line-203">       *</span>
+<span class="source-line-no">204</span><span id="line-204">       * @param value The format to use.</span>
+<span class="source-line-no">205</span><span id="line-205">       * @return This object.</span>
+<span class="source-line-no">206</span><span id="line-206">       */</span>
+<span class="source-line-no">207</span><span id="line-207">      public Builder byteArrayFormat(CsvByteArrayCellFormat value) {</span>
+<span class="source-line-no">208</span><span id="line-208">         byteArrayFormat = value;</span>
+<span class="source-line-no">209</span><span id="line-209">         return this;</span>
+<span class="source-line-no">210</span><span id="line-210">      }</span>
+<span class="source-line-no">211</span><span id="line-211"></span>
+<span class="source-line-no">212</span><span id="line-212">      @Override /* Overridden from Context.Builder&lt;?&gt; */</span>
+<span class="source-line-no">213</span><span id="line-213">      public HashKey hashKey() {</span>
+<span class="source-line-no">214</span><span id="line-214">         return HashKey.of(super.hashKey(), byteArrayFormat, allowNestedStructures, nullValue, commentPrefix);</span>
+<span class="source-line-no">215</span><span id="line-215">      }</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">      @Override /* Overridden from Context.Builder&lt;?&gt; */</span>
+<span class="source-line-no">218</span><span id="line-218">      public CsvParser build() {</span>
+<span class="source-line-no">219</span><span id="line-219">         return cache(CACHE).build(CsvParser.class);</span>
+<span class="source-line-no">220</span><span id="line-220">      }</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">      @Override /* Overridden from Context.Builder&lt;?&gt; */</span>
+<span class="source-line-no">223</span><span id="line-223">      public Builder copy() {</span>
+<span class="source-line-no">224</span><span id="line-224">         return new Builder(this);</span>
+<span class="source-line-no">225</span><span id="line-225">      }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227"></span>
+<span class="source-line-no">228</span><span id="line-228">   }</span>
+<span class="source-line-no">229</span><span id="line-229"></span>
+<span class="source-line-no">230</span><span id="line-230">   /** Maximum length of a comment prefix. */</span>
+<span class="source-line-no">231</span><span id="line-231">   static final int MAX_COMMENT_PREFIX_LENGTH = 16;</span>
 <span class="source-line-no">232</span><span id="line-232"></span>
-<span class="source-line-no">233</span><span id="line-233">   /**</span>
-<span class="source-line-no">234</span><span id="line-234">    * Returns the string that denotes null when parsing.</span>
-<span class="source-line-no">235</span><span id="line-235">    *</span>
-<span class="source-line-no">236</span><span id="line-236">    * @return The null marker.</span>
-<span class="source-line-no">237</span><span id="line-237">    */</span>
-<span class="source-line-no">238</span><span id="line-238">   public String getNullValue() {</span>
-<span class="source-line-no">239</span><span id="line-239">      return nullValue;</span>
-<span class="source-line-no">240</span><span id="line-240">   }</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">   @Override /* Overridden from Context */</span>
-<span class="source-line-no">243</span><span id="line-243">   public Builder copy() {</span>
-<span class="source-line-no">244</span><span id="line-244">      return new Builder(this);</span>
-<span class="source-line-no">245</span><span id="line-245">   }</span>
-<span class="source-line-no">246</span><span id="line-246"></span>
-<span class="source-line-no">247</span><span id="line-247">   @Override /* Overridden from Context */</span>
-<span class="source-line-no">248</span><span id="line-248">   public CsvParserSession.Builder createSession() {</span>
-<span class="source-line-no">249</span><span id="line-249">      return CsvParserSession.create(this);</span>
-<span class="source-line-no">250</span><span id="line-250">   }</span>
+<span class="source-line-no">233</span><span id="line-233">   /** Default parser, all default settings.*/</span>
+<span class="source-line-no">234</span><span id="line-234">   public static final CsvParser DEFAULT = new CsvParser(create());</span>
+<span class="source-line-no">235</span><span id="line-235"></span>
+<span class="source-line-no">236</span><span id="line-236">   /**</span>
+<span class="source-line-no">237</span><span id="line-237">    * Creates a new builder for this object.</span>
+<span class="source-line-no">238</span><span id="line-238">    *</span>
+<span class="source-line-no">239</span><span id="line-239">    * @return A new builder.</span>
+<span class="source-line-no">240</span><span id="line-240">    */</span>
+<span class="source-line-no">241</span><span id="line-241">   public static Builder create() {</span>
+<span class="source-line-no">242</span><span id="line-242">      return new Builder();</span>
+<span class="source-line-no">243</span><span id="line-243">   }</span>
+<span class="source-line-no">244</span><span id="line-244"></span>
+<span class="source-line-no">245</span><span id="line-245">   private final Map&lt;ClassMeta&lt;?&gt;,CsvClassMeta&gt; csvClassMetas = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="source-line-no">246</span><span id="line-246">   private final Map&lt;BeanPropertyMeta,CsvBeanPropertyMeta&gt; csvBeanPropertyMetas = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="source-line-no">247</span><span id="line-247">   private final CsvByteArrayCellFormat byteArrayFormat;</span>
+<span class="source-line-no">248</span><span id="line-248">   private final boolean allowNestedStructures;</span>
+<span class="source-line-no">249</span><span id="line-249">   private final String nullValue;</span>
+<span class="source-line-no">250</span><span id="line-250">   private final String commentPrefix;</span>
 <span class="source-line-no">251</span><span id="line-251"></span>
-<span class="source-line-no">252</span><span id="line-252">   @Override /* Overridden from CsvMetaProvider */</span>
-<span class="source-line-no">253</span><span id="line-253">   public CsvBeanPropertyMeta getCsvBeanPropertyMeta(BeanPropertyMeta bpm) {</span>
-<span class="source-line-no">254</span><span id="line-254">      if (bpm == null)</span>
-<span class="source-line-no">255</span><span id="line-255">         return CsvBeanPropertyMeta.DEFAULT;</span>
-<span class="source-line-no">256</span><span id="line-256">      return csvBeanPropertyMetas.computeIfAbsent(bpm, k -&gt; new CsvBeanPropertyMeta(k.getDelegateFor(), this));</span>
-<span class="source-line-no">257</span><span id="line-257">   }</span>
-<span class="source-line-no">258</span><span id="line-258"></span>
-<span class="source-line-no">259</span><span id="line-259">   @Override /* Overridden from CsvMetaProvider */</span>
-<span class="source-line-no">260</span><span id="line-260">   public CsvClassMeta getCsvClassMeta(ClassMeta&lt;?&gt; cm) {</span>
-<span class="source-line-no">261</span><span id="line-261">      return csvClassMetas.computeIfAbsent(cm, k -&gt; new CsvClassMeta(k, this));</span>
-<span class="source-line-no">262</span><span id="line-262">   }</span>
-<span class="source-line-no">263</span><span id="line-263"></span>
-<span class="source-line-no">264</span><span id="line-264">   @Override /* Overridden from Context */</span>
-<span class="source-line-no">265</span><span id="line-265">   public CsvParserSession getSession() { return createSession().build(); }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">   /**</span>
-<span class="source-line-no">268</span><span id="line-268">    * Convenience delegator that opens a {@link RecordReader} over the input using</span>
-<span class="source-line-no">269</span><span id="line-269">    * &lt;b&gt;default session arguments&lt;/b&gt; (mirrors {@link #read(Object, Class)}).</span>
-<span class="source-line-no">270</span><span id="line-270">    *</span>
-<span class="source-line-no">271</span><span id="line-271">    * &lt;p&gt;</span>
-<span class="source-line-no">272</span><span id="line-272">    * CSV is naturally row-oriented &amp;mdash; each row becomes one record &amp;mdash; but the current cursor</span>
-<span class="source-line-no">273</span><span id="line-273">    * is buffered (the full row list is materialized at parse); a streaming implementation is a Phase 3b</span>
-<span class="source-line-no">274</span><span id="line-274">    * deferred item, so {@link #isRecordStreaming()} returns &lt;jk&gt;false&lt;/jk&gt;.</span>
-<span class="source-line-no">275</span><span id="line-275">    *</span>
-<span class="source-line-no">276</span><span id="line-276">    * &lt;p&gt;</span>
-<span class="source-line-no">277</span><span id="line-277">    * The real implementation lives on {@link CsvParserSession#readRecords(Object)}.  Callers that need</span>
-<span class="source-line-no">278</span><span id="line-278">    * request-derived configuration (locale, timezone, schema, swaps) should call {@link #createSession()}</span>
-<span class="source-line-no">279</span><span id="line-279">    * and invoke {@link CsvParserSession#readRecords(Object)} on the built session instead.</span>
-<span class="source-line-no">280</span><span id="line-280">    *</span>
-<span class="source-line-no">281</span><span id="line-281">    * @param input The input.</span>
-<span class="source-line-no">282</span><span id="line-282">    * @return A new {@link RecordReader} cursor.</span>
-<span class="source-line-no">283</span><span id="line-283">    * @throws IOException If a problem occurred opening the underlying input.</span>
-<span class="source-line-no">284</span><span id="line-284">    */</span>
-<span class="source-line-no">285</span><span id="line-285">   @Override /* RecordReadable */</span>
-<span class="source-line-no">286</span><span id="line-286">   public RecordReader readRecords(Object input) throws IOException {</span>
-<span class="source-line-no">287</span><span id="line-287">      return getSession().readRecords(input);</span>
-<span class="source-line-no">288</span><span id="line-288">   }</span>
-<span class="source-line-no">289</span><span id="line-289"></span>
-<span class="source-line-no">290</span><span id="line-290">   @Override /* RecordReadable */</span>
-<span class="source-line-no">291</span><span id="line-291">   public boolean isRecordStreaming() {</span>
-<span class="source-line-no">292</span><span id="line-292">      return false;</span>
-<span class="source-line-no">293</span><span id="line-293">   }</span>
-<span class="source-line-no">294</span><span id="line-294">}</span>
+<span class="source-line-no">252</span><span id="line-252">   /**</span>
+<span class="source-line-no">253</span><span id="line-253">    * Constructor.</span>
+<span class="source-line-no">254</span><span id="line-254">    *</span>
+<span class="source-line-no">255</span><span id="line-255">    * @param builder The builder for this object.</span>
+<span class="source-line-no">256</span><span id="line-256">    */</span>
+<span class="source-line-no">257</span><span id="line-257">   public CsvParser(Builder builder) {</span>
+<span class="source-line-no">258</span><span id="line-258">      super(builder);</span>
+<span class="source-line-no">259</span><span id="line-259">      byteArrayFormat = or(builder.byteArrayFormat, CsvByteArrayCellFormat.BASE64);</span>
+<span class="source-line-no">260</span><span id="line-260">      allowNestedStructures = builder.allowNestedStructures;</span>
+<span class="source-line-no">261</span><span id="line-261">      nullValue = or(builder.nullValue, "&lt;NULL&gt;");</span>
+<span class="source-line-no">262</span><span id="line-262">      commentPrefix = builder.commentPrefix;</span>
+<span class="source-line-no">263</span><span id="line-263">   }</span>
+<span class="source-line-no">264</span><span id="line-264"></span>
+<span class="source-line-no">265</span><span id="line-265">   /**</span>
+<span class="source-line-no">266</span><span id="line-266">    * Returns the format for parsing {@code byte[]} arrays from CSV cells.</span>
+<span class="source-line-no">267</span><span id="line-267">    *</span>
+<span class="source-line-no">268</span><span id="line-268">    * @return The byte array format.</span>
+<span class="source-line-no">269</span><span id="line-269">    */</span>
+<span class="source-line-no">270</span><span id="line-270">   public CsvByteArrayCellFormat getByteArrayFormat() {</span>
+<span class="source-line-no">271</span><span id="line-271">      return byteArrayFormat;</span>
+<span class="source-line-no">272</span><span id="line-272">   }</span>
+<span class="source-line-no">273</span><span id="line-273"></span>
+<span class="source-line-no">274</span><span id="line-274">   /**</span>
+<span class="source-line-no">275</span><span id="line-275">    * Returns whether inline {@code {key:val}} and {@code [val;val]} notation parsing is enabled.</span>
+<span class="source-line-no">276</span><span id="line-276">    *</span>
+<span class="source-line-no">277</span><span id="line-277">    * @return Whether nested structures are allowed.</span>
+<span class="source-line-no">278</span><span id="line-278">    */</span>
+<span class="source-line-no">279</span><span id="line-279">   public boolean isAllowNestedStructures() {</span>
+<span class="source-line-no">280</span><span id="line-280">      return allowNestedStructures;</span>
+<span class="source-line-no">281</span><span id="line-281">   }</span>
+<span class="source-line-no">282</span><span id="line-282"></span>
+<span class="source-line-no">283</span><span id="line-283">   /**</span>
+<span class="source-line-no">284</span><span id="line-284">    * Returns the string that denotes null when parsing.</span>
+<span class="source-line-no">285</span><span id="line-285">    *</span>
+<span class="source-line-no">286</span><span id="line-286">    * @return The null marker.</span>
+<span class="source-line-no">287</span><span id="line-287">    */</span>
+<span class="source-line-no">288</span><span id="line-288">   public String getNullValue() {</span>
+<span class="source-line-no">289</span><span id="line-289">      return nullValue;</span>
+<span class="source-line-no">290</span><span id="line-290">   }</span>
+<span class="source-line-no">291</span><span id="line-291"></span>
+<span class="source-line-no">292</span><span id="line-292">   /**</span>
+<span class="source-line-no">293</span><span id="line-293">    * Returns the comment line prefix.</span>
+<span class="source-line-no">294</span><span id="line-294">    *</span>
+<span class="source-line-no">295</span><span id="line-295">    * @return The comment prefix, or &lt;jk&gt;null&lt;/jk&gt; if comment lines are not enabled.</span>
+<span class="source-line-no">296</span><span id="line-296">    */</span>
+<span class="source-line-no">297</span><span id="line-297">   public String getCommentPrefix() {</span>
+<span class="source-line-no">298</span><span id="line-298">      return commentPrefix;</span>
+<span class="source-line-no">299</span><span id="line-299">   }</span>
+<span class="source-line-no">300</span><span id="line-300"></span>
+<span class="source-line-no">301</span><span id="line-301">   @Override /* Overridden from Context */</span>
+<span class="source-line-no">302</span><span id="line-302">   public Builder copy() {</span>
+<span class="source-line-no">303</span><span id="line-303">      return new Builder(this);</span>
+<span class="source-line-no">304</span><span id="line-304">   }</span>
+<span class="source-line-no">305</span><span id="line-305"></span>
+<span class="source-line-no">306</span><span id="line-306">   @Override /* Overridden from Context */</span>
+<span class="source-line-no">307</span><span id="line-307">   public CsvParserSession.Builder createSession() {</span>
+<span class="source-line-no">308</span><span id="line-308">      return CsvParserSession.create(this);</span>
+<span class="source-line-no">309</span><span id="line-309">   }</span>
+<span class="source-line-no">310</span><span id="line-310"></span>
+<span class="source-line-no">311</span><span id="line-311">   @Override /* Overridden from CsvMetaProvider */</span>
+<span class="source-line-no">312</span><span id="line-312">   public CsvBeanPropertyMeta getCsvBeanPropertyMeta(BeanPropertyMeta bpm) {</span>
+<span class="source-line-no">313</span><span id="line-313">      if (bpm == null)</span>
+<span class="source-line-no">314</span><span id="line-314">         return CsvBeanPropertyMeta.DEFAULT;</span>
+<span class="source-line-no">315</span><span id="line-315">      return csvBeanPropertyMetas.computeIfAbsent(bpm, k -&gt; new CsvBeanPropertyMeta(k.getDelegateFor(), this));</span>
+<span class="source-line-no">316</span><span id="line-316">   }</span>
+<span class="source-line-no">317</span><span id="line-317"></span>
+<span class="source-line-no">318</span><span id="line-318">   @Override /* Overridden from CsvMetaProvider */</span>
+<span class="source-line-no">319</span><span id="line-319">   public CsvClassMeta getCsvClassMeta(ClassMeta&lt;?&gt; cm) {</span>
+<span class="source-line-no">320</span><span id="line-320">      return csvClassMetas.computeIfAbsent(cm, k -&gt; new CsvClassMeta(k, this));</span>
+<span class="source-line-no">321</span><span id="line-321">   }</span>
+<span class="source-line-no">322</span><span id="line-322"></span>
+<span class="source-line-no">323</span><span id="line-323">   @Override /* Overridden from Context */</span>
+<span class="source-line-no">324</span><span id="line-324">   public CsvParserSession getSession() { return createSession().build(); }</span>
+<span class="source-line-no">325</span><span id="line-325"></span>
+<span class="source-line-no">326</span><span id="line-326">   /**</span>
+<span class="source-line-no">327</span><span id="line-327">    * Convenience delegator that opens a {@link RecordReader} over the input using</span>
+<span class="source-line-no">328</span><span id="line-328">    * &lt;b&gt;default session arguments&lt;/b&gt; (mirrors {@link #read(Object, Class)}).</span>
+<span class="source-line-no">329</span><span id="line-329">    *</span>
+<span class="source-line-no">330</span><span id="line-330">    * &lt;p&gt;</span>
+<span class="source-line-no">331</span><span id="line-331">    * CSV is naturally row-oriented &amp;mdash; each row becomes one record &amp;mdash; but the current cursor</span>
+<span class="source-line-no">332</span><span id="line-332">    * is buffered (the full row list is materialized at parse); a streaming implementation is a Phase 3b</span>
+<span class="source-line-no">333</span><span id="line-333">    * deferred item, so {@link #isRecordStreaming()} returns &lt;jk&gt;false&lt;/jk&gt;.</span>
+<span class="source-line-no">334</span><span id="line-334">    *</span>
+<span class="source-line-no">335</span><span id="line-335">    * &lt;p&gt;</span>
+<span class="source-line-no">336</span><span id="line-336">    * The real implementation lives on {@link CsvParserSession#readRecords(Object)}.  Callers that need</span>
+<span class="source-line-no">337</span><span id="line-337">    * request-derived configuration (locale, timezone, schema, swaps) should call {@link #createSession()}</span>
+<span class="source-line-no">338</span><span id="line-338">    * and invoke {@link CsvParserSession#readRecords(Object)} on the built session instead.</span>
+<span class="source-line-no">339</span><span id="line-339">    *</span>
+<span class="source-line-no">340</span><span id="line-340">    * @param input The input.</span>
+<span class="source-line-no">341</span><span id="line-341">    * @return A new {@link RecordReader} cursor.</span>
+<span class="source-line-no">342</span><span id="line-342">    * @throws IOException If a problem occurred opening the underlying input.</span>
+<span class="source-line-no">343</span><span id="line-343">    */</span>
+<span class="source-line-no">344</span><span id="line-344">   @Override /* RecordReadable */</span>
+<span class="source-line-no">345</span><span id="line-345">   public RecordReader readRecords(Object input) throws IOException {</span>
+<span class="source-line-no">346</span><span id="line-346">      return getSession().readRecords(input);</span>
+<span class="source-line-no">347</span><span id="line-347">   }</span>
+<span class="source-line-no">348</span><span id="line-348"></span>
+<span class="source-line-no">349</span><span id="line-349">   @Override /* RecordReadable */</span>
+<span class="source-line-no">350</span><span id="line-350">   public boolean isRecordStreaming() {</span>
+<span class="source-line-no">351</span><span id="line-351">      return false;</span>
+<span class="source-line-no">352</span><span id="line-352">   }</span>
+<span class="source-line-no">353</span><span id="line-353">}</span>
 
 
 

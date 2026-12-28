@@ -56,21 +56,57 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
 <div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.ops">org.apache.juneau.petstore.console.ops</a></div>
 <div class="col-last even-row-color">
 <div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
-</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.rest.server">org.apache.juneau.rest.server</a></div>
-<div class="col-last even-row-color">
 <div class="block">REST Server API</div>
 </div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<h2>Uses of <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a> in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a> with annotations of type <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActivitiesRest.</span><code><a href="../../../petstore/console/activities/ActivitiesRest.html#closeJobs()" class="member-name-link">closeJobs</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">Stops the registry's timeout scheduler when the resource is destroyed.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<h2>Uses of <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a> in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a> with annotations of type <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#closeJobs()" class="member-name-link">closeJobs</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">Stops the registry's timeout scheduler when the resource is destroyed.</div>
+</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="org.apache.juneau.petstore.console.ops">
 <h2>Uses of <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a> in <a href="../../../petstore/console/ops/package-summary.html">org.apache.juneau.petstore.console.ops</a></h2>
@@ -83,22 +119,6 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">JobsRest.</span><code><a href="../../../petstore/console/ops/JobsRest.html#closeJobs()" class="member-name-link">closeJobs</a>()</code></div>
 <div class="col-last even-row-color">
 <div class="block">Stops the restock pool, the registry's timeout scheduler and the groom runs when the resource is destroyed.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<h2>Uses of <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a> in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
-<div class="caption"><span>Methods in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> with annotations of type <a href="../RestDestroy.html" title="annotation interface in org.apache.juneau.rest.server">RestDestroy</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#closeJobs()" class="member-name-link">closeJobs</a>()</code></div>
-<div class="col-last even-row-color">
-<div class="block">Stops the registry's timeout scheduler when the resource is destroyed.</div>
 </div>
 </div>
 </section>

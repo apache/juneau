@@ -238,7 +238,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">The request body of an <code>aggregate</code>-mode bulk action (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
  every selected row's stable id, plus a client-generated idempotency key so a retried submit (e.g. after a
- dropped connection) never double-applies.</div>
+ dropped connection) never double-applies, plus the values of the action's form when it declares one.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="BulkResult.html" title="class in org.apache.juneau.console.views">BulkResult</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">

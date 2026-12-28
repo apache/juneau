@@ -150,18 +150,23 @@ loadScripts(document, 'script');</script>
 <div class="block">Format for parsing <code>byte[]</code> arrays from CSV cells.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copy()" class="member-name-link">copy</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#commentPrefix(java.lang.String)" class="member-name-link">commentPrefix</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Comment line prefix.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copy()" class="member-name-link">copy</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Copy creator.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../commons/collections/HashKey.html" title="class in org.apache.juneau.commons.collections">HashKey</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashKey()" class="member-name-link">hashKey</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../commons/collections/HashKey.html" title="class in org.apache.juneau.commons.collections">HashKey</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashKey()" class="member-name-link">hashKey</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the hashkey of this builder.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nullValue(java.lang.String)" class="member-name-link">nullValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nullValue(java.lang.String)" class="member-name-link">nullValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">String that denotes null when parsing.</div>
 </div>
 </div>
@@ -196,14 +201,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>Builder</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-99">Builder</a></span>()</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-100">Builder</a></span>()</div>
 <div class="block">Constructor, default settings.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.csv.CsvParser.Builder)">
 <h3>Builder</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-111">Builder</a></span><wbr><span class="parameters">(<a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a>&nbsp;copyFrom)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-112">Builder</a></span><wbr><span class="parameters">(<a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a>&nbsp;copyFrom)</span></div>
 <div class="block">Copy constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -215,7 +220,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(org.apache.juneau.marshall.csv.CsvParser)">
 <h3>Builder</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-124">Builder</a></span><wbr><span class="parameters">(<a href="CsvParser.html" title="class in org.apache.juneau.marshall.csv">CsvParser</a>&nbsp;copyFrom)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-126">Builder</a></span><wbr><span class="parameters">(<a href="CsvParser.html" title="class in org.apache.juneau.marshall.csv">CsvParser</a>&nbsp;copyFrom)</span></div>
 <div class="block">Copy constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -235,7 +240,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="nullValue(java.lang.String)">
 <h3>nullValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-137">nullValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-140">nullValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">String that denotes null when parsing. Must match the serializer's nullValue.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -246,9 +251,45 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="commentPrefix(java.lang.String)">
+<h3>commentPrefix</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-174">commentPrefix</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Comment line prefix.
+
+ <p>
+ When set, any physical line that begins with this prefix at the first column of a record is skipped, including
+ before the header row, between data rows, and after the last row.
+
+ <h4 class='section'>Notes:</h4><ul>
+   <li class='note'>
+      Disabled by default.
+   <li class='note'>
+      The prefix must match at column 0.  Leading whitespace is not skipped, so <js>"  # x"</js> is a data row.
+   <li class='note'>
+      Text inside a quoted field is never treated as a comment, even if a line within a multi-line quoted field
+      starts with the prefix.  A prefix that appears after the first column of a row is data.
+   <li class='note'>
+      A prefix that starts with the delimiter (<js>','</js>) is allowed but is ambiguous with rows whose first cell is empty.
+   <li class='note'>
+      Comments end at the line terminator (LF, CRLF, or CR).  Inline (end-of-row) comments are not supported.
+ </ul></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The comment prefix.
+   <br>Can be <jk>null</jk> or empty to disable comment lines (default).
+   <br>Cannot contain a CR or LF character, cannot start with a double-quote character, and cannot be longer
+   than 16 characters.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the prefix is not valid.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="allowNestedStructures(boolean)">
 <h3>allowNestedStructures</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-148">allowNestedStructures</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-193">allowNestedStructures</a></span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
 <div class="block">Enables parsing of inline <code>{key:val}</code> and <code>[val;val]</code> notation in cells.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -261,7 +302,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="byteArrayFormat(org.apache.juneau.marshall.csv.CsvByteArrayCellFormat)">
 <h3>byteArrayFormat</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-162">byteArrayFormat</a></span><wbr><span class="parameters">(<a href="CsvByteArrayCellFormat.html" title="enum class in org.apache.juneau.marshall.csv">CsvByteArrayCellFormat</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-207">byteArrayFormat</a></span><wbr><span class="parameters">(<a href="CsvByteArrayCellFormat.html" title="enum class in org.apache.juneau.marshall.csv">CsvByteArrayCellFormat</a>&nbsp;value)</span></div>
 <div class="block">Format for parsing <code>byte[]</code> arrays from CSV cells.
 
  <p>
@@ -277,7 +318,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="hashKey()">
 <h3>hashKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/collections/HashKey.html" title="class in org.apache.juneau.commons.collections">HashKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-167">hashKey</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../commons/collections/HashKey.html" title="class in org.apache.juneau.commons.collections">HashKey</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-212">hashKey</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.Builder.html#hashKey()">Context.Builder</a></code></span></div>
 <div class="block">Returns the hashkey of this builder.
 
@@ -296,7 +337,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="build()">
 <h3>build</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.html" title="class in org.apache.juneau.marshall.csv">CsvParser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-172">build</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.html" title="class in org.apache.juneau.marshall.csv">CsvParser</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-217">build</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.Builder.html#build()">Context.Builder</a></code></span></div>
 <div class="block">Build the object.</div>
 <dl class="notes">
@@ -310,7 +351,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="copy()">
 <h3>copy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-177">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CsvParser.Builder.html" title="class in org.apache.juneau.marshall.csv">CsvParser.Builder</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/marshall/csv/CsvParser.Builder.html#line-222">copy</a></span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="../Context.Builder.html#copy()">Context.Builder</a></code></span></div>
 <div class="block">Copy creator.</div>
 <dl class="notes">

@@ -47,13 +47,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
+<li>Field&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
+<li>Field&nbsp;|&nbsp;</li>
 <li><a href="#constructor-detail">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -82,10 +82,10 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="../../rest/server/auth/TokenValidator.html" title="interface in org.apache.juneau.rest.server.auth">TokenValidator</a></code></dd>
 </dl>
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-44">StubBearerTokenValidator</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-45">StubBearerTokenValidator</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../../rest/server/auth/TokenValidator.html" title="interface in org.apache.juneau.rest.server.auth">TokenValidator</a></span></div>
-<div class="block">Stub <a href="../../rest/server/auth/TokenValidator.html" title="interface in org.apache.juneau.rest.server.auth"><code>TokenValidator</code></a> for the petstore demo — recognises an in-memory map of opaque bearer tokens.
+<div class="block">Stub <a href="../../rest/server/auth/TokenValidator.html" title="interface in org.apache.juneau.rest.server.auth"><code>TokenValidator</code></a> for the petstore demo — recognises a fixed family of opaque bearer tokens.
 
  <p>
  <b>NOT FOR PRODUCTION USE.</b>  This is a sample/demo validator that maps fixed token strings to fixed user
@@ -93,35 +93,20 @@ implements <a href="../../rest/server/auth/TokenValidator.html" title="interface
  (signed JWTs against a JWKS), an opaque-token store backed by a database, or RFC 7662 introspection.
 
  <p>
- Default token table:
+ Token table:
  <ul>
-   <li><code>petstore-user</code> → principal <code>"alice"</code>
+   <li><code>petstore-rep</code> → principal <code>"rep01"</code>; <code>petstore-rep-NN</code> (01..06) → <code>"repNN"</code>
+   <li><code>petstore-manager</code> → principal <code>"mgr01"</code>; <code>petstore-manager-NN</code> (01..02) → <code>"mgrNN"</code>
+   <li><code>petstore-viewer</code> → principal <code>"viewer"</code>
    <li><code>petstore-admin</code> → principal <code>"admin"</code>
  </ul>
 
  <p>
- Other token strings throw <a href="../../rest/server/auth/AuthenticationException.html" title="class in org.apache.juneau.rest.server.auth"><code>AuthenticationException</code></a> carrying a <code>WWW-Authenticate: Bearer realm="petstore"</code>
- challenge — the <code>AuthFilterChain</code> in turn returns <code>401</code>.</div>
+ The numbered forms are matched by pattern.  Any other token string throws <a href="../../rest/server/auth/AuthenticationException.html" title="class in org.apache.juneau.rest.server.auth"><code>AuthenticationException</code></a> carrying a
+ <code>WWW-Authenticate: Bearer realm="petstore"</code> challenge — the <code>AuthFilterChain</code> in turn returns <code>401</code>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- =========== FIELD SUMMARY =========== -->
-<li>
-<section class="field-summary" id="field-summary">
-<h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#DEFAULT_TOKENS" class="member-name-link">DEFAULT_TOKENS</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Default in-memory token table.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -131,13 +116,7 @@ implements <a href="../../rest/server/auth/TokenValidator.html" title="interface
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">StubBearerTokenValidator</a>()</code></div>
-<div class="col-last even-row-color">
-<div class="block">Constructor using the <a href="#DEFAULT_TOKENS"><code>DEFAULT_TOKENS</code></a> table.</div>
-</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.Map)" class="member-name-link">StubBearerTokenValidator</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tokenToUser)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Constructor.</div>
-</div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -169,21 +148,6 @@ implements <a href="../../rest/server/auth/TokenValidator.html" title="interface
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="DEFAULT_TOKENS">
-<h3>DEFAULT_TOKENS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-47">DEFAULT_TOKENS</a></span></div>
-<div class="block">Default in-memory token table.</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -192,19 +156,7 @@ implements <a href="../../rest/server/auth/TokenValidator.html" title="interface
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>StubBearerTokenValidator</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-55">StubBearerTokenValidator</a></span>()</div>
-<div class="block">Constructor using the <a href="#DEFAULT_TOKENS"><code>DEFAULT_TOKENS</code></a> table.</div>
-</section>
-</li>
-<li>
-<section class="detail" id="&lt;init&gt;(java.util.Map)">
-<h3>StubBearerTokenValidator</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-64">StubBearerTokenValidator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tokenToUser)</span></div>
-<div class="block">Constructor.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>tokenToUser</code> - Map of token string to principal name.  Copied defensively.</dd>
-</dl>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-45">StubBearerTokenValidator</a></span>()</div>
 </section>
 </li>
 </ul>
@@ -218,7 +170,7 @@ implements <a href="../../rest/server/auth/TokenValidator.html" title="interface
 <li>
 <section class="detail" id="validate(java.lang.String)">
 <h3>validate</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-68">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/petstore/auth/StubBearerTokenValidator.html#line-50">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</span>
                    throws <span class="exceptions"><a href="../../rest/server/auth/AuthenticationException.html" title="class in org.apache.juneau.rest.server.auth">AuthenticationException</a></span></div>
 <div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="../../rest/server/auth/TokenValidator.html#validate(java.lang.String)">TokenValidator</a></code></span></div>
 <div class="block">Validates the supplied bearer token and returns the associated <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link"><code>Principal</code></a>.</div>

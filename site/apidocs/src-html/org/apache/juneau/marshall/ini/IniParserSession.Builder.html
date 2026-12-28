@@ -148,7 +148,7 @@
 <span class="source-line-no">135</span><span id="line-135">      String line;</span>
 <span class="source-line-no">136</span><span id="line-136">      while ((line = br.readLine()) != null) {</span>
 <span class="source-line-no">137</span><span id="line-137">         line = line.trim();</span>
-<span class="source-line-no">138</span><span id="line-138">         if (line.isEmpty() || line.startsWith("#"))</span>
+<span class="source-line-no">138</span><span id="line-138">         if (line.isEmpty() || line.startsWith("#") || (line.startsWith(";") &amp;&amp; ctx.kvSeparator != ';'))</span>
 <span class="source-line-no">139</span><span id="line-139">            continue;</span>
 <span class="source-line-no">140</span><span id="line-140">         if (line.startsWith("[")) {</span>
 <span class="source-line-no">141</span><span id="line-141">            var end = line.indexOf(']');</span>
@@ -206,7 +206,7 @@
 <span class="source-line-no">193</span><span id="line-193">      if (line.isEmpty())</span>
 <span class="source-line-no">194</span><span id="line-194">         return null;</span>
 <span class="source-line-no">195</span><span id="line-195">      var first = line.charAt(0);</span>
-<span class="source-line-no">196</span><span id="line-196">      if (first == '=' || first == '#' || Character.isWhitespace(first))</span>
+<span class="source-line-no">196</span><span id="line-196">      if (first == '=' || first == '#' || first == ';' || Character.isWhitespace(first))</span>
 <span class="source-line-no">197</span><span id="line-197">         return null;</span>
 <span class="source-line-no">198</span><span id="line-198">      var sep = ctx.kvSeparator;</span>
 <span class="source-line-no">199</span><span id="line-199">      var idx = line.indexOf(sep);</span>

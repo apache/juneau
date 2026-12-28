@@ -61,6 +61,22 @@ loadScripts(document, 'script');</script>
 <div class="block">A typed, declarative "rich DataTables view" toolkit that serializes to the frozen <code>VIEW_META</code> JSON wire
  contract consumed by the first-party client runtime.</div>
 </div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.accounts">org.apache.juneau.petstore.console.accounts</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Accounts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.activities">org.apache.juneau.petstore.console.activities</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Activities console page and its JSON endpoints.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.contacts">org.apache.juneau.petstore.console.contacts</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Contacts console page and its JSON endpoints.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.deals">org.apache.juneau.petstore.console.deals</a></div>
+<div class="col-last even-row-color">
+<div class="block">The Deals console page and its JSON endpoints.</div>
+</div>
 <div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.dev">org.apache.juneau.petstore.console.dev</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Petstore console Developer pages: custom cards, themes, rendering flavors and the secure API demo.</div>
@@ -69,17 +85,9 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Petstore console operations pages: background jobs and the audit log.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.orders">org.apache.juneau.petstore.console.orders</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
 <div class="col-last odd-row-color">
-<div class="block">Petstore console orders page and its JSON endpoints.</div>
-</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pets">org.apache.juneau.petstore.console.pets</a></div>
-<div class="col-last even-row-color">
 <div class="block">Petstore console pets pages and their JSON endpoints.</div>
-</div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.users">org.apache.juneau.petstore.console.users</a></div>
-<div class="col-last odd-row-color">
-<div class="block">Petstore console users page and its JSON endpoints.</div>
 </div>
 </div>
 <section class="class-uses">
@@ -114,58 +122,64 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Sets the optional human-readable supplementary message.</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#ok()" class="member-name-link">ok</a>()</code></div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#navigateTo(java.lang.String)" class="member-name-link">navigateTo</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Sets the same-origin path the runtime navigates to for an action declared
+ <a href="../RowAction.OnSuccess.html#NAVIGATE"><code>navigate</code></a> (see <a href="../ActionResult.html#navigateTo"><code>navigateTo</code></a>).</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#ok()" class="member-name-link">ok</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Readability alias for <a href="../ActionResult.html#success(java.lang.Object)"><code>success(null)</code></a> &mdash; a <a href="../ActionResult.Outcome.html#SUCCESS"><code>success</code></a> result
  that carries no row (e.g. a delete, or a navigate/redraw action).</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#ok(java.lang.Object)" class="member-name-link">ok</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#ok(java.lang.Object)" class="member-name-link">ok</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Readability alias for <a href="../ActionResult.html#success(java.lang.Object)"><code>success(Object)</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#refusal(java.lang.String)" class="member-name-link">refusal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;refusalCode)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#refusal(java.lang.String)" class="member-name-link">refusal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;refusalCode)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Starts a <a href="../ActionResult.Outcome.html#REFUSAL"><code>refusal</code></a> result carrying the named, opaque refusal code.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#refusalCode(java.lang.String)" class="member-name-link">refusalCode</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#refusalCode(java.lang.String)" class="member-name-link">refusalCode</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets the opaque, namespaced refusal code (see <a href="../ActionResult.html#refusalCode"><code>refusalCode</code></a>).</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#replay(java.lang.Boolean)" class="member-name-link">replay</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#replay(java.lang.Boolean)" class="member-name-link">replay</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Marks this result as a recorded prior outcome replayed rather than re-executed.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">AsyncJob.</span><code><a href="../AsyncJob.html#result()" class="member-name-link">result</a>()</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">AsyncJob.Update.</span><code><a href="../AsyncJob.Update.html#result()" class="member-name-link">result</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-second even-row-color"><span class="type-name-label">AsyncJob.</span><code><a href="../AsyncJob.html#result()" class="member-name-link">result</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">AsyncJob.Update.</span><code><a href="../AsyncJob.Update.html#result()" class="member-name-link">result</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Returns the value of the <a href="../../../../../../org/apache/juneau/console/views/AsyncJob.Update.html#param-result"><code>result</code></a> record component.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#resultForm(java.lang.String)" class="member-name-link">resultForm</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#resultForm(java.lang.String)" class="member-name-link">resultForm</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets the follow-up read-only form-source URL a receipt is painted from (see <a href="../ActionResult.html#resultForm"><code>resultForm</code></a>).</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#row(java.lang.Object)" class="member-name-link">row</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#row(java.lang.Object)" class="member-name-link">row</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the authoritative row payload to re-render from.</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#success(java.lang.Object)" class="member-name-link">success</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#success(java.lang.Object)" class="member-name-link">success</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;row)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Starts a <a href="../ActionResult.Outcome.html#SUCCESS"><code>success</code></a> result carrying the authoritative row read back from the remote system.</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#unknown()" class="member-name-link">unknown</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActionResult.</span><code><a href="../ActionResult.html#unknown()" class="member-name-link">unknown</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Starts an <a href="../ActionResult.Outcome.html#UNKNOWN"><code>unknown</code></a> result &mdash; an honest, non-optimistic terminal state.</div>
 </div>
 </div>
@@ -190,6 +204,162 @@ loadScripts(document, 'script');</script>
  <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a>&nbsp;result)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>Update</code> record class.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.accounts">
+<h2>Uses of <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a> in <a href="../../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/accounts/package-summary.html">org.apache.juneau.petstore.console.accounts</a> that return <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AccountsRest.</span><code><a href="../../../petstore/console/accounts/AccountsRest.html#create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">create</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates an account.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">AccountsRest.</span><code><a href="../../../petstore/console/accounts/AccountsRest.html#delete(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">delete</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Deletes an account.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AccountsRest.</span><code><a href="../../../petstore/console/accounts/AccountsRest.html#update(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">update</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Replaces an account.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.activities">
+<h2>Uses of <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a> in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/activities/package-summary.html">org.apache.juneau.petstore.console.activities</a> that return <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ActivitiesRest.</span><code><a href="../../../petstore/console/activities/ActivitiesRest.html#create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">create</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Records an activity as the caller.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ActivitiesRest.</span><code><a href="../../../petstore/console/activities/ActivitiesRest.html#done(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">done</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Marks a task done.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.contacts">
+<h2>Uses of <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a> in <a href="../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/contacts/package-summary.html">org.apache.juneau.petstore.console.contacts</a> that return <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">create</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a contact.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#delete(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">delete</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Deletes a contact and its activities.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ContactsRest.</span><code><a href="../../../petstore/console/contacts/ContactsRest.html#update(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">update</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Replaces a contact.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.petstore.console.deals">
+<h2>Uses of <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a> in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a></h2>
+<div class="caption"><span>Methods in <a href="../../../petstore/console/deals/package-summary.html">org.apache.juneau.petstore.console.deals</a> that return <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#addLine(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">addLine</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;dealId,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Adds a line to a deal.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#approveLine(org.apache.juneau.rest.server.RestRequest,long,long)" class="member-name-link">approveLine</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;dealId,
+ long&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Approves the discount of a line.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">create</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a deal, with its first line when a pet is given.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#delete(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">delete</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Deletes a deal with its lines.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#owner(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">owner</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Reassigns a deal to another owner.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#removeLine(org.apache.juneau.rest.server.RestRequest,long,long)" class="member-name-link">removeLine</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;dealId,
+ long&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Removes a line from a deal.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#stage(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">stage</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Moves a deal to a stage.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#update(org.apache.juneau.rest.server.RestRequest,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">update</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;id,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Edits a deal's name, contact, expected close and priority.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DealsRest.</span><code><a href="../../../petstore/console/deals/DealsRest.html#updateLine(org.apache.juneau.rest.server.RestRequest,long,long,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">updateLine</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
+ long&nbsp;dealId,
+ long&nbsp;id,
+ <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Changes the quantity, unit price or discount of a line.</div>
 </div>
 </div>
 </section>
@@ -231,41 +401,6 @@ loadScripts(document, 'script');</script>
  <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;json)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Grooms a run's pet again.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.orders">
-<h2>Uses of <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a> in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a></h2>
-<div class="caption"><span>Methods in <a href="../../../petstore/console/orders/package-summary.html">org.apache.juneau.petstore.console.orders</a> that return <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#approve(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">approve</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- long&nbsp;id)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Approves a placed order.</div>
-</div>
-<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#cancel(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">cancel</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- long&nbsp;id)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Deletes (cancels) an order.</div>
-</div>
-<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">create</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Places a new order.</div>
-</div>
-<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">OrdersRest.</span><code><a href="../../../petstore/console/orders/OrdersRest.html#deliver(org.apache.juneau.rest.server.RestRequest,long)" class="member-name-link">deliver</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- long&nbsp;id)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Delivers an approved order.</div>
 </div>
 </div>
 </section>
@@ -321,36 +456,6 @@ loadScripts(document, 'script');</script>
  <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Replaces a pet.</div>
-</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="org.apache.juneau.petstore.console.users">
-<h2>Uses of <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a> in <a href="../../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a></h2>
-<div class="caption"><span>Methods in <a href="../../../petstore/console/users/package-summary.html">org.apache.juneau.petstore.console.users</a> that return <a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">UsersRest.</span><code><a href="../../../petstore/console/users/UsersRest.html#create(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">create</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a user.</div>
-</div>
-<div class="col-first odd-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">UsersRest.</span><code><a href="../../../petstore/console/users/UsersRest.html#delete(org.apache.juneau.rest.server.RestRequest,java.lang.String)" class="member-name-link">delete</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Deletes a user.</div>
-</div>
-<div class="col-first even-row-color"><code><a href="../ActionResult.html" title="class in org.apache.juneau.console.views">ActionResult</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">UsersRest.</span><code><a href="../../../petstore/console/users/UsersRest.html#update(org.apache.juneau.rest.server.RestRequest,java.lang.String,org.apache.juneau.marshall.collections.JsonMap)" class="member-name-link">update</a><wbr>(<a href="../../../rest/server/RestRequest.html" title="class in org.apache.juneau.rest.server">RestRequest</a>&nbsp;req,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username,
- <a href="../../../marshall/collections/JsonMap.html" title="class in org.apache.juneau.marshall.collections">JsonMap</a>&nbsp;body)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Updates a user.</div>
 </div>
 </div>
 </section>

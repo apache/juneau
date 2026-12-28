@@ -102,10 +102,10 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet(org.apache.juneau.petstore.dto.Pet,java.lang.String,java.lang.String,org.apache.juneau.petstore.dto.Order,java.util.List,java.lang.String)" class="member-name-link">pet</a><wbr>(<a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&nbsp;pet,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pet(org.apache.juneau.petstore.dto.Pet,java.lang.String,java.lang.String,org.apache.juneau.petstore.dto.Deal,java.util.List,java.lang.String)" class="member-name-link">pet</a><wbr>(<a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&nbsp;pet,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tab,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;activeNav,
- <a href="../../dto/Order.html" title="class in org.apache.juneau.petstore.dto">Order</a>&nbsp;order,
+ <a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&nbsp;deal,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;apiCsrf)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -179,21 +179,21 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="pet(org.apache.juneau.petstore.dto.Pet,java.lang.String,java.lang.String,org.apache.juneau.petstore.dto.Order,java.util.List,java.lang.String)">
+<section class="detail" id="pet(org.apache.juneau.petstore.dto.Pet,java.lang.String,java.lang.String,org.apache.juneau.petstore.dto.Deal,java.util.List,java.lang.String)">
 <h3>pet</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../console/freemarker/PageSpec.html" title="class in org.apache.juneau.console.freemarker">PageSpec</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org/apache/juneau/petstore/console/pages/PetsPageBuilders.html#line-163">pet</a></span><wbr><span class="parameters">(<a href="../../dto/Pet.html" title="class in org.apache.juneau.petstore.dto">Pet</a>&nbsp;pet,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tab,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;activeNav,
- <a href="../../dto/Order.html" title="class in org.apache.juneau.petstore.dto">Order</a>&nbsp;order,
+ <a href="../../dto/Deal.html" title="class in org.apache.juneau.petstore.dto">Deal</a>&nbsp;deal,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;roles,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;apiCsrf)</span></div>
 <div class="block">P4 one pet, on one tab.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pet</code> - The pet.</dd>
-<dd><code>tab</code> - The tab: <code>summary</code>, <code>photo</code>, <code>orders</code> or <code>history</code>.</dd>
-<dd><code>activeNav</code> - The active nav path, <code>pets/p&lt;id&gt;/&lt;tab&gt;</code> or <code>pets/p&lt;id&gt;/orders/o&lt;orderId&gt;</code>.</dd>
-<dd><code>order</code> - The selected order on the orders tab, or <jk>null</jk>.</dd>
+<dd><code>tab</code> - The tab: <code>summary</code>, <code>photo</code>, <code>deals</code> or <code>history</code>.</dd>
+<dd><code>activeNav</code> - The active nav path, <code>pets/p&lt;id&gt;/&lt;tab&gt;</code> or <code>pets/p&lt;id&gt;/deals/d&lt;dealId&gt;</code>.</dd>
+<dd><code>deal</code> - The selected deal on the deals tab, or <jk>null</jk>.</dd>
 <dd><code>roles</code> - The viewer's roles.</dd>
 <dd><code>apiCsrf</code> - The API's CSRF token for the photo upload form, or <jk>null</jk> to render the form without one.</dd>
 <dt>Returns:</dt>

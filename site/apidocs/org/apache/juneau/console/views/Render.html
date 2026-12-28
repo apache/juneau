@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
  <code>juneau-renders.js</code> registry looks up <a href="#id"><code>id</code></a> and invokes the matching renderer, passing the
  <a href="#meta"><code>meta</code></a> map through as per-column context (and painting <a href="#popover"><code>popover</code></a>, when present, from row data
  already on the client).  Typed factories exist for the renderers that take structured metadata:
- <a href="#progress(int)"><code>progress(int)</code></a>, <a href="#pill(java.lang.String)"><code>pill(String)</code></a> and <a href="#spark()"><code>spark()</code></a>.  Timestamp renderers (<code>ts-zulu</code>, <code>datetime</code>)
+ <a href="#progress(int)"><code>progress(int)</code></a>, <a href="#pill(java.lang.String)"><code>pill(String)</code></a>, <a href="#spark()"><code>spark()</code></a> and <a href="#editSelect(java.lang.String,java.lang.String)"><code>editSelect(String,String)</code></a>.  Timestamp renderers (<code>ts-zulu</code>, <code>datetime</code>)
  honor <code>meta.popup</code>: <code>off</code> disables the local/California hover popup; <code>ts-zulu</code> defaults
  the popup on, <code>datetime</code> defaults it off.
 
@@ -172,51 +172,72 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Marks the minimum and maximum points of a <code>spark</code> renderer with a dot.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height(int)" class="member-name-link">height</a><wbr>(int&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#editSelect(java.lang.String,java.lang.String)" class="member-name-link">editSelect</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an <code>edit</code> renderer whose pencil swaps the cell for a drop-down and commits through a row action.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height(int)" class="member-name-link">height</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the height of a <code>spark</code> renderer.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#kind(java.lang.String)" class="member-name-link">kind</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#kind(java.lang.String)" class="member-name-link">kind</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the sparkline shape of a <code>spark</code> renderer.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label(java.lang.String)" class="member-name-link">label</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label(java.lang.String)" class="member-name-link">label</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the accessible name that starts the summary of a <code>spark</code> renderer (the default is <code>Trend</code>).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lastDot(boolean)" class="member-name-link">lastDot</a><wbr>(boolean&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lastDot(boolean)" class="member-name-link">lastDot</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Draws a dot on the last point of a <code>spark</code> renderer and shows the last value beside it.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#max(double)" class="member-name-link">max</a><wbr>(double&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#max(double)" class="member-name-link">max</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Pins the upper bound of the value axis of a <code>spark</code> renderer (the default is the series maximum).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxPoints(int)" class="member-name-link">maxPoints</a><wbr>(int&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxPoints(int)" class="member-name-link">maxPoints</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Caps the number of points a <code>spark</code> renderer draws; the client draws no more than that.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#meta(java.lang.String,java.lang.Object)" class="member-name-link">meta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#meta(java.lang.String,java.lang.Object)" class="member-name-link">meta</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a metadata key/value pair to this renderer reference.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#min(double)" class="member-name-link">min</a><wbr>(double&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#min(double)" class="member-name-link">min</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Pins the lower bound of the value axis of a <code>spark</code> renderer (the default is the series minimum).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.String)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(java.lang.String)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Creates a renderer reference with the specified id and no metadata.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#options(java.lang.String...)" class="member-name-link">options</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;values)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the list every row of an <code>edit</code> select offers; each value is also its label.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#options(java.util.Map)" class="member-name-link">options</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;valuesToLabels)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the list every row of an <code>edit</code> select offers, with a label for each value.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#optionsField(java.lang.String)" class="member-name-link">optionsField</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rowField)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Names the row field that holds the list this row's <code>edit</code> select offers.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</code></div>
@@ -750,6 +771,95 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not a <code>spark</code> renderer.</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the value is outside 2 to 500.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="editSelect(java.lang.String,java.lang.String)">
+<h3>editSelect</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-494">editSelect</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;column)</span></div>
+<div class="block">Creates an <code>edit</code> renderer whose pencil swaps the cell for a drop-down and commits through a row action.
+
+ <p>
+ Emits <code>{id:"edit", meta:{action, column, input:"select"}}</code>.  The pencil shows only on rows where the action's
+ <code>visibleWhen</code> passes, and is disabled with the reason when its <code>enabledWhen</code> fails; the commit sends
+ <code>{fields:{&lt;column&gt;:&lt;chosen value&gt;}}</code> through the action, and a server refusal stays in the editor.  Chain
+ <a href="#options(java.lang.String...)"><code>options(String...)</code></a> or <a href="#options(java.util.Map)"><code>options(Map)</code></a> for one list shared by every row, and
+ <a href="#optionsField(java.lang.String)"><code>optionsField(String)</code></a> for a list that comes from each row.
+
+ <h4 class='section'>Example:</h4>
+ <p class='bjava'>
+   <jc>// Renders as {id:"edit",meta:{action:"set-stage",column:"stage",input:"select",optionsField:"stageOptions"}}.</jc>
+   Render <jv>r</jv> = Render.<jsm>editSelect</jsm>(<js>"set-stage"</js>, <js>"stage"</js>).optionsField(<js>"stageOptions"</js>);
+ </p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>action</code> - The <code>rowActions</code> id the edit commits through.  Must not be <jk>null</jk> or blank.</dd>
+<dd><code>column</code> - The row field the chosen value is sent as.  Must not be <jk>null</jk> or blank.</dd>
+<dt>Returns:</dt>
+<dd>A new <a href="Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="options(java.lang.String...)">
+<h3>options</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-512">options</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;values)</span></div>
+<div class="block">Sets the list every row of an <code>edit</code> select offers; each value is also its label.
+
+ <p>
+ Emits <code>meta.options</code> as an array of strings.  A row's own list (see <a href="#optionsField(java.lang.String)"><code>optionsField(String)</code></a>) wins over
+ this one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>values</code> - The values, in display order.  Must not be empty, and must not hold a <jk>null</jk>.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not an <code>edit</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>values</code> is empty or holds a <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="options(java.util.Map)">
+<h3>options</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-531">options</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;valuesToLabels)</span></div>
+<div class="block">Sets the list every row of an <code>edit</code> select offers, with a label for each value.
+
+ <p>
+ Emits <code>meta.options</code> as an array of <code>{value, label}</code> pairs, in the map's iteration order: the editor
+ shows the label and sends the value.  Use a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link"><code>LinkedHashMap</code></a> to keep an order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>valuesToLabels</code> - The value-to-label pairs.  Must not be empty, and must not hold a <jk>null</jk> value or label.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not an <code>edit</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If the map is empty or holds a <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="optionsField(java.lang.String)">
+<h3>optionsField</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Render.html" title="class in org.apache.juneau.console.views">Render</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/Render.html#line-560">optionsField</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rowField)</span></div>
+<div class="block">Names the row field that holds the list this row's <code>edit</code> select offers.
+
+ <p>
+ Emits <code>meta.optionsField</code>.  The field holds an array of strings or <code>{value, label}</code> pairs, so each row
+ can offer its own choices.  A row whose field holds an empty array shows no pencil at all, and a row without the
+ field falls back to the shared <a href="#options(java.lang.String...)"><code>options</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rowField</code> - The row field name.  Must not be <jk>null</jk> or blank.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - If this is not an <code>edit</code> renderer.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>rowField</code> is <jk>null</jk> or blank.</dd>
 </dl>
 </section>
 </li>

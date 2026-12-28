@@ -56,8 +56,12 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console.pages">org.apache.juneau.petstore.console.pages</a></div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.petstore.console">org.apache.juneau.petstore.console</a></div>
 <div class="col-last even-row-color">
+<div class="block">Petstore admin console: the <code>/console</code> page tree.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.petstore.console.pages">org.apache.juneau.petstore.console.pages</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Builder twins of the petstore console pages: each page's <code>.ftlh</code> file rebuilt with <code>PageSpec</code>, served
  when the page is requested with <code>?builder</code>.</div>
 </div>
@@ -65,14 +69,31 @@ loadScripts(document, 'script');</script>
 <section class="package-uses">
 <ul class="block-list">
 <li>
+<section class="detail" id="org.apache.juneau.petstore.console">
+<div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.console.pages</a> used by <a href="../package-summary.html">org.apache.juneau.petstore.console</a></span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="class-use/Labels.html#org.apache.juneau.petstore.console">Labels</a></div>
+<div class="col-last even-row-color">
+<div class="block">Looks up a page label in the request language.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="org.apache.juneau.petstore.console.pages">
 <div class="caption"><span>Classes in <a href="package-summary.html">org.apache.juneau.petstore.console.pages</a> used by <a href="package-summary.html">org.apache.juneau.petstore.console.pages</a></span></div>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="class-use/StorePageBuilders.QuickStats.html#org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></div>
+<div class="col-first even-row-color"><a href="class-use/Labels.html#org.apache.juneau.petstore.console.pages">Labels</a></div>
 <div class="col-last even-row-color">
-<div class="block">The Store page's quick-stat tiles, shared by both render paths.</div>
+<div class="block">Looks up a page label in the request language.</div>
+</div>
+<div class="col-first odd-row-color"><a href="class-use/StorePageBuilders.QuickStats.html#org.apache.juneau.petstore.console.pages">StorePageBuilders.QuickStats</a></div>
+<div class="col-last odd-row-color">
+<div class="block">The Store page's tiles, aggregated from the store once per request and shared by both render paths.</div>
 </div>
 </div>
 </section>

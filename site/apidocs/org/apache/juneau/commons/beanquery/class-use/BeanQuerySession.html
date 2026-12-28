@@ -157,10 +157,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Runs the DataTables request against the session and builds the response envelope.</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
- <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session)</code></div>
+<div class="col-first even-row-color"><code>static &lt;T&gt;&nbsp;<a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;T&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#run(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession,java.lang.String)" class="member-name-link">run</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;T&gt;&nbsp;session,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewer)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Runs the DataTables request on behalf of a known viewer, so a per-column <code>$me</code> token resolves to the viewer.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../console/datatables/DataTablesResults.html" title="class in org.apache.juneau.console.datatables">DataTablesResults</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DataTablesQuery.</span><code><a href="../../../console/datatables/adapter/DataTablesQuery.html#runArrays(org.apache.juneau.console.datatables.DataTablesRequest,org.apache.juneau.commons.beanquery.BeanQuerySession)" class="member-name-link">runArrays</a><wbr>(<a href="../../../console/datatables/DataTablesRequest.html" title="class in org.apache.juneau.console.datatables">DataTablesRequest</a>&nbsp;request,
+ <a href="../BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Runs the DataTables request against the session and builds the response envelope with array rows.</div>
 </div>
 </div>

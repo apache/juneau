@@ -57,15 +57,15 @@
 <a class="jxr_linenumber" name="L49" href="#L49">49</a>  			.hasCard(<span class="jxr_string">"daily"</span>, <span class="jxr_string">"chart"</span>).hasCard(<span class="jxr_string">"by-reason"</span>, <span class="jxr_string">"chart"</span>).hasCard(<span class="jxr_string">"by-weekday"</span>, <span class="jxr_string">"chart"</span>).hasCard(<span class="jxr_string">"share"</span>, <span class="jxr_string">"chart"</span>)
 <a class="jxr_linenumber" name="L50" href="#L50">50</a>  			.publishes(<span class="jxr_string">"daily"</span>, <span class="jxr_string">"zoom:daily"</span>);
 <a class="jxr_linenumber" name="L51" href="#L51">51</a>  		<strong class="jxr_keyword">var</strong> d = page.contract().getMap(<span class="jxr_string">"dashboard"</span>);
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		assertBean(d, <span class="jxr_string">"id,title,grid,editable,layoutVersion,status{length,0}"</span>, <span class="jxr_string">"overview,Order issues,2,true,1,{1,data:orders}"</span>);
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  		assertBean(d, <span class="jxr_string">"id,title,grid,editable,layoutVersion,status{length,0}"</span>, <span class="jxr_string">"overview,Deal issues,2,true,1,{1,data:deals}"</span>);
 <a class="jxr_linenumber" name="L53" href="#L53">53</a>  		assertBean(d, <span class="jxr_string">"panels{length,0{card,span,required},1{card,span},2{card,span}}"</span>,
 <a class="jxr_linenumber" name="L54" href="#L54">54</a>  			<span class="jxr_string">"{3,{daily,2,true},{by-reason,1},{by-weekday,1}}"</span>);
 <a class="jxr_linenumber" name="L55" href="#L55">55</a>  		assertBean(d, <span class="jxr_string">"rail{side,width,sections{length,0{kind,id,custom,defaultPreset},1{kind,id},2{kind,id,source,dim},3{kind,card},4{kind,id,name}}}"</span>,
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  			<span class="jxr_string">"{left,280,{5,{range,range,true,30d},{search,q},{choice,reasons,orders,reason},{card,share},{custom,late,petstore.late}}}"</span>);
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  			<span class="jxr_string">"{left,280,{5,{range,range,true,30d},{search,q},{choice,reasons,deals,reason},{card,share},{custom,late,petstore.late}}}"</span>);
 <a class="jxr_linenumber" name="L57" href="#L57">57</a>  		assertBean(d, <span class="jxr_string">"persist{ns,version,shareLink,topics{length,0,1,2,3}}"</span>,
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  			<span class="jxr_string">"{petstore.dashboard,1,true,{4,filter:range,filter:q,filter:reasons,zoom:daily}}"</span>);
 <a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<em class="jxr_comment">// The source entry; the page script and the dashboard runtime both load.</em>
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		assertBean(page.contract().getList(<span class="jxr_string">"dataSources"</span>).getMap(0), <span class="jxr_string">"id,kind,url,subscribes{length}"</span>, <span class="jxr_string">"orders,source,/console/dev/dashboard/series/ok,{4}"</span>);
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  		assertBean(page.contract().getList(<span class="jxr_string">"dataSources"</span>).getMap(0), <span class="jxr_string">"id,kind,url,subscribes{length}"</span>, <span class="jxr_string">"deals,source,/console/dev/dashboard/series/ok,{4}"</span>);
 <a class="jxr_linenumber" name="L61" href="#L61">61</a>  		assertContainsAll(html, <span class="jxr_string">"/console/dev/dashboard/dashboard.js"</span>, <span class="jxr_string">"juneau-dashboard.js"</span>, <span class="jxr_string">"juneau-dashboard-layout.js"</span>, BASE + <span class="jxr_string">"/series/ok"</span>);
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  	}
 <a class="jxr_linenumber" name="L63" href="#L63">63</a>  
@@ -95,8 +95,8 @@
 <a class="jxr_linenumber" name="L87" href="#L87">87</a>  
 <a class="jxr_linenumber" name="L88" href="#L88">88</a>  	@Test <strong class="jxr_keyword">void</strong> b01_oneRowPerUtcDay() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L89" href="#L89">89</a>  		assertString(<span class="jxr_string">""</span><span class="jxr_string">"
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  			day,reason,orders
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			2026-10-01T00:00:00Z,wrong-item,15
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  			day,reason,deals
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			2026-10-01T00:00:00Z,discounted,15
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>  			2026-10-02T00:00:00Z,late,22
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>  			2026-10-03T00:00:00Z,lost,29
 <a class="jxr_linenumber" name="L94" href="#L94">94</a>  			<span class="jxr_string">""</span><span class="jxr_string">",
@@ -106,18 +106,18 @@
 <a class="jxr_linenumber" name="L98" href="#L98">98</a>  	@Test <strong class="jxr_keyword">void</strong> b02_filters() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L99" href="#L99">99</a>  		<strong class="jxr_keyword">var</strong> week = <span class="jxr_string">"?start=2026-10-01T00:00:00Z&amp;end=2026-10-08T00:00:00Z"</span>;
 <a class="jxr_linenumber" name="L100" href="#L100">100</a> 		assertString(<span class="jxr_string">""</span><span class="jxr_string">"
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			day,reason,orders
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 			day,reason,deals
 <a class="jxr_linenumber" name="L102" href="#L102">102</a> 			2026-10-02T00:00:00Z,late,22
 <a class="jxr_linenumber" name="L103" href="#L103">103</a> 			2026-10-03T00:00:00Z,lost,29
 <a class="jxr_linenumber" name="L104" href="#L104">104</a> 			2026-10-06T00:00:00Z,late,27
 <a class="jxr_linenumber" name="L105" href="#L105">105</a> 			2026-10-07T00:00:00Z,lost,11
 <a class="jxr_linenumber" name="L106" href="#L106">106</a> 			<span class="jxr_string">""</span><span class="jxr_string">",
 <a class="jxr_linenumber" name="L107" href="#L107">107</a> 			csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;reasons=late&amp;reasons=lost"</span>));
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertString(<span class="jxr_string">"day,reason,orders\n2026-10-03T00:00:00Z,lost,29\n2026-10-07T00:00:00Z,lost,11\n"</span>, csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;q=OS"</span>));
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		assertString(<span class="jxr_string">"day,reason,orders\n2026-10-02T00:00:00Z,late,22\n2026-10-06T00:00:00Z,late,27\n"</span>, csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;lateOnly=true"</span>));
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 		assertString(<span class="jxr_string">"day,reason,deals\n2026-10-03T00:00:00Z,lost,29\n2026-10-07T00:00:00Z,lost,11\n"</span>, csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;q=OS"</span>));
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 		assertString(<span class="jxr_string">"day,reason,deals\n2026-10-02T00:00:00Z,late,22\n2026-10-06T00:00:00Z,late,27\n"</span>, csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;lateOnly=true"</span>));
 <a class="jxr_linenumber" name="L110" href="#L110">110</a> 		<em class="jxr_comment">// The search box sends an empty q, which means no filter (a typed String parameter would have answered 400).</em>
 <a class="jxr_linenumber" name="L111" href="#L111">111</a> 		assertString(csv(<span class="jxr_string">"ok"</span>, week), csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;q=&amp;lateOnly=false"</span>));
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		assertString(<span class="jxr_string">"day,reason,orders\n"</span>, csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;reasons=late&amp;q=lost"</span>));
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 		assertString(<span class="jxr_string">"day,reason,deals\n"</span>, csv(<span class="jxr_string">"ok"</span>, week + <span class="jxr_string">"&amp;reasons=late&amp;q=lost"</span>));
 <a class="jxr_linenumber" name="L113" href="#L113">113</a> 	}
 <a class="jxr_linenumber" name="L114" href="#L114">114</a> 
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 	@Test <strong class="jxr_keyword">void</strong> b03_truncatedEndsWithTheSentinel() <strong class="jxr_keyword">throws</strong> Exception {
@@ -146,10 +146,10 @@
 <a class="jxr_linenumber" name="L138" href="#L138">138</a> 
 <a class="jxr_linenumber" name="L139" href="#L139">139</a> 	@Test <strong class="jxr_keyword">void</strong> b07_fixedWindowTotals() <strong class="jxr_keyword">throws</strong> Exception {
 <a class="jxr_linenumber" name="L140" href="#L140">140</a> 		<strong class="jxr_keyword">var</strong> reasons = client().get(BASE + <span class="jxr_string">"/reasons"</span>).accept(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString();
-<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		assertContainsAll(reasons, <span class="jxr_string">"\&quot;reason\&quot;:\&quot;late\&quot;,\&quot;orders\&quot;:129"</span>, <span class="jxr_string">"\&quot;reason\&quot;:\&quot;lost\&quot;,\&quot;orders\&quot;:143"</span>,
-<a class="jxr_linenumber" name="L142" href="#L142">142</a> 			<span class="jxr_string">"\&quot;reason\&quot;:\&quot;damaged\&quot;,\&quot;orders\&quot;:146"</span>, <span class="jxr_string">"\&quot;reason\&quot;:\&quot;wrong-item\&quot;,\&quot;orders\&quot;:149"</span>);
+<a class="jxr_linenumber" name="L141" href="#L141">141</a> 		assertContainsAll(reasons, <span class="jxr_string">"\&quot;reason\&quot;:\&quot;late\&quot;,\&quot;deals\&quot;:129"</span>, <span class="jxr_string">"\&quot;reason\&quot;:\&quot;lost\&quot;,\&quot;deals\&quot;:143"</span>,
+<a class="jxr_linenumber" name="L142" href="#L142">142</a> 			<span class="jxr_string">"\&quot;reason\&quot;:\&quot;stalled\&quot;,\&quot;deals\&quot;:146"</span>, <span class="jxr_string">"\&quot;reason\&quot;:\&quot;discounted\&quot;,\&quot;deals\&quot;:149"</span>);
 <a class="jxr_linenumber" name="L143" href="#L143">143</a> 		<strong class="jxr_keyword">var</strong> days = client().get(BASE + <span class="jxr_string">"/weekdays"</span>).accept(<span class="jxr_string">"application/json"</span>).run().assertStatus(200).getContent().asString();
-<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		assertContainsAll(days, <span class="jxr_string">"\&quot;weekday\&quot;:\&quot;Mon\&quot;,\&quot;orders\&quot;:73"</span>, <span class="jxr_string">"\&quot;weekday\&quot;:\&quot;Sun\&quot;,\&quot;orders\&quot;:91"</span>);
+<a class="jxr_linenumber" name="L144" href="#L144">144</a> 		assertContainsAll(days, <span class="jxr_string">"\&quot;weekday\&quot;:\&quot;Mon\&quot;,\&quot;deals\&quot;:73"</span>, <span class="jxr_string">"\&quot;weekday\&quot;:\&quot;Sun\&quot;,\&quot;deals\&quot;:91"</span>);
 <a class="jxr_linenumber" name="L145" href="#L145">145</a> 	}
 <a class="jxr_linenumber" name="L146" href="#L146">146</a> }
 </pre>
