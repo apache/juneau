@@ -64,6 +64,46 @@
 			]
 		},
 		{
+			"id": "contacts-page",
+			"image": "topics/PetstoreContacts.Page.1.png",
+			"description": "The contacts table: people with account, title and status pill.",
+			"path": "/console/contacts",
+			"actions": [
+				{"waitFor": "document.querySelectorAll('#contacts tbody tr').length >= 10"},
+				{"evaluate": "new Promise(r => setTimeout(r, 500))"}
+			]
+		},
+		{
+			"id": "accounts-page",
+			"image": "topics/PetstoreAccounts.Page.1.png",
+			"description": "The accounts table: organizations with industry and tier pills.",
+			"path": "/console/accounts",
+			"actions": [
+				{"waitFor": "document.querySelectorAll('#accounts tbody tr').length >= 10"},
+				{"evaluate": "new Promise(r => setTimeout(r, 500))"}
+			]
+		},
+		{
+			"id": "activities-page",
+			"image": "topics/PetstoreActivities.Page.1.png",
+			"description": "The activities table: open tasks sorted by due date, overdue highlighted.",
+			"path": "/console/activities",
+			"actions": [
+				{"waitFor": "document.querySelectorAll('#activities tbody tr').length >= 10"},
+				{"evaluate": "new Promise(r => setTimeout(r, 500))"}
+			]
+		},
+		{
+			"id": "deals-page",
+			"image": "topics/PetstoreDeals.Page.1.png",
+			"description": "The deals table: pipeline with stage pills.",
+			"path": "/console/deals",
+			"actions": [
+				{"waitFor": "document.querySelectorAll('#deals tbody tr').length >= 10"},
+				{"evaluate": "new Promise(r => setTimeout(r, 500))"}
+			]
+		},
+		{
 			"id": "console-page",
 			"image": "topics/BuildingAConsolePage.Result.1.png",
 			"description": "A finished console page: chrome, navigation and one table card backed by a data endpoint.",

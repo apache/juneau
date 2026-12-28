@@ -2738,8 +2738,8 @@ const sidebars: SidebarsConfig = {
 								},
 								{
 									type: 'doc',
-									id: 'topics/19.06.PetstoreOrders',
-									label: 'Orders',
+									id: 'topics/19.06.PetstoreDeals',
+									label: 'Deals',
 								},
 								{
 									type: 'doc',
@@ -2768,8 +2768,8 @@ const sidebars: SidebarsConfig = {
 								},
 								{
 									type: 'doc',
-									id: 'topics/19.12.PetstoreUsers',
-									label: 'Users',
+									id: 'topics/19.12.PetstoreContacts',
+									label: 'Contacts',
 								},
 								{
 									type: 'doc',
@@ -2805,6 +2805,21 @@ const sidebars: SidebarsConfig = {
 									type: 'doc',
 									id: 'topics/19.19.PortingToTheConsole',
 									label: 'Porting to the Console',
+								},
+								{
+									type: 'doc',
+									id: 'topics/19.20.PetstoreAccounts',
+									label: 'Accounts',
+								},
+								{
+									type: 'doc',
+									id: 'topics/19.21.PetstoreActivities',
+									label: 'Activities',
+								},
+								{
+									type: 'doc',
+									id: 'topics/19.22.PetstoreRoles',
+									label: 'Roles',
 								},
 							],
 						},
