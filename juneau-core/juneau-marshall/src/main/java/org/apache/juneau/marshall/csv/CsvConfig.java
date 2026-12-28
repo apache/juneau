@@ -45,4 +45,28 @@ public @interface CsvConfig {
 	 * @return The annotation value.
 	 */
 	int rank() default 0;
+
+	/**
+	 * Comment line prefix.
+	 *
+	 * <p>
+	 * When set, any physical line that begins with this prefix at the first column of a record is skipped by the parser.
+	 *
+	 * <ul class='values'>
+	 * 	<li>A prefix such as <js>"#"</js>.
+	 * 	<li>An empty string (default) disables comment lines.
+	 * </ul>
+	 *
+	 * <h4 class='section'>Notes:</h4><ul>
+	 * 	<li class='note'>
+	 * 		Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver">VarResolver.DEFAULT</a> (e.g. <js>"${C:myConfigVar}"</js>).
+	 * </ul>
+	 *
+	 * <h4 class='section'>See Also:</h4><ul>
+	 * 	<li class='jm'>{@link CsvParser.Builder#commentPrefix(String)}
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String commentPrefix() default "";
 }

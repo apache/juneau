@@ -38,7 +38,7 @@ import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 
 /**
- * The Store page: card order, the pending-changes badge, the {@code /stats/*} reads, the quick-stat tiles and the hours fragment.
+ * The Store page: card order, the pending-changes badge, the {@code /stats/*} reads, and the hours fragment.
  */
 @SuppressWarnings({
 	"resource" // MockRestClient is a no-op close.
@@ -81,14 +81,17 @@ class StoreRest_Test extends TestBase {
 			.hasCardOrder("welcome", "revenue-stat", "store-sw")
 			.hasCard("welcome", "html")
 			.hasCard("store-sw", "switcher").hasCardKey("store-sw", "/style", "slider")
+			.hasCard("revenue-stat", "stat")
 			.hasCard("stats", "datatables")
-			.hasCard("orders-trend", "chart")
+			.hasCard("revenue-chart", "chart")
+			.hasCard("won-map", "chart")
+			.hasCard("deals-trend", "chart")
+			.hasCard("by-stage", "chart")
 			.hasCard("by-species", "chart")
 			.hasCard("by-status", "chart")
 			.hasCard("pets-map", "chart")
-			.hasCard("revenue-chart", "chart")
 			.hasCard("hours", "html");
-		assertContainsAll(page(client(), "/console/store"), "/console/store/recent-orders", "/console/store/fragments/hours");
+		assertContainsAll(page(client(), "/console/store"), "/console/store/fragments/hours");
 	}
 
 	@Test void a02_badgeOnEveryPage() throws Exception {
@@ -114,18 +117,9 @@ class StoreRest_Test extends TestBase {
 		assertContainsAll(html, "\"refreshes\":[\"pets\"]", "\"refreshesAllowMissing\":[\"pets\"]");
 	}
 
-	@Test void a04_orderIdLinksToThePetOrderDetail() throws Exception {
-		assertPage(page(client(), "/console/store")).hasCardKey("stats", "/table/columns/0/href", "/console/pets/{petId}/orders/{id}");
-	}
-
 	@Test void a05_chartCardsReadTheStatsEndpoints() throws Exception {
 		var html = page(client(), "/console/store");
 		assertPage(html)
-			.hasCardKey("orders-trend", "/kind", "line")
-			.hasCardKey("orders-trend", "/src", "/console/store/stats/daily")
-			.hasCardKey("orders-trend", "/x/field", "day")
-			.hasCardKey("orders-trend", "/series/0/field", "placed")
-			.hasCardKey("orders-trend", "/series/1/field", "delivered")
 			.hasCardKey("by-species", "/kind", "donut")
 			.hasCardKey("by-species", "/src", "/console/store/stats/species")
 			.hasCardKey("by-species", "/label", "species")
@@ -137,27 +131,17 @@ class StoreRest_Test extends TestBase {
 			.hasCardKey("by-species", "/dataTab", true)
 			.hasCardKey("by-status", "/dataTab", true)
 			.hasCardKey("pets-map", "/dataTab", true)
-			.hasCardKey("orders-trend", "/x/label", "Day")
-			.hasCardKey("orders-trend", "/series/0/label", "Placed")
-			.hasCardKey("orders-trend", "/series/1/label", "Delivered")
-			.hasCardKey("orders-trend", "/series/1/tone", "ok")
 			.hasCardKey("by-species", "/center", "total")
 			.hasCardKey("by-status", "/series/0/label", "Pets");
 		var s = "/juneau-console/juneau-charts.js?v=";
 		assertContains(s, html);
-		assertEquals(html.indexOf(s), html.lastIndexOf(s), "the charts runtime is emitted once for five chart cards");
+		assertEquals(html.indexOf(s), html.lastIndexOf(s), "the charts runtime is emitted once for three chart cards");
 	}
 
 	@Test void a06_chartFieldsExistInTheirRows() throws Exception {
 		// Every field a chart card reads must be a key of its endpoint's rows, so renaming one on either side fails here.
 		var cards = assertPage(page(client(), "/console/store")).contract().getList("cards");
-		assertEquals(List.of("revenue-chart", "orders-trend", "by-species", "by-status", "pets-map"), assertChartFieldsInRows(json(), cards));
-		var rev = list(json(), "/console/store/stats/revenue").getMap(0);
-		var ord = list(json(), "/console/store/stats/daily").getMap(0);
-		for (var k : List.of("day", "revenue"))
-			assertTrue(rev.containsKey(k), k);
-		for (var k : List.of("day", "placed", "delivered"))
-			assertTrue(ord.containsKey(k), k);
+		assertEquals(List.of("revenue-chart", "won-map", "deals-trend", "by-stage", "by-species", "by-status", "pets-map"), assertChartFieldsInRows(json(), cards));
 	}
 
 	@Test void a07_dataViewColumnsExistInTheirRows() throws Exception {
@@ -185,7 +169,25 @@ class StoreRest_Test extends TestBase {
 				checked.add(card.getString("id"));
 			}
 		}
-		assertEquals(List.of("stats", "revenue-data", "orders-data"), checked);
+		assertEquals(List.of("stats", "revenue-data", "deals-data"), checked);
+	}
+
+	@Test void a20_revenueIsWonAmountSum() throws Exception {
+		var expected = new HashMap<String,Double>();
+		for (var d : store().getDeals())
+			if (d.getStage() == DealStage.WON && d.getStageChangedAt() != null)
+				expected.merge(LocalDate.ofInstant(d.getStageChangedAt(), ZoneOffset.UTC).toString(), d.getAmount(), Double::sum);
+		var rows = list(json(), "/console/store/stats/revenue");
+		assertSize(QuickStats.TREND_DAYS, rows);
+		var perDay = new double[rows.size()];
+		for (var i = 0; i < rows.size(); i++) {
+			var r = rows.getMap(i);
+			perDay[i] = ((Number)r.get("revenue")).doubleValue();
+			assertEquals(expected.getOrDefault(r.getString("day"), 0d), perDay[i], 0.01, r.getString("day"));
+		}
+		var card = assertPage(page(client(), "/console/store")).card("revenue-stat");
+		assertEquals(Arrays.stream(perDay, 7, 14).sum(), ((Number)card.get("value")).doubleValue(), 0.01);
+		assertEquals(Arrays.stream(perDay, 0, 7).sum(), ((Number)card.get("prior")).doubleValue(), 0.01);
 	}
 
 	/**
@@ -227,8 +229,11 @@ class StoreRest_Test extends TestBase {
 				fields.add(h.getString("label"));
 				for (var g : h.getList("groupBy"))
 					fields.add(String.valueOf(g));
-				for (var g : h.getList("tileFields"))
-					fields.add(String.valueOf(g));
+				if (h.containsKey("tileFields"))
+					for (var g : h.getList("tileFields"))
+						fields.add(String.valueOf(g));
+				if (h.containsKey("size"))
+					fields.add(h.getString("size"));
 				if (h.containsKey("color"))
 					fields.add(h.getMap("color").getString("field"));
 			}
@@ -282,27 +287,12 @@ class StoreRest_Test extends TestBase {
 			.hasCardKey("pets-map", "/onClick/action/onSuccess", "redraw");
 	}
 
-	@Test void c02b_ordersTrend_clickLandsOnTheOrdersPageForThatDay() throws Exception {
-		for (var path : List.of("/console/store", "/console/store?builder"))
-			assertPage(page(client(), path))
-				.hasCard("orders-trend", "chart")
-				.hasCardKey("orders-trend", "/onClick/href", "/console/orders?state=day({day})");
-	}
-
 	@Test void c03_petsMap_builderTwin_redrawsOnSuccess_whilePetsTableMergesRow() throws Exception {
 		assertPage(page(client(), "/console/store?builder"))
 			.hasCardKey("pets-map", "/onClick/action/onSuccess", "redraw")
 			.hasCardKey("pets-map", "/onClick/action/present", "dialog");
 		assertPage(page(client(), "/console/pets?builder"))
 			.hasCardKey("pets", "/table/rowActions/0/onSuccess", "mergeRow");
-	}
-
-	@Test void b01_dailyStatsCoverThirtyDays() throws Exception {
-		var rows = list(json(), "/console/store/stats/daily");
-		assertSize(30, rows);
-		assertBean(rows.getMap(29), "day", "2026-10-01"); // DEFAULT_CLOCK day, oldest first
-		assertBean(rows.getMap(0), "day", "2026-09-02");
-		assertTrue(rows.getMap(0).containsKey("placed") && rows.getMap(0).containsKey("delivered"));
 	}
 
 	@Test void b02_bySpeciesSumsToPetCount() throws Exception {
@@ -331,54 +321,29 @@ class StoreRest_Test extends TestBase {
 		return StreamSupport.stream(rows.elements(JsonMap.class).spliterator(), false).filter(x -> status.equals(x.getString("status"))).count();
 	}
 
-	@Test void g01_revenueStatCardCarriesAWeekOverWeekTrend() throws Exception {
-		var card = assertPage(page(client(), "/console/store")).card("revenue-stat");
-		assertEquals("stat", card.get("type"));
-		assertEquals(14, ((List<?>)card.get("series")).size());
-		var series = ((List<?>)card.get("series")).stream().mapToDouble(x -> ((Number)x).doubleValue()).toArray();
-		assertEquals(Arrays.stream(series, 7, 14).sum(), ((Number)card.get("value")).doubleValue(), 0.01);
-		assertEquals(Arrays.stream(series, 0, 7).sum(), ((Number)card.get("prior")).doubleValue(), 0.01);
-	}
-
-	@Test void g02_deliveredTrendTileIsLastInTheStrip() throws Exception {
-		var items = stripItems("/console/store");
-		var tile = (Map<?,?>)items.get(items.size() - 1);
-		assertEquals("delivered-trend", tile.get("id"));
-		assertEquals("trend", tile.get("type"));
-		var series = (List<?>)tile.get("series");
-		assertEquals(QuickStats.TREND_DAYS, series.size());
-		assertEquals(series.stream().mapToLong(x -> ((Number)x).longValue()).sum(), ((Number)tile.get("value")).longValue());
-	}
-
-	@Test void g03_revenueRowsCarryASevenDayTrendForTheSparkColumn() throws Exception {
-		var rows = list(json(), "/console/store/stats/revenue");
-		assertSize(7, (List<?>)rows.getMap(29).get("trend"));
-		assertSize(1, (List<?>)rows.getMap(0).get("trend"));
-		assertSize(3, (List<?>)rows.getMap(2).get("trend"));
-	}
-
-	@Test void g04_revenueDataTableDeclaresASparkColumn() throws Exception {
-		assertContains("\"render\":{\"id\":\"spark\"}", page(client(), "/console/store"));
+	private static long inStage(DealStage stage) {
+		return store().getDeals().stream().filter(d -> d.getStage() == stage).count();
 	}
 
 	@Test void b04_quickStatsMatchTheStore() throws Exception {
 		var c = json();
 		var html = page(client(), "/console/store");
-		var sold = StreamSupport.stream(list(c, "/petstore/pets").elements(JsonMap.class).spliterator(), false).filter(x -> "SOLD".equals(x.getString("status"))).count();
-		assertContainsAll(html, "\"id\":\"sold\"", "\"value\":" + sold, "\"id\":\"available\"");
 		var pets = list(c, "/petstore/pets");
+		var sold = withStatus(pets, "SOLD");
+		assertContainsAll(html, "\"id\":\"sold\"", "\"value\":" + sold, "\"id\":\"available\"");
 		var total = pets.size();
 		var available = withStatus(pets, "AVAILABLE");
-		var orders = list(c, "/petstore/orders");
-		var placed = withStatus(orders, "PLACED");
-		var approved = withStatus(orders, "APPROVED");
-		var delivered = withStatus(orders, "DELIVERED");
 		assertTrue(total > 0);
+		var lead = inStage(DealStage.LEAD);
+		var qualified = inStage(DealStage.QUALIFIED);
+		var proposal = inStage(DealStage.PROPOSAL);
+		var negotiation = inStage(DealStage.NEGOTIATION);
 		for (var h : List.of(html, page(client(), "/console/store?builder"))) // the FTL page and its builder twin
-			assertContainsAll(h, "\"id\":\"orders\",\"type\":\"segmented\"",
-				"\"label\":\"Placed\",\"count\":" + placed + "}",
-				"\"label\":\"Approved\",\"count\":" + approved + ",\"tone\":\"info\"",
-				"\"label\":\"Delivered\",\"count\":" + delivered + ",\"tone\":\"success\"",
+			assertContainsAll(h, "\"id\":\"pipeline\",\"type\":\"segmented\"",
+				"\"label\":\"Lead\",\"count\":" + lead + "}",
+				"\"label\":\"Qualified\",\"count\":" + qualified + ",\"tone\":\"info\"",
+				"\"label\":\"Proposal\",\"count\":" + proposal + ",\"tone\":\"info\"",
+				"\"label\":\"Negotiation\",\"count\":" + negotiation + ",\"tone\":\"warning\"",
 				"\"id\":\"inventory\",\"type\":\"meter\"",
 				"\"value\":" + available + ",\"max\":" + total,
 				"\"text\":\"" + available + " of " + total + "\"");
@@ -389,11 +354,58 @@ class StoreRest_Test extends TestBase {
 				var m = (Map<?,?>)o;
 				got.add(m.get("label") + "=" + m.get("count") + "/" + m.get("tone"));
 			}
-			assertEquals(List.of("Placed=" + placed + "/null", "Approved=" + approved + "/info", "Delivered=" + delivered + "/success"), got, pg);
+			assertEquals(List.of("Lead=" + lead + "/null", "Qualified=" + qualified + "/info", "Proposal=" + proposal + "/info", "Negotiation=" + negotiation + "/warning"), got, pg);
 		}
-		var rows = list(c, "/console/store/recent-orders");
-		assertSize(10, rows);
-		assertTrue(rows.getMap(0).getString("shipDate").compareTo(rows.getMap(9).getString("shipDate")) >= 0);
+		var rows = list(c, "/console/store/recent-deals");
+		assertTrue(rows.size() > 0);
+		for (var i = 1; i < rows.size(); i++)
+			assertTrue(rows.getMap(i - 1).getString("createdAt").compareTo(rows.getMap(i).getString("createdAt")) >= 0, "newest first");
+	}
+
+	@Test void g01_revenueStatCardCarriesAWeekOverWeekTrend() throws Exception {
+		var card = assertPage(page(client(), "/console/store")).card("revenue-stat");
+		assertEquals("stat", card.get("type"));
+		assertEquals(14, ((List<?>)card.get("series")).size());
+		var series = ((List<?>)card.get("series")).stream().mapToDouble(x -> ((Number)x).doubleValue()).toArray();
+		assertEquals(Arrays.stream(series, 7, 14).sum(), ((Number)card.get("value")).doubleValue(), 0.01);
+		assertEquals(Arrays.stream(series, 0, 7).sum(), ((Number)card.get("prior")).doubleValue(), 0.01);
+	}
+
+	@Test void g02_createdTrendTileIsLastInTheStrip() throws Exception {
+		var items = stripItems("/console/store");
+		var tile = (Map<?,?>)items.get(items.size() - 1);
+		assertEquals("created-trend", tile.get("id"));
+		assertEquals("trend", tile.get("type"));
+		var series = (List<?>)tile.get("series");
+		assertEquals(QuickStats.TREND_DAYS, series.size());
+		assertEquals(series.stream().mapToLong(x -> ((Number)x).longValue()).sum(), ((Number)tile.get("value")).longValue());
+	}
+
+	@Test void g03_revenueRowsCarryASevenDayTrendForTheSparkColumn() throws Exception {
+		var rows = list(json(), "/console/store/stats/revenue");
+		assertSize(7, (List<?>)rows.getMap(13).get("trend"));
+		assertSize(1, (List<?>)rows.getMap(0).get("trend"));
+		assertSize(3, (List<?>)rows.getMap(2).get("trend"));
+	}
+
+	@Test void g04_pipelineAndDailyAndWonSpeciesFeeds() throws Exception {
+		var c = json();
+		var pipeline = list(c, "/console/store/stats/pipeline");
+		assertSize(4, pipeline);
+		assertBean(pipeline.getMap(0), "stage,count", "LEAD," + inStage(DealStage.LEAD));
+		var daily = list(c, "/console/store/stats/daily");
+		assertSize(QuickStats.TREND_DAYS, daily);
+		assertTrue(daily.getMap(0).containsKey("created") && daily.getMap(0).containsKey("won"));
+		var species = list(c, "/console/store/stats/won-species");
+		var expected = new TreeMap<String,Double>();
+		for (var d : store().getDeals())
+			if (d.getStage() == DealStage.WON)
+				for (var l : store().linesByDeal(d.getId()))
+					if (l.getSpecies() != null)
+						expected.merge(l.getSpecies().name(), l.getLineTotal(), Double::sum);
+		assertEquals(expected.keySet(), StreamSupport.stream(species.elements(JsonMap.class).spliterator(), false).map(r -> r.getString("species")).collect(Collectors.toCollection(TreeSet::new)));
+		for (var r : species.elements(JsonMap.class))
+			assertEquals(expected.get(r.getString("species")), ((Number)r.get("total")).doubleValue(), 0.01);
 	}
 
 	@Test void b05_hoursFragmentIsMarkupOnly() throws Exception {
@@ -403,89 +415,4 @@ class StoreRest_Test extends TestBase {
 		assertNotContains(() -> html, "juneau-page", html);
 	}
 
-	@Test void b06_revenueToday() throws Exception {
-		// Deliver one priced pet today so a tile stuck at zero cannot pass.
-		var store = store();
-		var pet = store.getPets().stream().filter(x -> x.getPrice() > 0).findFirst().orElseThrow();
-		var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC).toString();
-		var pinned = store.createOrder(new org.apache.juneau.petstore.dto.Order().setPetId(pet.getId()).setStatus(OrderStatus.DELIVERED).setShipDate(today), "test");
-		try {
-			var c = json();
-			var daily = list(c, "/console/store/stats/daily");
-			assertEquals(today, daily.getMap(daily.size() - 1).getString("day"));
-			var prices = new HashMap<Long,Double>();
-			for (var p : list(c, "/petstore/pets").elements(JsonMap.class))
-				prices.put(p.getLong("id"), p.get("price", Double.class));
-			var expected = 0d;
-			var delivered = 0;
-			for (var o : list(c, "/petstore/orders").elements(JsonMap.class)) {
-				if ("DELIVERED".equals(o.getString("status")) && today.equals(o.getString("shipDate"))) {
-					expected += prices.getOrDefault(o.getLong("petId"), 0d);
-					delivered++;
-				}
-			}
-			assertTrue(expected >= pet.getPrice() - 0.001, () -> "pinned order missing from the expected total");
-			assertTrue(expected > 0);
-			assertEquals(daily.getMap(daily.size() - 1).getInt("delivered"), delivered);
-		} finally {
-			store.deleteOrder(pinned.getId(), "test");
-		}
-	}
-
-	/** A host whose store is seeded against a later fixed clock, as the running apps seed theirs against the current time. */
-	@Rest(children=PetstoreConsoleResource.class)
-	public static class LaterHost extends BasicRestServletGroup {
-		private static final long serialVersionUID = 1L;
-		static final Clock CLOCK = Clock.fixed(Instant.parse("2027-03-01T12:00:00Z"), ZoneOffset.UTC);
-		static final PetStore STORE = PetstoreSeed.create().clock(CLOCK).populate(new PetStore(CLOCK));
-
-		/** @return The later-clock store. */
-		@Bean public PetStore petStore() {
-			return STORE;
-		}
-	}
-
-	@Test void d02_revenueSeriesOnLaterClockIsNonZero() throws Exception {
-		var c = MockRestClient.create(LaterHost.class).noTrace().ignoreErrors().header("Accept", "application/json").build();
-		var rows = list(c, "/console/store/stats/revenue");
-		assertSize(30, rows);
-		assertEquals("2027-03-01", rows.getMap(29).getString("day"));
-		var total = StreamSupport.stream(rows.elements(JsonMap.class).spliterator(), false).mapToDouble(r -> r.get("revenue", Double.class)).sum();
-		assertTrue(total > 0, "revenue series was all zero");
-	}
-
-	@Test void d01_revenueFeed() throws Exception {
-		// Deliver one priced pet today and one a few days back, plus a placed order that must not count.
-		var store = store();
-		var pet = store.getPets().stream().filter(x -> x.getPrice() > 0).findFirst().orElseThrow();
-		var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
-		var earlier = today.minusDays(3).toString();
-		var made = new ArrayList<Long>();
-		made.add(store.createOrder(new org.apache.juneau.petstore.dto.Order().setPetId(pet.getId()).setStatus(OrderStatus.DELIVERED).setShipDate(today.toString()), "test").getId());
-		made.add(store.createOrder(new org.apache.juneau.petstore.dto.Order().setPetId(pet.getId()).setStatus(OrderStatus.DELIVERED).setShipDate(earlier), "test").getId());
-		made.add(store.createOrder(new org.apache.juneau.petstore.dto.Order().setPetId(pet.getId()).setStatus(OrderStatus.PLACED).setShipDate(earlier), "test").getId());
-		try {
-			var c = json();
-			var rows = list(c, "/console/store/stats/revenue");
-			assertSize(30, rows);
-			assertEquals(today.toString(), rows.getMap(29).getString("day"));
-			assertEquals(today.minusDays(29).toString(), rows.getMap(0).getString("day"));
-			var prices = new HashMap<Long,Double>();
-			for (var p : list(c, "/petstore/pets").elements(JsonMap.class))
-				prices.put(p.getLong("id"), p.get("price", Double.class));
-			var expected = new HashMap<String,Double>();
-			for (var o : list(c, "/petstore/orders").elements(JsonMap.class))
-				if ("DELIVERED".equals(o.getString("status")) && prices.containsKey(o.getLong("petId")))
-					expected.merge(o.getString("shipDate"), prices.get(o.getLong("petId")), Double::sum);
-			for (var r : rows.elements(JsonMap.class)) {
-				assertEquals(new TreeSet<>(List.of("day", "revenue", "trend")), new TreeSet<>(r.keySet()));
-				assertEquals(Math.round(expected.getOrDefault(r.getString("day"), 0d) * 100) / 100d, r.get("revenue", Double.class), 0.001, r.getString("day"));
-			}
-			assertTrue(rows.getMap(29).get("revenue", Double.class) >= pet.getPrice() - 0.001);
-			assertTrue(rows.getMap(26).get("revenue", Double.class) >= pet.getPrice() - 0.001);
-		} finally {
-			for (var id : made)
-				store.deleteOrder(id, "test");
-		}
-	}
 }

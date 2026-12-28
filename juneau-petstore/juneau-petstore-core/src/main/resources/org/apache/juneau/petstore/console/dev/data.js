@@ -17,7 +17,7 @@
 
 /*
  * Data sources page: declares petstore.range (retained) and publishes it as the last three UTC days through tomorrow,
- * so the orders source loads four day chunks (three closed, one open).  A page query ?end=YYYY-MM-DD pins the window
+ * so the deals source loads four day chunks (three closed, one open).  A page query ?end=YYYY-MM-DD pins the window
  * to the four days before that UTC date instead; an unparseable value falls back to the live window.  The topic is
  * declared as the script runs, so it is retained for any subscriber, however late.
  */

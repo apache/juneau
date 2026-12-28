@@ -42,7 +42,7 @@ public final class AboutPageBuilders {
 				<p>The petstore is Apache Juneau's sample application and its console regression suite. Every page is built from
 				the same console pieces your own app can use: navigation, cards, data tables over BeanQuery, async jobs, themes
 				and a bearer-token guard.</p>
-				<p>The data is seeded deterministically, so the same pets, orders and users appear on every start.</p>
+				<p>The data is seeded deterministically, so the same pets appear on every start.</p>
 				</div>""")
 			.html("links", "Elsewhere", """
 				<div class="jc-prose">

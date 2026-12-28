@@ -29,7 +29,6 @@ import org.apache.juneau.*;
 import org.apache.juneau.bean.swagger.*;
 import org.apache.juneau.bean.swagger.Tag;
 import org.apache.juneau.petstore.dto.*;
-import org.apache.juneau.petstore.dto.Order;
 import org.apache.juneau.rest.mock.classic.*;
 import org.junit.jupiter.api.*;
 
@@ -106,53 +105,6 @@ class PetStoreResource_Test extends TestBase {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
-	// b — orders
-	//------------------------------------------------------------------------------------------------------------------
-
-	@Test void b01_getOrder_byId() throws Exception {
-		var o = client().get("/orders/101").run().assertStatus(200).getContent().as(Order.class);
-		assertBean(o, "id,petId,shipDate,status", "101,101,2018-01-01,PLACED");
-	}
-
-	@Test void b02_getOrder_unknownId_404() throws Exception {
-		client().get("/orders/99999").run().assertStatus(404);
-	}
-
-	@Test void b03_createOrder_roundTrip() throws Exception {
-		var c = client();
-		var created = c.post("/orders", new Order().setPetId(1L).setStatus(OrderStatus.PLACED))
-			.run().assertStatus(200).getContent().as(Order.class);
-		assertNotEquals(0L, created.getId());
-	}
-
-	//------------------------------------------------------------------------------------------------------------------
-	// c — users
-	//------------------------------------------------------------------------------------------------------------------
-
-	@Test void c01_getUser_byUsername() throws Exception {
-		var u = client().get("/users/mwatson").run().assertStatus(200).getContent().as(User.class);
-		assertBean(u, "username,firstName,lastName,userStatus", "mwatson,Marie,Watson,ACTIVE");
-	}
-
-	@Test void c02_getUser_unknown_404() throws Exception {
-		client().get("/users/no-such-user").run().assertStatus(404);
-	}
-
-	@Test void c03_createUser_roundTrip() throws Exception {
-		var c = client();
-		c.post("/users", new User().setUsername("newuser").setFirstName("New").setUserStatus(UserStatus.ACTIVE))
-			.run().assertStatus(200);
-		var fetched = c.get("/users/newuser").run().assertStatus(200).getContent().as(User.class);
-		assertBean(fetched, "username,firstName", "newuser,New");
-	}
-
-	@Test void c04_deleteUser_removes() throws Exception {
-		var c = client();
-		c.delete("/users/dvaughn").run().assertStatus(200);
-		c.get("/users/dvaughn").run().assertStatus(404);
-	}
-
-	//------------------------------------------------------------------------------------------------------------------
 	// d — pet photos
 	//------------------------------------------------------------------------------------------------------------------
 
@@ -215,13 +167,19 @@ class PetStoreResource_Test extends TestBase {
 	}
 
 	@Test void e01_swagger_declaresTags() throws Exception {
-		assertList(swagger().getTags().stream().map(Tag::getName).toList(), "pet", "store", "user");
+		assertList(swagger().getTags().stream().map(Tag::getName).toList(), "pet", "deal", "contact", "account", "activity");
 	}
 
 	@Test void e02_swagger_operationsAreTagged() throws Exception {
 		var s = swagger();
 		assertList(s.getOperation("/pets/{id}/photo", "put").getTags(), "pet");
-		assertList(s.getOperation("/orders", "post").getTags(), "store");
-		assertList(s.getOperation("/users/{username}", "delete").getTags(), "user");
+	}
+
+	@Test void a10_swaggerTags() throws Exception {
+		var s = swagger();
+		assertList(s.getTags().stream().map(Tag::getName).toList(), "pet", "deal", "contact", "account", "activity");
+		assertList(s.getOperation("/deals/{id}/lines/{lineId}/approve", "put").getTags(), "deal");
+		var paths = s.getPaths().keySet();
+		assertTrue(paths.stream().noneMatch(x -> x.startsWith("/orders") || x.startsWith("/users")), paths.toString());
 	}
 }

@@ -37,12 +37,13 @@ import org.apache.juneau.marshall.stream.*;
  * <p>
  * Pipe-level settings (charset, auto-close, unbuffered) are configured on the
  * {@link ParserPipe} the caller hands in.  Cursor-level behavior is driven by a small
- * {@link Settings} bundle &mdash; currently just <c>trimStrings</c>.
+ * {@link Settings} bundle &mdash; <c>trimStrings</c> and <c>allowComments</c>.
  *
  * <h2 class='section'>Notes:</h2><ul>
  * 	<li class='warn'>This class is not thread safe.
- * 	<li>Whitespace and JSON comments are tolerated &mdash; comments are silently skipped to mirror
- * 		Juneau's existing JSON parser behavior.
+ * 	<li>Whitespace is tolerated.  Comments are rejected with a {@link ParseException} unless
+ * 		{@link Settings#allowComments()} is enabled (mirroring {@link JsonParser.Builder#allowComments()}); the
+ * 		JSON5-family readers always accept them.
  * 	<li>The cursor is purely structural; object swaps and {@code @Schema} annotations have no
  * 		effect.  Use the POJO databind path on {@link JsonParser} for those.
  * </ul>
@@ -67,11 +68,23 @@ public class JsonTokenReader implements TokenReader {
 	 * @param trimStrings If <jk>true</jk>, leading/trailing whitespace is trimmed from
 	 * 	{@link TokenType#VALUE_STRING} and {@link TokenType#FIELD_NAME} values returned by the
 	 * 	cursor.
+	 * @param allowComments If <jk>true</jk>, <c>//</c> and <c>/* *&#47;</c> comments are skipped between tokens;
+	 * 	if <jk>false</jk>, a comment causes a {@link ParseException}.  Ignored by the JSON5-family readers,
+	 * 	which always accept comments.
 	 */
-	public record Settings(boolean trimStrings) {
+	public record Settings(boolean trimStrings, boolean allowComments) {
 
-		/** Default canonical setting: no string trimming. */
-		public static final Settings DEFAULT = new Settings(false);
+		/** Default canonical setting: no string trimming, comments rejected. */
+		public static final Settings DEFAULT = new Settings(false, false);
+
+		/**
+		 * Convenience constructor: comments rejected.
+		 *
+		 * @param trimStrings See {@link #trimStrings()}.
+		 */
+		public Settings(boolean trimStrings) {
+			this(trimStrings, false);
+		}
 	}
 
 	// ==============================================================================================
@@ -131,7 +144,7 @@ public class JsonTokenReader implements TokenReader {
 
 	private final ParserPipe pipe;
 
-	/** Cursor-level settings (currently just <c>trimStrings</c>). */
+	/** Cursor-level settings (<c>trimStrings</c> and <c>allowComments</c>). */
 	protected final Settings settings;
 
 	private final JsonParserSession session;
@@ -812,18 +825,32 @@ public class JsonTokenReader implements TokenReader {
 	 *
 	 * @return The next significant character, or <c>-1</c> at end of input.
 	 * @throws IOException If a problem occurred reading from the underlying stream.
-	 * @throws ParseException If a JSON comment is malformed.
+	 * @throws ParseException If a JSON comment is malformed, or a comment is found and comments are not allowed.
 	 */
 	protected int readSkipWsAndComments() throws IOException, ParseException {
 		while (true) {
 			var c = r.read();
 			if (c == -1)
 				return -1;
-			if (c == '/')
+			if (c == '/') {
+				if (! allowsComments())
+					throw parseException("Javascript comment detected");
 				skipComment();
-			else if (!Character.isWhitespace(c))
+			} else if (!Character.isWhitespace(c))
 				return c;
 		}
+	}
+
+	/**
+	 * Returns whether comments are skipped between tokens.
+	 *
+	 * <p>
+	 * Default returns {@link Settings#allowComments()}.  The JSON5 family overrides this to always return <jk>true</jk>.
+	 *
+	 * @return <jk>true</jk> if comments are skipped; <jk>false</jk> if they raise a {@link ParseException}.
+	 */
+	protected boolean allowsComments() {
+		return settings.allowComments();
 	}
 
 	@SuppressWarnings({

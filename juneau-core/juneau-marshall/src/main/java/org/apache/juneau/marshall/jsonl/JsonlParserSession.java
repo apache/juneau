@@ -117,7 +117,7 @@ public class JsonlParserSession extends JsonParserSession {
 			isAutoCloseStreams(),
 			isUnbuffered(),
 			getStreamCharset());
-		return new JsonlTokenReader(pipe, new JsonTokenReader.Settings(isTrimStrings()), this);
+		return new JsonlTokenReader(pipe, new JsonTokenReader.Settings(isTrimStrings(), isAllowComments()), this);
 	}
 
 	/**
@@ -145,35 +145,46 @@ public class JsonlParserSession extends JsonParserSession {
 			if (r == null)
 				return null;
 
+			var br = new BufferedReader(r);
+			var filter = isAllowComments() ? new CommentFilter(br, this) : null;
+
 			if (type.isCollectionOrArray()) {
 				var elementType = type.getElementType();
 				var results = newGenericList();
-				var br = new BufferedReader(r);
-				String line;
-				while ((line = br.readLine()) != null) {
-					var trimmed = line.trim();
-					if (!trimmed.isEmpty()) {
-						try (var linePipe = createPipe(trimmed)) {
-							var item = super.doRead(linePipe, elementType);
-							results.add(item);
-						}
+				String record;
+				while ((record = nextRecord(br, filter)) != null) {
+					try (var linePipe = createPipe(record)) {
+						var item = super.doRead(linePipe, elementType);
+						results.add(item);
 					}
 				}
 				return type.isArray() ? (T) toArray(type, results) : (T) convertToType(results, type);
 			}
 
-			// Single object: parse just the first non-empty line
-			var br = new BufferedReader(r);
-			String line;
-			while ((line = br.readLine()) != null) {
-				var trimmed = line.trim();
-				if (!trimmed.isEmpty()) {
-					try (var linePipe = createPipe(trimmed)) {
-						return super.doRead(linePipe, type);
-					}
+			// Single object: parse just the first non-empty record
+			var record = nextRecord(br, filter);
+			if (record != null) {
+				try (var linePipe = createPipe(record)) {
+					return super.doRead(linePipe, type);
 				}
 			}
 			return null;
 		}
+	}
+
+	/*
+	 * Returns the next trimmed, non-empty record.  When a comment filter is supplied (allowComments), comment-only
+	 * lines and comments are removed first.
+	 */
+	private static String nextRecord(BufferedReader br, CommentFilter filter) throws IOException, ParseException {
+		if (filter != null)
+			return filter.next();
+		String line;
+		while ((line = br.readLine()) != null) {
+			var trimmed = line.trim();
+			if (!trimmed.isEmpty())
+				return trimmed;
+		}
+		return null;
 	}
 }

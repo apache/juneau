@@ -42,6 +42,7 @@ class ConsoleModelViews_Test extends TestBase {
 		"tables_handle_four_members",
 		"tables_ready_resolves_with_table",
 		"draw_hooks_bound_to_own_table_not_nested",
+		"draw_ignores_rows_datatables_cannot_resolve",
 		"draw_keyed_expanded_detaches_not_destroys",
 		"draw_keyed_default_destroys_detail",
 		"draw_positional_destroyed",

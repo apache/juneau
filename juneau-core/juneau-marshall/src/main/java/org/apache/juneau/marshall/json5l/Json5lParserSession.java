@@ -31,8 +31,13 @@ import org.apache.juneau.marshall.stream.*;
  * <p>
  * Extends {@link Json5ParserSession} to inherit the full JSON5 dialect (single-quoted strings,
  * bare/unquoted field names, trailing commas, missing values, comments, relaxed numbers) and
- * re-adds JSONL's newline-delimited framing: input is read one line at a time, blank and
- * comment-only lines are skipped, and each remaining line is parsed as one JSON5 value.
+ * re-adds JSONL's newline-delimited framing: input is read one line at a time, blank lines and
+ * comments are skipped, and each remaining line is parsed as one JSON5 value.
+ *
+ * <p>
+ * Both <c>//</c> line comments and <c>/* *&#47;</c> block comments are removed before a line is parsed.  A block
+ * comment may span several lines; an unterminated block comment raises a {@link ParseException}.  Records are
+ * single-line, so a block comment that opens inside a record and closes on a later line is not supported.
  *
  * <h2 class='section'>Notes:</h2><ul>
  * 	<li class='warn'>This class is not thread safe and is typically discarded after one use.
@@ -139,53 +144,29 @@ public class Json5lParserSession extends Json5ParserSession {
 			if (r == null)
 				return null;
 
+			var filter = new CommentFilter(new BufferedReader(r), this);
+
 			if (type.isCollectionOrArray()) {
 				var elementType = type.getElementType();
 				var results = newGenericList();
-				var br = new BufferedReader(r);
-				String line;
-				while ((line = br.readLine()) != null) {
-					var trimmed = line.trim();
-					if (isParseable(trimmed)) {
-						try (var linePipe = createPipe(trimmed)) {
-							var item = super.doRead(linePipe, elementType);
-							results.add(item);
-						}
+				String record;
+				while ((record = filter.next()) != null) {
+					try (var linePipe = createPipe(record)) {
+						var item = super.doRead(linePipe, elementType);
+						results.add(item);
 					}
 				}
 				return type.isArray() ? (T) toArray(type, results) : (T) convertToType(results, type);
 			}
 
-			// Single object: parse just the first non-empty, non-comment line
-			var br = new BufferedReader(r);
-			String line;
-			while ((line = br.readLine()) != null) {
-				var trimmed = line.trim();
-				if (isParseable(trimmed)) {
-					try (var linePipe = createPipe(trimmed)) {
-						return super.doRead(linePipe, type);
-					}
+			// Single object: parse just the first non-empty, non-comment record
+			var record = filter.next();
+			if (record != null) {
+				try (var linePipe = createPipe(record)) {
+					return super.doRead(linePipe, type);
 				}
 			}
 			return null;
 		}
-	}
-
-	/**
-	 * Returns <jk>true</jk> if the trimmed line contains a JSON5 value to parse — i.e. it is neither
-	 * blank nor a comment-only line (a line consisting solely of a <c>//</c> line comment or a
-	 * single-line <c>/* &#42;/</c> block comment).
-	 *
-	 * @param trimmed The whitespace-trimmed line.
-	 * @return <jk>true</jk> if the line should be parsed as a JSON5 value.
-	 */
-	private static boolean isParseable(String trimmed) {
-		if (trimmed.isEmpty())
-			return false;
-		if (trimmed.startsWith("//"))
-			return false;
-		// A line that is exactly a single block comment (possibly with surrounding whitespace,
-		// already trimmed) is comment-only.  Anything after the closing */ makes it parseable.
-		return !(trimmed.startsWith("/*") && trimmed.endsWith("*/") && trimmed.indexOf("*/") == trimmed.length() - 2);
 	}
 }

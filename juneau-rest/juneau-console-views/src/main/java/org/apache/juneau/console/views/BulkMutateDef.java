@@ -145,9 +145,14 @@ public final class BulkMutateDef {
 	public BulkMutateDef actions(RowAction...value) {
 		if (value == null || value.length == 0)
 			throw iaex("BulkMutateDef requires at least one action.");
-		for (var a : value)
-			if (RowAction.BulkMode.AGGREGATE.wire().equals(a.bulkMode) && a.endpoint != null && a.endpoint.contains("{"))
+		for (var a : value) {
+			if (! RowAction.BulkMode.AGGREGATE.wire().equals(a.bulkMode))
+				continue;
+			if (a.endpoint != null && a.endpoint.contains("{"))
 				throw iaex("Bulk action '%s' has mode 'aggregate' but its endpoint '%s' contains a {field} token; aggregate endpoints receive {ids} in the body.", a.id, a.endpoint);
+			if (a.form != null && a.form.contains("{"))
+				throw iaex("Bulk action '%s' has mode 'aggregate' but its form URL '%s' contains a {field} token; aggregate forms are fetched once for the whole selection.", a.id, a.form);
+		}
 		actions = l(value);
 		return this;
 	}

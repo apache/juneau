@@ -281,7 +281,7 @@ class PetstoreJetty_Test extends TestBase {
 	}
 
 	@Test void e02_secureEndpoint_validToken_200() throws Exception {
-		var resp = getWithAuth("/console/dev/secure/api/pets", "application/json", "Bearer petstore-user");
+		var resp = getWithAuth("/console/dev/secure/api/pets", "application/json", "Bearer petstore-rep");
 		assertEquals(200, resp.statusCode(), "body: " + resp.body());
 		assertTrue(resp.body().contains("Mr. Frisky"), "body: " + resp.body());
 	}

@@ -23,6 +23,8 @@ import java.util.*;
 import org.apache.juneau.*;
 import org.apache.juneau.console.views.*;
 import org.apache.juneau.marshall.marshaller.*;
+import org.apache.juneau.petstore.dto.*;
+import org.apache.juneau.petstore.service.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -36,14 +38,6 @@ class PillRenders_Test extends TestBase {
 
 	@Test void a01_petStatus() {
 		assertEquals("{\"id\":\"pill\",\"meta\":{\"tones\":{\"AVAILABLE\":\"success\",\"PENDING\":\"warning\",\"SOLD\":\"neutral\"}}}", json(PillRenders.petStatus()));
-	}
-
-	@Test void a02_orderStatus() {
-		assertEquals("{\"id\":\"pill\",\"meta\":{\"tones\":{\"PLACED\":\"info\",\"APPROVED\":\"warning\",\"DELIVERED\":\"success\"}}}", json(PillRenders.orderStatus()));
-	}
-
-	@Test void a03_userStatus() {
-		assertEquals("{\"id\":\"pill\",\"meta\":{\"tones\":{\"ACTIVE\":\"success\",\"INACTIVE\":\"neutral\"}}}", json(PillRenders.userStatus()));
 	}
 
 	@Test void a04_changeState() {
@@ -70,8 +64,59 @@ class PillRenders_Test extends TestBase {
 	@Test void a08_entity_pinsAreDistinct() {
 		var meta = (Map<?,?>)Json.to(json(PillRenders.entity()), Map.class).get("meta");
 		var cats = (Map<?,?>)meta.get("categories");
-		assertEquals(5, cats.size());
-		assertEquals(5, new HashSet<>(cats.values()).size());
+		assertEquals(7, cats.size());
+		assertEquals(7, new HashSet<>(cats.values()).size());
 		assertFalse(cats.containsValue(3) || cats.containsValue(5));
+	}
+
+	private static Map<?,?> tones(Render r) {
+		return (Map<?,?>)((Map<?,?>)Json.to(json(r), Map.class).get("meta")).get("tones");
+	}
+
+	private static void assertCovers(Enum<?>[] values, Map<?,?> tones) {
+		assertEquals(values.length, tones.size());
+		for (var v : values)
+			assertTrue(tones.containsKey(v.name()), "no tone for " + v.name());
+	}
+
+	@Test void b01_dealStage() {
+		assertCovers(DealStage.values(), tones(PillRenders.dealStage()));
+		assertEquals("success", tones(PillRenders.dealStage()).get("WON"));
+		assertEquals("error", tones(PillRenders.dealStage()).get("LOST"));
+	}
+
+	@Test void b02_contactStatus() {
+		assertCovers(ContactStatus.values(), tones(PillRenders.contactStatus()));
+	}
+
+	@Test void b03_activityKind() {
+		assertCovers(ActivityKind.values(), tones(PillRenders.activityKind()));
+	}
+
+	@Test void b04_accountTier() {
+		assertCovers(AccountTier.values(), tones(PillRenders.accountTier()));
+	}
+
+	@Test void b05_accountStatus() {
+		assertCovers(AccountStatus.values(), tones(PillRenders.accountStatus()));
+	}
+
+	@Test void b06_lineApproval() {
+		var t = tones(PillRenders.lineApproval());
+		assertEquals("warning", t.get(PillRenders.APPROVAL_PENDING));
+		assertEquals("neutral", t.get(PillRenders.APPROVAL_APPROVED));
+	}
+
+	@Test void b07_lineApprovalValue_pendingApprovedAndNone() {
+		var pending = new DealLine().setDiscountPct(30).setDiscountApproved(false);
+		var approved = new DealLine().setDiscountPct(5).setDiscountApproved(true);
+		var none = new DealLine().setDiscountPct(0);
+		assertEquals("PENDING", PillRenders.lineApprovalValue(pending));
+		assertEquals("APPROVED", PillRenders.lineApprovalValue(approved));
+		assertEquals("", PillRenders.lineApprovalValue(none));
+		var atLimit = new DealLine().setDiscountPct(DealRules.DISCOUNT_LIMIT).setDiscountApproved(false);
+		var aboveLimit = new DealLine().setDiscountPct(DealRules.DISCOUNT_LIMIT + 0.1).setDiscountApproved(false);
+		assertEquals("APPROVED", PillRenders.lineApprovalValue(atLimit), "exactly the limit is not pending");
+		assertEquals("PENDING", PillRenders.lineApprovalValue(aboveLimit), "just above the limit is pending");
 	}
 }

@@ -99,7 +99,7 @@ public class MarkdownDocParserSession extends MarkdownParserSession {
 	@Override /* Overridden from MarkdownParserSession */
 	protected <T> T doRead(ParserPipe pipe, ClassMeta<T> type) throws IOException, ParseException {
 		try (var r = new BufferedReader(pipe.getReader())) {
-			var lines = readAllLines(r);
+			var lines = stripLeadingComments(readAllLines(r));
 			return readDocAnything(lines, type, getOuter(), headingLevel);
 		}
 	}

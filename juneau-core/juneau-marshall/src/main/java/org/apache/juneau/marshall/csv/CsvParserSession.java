@@ -64,6 +64,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	private final CsvByteArrayCellFormat byteArrayFormat;
 	private final boolean allowNestedStructures;
 	private final String nullValue;
+	private final String commentPrefix;
 	private long paddedCells;
 
 	/** Maximum number of absent cells that may be filled in (as nulls) across all rows of one parse. */
@@ -77,6 +78,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		private final CsvByteArrayCellFormat byteArrayFormat;
 		private final boolean allowNestedStructures;
 		private final String nullValue;
+		private final String commentPrefix;
 
 		/**
 		 * Constructor
@@ -88,6 +90,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			byteArrayFormat = ctx.getByteArrayFormat();
 			allowNestedStructures = ctx.isAllowNestedStructures();
 			nullValue = ctx.getNullValue();
+			commentPrefix = ctx.getCommentPrefix();
 		}
 
 		@Override
@@ -117,6 +120,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		byteArrayFormat = builder.byteArrayFormat;
 		allowNestedStructures = builder.allowNestedStructures;
 		nullValue = or(builder.nullValue, "<NULL>");
+		commentPrefix = builder.commentPrefix;
 	}
 
 	@Override /* RecordReadable */
@@ -131,7 +135,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 
 	@Override /* Overridden from ParserSession */
 	protected <T> T doRead(ParserPipe pipe, ClassMeta<T> type) throws IOException, ParseException {
-		try (var r = CsvReader.from(pipe, ',', '"', isTrimStrings())) {
+		try (var r = CsvReader.from(pipe, ',', '"', isTrimStrings(), commentPrefix)) {
 			if (r == null)
 				return null;
 			return readAnything(type, r, getOuter(), null);

@@ -31,7 +31,7 @@ import org.apache.juneau.rest.mock.classic.*;
 import org.junit.jupiter.api.*;
 
 /**
- * P4: one pet at nav depth 4 (Summary with inline edit, Photo, Orders with a row detail and a selected order, History).
+ * P4: one pet at nav depth 4 (Summary with inline edit, Photo, Deals with a selected deal, History).
  */
 @SuppressWarnings({
 	"resource" // MockRestClient is a no-op close.
@@ -55,10 +55,14 @@ class PetDetail_Test extends TestBase {
 			.run().assertStatus(200).getContent().asString()).getMap("row").getLong("id");
 	}
 
-	/** @return The first seeded order: {@code [petId, orderId]}. */
-	private static long[] seededOrder(MockRestClient c) throws Exception {
-		var o = jsonList(c, "/petstore/orders").getMap(0);
-		return new long[] { o.getLong("petId"), o.getLong("id") };
+	/** @return The first seeded pet that has a deal line: {@code [petId, dealId]}. */
+	private static long[] seededDeal(MockRestClient c) throws Exception {
+		for (var id = 1; id < 200; id++) {
+			var rows = jsonList(c, "/console/pets/" + id + "/deals/rows");
+			if (! rows.isEmpty())
+				return new long[] { id, rows.getMap(0).getLong("id") };
+		}
+		throw new AssertionError("No seeded pet has a deal");
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
@@ -72,31 +76,31 @@ class PetDetail_Test extends TestBase {
 	@Test void a02_summaryAtDepthThree() throws Exception {
 		assertPage(page(client(), "/console/pets/1/summary")).isValid()
 			.hasActiveNav("pets", "p1", "summary")
-			.hasNavChildren("pets/p1", "summary", "photo", "orders", "history")
-			.hasNavHref("pets/p1/orders", "/console/pets/1/orders")
+			.hasNavChildren("pets/p1", "summary", "photo", "deals", "history")
+			.hasNavHref("pets/p1/deals", "/console/pets/1/deals")
 			.hasTitle("Mr. Frisky")
 			.hasCard("pet", "datatables")
 			.hasCardKey("pet", "/table/dataUrl", "/console/pets/1/row");
 	}
 
-	@Test void a03_orderAtDepthFour() throws Exception {
+	@Test void a03_dealAtDepthFour() throws Exception {
 		var c = client();
-		var o = seededOrder(c);
-		var pet = "p" + o[0];
-		var order = "o" + o[1];
-		var html = page(c, "/console/pets/" + o[0] + "/orders/" + o[1]);
+		var d = seededDeal(c);
+		var pet = "p" + d[0];
+		var deal = "d" + d[1];
+		var html = page(c, "/console/pets/" + d[0] + "/deals/" + d[1]);
 		assertPage(html).isValid()
-			.hasActiveNav("pets", pet, "orders", order)
-			.hasNavPath("pets", pet, "orders", order)
-			.hasCardOrder("pet-orders", "order")
-			.hasCard("order", "html");
+			.hasActiveNav("pets", pet, "deals", deal)
+			.hasNavPath("pets", pet, "deals", deal)
+			.hasCardOrder("pet-deals", "deal")
+			.hasCard("deal", "html");
 	}
 
-	@Test void a04_ordersTabWithNothingSelected() throws Exception {
-		assertPage(page(client(), "/console/pets/1/orders")).isValid()
-			.hasActiveNav("pets", "p1", "orders")
-			.hasNavChildren("pets/p1/orders")
-			.hasCardOrder("pet-orders");
+	@Test void a04_dealsTabWithNothingSelected() throws Exception {
+		assertPage(page(client(), "/console/pets/1/deals")).isValid()
+			.hasActiveNav("pets", "p1", "deals")
+			.hasNavChildren("pets/p1/deals")
+			.hasCardOrder("pet-deals");
 	}
 
 	@Test void a05_unknownTab404() throws Exception {
@@ -118,11 +122,9 @@ class PetDetail_Test extends TestBase {
 		var c = client();
 		var name = "</script><img src=x onerror=1>\"'";
 		var id = create(c, name);
-		var order = new JsonMap(c.post("/petstore/orders", "{\"petId\":" + id + ",\"status\":\"PLACED\"}").contentType("application/json")
-			.accept("application/json").run().assertStatus(200).getContent().asString()).getLong("id");
-		// The builder twin hand-builds the photo and order cards' markup, so it is checked too.
+		// The builder twin hand-builds the photo card's markup, so it is checked too.
 		for (var query : List.of("", "?builder"))
-			for (var tab : List.of("summary", "photo", "orders/" + order)) {
+			for (var tab : List.of("summary", "photo", "deals")) {
 				var path = "/console/pets/" + id + "/" + tab + query;
 				var html = page(c, path);
 				assertPage(html).isValid().hasTitle(name);
@@ -140,20 +142,19 @@ class PetDetail_Test extends TestBase {
 		assertContains("Unknown pet &#39;99999&#39;", html);
 	}
 
-	@Test void b02_unknownOrder404() throws Exception {
-		client().get("/console/pets/1/orders/99999").run().assertStatus(404).assertContent().isContains("Unknown order '99999'");
+	@Test void b02_unknownDeal404() throws Exception {
+		client().get("/console/pets/1/deals/99999").run().assertStatus(404).assertContent().isContains("Unknown deal '99999'");
 	}
 
-	@Test void b03_orderOfAnotherPet404() throws Exception {
+	@Test void b03_dealOfAnotherPet404() throws Exception {
 		var c = client();
-		var o = seededOrder(c);
-		var other = create(c, "Orderless");
-		c.get("/console/pets/" + other + "/orders/" + o[1]).run().assertStatus(404).assertContent().isContains("Unknown order '" + o[1] + "'");
-		c.get("/console/pets/" + other + "/orders/" + o[1] + "/detail").run().assertStatus(404);
+		var d = seededDeal(c);
+		var other = create(c, "Dealless");
+		c.get("/console/pets/" + other + "/deals/" + d[1]).run().assertStatus(404).assertContent().isContains("Unknown deal '" + d[1] + "'");
 	}
 
-	@Test void b04_unknownPetBeatsUnknownOrder() throws Exception {
-		var html = html(client(), "/console/pets/99999/orders/1", 404);
+	@Test void b04_unknownPetBeatsUnknownDeal() throws Exception {
+		var html = html(client(), "/console/pets/99999/deals/1", 404);
 		assertPage(html).isValid().hasCard("not-found", "html");
 		assertContains("Unknown pet &#39;99999&#39;", html);
 	}
@@ -220,7 +221,7 @@ class PetDetail_Test extends TestBase {
 	@Test void d01_photoUploadOmittedForNonAdmin() throws Exception {
 		var html = page(client(), "/console/pets/1/photo");
 		assertPage(html).isValid().hasActiveNav("pets", "p1", "photo").hasCardOrder("photo");
-		assertContains("\"viewer\":{\"roles\":[]}", html);
+		assertContains("\"viewer\":{\"roles\":[\"manager\"]}", html);
 	}
 
 	@Test void d02_photoUploadShownForAdmin() throws Exception {
@@ -229,7 +230,7 @@ class PetDetail_Test extends TestBase {
 		assertPage(html).isValid().hasCardOrder("photo", "photo-upload").hasCard("photo-upload", "html")
 			.templateContains("photo", "/petstore/pets/1/photo")
 			.templateContains("photo-upload", "data-petstore-upload=\"/petstore/pets/1/photo\"");
-		assertContains("\"viewer\":{\"roles\":[\"admin\"]}", html);
+		assertContains("\"viewer\":{\"roles\":[\"admin\",\"manager\"]}", html);
 	}
 
 	private static final String API_TOKEN = "0123456789abcdef".repeat(8);
@@ -267,16 +268,23 @@ class PetDetail_Test extends TestBase {
 		c.get("/console/pets/99999/row").run().assertStatus(404);
 	}
 
-	@Test void d04_orderDetailEnvelope() throws Exception {
+	@Test void a10_dealsTabUsesLinesByPet() throws Exception {
 		var c = client();
-		var o = seededOrder(c);
-		assertBean(json(c, "/console/pets/" + o[0] + "/orders/" + o[1] + "/detail"), "contractVersion,fields{id,petId}", "1,{" + o[1] + "," + o[0] + "}");
+		var d = seededDeal(c);
+		assertPage(page(c, "/console/pets/" + d[0] + "/deals"))
+			.hasCardKey("pet-deals", "/table/dataUrl", "/console/pets/" + d[0] + "/deals/rows");
+		var rows = jsonList(c, "/console/pets/" + d[0] + "/deals/rows");
+		assertTrue(rows.stream().anyMatch(r -> ((JsonMap)r).getLong("id") == d[1]), "the deal with a line for the pet is listed");
+		var fresh = create(c, "Lineless");
+		assertSize(0, jsonList(c, "/console/pets/" + fresh + "/deals/rows"));
+		c.get("/console/pets/99999/deals/rows").run().assertStatus(404);
 	}
 
-	@Test void d05_ordersTabDeclaresTheRowDetail() throws Exception {
-		assertPage(page(client(), "/console/pets/1/orders"))
-			.hasCardKey("pet-orders", "/table/dataUrl", "/console/pets/1/orders/rows")
-			.hasCardKey("pet-orders", "/table/detail/endpoint", "/console/pets/1/orders/{id}/detail");
+	@Test void a11_stockFieldShown() throws Exception {
+		var html = page(client(), "/console/pets/1/summary");
+		assertContains("\"key\":\"stock\"", html);
+		var builder = page(client(), "/console/pets/1/summary?builder");
+		assertContains("\"stock\"", builder);
 	}
 
 	@Test void d06_historyTab() throws Exception {

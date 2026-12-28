@@ -22,11 +22,13 @@ import java.io.*;
 
 import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
+import org.apache.juneau.petstore.console.accounts.*;
+import org.apache.juneau.petstore.console.activities.*;
+import org.apache.juneau.petstore.console.contacts.*;
+import org.apache.juneau.petstore.console.deals.*;
 import org.apache.juneau.petstore.console.dev.*;
 import org.apache.juneau.petstore.console.ops.*;
-import org.apache.juneau.petstore.console.orders.*;
 import org.apache.juneau.petstore.console.pets.*;
-import org.apache.juneau.petstore.console.users.*;
 import org.apache.juneau.rest.server.*;
 
 /**
@@ -58,8 +60,10 @@ import org.apache.juneau.rest.server.*;
 	children={
 		StoreRest.class,
 		PetsRest.class,
-		OrdersRest.class,
-		UsersRest.class,
+		DealsRest.class,
+		AccountsRest.class,
+		ContactsRest.class,
+		ActivitiesRest.class,
 		OpsRest.class,
 		DevRest.class,
 		AboutRest.class

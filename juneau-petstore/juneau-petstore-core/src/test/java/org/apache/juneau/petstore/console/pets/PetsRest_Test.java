@@ -58,8 +58,8 @@ class PetsRest_Test extends TestBase {
 	@Test void a01_queryPagesAndCounts() throws Exception {
 		var r = json(client().post(Q, dt(1, null, null)).contentType("application/json").run().assertStatus(200).getContent().asString());
 		assertBean(r, "draw", "1");
-		assertTrue(r.getInt("recordsTotal") >= PetstoreSeed.PETS, "recordsTotal covers the seed");
-		assertTrue(r.getInt("recordsFiltered") >= PetstoreSeed.PETS, "recordsFiltered covers the seed");
+		assertTrue(r.getInt("recordsTotal") >= SeedScale.SMALL.pets(), "recordsTotal covers the seed");
+		assertTrue(r.getInt("recordsFiltered") >= SeedScale.SMALL.pets(), "recordsFiltered covers the seed");
 		assertSize(10, r.getList("data"));
 		assertBean(r.getList("data").getMap(0), "id,name", "1,Mr. Frisky");
 	}
@@ -254,16 +254,12 @@ class PetsRest_Test extends TestBase {
 		c.get("/console/pets/99999/history/rows").run().assertStatus(404);
 	}
 
-	@Test void c07_ordersFeed() throws Exception {
+	@Test void c07_dealsFeed() throws Exception {
 		var c = client();
-		var fresh = new JsonList(c.get("/console/pets/" + create(c, "Ordered") + "/orders/rows").run().assertStatus(200).getContent().asString());
+		var fresh = new JsonList(c.get("/console/pets/deals/rows?petId=" + create(c, "Dealt")).run().assertStatus(200).getContent().asString());
 		assertSize(0, fresh);
-		var seeded = new JsonList(c.get("/petstore/orders").run().assertStatus(200).getContent().asString()).getMap(0).getLong("petId");
-		var rows = new JsonList(c.get("/console/pets/" + seeded + "/orders/rows").run().assertStatus(200).getContent().asString());
-		assertTrue(rows.size() >= 1, "seeded pet has orders");
-		for (var row : rows.elements(JsonMap.class))
-			assertBean(row, "petId", String.valueOf(seeded));
-		c.get("/console/pets/99999/orders/rows").run().assertStatus(404);
+		c.get("/console/pets/deals/rows").run().assertStatus(404);
+		c.get("/console/pets/deals/rows?petId=99999").run().assertStatus(404);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

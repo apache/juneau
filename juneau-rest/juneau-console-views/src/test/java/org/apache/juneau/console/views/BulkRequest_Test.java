@@ -48,4 +48,19 @@ class BulkRequest_Test extends TestBase {
 		assertEquals(List.of("c-1", "c-2"), r.ids);
 		assertEquals("a1b2c3", r.idempotencyKey);
 	}
+
+	@Test void a10_fieldsRoundTrip() {
+		var r = Json.to("{\"ids\":[\"1\",\"2\"],\"idempotencyKey\":\"k\",\"fields\":{\"owner\":\"rep02\"}}", BulkRequest.class);
+		assertEquals(List.of("1", "2"), r.ids);
+		assertEquals("rep02", r.fields.get("owner"));
+		var m = Json.to(Json.of(r), Map.class);
+		assertEquals(new TreeSet<>(List.of("ids", "idempotencyKey", "fields")), new TreeSet<>(m.keySet()));
+		assertEquals(Map.of("owner", "rep02"), m.get("fields"));
+	}
+
+	@Test void a11_fieldsAbsentStaysOffTheWire() {
+		var r = Json.to("{\"ids\":[\"1\"],\"idempotencyKey\":\"k\"}", BulkRequest.class);
+		assertNull(r.fields);
+		assertFalse(Json.to(Json.of(r), Map.class).containsKey("fields"));
+	}
 }

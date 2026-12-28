@@ -51,7 +51,7 @@ import org.apache.juneau.rest.server.guard.*;
  * 			.build();
  * 	}
  *
- * 	<jc>// curl -H 'Authorization: Bearer petstore-user' http://localhost:10000/console/dev/secure/api/pets</jc>
+ * 	<jc>// curl -H 'Authorization: Bearer petstore-rep' http://localhost:10000/console/dev/secure/api/pets</jc>
  * </p>
  */
 @Rest(path="/api", title="Secure API")

@@ -28,10 +28,11 @@ import org.junit.jupiter.api.condition.*;
 import org.junit.jupiter.api.extension.*;
 
 /**
- * Expandable row details in the real browser: a Pets row expands into a tabbed panel (Details, Orders, History),
- * selecting a nested-table tab shows its pane, and an Orders row expands into Details and Pet.
+ * Expandable row details in the real browser: a Pets row expands into a tabbed panel (Details, Deals, History),
+ * selecting a nested-table tab shows its pane, a Deals row expands into Summary, Lines and Activity, and a Contacts row
+ * into Details, Deals and Activity.
  */
-@Covers(value={"related-list"}, pages={"/console/pets","/console/orders"})
+@Covers(value={"related-list"}, pages={"/console/pets","/console/deals","/console/contacts"})
 @HookCovers("details")
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
 class PetstoreRowDetails_BrowserTest extends TestBase {
@@ -44,7 +45,7 @@ class PetstoreRowDetails_BrowserTest extends TestBase {
 
 	private static Map<String,Map<String,Object>> report;
 
-	private static Map<String,Object> expand(String name, String path, String body) {
+	private static Map<String,Object> expand(String name, String path, String body, String second) {
 		var toggle = body + " .juneau-view-detail-toggle";
 		return Map.of("name", name, "path", path,
 			"actions", List.of(
@@ -53,50 +54,38 @@ class PetstoreRowDetails_BrowserTest extends TestBase {
 				Map.of("waitFor", "document.querySelectorAll('" + body + " [role=tab]').length >= 2"),
 				Map.of("evaluate", "sessionStorage.setItem('first', JSON.stringify(" + String.format(SELECTED, body) + "))"),
 				Map.of("click", body + " [role=tab] >> nth=1"),
-				Map.of("waitFor", "document.querySelector('" + body + " [role=tab][aria-selected=true]')?.textContent.includes('" + ("pets".equals(body.substring(1, 5)) ? "Orders" : "Pet") + "')")),
+				Map.of("waitFor", "document.querySelector('" + body + " [role=tab][aria-selected=true]')?.textContent.includes('" + second + "')")),
 			"queries", Map.of("tabs", String.format(TABS, body), "first", "JSON.parse(sessionStorage.getItem('first'))", "selected", String.format(SELECTED, body)));
-	}
-
-	private static Map<String,Object> usersExpand() {
-		var body = "#users-body";
-		var toggle = body + " .juneau-view-detail-toggle";
-		return Map.of("name", "users", "path", "/console/users",
-			"actions", List.of(
-				Map.of("waitFor", "document.querySelector('" + toggle + "')"),
-				Map.of("click", toggle),
-				Map.of("waitFor", "document.querySelectorAll('" + body + " [role=tab]').length >= 2")),
-			"queries", Map.of("tabs", String.format(TABS, body),
-				"checkboxes", "document.querySelectorAll('" + body + " .juneau-view-select-checkbox').length"));
 	}
 
 	@BeforeAll
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);
 		report = run("row-details", base, List.of(
-			expand("pets", "/console/pets", "#pets-body"),
-			expand("orders", "/console/orders", "#orders-body"),
-			usersExpand()));
+			expand("pets", "/console/pets", "#pets-body", "Deals"),
+			expand("deals", "/console/deals", "#deals-body", "Lines"),
+			expand("contacts", "/console/contacts", "#contacts-body", "Deals")));
 	}
 
 	@Test void a01_petRowExpandsIntoThreeTabs() {
 		var c = assertClean(report, "pets");
-		assertList(query(c, "tabs"), "Details", "Orders", "History");
+		assertList(query(c, "tabs"), "Details", "Deals", "History");
 		assertList(query(c, "first"), "Details");
 	}
 
-	@Test void a02_selectingTheOrdersTabSwitchesPane() {
-		assertList(query(assertClean(report, "pets"), "selected"), "Orders");
+	@Test void a02_selectingTheDealsTabSwitchesPane() {
+		assertList(query(assertClean(report, "pets"), "selected"), "Deals");
 	}
 
-	@Test void b01_orderRowExpandsIntoDetailsAndPet() {
-		var c = assertClean(report, "orders");
-		assertList(query(c, "tabs"), "Details", "Pet");
-		assertList(query(c, "selected"), "Pet");
+	@Test void b01_dealRowExpandsIntoSummaryLinesAndActivity() {
+		var c = assertClean(report, "deals");
+		assertList(query(c, "tabs"), "Summary", "Lines", "Activity");
+		assertList(query(c, "selected"), "Lines");
 	}
 
-	@Test void c01_usersTableHasNoSelectionColumnButDetailTabsLoad() {
-		var c = assertClean(report, "users");
-		assertList(query(c, "tabs"), "Details", "Orders");
-		org.junit.jupiter.api.Assertions.assertEquals(0, ((Number)query(c, "checkboxes")).intValue());
+	@Test void c01_contactRowExpandsIntoDetailsDealsAndActivity() {
+		var c = assertClean(report, "contacts");
+		assertList(query(c, "tabs"), "Details", "Deals", "Activity");
+		assertList(query(c, "selected"), "Deals");
 	}
 }

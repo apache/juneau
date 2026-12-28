@@ -32,13 +32,13 @@ import org.apache.juneau.rest.server.view.freemarker.*;
  * <p>
  * The page's "Try it" card calls {@code /console/dev/secure/api/whoami} from the browser with no token, the demo
  * token or a wrong token, and shows the status and body inline.  The demo tokens come from
- * {@code StubBearerTokenValidator}: {@code petstore-user} (alice) and {@code petstore-admin} (admin).
+ * {@code StubBearerTokenValidator}: {@code petstore-rep} (rep01) and {@code petstore-admin} (admin).
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bftl'>
  * 	&lt;@page tab="dev/secure" init=["/console/dev/secure/secure.js"]&gt;
  * 	&lt;@card id="try" title="Try it"&gt;
- * 	&lt;button type="button" data-secure-call="petstore-user"&gt;With the demo token&lt;/button&gt;
+ * 	&lt;button type="button" data-secure-call="petstore-rep"&gt;With the demo token&lt;/button&gt;
  * 	&lt;output id="secure-result"&gt;&lt;/output&gt;
  * 	&lt;/@card&gt;
  * 	&lt;/@page&gt;

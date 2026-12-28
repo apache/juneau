@@ -34,6 +34,10 @@ import org.apache.juneau.marshall.json.*;
  * unquoted keys) and uses media type <bc>application/json5</bc>. Use this parser when the input may
  * contain JSON5-style syntax.
  *
+ * <p>
+ * Comments are always accepted, so the {@link JsonParser.Builder#allowComments() allowComments} setting inherited
+ * from {@link JsonParser.Builder} has no effect on this parser.
+ *
  * <h2 class='figure'>Example input (Map of name/age):</h2>
  * <p class='bjson'>
  * 	{name:<js>"Alice"</js>,age:30}

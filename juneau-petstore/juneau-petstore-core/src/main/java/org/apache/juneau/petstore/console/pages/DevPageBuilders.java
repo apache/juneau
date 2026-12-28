@@ -108,14 +108,14 @@ public final class DevPageBuilders {
 				<div class="jc-prose">
 				<p>This page is open. The API under <code>/console/dev/secure/api</code> is not: every call needs an
 				<code>Authorization: Bearer &lt;token&gt;</code> header, checked by a fail-closed guard.</p>
-				<p>Demo tokens: <code>petstore-user</code> (alice) and <code>petstore-admin</code> (admin). Anything else is a 401.</p>
-				<pre><code>curl -H 'Authorization: Bearer petstore-user' http://localhost:10000/console/dev/secure/api/pets</code></pre>
+				<p>Demo tokens: <code>petstore-rep</code> (rep01) and <code>petstore-admin</code> (admin). Anything else is a 401.</p>
+				<pre><code>curl -H 'Authorization: Bearer petstore-rep' http://localhost:10000/console/dev/secure/api/pets</code></pre>
 				</div>""")
 			.html("try", "Try it", """
 				<div class="jc-prose">
 				<p>
 				<button type="button" data-secure-call="none" data-secure-url="/console/dev/secure/api/whoami">Without a token</button>
-				<button type="button" data-secure-call="petstore-user" data-secure-url="/console/dev/secure/api/whoami">With the demo token</button>
+				<button type="button" data-secure-call="petstore-rep" data-secure-url="/console/dev/secure/api/whoami">With the demo token</button>
 				<button type="button" data-secure-call="wrong-token" data-secure-url="/console/dev/secure/api/whoami">With a wrong token</button>
 				</p>
 				<pre><output id="secure-result" aria-live="polite"></output></pre>
@@ -182,16 +182,16 @@ public final class DevPageBuilders {
 	public static PageSpec charts() {
 		var rows = "/console/dev/charts/daily";
 		return PageSpec.create().tab("dev").toolkit("views")
-			.card(ChartDef.line("trend").title("Orders this week").src(rows).x("day")
-				.series("placed", "Placed").series("delivered", "Delivered")
+			.card(ChartDef.line("trend").title("Deals this week").src(rows).x("day")
+				.series("created", "Created").series("won", "Won")
 				.decorate(Markers.values(List.of(Map.of("at", "Wed", "label", "Restock"))))
 				.decorate(Thresholds.at(6).label("Target").tone("ok"))
 				.on("click", "app.day-picked")
 				.toCardSpec())
 			.table(TableSpec.create("days").dataMode(DataMode.CLIENT).dataUrl(rows)
-				.columns(Column.create("day").label("Day"), Column.create("placed").label("Placed"), Column.create("delivered").label("Delivered"))
+				.columns(Column.create("day").label("Day"), Column.create("created").label("Created"), Column.create("won").label("Won"))
 				.ribbon(RibbonItem.publish("Highlight Monday", "cmd:trend",
-					Map.of("schemaVersion", 1, "op", "highlight", "options", Map.of("seriesId", "placed", "dataIndex", 0))).id("highlight-monday")),
+					Map.of("schemaVersion", 1, "op", "highlight", "options", Map.of("seriesId", "created", "dataIndex", 0))).id("highlight-monday")),
 				"Days");
 	}
 
@@ -222,12 +222,12 @@ public final class DevPageBuilders {
 		var range = Topics.custom("petstore", "range");
 		return PageSpec.create().tab("dev").toolkit("views").init("/console/dev/data/data.js")
 			.topic(TopicDecl.of(range).retain(true).publisher(Publisher.SCRIPT))
-			.data(DataSourceDef.create("orders").url("/console/dev/data/orders").format(Format.CSV)
-				.columns("t:time", "placed:number")
+			.data(DataSourceDef.create("deals").url("/console/dev/data/deals").format(Format.CSV)
+				.columns("t:time", "created:number")
 				.params(Subscription.to(range).as("params").map("start", "start").map("end", "end"))
 				.chunk(Chunking.byDay("start", "end")).cache(Cache.indexedDb()))
-			.card(ChartDef.line("ordersChart").title("Orders by hour").source(Topics.data("orders")).x("t")
-				.series("placed", "Placed").toCardSpec());
+			.card(ChartDef.line("dealsChart").title("Deals by hour").source(Topics.data("deals")).x("t")
+				.series("created", "Created").toCardSpec());
 	}
 
 	/**
@@ -239,32 +239,32 @@ public final class DevPageBuilders {
 	 */
 	public static PageSpec dashboard(String variant, int version) {
 		var base = "/console/dev/dashboard";
-		var share = ChartDef.donut("share").title("Share by reason").src(base + "/reasons").label("reason").value("orders");
+		var share = ChartDef.donut("share").title("Share by reason").src(base + "/reasons").label("reason").value("deals");
 		return PageSpec.create().tab("dev").toolkit("views").init(base + "/dashboard.js")
 			// An array param (reasons) repeats its key in the query, which the endpoint reads with getAll.
-			.data(DataSourceDef.create("orders").url(base + "/series/" + variant).format(Format.CSV)
-				.columns("day:time", "reason:string", "orders:number")
+			.data(DataSourceDef.create("deals").url(base + "/series/" + variant).format(Format.CSV)
+				.columns("day:time", "reason:string", "deals:number")
 				.params(
 					Subscription.to(Topics.filter("range")).as("params").map("start", "start").map("end", "end"),
 					Subscription.to(Topics.filter("q")).as("params").map("q", "search"),
 					Subscription.to(Topics.filter("reasons")).as("params").map("reasons", "columns.reason"),
 					Subscription.to(Topics.filter("late")).as("params").map("lateOnly", "options.lateOnly"))
 				.chunk(Chunking.none()).cache(Cache.none()))
-			.dashboard(DashboardSpec.create("overview").title("Order issues")
+			.dashboard(DashboardSpec.create("overview").title("Deal issues")
 				.rail((eq("right", variant) ? Rail.right() : Rail.left()).sections(
 					RangeSection.quick("7d", "30d", "ytd").custom(true).defaultPreset("30d").publishes(Topics.filter("range")),
 					SearchSection.create().placeholder("Reason contains").publishes(Topics.filter("q")),
-					ChoiceSection.fromDim("orders", "reason").label("Reasons").publishes(Topics.filter("reasons")),
+					ChoiceSection.fromDim("deals", "reason").label("Reasons").publishes(Topics.filter("reasons")),
 					CardSection.of(share),
 					Section.custom("petstore.late", JsonMap.of("label", "Late only")).publishes(Topics.filter("late"))))
 				.grid(2)
 				// The layout version stays at 1: the ?v= drill bumps only the persist (filter state) version.
 				.editableLayout()
-				.panel(ChartDef.line("daily").title("Orders per day").source(Topics.data("orders")).x("day", "time", "Day")
-					.series("orders", "Orders").publishZoom().patch("{dataZoom:[{type:'inside'},{type:'slider'}]}"), 2, true)
-				.panel(ChartDef.bar("by-reason").title("Orders by reason").src(base + "/reasons").x("reason").series("orders", "Orders"))
-				.panel(ChartDef.bar("by-weekday").title("Orders by weekday").src(base + "/weekdays").x("weekday").series("orders", "Orders"))
-				.status(Topics.data("orders"))
+				.panel(ChartDef.line("daily").title("Deals per day").source(Topics.data("deals")).x("day", "time", "Day")
+					.series("deals", "Deals").publishZoom().patch("{dataZoom:[{type:'inside'},{type:'slider'}]}"), 2, true)
+				.panel(ChartDef.bar("by-reason").title("Deals by reason").src(base + "/reasons").x("reason").series("deals", "Deals"))
+				.panel(ChartDef.bar("by-weekday").title("Deals by weekday").src(base + "/weekdays").x("weekday").series("deals", "Deals"))
+				.status(Topics.data("deals"))
 				.persist(PersistSpec.page("petstore.dashboard").version(version)
 					.topics(Topics.filter("range"), Topics.filter("q"), Topics.filter("reasons"), Topics.zoom("daily")).shareLink()));
 	}

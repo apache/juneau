@@ -46,7 +46,7 @@ class PetstoreDatatable_BrowserTest extends TestBase {
 	static MicroserviceTestFixture server = PetstoreTestServer.fixture();
 
 	/** An audit entity the seed data guarantees (its 300 audit rows are Pet, Order and User entries), so the search has hits. */
-	private static final String SEARCH = "Order";
+	private static final String SEARCH = "Deal";
 
 	private static final String ROWS = "[...document.querySelectorAll('#audit-body tbody tr')].filter(tr => !tr.querySelector('.dt-empty')).map(tr => tr.textContent)";
 
@@ -62,6 +62,7 @@ class PetstoreDatatable_BrowserTest extends TestBase {
 	@BeforeAll
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);
+		PetstoreTestServer.addDogs(base, 60);
 		report = run("datatable", base, List.of(
 			Map.of("name", "audit", "path", "/console/ops/audit", "capture", "/console/ops/audit/query",
 				"actions", List.of(

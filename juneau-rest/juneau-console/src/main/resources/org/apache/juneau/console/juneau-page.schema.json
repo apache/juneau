@@ -392,6 +392,7 @@
             "worker":        { "type": "boolean" },
             "persist":       { "type": "boolean" },
             "urlStateKeyed": { "type": "boolean" },
+            "rowIdField":    { "type": "string", "minLength": 1 },
             "cacheUrl":      { "$ref": "#/$defs/url" }
           }
         },

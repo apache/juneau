@@ -28,7 +28,7 @@ import org.junit.jupiter.api.condition.*;
 import org.junit.jupiter.api.extension.*;
 
 /**
- * The Orders page's copy buttons in the real browser. Orders pages through the server, so with nothing selected the
+ * The Deals page's copy buttons in the real browser. Deals pages through the server, so with nothing selected the
  * labels say "page" and the CSV download holds only the rows on screen.
  */
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
@@ -37,7 +37,7 @@ class PetstoreCopy_BrowserTest extends TestBase {
 	@RegisterExtension
 	static MicroserviceTestFixture server = PetstoreTestServer.fixture();
 
-	private static final String ROWS = "document.querySelectorAll('#orders tbody tr[data-juneau-row-id]').length";
+	private static final String ROWS = "document.querySelectorAll('#deals tbody tr[data-juneau-row-id]').length";
 	private static final String LABELS = "[...document.querySelectorAll('.jc-copy-btn .jc-copy-label')].map(l => l.textContent).join('|')";
 	private static final String CSV_BUTTON = ".jc-copy-btn[data-copy-kind=\"csv\"]";
 
@@ -50,7 +50,7 @@ class PetstoreCopy_BrowserTest extends TestBase {
 	@BeforeAll
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);
-		var page = Map.<String,Object>of("name", "page", "path", "/console/orders", "waitUntil", "load",
+		var page = Map.<String,Object>of("name", "page", "path", "/console/deals", "waitUntil", "load",
 			"actions", List.of(wait(ROWS + " > 0"), wait(LABELS + ".length > 0"), Map.of("download", CSV_BUTTON, "as", "csv", "timeoutMs", 20000)),
 			"queries", Map.of("labels", LABELS, "rows", ROWS));
 		report = runOnDefaultFilter("copy-page", base, List.of(page));
@@ -67,9 +67,9 @@ class PetstoreCopy_BrowserTest extends TestBase {
 	@Test void a02_theCsvDownloadHoldsOnlyTheRowsOnThePage() {
 		var c = assertClean(report, "page");
 		var file = ((Map<String,Map<String,Object>>)c.get("downloads")).get("csv");
-		assertTrue(String.valueOf(file.get("name")).matches("orders-\\d{8}-\\d{4}\\.csv"), String.valueOf(file.get("name")));
+		assertTrue(String.valueOf(file.get("name")).matches("deals-\\d{8}-\\d{4}\\.csv"), String.valueOf(file.get("name")));
 		var lines = String.valueOf(file.get("head")).lines().toList();
-		assertEquals("Id,Pet,Ship date,Status,Total (USD),Expedited", lines.get(0));
+		assertEquals("Deal,Account,Contact,Stage,Amount (USD),Lines,Probability (%),Approval,Owner,Expected close,Priority", lines.get(0));
 		assertEquals(((Number)query(c, "rows")).intValue(), lines.size() - 1);
 	}
 }

@@ -40,7 +40,7 @@ class PetstoreStat_BrowserTest extends TestBase {
 	@RegisterExtension
 	static MicroserviceTestFixture server = PetstoreTestServer.fixture();
 
-	private static final String TILE = "[data-juneau-stat=\"delivered-trend\"]";
+	private static final String TILE = "[data-juneau-stat=\"created-trend\"]";
 	private static final String PROBE = "(() => { const tile = document.querySelector('" + TILE + "');"
 		+ " const stat = [...document.querySelectorAll('.jc-stat')].filter(e => e.textContent.includes('Revenue, last 7 days'));"
 		+ " return { tile: !!tile, tileSpark: !!(tile && tile.querySelector('.jc-stat-spark svg')), tileDelta: !!(tile && tile.querySelector('.jc-stat-delta')),"
@@ -56,6 +56,9 @@ class PetstoreStat_BrowserTest extends TestBase {
 		var report = run("stat", base, List.of(Map.of("name", "store", "waitUntil", "networkidle", "path", "/console/store",
 			"actions", List.of(
 				Map.of("waitFor", "!!document.querySelector('" + TILE + "')"),
+				Map.of("waitFor", "!!window.JuneauConsole.cardApi('store-sw')"),
+				Map.of("evaluate", select("store-sw", "revenue.data")),
+				Map.of("waitFor", "document.querySelectorAll('td svg').length > 0"),
 				Map.of("screenshot", "store-trends.png")),
 			"queries", Map.of("state", PROBE))));
 		state = castMap(query(assertClean(report, "store"), "state"));
@@ -68,14 +71,14 @@ class PetstoreStat_BrowserTest extends TestBase {
 		return (Map<String,Object>) o;
 	}
 
-	@Test void a01_deliveredTrendTilePaintsValueSparklineAndDelta() {
+	@Test void a01_createdTrendTilePaintsValueSparklineAndDelta() {
 		assertEquals(Boolean.TRUE, state.get("tile"));
 		assertEquals(Boolean.TRUE, state.get("tileSpark"));
 		assertEquals(Boolean.TRUE, state.get("tileDelta"));
 	}
 
 	@Test void a02_tileAnnouncesItsTrendInWords() {
-		assertTrue(String.valueOf(state.get("tileLabel")).contains("Delivered"), () -> "label: " + state.get("tileLabel"));
+		assertTrue(String.valueOf(state.get("tileLabel")).contains("Created"), () -> "label: " + state.get("tileLabel"));
 	}
 
 	@Test void a03_revenueStatCardPaintsDeltaAndSparkline() {

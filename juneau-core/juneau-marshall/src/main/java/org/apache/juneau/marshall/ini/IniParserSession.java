@@ -135,7 +135,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 		String line;
 		while ((line = br.readLine()) != null) {
 			line = line.trim();
-			if (line.isEmpty() || line.startsWith("#"))
+			if (line.isEmpty() || line.startsWith("#") || (line.startsWith(";") && ctx.kvSeparator != ';'))
 				continue;
 			if (line.startsWith("[")) {
 				var end = line.indexOf(']');
@@ -193,7 +193,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 		if (line.isEmpty())
 			return null;
 		var first = line.charAt(0);
-		if (first == '=' || first == '#' || Character.isWhitespace(first))
+		if (first == '=' || first == '#' || first == ';' || Character.isWhitespace(first))
 			return null;
 		var sep = ctx.kvSeparator;
 		var idx = line.indexOf(sep);

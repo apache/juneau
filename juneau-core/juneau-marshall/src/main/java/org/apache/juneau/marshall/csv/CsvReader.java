@@ -50,6 +50,7 @@ public class CsvReader implements Closeable {
 	private final boolean trimStrings;
 	private final int maxFieldLength;
 	private final int maxFieldsPerRow;
+	private final String commentPrefix;
 	private boolean eof = false;
 
 	/** Maximum number of characters in a single field. */
@@ -72,6 +73,27 @@ public class CsvReader implements Closeable {
 	}
 
 	CsvReader(ParserReader r, char delimiter, char quoteChar, boolean trimStrings, int maxFieldLength, int maxFieldsPerRow) {
+		this(r, delimiter, quoteChar, trimStrings, maxFieldLength, maxFieldsPerRow, null);
+	}
+
+	/**
+	 * Constructor with a comment prefix.
+	 *
+	 * @param r The parser reader to wrap.
+	 * 	<br>Must not be <jk>null</jk>.
+	 * @param delimiter The field delimiter character (typically <js>','</js>).
+	 * @param quoteChar The quote character (typically <js>'"'</js>).
+	 * @param trimStrings If <jk>true</jk>, field values are trimmed of surrounding whitespace.
+	 * @param commentPrefix
+	 * 	Lines that start with this prefix (at the first column of a record) are skipped.
+	 * 	<br>Can be <jk>null</jk> or empty to disable comment lines.
+	 */
+	public CsvReader(ParserReader r, char delimiter, char quoteChar, boolean trimStrings, String commentPrefix) {
+		this(r, delimiter, quoteChar, trimStrings, DEFAULT_MAX_FIELD_LENGTH, DEFAULT_MAX_FIELDS_PER_ROW, commentPrefix);
+	}
+
+	CsvReader(ParserReader r, char delimiter, char quoteChar, boolean trimStrings, int maxFieldLength, int maxFieldsPerRow, String commentPrefix) {
+		this.commentPrefix = commentPrefix == null || commentPrefix.isEmpty() ? null : commentPrefix;
 		this.maxFieldLength = maxFieldLength;
 		this.maxFieldsPerRow = maxFieldsPerRow;
 		this.r = r;
@@ -99,6 +121,27 @@ public class CsvReader implements Closeable {
 	}
 
 	/**
+	 * Creates a {@link CsvReader} from a {@link ParserPipe} that skips comment lines.
+	 *
+	 * @param pipe The parser pipe.
+	 * 	<br>Must not be <jk>null</jk>.
+	 * @param delimiter The delimiter character.
+	 * @param quoteChar The quote character.
+	 * @param trimStrings Whether to trim strings.
+	 * @param commentPrefix
+	 * 	Lines that start with this prefix (at the first column of a record) are skipped.
+	 * 	<br>Can be <jk>null</jk> or empty to disable comment lines.
+	 * @return A new {@link CsvReader}, or <jk>null</jk> if the pipe has no input.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static CsvReader from(ParserPipe pipe, char delimiter, char quoteChar, boolean trimStrings, String commentPrefix) throws IOException {
+		var pr = pipe.getParserReader();
+		if (pr == null)
+			return null;
+		return new CsvReader(pr, delimiter, quoteChar, trimStrings, commentPrefix);
+	}
+
+	/**
 	 * Reads a single row of CSV data, returning <jk>null</jk> at end of input.
 	 *
 	 * <p>
@@ -118,14 +161,20 @@ public class CsvReader implements Closeable {
 		if (eof)
 			return null;
 
-		// Skip blank lines between records
+		// Skip blank lines and comment lines between records
 		int c = r.read();
-		while (c == '\r' || c == '\n') {
-			if (c == '\r') {
-				int next = r.read();
-				if (next != '\n' && next != -1)
-					r.unread();
+		while (true) {
+			while (c == '\r' || c == '\n') {
+				if (c == '\r') {
+					int next = r.read();
+					if (next != '\n' && next != -1)
+						r.unread();
+				}
+				c = r.read();
 			}
+			if (c == -1 || ! atCommentPrefix(c))
+				break;
+			skipLine();
 			c = r.read();
 		}
 
@@ -187,6 +236,57 @@ public class CsvReader implements Closeable {
 			} else {
 				appendChar(field, c);
 			}
+		}
+	}
+
+	/**
+	 * Returns <jk>true</jk> if the input at the current record start matches the comment prefix.
+	 *
+	 * <p>
+	 * On a match, the prefix has been consumed.  On a mismatch, the stream is left positioned just after the first
+	 * character <c>first</c> (which the caller has already read).
+	 *
+	 * @param first The first character of the record, already read.
+	 * @return <jk>true</jk> if the prefix matched.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	private boolean atCommentPrefix(int first) throws IOException {
+		if (commentPrefix == null || first != commentPrefix.charAt(0))
+			return false;
+		int consumed = 0;
+		for (var i = 1; i < commentPrefix.length(); i++) {
+			int ch = r.read();
+			if (ch == -1)
+				break;
+			consumed++;
+			if (ch != commentPrefix.charAt(i)) {
+				while (consumed-- > 0)
+					r.unread();
+				return false;
+			}
+			if (i == commentPrefix.length() - 1)
+				return true;
+		}
+		if (commentPrefix.length() == 1)
+			return true;
+		while (consumed-- > 0)
+			r.unread();
+		return false;
+	}
+
+	/**
+	 * Consumes the remainder of a comment line, including its line terminator (LF, CRLF, lone CR) if any.
+	 *
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	private void skipLine() throws IOException {
+		int c = r.read();
+		while (c != -1 && c != '\n' && c != '\r')
+			c = r.read();
+		if (c == '\r') {
+			int next = r.read();
+			if (next != '\n' && next != -1)
+				r.unread();
 		}
 	}
 

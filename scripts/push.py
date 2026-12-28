@@ -585,8 +585,13 @@ def coverage_summary(script_dir, juneau_root, now=None):
 
 
 def say_coverage(script_dir, juneau_root):
-    """Print the last-known coverage line (or the no-data line)."""
-    say(f"\n{coverage_summary(script_dir, juneau_root)}")
+    """Print the last-known coverage line (or the no-data line).  Under a console view it also becomes the Coverage
+    row's summary, with the same text less the plain line's leading emoji, so the dashboard shows it too."""
+    line = coverage_summary(script_dir, juneau_root)
+    say(f"\n{line}")
+    if console_active():
+        with _juneau.load()[0].row("coverage", "Coverage", label="Coverage") as row:
+            row.summary = line.removeprefix("📊 ")
 
 
 def current_branch(repo_dir):
@@ -1004,7 +1009,7 @@ def main():
 PLAN_LABELS = {
     "prechecks": "Prechecks", "tracker": "Tracker", "container-tags": "Tags",
     "bom": "BOM", "javadoc-html": "Javadoc HTML", "build": "Compile", "tests": "Java Tests", "perf": "Perf", "py-tests": "Python Tests",  # NOSONAR python:S1192 -- step label literals read clearer inline than constants
-    "js-tests": "Browser Tests", "traces": "Traces", "timing": "Timing",
+    "js-tests": "Browser Tests", "traces": "Traces", "timing": "Timing", "coverage": "Coverage",
     "install": "Install", "commit": "Commit", "push": "Push",
 }
 
@@ -1033,6 +1038,8 @@ def push_plan(args, script_dir, console):
     ids.append("install")
     if not args.test_only:
         ids += ["commit", "push"]
+        if console and not args.no_coverage and not args.dry_run:
+            ids.append("coverage")
     return [(step_id, PLAN_LABELS[step_id]) for step_id in ids]
 
 

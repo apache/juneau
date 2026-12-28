@@ -44,8 +44,8 @@ class PetstoreData_BrowserTest extends TestBase {
 	static MicroserviceTestFixture server = PetstoreTestServer.fixture();
 
 	private static final String READY =
-		"(() => { const h = JuneauViews.bus.get('data:orders'); return h && h.status === 'ready'; })()";
-	private static final String ROWS = "JuneauViews.data.get(JuneauViews.bus.get('data:orders')).rowCount";
+		"(() => { const h = JuneauViews.bus.get('data:deals'); return h && h.status === 'ready'; })()";
+	private static final String ROWS = "JuneauViews.data.get(JuneauViews.bus.get('data:deals')).rowCount";
 
 	/** The pinned window end (exclusive): the window is the four UTC days before it, all closed. */
 	private static final Instant END = Instant.parse("2026-10-01T00:00:00Z");
@@ -56,7 +56,7 @@ class PetstoreData_BrowserTest extends TestBase {
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);
 		report = run("data", base, List.of(
-			Map.of("name", "data", "path", "/console/dev/data?end=2026-10-01", "capture", "/console/dev/data/orders",
+			Map.of("name", "data", "path", "/console/dev/data?end=2026-10-01", "capture", "/console/dev/data/deals",
 				"actions", List.of(
 					Map.of("waitFor", READY, "timeoutMs", 15000),
 					Map.of("reload", true),
@@ -64,7 +64,7 @@ class PetstoreData_BrowserTest extends TestBase {
 				"queries", Map.of(
 					"range", "JuneauViews.bus.get('petstore.range') != null",
 					"rows", ROWS,
-					"cache", "JuneauViews.bus.get('data:orders').cache",
+					"cache", "JuneauViews.bus.get('data:deals').cache",
 					"echarts", "document.querySelectorAll('canvas').length > 0"))));
 	}
 

@@ -83,7 +83,7 @@ import org.apache.juneau.commons.bean.*;
  * 	<li class='jc'>{@link IdempotencyKey}
  * </ul>
  */
-@BeanType(properties="contractVersion,outcome,replay,refusalCode,message,row,resultForm")
+@BeanType(properties="contractVersion,outcome,replay,refusalCode,message,row,resultForm,navigateTo")
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).
 })
@@ -193,6 +193,16 @@ public class ActionResult {
 	 * rather than either opening a layer or making a successful write look failed.
 	 */
 	public String resultForm;
+
+	/**
+	 * The same-origin path the runtime navigates to when the action is declared {@link RowAction.OnSuccess#NAVIGATE navigate};
+	 * omitted from the wire when unset.
+	 *
+	 * <p>
+	 * Honored on {@link Outcome#SUCCESS success} only.  The runtime checks the path again before it moves the page,
+	 * and redraws the table instead when the path is missing or is not same-origin.
+	 */
+	public String navigateTo;
 
 	/**
 	 * Starts a {@link Outcome#SUCCESS success} result carrying the authoritative row read back from the remote system.
@@ -330,6 +340,22 @@ public class ActionResult {
 	 */
 	public ActionResult resultForm(String value) {
 		resultForm = value;
+		return this;
+	}
+
+	/**
+	 * Sets the same-origin path the runtime navigates to for an action declared
+	 * {@link RowAction.OnSuccess#NAVIGATE navigate} (see {@link #navigateTo}).
+	 *
+	 * @param value The target path.  Must start with {@code /} and be a same-origin path, like {@link RowAction#href(String)}.
+	 * 	Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 * @throws IllegalArgumentException If the value is not <jk>null</jk> and is not a same-origin path.
+	 */
+	public ActionResult navigateTo(String value) {
+		if (value != null && (! value.startsWith("/") || ! RegionDef.isSafeDetailEndpoint(value)))
+			throw iaex("ActionResult navigateTo '%s' must be a same-origin path starting with '/'.", value);
+		navigateTo = value;
 		return this;
 	}
 }

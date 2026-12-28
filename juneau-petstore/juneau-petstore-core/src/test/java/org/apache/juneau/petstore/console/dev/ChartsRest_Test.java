@@ -54,7 +54,7 @@ class ChartsRest_Test extends TestBase {
 	@Test void a03_dailyRows() throws Exception {
 		var json = client().get("/console/dev/charts/daily").accept("application/json").run().assertStatus(200).getContent().asString();
 		assertContains("\"day\":\"Mon\"", json);
-		assertContains("\"placed\":", json);
+		assertContains("\"created\":", json);
 	}
 
 	@Test void a04_echartsWebJarIsServed() throws Exception {

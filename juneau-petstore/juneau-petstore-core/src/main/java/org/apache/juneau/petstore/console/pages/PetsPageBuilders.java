@@ -153,14 +153,14 @@ public final class PetsPageBuilders {
 	 * P4 one pet, on one tab.
 	 *
 	 * @param pet The pet.
-	 * @param tab The tab: {@code summary}, {@code photo}, {@code orders} or {@code history}.
-	 * @param activeNav The active nav path, {@code pets/p<id>/<tab>} or {@code pets/p<id>/orders/o<orderId>}.
-	 * @param order The selected order on the orders tab, or <jk>null</jk>.
+	 * @param tab The tab: {@code summary}, {@code photo}, {@code deals} or {@code history}.
+	 * @param activeNav The active nav path, {@code pets/p<id>/<tab>} or {@code pets/p<id>/deals/d<dealId>}.
+	 * @param deal The selected deal on the deals tab, or <jk>null</jk>.
 	 * @param roles The viewer's roles.
 	 * @param apiCsrf The API's CSRF token for the photo upload form, or <jk>null</jk> to render the form without one.
 	 * @return The page spec.
 	 */
-	public static PageSpec pet(Pet pet, String tab, String activeNav, Order order, List<String> roles, String apiCsrf) {
+	public static PageSpec pet(Pet pet, String tab, String activeNav, Deal deal, List<String> roles, String apiCsrf) {
 		var id = pet.getId();
 		var href = "/console/pets/" + id;
 		var p = PageSpec.create().tab(activeNav).toolkit("views").title(pet.getName())
@@ -169,9 +169,9 @@ public final class PetsPageBuilders {
 				var node = n.add("p" + id, pet.getName(), href + "/summary");
 				node.add("summary", "Summary", href + "/summary");
 				node.add("photo", "Photo", href + "/photo");
-				var orders = node.add("orders", "Orders", href + "/orders");
-				if (order != null)
-					orders.add("o" + order.getId(), "Order " + order.getId(), href + "/orders/" + order.getId());
+				var deals = node.add("deals", "Deals", href + "/deals");
+				if (deal != null)
+					deals.add("d" + deal.getId(), deal.getName(), href + "/deals/" + deal.getId());
 				node.add("history", "History", href + "/history");
 			});
 		var name = escapeHtml(pet.getName());
@@ -182,7 +182,8 @@ public final class PetsPageBuilders {
 					Column.create("name").label("Name").render(Render.of("edit").meta("action", "rename").meta("column", "name").meta("input", "text")),
 					Column.create("species").label("Species").render(PillRenders.species()),
 					Column.create("status").label("Status").render(PillRenders.petStatus()),
-					Column.create("price").label("Price (USD)").render(Render.of("edit").meta("action", "reprice").meta("column", "price").meta("input", "number")))
+					Column.create("price").label("Price (USD)").render(Render.of("edit").meta("action", "reprice").meta("column", "price").meta("input", "number")),
+					Column.create("stock").label("In stock"))
 				.rowActions(
 					stage("rename", "Rename"),
 					stage("reprice", "Reprice"),
@@ -204,17 +205,17 @@ public final class PetsPageBuilders {
 						</form>""".formatted(id, csrf));
 				}
 			}
-			case "orders" -> {
-				p.table(TableSpec.create("pet-orders").rowType("Order").dataMode(DataMode.CLIENT).dataUrl(href + "/orders/rows")
+			case "deals" -> {
+				p.table(TableSpec.create("pet-deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/deals/rows")
 					.columns(
-						Column.create("id").label("Order").href(href + "/orders/{id}"),
-						Column.create("shipDate").label("Ship date"),
-						Column.create("status").label("Status").render(PillRenders.orderStatus()))
-					.detail(RowDetail.create(href + "/orders/{id}/detail").title("Order {id}")), "Orders");
-				if (order != null)
-					p.html("order", "Order " + order.getId(),
-						"<dl class=\"jc-details\"><dt>Status</dt><dd>%s</dd><dt>Ship date</dt><dd>%s</dd><dt>Pet</dt><dd>%s</dd></dl>"
-							.formatted(order.getStatus(), escapeHtml(order.getShipDate() == null ? "" : order.getShipDate()), name));
+						Column.create("name").label("Deal").href(href + "/deals/{id}"),
+						Column.create("stage").label("Stage").render(PillRenders.dealStage()),
+						Column.create("amount").label("Amount (USD)").render(Render.of("decimal").meta("places", 2)),
+						Column.create("owner").label("Owner")), "Deals");
+				if (deal != null)
+					p.html("deal", deal.getName(),
+						"<dl class=\"jc-details\"><dt>Stage</dt><dd>%s</dd><dt>Amount (USD)</dt><dd>%s</dd><dt>Owner</dt><dd>%s</dd><dt>Pet</dt><dd>%s</dd></dl>"
+							.formatted(deal.getStage(), "%.2f".formatted(deal.getAmount()), escapeHtml(deal.getOwner() == null ? "" : deal.getOwner()), name));
 			}
 			default -> p.table(TableSpec.create("history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl(href + "/history/rows")
 				.defaultOrder("at", Sort.DESC)

@@ -36,8 +36,8 @@ import org.apache.juneau.marshall.stream.*;
  *
  * <p>
  * This parser strictly enforces RFC 8259 JSON syntax. Double-quoted strings only; single-quoted strings,
- * comments, trailing commas, and unquoted keys are rejected. For JSON5 syntax (single quotes, comments,
- * etc.), use {@link Json5Parser}.
+ * comments, trailing commas, and unquoted keys are rejected. Comments can be opted into with
+ * {@link Builder#allowComments()}. For JSON5 syntax (single quotes, comments, etc.), use {@link Json5Parser}.
  *
  * <h2 class='topic'>Media types</h2>
  * <p>
@@ -145,6 +145,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 		private static final Cache<HashKey,JsonParser> CACHE = Cache.of(HashKey.class, JsonParser.class).build();
 
 		private boolean validateEnd;
+		private boolean allowComments;
 
 		/**
 		 * Constructor, default settings.
@@ -152,6 +153,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 		protected Builder() {
 			consumes("application/json,text/json,application/jcs+json");
 			validateEnd = env("JsonParser.validateEnd", false);
+			allowComments = env("JsonParser.allowComments", false);
 		}
 
 		/**
@@ -163,6 +165,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 		protected Builder(Builder<?> copyFrom) {
 			super(reqnn("copyFrom", copyFrom));
 			validateEnd = copyFrom.validateEnd;
+			allowComments = copyFrom.allowComments;
 		}
 
 		/**
@@ -174,6 +177,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 		protected Builder(JsonParser copyFrom) {
 			super(reqnn("copyFrom", copyFrom));
 			validateEnd = copyFrom.validateEnd;
+			allowComments = copyFrom.allowComments;
 		}
 
 		@Override /* Overridden from Context.Builder<?> */
@@ -191,7 +195,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
-			return HashKey.of(super.hashKey(), validateEnd);
+			return HashKey.of(super.hashKey(), validateEnd, allowComments);
 		}
 
 
@@ -200,7 +204,8 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 		 *
 		 * <p>
 		 * When enabled, after parsing a POJO from the input, verifies that the remaining input in
-		 * the stream consists of only comments or whitespace.
+		 * the stream consists of only whitespace.  Trailing comments are accepted only when
+		 * {@link #allowComments()} is also enabled; otherwise a trailing comment causes a {@link ParseException}.
 		 *
 		 * <h4 class='section'>Example:</h4>
 		 * <p class='bjava'>
@@ -235,6 +240,53 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 			validateEnd = value;
 			return self();
 		}
+
+		/**
+		 * Allow comments.
+		 *
+		 * <p>
+		 * When enabled, <c>//</c> line comments and <c>/* *&#47;</c> block comments are skipped wherever whitespace is
+		 * allowed between tokens.  Comment characters inside string literals are always left intact.
+		 * By default, comments are rejected with a {@link ParseException} as required by RFC 8259.
+		 *
+		 * <h4 class='section'>Example:</h4>
+		 * <p class='bjava'>
+		 * 	<jc>// Create a JSON parser that tolerates comments.</jc>
+		 * 	ReaderParser <jv>parser</jv> = JsonParser
+		 * 		.<jsm>create</jsm>()
+		 * 		.allowComments()
+		 * 		.build();
+		 *
+		 * 	MyBean <jv>myBean</jv> = <jv>parser</jv>.read(<js>"/* header *&#47; {foo:\"bar\"} // trailer"</js>, MyBean.<jk>class</jk>);
+		 * </p>
+		 *
+		 * <h4 class='section'>Notes:</h4><ul>
+		 * 	<li class='note'>
+		 * 		Also applies to the streaming cursor returned by {@link #readTokens(Object) readTokens}, which is strict
+		 * 		(comments rejected) unless this setting is enabled.
+		 * 	<li class='note'>
+		 * 		{@link org.apache.juneau.marshall.jsonl.JsonlParser JsonlParser} inherits this setting.
+		 * 	<li class='note'>
+		 * 		{@link Json5Parser} and {@link org.apache.juneau.marshall.json5l.Json5lParser Json5lParser} always accept
+		 * 		comments, so this setting has no effect on them.
+		 * </ul>
+		 *
+		 * @return This object.
+		 */
+		public SELF allowComments() {
+			return allowComments(true);
+		}
+
+		/**
+		 * Same as {@link #allowComments()} but allows you to explicitly specify the value.
+		 *
+		 * @param value The value for this setting.
+		 * @return This object.
+		 */
+		public SELF allowComments(boolean value) {
+			allowComments = value;
+			return self();
+		}
 	}
 
 	/** Default parser, all default settings.*/
@@ -253,6 +305,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 	}
 
 	protected final boolean validateEnd;
+	protected final boolean allowComments;
 
 	private final Map<BeanPropertyMeta,JsonBeanPropertyMeta> jsonBeanPropertyMetas = new ConcurrentHashMap<>();
 	private final Map<ClassMeta<?>,JsonClassMeta> jsonClassMetas = new ConcurrentHashMap<>();
@@ -266,6 +319,7 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 	public JsonParser(Builder<?> builder) {
 		super(builder);
 		validateEnd = builder.validateEnd;
+		allowComments = builder.allowComments;
 	}
 
 	@Override /* Overridden from Context */
@@ -319,9 +373,18 @@ public class JsonParser extends ReaderParser implements JsonMetaProvider, TokenR
 	 * @see Builder#validateEnd()
 	 * @return
 	 * 	<jk>true</jk> if after parsing a POJO from the input, verifies that the remaining input in
-	 * 	the stream consists of only comments or whitespace.
+	 * 	the stream consists of only whitespace (or comments, when {@link Builder#allowComments()} is on).
 	 */
 	protected final boolean isValidateEnd() { return validateEnd; }
+
+	/**
+	 * Allow comments.
+	 *
+	 * @see Builder#allowComments()
+	 * @return
+	 * 	<jk>true</jk> if <c>//</c> and <c>/* *&#47;</c> comments are skipped between tokens.
+	 */
+	protected final boolean isAllowComments() { return allowComments; }
 
 	/**
 	 * Convenience delegator for the streaming array-element {@link RecordReader} (uses default

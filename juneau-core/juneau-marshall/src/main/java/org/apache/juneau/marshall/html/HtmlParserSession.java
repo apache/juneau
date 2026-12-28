@@ -114,7 +114,7 @@ public class HtmlParserSession extends XmlParserSession {
 
 	private static int skipWs(XmlReader r) throws XMLStreamException {
 		int event = r.getEventType();
-		while (event != START_ELEMENT && event != END_ELEMENT && event != END_DOCUMENT && r.isWhiteSpace())
+		while (event != START_ELEMENT && event != END_ELEMENT && event != END_DOCUMENT && (event == COMMENT || event == PROCESSING_INSTRUCTION || r.isWhiteSpace()))
 			event = r.next();
 		return event;
 	}

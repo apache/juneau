@@ -16,7 +16,7 @@
  */
 /*
  * Petstore dashboard page: the "Late only" rail section.  It is a custom dashboard section that publishes
- * {schemaVersion:1, viewId, options:{lateOnly}} on its filter topic; the orders source maps options.lateOnly to the
+ * {schemaVersion:1, viewId, options:{lateOnly}} on its filter topic; the deals source maps options.lateOnly to the
  * lateOnly query parameter.  It builds its DOM with createElement and textContent only.
  */
 (function () {

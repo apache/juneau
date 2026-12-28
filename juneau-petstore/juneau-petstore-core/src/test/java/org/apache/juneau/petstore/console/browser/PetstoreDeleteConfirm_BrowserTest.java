@@ -30,10 +30,11 @@ import org.junit.jupiter.api.condition.*;
 import org.junit.jupiter.api.extension.*;
 
 /**
- * The Users and Pets row Delete actions declare a {@code confirm} but no {@code present(DIALOG)}; in the real browser
+ * The Accounts and Pets row Delete actions declare a {@code confirm} but no {@code present(DIALOG)}; in the real browser
  * each must still prompt with its row-filled text.  Cancel sends no DELETE; Confirm sends exactly one, for that row,
  * and the row leaves the table.
  */
+@Covers(value="confirm-dialogs", pages={"/console/accounts"})
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
 class PetstoreDeleteConfirm_BrowserTest extends TestBase {
 
@@ -81,9 +82,11 @@ class PetstoreDeleteConfirm_BrowserTest extends TestBase {
 	@BeforeAll
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);
+		// An account with no contacts or deals, first by name, so the first row's delete goes through.
+		PetstoreTestServer.consoleCall(base, "POST", "/console/accounts", "{\"name\":\"AAA Deletable account\"}", null);
 		report = run("delete-confirm", base, List.of(
-			theCase("usersCancel", "users", "cancel"),
-			theCase("usersConfirm", "users", "confirm"),
+			theCase("accountsCancel", "accounts", "cancel"),
+			theCase("accountsConfirm", "accounts", "confirm"),
 			theCase("petsCancel", "pets", "cancel"),
 			theCase("petsConfirm", "pets", "confirm")));
 	}
@@ -119,12 +122,12 @@ class PetstoreDeleteConfirm_BrowserTest extends TestBase {
 		assertEquals(false, query(c, "rowStill"));
 	}
 
-	@Test void a01_usersDeletePromptsAndCancelSendsNothing() {
-		assertCancelled("usersCancel", "Delete user '{}'?");
+	@Test void a01_accountsDeletePromptsAndCancelSendsNothing() {
+		assertCancelled("accountsCancel", "Delete '{}'?");
 	}
 
-	@Test void a02_usersDeleteConfirmSendsOneDelete() {
-		assertConfirmed("usersConfirm", "Delete user '{}'?", "/console/users/{}");
+	@Test void a02_accountsDeleteConfirmSendsOneDelete() {
+		assertConfirmed("accountsConfirm", "Delete '{}'?", "/console/accounts/*");
 	}
 
 	@Test void a03_petsDeletePromptsAndCancelSendsNothing() {

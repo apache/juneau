@@ -72,6 +72,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 	public abstract static class Builder<SELF extends Builder<SELF>> extends ReaderParserSession.Builder<SELF> {
 
 		private boolean validateEnd;
+		private boolean allowComments;
 		private final JsonParser ctx;
 
 		/**
@@ -83,6 +84,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 			super(ctx);
 			this.ctx = ctx;
 			validateEnd = ctx.isValidateEnd();
+			allowComments = ctx.isAllowComments();
 		}
 
 		@Override
@@ -101,12 +103,25 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 			return self();
 		}
 
+		/**
+		 * Allow comments.
+		 *
+		 * @param value The new value for this setting.
+		 * @return This object.
+		 */
+		public SELF allowComments(boolean value) {
+			allowComments = value;
+			return self();
+		}
+
 		@Override /* Overridden from Builder */
 		public SELF property(String key, Object value) {
 			if (key == null) { super.property(key, value); return self(); }
 			switch (key) {
 				case "validateEnd", "JsonParserSession.validateEnd":
 					return validateEnd(cvt(value, Boolean.class));
+				case "allowComments", "JsonParserSession.allowComments":
+					return allowComments(cvt(value, Boolean.class));
 				default:
 					super.property(key, value);
 					return self();
@@ -142,6 +157,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 
 	private final JsonParser ctx;
 	private final boolean validateEnd;
+	private final boolean allowComments;
 
 	/**
 	 * Constructor.
@@ -152,6 +168,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 		super(builder);
 		ctx = builder.ctx;
 		validateEnd = builder.validateEnd;
+		allowComments = builder.allowComments;
 	}
 
 	<T> T readAnything(ClassMeta<?> eType, ParserReader r, Object outer, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
@@ -679,9 +696,12 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 	protected void skipComments(ParserReader r) throws ParseException, IOException {
 		int c = r.read();
 		if (c == '*') {
-			while (c != -1)
-				if ((c = r.read()) == '*' && (c = r.read()) == '/')
+			var prev = 0;
+			while ((c = r.read()) != -1) {
+				if (prev == '*' && c == '/')
 					return;
+				prev = c;
+			}
 		} else if (c == '/') {
 			while (c != -1) {
 				c = r.read();
@@ -696,10 +716,14 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 		int c = 0;
 		while ((c = r.read()) != -1) {
 			if (! isWhitespace(c)) {
-				if (c == '/')
-					throw new ParseException(this, "Javascript comment detected.");
-				r.unread();
-				return;
+				if (c == '/') {
+					if (! allowComments)
+						throw new ParseException(this, "Javascript comment detected.");
+					skipComments(r);
+				} else {
+					r.unread();
+					return;
+				}
 			}
 		}
 	}
@@ -713,7 +737,9 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 		while ((c = r.read()) != -1) {
 			if (! isWhitespace(c)) {
 				if (c == '/') {
-					throw new ParseException(this, "Javascript comment detected.");
+					if (! allowComments)
+						throw new ParseException(this, "Javascript comment detected.");
+					skipComments(r);
 				} else if (c == '}') {
 					return;
 				} else {
@@ -807,7 +833,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 	 *
 	 * <h4 class='section'>Builder properties honored:</h4>
 	 * The structurally-applicable subset flows through to the cursor: <c>autoCloseStreams</c>,
-	 * <c>unbuffered</c>, <c>trimStrings</c> (applied to {@link TokenType#VALUE_STRING} and
+	 * <c>unbuffered</c>, <c>allowComments</c> (comments are rejected unless enabled), <c>trimStrings</c> (applied to {@link TokenType#VALUE_STRING} and
 	 * {@link TokenType#FIELD_NAME} values), and the {@code ReaderParser} stream/file charsets.
 	 *
 	 * <h4 class='section'>Builder properties NOT honored:</h4>
@@ -832,7 +858,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 			isAutoCloseStreams(),
 			isUnbuffered(),
 			getStreamCharset()).setMaxInput(getMaxInput());
-		return new JsonTokenReader(pipe, new JsonTokenReader.Settings(isTrimStrings()), this);
+		return new JsonTokenReader(pipe, new JsonTokenReader.Settings(isTrimStrings(), isAllowComments()), this);
 	}
 
 	/**
@@ -912,9 +938,18 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 	 * @see JsonParser.Builder#validateEnd()
 	 * @return
 	 * 	<jk>true</jk> if after parsing a POJO from the input, verifies that the remaining input in
-	 * 	the stream consists of only comments or whitespace.
+	 * 	the stream consists of only whitespace (or comments, when {@link #isAllowComments()} is <jk>true</jk>).
 	 */
 	protected boolean isValidateEnd() { return validateEnd; }
+
+	/**
+	 * Allow comments.
+	 *
+	 * @see JsonParser.Builder#allowComments()
+	 * @return
+	 * 	<jk>true</jk> if <c>//</c> and <c>/* *&#47;</c> comments are skipped between tokens.
+	 */
+	protected boolean isAllowComments() { return allowComments; }
 
 	/**
 	 * Returns <jk>true</jk> if the specified character is whitespace.
@@ -927,6 +962,101 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 	 */
 	protected boolean isWhitespace(int cp) {
 		return cp <= 0x20 && (cp == 0x09 || cp == 0x0A || cp == 0x0D || cp == 0x20);
+	}
+
+	/**
+	 * Line-oriented comment filter shared by the line-delimited parser sessions.
+	 *
+	 * <p>
+	 * Wraps a {@link BufferedReader} and returns one comment-free, trimmed, non-empty record per call.
+	 * <c>//</c> comments are dropped to the end of the line and <c>/* *&#47;</c> comments are dropped
+	 * wherever they appear, including blocks that span several lines.  Comment markers inside
+	 * single- or double-quoted strings are left intact.  A closed block comment is replaced by a single space so that
+	 * adjacent tokens stay separated.
+	 *
+	 * <p>
+	 * Records are single-line by definition: a block comment that opens inside a record and closes on a later line
+	 * is not joined into that record.
+	 */
+	protected static final class CommentFilter {
+
+		private final BufferedReader br;
+		private final JsonParserSession session;
+		private boolean inBlock;
+		private int blockStartLine;
+		private int line;
+
+		/**
+		 * Constructor.
+		 *
+		 * @param br The line source.
+		 * @param session The session used when reporting parse errors.
+		 */
+		public CommentFilter(BufferedReader br, JsonParserSession session) {
+			this.br = br;
+			this.session = session;
+		}
+
+		/**
+		 * Returns the next record.
+		 *
+		 * @return The next trimmed, comment-free, non-empty record, or <jk>null</jk> at end of input.
+		 * @throws IOException If a problem occurred reading from the underlying reader.
+		 * @throws ParseException If the input ends inside a block comment.
+		 */
+		public String next() throws IOException, ParseException {
+			String raw;
+			while ((raw = br.readLine()) != null) {
+				line++;
+				var text = raw;
+				if (inBlock) {
+					var end = text.indexOf("*/");
+					if (end < 0)
+						continue;
+					text = text.substring(end + 2);
+					inBlock = false;
+				}
+				var result = strip(text).trim();
+				if (! result.isEmpty())
+					return result;
+			}
+			if (inBlock)
+				throw new ParseException(session, "Unterminated block comment starting at line %s.", blockStartLine);
+			return null;
+		}
+
+		private String strip(String text) {
+			var sb = new StringBuilder(text.length());
+			var quote = (char)0;
+			var len = text.length();
+			for (var i = 0; i < len; i++) {
+				var c = text.charAt(i);
+				if (quote != 0) {
+					sb.append(c);
+					if (c == '\\' && i + 1 < len)
+						sb.append(text.charAt(++i));
+					else if (c == quote)
+						quote = 0;
+				} else if (c == '"' || c == '\'') {
+					quote = c;
+					sb.append(c);
+				} else if (c == '/' && i + 1 < len && text.charAt(i + 1) == '/') {
+					break;
+				} else if (c == '/' && i + 1 < len && text.charAt(i + 1) == '*') {
+					var end = text.indexOf("*/", i + 2);
+					if (end < 0) {
+						inBlock = true;
+						blockStartLine = line;
+						break;
+					}
+					sb.append(' ');
+					i = end + 1;
+				} else {
+					sb.append(c);
+				}
+			}
+			return sb.toString();
+		}
 	}
 
 	/**

@@ -19,8 +19,13 @@ package org.apache.juneau.petstore.console;
 import static org.apache.juneau.petstore.console.PetstoreConsoleFixture.*;
 import static org.apache.juneau.console.test.PageContractAssert.*;
 import static org.apache.juneau.bct.BctAssertions.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.*;
+import java.util.regex.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.marshall.collections.*;
 import org.junit.jupiter.api.*;
 
 @SuppressWarnings({
@@ -39,10 +44,24 @@ class PetstoreConsoleShell_Test extends TestBase {
 
 	@Test void a02_staticNavTree() throws Exception {
 		assertPage(page(client(), "/console/store"))
-			.hasNavPath("store").hasNavPath("pets").hasNavPath("orders").hasNavPath("users").hasNavPath("ops").hasNavPath("dev").hasNavPath("about")
+			.hasNavPath("store").hasNavPath("pets").hasNavPath("deals").hasNavPath("accounts").hasNavPath("contacts")
+			.hasNavPath("activities").hasNavPath("ops").hasNavPath("dev").hasNavPath("about")
 			.hasNavChildren("pets", "sold", "changes")
 			.hasNavChildren("ops", "jobs", "audit")
 			.hasNavHref("pets/sold", "/console/pets/sold");
+	}
+
+	@Test void a02b_navOrderFollowsTheCrmLayout() throws Exception {
+		var html = page(client(), "/console/store");
+		var m = Pattern.compile("<script type=\"application/json\" id=\"juneau-page\">(.*?)</script>", Pattern.DOTALL).matcher(html);
+		assertTrue(m.find(), "no page contract island");
+		var ids = JsonMap.ofString(m.group(1)).getList("nav").stream().map(n -> ((JsonMap)n).getString("id")).toList();
+		assertEquals(List.of("store", "pets", "deals", "accounts", "contacts", "activities", "ops", "dev", "about"), ids);
+	}
+
+	@Test void a02c_retiredOrderAndUserPagesAre404() throws Exception {
+		for (var path : List.of("/console/orders", "/console/users"))
+			client().get(path).accept("text/html").run().assertStatus(404);
 	}
 
 	@Test void a03_consoleRootRedirectsToStore() throws Exception {
@@ -64,9 +83,11 @@ class PetstoreConsoleShell_Test extends TestBase {
 			links.put("dev/flavors/" + f, "/console/dev/flavors/" + f);
 		links.put("pets", "/console/pets");
 		links.put("pets/sold", "/console/pets/sold");
-		links.put("orders", "/console/orders");
-		links.put("users", "/console/users");
 		links.put("dev/cards", "/console/dev/cards");
+		links.put("deals", "/console/deals");
+		links.put("accounts", "/console/accounts");
+		links.put("contacts", "/console/contacts");
+		links.put("activities", "/console/activities");
 		links.forEach(nav::hasNavHref);
 		for (var href : links.values())
 			c.get(href).accept("text/html").run().assertStatus(200);

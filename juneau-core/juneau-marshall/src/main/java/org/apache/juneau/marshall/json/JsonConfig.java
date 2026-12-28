@@ -130,4 +130,29 @@ public @interface JsonConfig {
 	 * @return The annotation value.
 	 */
 	String validateEnd() default "";
+
+	/**
+	 * Allow comments.
+	 *
+	 * <p>
+	 * If <js>"true"</js>, <c>//</c> line comments and <c>/* *&#47;</c> block comments are skipped wherever whitespace
+	 * is allowed between tokens.
+	 *
+	 * <ul class='values'>
+	 * 	<li><js>"true"</js>
+	 * 	<li><js>"false"</js> (default)
+	 * </ul>
+	 *
+	 * <h4 class='section'>Notes:</h4><ul>
+	 * 	<li class='note'>
+	 * 		Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver">VarResolver.DEFAULT</a> (e.g. <js>"${C:myConfigVar}"</js>).
+	 * </ul>
+	 *
+	 * <h4 class='section'>See Also:</h4><ul>
+	 * 	<li class='jm'>{@link JsonParser.Builder#allowComments()}
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String allowComments() default "";
 }

@@ -98,7 +98,7 @@ class RibbonPreset_BrowserTest extends TestBase {
 			page("store", "/console/store", "stats"),
 			page("groom", "/console/ops/jobs", "groom-runs", select("jobs-sw", "groom")),
 			columnsCase("petsColumns", "/console/pets", "pets", "price", "Price (USD)"),
-			columnsCase("storeColumns", "/console/store", "stats", "status", "Status"),
+			columnsCase("storeColumns", "/console/store", "stats", "stage", "Stage"),
 			geometry("pets", "/console/pets", "pets")));
 	}
 
@@ -161,7 +161,7 @@ class RibbonPreset_BrowserTest extends TestBase {
 			assertFalse(c.get("timeouts") != null && ! ((List<?>)c.get("timeouts")).isEmpty(), () -> n + " timeouts: " + c.get("timeouts"));
 			var h = String.valueOf(query(c, "headers"));
 			assertFalse(h.contains("Price (USD)") && n.startsWith("pets"), () -> n + ": " + h);
-			assertFalse(h.contains("Status") && n.startsWith("store"), () -> n + ": " + h);
+			assertFalse(h.contains("Stage") && n.startsWith("store"), () -> n + ": " + h);
 		}
 	}
 

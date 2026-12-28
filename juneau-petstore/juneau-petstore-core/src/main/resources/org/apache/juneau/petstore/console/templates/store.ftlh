@@ -15,7 +15,7 @@
   limitations under the License.
 --><@page tab="store" toolkit="views,datatables-buttons,datatables-export" init=["/console/dev/cards/petstore-cards.js"]>
 <@card type="html" id="welcome" title="Welcome to the petstore">
-<div class="jc-prose"><p>Browse pets, place orders and review what changed. Every page here is built from the same
+<div class="jc-prose"><p>Browse pets and deals, and review what changed. Every page here is built from the same
 Juneau console pieces your own app can use.</p>
 <p data-slot="welcome-note">Signed in as a guest.</p></div>
 </@card>
@@ -27,15 +27,13 @@ Juneau console pieces your own app can use.</p>
 <@card type="switcher" id="store-sw" style="slider">
 { initialView: 'recent',
   views: [
-    { id: 'recent', label: 'Recent orders', card: { type: 'datatables', id: 'stats',
-        rowType: 'Order',
+    { id: 'recent', label: 'Recent deals', card: { type: 'datatables', id: 'stats',
+        rowType: 'Deal',
         dataMode: 'client',
-        dataUrl: '/console/store/recent-orders',
+        dataUrl: '/console/store/recent-deals',
         columnConfig: true,
         ribbon: [
           { type: 'search', id: 'search', group: 'search' },
-          { type: 'dialog', id: 'new-order', title: '+ New order', symbol: 'plus', group: 'entity',
-            form: '/console/orders/new-form', endpoint: '/console/orders', method: 'POST', onSuccess: 'redraw' },
           { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ], optional: [ 'excel', 'pdf' ] },
           { type: 'linkButton', id: 'link', group: 'export' },
           { type: 'collapseAll', id: 'collapse', group: 'viewing' },
@@ -43,43 +41,48 @@ Juneau console pieces your own app can use.</p>
           { type: 'resetDefaults', id: 'reset', group: 'viewing' },
           { type: 'refresh', id: 'refresh', group: 'page' }
         ],
-        detail: {"mode":"bean","endpoint":"/console/orders/row-detail/order/{id}","title":"Order {id}","columns":2,"labels":{"petId":"Pet","id":"Order","shipDate":"Ship date","status":"Status"},"tabs":[{"id":"details","kind":"fields","title":"Details","fields":["id","petId","shipDate","status","total","expedited"]},{"id":"pet","kind":"table","title":"Pet","nested":{"contractVersion":"2","parentScopeParam":"orderId","view":{"id":"order-pet","columns":[{"data":"id","title":"Id"},{"data":"name","title":"Name","render":{"id":"linked"},"href":"/console/pets/{id}/summary"},{"data":"species","title":"Species"},{"data":"status","title":"Status"},{"data":"price","title":"Price (USD)","render":{"id":"decimal","meta":{"places":2}}}]},"meta":{"contractVersion":"5","id":"order-pet","dataUrl":"/console/orders/pet/rows","dataMode":"client","rowType":"Pet","columns":[{"data":"id","title":"Id"},{"data":"name","title":"Name","render":{"id":"linked"},"href":"/console/pets/{id}/summary"},{"data":"species","title":"Species"},{"data":"status","title":"Status"},{"data":"price","title":"Price (USD)","render":{"id":"decimal","meta":{"places":2}}}]}},"count":"rows"}]},
         columns: [
-          { key: 'id', label: 'Order', href: '/console/pets/{petId}/orders/{id}' },
-          { key: 'petId', label: 'Pet', href: '/console/pets/{petId}/summary' },
-          { key: 'shipDate', label: 'Ship date', render: { id: 'date' } },
-          { key: 'status', label: 'Status', render: { id: 'pill', meta: { tones: { PLACED: 'info', APPROVED: 'warning', DELIVERED: 'success' } } } }
+          { key: 'name', label: 'Deal', href: '/console/deals/{id}/summary' },
+          { key: 'stage', label: 'Stage', render: { id: 'pill', meta: { tones: { LEAD: 'neutral', QUALIFIED: 'info', PROPOSAL: 'info', NEGOTIATION: 'warning', WON: 'success', LOST: 'error' } } } },
+          { key: 'amount', label: 'Amount (USD)', render: { id: 'decimal', meta: { places: 2 } } },
+          { key: 'createdAt', label: 'Created', render: { id: 'date' } }
         ],
         quickStats: { id: 'store', items: [
           { id: 'available', label: 'Available', value: ${qsAvailable?c} },
           { id: 'pending', label: 'Pending', value: ${qsPending?c} },
           { id: 'sold', label: 'Sold', value: ${qsSold?c} },
-          { id: 'orders', type: 'segmented', label: 'Orders', segments: [
-            { label: 'Placed', count: ${qsOrdersPlaced?c} },
-            { label: 'Approved', count: ${qsOrdersApproved?c}, tone: 'info' },
-            { label: 'Delivered', count: ${qsOrdersDelivered?c}, tone: 'success' } ] },
+          { id: 'pipeline', type: 'segmented', label: 'Open pipeline', segments: [
+            { label: 'Lead', count: ${qsLead?c} },
+            { label: 'Qualified', count: ${qsQualified?c}, tone: 'info' },
+            { label: 'Proposal', count: ${qsProposal?c}, tone: 'info' },
+            { label: 'Negotiation', count: ${qsNegotiation?c}, tone: 'warning' } ] },
 <#if qsPetTotal gt 0>
           { id: 'inventory', type: 'meter', label: 'Inventory', value: ${qsAvailable?c}, max: ${qsPetTotal?c}, text: '${qsAvailable?c} of ${qsPetTotal?c}' }
 <#else>
           { id: 'inventory', label: 'Inventory', value: '0 of 0' }
 </#if>
-          , { id: 'delivered-trend', type: 'trend', label: 'Delivered, last ${qsTrendDays?c} days', value: ${qsDeliveredRecently?c},
-              series: [ <#list qsDeliveredTrend as v>${v?c}<#sep>, </#list> ] }
+          , { id: 'created-trend', type: 'trend', label: 'Created, last ${qsTrendDays?c} days', value: ${qsCreatedRecently?c},
+              series: [ <#list qsCreatedTrend as v>${v?c}<#sep>, </#list> ] }
         ] } } },
     { id: 'revenue', label: 'Revenue', initialSection: 'chart', sections: [
         { id: 'chart', label: 'Chart', card: { type: 'chart', id: 'revenue-chart', src: '/console/store/stats/revenue',
             kind: 'line', x: { field: 'day', label: 'Day' }, series: [ { field: 'revenue', label: 'Revenue' } ],
-            a11y: { summary: 'Line chart of revenue per day', table: true } } },
+            a11y: { summary: 'Line chart of won deal amounts per day', table: true } } },
+        { id: 'species', label: 'By species', card: { type: 'chart', id: 'won-map', src: '/console/store/stats/won-species', dataTab: true,
+            a11y: { summary: 'Treemap of won line totals by species', table: true },
+            helper: { kind: 'treemap', groupBy: ['species'], size: 'total', label: 'species' } } },
         { id: 'data', label: 'Data', card: { type: 'datatables', id: 'revenue-data', dataMode: 'client', dataUrl: '/console/store/stats/revenue',
             columns: [ { key: 'day', label: 'Day' }, { key: 'revenue', label: 'Revenue' }, { key: 'trend', label: '7-day trend', render: { id: 'spark' } } ] } } ] },
-    { id: 'orders', label: 'Orders', initialSection: 'chart', sections: [
-        { id: 'chart', label: 'Chart', card: { type: 'chart', id: 'orders-trend', src: '/console/store/stats/daily',
+    { id: 'deals', label: 'Deals', initialSection: 'chart', sections: [
+        { id: 'chart', label: 'Chart', card: { type: 'chart', id: 'deals-trend', src: '/console/store/stats/daily',
             kind: 'line', x: { field: 'day', label: 'Day' },
-            series: [ { field: 'placed', label: 'Placed' }, { field: 'delivered', label: 'Delivered', tone: 'ok' } ],
-            a11y: { summary: 'Line chart of orders placed and delivered per day', table: true },
-            onClick: { href: '/console/orders?state=day({day})' } } },
-        { id: 'data', label: 'Data', card: { type: 'datatables', id: 'orders-data', dataMode: 'client', dataUrl: '/console/store/stats/daily',
-            columns: [ { key: 'day', label: 'Day' }, { key: 'placed', label: 'Placed' }, { key: 'delivered', label: 'Delivered' } ] } } ] },
+            series: [ { field: 'created', label: 'Created' }, { field: 'won', label: 'Won', tone: 'ok' } ],
+            a11y: { summary: 'Line chart of deals created and won per day', table: true } } },
+        { id: 'data', label: 'Data', card: { type: 'datatables', id: 'deals-data', dataMode: 'client', dataUrl: '/console/store/stats/daily',
+            columns: [ { key: 'day', label: 'Day' }, { key: 'created', label: 'Created' }, { key: 'won', label: 'Won' } ] } } ] },
+    { id: 'pipeline', label: 'Pipeline', card: { type: 'chart', id: 'by-stage', src: '/console/store/stats/pipeline', dataTab: true,
+        kind: 'bar', x: { field: 'stage' }, series: [ { field: 'count', label: 'Deals' } ],
+        a11y: { summary: 'Bar chart of open deals by stage', table: true } } },
     { id: 'pets', label: 'Pets', initialSection: 'species', sections: [
         { id: 'species', label: 'Species', card: { type: 'chart', id: 'by-species', src: '/console/store/stats/species', dataTab: true,
             kind: 'donut', label: 'species', value: 'count', center: 'total',

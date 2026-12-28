@@ -41,8 +41,8 @@ public class ChartsRest extends PetstoreConsolePage {
 	private static final long serialVersionUID = 1L;
 
 	private static final String[] DAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-	private static final int[] PLACED = {3, 5, 4, 7, 6, 2, 1};
-	private static final int[] DELIVERED = {1, 2, 4, 5, 6, 2, 1};
+	private static final int[] CREATED = {3, 5, 4, 7, 6, 2, 1};
+	private static final int[] WON = {1, 2, 4, 5, 6, 2, 1};
 
 	/**
 	 * Renders the Charts page.
@@ -56,7 +56,7 @@ public class ChartsRest extends PetstoreConsolePage {
 	}
 
 	/**
-	 * The week's order counts the chart and the table draw.
+	 * The week's deal counts the chart and the table draw.
 	 *
 	 * @return One row per day.
 	 */
@@ -64,7 +64,7 @@ public class ChartsRest extends PetstoreConsolePage {
 	public List<Map<String,Object>> daily() {
 		var l = new ArrayList<Map<String,Object>>();
 		for (var i = 0; i < DAYS.length; i++)
-			l.add(Map.of("day", DAYS[i], "placed", PLACED[i], "delivered", DELIVERED[i]));
+			l.add(Map.of("day", DAYS[i], "created", CREATED[i], "won", WON[i]));
 		return l;
 	}
 }

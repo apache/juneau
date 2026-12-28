@@ -18,6 +18,7 @@ package org.apache.juneau.petstore.service;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.bct.BctAssertions.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.commons.beanquery.*;
@@ -39,13 +40,26 @@ class PetStoreQueryViews_Test extends TestBase {
 		assertList(PetStore.PET_QUERY.columns().stream().filter(c -> eqa(c, "tags", "photo")).toList());
 	}
 
-	@Test void a03_userColumnsExcludePassword() {
-		assertList(PetStore.USER_QUERY.columns().stream().filter("password"::equals).toList());
+	@Test void a03_accountColumnsAreQueryable() {
+		assertTrue(PetStore.ACCOUNT_QUERY.columns().contains("name"));
+		assertTrue(PetStore.ACCOUNT_QUERY.columns().contains("tier"));
 	}
 
-	@Test void a04_ordersById() {
-		try (var session = new PetStore().queryOrders()) {
-			assertBeans(session.find(BeanQuery.create().eq("id", 101).build()).rows(), "id,petId", "101,101");
+	@Test void a04_dealsByStage() {
+		try (var session = new PetStore().queryDeals()) {
+			assertBeans(session.find(BeanQuery.create().eq("stage", "PROPOSAL").build()).rows(), "id,accountId", "101,1");
+		}
+	}
+
+	@Test void a04b_dealsSortedById() {
+		try (var session = new PetStore().queryDeals()) {
+			assertBeans(session.find(BeanQuery.create().sort("id").build()).rows(), "id", "101", "102", "103");
+		}
+	}
+
+	@Test void a04c_dealLinesByDeal() {
+		try (var session = new PetStore().queryDealLines()) {
+			assertBeans(session.find(BeanQuery.create().eq("dealId", 102).sort("id").build()).rows(), "id", "1003", "1004");
 		}
 	}
 

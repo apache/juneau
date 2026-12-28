@@ -57,6 +57,7 @@ public class JsonConfigAnnotation {
 			JsonConfig a = ai.inner();
 
 			bool(a.validateEnd()).ifPresent(b::validateEnd);
+			bool(a.allowComments()).ifPresent(b::allowComments);
 		}
 	}
 

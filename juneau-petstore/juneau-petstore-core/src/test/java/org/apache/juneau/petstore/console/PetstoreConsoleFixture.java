@@ -58,7 +58,7 @@ public final class PetstoreConsoleFixture {
 	 */
 	public static synchronized PetStore store() {
 		if (store == null)
-			store = PetstoreSeed.create().populate(new PetStore(PetstoreSeed.DEFAULT_CLOCK));
+			store = PetstoreSeed.create().scale(SeedScale.SMALL).populate(new PetStore(PetstoreSeed.DEFAULT_CLOCK));
 		return store;
 	}
 

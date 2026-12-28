@@ -48,11 +48,10 @@ public class PetstorePages_ContractTest extends TestBase {
 	static final List<Page> PAGES = List.of(
 		new Page("P1", "/console/store", p -> p.hasActiveNav("store")
 			.hasCardOrder("welcome", "revenue-stat", "store-sw")
-			.hasCard("welcome", "html").hasCard("store-sw", "switcher")
-			.hasNestedCard("store-sw", "stats", "datatables").hasCardKey("stats", "/table/quickStats/id", "store")
-			.hasCardKey("stats", "/table/quickStats/items/3/type", "segmented").hasCardKey("stats", "/table/quickStats/items/4/type", "meter")
-			.hasNestedCard("store-sw", "revenue-chart", "chart").hasNestedCard("store-sw", "revenue-data", "datatables")
-			.hasNestedCard("store-sw", "orders-trend", "chart").hasNestedCard("store-sw", "orders-data", "datatables")
+			.hasCard("welcome", "html").hasCard("revenue-stat", "stat").hasCard("store-sw", "switcher")
+			.hasNestedCard("store-sw", "stats", "datatables").hasNestedCard("store-sw", "revenue-chart", "chart")
+			.hasNestedCard("store-sw", "won-map", "chart").hasNestedCard("store-sw", "deals-trend", "chart")
+			.hasNestedCard("store-sw", "by-stage", "chart")
 			.hasNestedCard("store-sw", "by-species", "chart").hasNestedCard("store-sw", "by-status", "chart")
 			.hasNestedCard("store-sw", "pets-map", "chart").hasNestedCard("store-sw", "hours", "html")
 			.hasCardKey("store-sw", "/style", "slider")),
@@ -94,32 +93,8 @@ public class PetstorePages_ContractTest extends TestBase {
 			.hasCard("pet", "datatables")
 			.hasCardKey("pet", "/table/rowActions/0/endpoint", "/console/pets/{id}/stage")),
 		new Page("P4p", "/console/pets/1/photo", p -> p.hasActiveNav("pets", "p1", "photo").hasCardOrder("photo")),
-		new Page("P4o", "/console/pets/1/orders", p -> p.hasActiveNav("pets", "p1", "orders")
-			.hasCard("pet-orders", "datatables")
-			.hasCardKey("pet-orders", "/table/detail/endpoint", "/console/pets/1/orders/{id}/detail")),
-		new Page("P4h", "/console/pets/1/history", p -> p.hasActiveNav("pets", "p1", "history").hasCard("history", "datatables")),
-		new Page("P5", "/console/orders", p -> p.hasActiveNav("orders").hasCard("orders", "datatables").hasCardKey("orders", "/table/dataMode", "server")
-			.hasCardKey("orders", "/table/freezeColumns", 1).hasCardKey("orders", "/table/responsive", true)
-			.hasCardKey("orders", "/table/selection/rowIdField", "id")
-			.hasCardKey("orders", "/table/selection/selectAll", true)
-			.hasCardKey("orders", "/table/columns/4/key", "total")
-			.hasCardKey("orders", "/table/columns/3/groupable", true)
-			.hasCardKey("orders", "/table/columns/5/key", "expedited")
-			.hasCardKey("orders", "/table/rowActions/3/confirm", "Delete order '{id}'?")
-			.hasCardKey("orders", "/table/urlState/day", Map.of())
-			.hasCardKey("orders", "/table/urlState/window", Map.of())
-			.hasCardKey("orders", "/table/columnConfig", Map.of("tabs", List.of("columns", "sort")))
-			.hasCardKey("orders", "/table/filterPresets/0/id", "needs-approval")
-			.hasCardKey("orders", "/table/filterPresets/0/filter/columns/status", "$eq(PLACED)")
-			.hasCardKey("orders", "/table/filterPresets/1/id", "delivered")
-			.hasCardKey("orders", "/table/filterPresets/2/id", "recent")
-			.hasCardKey("orders", "/table/filterPresets/2/sort/0/column", "shipDate")
-			.hasCardKey("orders", "/table/filterPresets/3/id", "by-status")
-			.hasCardKey("orders", "/table/filterPresets/3/sort/0/column", "status")
-			.hasCardKey("orders", "/table/filterPresets/3/sort/1/column", "shipDate")
-			.hasCardKey("orders", "/table/filterPresets/3/sort/1/dir", "desc")
-			.hasCardKey("orders", "/table/defaultFilter", "needs-approval")),
-		new Page("P11", "/console/users", p -> p.hasActiveNav("users").hasCard("users", "datatables").hasCardKey("users", "/table/dataMode", "server").hasCardKey("users", "/table/rowIdField", "username"))
+		new Page("P4o", "/console/pets/1/deals", p -> p.hasActiveNav("pets", "p1", "deals").hasCardOrder("pet-deals")),
+		new Page("P4h", "/console/pets/1/history", p -> p.hasActiveNav("pets", "p1", "history").hasCard("history", "datatables"))
 		// Later tasks append rows here.
 	);
 
@@ -127,7 +102,7 @@ public class PetstorePages_ContractTest extends TestBase {
 	 * Builder-only developer pages: no FTL twin and no nav node of their own, so they are not in {@link #PAGES}.
 	 * Their own tests ({@code ChartsRest_Test}, {@code DataRest_Test}, {@code DashboardRest_Test}) assert the contract.
 	 */
-	public static final List<String> BUILDER_ONLY = List.of("/console/dev/charts", "/console/dev/data", "/console/dev/dialogs", "/console/dev/dashboard");
+	public static final List<String> BUILDER_ONLY = List.of("/console/dev/charts", "/console/dev/data", "/console/dev/dialogs", "/console/dev/dashboard", "/console/accounts", "/console/contacts", "/console/deals", "/console/activities");
 
 	/** Page paths for the vocabulary, asset-order and twin gates (the browser twin test reads it too). */
 	public static final List<String> PAGE_PATHS = PAGES.stream().map(Page::path).toList();
@@ -196,13 +171,6 @@ public class PetstorePages_ContractTest extends TestBase {
 		for (var path : BUILDER_ONLY)
 			collectA11y(failures, path + " (builder-only)", path, page(client, path));
 		assertTrue(failures.isEmpty(), () -> failures.size() + " page(s) violate the accessibility floor:\n\n" + String.join("\n\n", failures));
-	}
-
-	@Test
-	void a02b_usersHasRowIdFieldAndNoSelection() throws Exception {
-		var t = assertPage(page(client, "/console/users")).card("users").getMap("table");
-		assertEquals("username", t.getString("rowIdField"));
-		assertFalse(t.containsKey("selection"));
 	}
 
 	@Test

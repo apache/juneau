@@ -48,7 +48,8 @@ public class CsvConfigAnnotation {
 
 		@Override
 		public void apply(AnnotationInfo<CsvConfig> ai, CsvParser.Builder b) {
-			// No-op: Annotation applier with no work to do
+			CsvConfig a = ai.inner();
+			string(a.commentPrefix()).ifPresent(b::commentPrefix);
 		}
 	}
 

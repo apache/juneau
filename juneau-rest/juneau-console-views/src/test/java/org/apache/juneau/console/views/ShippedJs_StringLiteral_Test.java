@@ -65,7 +65,7 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 		allow("juneau-data.js", Group.PROSE, 25, "developer diagnostics: registration and contract-violation reasons thrown to the page author, and IndexedDB failure reasons");
 		allow("juneau-views.js", Group.SINK, 73, "protocol and data tokens (typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
 		allow("juneau-views.js", Group.DEVELOPER, 136, DEV);
-		allow("juneau-views.js", Group.PROSE, 88, "developer diagnostics: sidecar, contract-version, set-filter, registration and url-state messages sent to the developer log, plus CSS selectors, DataTables event names and HTML attribute markup fragments");
+		allow("juneau-views.js", Group.PROSE, 89, "developer diagnostics: sidecar, contract-version, set-filter, registration, url-state and navigate-refusal messages sent to the developer log, plus CSS selectors, DataTables event names and HTML attribute markup fragments");
 		allow("juneau-renders.js", Group.PROSE, 1, "HTML markup fragment around the spark last-value label, not user-facing text");
 		allow("juneau-stat.js", Group.DEVELOPER, 1, DEV);
 		allow("juneau-stat.js", Group.PROSE, 5, "developer diagnostics: stat-card contract violations and missing-pack messages stay English");

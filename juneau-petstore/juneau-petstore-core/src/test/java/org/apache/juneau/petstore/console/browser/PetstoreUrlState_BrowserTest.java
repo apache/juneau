@@ -39,11 +39,10 @@ import org.junit.jupiter.api.extension.*;
  * <p>
  * It also covers the pets table's {@code ids} directive: {@code ?state=ids(a,b)} sends {@code ids=a,b} with the table's
  * server requests and shows only those pets (still under the ribbon's default filters), survives a reload, and follows
- * history.  The built-in {@code day} and {@code window} directives are on the Orders page ({@link PetstoreOrdersDay_BrowserTest}),
- * so with {@code species} here every URL-state directive the petstore configures is covered, which retires the {@code url-state}
+ * history.  With {@code species} here the URL-state directive the petstore configures is covered, which retires the {@code url-state}
  * pending row in {@link PetstoreCoverage_Test}.
  */
-@Covers(value="url-state", pages={"/console/pets", "/console/orders", "/console/dev/cards"})
+@Covers(value="url-state", pages={"/console/pets", "/console/dev/cards"})
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
 class PetstoreUrlState_BrowserTest extends TestBase {
 

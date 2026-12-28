@@ -21,15 +21,18 @@ import java.util.*;
 import org.apache.juneau.http.*;
 import org.apache.juneau.http.remote.*;
 import org.apache.juneau.petstore.dto.*;
+import org.apache.juneau.petstore.dto.Contact;
+import org.apache.juneau.petstore.rest.*;
 
 /**
- * Typed client view of the petstore pet CRUD surface, consumed via {@code org.apache.juneau.rest.client.RestClient#remote(Class)}.
+ * Typed client view of the petstore pet and CRM surface, consumed via {@code org.apache.juneau.rest.client.RestClient#remote(Class)}.
  *
  * <p>
- * Mirrors the pet endpoints of {@link org.apache.juneau.petstore.rest.PetStoreResource} (mounted at
+ * Mirrors the pet, deal, contact, account and activity endpoints of {@link org.apache.juneau.petstore.rest.PetStoreResource} (mounted at
  * {@code /petstore} in both the Jetty and Spring Boot deployments). Demonstrates Juneau's REST client consuming
  * a REST resource written with Juneau's REST server — the client interface and the server resource live in
- * different modules but share nothing but the wire protocol and the {@link Pet} DTO.
+ * different modules but share nothing but the wire protocol and the DTOs.  Requests carry no bearer token, so
+ * the server treats them as an anonymous manager unless {@code petstore.secure} is on.
  *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestProxies">REST Proxies</a>
@@ -64,4 +67,103 @@ public interface PetStoreClient {
 	 */
 	@RemotePost("/pets")
 	Pet addPet(@Content Pet pet);
+
+	/**
+	 * Lists all deals.
+	 *
+	 * @return All deals, without their lines.
+	 */
+	@RemoteGet("/deals")
+	List<Deal> getDeals();
+
+	/**
+	 * Retrieves a deal, with its lines.
+	 *
+	 * @param id The deal ID.
+	 * @return The deal.
+	 */
+	@RemoteGet("/deals/{id}")
+	DealWithLines getDeal(@Path("id") long id);
+
+	/**
+	 * Creates a deal, with optional first lines.
+	 *
+	 * @param deal The deal.  Its amount and other derived values are ignored.
+	 * @return The created deal, with its lines.
+	 */
+	@RemotePost("/deals")
+	DealWithLines createDeal(@Content DealWithLines deal);
+
+	/**
+	 * Lists the lines of a deal.
+	 *
+	 * @param dealId The deal ID.
+	 * @return The lines.
+	 */
+	@RemoteGet("/deals/{dealId}/lines")
+	List<DealLine> getLines(@Path("dealId") long dealId);
+
+	/**
+	 * Adds a line to an open deal.
+	 *
+	 * @param dealId The deal ID.
+	 * @param line The line: pet, quantity and optionally unit price and discount.
+	 * @return The new line.
+	 */
+	@RemotePost("/deals/{dealId}/lines")
+	DealLine addLine(@Path("dealId") long dealId, @Content DealLine line);
+
+	/**
+	 * Changes a line of an open deal.
+	 *
+	 * @param dealId The deal ID.
+	 * @param lineId The line ID.
+	 * @param line The new values.
+	 * @return The line.
+	 */
+	@RemotePut("/deals/{dealId}/lines/{lineId}")
+	DealLine updateLine(@Path("dealId") long dealId, @Path("lineId") long lineId, @Content DealLine line);
+
+	/**
+	 * Removes a line from an open deal.
+	 *
+	 * @param dealId The deal ID.
+	 * @param lineId The line ID.
+	 */
+	@RemoteDelete("/deals/{dealId}/lines/{lineId}")
+	void removeLine(@Path("dealId") long dealId, @Path("lineId") long lineId);
+
+	/**
+	 * Approves the discount on a line.
+	 *
+	 * @param dealId The deal ID.
+	 * @param lineId The line ID.
+	 * @return The line.
+	 */
+	@RemotePut("/deals/{dealId}/lines/{lineId}/approve")
+	DealLine approveDiscount(@Path("dealId") long dealId, @Path("lineId") long lineId);
+
+	/**
+	 * Lists all contacts.
+	 *
+	 * @return All contacts.
+	 */
+	@RemoteGet("/contacts")
+	List<Contact> getContacts();
+
+	/**
+	 * Lists all accounts.
+	 *
+	 * @return All accounts.
+	 */
+	@RemoteGet("/accounts")
+	List<Account> getAccounts();
+
+	/**
+	 * Lists all activities.
+	 *
+	 * @return All activities.
+	 */
+	@RemoteGet("/activities")
+	List<Activity> getActivities();
 }

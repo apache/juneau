@@ -39,6 +39,7 @@ public class Pet {
 	private List<String> tags;
 	private PetStatus status;
 	private String photo;
+	private int stock = 1;
 
 	/**
 	 * Returns the pet ID.
@@ -177,6 +178,26 @@ public class Pet {
 	 */
 	public Pet setPhoto(String value) {
 		photo = value;
+		return this;
+	}
+
+	/**
+	 * Returns the units on hand.
+	 *
+	 * @return The units on hand.  Defaults to <c>1</c>.
+	 */
+	public int getStock() {
+		return stock;
+	}
+
+	/**
+	 * Sets the units on hand.
+	 *
+	 * @param value The new value.
+	 * @return This object.
+	 */
+	public Pet setStock(int value) {
+		stock = value;
 		return this;
 	}
 

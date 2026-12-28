@@ -72,12 +72,12 @@ class Json5lCoverage_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// B. isParseable — block-comment branch coverage
+	// B. Comment filter — single-line block-comment branches
 	// =================================================================================
 
 	@Test
 	void b01_blockCommentWithTrailingContentIsParseable() throws Exception {
-		// `/* ... */ {a:1}` — closing */ is NOT at end of line, so the line IS parsed.
+		// `/* ... */ {a:1}` — content follows the closing */ on the same line, so it is parsed.
 		var in = "/* lead */ {name:'Alice',age:30}";
 		var list = (List<Person>) Json5lParser.DEFAULT.read(in, List.class, Person.class);
 		assertBean(list, "0{name,age}", "{Alice,30}");
@@ -172,27 +172,34 @@ class Json5lCoverage_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// G. isParseable — remaining branch coverage
+	// G. Comment filter — remaining branch coverage
 	// =================================================================================
 
 	@Test
 	void g01_blankLinesOnlyBetweenRecords() throws Exception {
-		// Blank line in the array loop hits the isEmpty()==true branch.
+		// A whitespace-only line yields no record.
 		var list = (List<Person>) Json5lParser.DEFAULT.read("{name:'A'}\n   \n{name:'B'}", List.class, Person.class);
 		assertBean(list, "0{name},1{name}", "{A},{B}");
 	}
 
 	@Test
 	void g02_lineCommentInArrayLoopSkipped() throws Exception {
-		// `//`-prefixed line in the array loop hits the startsWith("//")==true branch.
+		// A `//`-prefixed line yields no record.
 		var list = (List<Person>) Json5lParser.DEFAULT.read("{name:'A'}\n// skip\n{name:'B'}", List.class, Person.class);
 		assertBean(list, "0{name},1{name}", "{A},{B}");
 	}
 
 	@Test
-	void g03_blockCommentWithTextBeforeCloseIsParseable() throws Exception {
-		// `/* */ x` style: indexOf("*/") != end so the line is parsed (the &&-chain's last branch).
+	void g03_blockCommentWithTextAfterCloseIsParseable() throws Exception {
+		// `/* */ x` style: text after the closing marker is parsed.
 		var list = (List<Person>) Json5lParser.DEFAULT.read("/* a */{name:'A'}", List.class, Person.class);
 		assertBean(list, "0{name}", "{A}");
+	}
+
+	@Test
+	void g04_blockCommentSpanningLinesSkipped() throws Exception {
+		// A block comment may open and close on different lines; the lines it covers are skipped.
+		var list = (List<Person>) Json5lParser.DEFAULT.read("{name:'A'}\n/* skip\n{name:'X'}\n*/\n{name:'B'}", List.class, Person.class);
+		assertBean(list, "0{name},1{name}", "{A},{B}");
 	}
 }

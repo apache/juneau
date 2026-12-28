@@ -93,12 +93,16 @@ public class RootResources extends BasicSpringRestServletGroup {
 	 * <p>
 	 * Child resources inherit the group's beans, so a plain {@code @Bean} method is all that is needed.
 	 *
+	 * <p>
+	 * The seed generates the full data set unless the {@value SeedScale#ENV} environment variable is {@code small}, which
+	 * generates one tenth of each count.  An unknown value falls back to the full set.
+	 *
 	 * @return The seeded {@link PetStore}.
 	 */
 	@Bean
 	public PetStore petStore() {
 		var now = Clock.systemUTC();
-		return PetstoreSeed.create().clock(now).populate(new PetStore(now));
+		return PetstoreSeed.create().scale(SeedScale.fromEnv()).clock(now).populate(new PetStore(now));
 	}
 
 	/**

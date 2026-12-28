@@ -23,7 +23,7 @@ import org.apache.juneau.commons.bean.*;
 /**
  * The request body of an {@code aggregate}-mode bulk action ({@link RowAction.BulkMode#AGGREGATE}) &mdash;
  * every selected row's stable id, plus a client-generated idempotency key so a retried submit (e.g. after a
- * dropped connection) never double-applies.
+ * dropped connection) never double-applies, plus the values of the action's form when it declares one.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
@@ -35,7 +35,7 @@ import org.apache.juneau.commons.bean.*;
  * 	}
  * </p>
  */
-@BeanType(properties="ids,idempotencyKey")
+@BeanType(properties="ids,idempotencyKey,fields")
 public final class BulkRequest {
 
 	/** The stable ids of every row the client submitted this action for. */
@@ -43,4 +43,10 @@ public final class BulkRequest {
 
 	/** A client-generated token unique to this submit, so a retried request is never double-applied. */
 	public String idempotencyKey;
+
+	/**
+	 * The values of the action's form fields, keyed by field name; <jk>null</jk> when the action declares no
+	 * {@link RowAction#form(String) form}.  The key matches the single-row path, where the form values travel as {@code fields}.
+	 */
+	public Map<String,Object> fields;
 }

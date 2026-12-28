@@ -73,23 +73,8 @@ class PetstoreRibbonPreset_Test extends TestBase {
 		assertRibbon("/console/pets/sold", "sold", "search", "species", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
-	@Test void b03_orders() throws Exception {
-		var a = org.apache.juneau.console.test.PageContractAssert.assertPage(page(client(), "/console/orders?builder"));
-		a.hasCardKey("orders", "/table/ribbon/0/id", "search").hasCardKey("orders", "/table/ribbon/1/id", "new-order")
-			.hasCardKey("orders", "/table/ribbon/2/id", "status").hasCardKey("orders", "/table/ribbon/3/id", "export")
-			.hasCardKey("orders", "/table/ribbon/4/id", "copy").hasCardKey("orders", "/table/ribbon/9/id", "refresh");
-	}
-
-	@Test void b04_users() throws Exception {
-		assertRibbon("/console/users", "users", "search", "add-user", "userStatus", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
-	}
-
 	@Test void b05_changes() throws Exception {
 		assertRibbon("/console/pets/changes", "changes", "search", "pending-only", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
-	}
-
-	@Test void b06_store() throws Exception {
-		assertRibbon("/console/store", "stats", "search", "new-order", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b07_ops() throws Exception {
@@ -101,12 +86,8 @@ class PetstoreRibbonPreset_Test extends TestBase {
 
 	@Test void b08_toolkits() throws Exception {
 		for (var suffix : new String[] {"", "?builder"}) {
-			for (var path : new String[] {"/console/pets", "/console/users", "/console/store"})
+			for (var path : new String[] {"/console/pets", "/console/store"})
 				assertContains("jszip.min.js", page(client(), path + suffix));
-			// Orders exports on the server, so it loads no DataTables Buttons libraries at all.
-			var orders = page(client(), "/console/orders" + suffix);
-			assertNotContains(() -> "orders must not load the export libraries", "jszip.min.js", orders);
-			assertNotContains(() -> "orders must not load the buttons library", "buttons.html5.min.js", orders);
 			for (var path : new String[] {"/console/pets/sold", "/console/pets/changes", "/console/ops/jobs", "/console/ops/audit"}) {
 				var html = page(client(), path + suffix);
 				assertContains("buttons.html5.min.js", html);
@@ -116,7 +97,7 @@ class PetstoreRibbonPreset_Test extends TestBase {
 	}
 
 	@Test void b09_filterSymbols() throws Exception {
-		for (var path : new String[] {"/console/pets", "/console/pets/sold", "/console/orders", "/console/users"}) {
+		for (var path : new String[] {"/console/pets", "/console/pets/sold"}) {
 			var html = page(client(), path + "?builder");
 			var syms = new java.util.ArrayList<String>();
 			var m = java.util.regex.Pattern.compile("\\\"id\\\":\\\"(?:[a-z-]+)\\\",\\\"title\\\":\\\"[^\\\"]+\\\",\\\"symbol\\\":\\\"([a-z_]+)\\\"").matcher(html);

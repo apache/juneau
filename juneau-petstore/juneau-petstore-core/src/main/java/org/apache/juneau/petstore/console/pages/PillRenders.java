@@ -18,11 +18,18 @@ package org.apache.juneau.petstore.console.pages;
 
 import org.apache.juneau.console.views.*;
 import org.apache.juneau.console.widgets.*;
+import org.apache.juneau.petstore.dto.*;
 
 /**
  * One pill renderer per enum column, so a value has the same colour on every page.
  */
-final class PillRenders {
+public final class PillRenders {
+
+	/** The {@link #lineApproval()} cell value of a line whose discount awaits a manager. */
+	public static final String APPROVAL_PENDING = "PENDING";
+
+	/** The {@link #lineApproval()} cell value of a discounted line a manager has approved. */
+	public static final String APPROVAL_APPROVED = "APPROVED";
 
 	/** Pet status: AVAILABLE / PENDING / SOLD. */
 	static Render petStatus() {
@@ -30,21 +37,6 @@ final class PillRenders {
 			.tone("AVAILABLE", StatusTone.SUCCESS)
 			.tone("PENDING", StatusTone.WARNING)
 			.tone("SOLD", StatusTone.NEUTRAL);
-	}
-
-	/** Order status: PLACED / APPROVED / DELIVERED (the colours the Store stats strip already uses). */
-	static Render orderStatus() {
-		return Render.pill()
-			.tone("PLACED", StatusTone.INFO)
-			.tone("APPROVED", StatusTone.WARNING)
-			.tone("DELIVERED", StatusTone.SUCCESS);
-	}
-
-	/** User status: ACTIVE / INACTIVE. */
-	static Render userStatus() {
-		return Render.pill()
-			.tone("ACTIVE", StatusTone.SUCCESS)
-			.tone("INACTIVE", StatusTone.NEUTRAL);
 	}
 
 	/** Pending change state: PENDING / APPLIED / FAILED. */
@@ -91,10 +83,83 @@ final class PillRenders {
 		return Render.pill()
 			.categorical()
 			.category("Pet", 1)
-			.category("Order", 2)
-			.category("User", 4)
-			.category("Change", 6)
-			.category("Job", 7);
+			.category("Account", 2)
+			.category("Contact", 4)
+			.category("Deal", 6)
+			.category("Activity", 7)
+			.category("Change", 9)
+			.category("Job", 10);
+	}
+
+	/** Deal stage: LEAD / QUALIFIED / PROPOSAL / NEGOTIATION / WON / LOST. */
+	static Render dealStage() {
+		return Render.pill()
+			.tone("LEAD", StatusTone.NEUTRAL)
+			.tone("QUALIFIED", StatusTone.INFO)
+			.tone("PROPOSAL", StatusTone.INFO)
+			.tone("NEGOTIATION", StatusTone.WARNING)
+			.tone("WON", StatusTone.SUCCESS)
+			.tone("LOST", StatusTone.ERROR);
+	}
+
+	/** Contact status: ACTIVE / INACTIVE. */
+	static Render contactStatus() {
+		return Render.pill()
+			.tone("ACTIVE", StatusTone.SUCCESS)
+			.tone("INACTIVE", StatusTone.NEUTRAL);
+	}
+
+	/** Activity kind: CALL / EMAIL / MEETING / NOTE / TASK / CHANGE. */
+	static Render activityKind() {
+		return Render.pill()
+			.tone("CALL", StatusTone.INFO)
+			.tone("EMAIL", StatusTone.INFO)
+			.tone("MEETING", StatusTone.SUCCESS)
+			.tone("NOTE", StatusTone.NEUTRAL)
+			.tone("TASK", StatusTone.WARNING)
+			.tone("CHANGE", StatusTone.NEUTRAL);
+	}
+
+	/** Account tier: GOLD / SILVER / BRONZE. */
+	static Render accountTier() {
+		return Render.pill()
+			.tone("GOLD", StatusTone.WARNING)
+			.tone("SILVER", StatusTone.NEUTRAL)
+			.tone("BRONZE", StatusTone.INFO);
+	}
+
+	/** Account status: PROSPECT / ACTIVE / DORMANT. */
+	static Render accountStatus() {
+		return Render.pill()
+			.tone("PROSPECT", StatusTone.INFO)
+			.tone("ACTIVE", StatusTone.SUCCESS)
+			.tone("DORMANT", StatusTone.NEUTRAL);
+	}
+
+	/**
+	 * Line discount approval: {@link #APPROVAL_PENDING} (warning) or {@link #APPROVAL_APPROVED} (neutral); a blank value
+	 * (a line with no discount) renders no chip.
+	 *
+	 * @return A new renderer.
+	 * @see #lineApprovalValue(DealLine)
+	 */
+	static Render lineApproval() {
+		return Render.pill()
+			.tone(APPROVAL_PENDING, StatusTone.WARNING)
+			.tone(APPROVAL_APPROVED, StatusTone.NEUTRAL);
+	}
+
+	/**
+	 * The cell value a {@link #lineApproval()} column shows for a line.
+	 *
+	 * @param line The line.
+	 * @return {@link #APPROVAL_PENDING} while the discount awaits approval, {@link #APPROVAL_APPROVED} for any other
+	 * 	discounted line, and the empty string for a line with no discount.
+	 */
+	public static String lineApprovalValue(DealLine line) {
+		if (line.isPendingApproval())
+			return APPROVAL_PENDING;
+		return line.getDiscountPct() > 0 ? APPROVAL_APPROVED : "";
 	}
 
 	private PillRenders() {}

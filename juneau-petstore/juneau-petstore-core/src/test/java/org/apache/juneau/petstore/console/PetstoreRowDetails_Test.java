@@ -20,10 +20,16 @@ import static org.apache.juneau.petstore.console.PetstoreConsoleFixture.*;
 import static org.apache.juneau.console.test.PageContractAssert.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.*;
 import java.util.stream.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.console.views.RowDetail;
 import org.apache.juneau.marshall.collections.*;
+import org.apache.juneau.marshall.marshaller.Json;
+import org.apache.juneau.petstore.console.pages.Labels;
+import org.apache.juneau.petstore.console.pages.RowDetails;
+import org.apache.juneau.petstore.dto.Pet;
 import org.apache.juneau.rest.mock.classic.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.*;
@@ -47,6 +53,10 @@ class PetstoreRowDetails_Test extends TestBase {
 		return new JsonList(c.get(path).accept("application/json").run().assertStatus(200).getContent().asString());
 	}
 
+	private static List<?> tabIds(RowDetail d) throws Exception {
+		return new JsonMap(Json.of(d)).getList("tabs").stream().map(x -> ((Map<?,?>)x).get("id")).toList();
+	}
+
 	private static void assertEmpty404(MockRestClient c, String path) throws Exception {
 		var r = c.get(path).accept("application/json").run().assertStatus(404);
 		assertEquals("{}", r.getContent().asString().replaceAll("\\s", ""), path);
@@ -65,23 +75,9 @@ class PetstoreRowDetails_Test extends TestBase {
 		assertNotNull(f.get("price"));
 	}
 
-	@Test void a02_orderDetail() throws Exception {
-		var f = json(client(), "/console/orders/row-detail/order/101", 200).getMap("fields");
-		assertEquals(101L, f.getLong("id"));
-		assertNotNull(f.get("status"));
-	}
-
-	@Test void a03_userDetailNeverCarriesPrivateProperties() throws Exception {
-		var body = client().get("/console/users/row-detail/user/mwatson").accept("application/json").run().assertStatus(200).getContent().asString();
-		assertEquals("mwatson", new JsonMap(body).getMap("fields").getString("username"));
-		for (var secret : new String[] {"password", "email", "phone"})
-			assertFalse(body.contains(secret), "leaked " + secret);
-	}
-
 	@ParameterizedTest(name="{0}")
 	@ValueSource(strings = {
-		"/console/pets/row-detail/pet/999999", "/console/pets/row-detail/pet/abc", "/console/pets/row-detail/nope/1",
-		"/console/orders/row-detail/order/999999", "/console/users/row-detail/user/nobody"
+		"/console/pets/row-detail/pet/999999", "/console/pets/row-detail/pet/abc", "/console/pets/row-detail/nope/1"
 	})
 	void a04_unknownRowIsAnEmpty404(String path) throws Exception {
 		assertEmpty404(client(), path);
@@ -94,19 +90,24 @@ class PetstoreRowDetails_Test extends TestBase {
 		assertEmpty404(c, "/console/pets/row-detail/pet/999999/counts");
 	}
 
+	@Test void a06_accountDetail() throws Exception {
+		var c = client();
+		var f = json(c, "/console/accounts/row-detail/account/1", 200).getMap("fields");
+		assertNotNull(f.getString("name"));
+		assertNull(f.get("canEdit"));
+		assertEmpty404(c, "/console/accounts/row-detail/account/999999");
+	}
+
+	@Test void a07_accountTabsAreDeclared() throws Exception {
+		var tabs = tabIds(RowDetails.account(Labels.root()));
+		assertEquals(List.of("details", "contacts", "deals", "activity"), tabs);
+		assertEquals(List.of("details", "deals", "activity"), tabIds(RowDetails.contact(Labels.root())));
+		assertEquals(List.of("summary", "lines", "activity"), tabIds(RowDetails.deal(List.of(), Labels.root())));
+	}
+
 	//-----------------------------------------------------------------------------------------------------------------
 	// b - the scoped rows behind the nested-table tabs
 	//-----------------------------------------------------------------------------------------------------------------
-
-	@Test void b01_petOrdersAreScopedToThePet() throws Exception {
-		var c = client();
-		var all = list(c, "/petstore/orders");
-		var petId = all.getMap(0).getLong("petId");
-		var rows = list(c, "/console/pets/orders/rows?petId=" + petId);
-		assertFalse(rows.isEmpty());
-		for (var i = 0; i < rows.size(); i++)
-			assertEquals(petId, rows.getMap(i).getLong("petId"));
-	}
 
 	@Test void b02_petHistoryIsScopedToThePet() throws Exception {
 		var c = client();
@@ -117,28 +118,22 @@ class PetstoreRowDetails_Test extends TestBase {
 		}
 	}
 
-	@Test void b03_userOrdersAreThoseTheUserPlaced() throws Exception {
-		var c = client();
-		store().createUser(new org.apache.juneau.petstore.dto.User().setUsername("orderer1").setPassword("x"), "test");
-		var placed = store().createOrder(new org.apache.juneau.petstore.dto.Order().setPetId(1), "console:orderer1");
-		var rows = list(c, "/console/users/orders/rows?username=orderer1");
-		assertEquals(1, rows.size());
-		assertEquals(placed.getId(), rows.getMap(0).getLong("id"));
-		assertEquals(0, list(c, "/console/users/orders/rows?username=mwatson").size());
-	}
-
-	@Test void b04_orderPetIsTheOrdersPet() throws Exception {
-		var c = client();
-		var o = list(c, "/petstore/orders").getMap(0);
-		var rows = list(c, "/console/orders/pet/rows?orderId=" + o.getLong("id"));
-		assertEquals(1, rows.size());
-		assertEquals(o.getLong("petId"), rows.getMap(0).getLong("id"));
+	@Test void b03_petDealsAreThoseWithALineForThePet() throws Exception {
+		var rows = list(client(), "/console/pets/deals/rows?petId=1");
+		assertTrue(rows.size() > 0, "pet 1 is on at least one deal");
+		var seen = new HashSet<Object>();
+		for (var i = 0; i < rows.size(); i++) {
+			var id = rows.getMap(i).getLong("id");
+			assertTrue(seen.add(id), "each deal appears once");
+			assertTrue(store().linesByDeal(id).stream().anyMatch(l -> l.getPetId() == 1), "deal " + id + " has a line for the pet");
+		}
+		var lonely = store().createPet(new Pet().setName("No Deals Yet"));
+		assertEquals(0, list(client(), "/console/pets/deals/rows?petId=" + lonely.getId()).size());
 	}
 
 	@ParameterizedTest(name="{0}")
 	@ValueSource(strings = {
-		"/console/pets/orders/rows?petId=999999", "/console/pets/orders/rows", "/console/pets/history/rows?petId=999999",
-		"/console/users/orders/rows?username=nobody", "/console/users/orders/rows", "/console/orders/pet/rows?orderId=999999"
+		"/console/pets/history/rows?petId=999999", "/console/pets/deals/rows?petId=999999", "/console/pets/deals/rows"
 	})
 	void b05_unknownParentIs404(String path) throws Exception {
 		client().get(path).accept("application/json").run().assertStatus(404);
@@ -148,13 +143,11 @@ class PetstoreRowDetails_Test extends TestBase {
 	// c - the detail each table declares
 	//-----------------------------------------------------------------------------------------------------------------
 
-	static Stream<org.junit.jupiter.params.provider.Arguments> tables() {
+	static Stream<Arguments> tables() {
 		return Stream.of(
 			Arguments.of("/console/pets", "pets", "/console/pets/row-detail/pet/{id}"),
-			Arguments.of("/console/pets/sold", "sold", "/console/pets/row-detail/soldPet/{id}"),
-			Arguments.of("/console/orders", "orders", "/console/orders/row-detail/order/{id}"),
-			Arguments.of("/console/store", "stats", "/console/orders/row-detail/order/{id}"),
-			Arguments.of("/console/users", "users", "/console/users/row-detail/user/{id}"));
+			Arguments.of("/console/accounts", "accounts", "/console/accounts/row-detail/account/{id}"),
+			Arguments.of("/console/pets/sold", "sold", "/console/pets/row-detail/soldPet/{id}"));
 	}
 
 	@ParameterizedTest(name="{0}")
@@ -178,8 +171,8 @@ class PetstoreRowDetails_Test extends TestBase {
 
 	@Test void c03_detailsCarryTheirNestedTabs() throws Exception {
 		var pets = card(page(client(), "/console/pets?builder"), "pets");
-		var kinds = pets.getMap("table").getMap("detail").getList("tabs").stream().map(x -> ((java.util.Map<?,?>)x).get("id")).toList();
-		assertEquals(java.util.List.of("details", "orders", "history"), kinds);
+		var kinds = pets.getMap("table").getMap("detail").getList("tabs").stream().map(x -> ((Map<?,?>)x).get("id")).toList();
+		assertEquals(List.of("details", "deals", "history"), kinds);
 	}
 
 	private static String path(String base, String suffix) {

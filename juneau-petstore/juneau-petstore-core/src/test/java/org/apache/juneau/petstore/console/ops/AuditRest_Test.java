@@ -19,6 +19,8 @@ package org.apache.juneau.petstore.console.ops;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.*;
+
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.petstore.console.*;
@@ -44,7 +46,7 @@ class AuditRest_Test extends TestBase {
 
 	@Test void a01_seedAuditIsQueryable() throws Exception {
 		var r = new JsonMap(client().post("/console/ops/audit/query", q("", "")).contentType("application/json").run().assertStatus(200).getContent().asString());
-		assertTrue(r.getInt("recordsTotal") >= PetstoreSeed.AUDIT, "recordsTotal");
+		assertTrue(r.getInt("recordsTotal") >= SeedScale.SMALL.audit(), "recordsTotal");
 	}
 
 	@Test void a02_timestampBetween() throws Exception {
@@ -75,13 +77,22 @@ class AuditRest_Test extends TestBase {
 	}
 
 	@Test void a05_globalSearchFindsSeededEntitiesAndOnlyRestockJobEntries() throws Exception {
-		// The browser test searches the audit table; the seed has Pet/Order/User entries.
-		var hit = globalSearch("Order");
-		assertTrue(hit.getInt("recordsFiltered") > 0, "seed has Order entries");
+		// The browser test searches the audit table; the store has Pet entries.
+		var hit = globalSearch("Pet");
+		assertTrue(hit.getInt("recordsFiltered") > 0, "the store has Pet entries");
+		// The search is global, so a row may match on its detail or action instead of its entity (a CRM entry that
+		// mentions a pet, or a restock job entry written when JobsRest_Test ran first in the shared store).
 		for (var row : hit.getList("data").elements(JsonMap.class))
-			assertString("Order", row.getString("entity"));
+			assertTrue("Pet".equals(row.getString("entity")) || mentionsPet(row), row.toString());
 		// The store is shared with JobsRest_Test, so restock jobs may already have run; no seed entry may match.
 		for (var row : globalSearch("restock").getList("data").elements(JsonMap.class))
-			assertTrue(row.getString("actor").startsWith("job:restock"), row.toString());
+			assertTrue(row.getString("actor") != null && row.getString("actor").startsWith("job:restock"), row.toString());
+	}
+
+	private static boolean mentionsPet(JsonMap row) {
+		for (var field : List.of("entity", "action", "detail"))
+			if (row.getString(field) != null && row.getString(field).toLowerCase(Locale.ROOT).contains("pet"))
+				return true;
+		return false;
 	}
 }

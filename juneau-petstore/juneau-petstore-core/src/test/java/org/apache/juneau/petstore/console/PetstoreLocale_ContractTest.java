@@ -91,6 +91,35 @@ public class PetstoreLocale_ContractTest extends TestBase {
 		assertEquals(1, varies.size(), () -> "Vary: " + r.vary());
 	}
 
+	@Test void a20_dealsPageInFrench() throws Exception {
+		var r = get("/console/deals", "fr");
+		assertPage(r.body()).isValid().hasLocale("fr").hasString("petstore.deals.title", "Affaires");
+		assertTrue(r.body().contains("\"title\":\"Affaires\""), "the deals card title is the French label");
+		// The filter presets and a column label are French; the stage pills show the stored value, so they stay English.
+		for (var label : List.of("Gagn\u00e9es", "Perdues", "En n\u00e9gociation", "\u00c9tape", "+ Ajouter une affaire"))
+			assertTrue(r.body().contains(label), "French deals page should show '" + label + "'");
+		var english = get("/console/deals", null);
+		assertTrue(english.body().contains("\"title\":\"Deals\""), "English keeps the English card title");
+		assertFalse(english.body().contains("Affaires"));
+		for (var label : List.of("Won", "Lost", "In negotiation", "Stage", "+ Add deal"))
+			assertTrue(english.body().contains(label), "English deals page should show '" + label + "'");
+	}
+
+	@Test void a21_crmPagesShowTheirFrenchTitleAndAddLabel() throws Exception {
+		var titles = Map.of("/console/accounts", "Comptes", "/console/activities", "Activit\u00e9s", "/console/contacts", "Contacts", "/console/deals", "Affaires");
+		var adds = Map.of("/console/accounts", "+ Ajouter un compte", "/console/activities", "+ Ajouter une activit\u00e9", "/console/contacts", "+ Ajouter un contact", "/console/deals", "+ Ajouter une affaire");
+		var englishAdds = Map.of("/console/accounts", "+ Add account", "/console/activities", "+ Add activity", "/console/contacts", "+ Add contact", "/console/deals", "+ Add deal");
+		for (var e : titles.entrySet()) {
+			var fr = get(e.getKey(), "fr").body();
+			assertTrue(fr.contains("\"title\":\"" + e.getValue() + "\""), e.getKey() + " card title should be '" + e.getValue() + "' in French");
+			assertTrue(fr.contains(adds.get(e.getKey())), e.getKey() + " should show its French add label");
+			var en = get(e.getKey(), null).body();
+			assertTrue(en.contains(englishAdds.get(e.getKey())), e.getKey() + " should show its English add label");
+			assertFalse(en.contains(adds.get(e.getKey())), e.getKey() + " English page must not carry the French add label");
+			assertFalse(en.contains("\"strings\""), "English carries no strings delta: " + e.getKey());
+		}
+	}
+
 	@Test void a03_ftlPagesFollowTheRequestLocale() throws Exception {
 		for (var p : PetstorePages_ContractTest.PAGES) {
 			var r = get(p.path(), "fr");

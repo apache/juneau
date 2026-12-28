@@ -32,6 +32,14 @@ import org.junit.jupiter.api.*;
  */
 class JsonTokenReaderSupplemental_Test extends TestBase {
 
+	private static final JsonParser COMMENTS = JsonParser.create().allowComments().build();
+
+	private static void drainComments(String json) throws Exception {
+		try (var r = COMMENTS.readTokens(json)) {
+			while (r.next() != TokenType.END_OF_STREAM) { /* drain */ }
+		}
+	}
+
 	private static void drain(String json) throws Exception {
 		try (var r = JsonParser.DEFAULT.readTokens(json)) {
 			while (r.next() != TokenType.END_OF_STREAM) { /* drain */ }
@@ -94,25 +102,25 @@ class JsonTokenReaderSupplemental_Test extends TestBase {
 
 		@Test void c01_blockComment() {
 			// '*' that does not immediately precede '/' stays inside the block.
-			assertDoesNotThrow(() -> drain("/* a * b */ 1"));
+			assertDoesNotThrow(() -> drainComments("/* a * b */ 1"));
 		}
 
 		@Test void c02_lineCommentTerminatedByNewline() {
-			assertDoesNotThrow(() -> drain("// comment\n1"));
+			assertDoesNotThrow(() -> drainComments("// comment\n1"));
 		}
 
 		@Test void c03_lineCommentTerminatedByEof() {
 			// A whole-document line comment is scanned through to EOF (the c == -1 branch of the
 			// line-comment loop) and the document is then a valid empty input.
-			assertDoesNotThrow(() -> drain("// just a comment, no newline"));
+			assertDoesNotThrow(() -> drainComments("// just a comment, no newline"));
 		}
 
 		@Test void c04_unterminatedBlockComment() {
-			assertThrowsWithMessage(ParseException.class, "Unterminated block comment", () -> drain("/* x"));
+			assertThrowsWithMessage(ParseException.class, "Unterminated block comment", () -> drainComments("/* x"));
 		}
 
 		@Test void c05_openEndedComment() {
-			assertThrowsWithMessage(ParseException.class, "Open ended comment", () -> drain("/x"));
+			assertThrowsWithMessage(ParseException.class, "Open ended comment", () -> drainComments("/x"));
 		}
 	}
 

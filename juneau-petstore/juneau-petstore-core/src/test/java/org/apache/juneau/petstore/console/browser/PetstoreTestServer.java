@@ -24,6 +24,7 @@ import java.time.*;
 import java.util.regex.*;
 
 import org.apache.juneau.commons.inject.*;
+import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.microservice.*;
 import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.console.data.*;
@@ -64,7 +65,7 @@ public final class PetstoreTestServer {
 
 		/** @return The seeded store shared by every child. */
 		@Bean public PetStore petStore() {
-			return PetstoreSeed.create().populate(new PetStore(PetstoreSeed.DEFAULT_CLOCK));
+			return PetstoreSeed.create().scale(SeedScale.SMALL).populate(new PetStore(PetstoreSeed.DEFAULT_CLOCK));
 		}
 
 		/** @return A 150 ms groom step, so a full groom run takes about 8 s. */
@@ -236,13 +237,79 @@ public final class PetstoreTestServer {
 	 * @throws Exception If the console page cannot be read or carries no token.
 	 */
 	public static HttpRequest consolePost(String base, String path, String json) throws Exception {
+		return consoleWrite(base, "POST", path, json, null);
+	}
+
+	/**
+	 * Builds a console write of any method, as {@link #consolePost} does, optionally as a demo user.
+	 *
+	 * @param base The base URL from {@link #awaitReady}.
+	 * @param method The HTTP method.
+	 * @param path The console path.
+	 * @param json The JSON body.
+	 * @param token The demo bearer token, e.g. {@code petstore-rep}, or <jk>null</jk> for none.
+	 * @return The request.
+	 * @throws Exception If the console page cannot be read or carries no token.
+	 */
+	public static HttpRequest consoleWrite(String base, String method, String path, String json, String token) throws Exception {
 		var page = HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create(base + "/console/store")).header("Accept", "text/html").GET().build(), BodyHandlers.ofString());
 		var m = TOKEN.matcher(page.body());
 		if (! m.find())
 			throw new IllegalStateException("Console page carries no data-juneau-csrf token");
-		return HttpRequest.newBuilder(URI.create(base + path))
+		var b = HttpRequest.newBuilder(URI.create(base + path))
 			.header("Origin", base).header(LoopbackBoundary.DEFAULT_CSRF_HEADER, m.group(1))
 			.header("Content-Type", "application/json").header("Accept", "application/json")
-			.POST(HttpRequest.BodyPublishers.ofString(json)).build();
+			.method(method, HttpRequest.BodyPublishers.ofString(json));
+		if (token != null)
+			b.header("Authorization", "Bearer " + token);
+		return b.build();
+	}
+
+	/**
+	 * Sends a console write and returns the response body, failing unless it is a 200.
+	 *
+	 * @param base The base URL from {@link #awaitReady}.
+	 * @param method The HTTP method.
+	 * @param path The console path.
+	 * @param json The JSON body.
+	 * @param token The demo bearer token, or <jk>null</jk> for none.
+	 * @return The response body as a map.
+	 * @throws Exception If the call fails or the status is not 200.
+	 */
+	public static JsonMap consoleCall(String base, String method, String path, String json, String token) throws Exception {
+		var res = HttpClient.newHttpClient().send(consoleWrite(base, method, path, json, token), BodyHandlers.ofString());
+		if (res.statusCode() != 200)
+			throw new IllegalStateException(method + " " + path + " failed: " + res.statusCode() + " " + res.body());
+		return new JsonMap(res.body());
+	}
+
+	/**
+	 * Adds a deal on the first seeded account and one of its contacts, through the console.
+	 *
+	 * @param base The base URL from {@link #awaitReady}.
+	 * @param token The demo bearer token that becomes the owner, or <jk>null</jk> for none.
+	 * @param name The deal name.
+	 * @param expectedClose The expected close day, {@code YYYY-MM-DD}.
+	 * @return The new deal id.
+	 * @throws Exception If the create call fails.
+	 */
+	public static long addDeal(String base, String token, String name, String expectedClose) throws Exception {
+		return consoleCall(base, "POST", "/console/deals", "{\"name\":\"" + name + "\",\"accountId\":1,\"contactId\":2,\"expectedClose\":\"" + expectedClose + "\"}", token).getMap("row").getLong("id");
+	}
+
+	/**
+	 * Adds available dogs through the console, so a page-size-dependent case has more rows than the seed's small scale gives the default view.
+	 *
+	 * @param base The base URL from {@link #awaitReady}.
+	 * @param count How many pets to add.
+	 * @throws Exception If a create call fails.
+	 */
+	public static void addDogs(String base, int count) throws Exception {
+		var http = HttpClient.newHttpClient();
+		for (var i = 1; i <= count; i++) {
+			var res = http.send(consolePost(base, "/console/pets", "{\"name\":\"Extra dog " + i + "\",\"species\":\"DOG\",\"price\":3}"), BodyHandlers.ofString());
+			if (res.statusCode() != 200)
+				throw new IllegalStateException("Adding a pet failed: " + res.statusCode() + " " + res.body());
+		}
 	}
 }

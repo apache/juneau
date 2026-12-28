@@ -141,7 +141,7 @@ class PetstoreFailLoud_Test extends TestBase {
 	}
 
 	@Test void a02_badNavPath() throws Exception {
-		assert500("bad-nav-path", "<@page tab='pets/nope'> does not match a visible <@node> path; known paths: 'store, pets, pets/sold, pets/changes, orders, users, ops, ops/jobs, ops/audit, dev, dev/cards, dev/themes, "
+		assert500("bad-nav-path", "<@page tab='pets/nope'> does not match a visible <@node> path; known paths: 'store, pets, pets/sold, pets/changes, deals, accounts, contacts, activities, ops, ops/jobs, ops/audit, dev, dev/cards, dev/themes, "
 			+ "dev/flavors, dev/flavors/html, dev/flavors/freemarker, dev/flavors/mustache, dev/flavors/react, dev/secure, about'.");
 	}
 

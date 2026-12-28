@@ -5357,10 +5357,9 @@
 				state.busy = false;
 				field.disabled = false;
 				if (o.outcome === "success") {
-					const painted = applySuccessBehavior(action, table, tr, ctx, o.result);
-					if (o.result?.message && ! painted) showBulkSummaryToast(String(o.result.message), false);   // no detail panel to carry it
-					const redrawn = action.onSuccess === "redraw" || (action.onSuccess === "mergeRow" && o.result?.row != null);
-					if (!redrawn && ctx?.dataTable) reloadTableData(ctx.dataTable, true);   // keep the current page
+					const applied = applySuccessBehavior(action, table, tr, ctx, o.result);
+					if (o.result?.message && ! applied.painted) showBulkSummaryToast(String(o.result.message), false);   // no detail panel to carry it
+					if (! applied.handled && ctx?.dataTable) reloadTableData(ctx.dataTable, true);   // keep the current page
 					close(value);
 					return;
 				}
@@ -6269,20 +6268,46 @@
 			});
 	}
 
+	/** True while an aggregate bulk form is being fetched, so a second click cannot open a second dialog. */
+	let bulkFormPending = false;
+
 	/**
 	 * Gates a bulk action behind the mandatory confirm (an action opts out only with `confirm === false`).  Prefers a
 	 * host-provided `JuneauViews.dialogs.confirm(opts)` and otherwise falls back to the built-in modal below.  The rows
 	 * shown are the per-id snapshots captured while each row was visible, so an id that has since left the page is still
 	 * listed by its label rather than as a bare id.
+	 *
+	 * An aggregate-mode action with a `form` takes the form path: the form is fetched once (a second click while that
+	 * fetch is in flight is ignored), the selection is read again once it arrives (an emptied selection opens nothing),
+	 * and the dialog is always shown, even when `confirm === false`, because the form needs somewhere to be filled in.
+	 * A form dialog always uses the built-in modal, bypassing any custom confirm renderer, so the form is rendered and
+	 * validated before anything is posted.  A per-row action ignores any `form`.
 	 */
 	function confirmBulkAction(action, table, ctx, selectionState) {
 		const ids = Array.from(selectionState.selected);
 		if (!ids.length) return;
-		const rows = ids.map(function (id) { return selectionState.snapshots[id] || { id: id }; });
-		if (action.confirm === false) {
-			runBulkActionDeferred(action, table, ctx, selectionState, ids);
+		const hasForm = action.bulkMode === "aggregate" && !isBlankToken(action.form);
+		if (action.confirm === false && !hasForm) {
+			runBulkActionDeferred(action, table, ctx, selectionState, ids, null);
 			return;
 		}
+		if (!hasForm) { openBulkConfirm(action, table, ctx, selectionState, ids, null); return; }
+		if (bulkFormPending) return;
+		bulkFormPending = true;
+		loadBulkForm(action, table, ctx).then(function (formEl) {
+			bulkFormPending = false;
+			const current = Array.from(selectionState.selected);
+			if (formEl && current.length) openBulkConfirm(action, table, ctx, selectionState, current, formEl);
+		});
+	}
+
+	/**
+	 * Shows the bulk confirm (the host dialog when one is registered, else the built-in modal), carrying the action's form
+	 * element when it has one.  A confirm that carries a form always uses the built-in modal, never a host dialog or a
+	 * custom confirm renderer, because only that modal renders and validates the form before the action runs.
+	 */
+	function openBulkConfirm(action, table, ctx, selectionState, ids, formEl) {
+		const rows = ids.map(function (id) { return selectionState.snapshots[id] || { id: id }; });
 		const opts = {
 			title: String(action.confirmTitle || t("juneau.views.confirm", "Confirm")).replace("{count}", String(ids.length)),
 			body: typeof action.confirm === "string" ? action.confirm : null,
@@ -6293,9 +6318,10 @@
 			labelField: selectionState.labelField,
 			rowIdField: selectionState.rowIdField,
 			renderer: action.confirmRenderer || "list",
-			action: function () { runBulkActionDeferred(action, table, ctx, selectionState, ids); }
+			form: formEl,
+			action: function () { runBulkActionDeferred(action, table, ctx, selectionState, ids, formEl); }
 		};
-		if (window.JuneauViews?.dialogs?.confirm) {
+		if (!formEl && window.JuneauViews?.dialogs?.confirm) {
 			const pending = window.JuneauViews.dialogs.confirm(opts);
 			if (typeof pending?.catch === "function") pending.catch(function () { /* already logged by the pipeline */ }); // NOSONAR javascript:S2486 -- a rejected confirm (unregistered renderer) is logged where it is raised
 			return;
@@ -6305,9 +6331,47 @@
 		});
 	}
 
-	/** Hands a confirmed bulk action to the executor; read at click time so the executor can change independently. */
-	function runBulkActionDeferred(action, table, ctx, selectionState, ids) {
-		runBulkAction(action, table, ctx, selectionState, ids).catch(function (e) {
+	/**
+	 * Fetches an aggregate bulk action's form ONCE for the whole selection (no row substitution) and paints it with the
+	 * same form renderer a single-row dialog uses.  Resolves to the element holding the painted inputs, or to null after
+	 * reporting `juneau.views.bulk.formFailed` (a refused URL, a failed or unreadable fetch, a contract mismatch, or a
+	 * payload with no form).
+	 */
+	function loadBulkForm(action, table, ctx) {
+		function failed() {
+			reportBulkFailure("E-JS-26", t("juneau.views.bulk.formFailed", "Could not load the form for this action."), table);
+			return null;
+		}
+		const resolved = resolveRowActionFormUrl(action.form, {});
+		if (resolved.refuse) return Promise.resolve(failed());
+		return fetch(resolved.url, { method: "GET", credentials: "same-origin", headers: { "Accept": "application/json" } })
+			.then(function (resp) {
+				if (!resp?.ok) return failed();
+				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope
+					const payload = parseJsonSafe(text);
+					if (!payload?.form || payload.contractVersion !== JUNEAU_DIALOG_FORM_CONTRACT_VERSION
+						|| payload.form.contractVersion !== JUNEAU_DIALOG_FORM_CONTRACT_VERSION) return failed();
+					const host = document.createElement("div");
+					host.className = "juneau-view-bulk-form";
+					host.dataset.testid = "bulk-form";
+					appendDialogForm(host, payload.form, table, null, ctx, ++dialogSeq, payload.childActions ?? null);
+					return host;
+				});
+			})
+			.catch(failed);
+	}
+
+	/**
+	 * Hands a confirmed bulk action to the executor; read at click time so the executor can change independently.  An
+	 * aggregate action reads its ids from the live selection now rather than from the snapshot taken when the dialog
+	 * opened, and sends nothing when the selection has emptied meanwhile.  The form values are read from `formEl` here too.
+	 */
+	function runBulkActionDeferred(action, table, ctx, selectionState, ids, formEl) {
+		const aggregate = action.bulkMode === "aggregate";
+		const current = aggregate ? Array.from(selectionState.selected) : ids;
+		if (!current.length) return;
+		const fields = formEl ? collectDialogFormFields(formEl) : null;
+		runBulkAction(action, table, ctx, selectionState, current, fields).catch(function (e) {
 			reportBulkFailure("E-JS-26", t("juneau.views.bulk.actionFailed", "bulk action '{id}' failed: '{reason}'", {id: String(action.id), reason: String(e?.message || e)}), table);
 		});
 	}
@@ -6348,6 +6412,8 @@
 				dialog.appendChild(body);
 			}
 
+			if (opts.form) dialog.appendChild(opts.form);
+
 			const cap = 20;
 			const items = opts.items || [];
 			const list = document.createElement("ul");
@@ -6376,6 +6442,7 @@
 			confirmBtn.className = "juneau-view-dialog-confirm" + (opts.tone === "danger" ? " juneau-view-dialog-confirm-danger" : "");
 			confirmBtn.textContent = opts.confirmLabel;
 			confirmBtn.addEventListener("click", function () {
+				if (opts.form && !validateDialogForm(opts.form, true)) return;   // an invalid bulk form keeps the dialog open
 				settle(true);
 				popLayer(backdrop);
 				if (typeof opts.action === "function") opts.action();
@@ -6465,8 +6532,8 @@
 			.then(function (outcome) { setRowInFlight(tr, false); return outcome; });
 	}
 
-	/** One aggregate POST of `{ids, idempotencyKey}`; resolves to the parsed BulkResult, or null after reporting E-JS-26/27. */
-	async function submitAggregateBulk(action, table, ids) {
+	/** One aggregate POST of `{ids, idempotencyKey[, fields]}` (`fields` only when the action has a form); resolves to the parsed BulkResult, or null after reporting E-JS-26/27. */
+	async function submitAggregateBulk(action, table, ids, fields) {
 		const where = { id: String(action.id), table: String(table.id || table.dataset.juneauView || "") };
 		const idempotencyKey = typeof crypto !== "undefined" && crypto.randomUUID
 			? crypto.randomUUID() : Date.now() + "-" + Math.random(); // NOSONAR javascript:S2245 - not security-sensitive (idempotency-key fallback when crypto.randomUUID is unavailable)
@@ -6479,7 +6546,7 @@
 		try {
 			resp = await fetch(req.url, {
 				method: req.method, headers: req.headers, credentials: "same-origin",
-				body: JSON.stringify({ ids: ids, idempotencyKey: idempotencyKey })
+				body: JSON.stringify(fields ? { ids: ids, idempotencyKey: idempotencyKey, fields: fields } : { ids: ids, idempotencyKey: idempotencyKey })
 			});
 		} catch (e) {
 			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: String(e?.message || t("juneau.views.bulk.requestFailed", "request failed"))}), table);
@@ -6537,11 +6604,11 @@
 	 * selection while failed ids stay selected for a retry, and the table reloads unless the action says
 	 * `onSuccess: "none"`.  A whole-run failure (E-JS-26 transport, E-JS-27 non-BulkResult) leaves the selection intact.
 	 */
-	async function runBulkAction(action, table, ctx, selectionState, ids) {
+	async function runBulkAction(action, table, ctx, selectionState, ids, fields) {
 		let outcome;
 		let failedRows;
 		if (action.bulkMode === "aggregate") {
-			const body = await submitAggregateBulk(action, table, ids);
+			const body = await submitAggregateBulk(action, table, ids, fields);
 			if (!body) return;
 			outcome = { succeeded: body.succeeded, notFound: body.notFound, failed: body.failed.map(function (f) { return f.id; }) };
 			failedRows = body.failed.map(function (f) { return { id: f.id, status: 0 }; });   // BulkResult.Failure is (id, message): an aggregate failure has no per-id HTTP status
@@ -6567,6 +6634,7 @@
 		announce(table, message);
 		publishBulk(ctx, action.id, outcome.succeeded.slice(), outcome.notFound.slice(), failedRows);   // after its toast
 
+		// navigate and refreshDetail are not special-cased here: like redraw and mergeRow, they reload the table on the bulk path.
 		if (action.onSuccess !== "none" && ctx.dataTable) reloadTableData(ctx.dataTable, true);
 	}
 
@@ -6810,24 +6878,75 @@
 
 	/**
 	 * Applies a successful action's onSuccess behavior: `mergeRow` re-renders the row from the result's authoritative
-	 * payload, `redraw` reloads the table, `navigate` is left to the consumer.  A bare success (no typed
-	 * result) with onSuccess=redraw still redraws, preserving the pre-416 direct-submit behavior.
+	 * payload, `redraw` reloads the table, `refreshDetail` reloads the row detail that hosts the action's table (see
+	 * refreshOwningDetail), and `navigate` moves the page to the result's `navigateTo` when that is a same-origin path
+	 * (otherwise it warns once and redraws).  A bare success (no typed result) with onSuccess=redraw still redraws,
+	 * preserving the pre-416 direct-submit behavior.
 	 *
 	 * <p>A ROW-LESS (ribbon-hosted) dialog declaring `mergeRow` has no row to merge into, so it redraws instead:
 	 * mergeRowFromResult is never called with a null `tr` (it dereferences it), and a successful row-less write
 	 * still shows up in the table rather than silently changing nothing.
 	 *
-	 * <p>Returns whether the result's message was painted into the row's detail panel, so a caller with no other place
-	 * to show it can fall back to a toast.
+	 * <p>Returns `{painted, handled}`.  `painted` says the result's message is already shown (painted into the row's
+	 * detail panel, or, for `refreshDetail`, raised as a toast because the rebuild would wipe a painted message), so a
+	 * caller with no other place to show it can fall back to a toast.  `handled` says the behavior already redrew or
+	 * moved the page, so a caller that would otherwise reload the table must not fetch it a second time.
 	 */
 	function applySuccessBehavior(action, table, tr, ctx, result, quiet) {
-		const painted = ! quiet && result?.message ? paintActionMessageIntoDetail(tr, action?.id, result.message) : false;
+		const refreshing = action.onSuccess === "refreshDetail";
+		let painted = false;
+		if (! quiet && result?.message) {
+			if (refreshing) {
+				showBulkSummaryToast(String(result.message), false);   // the detail is rebuilt below, which would wipe a painted message
+				painted = true;
+			} else {
+				painted = paintActionMessageIntoDetail(tr, action?.id, result.message);
+			}
+		}
+		const live = ctx?.redraw && !ctx._released;
+		let handled = false;
 		if (action.onSuccess === "mergeRow" && result?.row != null && tr) {
 			mergeRowFromResult(tr, ctx, result.row);
-		} else if ((action.onSuccess === "redraw" || (action.onSuccess === "mergeRow" && ! tr)) && ctx?.redraw && !ctx._released) {
+			handled = true;
+		} else if (refreshing) {
+			handled = refreshOwningDetail(ctx);
+		} else if (action.onSuccess === "navigate") {
+			const target = result?.navigateTo;
+			if (typeof target === "string" && target.startsWith("/") && ! hasUnsafeUrlChars(target) && isSameOriginUrl(target)) {
+				window.location.assign(target);
+				handled = true;
+			} else {
+				warn("Juneau view: a navigate action needs a same-origin navigateTo in its result; the table was redrawn instead.");
+				if (live) { ctx.redraw(); handled = true; }
+			}
+		} else if ((action.onSuccess === "redraw" || (action.onSuccess === "mergeRow" && ! tr)) && live) {
 			ctx.redraw();
+			handled = true;
 		}
-		return painted;
+		return { painted: painted, handled: handled };
+	}
+
+	/**
+	 * Reloads the row detail that hosts `ctx`'s table: redraws the PARENT table, whose draw handler re-opens every open
+	 * detail row on its active tab from freshly fetched row data (see reopenDetailRows), rebuilding the nested table
+	 * as part of that.  No new fetch path.  A table that is not inside a detail panel (or whose parent table is not
+	 * initialised) simply redraws itself, as `redraw` does.  The parent is resolved and checked on its own, so a
+	 * nested table that has already been released still refreshes through a live parent.  Returns whether anything was
+	 * redrawn.
+	 */
+	function refreshOwningDetail(ctx) {
+		const panel = ctx?.table?.closest ? ctx.table.closest(".juneau-view-detail-panel") : null;
+		const parentTable = panel?._juneauParentTr ? owningViewTable(panel._juneauParentTr) : null;
+		const pctx = parentTable?.__juneauCtx;
+		if (pctx?.redraw && ! pctx._released) {
+			pctx.redraw();
+			return true;
+		}
+		if (ctx?.redraw && ! ctx._released) {
+			ctx.redraw();
+			return true;
+		}
+		return false;
 	}
 
 	/**
@@ -17973,8 +18092,11 @@
 		ctx._modelDrawBound = true;
 		const own = function (e) { return !e || e.target === table; };
 		const rowsNow = function () {
+			// DataTables data rows only (they carry _DT_RowIndex).  A header, footer or empty-state tr is resolved through the
+			// nearest [data-dt-row] ancestor, which for a table nested in a detail panel is the parent's child row - an index
+			// this table may not hold, so row().data() throws.
 			return ownNodes(table, table, "tr").filter(function (tr) {
-				return tr.parentNode && !tr.classList?.contains(FOOT_ROW_CLASS) && !tr.classList?.contains(GROUP_ROW_CLASS) && !tr.querySelector("." + "juneau-view-detail-panel");
+				return tr.parentNode && tr._DT_RowIndex !== undefined && !tr.classList?.contains(FOOT_ROW_CLASS) && !tr.classList?.contains(GROUP_ROW_CLASS) && !tr.querySelector("." + "juneau-view-detail-panel");
 			}).map(function (tr) {
 				const k = tr.getAttribute(ROW_ID_ATTR);
 				return { key: k != null && k !== "" ? k : null, el: tr, data: rowDataForTr(ctx, tr) };

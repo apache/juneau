@@ -126,7 +126,6 @@ class PetstoreTwins_Test extends TestBase {
 	@Test void b02_flavorsHtml() throws Exception { assertFull("/console/dev/flavors/html"); }
 	@Test void b03_flavorsFreemarker() throws Exception { assertFull("/console/dev/flavors/freemarker"); }
 	@Test void b04_flavorsMustache() throws Exception { assertFull("/console/dev/flavors/mustache"); }
-	@Test void b05_petOrders() throws Exception { assertFull("/console/pets/1/orders"); }
 	@Test void b06_jobs() throws Exception { assertFull("/console/ops/jobs"); }
 
 	//-----------------------------------------------------------------------------------------------------------------

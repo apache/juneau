@@ -153,8 +153,8 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 			m("name", "refresh", "path", PAGE,
 				"actions", List.of(waitFor(READY),
 					m("evaluate", "window.__ready = 0; window.__cmds = [];"
-						+ " JuneauViews.bus.subscribe('data:orders', h => { if (h && h.status === 'ready') window.__ready++; });"
-						+ " JuneauViews.bus.subscribe('cmd:orders', p => window.__cmds.push(p.op + ':' + !!(p.options && p.options.clearCache)));"),
+						+ " JuneauViews.bus.subscribe('data:deals', h => { if (h && h.status === 'ready') window.__ready++; });"
+						+ " JuneauViews.bus.subscribe('cmd:deals', p => window.__cmds.push(p.op + ':' + !!(p.options && p.options.clearCache)));"),
 					pause(500),
 					m("evaluate", "window.__r0 = window.__ready;"
 						+ " fetch('/console/dev/dashboard/requests', {headers: {Accept: 'application/json'}}).then(x => x.json()).then(j => { window.__n0 = j.series; })"),
@@ -209,7 +209,7 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 					pause(600), waitFor(READY),
 					m("evaluate", "sessionStorage.setItem('mid', " + CHOICES + ")"),
 					m("click", ".jc-dash-presets button:nth-child(1)"),
-					m("fill", List.of(".jc-dash-rail input[type=search]", "t")),
+					m("fill", List.of(".jc-dash-rail input[type=search]", "e")),
 					pause(600), waitFor(READY),
 					m("evaluate", CHART + ".dispatchAction({type: 'dataZoom', start: 20, end: 80})"),
 					pause(1500),
@@ -251,7 +251,7 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 		assertString("7d:false|30d:true|YTD:false", query(c, "presets"));
 		assertString("2", String.valueOf(query(c, "utcInputs")));
 		assertString("Reason contains", query(c, "placeholder"));
-		assertString("damaged:true|late:true|lost:true|wrong-item:true", query(c, "choices"));
+		assertString("discounted:true|late:true|lost:true|stalled:true", query(c, "choices"));
 		assertEquals(true, query(c, "cardSection"));
 		assertEquals(true, query(c, "custom"));
 		assertString("0", String.valueOf(query(c, "errorBoxes")));
@@ -323,7 +323,7 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 		var failures = (List<?>) e.get("jsFailures");
 		assertFalse(failures.isEmpty(), "the source logged nothing for a failed load");
 		for (var f : failures)
-			assertTrue(String.valueOf(f).startsWith("[juneau-data] E-JS-62: data source 'orders' fetch failed: ")
+			assertTrue(String.valueOf(f).startsWith("[juneau-data] E-JS-62: data source 'deals' fetch failed: ")
 				|| String.valueOf(f).startsWith("[juneau-charts] E-JS-62: chart card 'daily' fetch failed: "), () -> "unexpected failure: " + f);
 	}
 
@@ -353,12 +353,12 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 	@Test void a10_stateRoundTripsThroughAReload() {
 		var c = assertClean(report, "roundtrip");
 		assertString("7d:true|30d:false|YTD:false", query(c, "presets"));
-		assertString("t", query(c, "search"));
+		assertString("e", query(c, "search"));
 		// late was unticked while all four were present, so it leaves the frame and stays as a greyed, unticked row.
-		assertString("damaged:true|late:false:missing|lost:true|wrong-item:true", query(c, "mid"));
+		assertString("discounted:true|late:false:missing|lost:true|stalled:true", query(c, "mid"));
 		// After the reload the unticked value is restored from the saved state, so late is still listed, unticked. The
-		// search then drops damaged from the frame, so it stays as a ticked, greyed row.
-		assertString("damaged:true:missing|late:false:missing|lost:true|wrong-item:true", query(c, "choices"));
+		// search then drops lost from the frame, so it stays as a ticked, greyed row.
+		assertString("discounted:true|late:false:missing|lost:true:missing|stalled:true", query(c, "choices"));
 		assertString("20-80", query(c, "zoom"));
 		assertString("1", String.valueOf(query(c, "savedV")));
 	}

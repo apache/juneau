@@ -33,7 +33,7 @@ import org.junit.jupiter.api.extension.*;
 /**
  * The petstore {@code typed} confirm renderer in the real browser: what the user must type (the row count, one
  * row's id, or a ribbon-hosted action's own id), the fail-closed refusal when there is nothing to type, Cancel and
- * Escape resolving false, and the Orders row Delete requiring its exact order id.
+ * Escape resolving false, and the Deals row Delete requiring its exact deal id.
  */
 @HookCovers({"rowActions", "dialogs"})
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
@@ -66,7 +66,7 @@ class PetstoreTypedConfirm_BrowserTest extends TestBase {
 			Map.of("evaluate", open(request))
 		);
 		actions.addAll(steps);
-		return Map.of("name", name, "path", "/console/orders", "actions", actions,
+		return Map.of("name", name, "path", "/console/deals", "actions", actions,
 			"queries", Map.of("log", "window.__log", "res", "window.__res", "warns", "window.__warns", "open", "!!document.querySelector('" + DLG + "')"));
 	}
 
@@ -114,16 +114,16 @@ class PetstoreTypedConfirm_BrowserTest extends TestBase {
 			theCase("escape", "{rows: [{id: 7}]}", List.of(
 				wait("document.querySelector('" + DLG + "')"),
 				Map.of("press", List.of(INPUT, "Escape")), wait(RES_FALSE))),
-			Map.of("name", "ordersDelete", "waitUntil", "load", "path", "/console/orders", "capture", "/console/orders/",
+			Map.of("name", "dealsDelete", "waitUntil", "load", "path", "/console/deals", "capture", "/console/deals/",
 				"actions", List.of(
 					Map.of("evaluate", SNAP),
-					wait("document.querySelector('#orders-body .juneau-view-action-trigger')"),
-					Map.of("click", "#orders-body .juneau-view-action-trigger"),
+					wait("document.querySelector('#deals-body .juneau-view-action-trigger')"),
+					Map.of("click", "#deals-body .juneau-view-action-trigger"),
 					Map.of("click", ".juneau-view-action-item[data-action-id=delete]"),
 					wait("document.querySelector('" + DLG + "')"), snap("start"),
 					Map.of("fill", List.of(INPUT, "not-the-id")), snap("wrong"),
 					// Type the id the dialog names in its own prompt, one character short, then exactly.
-					Map.of("evaluate", "(() => { const m = /'([^']+)'/.exec(document.querySelector('" + DLG + " h2').textContent); window.__id = m && m[1]; })()"),
+					Map.of("evaluate", "(() => { window.__id = document.querySelector('#deals-body tbody tr[data-juneau-row-id]').getAttribute('data-juneau-row-id'); })()"),
 					Map.of("evaluate", "(() => { const i = document.querySelector('" + DLG + " input'); i.value = window.__id.slice(0, -1); i.dispatchEvent(new Event('input')); })()"), snap("short"),
 					Map.of("evaluate", "(() => { const i = document.querySelector('" + DLG + " input'); i.value = window.__id; i.dispatchEvent(new Event('input')); })()"), snap("right"),
 					Map.of("click", CANCEL), wait("!document.querySelector('" + DLG + "')")),
@@ -186,14 +186,14 @@ class PetstoreTypedConfirm_BrowserTest extends TestBase {
 	@SuppressWarnings({
 		"unchecked" // requests is a JSON array of {url, method, postData}.
 	})
-	@Test void a07_ordersDeleteNeedsTheExactId() {
-		var c = assertClean(report, "ordersDelete");
+	@Test void a07_dealsDeleteNeedsTheExactId() {
+		var c = assertClean(report, "dealsDelete");
 		var id = (String) query(c, "id");
 		assertNotEmpty(id);
-		assertBean(log("ordersDelete", "start"), "label,disabled", "Type " + id + " to confirm,true");
-		assertBean(log("ordersDelete", "wrong"), "disabled", "true");
-		assertBean(log("ordersDelete", "short"), "disabled", "true");
-		assertBean(log("ordersDelete", "right"), "disabled", "false");
+		assertBean(log("dealsDelete", "start"), "label,disabled", "Type " + id + " to confirm,true");
+		assertBean(log("dealsDelete", "wrong"), "disabled", "true");
+		assertBean(log("dealsDelete", "short"), "disabled", "true");
+		assertBean(log("dealsDelete", "right"), "disabled", "false");
 		for (var r : (List<Map<String,Object>>) c.get("requests"))
 			assertNotEquals("DELETE", r.get("method"), "Cancel must not send the delete");
 	}

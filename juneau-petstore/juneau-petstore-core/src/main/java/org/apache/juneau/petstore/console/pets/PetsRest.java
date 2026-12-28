@@ -42,8 +42,7 @@ import org.apache.juneau.console.widgets.*;
 /**
  * The pets JSON endpoints (server-mode datatable query over BeanQuery, create/replace/delete, sell, stage, and the
  * per-pet feeds), the Pets and Sold pages, the add/edit dialog form, and the P4 pet pages: Summary (inline edit),
- * Photo, Orders (with a row detail, and one order selected at nav depth 4) and History, whose nav nodes the page
- * appends under {@code pets} as {@code p<petId>} and {@code o<orderId>}.  The Pending changes page is the
+ * Photo and History, whose nav nodes the page appends under {@code pets} as {@code p<petId>}.  The Pending changes page is the
  * {@link ChangesRest} child.
  *
  * <h2 class='section'>Example:</h2>
@@ -76,7 +75,7 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	private static final long serialVersionUID = 1L;
 
 	/** The P4 tabs, in nav order. */
-	private static final List<String> TABS = List.of("summary", "photo", "orders", "history");
+	private static final List<String> TABS = List.of("summary", "photo", "deals", "history");
 
 	@SuppressWarnings({
 		"java:S1948" // Servlets are nominally Serializable, but these REST resources are never serialized.
@@ -133,18 +132,6 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	}
 
 	/**
-	 * The Orders tab of the pet row detail: one pet's orders, by id.
-	 *
-	 * @param petId The pet id.
-	 * @return The orders.
-	 * @throws NotFound If {@code petId} is missing or names no pet.
-	 */
-	@RestGet(path="/orders/rows")
-	public List<Order> scopedOrderRows(@Query("petId") Long petId) {
-		return orderRows(requireScope(petId));
-	}
-
-	/**
 	 * The History tab of the pet row detail: one pet's audit rows, oldest first.
 	 *
 	 * @param petId The pet id.
@@ -154,6 +141,19 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	@RestGet(path="/history/rows")
 	public List<AuditEntry> scopedHistoryRows(@Query("petId") Long petId) {
 		return historyRows(requireScope(petId));
+	}
+
+	/**
+	 * The Deals tab of the pet row detail: the deals that carry a line for this pet, by id.
+	 *
+	 * @param petId The pet id.
+	 * @return The distinct deals, by id.
+	 * @throws NotFound If {@code petId} is missing or names no pet.
+	 */
+	@RestGet(path="/deals/rows")
+	public List<Deal> scopedDealRows(@Query("petId") Long petId) {
+		var id = requireScope(petId);
+		return store().linesByPet(id).stream().map(DealLine::getDealId).distinct().sorted().map(store()::getDeal).filter(Objects::nonNull).toList();
 	}
 
 	private long requireScope(Long petId) {
@@ -351,17 +351,6 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 
 	/**
 	 * @param id The pet id.
-	 * @return This pet's orders (the related list), by id.
-	 * @throws NotFound If the pet does not exist.
-	 */
-	@RestGet(path="/{id}/orders/rows")
-	public List<Order> orderRows(@Path("id") long id) {
-		require(id);
-		return store().getOrders().stream().filter(x -> x.getPetId() == id).sorted(Comparator.comparingLong(Order::getId)).toList();
-	}
-
-	/**
-	 * @param id The pet id.
 	 * @return The audit rows for this pet, oldest first.
 	 * @throws NotFound If the pet does not exist.
 	 */
@@ -402,19 +391,29 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	}
 
 	/**
-	 * P4 at nav depth 4: the Orders tab with one of this pet's orders selected.
+	 * P4, the Deals tab with one deal selected.
 	 *
-	 * @param req The request.
-	 * @param res The response.
+	 * @param req The request (viewer roles).
+	 * @param res The response (404 status for the not-found card).
 	 * @param id The pet id.
-	 * @param orderId The order id.
-	 * @return The Orders tab with the order card, or the not-found card with a 404 status if the pet does not exist.
-	 * @throws NotFound If the order does not exist or is not this pet's.
+	 * @param dealId The deal id.
+	 * @return The tab page, or the not-found card with a 404 status.
+	 * @throws NotFound If the deal does not exist or has no line for this pet.
 	 */
-	@RestGet(path="/{id}/orders/{orderId}")
-	public View detailOrder(RestRequest req, RestResponse res, @Path("id") long id, @Path("orderId") long orderId) {
-		// An unknown pet gets the not-found card, not the order 404.
-		return petPage(req, res, id, "orders", store().getPet(id) == null ? null : requireOrder(id, orderId));
+	@RestGet(path="/{id}/deals/{dealId}")
+	public View detailDeal(RestRequest req, RestResponse res, @Path("id") long id, @Path("dealId") long dealId) {
+		// An unknown pet gets the not-found card, not the deal 404.
+		return petPage(req, res, id, "deals", store().getPet(id) == null ? null : requireDeal(id, dealId));
+	}
+
+	/**
+	 * @param id The pet id.
+	 * @return This pet's deals (the related list), by id.
+	 * @throws NotFound If the pet does not exist.
+	 */
+	@RestGet(path="/{id}/deals/rows")
+	public List<Deal> dealRows(@Path("id") long id) {
+		return scopedDealRows(id);
 	}
 
 	/**
@@ -427,45 +426,34 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 		return List.of(require(id));
 	}
 
-	/**
-	 * The Orders tab's row-detail GET.
-	 *
-	 * @param id The pet id.
-	 * @param orderId The order id.
-	 * @return {@code {contractVersion, fields}} (see {@link RowDetail#response(Object)}).
-	 * @throws NotFound If the order does not exist or is not this pet's.
-	 */
-	@RestGet(path="/{id}/orders/{orderId}/detail")
-	public JsonMap orderDetail(@Path("id") long id, @Path("orderId") long orderId) {
-		return RowDetail.response(requireOrder(id, orderId));
-	}
-
-	private View petPage(RestRequest req, RestResponse res, long id, String tab, Order order) {
+	private View petPage(RestRequest req, RestResponse res, long id, String tab, Deal deal) {
 		var p = store().getPet(id);
 		if (p == null) {
 			// A View, not a thrown NotFound, so the not-found card renders inside the chrome.
 			res.setStatus(404);
 			return FreemarkerView.of("pet-not-found.ftlh").attr("message", f("Unknown pet '%s'", id));
 		}
-		// Node ids must start with a letter, so the pet node is p<id> and the order node o<id>.
-		var nav = order == null ? f("pets/p%s/%s", id, tab) : f("pets/p%s/orders/o%s", id, order.getId());
+		// Node ids must start with a letter, so the pet node is p<id>.
+		var nav = deal == null ? f("pets/p%s/%s", id, tab) : f("pets/p%s/%s/d%s", id, tab, deal.getId());
 		// The API's CSRF token, published by the console boundary on allowed requests; absent means the upload form renders without one.
 		var servletReq = req.getHttpServletRequest();
 		var apiCsrf = servletReq.getAttribute(PetstoreApiBoundary.TOKEN_ATTRIBUTE) instanceof String s ? s : null;
 		if (builder(req))
-			return twin(req, PetsPageBuilders.pet(p, tab, nav, order, ConsoleWrites.roles(req), apiCsrf));
+			return twin(req, PetsPageBuilders.pet(p, tab, nav, deal, ConsoleWrites.roles(req), apiCsrf));
 		var v = FreemarkerView.of("pet.ftlh").attr("pet", p).attr("tab", tab).attr("activeNav", nav)
 			.attr("pageTitle", p.getName()).attr("roles", ConsoleWrites.roles(req));
+		if (deal != null)
+			v = v.attr("deal", deal);
 		if (apiCsrf != null)
 			v = v.attr("apiCsrf", apiCsrf);
-		return order == null ? v : v.attr("order", order);
+		return v;
 	}
 
-	private Order requireOrder(long id, long orderId) {
-		var o = store().getOrder(orderId);
-		if (o == null || o.getPetId() != id)
-			throw new NotFound("Unknown order '%s'", orderId);
-		return o;
+	private Deal requireDeal(long id, long dealId) {
+		var d = store().getDeal(dealId);
+		if (d == null || store().linesByPet(id).stream().noneMatch(l -> l.getDealId() == dealId))
+			throw new NotFound("Unknown deal '%s'", dealId);
+		return d;
 	}
 
 	/**

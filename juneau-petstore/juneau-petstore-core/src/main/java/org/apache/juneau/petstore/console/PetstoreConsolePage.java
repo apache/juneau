@@ -19,17 +19,22 @@ package org.apache.juneau.petstore.console;
 import java.util.*;
 
 import org.apache.juneau.commons.inject.*;
+import org.apache.juneau.console.*;
+import org.apache.juneau.console.datatables.*;
+import org.apache.juneau.console.freemarker.*;
+import org.apache.juneau.console.views.*;
 import org.apache.juneau.marshall.cp.*;
 import org.apache.juneau.petstore.console.dev.*;
+import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.server.*;
-import org.apache.juneau.console.datatables.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.apache.juneau.rest.server.staticfile.*;
 import org.apache.juneau.rest.server.view.*;
 import org.apache.juneau.rest.server.view.freemarker.*;
-import org.apache.juneau.console.freemarker.*;
-import org.apache.juneau.console.views.*;
+
+import freemarker.template.Configuration;
+import freemarker.template.TemplateMethodModelEx;
 
 /**
  * Base class for every petstore console page resource: registers the console FreeMarker mixin with
@@ -76,12 +81,32 @@ public abstract class PetstoreConsolePage extends BasicRestServlet {
 	/**
 	 * Renders a builder-twin page, marked with {@link #PAGE_HEADER}.
 	 *
+	 * <p>
+	 * A page in a language other than English also carries the adopter's {@code petstore.} strings.  English pages
+	 * carry none: the labels are already in the spec, so the strings would only repeat the base bundle.
+	 *
 	 * @param req The request.
 	 * @param spec The page spec.
 	 * @return The view.
 	 */
 	public static View twin(RestRequest req, PageSpec spec) {
-		return spec.stringPrefixes("petstore.").header(PAGE_HEADER, "builder").view(req);
+		if (! Locale.ROOT.equals(ConsoleLocale.bundleLocale(ConsoleLocale.resolve(req))))
+			spec.stringPrefixes("petstore.");
+		return spec.header(PAGE_HEADER, "builder").view(req);
+	}
+
+	/**
+	 * The page labels in the request's language.
+	 *
+	 * <p>
+	 * Each label is a key of the {@code PetstoreConsoleResource} bundle; a language without the key shows the English
+	 * text from the base bundle.
+	 *
+	 * @param req The request.
+	 * @return The label lookup.
+	 */
+	public static Labels labels(RestRequest req) {
+		return Labels.of(Messages.of(PetstoreConsoleResource.class).forLocale(ConsoleLocale.bundleLocale(ConsoleLocale.resolve(req))));
 	}
 
 	@SuppressWarnings({
@@ -113,10 +138,32 @@ public abstract class PetstoreConsolePage extends BasicRestServlet {
 	@Bean
 	public FreemarkerMixin freemarker() {
 		// assetUrl('/console/petstore.js') versions the shared page script served by PetstoreConsoleResource.
-		return ConsoleFreemarkerMixin.create().basePath(TEMPLATES).chromeTemplate("base.ftlh")
+		return new LabelledMixin(ConsoleFreemarkerMixin.create().basePath(TEMPLATES).chromeTemplate("base.ftlh")
 			.adopterAssets(PetstoreConsolePage.class.getClassLoader(), "org/apache/juneau/petstore")
 			.cardType(new InventoryGaugeCardType()).requirePacks("charts")
-			.registerToolkitPack(exportPack()).build();
+			.registerToolkitPack(exportPack()));
+	}
+
+	/** The name of the template method that looks a label up in the request language, as in {@code petstoreLabel('petstore.deals.nav')}. */
+	static final String LABEL_METHOD = "petstoreLabel";
+
+	/** The console mixin, plus the {@code label(key)} template method that the nav in {@code base.ftlh} uses. */
+	private static final class LabelledMixin extends ConsoleFreemarkerMixin {
+
+		LabelledMixin(ConsoleFreemarkerMixin.Builder builder) {
+			super(builder);
+		}
+
+		@Override /* ConsoleFreemarkerMixin */
+		public Configuration resolveConfiguration(RestRequest req) {
+			var cfg = super.resolveConfiguration(req);
+			if (cfg.getSharedVariable(LABEL_METHOD) == null)
+				cfg.setSharedVariable(LABEL_METHOD, (TemplateMethodModelEx)args -> {
+					var current = FreemarkerRenderScope.request();
+					return (current == null ? Labels.root() : labels(current)).text(String.valueOf(args.get(0)));
+				});
+			return cfg;
+		}
 	}
 
 	/** Vendored export libraries behind the {@code datatables-export} pack, in load order. */

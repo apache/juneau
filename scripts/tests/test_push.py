@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import builtins
+import contextlib
 import hashlib
 import importlib.util
 import inspect
@@ -52,6 +53,7 @@ import re
 import shutil
 import subprocess
 import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -1796,6 +1798,59 @@ class TestCoverageSummaryNeverFails:
         monkeypatch.setattr(push_module, "coverage_summary", lambda *a, **k: "coverage: no data")
         push_module.say_coverage(Path("."), Path("."))
         assert lines == ["\ncoverage: no data"]
+
+    @pytest.mark.parametrize("line, summary", [
+        ("📊 coverage: branch 91%, instruction 95% (data from 2026-12-27 12:12, under 1 hour old; "
+         "last-known, push does not re-run the suite)",
+         "coverage: branch 91%, instruction 95% (data from 2026-12-27 12:12, under 1 hour old; "
+         "last-known, push does not re-run the suite)"),
+        ("📊 coverage: branch 78%, instruction 85% (data from 2026-12-20 09:14, 7 days old; "
+         "last-known, push does not re-run the suite)",
+         "coverage: branch 78%, instruction 85% (data from 2026-12-20 09:14, 7 days old; "
+         "last-known, push does not re-run the suite)"),
+        ("coverage: no data (no jacoco.exec files under target/; run the Java tests first)",
+         "coverage: no data (no jacoco.exec files under target/; run the Java tests first)"),
+    ], ids=["fresh", "stale", "no-data"])
+    def test_say_coverage_under_a_console_draws_a_coverage_row(self, push_module, monkeypatch, line, summary):
+        lines = _said(push_module, monkeypatch)
+        monkeypatch.setattr(push_module, "coverage_summary", lambda *a, **k: line)
+        monkeypatch.setattr(push_module, "console_active", lambda: True)
+        rows = []
+
+        class FakeRow:
+            summary = None
+
+        @contextlib.contextmanager
+        def fake_row(step_id, title, *, label=None):
+            row = FakeRow()
+            yield row
+            rows.append((step_id, title, label, row.summary))
+
+        fake_run = types.SimpleNamespace(row=fake_row)
+        monkeypatch.setattr(push_module._juneau, "load", lambda: (fake_run,))
+        push_module.say_coverage(Path("."), Path("."))
+        assert lines == [f"\n{line}"]
+        assert rows == [("coverage", "Coverage", "Coverage", summary)]
+
+    def test_say_coverage_in_plain_mode_draws_no_row(self, push_module, monkeypatch):
+        _said(push_module, monkeypatch)
+        monkeypatch.setattr(push_module, "coverage_summary", lambda *a, **k: "coverage: no data")
+        monkeypatch.setattr(push_module, "console_active", lambda: False)
+        monkeypatch.setattr(push_module._juneau, "load", lambda: pytest.fail("no row expected"))
+        push_module.say_coverage(Path("."), Path("."))
+
+    @pytest.mark.parametrize("console, no_coverage, dry_run, test_only, expected", [
+        (True, False, False, False, True), (False, False, False, False, False), (True, True, False, False, False),
+        (True, False, True, False, False), (True, False, False, True, False)],
+        ids=["console", "plain", "no-coverage", "dry-run", "test-only"])
+    def test_plan_ends_with_the_coverage_row_only_when_it_will_run(self, push_module, tmp_path, console, no_coverage,
+                                                                   dry_run, test_only, expected):
+        args = argparse.Namespace(test_only=test_only, tracker_audit=False, skip_tests=True, no_coverage=no_coverage,
+                                  dry_run=dry_run)
+        ids = [i for i, _ in push_module.push_plan(args, tmp_path, console)]
+        assert ("coverage" in ids) is expected
+        if expected:
+            assert ids[-2:] == ["push", "coverage"]
 
 
 def test_no_coverage_flag_is_wired(push_module, monkeypatch):

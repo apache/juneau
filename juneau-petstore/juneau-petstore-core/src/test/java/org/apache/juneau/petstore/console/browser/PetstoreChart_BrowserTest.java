@@ -76,8 +76,8 @@ class PetstoreChart_BrowserTest extends TestBase {
 					// Switcher views are built on first selection, so select each before reading its chart.
 					Map.of("evaluate", select("store-sw", "revenue")),
 					Map.of("waitFor", drawn("revenue-chart")),
-					Map.of("evaluate", select("store-sw", "orders")),
-					Map.of("waitFor", drawn("orders-trend")),
+					Map.of("evaluate", select("store-sw", "deals")),
+					Map.of("waitFor", drawn("deals-trend")),
 					Map.of("evaluate", select("store-sw", "pets.species")),
 					Map.of("waitFor", drawn("by-species")),
 					Map.of("evaluate", select("store-sw", "pets.status")),
@@ -89,7 +89,7 @@ class PetstoreChart_BrowserTest extends TestBase {
 					Map.of("waitFor", "!!document.querySelector('.jc-logo-symbol use')")),
 				"queries", Map.ofEntries(
 					Map.entry("logoHref", "document.querySelector('.jc-logo-symbol use').getAttribute('href')"),
-					Map.entry("trend", option("orders-trend") + ".series.map(function (s) { return s.name; })"),
+					Map.entry("trend", option("deals-trend") + ".series.map(function (s) { return s.name; })"),
 					Map.entry("speciesType", option("by-species") + ".series[0].type"),
 					Map.entry("statusType", option("by-status") + ".series[0].type"),
 					Map.entry("live", "window.JuneauConsole.charts.__liveCount()"),
@@ -135,11 +135,11 @@ class PetstoreChart_BrowserTest extends TestBase {
 
 	@Test void a01_storeChartsDraw() {
 		var c = assertClean(report, "store");
-		assertList(query(c, "trend"), "Placed", "Delivered");
+		assertList(query(c, "trend"), "Created", "Won");
 		assertString("pie", query(c, "speciesType"));
 		assertString("bar", query(c, "statusType"));
-		// Revenue, orders and the three pets views: a view the switcher has built stays alive when hidden.
-		assertEquals(5, ((Number)query(c, "live")).intValue());
+		// Revenue, deals and the three pets views: a view the switcher has built stays alive when hidden.
+		assertEquals(6, ((Number)query(c, "live")).intValue());
 	}
 
 	@Test void a02_headerDrawsThePawPrintLogo() {

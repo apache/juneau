@@ -40,6 +40,14 @@ import org.junit.jupiter.api.*;
  */
 class JsonTokenReaderCoverage_Test extends TestBase {
 
+	private static final JsonParser COMMENTS = JsonParser.create().allowComments().build();
+
+	private static void drainComments(String json) throws Exception {
+		try (var r = COMMENTS.readTokens(json)) {
+			while (r.next() != TokenType.END_OF_STREAM) { /* drain */ }
+		}
+	}
+
 	private static void drain(String json) throws Exception {
 		try (var r = JsonParser.DEFAULT.readTokens(json)) {
 			while (r.next() != TokenType.END_OF_STREAM) {
@@ -320,7 +328,7 @@ class JsonTokenReaderCoverage_Test extends TestBase {
 		}
 
 		@Test void e02_blockComments() throws Exception {
-			try (var r = JsonParser.DEFAULT.readTokens("/* lead */ [1, /* mid */ 2 /* trail */]")) {
+			try (var r = COMMENTS.readTokens("/* lead */ [1, /* mid */ 2 /* trail */]")) {
 				assertEquals(TokenType.START_ARRAY, r.next());
 				assertEquals(TokenType.VALUE_NUMBER, r.next());
 				assertEquals(TokenType.VALUE_NUMBER, r.next());
@@ -329,7 +337,7 @@ class JsonTokenReaderCoverage_Test extends TestBase {
 		}
 
 		@Test void e03_lineComments() throws Exception {
-			try (var r = JsonParser.DEFAULT.readTokens("// lead\n[1,// mid\n2]// trail")) {
+			try (var r = COMMENTS.readTokens("// lead\n[1,// mid\n2]// trail")) {
 				assertEquals(TokenType.START_ARRAY, r.next());
 				assertEquals(TokenType.VALUE_NUMBER, r.next());
 				assertEquals(TokenType.VALUE_NUMBER, r.next());
@@ -339,11 +347,11 @@ class JsonTokenReaderCoverage_Test extends TestBase {
 		}
 
 		@Test void e04_unterminatedBlockCommentRejected() {
-			assertThrowsWithMessage(ParseException.class, "Unterminated block comment", () -> drain("[1 /* unterminated"));
+			assertThrowsWithMessage(ParseException.class, "Unterminated block comment", () -> drainComments("[1 /* unterminated"));
 		}
 
 		@Test void e05_openEndedCommentRejected() {
-			assertThrowsWithMessage(ParseException.class, "Open ended comment", () -> drain("/x"));
+			assertThrowsWithMessage(ParseException.class, "Open ended comment", () -> drainComments("/x"));
 		}
 	}
 

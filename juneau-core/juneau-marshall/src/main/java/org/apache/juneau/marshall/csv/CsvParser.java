@@ -92,6 +92,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 		private CsvByteArrayCellFormat byteArrayFormat;
 		private boolean allowNestedStructures;
 		private String nullValue;
+		private String commentPrefix;
 
 		/**
 		 * Constructor, default settings.
@@ -113,6 +114,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 			byteArrayFormat = copyFrom.byteArrayFormat;
 			allowNestedStructures = copyFrom.allowNestedStructures;
 			nullValue = copyFrom.nullValue;
+			commentPrefix = copyFrom.commentPrefix;
 		}
 
 		/**
@@ -126,6 +128,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 			byteArrayFormat = copyFrom.byteArrayFormat;
 			allowNestedStructures = copyFrom.allowNestedStructures;
 			nullValue = copyFrom.nullValue;
+			commentPrefix = copyFrom.commentPrefix;
 		}
 
 		/**
@@ -136,6 +139,48 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 		 */
 		public Builder nullValue(String value) {
 			nullValue = value;
+			return this;
+		}
+
+		/**
+		 * Comment line prefix.
+		 *
+		 * <p>
+		 * When set, any physical line that begins with this prefix at the first column of a record is skipped, including
+		 * before the header row, between data rows, and after the last row.
+		 *
+		 * <h4 class='section'>Notes:</h4><ul>
+		 * 	<li class='note'>
+		 * 		Disabled by default.
+		 * 	<li class='note'>
+		 * 		The prefix must match at column 0.  Leading whitespace is not skipped, so <js>"  # x"</js> is a data row.
+		 * 	<li class='note'>
+		 * 		Text inside a quoted field is never treated as a comment, even if a line within a multi-line quoted field
+		 * 		starts with the prefix.  A prefix that appears after the first column of a row is data.
+		 * 	<li class='note'>
+		 * 		A prefix that starts with the delimiter (<js>','</js>) is allowed but is ambiguous with rows whose first cell is empty.
+		 * 	<li class='note'>
+		 * 		Comments end at the line terminator (LF, CRLF, or CR).  Inline (end-of-row) comments are not supported.
+		 * </ul>
+		 *
+		 * @param value
+		 * 	The comment prefix.
+		 * 	<br>Can be <jk>null</jk> or empty to disable comment lines (default).
+		 * 	<br>Cannot contain a CR or LF character, cannot start with a double-quote character, and cannot be longer
+		 * 	than 16 characters.
+		 * @return This object.
+		 * @throws IllegalArgumentException If the prefix is not valid.
+		 */
+		public Builder commentPrefix(String value) {
+			if (value != null && ! value.isEmpty()) {
+				if (value.indexOf('\r') >= 0 || value.indexOf('\n') >= 0)
+					throw new IllegalArgumentException("CSV comment prefix cannot contain a line terminator.");
+				if (value.charAt(0) == '"')
+					throw new IllegalArgumentException("CSV comment prefix cannot start with the quote character.");
+				if (value.length() > MAX_COMMENT_PREFIX_LENGTH)
+					throw new IllegalArgumentException("CSV comment prefix cannot be longer than " + MAX_COMMENT_PREFIX_LENGTH + " characters.");
+			}
+			commentPrefix = value == null || value.isEmpty() ? null : value;
 			return this;
 		}
 
@@ -166,7 +211,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
-			return HashKey.of(super.hashKey(), byteArrayFormat, allowNestedStructures, nullValue);
+			return HashKey.of(super.hashKey(), byteArrayFormat, allowNestedStructures, nullValue, commentPrefix);
 		}
 
 		@Override /* Overridden from Context.Builder<?> */
@@ -181,6 +226,9 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 
 
 	}
+
+	/** Maximum length of a comment prefix. */
+	static final int MAX_COMMENT_PREFIX_LENGTH = 16;
 
 	/** Default parser, all default settings.*/
 	public static final CsvParser DEFAULT = new CsvParser(create());
@@ -199,6 +247,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 	private final CsvByteArrayCellFormat byteArrayFormat;
 	private final boolean allowNestedStructures;
 	private final String nullValue;
+	private final String commentPrefix;
 
 	/**
 	 * Constructor.
@@ -210,6 +259,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 		byteArrayFormat = or(builder.byteArrayFormat, CsvByteArrayCellFormat.BASE64);
 		allowNestedStructures = builder.allowNestedStructures;
 		nullValue = or(builder.nullValue, "<NULL>");
+		commentPrefix = builder.commentPrefix;
 	}
 
 	/**
@@ -237,6 +287,15 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 	 */
 	public String getNullValue() {
 		return nullValue;
+	}
+
+	/**
+	 * Returns the comment line prefix.
+	 *
+	 * @return The comment prefix, or <jk>null</jk> if comment lines are not enabled.
+	 */
+	public String getCommentPrefix() {
+		return commentPrefix;
 	}
 
 	@Override /* Overridden from Context */

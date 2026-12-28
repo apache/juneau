@@ -33,13 +33,13 @@ import org.junit.jupiter.api.condition.*;
 import org.junit.jupiter.api.extension.*;
 
 /**
- * The Orders row actions end to end in the real browser: Approve shows only on a placed order and redraws the row
- * into an approved one, Cancel opens its server-built form dialog and sends the reason with its {@code DELETE}, and
- * Delete goes through the petstore {@code typed} confirm renderer before it deletes.  The renderer's own rules are in
+ * The Deals row actions end to end in the real browser: Stage opens its server-built form dialog and redraws the row
+ * into the new stage, Edit opens its form and sends the new name with its {@code PUT}, and Delete goes through the
+ * petstore {@code typed} confirm renderer before it deletes.  The renderer's own rules are in
  * {@link PetstoreTypedConfirm_BrowserTest}.  The table's View Settings dialog offers only the tabs the page's
  * {@code columnConfig.tabs} names (a per-view tab restriction), not the ribbon's tabs.
  */
-@Covers(value={"confirm-dialogs", "per-view-tab-restriction"}, pages="/console/orders")
+@Covers(value={"confirm-dialogs", "per-view-tab-restriction"}, pages="/console/deals")
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
 class PetstoreHooks_BrowserTest extends TestBase {
 
@@ -57,8 +57,13 @@ class PetstoreHooks_BrowserTest extends TestBase {
 	private static final String TYPED = "dialog.petstore-typed-confirm";
 	private static final String MENU_ITEMS = "[...document.querySelectorAll('.juneau-view-action-item')].map(b => b.dataset.actionId)";
 
+	// One far-future day for each deal, so the day directive leaves exactly that deal on the page.
+	private static final String DAY_STAGE = "2033-03-01";
+	private static final String DAY_EDIT = "2033-03-02";
+	private static final String DAY_DELETE = "2033-03-03";
+
 	private static String base;
-	private static long approved, cancelled, deleted;
+	private static long staged, edited, deleted;
 	private static Map<String,Map<String,Object>> report;
 
 	private static Map<String,Object> wait(String js) {
@@ -66,11 +71,11 @@ class PetstoreHooks_BrowserTest extends TestBase {
 	}
 
 	private static String row(long id) {
-		return "#orders-body tr[data-juneau-row-id='" + id + "']";
+		return "#deals-body tr[data-juneau-row-id='" + id + "']";
 	}
 
 	private static String wrote(String method, long id) {
-		return "(window.__writes || []).some(w => w.method === '" + method + "' && w.url.includes('/console/orders/" + id + "'))";
+		return "(window.__writes || []).some(w => w.method === '" + method + "' && w.url.includes('/console/deals/" + id + "'))";
 	}
 
 	/** Opens a row's action menu and records which actions it offers. */
@@ -90,44 +95,42 @@ class PetstoreHooks_BrowserTest extends TestBase {
 		return l;
 	}
 
+	private static String page(String day) {
+		return "/console/deals?state=day(" + day + ")";
+	}
+
 	@BeforeAll
 	static void probe() throws Exception {
 		base = PetstoreTestServer.awaitReady(server);
-		// One order to approve (the only placed one), and two others to cancel and to delete.
-		var ids = new ArrayList<Long>();
-		for (var o : new JsonList(get("/petstore/orders").body())) {
-			var m = (JsonMap)o;
-			if ("PLACED".equals(m.getString("status")) && approved == 0)
-				approved = m.getLong("id");
-			else
-				ids.add(m.getLong("id"));
-		}
-		ids.sort(null);
-		cancelled = ids.get(0);
-		deleted = ids.get(1);
-		report = runOnDefaultFilter("hooks", base, List.of(
-			Map.of("name", "approve", "path", "/console/orders",
-				"actions", concat(openMenu(approved),
-					Map.of("click", ".juneau-view-action-item[data-action-id=approve]"),
-					wait(wrote("POST", approved)),
-					Map.of("evaluate", "document.body.click()"),
-					wait("!document.querySelector('.juneau-view-action-item')"),
-					wait("document.querySelector(\"" + row(approved) + "\")?.textContent.toUpperCase().includes('APPROVED')"),
-					Map.of("click", row(approved) + " .juneau-view-action-trigger"),
-					wait("document.querySelector('.juneau-view-action-item')")),
-				"queries", Map.of("before", "window.__menu", "after", MENU_ITEMS, "writes", "window.__writes")),
-			Map.of("name", "cancel", "path", "/console/orders",
-				"actions", concat(openMenu(cancelled),
-					Map.of("click", ".juneau-view-action-item[data-action-id=cancel]"),
-					wait("document.querySelector('" + DLG + " [data-juneau-form-field=reason]')"),
+		staged = PetstoreTestServer.addDeal(base, null, "Hooks stage", DAY_STAGE);
+		// A deal needs a line before it can leave the lead stage.
+		PetstoreTestServer.consoleCall(base, "POST", "/console/deals/" + staged + "/lines", "{\"petId\":1,\"quantity\":1,\"unitPrice\":10}", null);
+		edited = PetstoreTestServer.addDeal(base, null, "Hooks edit", DAY_EDIT);
+		deleted = PetstoreTestServer.addDeal(base, null, "Hooks delete", DAY_DELETE);
+		report = run("hooks", base, List.of(
+			Map.of("name", "stage", "path", page(DAY_STAGE),
+				"actions", concat(openMenu(staged),
+					Map.of("click", ".juneau-view-action-item[data-action-id=stage]"),
+					wait("document.querySelector('" + DLG + " [data-juneau-form-field=stage]')"),
 					Map.of("evaluate", "window.__dialog = {title: document.querySelector('" + DLG + " .juneau-view-dialog-title').textContent,"
 						+ " fields: [...document.querySelectorAll('" + DLG + " [data-juneau-form-field]')].map(f => f.getAttribute('data-juneau-form-field'))}"),
-					Map.of("fill", List.of(DLG + " [data-juneau-form-field=reason]", "Customer changed their mind")),
+					Map.of("selectLabel", List.of(DLG + " [data-juneau-form-field=stage]", "Qualified")),
 					Map.of("click", DLG + " .juneau-view-dialog-confirm"),
-					wait(wrote("DELETE", cancelled)),
-					wait("!document.querySelector(\"" + row(cancelled) + "\")")),
+					wait(wrote("PUT", staged)),
+					wait("document.querySelector(\"" + row(staged) + "\")?.textContent.toUpperCase().includes('QUALIFIED')")),
+				"queries", Map.of("before", "window.__menu", "dialog", "window.__dialog", "writes", "window.__writes")),
+			Map.of("name", "edit", "path", page(DAY_EDIT),
+				"actions", concat(openMenu(edited),
+					Map.of("click", ".juneau-view-action-item[data-action-id=edit]"),
+					wait("document.querySelector('" + DLG + " [data-juneau-form-field=name]')"),
+					Map.of("evaluate", "window.__dialog = {title: document.querySelector('" + DLG + " .juneau-view-dialog-title').textContent,"
+						+ " fields: [...document.querySelectorAll('" + DLG + " [data-juneau-form-field]')].map(f => f.getAttribute('data-juneau-form-field'))}"),
+					Map.of("fill", List.of(DLG + " [data-juneau-form-field=name]", "Hooks renamed")),
+					Map.of("click", DLG + " .juneau-view-dialog-confirm"),
+					wait(wrote("PUT", edited)),
+					wait("document.querySelector(\"" + row(edited) + "\")?.textContent.includes('Hooks renamed')")),
 				"queries", Map.of("dialog", "window.__dialog", "writes", "window.__writes")),
-			Map.of("name", "delete", "path", "/console/orders",
+			Map.of("name", "delete", "path", page(DAY_DELETE),
 				"actions", concat(openMenu(deleted),
 					Map.of("click", ".juneau-view-action-item[data-action-id=delete]"),
 					wait("document.querySelector('" + TYPED + "')"),
@@ -137,10 +140,10 @@ class PetstoreHooks_BrowserTest extends TestBase {
 					wait(wrote("DELETE", deleted)),
 					wait("!document.querySelector(\"" + row(deleted) + "\")")),
 				"queries", Map.of("label", "window.__label", "writes", "window.__writes")),
-			Map.of("name", "settings", "path", "/console/orders",
+			Map.of("name", "settings", "path", "/console/deals",
 				"actions", List.of(
-					wait("document.querySelector('#orders-body .juneau-config-chooser-btn')"),
-					Map.of("click", "#orders-body .juneau-config-chooser-btn"),
+					wait("document.querySelector('#deals-body .juneau-config-chooser-btn')"),
+					Map.of("click", "#deals-body .juneau-config-chooser-btn"),
 					wait("document.querySelector('.juneau-config-dialog [role=tab]')")),
 				"queries", Map.of(
 					"tabs", "[...document.querySelectorAll('.juneau-config-dialog [role=tab]')].map(t => t.textContent.trim())",
@@ -162,47 +165,48 @@ class PetstoreHooks_BrowserTest extends TestBase {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// a - approve
+	// a - stage dialog
 	//-----------------------------------------------------------------------------------------------------------------
 
-	@Test void a01_approveShowsOnlyOnAPlacedOrder() {
-		var c = assertClean(report, "approve");
-		assertList(query(c, "before"), "approve", "cancel", "delete");
+	@Test void a01_theMenuOffersEditStageAndDeleteToAManager() {
+		var c = assertClean(report, "stage");
+		assertList(query(c, "before"), "edit", "stage", "delete");
 	}
 
-	@Test void a02_approveRedrawsTheRow() throws Exception {
-		var c = assertClean(report, "approve");
-		theWrite(c, "POST");
-		assertList(query(c, "after"), "deliver", "cancel", "delete");
-		assertString("APPROVED", new JsonMap(get("/petstore/orders/" + approved).body()).getString("status"));
+	@Test void a02_stageOpensTheServerForm() {
+		assertBean(query(assertClean(report, "stage"), "dialog"), "title,fields", "Change stage of 'Hooks stage',[stage,lostReason]");
+	}
+
+	@Test void a03_stageRedrawsTheRow() throws Exception {
+		theWrite(assertClean(report, "stage"), "PUT");
+		assertString("QUALIFIED", new JsonMap(get("/petstore/deals/" + staged).body()).getString("stage"));
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// b - cancel dialog
+	// b - edit dialog
 	//-----------------------------------------------------------------------------------------------------------------
 
-	@Test void b01_cancelOpensTheServerForm() {
-		assertBean(query(assertClean(report, "cancel"), "dialog"), "title,fields", "Cancel order '" + cancelled + "',[reason]");
+	@Test void b01_editOpensTheServerForm() {
+		assertBean(query(assertClean(report, "edit"), "dialog"), "title,fields", "Edit 'Hooks edit',[name,contactId,expectedClose,priority]");
 	}
 
-	@Test void b02_cancelSendsTheReason() throws Exception {
-		var w = theWrite(assertClean(report, "cancel"), "DELETE");
-		assertContains("Customer changed their mind", w.get("sent"));
-		assertContains("Cancelled order '" + cancelled + "'", w.get("body"));
-		assertEquals(404, get("/petstore/orders/" + cancelled).statusCode());
+	@Test void b02_editSendsTheNewName() throws Exception {
+		var w = theWrite(assertClean(report, "edit"), "PUT");
+		assertContains("Hooks renamed", w.get("sent"));
+		assertString("Hooks renamed", new JsonMap(get("/petstore/deals/" + edited).body()).getString("name"));
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
 	// c - typed confirm
 	//-----------------------------------------------------------------------------------------------------------------
 
-	@Test void c01_deleteAsksForTheOrderId() {
+	@Test void c01_deleteAsksForTheDealId() {
 		assertString("Type " + deleted + " to confirm", query(assertClean(report, "delete"), "label"));
 	}
 
 	@Test void c02_deleteDeletesOnceConfirmed() throws Exception {
 		theWrite(assertClean(report, "delete"), "DELETE");
-		assertEquals(404, get("/petstore/orders/" + deleted).statusCode());
+		assertEquals(404, get("/petstore/deals/" + deleted).statusCode());
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

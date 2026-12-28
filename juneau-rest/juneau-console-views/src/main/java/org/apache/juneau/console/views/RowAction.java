@@ -56,7 +56,7 @@ import org.apache.juneau.console.widgets.Op;
  * 		(see {@link #form(String) form}).  Blank/absent {@code form} is the confirm-only local path.</td></tr>
  * 	<tr><td>{@code present}</td><td>{@code page}|{@code dialog}|{@code inline}</td>
  * 		<td>How the action's form/confirmation is presented (see {@link Present}); {@code inline} keeps it out of the row menu.</td></tr>
- * 	<tr><td>{@code onSuccess}</td><td>{@code redraw}|{@code mergeRow}|{@code navigate}</td>
+ * 	<tr><td>{@code onSuccess}</td><td>{@code redraw}|{@code mergeRow}|{@code navigate}|{@code refreshDetail}</td>
  * 		<td>What the runtime does with a successful result (see {@link OnSuccess}).</td></tr>
  * 	<tr><td>{@code enabledWhen}</td><td>{@code [{field,op,value?,reason}, ...]}</td>
  * 		<td>Row-state disable-with-reason rules (see {@link #enabledWhen(String,Op,Object,String)}).</td></tr>
@@ -227,8 +227,7 @@ public class RowAction {
 	 * What the runtime does with a successful action result.
 	 *
 	 * <p>
-	 * Each constant carries the wire token emitted for the {@code onSuccess} field.  The behavior behind each
-	 * token is implemented by a later wave; this type freezes the vocabulary.
+	 * Each constant carries the wire token emitted for the {@code onSuccess} field.
 	 */
 	public enum OnSuccess {
 
@@ -238,8 +237,26 @@ public class RowAction {
 		/** Merge the returned row into the table in place. */
 		MERGE_ROW("mergeRow"),
 
-		/** Navigate away using the result. */
-		NAVIGATE("navigate");
+		/**
+		 * Navigate to the result's {@link ActionResult#navigateTo(String) navigateTo} path.
+		 *
+		 * <p>
+		 * The runtime moves the page only for a successful result that carries a same-origin {@code navigateTo}.
+		 * When the result carries none, or one that is not same-origin, the runtime logs one warning and redraws the
+		 * table, as {@link #REDRAW} does.
+		 */
+		NAVIGATE("navigate"),
+
+		/**
+		 * Refresh the row detail that hosts the action's table.
+		 *
+		 * <p>
+		 * An action in a nested table inside a row detail redraws the immediately owning table, which re-opens its open
+		 * detail rows on their active tab with fresh row data, so the detail's other tabs show the change as well.  For
+		 * a top-level owning table that reopens every open detail row.  An action that is not inside a row detail
+		 * redraws its own table, as {@link #REDRAW} does.
+		 */
+		REFRESH_DETAIL("refreshDetail");
 
 		private final String wire;
 
@@ -580,6 +597,14 @@ public class RowAction {
 	 * <b>Divergence from {@link #endpoint(String) endpoint}:</b> a blank/absent {@code form} is still the
 	 * confirm-only local path (no GET), not a {@code no-endpoint} refusal.  A token-less {@code form} is fetched
 	 * as declared.
+	 *
+	 * <p>
+	 * <b>Bulk actions:</b> the form also applies to a {@link BulkMode#AGGREGATE} bulk action.  It is fetched once
+	 * for the whole selection, so the URL must not carry a {@code {property}} token, and it is shown in the bulk
+	 * confirm dialog.  The values arrive in {@link BulkRequest#fields}.  A form forces the confirm dialog even when
+	 * {@code confirm} is <jk>false</jk>, and that dialog is always the built-in modal (a custom confirm renderer is
+	 * bypassed) so the form is validated before anything is posted.  A {@link BulkMode#PER_ROW} bulk action ignores
+	 * its {@code form}.
 	 *
 	 * @param value The new value.  Can be <jk>null</jk> or blank for a confirm-only dialog.
 	 * @return This object.

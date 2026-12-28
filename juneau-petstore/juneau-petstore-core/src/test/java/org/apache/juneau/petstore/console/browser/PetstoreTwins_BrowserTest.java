@@ -65,8 +65,8 @@ class PetstoreTwins_BrowserTest extends TestBase {
 	 * section has been selected in turn (otherwise the settled check below is vacuous for charts in unbuilt views).
 	 */
 	private static final Map<String,List<String>> SWITCHERS = Map.of(
-		"/console/store", List.of("store-sw:recent", "store-sw:revenue.chart", "store-sw:revenue.data", "store-sw:orders.chart",
-			"store-sw:orders.data", "store-sw:pets.species", "store-sw:pets.status", "store-sw:pets.treemap", "store-sw:hours", "store-sw:recent"),
+		"/console/store", List.of("store-sw:recent", "store-sw:revenue.chart", "store-sw:revenue.data", "store-sw:deals.chart",
+			"store-sw:deals.data", "store-sw:pets.species", "store-sw:pets.status", "store-sw:pets.treemap", "store-sw:hours", "store-sw:recent"),
 		"/console/ops/jobs", List.of("jobs-sw:jobs", "jobs-sw:species", "jobs-sw:groom", "jobs-sw:restock"),
 		"/console/dev/cards", List.of("cards-sw:available", "cards-sw:gauge", "cards-sw:prices", "cards-sw:toolbar", "cards-sw:how", "cards-sw:bands"));
 

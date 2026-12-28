@@ -226,6 +226,25 @@ class WritePermit_SelectionDef_BulkMutateDef_Test extends TestBase {
 		assertEquals(List.of(ok), b.actions);
 	}
 
+	@Test void d06_actions_aggregateModeWithFieldTokenInForm_throws() {
+		var bad = RowAction.create("move").label("Move").endpoint("/changes/move").form("/changes/{id}/move-form").bulkMode(RowAction.BulkMode.AGGREGATE);
+		var b = BulkMutateDef.create(WritePermit.forCapability("cap"), SelectionDef.create("id"));
+		var ex = assertThrows(IllegalArgumentException.class, () -> b.actions(bad));
+		assertEquals("Bulk action 'move' has mode 'aggregate' but its form URL '/changes/{id}/move-form' contains a {field} token; aggregate forms are fetched once for the whole selection.", ex.getMessage());
+	}
+
+	@Test void d07_actions_aggregateModeWithTokenlessForm_isAccepted() {
+		var ok = RowAction.create("move").label("Move").endpoint("/changes/move").form("/changes/move-form").bulkMode(RowAction.BulkMode.AGGREGATE);
+		var b = BulkMutateDef.create(WritePermit.forCapability("cap"), SelectionDef.create("id")).actions(ok);
+		assertEquals(List.of(ok), b.actions);
+	}
+
+	@Test void d08_actions_perRowModeWithFieldTokenInForm_isAccepted() {
+		var ok = RowAction.create("ack").label("Ack").endpoint("/changes/{id}/ack").form("/changes/{id}/ack-form");
+		var b = BulkMutateDef.create(WritePermit.forCapability("cap"), SelectionDef.create("id")).actions(ok);
+		assertEquals(List.of(ok), b.actions);
+	}
+
 	@Test void d05_actions_perRowModeWithFieldToken_isAccepted() {
 		var ok = RowAction.create("retry").label("Retry").endpoint("/changes/{id}/retry");
 		var b = BulkMutateDef.create(WritePermit.forCapability("cap"), SelectionDef.create("id")).actions(ok);

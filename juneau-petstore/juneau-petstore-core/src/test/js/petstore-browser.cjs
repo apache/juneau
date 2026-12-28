@@ -19,7 +19,7 @@
  * Petstore browser harness: node petstore-browser.cjs <cases.json>
  *
  * Input:  {baseUrl, snapshots, deviceScaleFactor?, cases:[{name, path, viewport?, deviceScaleFactor?, locale?, waitUntil?,
- *          initScript?, actions?, queries?, fetches?, capture?, allowFailedLoads?}]}
+ *          initScript?, headers?, actions?, queries?, fetches?, capture?, allowFailedLoads?}]}
  * Output (stdout): {cases:{<name>:{status, jsFailures, deprecations, queries, fetches, requests, downloads, timeouts, ms}}}
  *
  * Each action is one of:
@@ -47,6 +47,9 @@
  * Playwright sets navigator.language and the Accept-Language request header from it.  Screenshots are taken with animations disabled
  * and the caret hidden.  initScript is JS source run at the start of every document the
  * case opens, reloads included.
+ *
+ * headers is a name-to-value object sent with every request of the case, e.g. {Authorization: 'Bearer petstore-rep'} to
+ * browse as that demo user.
  *
  * allowFailedLoads drops Chromium's own "Failed to load resource" console errors, which a deliberate 401/404
  * fetch produces; the case then asserts the status itself.  Script errors are still recorded.
@@ -79,7 +82,8 @@ async function runCase(browser, input, c) {
 	const vp = Array.isArray(c.viewport) ? c.viewport : [1280, 900];
 	const context = await browser.newContext({ viewport: { width: vp[0], height: vp[1] }, acceptDownloads: true,
 		deviceScaleFactor: c.deviceScaleFactor || input.deviceScaleFactor || 1,
-		...(c.locale ? { locale: c.locale } : {}) });
+		...(c.locale ? { locale: c.locale } : {}),
+		...(c.headers ? { extraHTTPHeaders: c.headers } : {}) });
 	if (c.initScript) await context.addInitScript(c.initScript);
 	const page = await context.newPage();
 	const r = { status: 0, jsFailures: [], deprecations: [], queries: {}, fetches: {}, requests: [], downloads: {}, timeouts: [] };

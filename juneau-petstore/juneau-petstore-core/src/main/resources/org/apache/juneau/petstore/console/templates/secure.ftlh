@@ -18,15 +18,15 @@
 <div class="jc-prose">
 <p>This page is open. The API under <code>/console/dev/secure/api</code> is not: every call needs an
 <code>Authorization: Bearer &lt;token&gt;</code> header, checked by a fail-closed guard.</p>
-<p>Demo tokens: <code>petstore-user</code> (alice) and <code>petstore-admin</code> (admin). Anything else is a 401.</p>
-<pre><code>curl -H 'Authorization: Bearer petstore-user' http://localhost:10000/console/dev/secure/api/pets</code></pre>
+<p>Demo tokens: <code>petstore-rep</code> (rep01) and <code>petstore-admin</code> (admin). Anything else is a 401.</p>
+<pre><code>curl -H 'Authorization: Bearer petstore-rep' http://localhost:10000/console/dev/secure/api/pets</code></pre>
 </div>
 </@card>
 <@card id="try" title="Try it">
 <div class="jc-prose">
 <p>
 <button type="button" data-secure-call="none" data-secure-url="/console/dev/secure/api/whoami">Without a token</button>
-<button type="button" data-secure-call="petstore-user" data-secure-url="/console/dev/secure/api/whoami">With the demo token</button>
+<button type="button" data-secure-call="petstore-rep" data-secure-url="/console/dev/secure/api/whoami">With the demo token</button>
 <button type="button" data-secure-call="wrong-token" data-secure-url="/console/dev/secure/api/whoami">With a wrong token</button>
 </p>
 <pre><output id="secure-result" aria-live="polite"></output></pre>

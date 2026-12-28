@@ -215,7 +215,7 @@ class PendingChanges_Test extends TestBase {
 		var removed = s.getPet(2);
 		s.deletePet(2);
 		s.pendingChanges().apply(c.getId(), "a");
-		s.load(List.of(removed), List.of(), List.of(), List.of());
+		s.load(List.of(removed), List.of(), List.of(), List.of(), List.of(), List.of(), List.of());
 		var r = s.pendingChanges().retry(c.getId(), "a");
 		assertBean(r, "state,message", "APPLIED,<null>");
 		assertBean(s.getPet(2), "name", "Back");

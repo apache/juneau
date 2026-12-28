@@ -71,7 +71,7 @@ public class AuditEntry {
 	 */
 	public AuditEntry setActor(String value) { actor = value; return this; }
 
-	/** @return The entity kind: {@code "Pet"}, {@code "Order"}, {@code "User"} or {@code "Change"}. */
+	/** @return The entity kind: {@code "Pet"}, {@code "Account"}, {@code "Contact"}, {@code "Deal"}, {@code "Activity"} or {@code "Change"}. */
 	public String getEntity() { return entity; }
 
 	/**

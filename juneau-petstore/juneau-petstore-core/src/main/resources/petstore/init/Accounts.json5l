@@ -1,0 +1,15 @@
+// ***************************************************************************************************************************
+// * Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements.  See the NOTICE file *
+// * distributed with this work for additional information regarding copyright ownership.  The ASF licenses this file        *
+// * to you under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance            *
+// * with the License.  You may obtain a copy of the License at                                                              *
+// *                                                                                                                         *
+// *  http://www.apache.org/licenses/LICENSE-2.0                                                                             *
+// *                                                                                                                         *
+// * Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an  *
+// * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the License for the        *
+// * specific language governing permissions and limitations under the License.                                              *
+// ***************************************************************************************************************************
+{id:1, name:'Riverside Animal Shelter', industry:'SHELTER', tier:'GOLD', city:'Portland', region:'West', owner:'rep01', status:'ACTIVE', annualRevenue:850000, createdAt:'2026-03-02T09:00:00Z', lastActivityAt:'2026-09-24T15:30:00Z'}
+{id:2, name:'Happy Tails Breeders', industry:'BREEDER', tier:'SILVER', city:'Austin', region:'South', owner:'rep02', status:'ACTIVE', annualRevenue:420000, createdAt:'2026-04-11T10:15:00Z', lastActivityAt:'2026-09-22T11:00:00Z'}
+{id:3, name:'Maple Street Vet Clinic', industry:'VET_CLINIC', tier:'BRONZE', city:'Burlington', region:'Northeast', owner:'mgr01', status:'PROSPECT', annualRevenue:260000, createdAt:'2026-08-19T13:45:00Z', lastActivityAt:'2026-09-18T09:20:00Z'}

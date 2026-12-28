@@ -36,10 +36,12 @@ import org.apache.juneau.marshall.json5.*;
  * parser also reads plain JSONL input unchanged.
  *
  * <p>
- * Comment handling follows JSON5 line-by-line: a line that is blank or contains only a comment is
- * skipped (like a blank line); inline comments within a record's JSON are tolerated.  A
- * <c>/* &#42;/</c> block comment must open and close on the same physical line — block comments
- * cannot span record boundaries.
+ * Comments are always accepted (the <c>allowComments</c> setting on {@link org.apache.juneau.marshall.json.JsonParser.Builder#allowComments() JsonParser.Builder.allowComments()} has no effect here).
+ * A line that is blank or contains only a comment is skipped (like a blank line), and inline comments within a
+ * record are tolerated.  A <c>/* &#42;/</c> block comment may span several physical lines; the lines it covers are
+ * skipped, and text after the closing marker is parsed as part of the record it ends on.  A block comment that is
+ * still open at the end of the input raises a {@link org.apache.juneau.marshall.parser.ParseException ParseException}.  Records are single-line, so a block comment
+ * that opens inside a record and closes on a later line is not supported.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>

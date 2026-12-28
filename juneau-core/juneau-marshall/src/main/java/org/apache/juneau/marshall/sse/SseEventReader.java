@@ -211,10 +211,8 @@ public class SseEventReader implements Iterator<SseEvent>, Closeable {
 	}
 
 	private void processField(String line) {
-		if (line.charAt(0) == ':') {
-			haveAnyField = true;
+		if (line.charAt(0) == ':')
 			return;
-		}
 		String fieldName;
 		String fieldValue;
 		var colon = line.indexOf(':');

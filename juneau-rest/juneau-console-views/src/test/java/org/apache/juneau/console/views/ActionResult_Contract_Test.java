@@ -105,6 +105,37 @@ class ActionResult_Contract_Test extends TestBase {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
+	// navigateTo - the target of a navigate-on-success action
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Test void a09_navigateTo_serializesWhenSet() {
+		var json = Json.of(ActionResult.success(null).navigateTo("/console/deals/7"));
+		assertTrue(json.contains("\"navigateTo\":\"/console/deals/7\""), json);
+		assertEquals("/console/deals/7", ActionResult.success(null).navigateTo("/console/deals/7").navigateTo);
+	}
+
+	@Test void a10_navigateTo_omittedWhenUnset() {
+		for (var r : List.of(ActionResult.success(null), ActionResult.failure(), ActionResult.unknown())) {
+			var json = Json.of(r);
+			assertFalse(json.contains("navigateTo"), () -> "unset navigateTo leaked:\n" + json);
+		}
+		assertFalse(Json.of(ActionResult.success(null).navigateTo(null)).contains("navigateTo"));
+	}
+
+	@Test void a11_navigateTo_isAppendedAfterResultForm() {
+		var r = ActionResult.success(Map.of("id", "x")).replay(true).message("done").resultForm("/x/receipt").navigateTo("/x/next");
+		Map<?,?> actual = Json.to(Json.of(r), Map.class);
+		assertEquals(List.of("contractVersion", "outcome", "replay", "message", "row", "resultForm", "navigateTo"),
+			new ArrayList<>(actual.keySet()));
+		assertEquals("1", ActionResult.CONTRACT_VERSION);
+	}
+
+	@Test void a12_navigateTo_rejectsNonSameOriginPaths() {
+		for (var bad : List.of("https://other.example/x", "//other.example/x", "javascript:alert(1)", "deals/7", ""))
+			assertThrows(IllegalArgumentException.class, () -> ActionResult.success(null).navigateTo(bad), bad);
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
 	// Outcome discriminator + reserved async terminal states
 	//------------------------------------------------------------------------------------------------------------------
 

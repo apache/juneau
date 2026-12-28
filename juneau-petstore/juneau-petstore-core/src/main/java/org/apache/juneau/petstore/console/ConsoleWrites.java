@@ -22,11 +22,10 @@ import org.apache.juneau.commons.settings.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.petstore.auth.*;
 import org.apache.juneau.rest.server.*;
-import org.apache.juneau.rest.server.auth.*;
 
 /**
  * The console's write gate.  Console writes are open by default; with {@code -Dpetstore.secure=true} each one
- * needs the demo bearer token ({@link StubBearerTokenValidator#DEFAULT_TOKENS}).  Also names the audit actor.
+ * needs a demo bearer token ({@link StubBearerTokenValidator}), and the token's user decides the roles ({@link PetstoreRoles}).  Also names the audit actor.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
@@ -46,30 +45,33 @@ public final class ConsoleWrites {
 	private ConsoleWrites() {}
 
 	/**
-	 * The viewer's roles, for {@code <@facts>} and server-side omission of role-gated cards.
+	 * The viewer's roles, for {@code <@facts>}, server-side omission of role-gated cards and the write checks.
 	 *
 	 * <p>
-	 * Never an authorization check: writes still go through {@link #actor(RestRequest)}.  Independent of
-	 * {@code petstore.secure}.
+	 * Never an authorization check by itself: writes still go through {@link #actor(RestRequest)},
+	 * {@link #requireEdit(RestRequest, String)} or {@link #requireRole(RestRequest, String)}.
 	 *
 	 * @param req The request.
-	 * @return {@code ["admin"]} when the bearer token validates to the {@code admin} principal, else empty.
+	 * @return The roles of the bearer token's user ({@link PetstoreRoles#forUser(String, boolean)}).
+	 * @throws Unauthorized If the request carries a bearer token that is not known, whether or not {@code petstore.secure} is on.
 	 */
 	public static List<String> roles(RestRequest req) {
-		var user = user(req);
-		return "admin".equals(user) ? List.of("admin") : List.of();
+		return PetstoreRoles.forUser(currentUser(req), secure());
 	}
 
-	private static String user(RestRequest req) {
+	/**
+	 * The user named by the request's bearer token.
+	 *
+	 * @param req The request.
+	 * @return The principal name, or <jk>null</jk> when the request has no bearer token.
+	 * @throws Unauthorized If the request carries a bearer token that is not known, whether or not {@code petstore.secure} is on.
+	 */
+	public static String currentUser(RestRequest req) {
 		var auth = req.getHeaderParam("Authorization").asString().orElse(null);
 		var token = auth != null && auth.regionMatches(true, 0, "Bearer ", 0, 7) ? auth.substring(7).trim() : null;
 		if (token == null)
 			return null;
-		try {
-			return VALIDATOR.validate(token).getName();
-		} catch (@SuppressWarnings("unused") AuthenticationException e) {
-			return null; // Unknown token: treated as anonymous.
-		}
+		return VALIDATOR.validate(token).getName();
 	}
 
 	/**
@@ -77,13 +79,90 @@ public final class ConsoleWrites {
 	 *
 	 * @param req The request.
 	 * @return {@code "console:<user>"} when a valid bearer token is present, else {@code "console"}.
-	 * @throws Unauthorized If the gate is on and the token is missing or unknown.
+	 * @throws Unauthorized If the gate is on and the token is missing, or the token is not known.
 	 */
 	public static String actor(RestRequest req) {
-		var user = user(req);
+		var user = currentUser(req);
 		if (user == null && secure())
-			throw new Unauthorized("Console writes need the demo bearer token").setHeader("WWW-Authenticate", "Bearer realm=\"petstore\"");
+			throw unauthorized();
 		return user == null ? "console" : "console:" + user;
+	}
+
+	/**
+	 * Whether the caller may edit a record.
+	 *
+	 * @param req The request.
+	 * @param owner The record's owner.
+	 * @return <jk>true</jk> if {@link PetstoreRoles#canEdit(List, String, String)} holds for the caller.
+	 */
+	public static boolean canEdit(RestRequest req, String owner) {
+		return PetstoreRoles.canEdit(roles(req), currentUser(req), owner);
+	}
+
+	/**
+	 * Requires that the caller may edit a record.
+	 *
+	 * @param req The request.
+	 * @param owner The record's owner.
+	 * @throws Unauthorized If the gate is on and the request has no bearer token.
+	 * @throws Forbidden If the caller may not edit the record.
+	 */
+	public static void requireEdit(RestRequest req, String owner) {
+		var user = currentUser(req);
+		requireUser(user);
+		if (! PetstoreRoles.canEdit(PetstoreRoles.forUser(user, secure()), user, owner))
+			throw new Forbidden("%s cannot edit a deal owned by %s", who(user), owner);
+	}
+
+	/**
+	 * Requires that the caller holds a role.
+	 *
+	 * @param req The request.
+	 * @param role The required role, e.g. {@link PetstoreRoles#MANAGER}.
+	 * @throws Unauthorized If the gate is on and the request has no bearer token.
+	 * @throws Forbidden If the caller does not hold the role.
+	 */
+	public static void requireRole(RestRequest req, String role) {
+		var user = currentUser(req);
+		requireUser(user);
+		if (! PetstoreRoles.forUser(user, secure()).contains(role))
+			throw new Forbidden("%s needs the %s role", who(user), role);
+	}
+
+	private static void requireUser(String user) {
+		if (user == null && secure())
+			throw unauthorized();
+	}
+
+	private static Unauthorized unauthorized() {
+		return (Unauthorized)new Unauthorized("Console writes need the demo bearer token").setHeader("WWW-Authenticate", "Bearer realm=\"petstore\"");
+	}
+
+	/**
+	 * The roles of a principal name, for a caller that is not a request (a live-row subscriber).
+	 *
+	 * @param principal The principal name as the bus recorded it ({@code rep01} or {@code console:rep01}), or <jk>null</jk> when anonymous.
+	 * @return The roles ({@link PetstoreRoles#forUser(String, boolean)}); an anonymous principal follows {@code petstore.secure}.
+	 */
+	public static List<String> rolesOf(String principal) {
+		return PetstoreRoles.forUser(userOf(principal), secure());
+	}
+
+	/**
+	 * The bare user of a principal name.
+	 *
+	 * @param principal The principal name as the bus recorded it, or <jk>null</jk>.
+	 * @return The user without the {@code console:} prefix, or <jk>null</jk> when the principal is missing or blank.
+	 */
+	public static String userOf(String principal) {
+		if (principal == null)
+			return null;
+		var a = principal.replaceFirst("^console:?", "");
+		return a.isEmpty() ? null : a;
+	}
+
+	private static String who(String user) {
+		return user == null ? "anonymous" : user;
 	}
 
 	// Resolved on every call, so a changed setting (or a test override) takes effect immediately.

@@ -48,7 +48,7 @@ class SecureRest_Test extends TestBase {
 		var html = page(client(), "/console/dev/secure");
 		assertPage(html).isValid().hasActiveNav("dev", "secure").hasCardOrder("about", "try");
 		assertContainsAll(html,
-			"data-secure-call=\"none\"", "data-secure-call=\"petstore-user\"", "data-secure-call=\"wrong-token\"",
+			"data-secure-call=\"none\"", "data-secure-call=\"petstore-rep\"", "data-secure-call=\"wrong-token\"",
 			"id=\"secure-result\"", "/console/dev/secure/secure.js", "/console/dev/secure/api/whoami");
 	}
 
@@ -70,7 +70,7 @@ class SecureRest_Test extends TestBase {
 	}
 
 	@Test void b02_demoToken200() throws Exception {
-		json().get(API + "/pets").header("Authorization", "Bearer petstore-user").run()
+		json().get(API + "/pets").header("Authorization", "Bearer petstore-rep").run()
 			.assertStatus(200).assertContent().isContains("Mr. Frisky");
 	}
 
@@ -86,9 +86,9 @@ class SecureRest_Test extends TestBase {
 
 	@Test void b05_petByIdAndUnknown404() throws Exception {
 		var c = json();
-		assertBean(new JsonMap(c.get(API + "/pets/1").header("Authorization", "Bearer petstore-user").run()
+		assertBean(new JsonMap(c.get(API + "/pets/1").header("Authorization", "Bearer petstore-rep").run()
 			.assertStatus(200).getContent().asString()), "id,name", "1,Mr. Frisky");
-		c.get(API + "/pets/99999").header("Authorization", "Bearer petstore-user").run()
+		c.get(API + "/pets/99999").header("Authorization", "Bearer petstore-rep").run()
 			.assertStatus(404).assertContent().isContains("Unknown pet '99999'");
 	}
 

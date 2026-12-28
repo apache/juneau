@@ -83,6 +83,11 @@ public class Json5TokenReader extends JsonTokenReader {
 	// =================================================================================
 
 	@Override /* JsonTokenReader */
+	protected boolean allowsComments() {
+		return true;
+	}
+
+	@Override /* JsonTokenReader */
 	protected boolean allowsTrailingComma() {
 		return true;
 	}

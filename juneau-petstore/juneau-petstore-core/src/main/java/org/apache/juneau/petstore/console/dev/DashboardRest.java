@@ -39,10 +39,10 @@ import org.apache.juneau.rest.server.view.*;
  * Dashboard: the dashboard-chrome demo page, built with {@link DevPageBuilders#dashboard(String, int)} only.
  *
  * <p>
- * {@code ?variant=} picks how the {@code orders} source behaves ({@code ok}, {@code slow}, {@code truncated} or
+ * {@code ?variant=} picks how the {@code deals} source behaves ({@code ok}, {@code slow}, {@code truncated} or
  * {@code error}; {@code right} behaves as {@code ok} and puts the rail on the right) and {@code ?v=} sets the persist version.  {@code /series/<variant>} serves one CSV row per UTC day in
  * {@code [start, end)}, filtered by {@code reasons}, {@code q} and {@code lateOnly}; {@code /requests} counts the series
- * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Orders per day chart
+ * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Deals per day chart
  * is required, so it cannot be hidden).
  *
  * <h2 class='section'>Example:</h2>
@@ -64,7 +64,7 @@ public class DashboardRest extends PetstoreConsolePage {
 	static final AtomicInteger SERIES_REQUESTS = new AtomicInteger();
 
 	private static final List<String> VARIANTS = List.of("ok", "slow", "truncated", "error", "right");
-	private static final List<String> REASONS = List.of("late", "lost", "damaged", "wrong-item");
+	private static final List<String> REASONS = List.of("late", "lost", "stalled", "discounted");
 	private static final String[] WEEKDAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 	private static final LocalDate FIXED_START = LocalDate.of(2026, 9, 1);
 	private static final int FIXED_DAYS = 28;
@@ -86,7 +86,7 @@ public class DashboardRest extends PetstoreConsolePage {
 	}
 
 	/**
-	 * The {@code orders} source: {@code day,reason,orders}, one row per UTC day.
+	 * The {@code deals} source: {@code day,reason,deals}, one row per UTC day.
 	 *
 	 * @param req The request (for the repeated {@code reasons} parameter).
 	 * @param res The response.
@@ -120,7 +120,7 @@ public class DashboardRest extends PetstoreConsolePage {
 		res.setContentType("text/csv;charset=utf-8");
 		res.setHeader("X-Content-Type-Options", "nosniff");
 		var w = res.getWriter();
-		w.write("day,reason,orders\n");
+		w.write("day,reason,deals\n");
 		var half = "slow".equals(variant) ? rows.size() / 2 : rows.size();
 		for (var i = 0; i < rows.size(); i++) {
 			if (i == half && i > 0) {
@@ -140,7 +140,7 @@ public class DashboardRest extends PetstoreConsolePage {
 	}
 
 	/**
-	 * Orders by reason over a fixed 28 days, for the {@code by-reason} bar and the {@code share} donut.
+	 * Deals by reason over a fixed 28 days, for the {@code by-reason} bar and the {@code share} donut.
 	 *
 	 * @return One row per reason.
 	 */
@@ -150,15 +150,15 @@ public class DashboardRest extends PetstoreConsolePage {
 		REASONS.forEach(r -> totals.put(r, 0));
 		for (var i = 0; i < FIXED_DAYS; i++) {
 			var n = FIXED_START.plusDays(i).toEpochDay();
-			totals.merge(reason(n), orders(n), Integer::sum);
+			totals.merge(reason(n), deals(n), Integer::sum);
 		}
 		var l = new ArrayList<JsonMap>();
-		totals.forEach((r, o) -> l.add(JsonMap.of("reason", r, "orders", o)));
+		totals.forEach((r, o) -> l.add(JsonMap.of("reason", r, "deals", o)));
 		return l;
 	}
 
 	/**
-	 * Orders by weekday over the same fixed 28 days, for the {@code by-weekday} bar.
+	 * Deals by weekday over the same fixed 28 days, for the {@code by-weekday} bar.
 	 *
 	 * @return One row per weekday, Monday first.
 	 */
@@ -167,11 +167,11 @@ public class DashboardRest extends PetstoreConsolePage {
 		var totals = new int[7];
 		for (var i = 0; i < FIXED_DAYS; i++) {
 			var day = FIXED_START.plusDays(i);
-			totals[day.getDayOfWeek().getValue() - 1] += orders(day.toEpochDay());
+			totals[day.getDayOfWeek().getValue() - 1] += deals(day.toEpochDay());
 		}
 		var l = new ArrayList<JsonMap>();
 		for (var i = 0; i < 7; i++)
-			l.add(JsonMap.of("weekday", WEEKDAYS[i], "orders", totals[i]));
+			l.add(JsonMap.of("weekday", WEEKDAYS[i], "deals", totals[i]));
 		return l;
 	}
 
@@ -207,7 +207,7 @@ public class DashboardRest extends PetstoreConsolePage {
 			var n = day.toEpochDay();
 			var r = reason(n);
 			if ((reasons.isEmpty() || reasons.contains(r)) && (q == null || r.contains(q)) && (! lateOnly || "late".equals(r)))
-				out.add(day.atStartOfDay(ZoneOffset.UTC).toInstant() + "," + r + "," + orders(n) + "\n");
+				out.add(day.atStartOfDay(ZoneOffset.UTC).toInstant() + "," + r + "," + deals(n) + "\n");
 		}
 		return out;
 	}
@@ -216,7 +216,7 @@ public class DashboardRest extends PetstoreConsolePage {
 		return REASONS.get((int) Math.floorMod(epochDay, 4L));
 	}
 
-	private static int orders(long epochDay) {
+	private static int deals(long epochDay) {
 		return 10 + (int) Math.floorMod(epochDay * 7, 23L);
 	}
 

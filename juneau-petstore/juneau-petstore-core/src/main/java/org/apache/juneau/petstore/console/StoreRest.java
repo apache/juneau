@@ -16,7 +16,6 @@
  */
 package org.apache.juneau.petstore.console;
 
-import java.time.*;
 import java.util.*;
 import java.util.stream.*;
 
@@ -50,9 +49,11 @@ import org.apache.juneau.rest.server.view.freemarker.*;
  * </p>
  * <p class='bcode'>
  * 	GET /console/store                   the page
- * 	GET /console/store/recent-orders     the ten newest orders
- * 	GET /console/store/stats/daily       {day, placed, delivered} for each recent day
- * 	GET /console/store/stats/revenue     {day, revenue} for each recent day
+ * 	GET /console/store/recent-deals      the most recently created deals
+ * 	GET /console/store/stats/daily       {day, created, won} deals per day
+ * 	GET /console/store/stats/revenue     {day, revenue, trend} won deal amount per day
+ * 	GET /console/store/stats/pipeline    {stage, count} for each open stage
+ * 	GET /console/store/stats/won-species {species, total} won line totals
  * 	GET /console/store/stats/species     {species, count} for each species
  * 	GET /console/store/stats/status      {status, count} for each status
  * 	GET /console/store/stats/pets        {id, name, species, status} for each pet
@@ -70,74 +71,72 @@ public class StoreRest extends PetstoreConsolePage {
 
 	private static final long serialVersionUID = 1L;
 
+	private static final int RECENT = 50;
+
 	/**
-	 * Renders the Store page, with the quick-stat tile values computed from the store.
+	 * Renders the Store page.
 	 *
 	 * @param req The request; {@code ?builder} renders the builder twin.
 	 * @return The page view.
 	 */
 	@RestGet(path="/")
 	public View page(RestRequest req) {
+		// One aggregation per request; both render paths read the same tiles.
 		var qs = QuickStats.of(store());
 		if (builder(req))
 			return twin(req, StorePageBuilders.store(qs));
 		return FreemarkerView.of("store.ftlh")
-			.attr("qsAvailable", qs.available())
-			.attr("qsPending", qs.pending())
-			.attr("qsSold", qs.sold())
-			.attr("qsOrdersPlaced", qs.ordersPlaced())
-			.attr("qsOrdersApproved", qs.ordersApproved())
-			.attr("qsOrdersDelivered", qs.ordersDelivered())
-			.attr("qsPetTotal", qs.petTotal())
-			.attr("qsDeliveredTrend", qs.deliveredTrend())
-			.attr("qsDeliveredRecently", qs.deliveredRecently())
-			.attr("qsTrendDays", QuickStats.TREND_DAYS)
-			.attr("qsRevenueTrend", qs.revenueTrend())
-			.attr("qsRevenueThisWeek", qs.revenueThisWeek())
-			.attr("qsRevenueLastWeek", qs.revenueLastWeek());
+			.attr("qsAvailable", qs.available()).attr("qsPending", qs.pending()).attr("qsSold", qs.sold()).attr("qsPetTotal", qs.petTotal())
+			.attr("qsLead", qs.lead()).attr("qsQualified", qs.qualified()).attr("qsProposal", qs.proposal()).attr("qsNegotiation", qs.negotiation())
+			.attr("qsTrendDays", QuickStats.TREND_DAYS).attr("qsCreatedRecently", qs.createdRecently()).attr("qsCreatedTrend", qs.createdTrend())
+			.attr("qsRevenueThisWeek", qs.revenueThisWeek()).attr("qsRevenueLastWeek", qs.revenueLastWeek()).attr("qsRevenueTrend", qs.wonTrend());
 	}
 
-	/** @return The 10 most recent orders, by ship date then id, newest first. */
-	@RestGet(path="/recent-orders")
-	public List<Order> recentOrders() {
-		return store().getOrders().stream()
-			.sorted(Comparator.comparing(Order::getShipDate, Comparator.nullsFirst(Comparator.<String>naturalOrder())).thenComparingLong(Order::getId).reversed())
-			.limit(10).toList();
+	/** @return The most recently created deals, newest first, for the Recent deals table. */
+	@RestGet(path="/recent-deals")
+	public List<Deal> recentDeals() {
+		return store().getDeals().stream().sorted(Comparator.comparing(Deal::getCreatedAt, Comparator.nullsFirst(Comparator.reverseOrder())).thenComparing(Deal::getId, Comparator.reverseOrder())).limit(RECENT).toList();
 	}
 
-	/** @return 30 rows {@code {day, placed, delivered}} ending today, oldest first; an order counts on its ship date. */
+	/** @return One row {@code {day, created, won}} per day over the trend window, oldest first. */
 	@RestGet(path="/stats/daily")
 	public JsonList daily() {
-		var today = LocalDate.ofInstant(store().clock().instant(), ZoneOffset.UTC);
-		var placed = new HashMap<String,Integer>();
-		var delivered = new HashMap<String,Integer>();
-		for (var o : store().getOrders()) {
-			if (o.getStatus() == OrderStatus.DELIVERED)
-				delivered.merge(o.getShipDate(), 1, Integer::sum);
-			else
-				placed.merge(o.getShipDate(), 1, Integer::sum);
-		}
+		var created = QuickStats.createdCountPerDay(store(), QuickStats.TREND_DAYS);
+		var won = QuickStats.wonCountPerDay(store(), QuickStats.TREND_DAYS);
 		var rows = new JsonList();
-		for (var i = 29; i >= 0; i--) {
-			var day = today.minusDays(i).toString();
-			rows.add(JsonMap.of("day", day, "placed", placed.getOrDefault(day, 0), "delivered", delivered.getOrDefault(day, 0)));
+		created.forEach((day, n) -> rows.add(JsonMap.of("day", day, "created", n, "won", won.get(day))));
+		return rows;
+	}
+
+	/** @return One row {@code {day, revenue, trend}} per day over the trend window, oldest first; revenue is the sum of the won deal amounts and trend the trailing seven days. */
+	@RestGet(path="/stats/revenue")
+	public JsonList revenue() {
+		var perDay = QuickStats.wonPerDay(store(), QuickStats.TREND_DAYS);
+		var days = new ArrayList<>(perDay.keySet());
+		var rows = new JsonList();
+		for (var i = 0; i < days.size(); i++) {
+			var trend = new JsonList();
+			for (var j = Math.max(0, i - 6); j <= i; j++)
+				trend.add(perDay.get(days.get(j)));
+			rows.add(JsonMap.of("day", days.get(i), "revenue", perDay.get(days.get(i)), "trend", trend));
 		}
 		return rows;
 	}
 
-	/** @return 30 rows {@code {day, revenue}} ending today, oldest first; revenue sums the prices of the orders delivered on each ship date. */
-	@RestGet(path="/stats/revenue")
-	public JsonList revenueByDay() {
+	/** @return One row {@code {stage, count}} per open stage, in pipeline order. */
+	@RestGet(path="/stats/pipeline")
+	public JsonList pipeline() {
+		var counts = store().getDeals().stream().collect(Collectors.groupingBy(Deal::getStage, Collectors.counting()));
 		var rows = new JsonList();
-		for (var e : QuickStats.revenuePerDay(store(), 30).entrySet())
-			rows.add(JsonMap.of("day", e.getKey(), "revenue", e.getValue()));
-		// Each row also carries the trailing seven days (shorter at the start of the window) for the table's spark cell.
-		for (var i = 0; i < rows.size(); i++) {
-			var week = new ArrayList<Object>();
-			for (var j = Math.max(0, i - 6); j <= i; j++)
-				week.add(((JsonMap)rows.get(j)).get("revenue"));
-			((JsonMap)rows.get(i)).put("trend", week);
-		}
+		Arrays.stream(DealStage.values()).filter(DealStage::isOpen).forEach(s -> rows.add(JsonMap.of("stage", s.name(), "count", counts.getOrDefault(s, 0L))));
+		return rows;
+	}
+
+	/** @return One row {@code {species, total}} per species with won lines: the sum of the won line totals. */
+	@RestGet(path="/stats/won-species")
+	public JsonList wonSpecies() {
+		var rows = new JsonList();
+		QuickStats.wonBySpecies(store()).forEach((species, total) -> rows.add(JsonMap.of("species", species, "total", total)));
 		return rows;
 	}
 

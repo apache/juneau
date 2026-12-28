@@ -158,6 +158,7 @@ function mk(tableJson) {
 			const tr = env.el('tr');
 			tr.className = 'juneau-view-detail-row';
 			if (id != null) tr.dataset.juneauRowId = id;
+			tr._DT_RowIndex = drawn.length;   // DataTables stamps each data row it owns
 			const td = env.el('td');
 			td.className = 'juneau-view-detail-control';
 			tr.appendChild(td);
@@ -362,6 +363,31 @@ check('ribbon_stock_refresh_unchanged', () => {
 	w.page.on('activated', ev => acts.push(ev.source.id));
 	w.t.ribbon.item('mine').el.dispatch('click', {});
 	eq(acts, ['mine']);
+});
+check('draw_ignores_rows_datatables_cannot_resolve', () => {
+	// DataTables resolves a header, footer or empty-state tr through the closest [data-dt-row] ancestor; inside a detail
+	// panel that is the parent's child row, an index the nested table may not hold, so row().data() throws.  A draw must
+	// only look at DataTables' own data rows.
+	const w = mk({});
+	const headRow = w.env.el('tr');
+	const thead = w.env.el('thead');
+	thead.appendChild(headRow);
+	w.table.insertBefore(thead, w.tbody);
+	const row = w.dt.row;
+	const unresolvable = new Set([headRow]);
+	w.dt.row = tr => {
+		if (unresolvable.has(tr)) throw new TypeError("Cannot read properties of undefined (reading '_aData')");
+		return row(tr);
+	};
+	w.draw([]);
+	const emptyRow = w.env.el('tr');   // the "No data available" row of an empty table
+	unresolvable.add(emptyRow);
+	w.tbody.appendChild(emptyRow);
+	w.dt.fire('preDraw.dt', { target: w.table });
+	w.dt.fire('draw.dt', { target: w.table });
+	w.draw(['a', 'b']);
+	eq(w.errors, [], 'draw logged errors');
+	eq(w.t.rows.length, 2, 'row count');
 });
 check('table_loaded_event_count', () => {
 	const w = mk({});

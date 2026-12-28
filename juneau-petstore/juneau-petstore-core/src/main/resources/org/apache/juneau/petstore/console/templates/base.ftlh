@@ -31,8 +31,10 @@
 <@node id="sold" label="Sold" href="/console/pets/sold"/>
 <@node id="changes" label="Pending changes" href="/console/pets/changes"/>
 </@node>
-<@node id="orders" label="Orders" href="/console/orders"/>
-<@node id="users" label="Users" href="/console/users"/>
+<@node id="deals" label=(petstoreLabel??)?then(petstoreLabel("petstore.deals.nav"), "Deals") href="/console/deals"/>
+<@node id="accounts" label=(petstoreLabel??)?then(petstoreLabel("petstore.accounts.nav"), "Accounts") href="/console/accounts"/>
+<@node id="contacts" label=(petstoreLabel??)?then(petstoreLabel("petstore.contacts.nav"), "Contacts") href="/console/contacts"/>
+<@node id="activities" label=(petstoreLabel??)?then(petstoreLabel("petstore.activities.nav"), "Activities") href="/console/activities"/>
 <@node id="ops" label="Operations" href="/console/ops/jobs">
 <@node id="jobs" label="Jobs" href="/console/ops/jobs"/>
 <@node id="audit" label="Audit" href="/console/ops/audit"/>

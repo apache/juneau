@@ -24,7 +24,6 @@ import java.util.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.petstore.dto.*;
-import org.apache.juneau.petstore.dto.Order;
 import org.junit.jupiter.api.*;
 
 class PetStore_Test extends TestBase {
@@ -38,14 +37,13 @@ class PetStore_Test extends TestBase {
 		assertSize(9, s.getPets());
 	}
 
-	@Test void a02_seededOrdersLoaded() {
+	@Test void a02_seededCrmRowsLoaded() {
 		var s = new PetStore();
-		assertSize(3, s.getOrders());
-	}
-
-	@Test void a03_seededUsersLoaded() {
-		var s = new PetStore();
-		assertSize(3, s.getUsers());
+		assertSize(3, s.getAccounts());
+		assertSize(5, s.getContacts());
+		assertSize(3, s.getDeals());
+		assertSize(5, s.getDealLines());
+		assertSize(5, s.getActivities());
 	}
 
 	@Test void a04_seededPetByIdHasCorrectShape() {
@@ -54,14 +52,14 @@ class PetStore_Test extends TestBase {
 		assertBean(s.getPet(1L), "name,species,price,status", "Mr. Frisky,CAT,39.99,AVAILABLE");
 	}
 
-	@Test void a05_seededOrderById() {
+	@Test void a05_seededAccountById() {
 		var s = new PetStore();
-		assertBean(s.getOrder(101L), "id,petId,shipDate,status", "101,101,2018-01-01,PLACED");
+		assertBean(s.getAccount(1L), "id,name,tier,status", "1,Riverside Animal Shelter,GOLD,ACTIVE");
 	}
 
-	@Test void a06_seededUserByUsername() {
+	@Test void a06_seededDealById() {
 		var s = new PetStore();
-		assertBean(s.getUser("mwatson"), "username,firstName,lastName,userStatus", "mwatson,Marie,Watson,ACTIVE");
+		assertBean(s.getDeal(101L), "id,accountId,stage,lineCount", "101,1,PROPOSAL,2");
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
@@ -99,56 +97,34 @@ class PetStore_Test extends TestBase {
 		assertThrows(PetstoreNotFoundException.class, () -> s.deletePet(99999L));
 	}
 
-	//------------------------------------------------------------------------------------------------------------------
-	// c — orders CRUD
-	//------------------------------------------------------------------------------------------------------------------
-
-	@Test void c01_createOrder_assignsId() {
+	@Test void b06_updatePet_keepsStoredStock() {
 		var s = new PetStore();
-		var o = s.createOrder(new Order().setPetId(1L).setStatus(OrderStatus.PLACED));
-		assertNotEquals(0L, o.getId());
-		assertTrue(o.getId() > 103L); // greater than highest seeded id
-	}
-
-	@Test void c02_updateOrder_replacesContent() {
-		var s = new PetStore();
-		var o = s.getOrder(101L).setStatus(OrderStatus.DELIVERED);
-		s.updateOrder(o);
-		assertEquals(OrderStatus.DELIVERED, s.getOrder(101L).getStatus());
-	}
-
-	@Test void c03_deleteOrder_removes() {
-		var s = new PetStore();
-		s.deleteOrder(101L);
-		assertNull(s.getOrder(101L));
+		var d = s.createDeal(new Deal().setAccountId(1).setContactId(1).setName("Sale").setOwner("rep01"), List.of(), "rep01", false);
+		s.addLine(d.getId(), 1L, 1, null, null, "rep01", false);
+		s.setStage(d.getId(), DealStage.WON, null, "rep01");
+		assertEquals(0, s.getPet(1L).getStock());
+		s.updatePet(new Pet().setId(1L).setName("Renamed").setSpecies(Species.DOG).setStatus(PetStatus.SOLD));
+		assertEquals(0, s.getPet(1L).getStock());
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
-	// d — users CRUD
+	// c — pet stock
 	//------------------------------------------------------------------------------------------------------------------
 
-	@Test void d01_createUser_byUsername() {
+	@Test void c01_seededPetsHaveStockOfOne() {
 		var s = new PetStore();
-		s.createUser(new User().setUsername("newuser").setFirstName("New").setUserStatus(UserStatus.ACTIVE));
-		assertNotNull(s.getUser("newuser"));
+		s.getPets().forEach(p -> assertEquals(1, p.getStock()));
 	}
 
-	@Test void d02_createUser_duplicate_throws() {
+	@Test void c02_newPetDefaultsToStockOfOne() {
 		var s = new PetStore();
-		var u = new User().setUsername("mwatson").setUserStatus(UserStatus.ACTIVE);
-		assertThrows(IllegalArgumentException.class, () -> s.createUser(u));
+		assertEquals(1, s.createPet(new Pet().setName("Stocky").setSpecies(Species.DOG).setPrice(10f).setStatus(PetStatus.AVAILABLE)).getStock());
 	}
 
-	@Test void d03_updateUser_replacesContent() {
+	@Test void c03_updatePetKeepsStock() {
 		var s = new PetStore();
-		s.updateUser(s.getUser("mwatson").setFirstName("Mary"));
-		assertEquals("Mary", s.getUser("mwatson").getFirstName());
-	}
-
-	@Test void d04_deleteUser_removes() {
-		var s = new PetStore();
-		s.deleteUser("mwatson");
-		assertNull(s.getUser("mwatson"));
+		s.updatePet(s.getPet(1L).setStock(4));
+		assertEquals(4, s.getPet(1L).getStock());
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
@@ -183,29 +159,22 @@ class PetStore_Test extends TestBase {
 		assertBeans(s.getAudit(), "actor,entity,entityId,action,detail", "console:alice,Pet,1,UPDATE,Renamed");
 	}
 
-	@Test void e04_deleteOrder_audited() {
+	@Test void e04_deleteDeal_audited() {
 		var s = fixedStore();
-		s.deleteOrder(101, "api");
-		assertBeans(s.getAudit(), "entity,entityId,action", "Order,101,DELETE");
+		s.deleteDeal(101, "api");
+		assertBeans(s.getAudit(), "entity,entityId,action", "Deal,101,DELETE");
 	}
 
-	@Test void e04b_cancelOrder_reasonIsTheDetail() {
+	@Test void e05_createAccount_audited() {
 		var s = fixedStore();
-		s.deleteOrder(101, "console", "Out of stock");
-		assertBeans(s.getAudit(), "entity,entityId,action,detail", "Order,101,DELETE,cancelled: Out of stock");
-	}
-
-	@Test void e05_createUser_keyedByUsername() {
-		var s = fixedStore();
-		s.createUser(new User().setUsername("zed").setFirstName("Zed"), "console:admin");
-		assertBeans(s.getAudit(), "actor,entity,entityId,action,detail", "console:admin,User,zed,CREATE,zed");
+		var a = s.createAccount(new Account().setName("Zed Pets"), "console:admin");
+		assertBeans(s.getAudit(), "actor,entity,entityId,action,detail", "console:admin,Account," + a.getId() + ",CREATE,Zed Pets");
 	}
 
 	@Test void e06_failedMutationAppendsNothing() {
 		var s = fixedStore();
 		assertThrows(PetstoreNotFoundException.class, () -> s.deletePet(99_999));
-		var existing = s.getUser("mwatson");
-		assertThrows(IllegalArgumentException.class, () -> s.createUser(existing));
+		assertThrows(PetstoreConflictException.class, () -> s.deleteAccount(3));
 		assertEmpty(s.getAudit());
 	}
 
@@ -230,14 +199,16 @@ class PetStore_Test extends TestBase {
 		var s = fixedStore();
 		s.load(
 			List.of(new Pet().setId(700).setName("Loaded").setSpecies(Species.CAT).setStatus(PetStatus.SOLD)),
-			List.of(new Order().setId(900).setPetId(700).setStatus(OrderStatus.PLACED)),
-			List.of(new User().setUsername("loaded")),
+			List.of(new Account().setId(900).setName("Loaded account")),
+			List.of(),
+			List.of(),
+			List.of(),
+			List.of(),
 			List.of(new AuditEntry().setId(40).setAt(T0).setActor("api").setEntity("Pet").setEntityId("700").setAction("CREATE")));
 		assertBean(s.getPet(700), "id,name", "700,Loaded");
-		assertBean(s.getOrder(900), "id,petId", "900,700");
-		assertBean(s.getUser("loaded"), "username", "loaded");
+		assertBean(s.getAccount(900), "id,name", "900,Loaded account");
 		assertEquals(701L, s.createPet(newPet("Next")).getId());
-		assertEquals(901L, s.createOrder(new Order().setPetId(1).setStatus(OrderStatus.PLACED)).getId());
+		assertEquals(901L, s.createAccount(new Account().setName("Next account")).getId());
 		assertBeans(s.getAudit(), "id", "40", "41", "42");
 	}
 

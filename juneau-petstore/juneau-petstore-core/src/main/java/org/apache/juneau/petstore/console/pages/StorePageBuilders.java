@@ -18,6 +18,7 @@ package org.apache.juneau.petstore.console.pages;
 
 import java.time.*;
 import java.util.*;
+import java.util.function.*;
 
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.service.*;
@@ -43,7 +44,7 @@ public final class StorePageBuilders {
 	private StorePageBuilders() {}
 
 	/**
-	 * The Store page's quick-stat tiles, shared by both render paths.
+	 * The Store page's tiles, aggregated from the store once per request and shared by both render paths.
 	 *
 	 * <h2 class='section'>Example:</h2>
 	 * <p class='bjava'>
@@ -53,46 +54,47 @@ public final class StorePageBuilders {
 	 * @param available Available pets.
 	 * @param pending Pending pets.
 	 * @param sold Sold pets.
-	 * @param ordersPlaced Placed orders.
-	 * @param ordersApproved Approved orders.
-	 * @param ordersDelivered Delivered orders.
 	 * @param petTotal All pets, the inventory meter's maximum.
-	 * @param deliveredTrend Delivered orders per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.
-	 * @param revenueTrend Revenue per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.
+	 * @param lead Deals at the lead stage.
+	 * @param qualified Deals at the qualified stage.
+	 * @param proposal Deals at the proposal stage.
+	 * @param negotiation Deals at the negotiation stage.
+	 * @param wonTrend Amount of deals won per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.
+	 * @param createdTrend Deals created per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.
 	 */
-	public record QuickStats(long available, long pending, long sold, long ordersPlaced, long ordersApproved, long ordersDelivered, long petTotal,
-			List<Long> deliveredTrend, List<Double> revenueTrend) {
+	public record QuickStats(long available, long pending, long sold, long petTotal, long lead, long qualified, long proposal, long negotiation,
+			List<Double> wonTrend, List<Long> createdTrend) {
 
-		/** The number of days the delivered-orders trend tile covers. */
+		/** The number of days the trend tiles cover. */
 		public static final int TREND_DAYS = 14;
 
 		/**
-		 * Counts the tiles from the store.
+		 * Aggregates the tiles from the store.
 		 *
 		 * @param store The store.
 		 * @return The tiles.
 		 */
 		public static QuickStats of(PetStore store) {
 			var pets = store.getPets();
-			var orders = store.getOrders();
-			return new QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD),
-				count(orders, OrderStatus.PLACED), count(orders, OrderStatus.APPROVED), count(orders, OrderStatus.DELIVERED), pets.size(),
-				deliveredPerDay(store, orders), new ArrayList<>(revenuePerDay(store, TREND_DAYS).values()));
+			var deals = store.getDeals();
+			return new QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD), pets.size(),
+				count(deals, DealStage.LEAD), count(deals, DealStage.QUALIFIED), count(deals, DealStage.PROPOSAL), count(deals, DealStage.NEGOTIATION),
+				new ArrayList<>(wonPerDay(store, TREND_DAYS).values()), createdPerDay(store));
 		}
 
-		/** The sum of {@link #deliveredTrend()}: the trend tile's value. */
-		public long deliveredRecently() {
-			return deliveredTrend.stream().mapToLong(Long::longValue).sum();
+		/** The sum of {@link #createdTrend()}: the trend tile's value. */
+		public long createdRecently() {
+			return createdTrend.stream().mapToLong(Long::longValue).sum();
 		}
 
-		/** The stat card's value: revenue over the last seven days. */
+		/** The stat card's value: the amount of deals won over the last seven days. */
 		public double revenueThisWeek() {
-			return round(revenueTrend.subList(revenueTrend.size() - 7, revenueTrend.size()).stream().mapToDouble(Double::doubleValue).sum());
+			return round(wonTrend.subList(wonTrend.size() - 7, wonTrend.size()).stream().mapToDouble(Double::doubleValue).sum());
 		}
 
-		/** The stat card's prior: revenue over the seven days before those. */
+		/** The stat card's prior: the amount of deals won over the seven days before those. */
 		public double revenueLastWeek() {
-			return round(revenueTrend.subList(revenueTrend.size() - 14, revenueTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());
+			return round(wonTrend.subList(wonTrend.size() - 14, wonTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());
 		}
 
 		private static double round(double v) {
@@ -100,52 +102,99 @@ public final class StorePageBuilders {
 		}
 
 		/**
-		 * Revenue from delivered orders per day, oldest first, ending today.
+		 * The amount of won deals per day, oldest first, ending today.
+		 *
+		 * <p>
+		 * A deal counts on the day it reached the won stage.
 		 *
 		 * @param store The store.
 		 * @param days How many days to cover.
-		 * @return Day ({@code yyyy-MM-dd}) to revenue, in order.
+		 * @return Day ({@code yyyy-MM-dd}) to the sum of won deal amounts, in order.
 		 */
-		public static Map<String,Double> revenuePerDay(PetStore store, int days) {
-			var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
+		public static Map<String,Double> wonPerDay(PetStore store, int days) {
 			var totals = new HashMap<String,Double>();
-			for (var o : store.getOrders()) {
-				if (o.getStatus() == OrderStatus.DELIVERED) {
-					var p = store.getPet(o.getPetId());
-					if (p != null)
-						totals.merge(o.getShipDate(), (double)p.getPrice(), Double::sum);
-				}
-			}
+			for (var d : store.getDeals())
+				if (d.getStage() == DealStage.WON && d.getStageChangedAt() != null)
+					totals.merge(day(d.getStageChangedAt()), d.getAmount(), Double::sum);
+			return perDay(store, days, totals, 0d, QuickStats::round);
+		}
+
+		/**
+		 * The number of won deals per day, oldest first, ending today.
+		 *
+		 * @param store The store.
+		 * @param days How many days to cover.
+		 * @return Day ({@code yyyy-MM-dd}) to the number of deals won that day, in order.
+		 */
+		public static Map<String,Long> wonCountPerDay(PetStore store, int days) {
+			var counts = new HashMap<String,Long>();
+			for (var d : store.getDeals())
+				if (d.getStage() == DealStage.WON && d.getStageChangedAt() != null)
+					counts.merge(day(d.getStageChangedAt()), 1L, Long::sum);
+			return perDay(store, days, counts, 0L, x -> x);
+		}
+
+		/**
+		 * The number of created deals per day, oldest first, ending today.
+		 *
+		 * @param store The store.
+		 * @param days How many days to cover.
+		 * @return Day ({@code yyyy-MM-dd}) to the number of deals created that day, in order.
+		 */
+		public static Map<String,Long> createdCountPerDay(PetStore store, int days) {
+			var counts = new HashMap<String,Long>();
+			for (var d : store.getDeals())
+				if (d.getCreatedAt() != null)
+					counts.merge(day(d.getCreatedAt()), 1L, Long::sum);
+			return perDay(store, days, counts, 0L, x -> x);
+		}
+
+		/**
+		 * The amount won per species, from the lines of won deals.
+		 *
+		 * @param store The store.
+		 * @return Species name to the sum of won line totals, in species order; species with no won lines are left out.
+		 */
+		public static Map<String,Double> wonBySpecies(PetStore store) {
+			var totals = new EnumMap<Species,Double>(Species.class);
+			for (var d : store.getDeals())
+				if (d.getStage() == DealStage.WON)
+					for (var l : store.linesByDeal(d.getId()))
+						if (l.getSpecies() != null)
+							totals.merge(l.getSpecies(), l.getLineTotal(), Double::sum);
 			var rows = new LinkedHashMap<String,Double>();
+			totals.forEach((k, v) -> rows.put(k.name(), round(v)));
+			return rows;
+		}
+
+		private static <T> Map<String,T> perDay(PetStore store, int days, Map<String,T> byDay, T zero, UnaryOperator<T> fix) {
+			var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
+			var rows = new LinkedHashMap<String,T>();
 			for (var i = days - 1; i >= 0; i--) {
 				var day = today.minusDays(i).toString();
-				rows.put(day, round(totals.getOrDefault(day, 0d)));
+				rows.put(day, fix.apply(byDay.getOrDefault(day, zero)));
 			}
 			return rows;
 		}
 
-		private static List<Long> deliveredPerDay(PetStore store, Collection<Order> orders) {
-			var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
-			var byDay = new HashMap<String,Long>();
-			for (var o : orders)
-				if (o.getStatus() == OrderStatus.DELIVERED)
-					byDay.merge(o.getShipDate(), 1L, Long::sum);
-			var days = new ArrayList<Long>();
-			for (var i = TREND_DAYS - 1; i >= 0; i--)
-				days.add(byDay.getOrDefault(today.minusDays(i).toString(), 0L));
-			return List.copyOf(days);
+		private static String day(Instant at) {
+			return LocalDate.ofInstant(at, ZoneOffset.UTC).toString();
+		}
+
+		private static List<Long> createdPerDay(PetStore store) {
+			return List.copyOf(createdCountPerDay(store, TREND_DAYS).values());
 		}
 
 		private static long count(Collection<Pet> pets, PetStatus status) {
 			return pets.stream().filter(x -> x.getStatus() == status).count();
 		}
 
-		private static long count(Collection<Order> orders, OrderStatus status) {
-			return orders.stream().filter(x -> x.getStatus() == status).count();
+		private static long count(Collection<Deal> deals, DealStage stage) {
+			return deals.stream().filter(x -> x.getStage() == stage).count();
 		}
 	}
 
-	/** The store strip: three status tiles, an order breakdown, and an inventory meter (a tile when there are no pets). */
+	/** The store strip: three pet status tiles, the open pipeline by stage, and an inventory meter (a tile when there are no pets). */
 	private static QuickStat[] storeQuickStats(QuickStats qs) {
 		var inventory = qs.petTotal() > 0
 			? QuickStat.meter("inventory", "Inventory", qs.available(), qs.petTotal()).text(qs.available() + " of " + qs.petTotal())
@@ -154,39 +203,44 @@ public final class StorePageBuilders {
 			QuickStat.of("available", "Available", qs.available()),
 			QuickStat.of("pending", "Pending", qs.pending()),
 			QuickStat.of("sold", "Sold", qs.sold()),
-			QuickStat.segmented("orders", "Orders").segment("Placed", qs.ordersPlaced())
-				.segment("Approved", qs.ordersApproved(), StatusTone.INFO).segment("Delivered", qs.ordersDelivered(), StatusTone.SUCCESS),
+			QuickStat.segmented("pipeline", "Open pipeline").segment("Lead", qs.lead())
+				.segment("Qualified", qs.qualified(), StatusTone.INFO).segment("Proposal", qs.proposal(), StatusTone.INFO)
+				.segment("Negotiation", qs.negotiation(), StatusTone.WARNING),
 			inventory,
-			QuickStat.trend("delivered-trend", "Delivered, last " + QuickStats.TREND_DAYS + " days").value(qs.deliveredRecently()).series(qs.deliveredTrend())
+			QuickStat.trend("created-trend", "Created, last " + QuickStats.TREND_DAYS + " days").value(qs.createdRecently()).series(qs.createdTrend())
 		};
 	}
 
 	/**
 	 * P1 Store.
 	 *
-	 * @param qs The quick-stat tiles.
+	 * @param qs The tiles.
 	 * @return The page spec.
 	 */
 	public static PageSpec store(QuickStats qs) {
 		return PageSpec.create().tab("store").toolkit("views", "datatables-buttons", "datatables-export").init("/console/dev/cards/petstore-cards.js")
 			.html("welcome", "Welcome to the petstore", """
-				<div class="jc-prose"><p>Browse pets, place orders and review what changed. Every page here is built from the same
+				<div class="jc-prose"><p>Browse pets and deals, and review what changed. Every page here is built from the same
 				Juneau console pieces your own app can use.</p>
 				<p data-slot="welcome-note">Signed in as a guest.</p></div>""")
-			.card(StatDef.create("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.revenueTrend()).toCardSpec())
+			.card(StatDef.create("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.wonTrend()).toCardSpec())
 			.card(SwitcherDef.create("store-sw").style(SwitcherDef.STYLE_SLIDER).initialView("recent")
-				.view("recent", "Recent orders", v -> v.section(SwitcherCards.table(recentOrders(qs))))
+				.view("recent", "Recent deals", v -> v.section(SwitcherCards.table(recentDeals(qs))))
 				.view("revenue", "Revenue", v -> v
 					.section("chart", "Chart", ChartDef.line("revenue-chart").src("/console/store/stats/revenue")
-						.x("day", null, "Day").series("revenue", "Revenue").a11y("Line chart of revenue per day", true).toCardSpec())
+						.x("day", null, "Day").series("revenue", "Revenue").a11y("Line chart of won deal amounts per day", true).toCardSpec())
+					.section("species", "By species", ChartDef.treemap("won-map").src("/console/store/stats/won-species")
+						.groupBy("species").label("species").size("total").dataTab().a11y("Treemap of won line totals by species", true).toCardSpec())
 					.section("data", "Data", dataCard("revenue-data", "/console/store/stats/revenue", "day", "Day", "revenue", "Revenue").body("columns", revenueColumns()))
 					.initialSection("chart"))
-				.view("orders", "Orders", v -> v
-					.section("chart", "Chart", ChartDef.line("orders-trend").src("/console/store/stats/daily")
-						.x("day", null, "Day").series("placed", "Placed").series("delivered", "Delivered", "ok")
-						.onClickHref("/console/orders?state=day({day})").a11y("Line chart of orders placed and delivered per day", true).toCardSpec())
-					.section("data", "Data", dataCard("orders-data", "/console/store/stats/daily", "day", "Day", "placed", "Placed", "delivered", "Delivered"))
+				.view("deals", "Deals", v -> v
+					.section("chart", "Chart", ChartDef.line("deals-trend").src("/console/store/stats/daily")
+						.x("day", null, "Day").series("created", "Created").series("won", "Won", "ok")
+						.a11y("Line chart of deals created and won per day", true).toCardSpec())
+					.section("data", "Data", dataCard("deals-data", "/console/store/stats/daily", "day", "Day", "created", "Created", "won", "Won"))
 					.initialSection("chart"))
+				.view("pipeline", "Pipeline", v -> v.section(ChartDef.bar("by-stage").src("/console/store/stats/pipeline")
+					.x("stage").series("count", "Deals").dataTab().a11y("Bar chart of open deals by stage", true).toCardSpec()))
 				.view("pets", "Pets", v -> v
 					.section("species", "Species", ChartDef.donut("by-species").src("/console/store/stats/species")
 						.label("species").value("count").center("total").dataTab().a11y("Donut chart of pets by species", true).toCardSpec())
@@ -204,21 +258,16 @@ public final class StorePageBuilders {
 				.toCardSpec());
 	}
 
-	/** The Recent orders table: ribbon, row details and the quick-stat strip. */
-	private static TableSpec recentOrders(QuickStats qs) {
-		return TableSpec.create("stats").rowType("Order").dataMode(DataMode.CLIENT).dataUrl("/console/store/recent-orders")
-				.detail(RowDetails.order())
+	/** The Recent deals table: ribbon and the quick-stat strip. */
+	private static TableSpec recentDeals(QuickStats qs) {
+		return TableSpec.create("stats").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl("/console/store/recent-deals")
 				.columns(
-					Column.create("id").label("Order").href("/console/pets/{petId}/orders/{id}"),
-					Column.create("petId").label("Pet").href("/console/pets/{petId}/summary"),
-					Column.create("shipDate").label("Ship date").render("date"),
-					Column.create("status").label("Status").render(PillRenders.orderStatus()))
+					Column.create("name").label("Deal").href("/console/deals/{id}/summary"),
+					Column.create("stage").label("Stage").render(PillRenders.dealStage()),
+					Column.create("amount").label("Amount (USD)").render(Render.of("decimal").meta("places", 2)),
+					Column.create("createdAt").label("Created").render("date"))
 				.columnConfig(true)
-				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
-					.create(RibbonItem.dialog("new-order").title("+ New order").symbol("plus")
-						.form("/console/orders/new-form").endpoint("/console/orders").method(Method.POST).onSuccess(OnSuccess.REDRAW))
-					.exportOptional("excel", "pdf")
-					.build())
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv").exportOptional("excel", "pdf").build())
 				.quickStats("store", storeQuickStats(qs));
 	}
 

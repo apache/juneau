@@ -23,15 +23,15 @@ page|P2|/console/pets|19.03.PetstorePets.md
 page|P3|/console/pets/sold|19.04.PetstoreSoldPets.md
 page|P4|/console/pets/1/summary|19.05.PetstorePetDetail.md
 page|P4p|/console/pets/1/photo|19.05.PetstorePetDetail.md
-page|P4o|/console/pets/1/orders|19.05.PetstorePetDetail.md
+page|P4o|/console/pets/1/deals|19.05.PetstorePetDetail.md
 page|P4h|/console/pets/1/history|19.05.PetstorePetDetail.md
-page|P5|/console/orders|19.06.PetstoreOrders.md
+page|P5|/console/deals|19.06.PetstoreDeals.md
 page|jobs|/console/ops/jobs|19.07.PetstoreJobs.md
 page|audit|/console/ops/audit|19.08.PetstoreAudit.md
 page|custom-cards|/console/dev/cards|19.09.PetstoreCustomCards.md
 page|themes|/console/dev/themes|19.10.PetstoreThemes.md
 page|P10|/console/pets/changes|19.11.PetstorePendingChanges.md
-page|P11|/console/users|19.12.PetstoreUsers.md
+page|P11|/console/contacts|19.12.PetstoreContacts.md
 page|flavors-html|/console/dev/flavors/html|19.13.PetstoreRenderingFlavors.md
 page|flavors-freemarker|/console/dev/flavors/freemarker|19.13.PetstoreRenderingFlavors.md
 page|flavors-mustache|/console/dev/flavors/mustache|19.13.PetstoreRenderingFlavors.md
@@ -43,6 +43,9 @@ page|charts|/console/dev/charts|19.16.PetstoreDeveloperPages.md
 page|data|/console/dev/data|19.16.PetstoreDeveloperPages.md
 page|dialogs|/console/dev/dialogs|19.16.PetstoreDeveloperPages.md
 page|dashboard|/console/dev/dashboard|19.16.PetstoreDeveloperPages.md
+page|accounts|/console/accounts|19.20.PetstoreAccounts.md
+page|activities|/console/activities|19.21.PetstoreActivities.md
+# 19.22.PetstoreRoles.md is the roles reference (the 15% discount limit and manager approval); it maps to no console path, so it has no row.
 #
 # FailLoud rows.  Most assert message text, so the code column is "-"; a code is listed only where an assertion pins one.
 failloud|a01_unknownCardType_rendersThroughTheGenericPassthrough|unknown-card-type.ftlh|-

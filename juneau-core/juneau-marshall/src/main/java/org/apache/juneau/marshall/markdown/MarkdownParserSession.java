@@ -145,8 +145,60 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 	@Override /* Overridden from ParserSession */
 	protected <T> T doRead(ParserPipe pipe, ClassMeta<T> type) throws IOException, ParseException {
 		try (var r = new BufferedReader(pipe.getReader())) {
-			var lines = readAllLines(r);
+			var lines = stripLeadingComments(readAllLines(r));
 			return readAnything(lines, type, getOuter(), null);
+		}
+	}
+
+	/**
+	 * Removes leading <c>&lt;!-- ... --&gt;</c> comment blocks from the input lines.
+	 *
+	 * <p>
+	 * Blank lines before and between the comments are dropped.
+	 * Text following the closing <c>--&gt;</c> on the same line becomes the first line of the result.
+	 * Only leading comments are removed; comments elsewhere are left untouched.
+	 *
+	 * @param lines All input lines.
+	 * @return The lines with leading comments removed (the same list if there were none).
+	 * @throws ParseException If a leading comment is not terminated.
+	 */
+	List<String> stripLeadingComments(List<String> lines) throws ParseException {
+		var n = lines.size();
+		var i = 0;
+		String rest = null;  // Text remaining on a line after a closing -->
+		while (true) {
+			if (rest == null)
+				while (i < n && lines.get(i).isBlank())
+					i++;
+			if (rest == null && i >= n)
+				return lines;
+			var line = rest == null ? lines.get(i) : rest;
+			if (! line.stripLeading().startsWith("<!--")) {
+				if (i == 0 && rest == null)
+					return lines;
+				var out = new ArrayList<String>();
+				out.add(line);
+				out.addAll(lines.subList(i + 1, n));
+				return out;
+			}
+			var start = i;
+			var text = line.stripLeading();
+			var close = text.indexOf("-->", 4);
+			while (close < 0) {
+				if (++i >= n)
+					throw new ParseException(this, "Unterminated HTML comment starting at line %s.", start + 1);
+				text = lines.get(i);
+				close = text.indexOf("-->");
+			}
+			var after = text.substring(close + 3);
+			if (after.isBlank()) {
+				rest = null;
+				i++;
+			} else {
+				rest = after;
+			}
+			if (rest == null && i >= n)
+				return new ArrayList<>();
 		}
 	}
 

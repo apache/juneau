@@ -61,7 +61,7 @@ class PetStoreClient_Test {
 			.rootUrl(fixture.getRootUrl().toString())
 			.parsers(ParserSet.create().add(JsonParser.DEFAULT).build())
 			.defaultSerializer(JsonSerializer.DEFAULT)
-			// The fixture is a real loopback-bound test server, so the @Remote SSRF guard's deny-private default
+			// The fixture is a real loopback-bound test server, so the @Remote private-address guard's deny-private default
 			// (see RemoteUrlPolicy) must be opted out of here -- exactly the documented local-dev/test escape hatch.
 			.allowPrivateUrls(true)
 			.build();
@@ -92,6 +92,27 @@ class PetStoreClient_Test {
 
 			var fetched = svc.getPet(created.getId());
 			assertEquals("Fido", fetched.getName());
+		}
+	}
+
+	@Test void a04_typedClientListsSeededDealsWithLines() throws Exception {
+		try (var client = newClient()) {
+			var svc = client.remote(PetStoreClient.class);
+			var deals = svc.getDeals();
+			assertFalse(deals.isEmpty());
+			var deal = svc.getDeal(deals.get(0).getId());
+			assertEquals(deals.get(0).getName(), deal.getName());
+			assertFalse(deal.getLines().isEmpty());
+			assertEquals(deal.getLines().size(), svc.getLines(deal.getId()).size());
+		}
+	}
+
+	@Test void a05_typedClientListsContactsAccountsAndActivities() throws Exception {
+		try (var client = newClient()) {
+			var svc = client.remote(PetStoreClient.class);
+			assertFalse(svc.getContacts().isEmpty());
+			assertFalse(svc.getAccounts().isEmpty());
+			assertFalse(svc.getActivities().isEmpty());
 		}
 	}
 }

@@ -16,12 +16,12 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import java.util.*;
 import java.util.function.*;
 
 import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.console.views.*;
 import org.apache.juneau.console.views.TableSpec.*;
-import org.apache.juneau.petstore.console.users.UsersRest.*;
 import org.apache.juneau.petstore.dto.*;
 
 /**
@@ -35,7 +35,7 @@ import org.apache.juneau.petstore.dto.*;
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
  * 	<jc>// A page builder attaches the declaration; the resource serves it with a store lookup.</jc>
- * 	TableSpec.<jsm>create</jsm>(<js>"orders"</js>).detail(RowDetails.<jsm>order</jsm>());
+ * 	TableSpec.<jsm>create</jsm>(<js>"pets"</js>).detail(RowDetails.<jsm>pet</jsm>());
  * </p>
  */
 @SuppressWarnings({
@@ -55,7 +55,7 @@ public final class RowDetails {
 	}
 
 	/**
-	 * The Pets table detail: Details, this pet's orders and its history.
+	 * The Pets table detail: Details, the deals that include this pet and its history.
 	 *
 	 * @param lookup Finds a pet by row id, or returns <jk>null</jk>.
 	 * @return A new detail.
@@ -64,7 +64,7 @@ public final class RowDetails {
 		return RowDetail.fromBean(Pet.class, lookup).basePath("/console/pets").title("{name}").columns(3)
 			.section("Details", "id", "name", "species", "status", "price", "tags")
 			.label("price", "Price (USD)")
-			.tab(DetailTab.table("Orders", ordersView("pets-orders", "/console/pets/orders/rows")).id("orders").scopeParam("petId").countFromRows())
+			.tab(DetailTab.table("Deals", dealsView("pets-deals", "/console/pets/deals/rows", Labels.root())).id("deals").scopeParam("petId").countFromRows())
 			.tab(DetailTab.table("History", historyView()).id("history").scopeParam("petId").countFromRows());
 	}
 
@@ -74,7 +74,7 @@ public final class RowDetails {
 	}
 
 	/**
-	 * The Sold table detail: the columns that table shows, and this pet's orders.
+	 * The Sold table detail: the columns that table shows.
 	 *
 	 * @param lookup Finds a pet by row id, or returns <jk>null</jk>.
 	 * @return A new detail.
@@ -82,52 +82,102 @@ public final class RowDetails {
 	public static RowDetail soldPet(Function<String,Pet> lookup) {
 		return RowDetail.fromBean(Pet.class, lookup).key("soldPet").basePath("/console/pets").title("{name}").columns(3)
 			.section("Details", "id", "name", "species", "price")
-			.label("price", "Price (USD)")
-			.tab(DetailTab.table("Orders", ordersView("sold-orders", "/console/pets/orders/rows")).id("orders").scopeParam("petId").countFromRows());
-	}
-
-	/** @return The Orders and Store tables' detail, for building a page. */
-	public static RowDetail order() {
-		return order(none());
+			.label("price", "Price (USD)");
 	}
 
 	/**
-	 * The Orders and Store recent-orders detail: Details and the ordered pet.
+	 * The Accounts table detail, for building a page.
 	 *
-	 * @param lookup Finds an order by row id, or returns <jk>null</jk>.
+	 * @param labels The label lookup for the request language.
 	 * @return A new detail.
 	 */
-	public static RowDetail order(Function<String,Order> lookup) {
-		return RowDetail.fromBean(Order.class, lookup).basePath("/console/orders").title("Order {id}").columns(2)
-			.section("Details", "id", "petId", "shipDate", "status", "total", "expedited")
-			.label("petId", "Pet")
-			.tab(DetailTab.table("Pet", TableSpec.create("order-pet").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl("/console/orders/pet/rows")
-				.columns(
-					Column.create("id").label("Id"),
-					Column.create("name").label("Name").href("/console/pets/{id}/summary"),
-					Column.create("species").label("Species"),
-					Column.create("status").label("Status"),
-					Column.create("price").label("Price (USD)").render(Render.of("decimal").meta("places", 2))))
-				.id("pet").scopeParam("orderId").countFromRows());
-	}
-
-	/** @return The Users table detail, for building a page. */
-	public static RowDetail user() {
-		return user(none());
+	public static RowDetail account(Labels labels) {
+		return account(none(), labels);
 	}
 
 	/**
-	 * The Users table detail: Details and the orders this user placed.  It serves {@code UserView}, so a password,
-	 * email or phone never leaves the server.
+	 * The Accounts table detail: Details and the account's contacts, deals and activity.
 	 *
-	 * @param lookup Finds a user by row id (the username), or returns <jk>null</jk>.
+	 * @param lookup Finds an account by row id, or returns <jk>null</jk>.
+	 * @param labels The label lookup for the request language.
 	 * @return A new detail.
 	 */
-	public static RowDetail user(Function<String,UserView> lookup) {
-		return RowDetail.fromBean(UserView.class, lookup).key("user").basePath("/console/users").title("{username}").columns(2)
-			.section("Details", "username", "firstName", "lastName", "userStatus")
-			.label("userStatus", "Status")
-			.tab(DetailTab.table("Orders", ordersView("user-orders", "/console/users/orders/rows")).id("orders").scopeParam("username").countFromRows());
+	public static RowDetail account(Function<String,Account> lookup, Labels labels) {
+		return RowDetail.fromBean(Account.class, lookup).basePath("/console/accounts").title("{name}").columns(3)
+			.section(labels.text("petstore.accounts.tab.details"), "id", "name", "industry", "tier", "city", "region", "owner", "status", "annualRevenue", "lastActivityAt")
+			.label("annualRevenue", labels.text("petstore.accounts.col.annualRevenue"))
+			.label("lastActivityAt", labels.text("petstore.accounts.col.lastActivity"))
+			.tab(DetailTab.table(labels.text("petstore.accounts.tab.contacts"), contactsView(labels)).id("contacts").scopeParam("accountId").countFromRows())
+			.tab(DetailTab.table(labels.text("petstore.accounts.tab.deals"), dealsView("account-deals", "/console/accounts/deals/rows", labels)).id("deals").scopeParam("accountId").countFromRows())
+			.tab(DetailTab.table(labels.text("petstore.accounts.tab.activity"), activityView("account-activity", "/console/accounts/activities/rows", labels)).id("activity").scopeParam("accountId").countFromRows());
+	}
+
+	/**
+	 * The Contacts table detail, for building a page.
+	 *
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail contact(Labels labels) {
+		return contact(none(), labels);
+	}
+
+	/**
+	 * The Contacts table detail: Details, and the contact's deals and activity.
+	 *
+	 * <p>
+	 * The Details tab leaves out the email address and phone number, which the Contacts table shows by role.
+	 *
+	 * @param lookup Finds a contact by row id, or returns <jk>null</jk>.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail contact(Function<String,Contact> lookup, Labels labels) {
+		return RowDetail.fromBean(Contact.class, lookup).basePath("/console/contacts").title("{firstName} {lastName}").columns(2)
+			.section(labels.text("petstore.contacts.tab.details"), "id", "firstName", "lastName", "title", "primary", "owner", "status", "lastContactedAt")
+			.label("lastContactedAt", labels.text("petstore.contacts.col.lastContacted"))
+			.tab(DetailTab.table(labels.text("petstore.contacts.tab.deals"), dealsView("contact-deals", "/console/contacts/deals/rows", labels)).id("deals").scopeParam("contactId").countFromRows())
+			.tab(DetailTab.table(labels.text("petstore.contacts.tab.activity"), activityView("contact-activity", "/console/contacts/activities/rows", labels)).id("activity").scopeParam("contactId").countFromRows());
+	}
+
+	/**
+	 * The Deals table detail, with the line actions the viewer's roles allow.
+	 *
+	 * @param roles The viewer's roles.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail deal(List<String> roles, Labels labels) {
+		return deal(none(), roles, labels);
+	}
+
+	/**
+	 * The Deals table detail: Summary, the deal's lines and its activity.
+	 *
+	 * @param lookup Finds a deal by row id, or returns <jk>null</jk>.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail deal(Function<String,Deal> lookup, Labels labels) {
+		return deal(lookup, List.of(), labels);
+	}
+
+	/**
+	 * The Deals table detail, with the line actions the viewer's roles allow.
+	 *
+	 * @param lookup Finds a deal by row id, or returns <jk>null</jk>.
+	 * @param roles The viewer's roles.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail deal(Function<String,Deal> lookup, List<String> roles, Labels labels) {
+		return RowDetail.fromBean(Deal.class, lookup).basePath("/console/deals").title("{name}").columns(2)
+			.section(labels.text("petstore.deals.tab.summary"), "amount", "lineCount", "probability", "stage", "owner", "expectedClose")
+			.label("amount", labels.text("petstore.deals.col.amount"))
+			.label("lineCount", labels.text("petstore.deals.col.lines"))
+			.label("expectedClose", labels.text("petstore.deals.col.expectedClose"))
+			.tab(DetailTab.table(labels.text("petstore.lines.title"), DealsPageBuilders.linesTable(roles, labels)).id("lines").scopeParam("dealId").countFromRows())
+			.tab(DetailTab.table(labels.text("petstore.deals.tab.activity"), activityView("deal-activity", "/console/deals/activities/rows", labels)).id("activity").scopeParam("dealId").countFromRows());
 	}
 
 	/** @return The Pending changes table detail. */
@@ -146,12 +196,34 @@ public final class RowDetails {
 		return RowDetail.inline().title("{action}").section("Details", "id", "at", "actor", "action", "detail");
 	}
 
-	private static TableSpec ordersView(String id, String dataUrl) {
-		return TableSpec.create(id).rowType("Order").dataMode(DataMode.CLIENT).dataUrl(dataUrl)
+	private static TableSpec dealsView(String id, String dataUrl, Labels labels) {
+		return TableSpec.create(id).rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(dataUrl)
 			.columns(
-				Column.create("id").label("Order").href("/console/pets/{petId}/orders/{id}").searchType(SearchType.NUMERIC),
-				Column.create("shipDate").label("Ship date").render("date").searchType(SearchType.TEXT),
-				Column.create("status").label("Status").render(PillRenders.orderStatus()).searchType(SearchType.ENUM));
+				Column.create("name").label(labels.text("petstore.deals.col.name")).href("/console/deals/{id}/summary").searchType(SearchType.TEXT),
+				Column.create("stage").label(labels.text("petstore.deals.col.stage")).render(PillRenders.dealStage()).searchType(SearchType.ENUM),
+				Column.create("amount").label(labels.text("petstore.deals.col.amount")).render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC),
+				Column.create("owner").label(labels.text("petstore.deals.col.owner")).searchType(SearchType.TEXT),
+				Column.create("expectedClose").label(labels.text("petstore.deals.col.expectedClose")).render("date").searchType(SearchType.TEXT));
+	}
+
+	private static TableSpec contactsView(Labels labels) {
+		return TableSpec.create("account-contacts").rowType("AccountContact").dataMode(DataMode.CLIENT).dataUrl("/console/accounts/contacts/rows")
+			.columns(
+				Column.create("name").label(labels.text("petstore.contacts.col.name")).searchType(SearchType.TEXT),
+				Column.create("title").label(labels.text("petstore.contacts.col.title")).searchType(SearchType.TEXT),
+				Column.create("primary").label(labels.text("petstore.contacts.col.primary")).searchType(SearchType.BOOLEAN),
+				Column.create("owner").label(labels.text("petstore.contacts.col.owner")).searchType(SearchType.TEXT),
+				Column.create("status").label(labels.text("petstore.contacts.col.status")).render(PillRenders.contactStatus()).searchType(SearchType.ENUM));
+	}
+
+	static TableSpec activityView(String id, String dataUrl, Labels labels) {
+		return TableSpec.create(id).rowType("Activity").dataMode(DataMode.CLIENT).dataUrl(dataUrl)
+			.columns(
+				Column.create("at").label(labels.text("petstore.activities.col.when")).render("timestamp").searchType(SearchType.TEXT),
+				Column.create("kind").label(labels.text("petstore.activities.col.kind")).render(PillRenders.activityKind()).searchType(SearchType.ENUM),
+				Column.create("subject").label(labels.text("petstore.activities.col.subject")).searchType(SearchType.TEXT),
+				Column.create("actor").label(labels.text("petstore.activities.col.actor")).searchType(SearchType.TEXT),
+				Column.create("done").label(labels.text("petstore.activities.col.done")).searchType(SearchType.BOOLEAN));
 	}
 
 	private static TableSpec historyView() {

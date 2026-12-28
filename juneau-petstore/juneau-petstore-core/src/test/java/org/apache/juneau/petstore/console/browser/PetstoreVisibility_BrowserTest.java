@@ -88,7 +88,7 @@ class PetstoreVisibility_BrowserTest extends TestBase {
 					"trigger", "(() => { const t = document.querySelector('" + TRIGGER + "'); return !!t && !t.hidden && !t.disabled; })()")),
 			Map.of("name", "photo", "waitUntil", "networkidle", "path", "/console/pets/1/photo", "allowFailedLoads", true,
 				"queries", Map.of("viewer", "!!document.querySelector('" + UPLOAD + "')",
-					"admin", UPLOAD_FOR + "('petstore-admin')", "user", UPLOAD_FOR + "('petstore-user')"))));
+					"admin", UPLOAD_FOR + "('petstore-admin')", "user", UPLOAD_FOR + "('petstore-rep')"))));
 	}
 
 	private static HttpResponse<String> get(String path) throws Exception {

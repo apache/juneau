@@ -31,6 +31,13 @@ import org.apache.juneau.marshall.json.*;
  * <h2 class='topic'>Description</h2>
  * <p>
  * Parses JSONL input where each non-empty line is a complete JSON value.  Blank lines are ignored.
+ *
+ * <p>
+ * Comments are rejected by default.  This parser inherits the {@link JsonParser.Builder#allowComments() allowComments}
+ * setting from {@link JsonParser.Builder}; when enabled, comment-only lines are skipped, a comment may trail a record,
+ * and <c>/* &#42;/</c> block comments may span several lines.
+ *
+ * <p>
  * The conversion is as follows...
  * <ul class='spaced-list'>
  * 	<li>JSON objects (<c>{...}</c>) are converted to {@link JsonMap JsonMaps}

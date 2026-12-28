@@ -13,15 +13,15 @@
   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
   See the License for the specific language governing permissions and
   limitations under the License.
---><#-- P4: one pet.  The page appends its own nodes under "pets" (spec 3.2): the pet (p<id>), its four tabs, and the
-     selected order (o<id>) at depth 4.  Node ids must start with a letter, so the numeric ids are prefixed. -->
+--><#-- P4: one pet.  The page appends its own nodes under "pets" (spec 3.2): the pet (p<id>), and its tabs.
+     Node ids must start with a letter, so the numeric ids are prefixed. -->
 <@page tab=activeNav toolkit="views">
 <@node under="pets" id="p${pet.id?c}" label=pet.name href="/console/pets/${pet.id?c}/summary">
 <@node id="summary" label="Summary" href="/console/pets/${pet.id?c}/summary"/>
 <@node id="photo" label="Photo" href="/console/pets/${pet.id?c}/photo"/>
-<@node id="orders" label="Orders" href="/console/pets/${pet.id?c}/orders">
-<#if order??><@node id="o${order.id?c}" label="Order ${order.id?c}" href="/console/pets/${pet.id?c}/orders/${order.id?c}"/></#if>
-</@node>
+<@node id="deals" label="Deals" href="/console/pets/${pet.id?c}/deals"><#if deal??>
+<@node id="d${deal.id?c}" label=deal.name href="/console/pets/${pet.id?c}/deals/${deal.id?c}"/>
+</#if></@node>
 <@node id="history" label="History" href="/console/pets/${pet.id?c}/history"/>
 </@node>
 <#if tab == "summary">
@@ -35,7 +35,8 @@
     { key: 'name', label: 'Name', render: { id: 'edit', meta: { action: 'rename', column: 'name', input: 'text' } } },
     { key: 'species', label: 'Species', render: { id: 'pill', meta: { categorical: true, categories: { DOG: 1, CAT: 2, BIRD: 4, FISH: 6, SNAKE: 7, RABBIT: 9, MOUSE: 10 } } } },
     { key: 'status', label: 'Status', render: { id: 'pill', meta: { tones: { AVAILABLE: 'success', PENDING: 'warning', SOLD: 'neutral' } } } },
-    { key: 'price', label: 'Price (USD)', render: { id: 'edit', meta: { action: 'reprice', column: 'price', input: 'number' } } }
+    { key: 'price', label: 'Price (USD)', render: { id: 'edit', meta: { action: 'reprice', column: 'price', input: 'number' } } },
+    { key: 'stock', label: 'In stock' }
   ],
   rowActions: [
     <#-- The pencil edit cell commits these; present: 'inline' keeps them out of the row menu. -->
@@ -64,23 +65,23 @@
 </form>
 </@card>
 </#if>
-<#elseif tab == "orders">
-<@card type="datatables" id="pet-orders" title="Orders">
+<#elseif tab == "deals">
+<@card type="datatables" id="pet-deals" title="Deals">
 {
-  rowType: 'Order',
+  rowType: 'Deal',
   dataMode: 'client',
-  dataUrl: '/console/pets/${pet.id?c}/orders/rows',
+  dataUrl: '/console/pets/${pet.id?c}/deals/rows',
   columns: [
-    { key: 'id', label: 'Order', href: '/console/pets/${pet.id?c}/orders/{id}' },
-    { key: 'shipDate', label: 'Ship date' },
-    { key: 'status', label: 'Status', render: { id: 'pill', meta: { tones: { PLACED: 'info', APPROVED: 'warning', DELIVERED: 'success' } } } }
-  ],
-  detail: { endpoint: '/console/pets/${pet.id?c}/orders/{id}/detail', title: 'Order {id}' }
+    { key: 'name', label: 'Deal', href: '/console/pets/${pet.id?c}/deals/{id}' },
+    { key: 'stage', label: 'Stage', render: { id: 'pill', meta: { tones: { LEAD: 'neutral', QUALIFIED: 'info', PROPOSAL: 'info', NEGOTIATION: 'warning', WON: 'success', LOST: 'error' } } } },
+    { key: 'amount', label: 'Amount (USD)', render: { id: 'decimal', meta: { places: 2 } } },
+    { key: 'owner', label: 'Owner' }
+  ]
 }
 </@card>
-<#if order??>
-<@card type="html" id="order" title="Order ${order.id?c}">
-<dl class="jc-details"><dt>Status</dt><dd>${order.status}</dd><dt>Ship date</dt><dd>${order.shipDate!""}</dd><dt>Pet</dt><dd>${pet.name}</dd></dl>
+<#if deal??>
+<@card type="html" id="deal" title=deal.name>
+<dl class="jc-details"><dt>Stage</dt><dd>${deal.stage}</dd><dt>Amount (USD)</dt><dd>${deal.amount?string("0.00")}</dd><dt>Owner</dt><dd>${deal.owner!""}</dd><dt>Pet</dt><dd>${pet.name}</dd></dl>
 </@card>
 </#if>
 <#else>

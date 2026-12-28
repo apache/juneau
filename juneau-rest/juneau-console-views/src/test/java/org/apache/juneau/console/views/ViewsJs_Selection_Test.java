@@ -279,7 +279,7 @@ class ViewsJs_Selection_Test extends TestBase {
 	}
 
 	@Test void i04_confirmBulkAction_prefersWindowDialogsConfirm_fallsBackToBuiltIn() throws Exception {
-		var fn = functionBody(viewsJs(), "function confirmBulkAction(");
+		var fn = functionBody(viewsJs(), "function openBulkConfirm(");
 		assertTrue(fn.contains("window.JuneauViews?.dialogs?.confirm"), fn);
 		assertTrue(fn.contains("buildFallbackConfirmModal("), fn);
 		assertTrue(functionBody(viewsJs(), "function buildFallbackConfirmModal(").contains("pushLayer"));
@@ -330,7 +330,7 @@ class ViewsJs_Selection_Test extends TestBase {
 	@Test void j06_aggregateTransportFailure_raisesEJS26() throws Exception {
 		var fn = functionBody(viewsJs(), "async function submitAggregateBulk(");
 		assertTrue(fn.contains("E-JS-26"), fn);
-		assertTrue(fn.contains("JSON.stringify({ ids: ids, idempotencyKey: idempotencyKey })"), fn);
+		assertTrue(fn.contains("{ ids: ids, idempotencyKey: idempotencyKey }"), fn);
 	}
 
 	@Test void j07_aggregateNonBulkResultResponse_raisesEJS27() throws Exception {

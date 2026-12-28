@@ -50,7 +50,7 @@ class PetsColumnSearch_Test extends TestBase {
 			assertNotNull(c.getString("searchType"), c.getString("key"));
 	}
 
-	@Test void a04_nestedOrdersAndHistoryColumnsAreSearchable() {
+	@Test void a04_nestedDealsAndHistoryColumnsAreSearchable() {
 		var detail = PetsPageBuilders.petsTable().toCardBody().getMap("detail");
 		var seen = 0;
 		for (var tab : detail.getList("tabs").elements(JsonMap.class)) {
@@ -61,6 +61,6 @@ class PetsColumnSearch_Test extends TestBase {
 				seen++;
 			}
 		}
-		assertEquals(7, seen);
+		assertEquals(9, seen);
 	}
 }

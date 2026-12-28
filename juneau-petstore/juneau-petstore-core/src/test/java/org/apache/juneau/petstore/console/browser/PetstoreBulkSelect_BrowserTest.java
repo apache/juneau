@@ -59,6 +59,7 @@ class PetstoreBulkSelect_BrowserTest extends TestBase {
 	@BeforeAll
 	static void probe() throws Exception {
 		var base = PetstoreTestServer.awaitReady(server);
+		PetstoreTestServer.addDogs(base, 40);
 		report = run("bulk-select", base, List.of(
 			Map.of("name", "across-pages", "path", "/console/pets", "capture", "/console/pets/query",
 				"actions", List.of(

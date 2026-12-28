@@ -95,13 +95,6 @@ class PetstoreConsoleBoundary_Test extends TestBase {
 		throw new IllegalStateException("No seeded pet with status " + status);
 	}
 
-	private static long orderWithStatus(String status) throws Exception {
-		for (var o : apiList("/petstore/orders"))
-			if (status.equals(((JsonMap)o).getString("status")))
-				return ((JsonMap)o).getLong("id");
-		throw new IllegalStateException("No seeded order with status " + status);
-	}
-
 	private static void assertRefused(HttpResponse<String> r, int status, String reason) {
 		assertEquals(status, r.statusCode(), r.body());
 		assertString(reason, r.headers().firstValue("X-Request-Boundary").orElse(null));
@@ -147,22 +140,10 @@ class PetstoreConsoleBoundary_Test extends TestBase {
 	// c - a cross-origin unsafe request to an action endpoint is refused, even carrying the token
 	//-----------------------------------------------------------------------------------------------------------------
 
-	@Test void c01_crossOriginDeleteUserIsRefused() throws Exception {
-		var username = ((JsonMap)apiList("/petstore/users").get(0)).getString("username");
-		assertRefused(json("DELETE", "/console/users/" + username, EVIL, token), 403, "ORIGIN_MISMATCH");
-		assertString(username, api("/petstore/users/" + username).getString("username"));
-	}
-
 	@Test void c02_crossOriginMarkSoldIsRefused() throws Exception {
 		var id = petWithStatus("AVAILABLE");
 		assertRefused(json("POST", "/console/pets/" + id + "/sell", EVIL, token), 403, "ORIGIN_MISMATCH");
 		assertString("AVAILABLE", api("/petstore/pets/" + id).getString("status"));
-	}
-
-	@Test void c03_crossOriginApproveOrderIsRefused() throws Exception {
-		var id = orderWithStatus("PLACED");
-		assertRefused(json("POST", "/console/orders/" + id + "/approve", EVIL, token), 403, "ORIGIN_MISMATCH");
-		assertString("PLACED", api("/petstore/orders/" + id).getString("status"));
 	}
 
 	@Test void c04_crossOriginDeletePetIsRefused() throws Exception {

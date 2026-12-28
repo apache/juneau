@@ -117,6 +117,10 @@ public class RootResources extends BasicRestServletGroup {
 	 * "now" so the store page's day figures render the same on every run (the docs screenshots rely on this).  Its value
 	 * is an ISO-8601 instant such as {@code 2026-10-01T12:00:00Z}, or {@code seed} for the seed data's own clock.
 	 *
+	 * <p>
+	 * The seed generates the full data set unless the {@value SeedScale#ENV} environment variable is {@code small}, which
+	 * generates one tenth of each count.  An unknown value falls back to the full set.
+	 *
 	 * @return The seeded {@link PetStore}.
 	 */
 	@Bean
@@ -124,9 +128,9 @@ public class RootResources extends BasicRestServletGroup {
 		var clock = PetstoreSeed.fixedNowClock();
 		if (clock == null) {
 			var now = Clock.systemUTC();
-			return PetstoreSeed.create().clock(now).populate(new PetStore(now));
+			return PetstoreSeed.create().scale(SeedScale.fromEnv()).clock(now).populate(new PetStore(now));
 		}
-		return PetstoreSeed.create().clock(clock).populate(new PetStore(clock));
+		return PetstoreSeed.create().scale(SeedScale.fromEnv()).clock(clock).populate(new PetStore(clock));
 	}
 
 	/**

@@ -22,6 +22,8 @@ import java.time.*;
 import java.util.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.console.*;
+import org.apache.juneau.marshall.marshaller.*;
 import org.junit.jupiter.api.*;
 
 /** {@link TableSpec.DataMode#CACHED}: validation and the catalog form. */
@@ -89,5 +91,12 @@ class TableSpecCached_Test extends TestBase {
 	@Test void a09_exportAllowedOnCached() {
 		var spec = cached().exportUrl("/orders/export").ribbon(List.of(RibbonItem.export("csv")));
 		assertDoesNotThrow(spec::validate);
+	}
+
+	@Test void a10_cachedCardBodyPassesPageSchema() {
+		var card = Map.of("id", "u", "type", "datatables", "table", cached().cache(CacheDef.create().syncTopic("orders-live")).toCardBody());
+		var contract = Map.of("contractVersion", "1", "title", "T", "nav", List.of(), "activeNav", List.of(), "cards", List.of(card));
+		var errors = PageContractSchema.get().validate(Json.of(contract));
+		assertTrue(errors.isEmpty(), String.join("\n", errors));
 	}
 }

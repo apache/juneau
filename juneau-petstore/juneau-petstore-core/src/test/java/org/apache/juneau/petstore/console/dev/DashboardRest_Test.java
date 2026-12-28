@@ -49,15 +49,15 @@ class DashboardRest_Test extends TestBase {
 			.hasCard("daily", "chart").hasCard("by-reason", "chart").hasCard("by-weekday", "chart").hasCard("share", "chart")
 			.publishes("daily", "zoom:daily");
 		var d = page.contract().getMap("dashboard");
-		assertBean(d, "id,title,grid,editable,layoutVersion,status{length,0}", "overview,Order issues,2,true,1,{1,data:orders}");
+		assertBean(d, "id,title,grid,editable,layoutVersion,status{length,0}", "overview,Deal issues,2,true,1,{1,data:deals}");
 		assertBean(d, "panels{length,0{card,span,required},1{card,span},2{card,span}}",
 			"{3,{daily,2,true},{by-reason,1},{by-weekday,1}}");
 		assertBean(d, "rail{side,width,sections{length,0{kind,id,custom,defaultPreset},1{kind,id},2{kind,id,source,dim},3{kind,card},4{kind,id,name}}}",
-			"{left,280,{5,{range,range,true,30d},{search,q},{choice,reasons,orders,reason},{card,share},{custom,late,petstore.late}}}");
+			"{left,280,{5,{range,range,true,30d},{search,q},{choice,reasons,deals,reason},{card,share},{custom,late,petstore.late}}}");
 		assertBean(d, "persist{ns,version,shareLink,topics{length,0,1,2,3}}",
 			"{petstore.dashboard,1,true,{4,filter:range,filter:q,filter:reasons,zoom:daily}}");
 		// The source entry; the page script and the dashboard runtime both load.
-		assertBean(page.contract().getList("dataSources").getMap(0), "id,kind,url,subscribes{length}", "orders,source,/console/dev/dashboard/series/ok,{4}");
+		assertBean(page.contract().getList("dataSources").getMap(0), "id,kind,url,subscribes{length}", "deals,source,/console/dev/dashboard/series/ok,{4}");
 		assertContainsAll(html, "/console/dev/dashboard/dashboard.js", "juneau-dashboard.js", "juneau-dashboard-layout.js", BASE + "/series/ok");
 	}
 
@@ -87,8 +87,8 @@ class DashboardRest_Test extends TestBase {
 
 	@Test void b01_oneRowPerUtcDay() throws Exception {
 		assertString("""
-			day,reason,orders
-			2026-10-01T00:00:00Z,wrong-item,15
+			day,reason,deals
+			2026-10-01T00:00:00Z,discounted,15
 			2026-10-02T00:00:00Z,late,22
 			2026-10-03T00:00:00Z,lost,29
 			""",
@@ -98,18 +98,18 @@ class DashboardRest_Test extends TestBase {
 	@Test void b02_filters() throws Exception {
 		var week = "?start=2026-10-01T00:00:00Z&end=2026-10-08T00:00:00Z";
 		assertString("""
-			day,reason,orders
+			day,reason,deals
 			2026-10-02T00:00:00Z,late,22
 			2026-10-03T00:00:00Z,lost,29
 			2026-10-06T00:00:00Z,late,27
 			2026-10-07T00:00:00Z,lost,11
 			""",
 			csv("ok", week + "&reasons=late&reasons=lost"));
-		assertString("day,reason,orders\n2026-10-03T00:00:00Z,lost,29\n2026-10-07T00:00:00Z,lost,11\n", csv("ok", week + "&q=OS"));
-		assertString("day,reason,orders\n2026-10-02T00:00:00Z,late,22\n2026-10-06T00:00:00Z,late,27\n", csv("ok", week + "&lateOnly=true"));
+		assertString("day,reason,deals\n2026-10-03T00:00:00Z,lost,29\n2026-10-07T00:00:00Z,lost,11\n", csv("ok", week + "&q=OS"));
+		assertString("day,reason,deals\n2026-10-02T00:00:00Z,late,22\n2026-10-06T00:00:00Z,late,27\n", csv("ok", week + "&lateOnly=true"));
 		// The search box sends an empty q, which means no filter (a typed String parameter would have answered 400).
 		assertString(csv("ok", week), csv("ok", week + "&q=&lateOnly=false"));
-		assertString("day,reason,orders\n", csv("ok", week + "&reasons=late&q=lost"));
+		assertString("day,reason,deals\n", csv("ok", week + "&reasons=late&q=lost"));
 	}
 
 	@Test void b03_truncatedEndsWithTheSentinel() throws Exception {
@@ -138,9 +138,9 @@ class DashboardRest_Test extends TestBase {
 
 	@Test void b07_fixedWindowTotals() throws Exception {
 		var reasons = client().get(BASE + "/reasons").accept("application/json").run().assertStatus(200).getContent().asString();
-		assertContainsAll(reasons, "\"reason\":\"late\",\"orders\":129", "\"reason\":\"lost\",\"orders\":143",
-			"\"reason\":\"damaged\",\"orders\":146", "\"reason\":\"wrong-item\",\"orders\":149");
+		assertContainsAll(reasons, "\"reason\":\"late\",\"deals\":129", "\"reason\":\"lost\",\"deals\":143",
+			"\"reason\":\"stalled\",\"deals\":146", "\"reason\":\"discounted\",\"deals\":149");
 		var days = client().get(BASE + "/weekdays").accept("application/json").run().assertStatus(200).getContent().asString();
-		assertContainsAll(days, "\"weekday\":\"Mon\",\"orders\":73", "\"weekday\":\"Sun\",\"orders\":91");
+		assertContainsAll(days, "\"weekday\":\"Mon\",\"deals\":73", "\"weekday\":\"Sun\",\"deals\":91");
 	}
 }

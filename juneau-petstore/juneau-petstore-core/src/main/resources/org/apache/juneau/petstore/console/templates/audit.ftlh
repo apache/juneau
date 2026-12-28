@@ -26,7 +26,7 @@
     { key: 'at', label: 'When', render: { id: 'timestamp' }, searchType: 'timestamp' },
     { key: 'actor', label: 'Actor', searchType: 'text' },
     { key: 'action', label: 'Action', render: { id: 'pill', meta: { tones: { CREATE: 'success', UPDATE: 'info', DELETE: 'error', DISCARD: 'warning', RESTOCK: 'info' } } }, searchType: 'text' },
-    { key: 'entity', label: 'Entity', render: { id: 'pill', meta: { categorical: true, categories: { Pet: 1, Order: 2, User: 4, Change: 6, Job: 7 } } }, searchType: 'text' },
+    { key: 'entity', label: 'Entity', render: { id: 'pill', meta: { categorical: true, categories: { Pet: 1, Account: 2, Contact: 4, Deal: 6, Activity: 7, Change: 9, Job: 10 } } }, searchType: 'text' },
     { key: 'entityId', label: 'Id', searchType: 'text' },
     { key: 'detail', label: 'Detail', searchType: 'text' }
   ],

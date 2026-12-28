@@ -37,13 +37,13 @@ import org.apache.juneau.rest.server.view.*;
  * Data sources: a demo page built with {@link DevPageBuilders#data()} only (it has no template twin).
  *
  * <p>
- * {@code /orders} streams one CSV row per UTC hour in {@code [start, end)} with {@link SeriesSource}.  The browser
+ * {@code /deals} streams one CSV row per UTC hour in {@code [start, end)} with {@link SeriesSource}.  The browser
  * requests it once per UTC day chunk and caches closed days in IndexedDB.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bcode'>
  * 	GET /console/dev/data
- * 	GET /console/dev/data/orders?start=2026-10-01T00:00:00Z&amp;end=2026-10-02T00:00:00Z
+ * 	GET /console/dev/data/deals?start=2026-10-01T00:00:00Z&amp;end=2026-10-02T00:00:00Z
  * </p>
  */
 @Rest(path="/data", title="Data sources")
@@ -55,7 +55,7 @@ public class DataRest extends PetstoreConsolePage {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The longest window {@code /orders} serves. */
+	/** The longest window {@code /deals} serves. */
 	static final Duration MAX_WINDOW = Duration.ofDays(31);
 
 	/**
@@ -70,7 +70,7 @@ public class DataRest extends PetstoreConsolePage {
 	}
 
 	/**
-	 * Hourly order counts in the window.
+	 * Hourly deal counts in the window.
 	 *
 	 * <p>
 	 * Writes one row for each UTC hour whose start falls in {@code [floor(start), end)}, where {@code floor(start)} is
@@ -82,8 +82,8 @@ public class DataRest extends PetstoreConsolePage {
 	 * @param res The response.
 	 * @throws IOException If the response can't be written.
 	 */
-	@RestGet(path="/orders")
-	public void orders(@Query("start") String start, @Query("end") String end, RestResponse res) throws IOException {
+	@RestGet(path="/deals")
+	public void deals(@Query("start") String start, @Query("end") String end, RestResponse res) throws IOException {
 		var from = instant("start", start);
 		var to = instant("end", end);
 		if (to.isBefore(from))
@@ -91,9 +91,9 @@ public class DataRest extends PetstoreConsolePage {
 		if (Duration.between(from, to).compareTo(MAX_WINDOW) > 0)
 			throw new BadRequest("Window '%s' to '%s' is longer than %s days", start, end, MAX_WINDOW.toDays());
 		var first = from.truncatedTo(ChronoUnit.HOURS);
-		SeriesSource.csv(res).columns("t", "placed").write(
+		SeriesSource.csv(res).columns("t", "created").write(
 			Stream.iterate(first, t -> t.isBefore(to), t -> t.plus(1, ChronoUnit.HOURS))
-				.map(t -> SeriesSource.Row.of(Map.of("t", t, "placed", placed(t)))));
+				.map(t -> SeriesSource.Row.of(Map.of("t", t, "created", created(t)))));
 	}
 
 	/**
@@ -113,7 +113,7 @@ public class DataRest extends PetstoreConsolePage {
 		}
 	}
 
-	static long placed(Instant t) {
+	static long created(Instant t) {
 		return (t.getEpochSecond() / 3600 * 7) % 10 + 1;
 	}
 

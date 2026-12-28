@@ -29,7 +29,7 @@ import org.apache.juneau.petstore.service.*;
 /**
  * H2 tables holding a copy of a seeded {@link PetStore}, and the SQL query contexts over them.
  *
- * <h5 class='section'>Example:</h5>
+ * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
  * 	<jk>var</jk> <jv>schema</jv> = PetstoreSqlSchema.<jsm>load</jsm>(<js>"jdbc:h2:mem:petstore;MODE=PostgreSQL;DB_CLOSE_DELAY=-1"</js>, <jv>store</jv>);
  * 	<jk>try</jk> (<jk>var</jk> <jv>s</jv> = <jv>schema</jv>.pets().getSession()) {
@@ -49,7 +49,7 @@ public final class PetstoreSqlSchema {
 	}
 
 	/**
-	 * Creates the tables and copies every pet, order, user and audit row from the store.
+	 * Creates the tables and copies every pet, account, contact, deal, deal line, activity and audit row from the store.
 	 *
 	 * @param url The H2 URL; must keep the database open between connections ({@code DB_CLOSE_DELAY=-1}).
 	 * @param store The seeded store.
@@ -58,42 +58,108 @@ public final class PetstoreSqlSchema {
 	 */
 	public static PetstoreSqlSchema load(String url, PetStore store) throws SQLException {
 		try (var c = DriverManager.getConnection(url); var s = c.createStatement()) {
-			s.execute("CREATE TABLE \"pet\" (\"id\" BIGINT PRIMARY KEY, \"name\" VARCHAR(200), \"species\" VARCHAR(20), \"price\" REAL, \"status\" VARCHAR(20))");
-			s.execute("CREATE TABLE \"order\" (\"id\" BIGINT PRIMARY KEY, \"petId\" BIGINT, \"shipDate\" VARCHAR(30), \"status\" VARCHAR(20), \"total\" DOUBLE PRECISION, \"expedited\" BOOLEAN)");
-			// USER is reserved in H2 and Postgres.
-			s.execute("CREATE TABLE \"app_user\" (\"username\" VARCHAR(200) PRIMARY KEY, \"firstName\" VARCHAR(200), \"lastName\" VARCHAR(200), \"email\" VARCHAR(200), \"phone\" VARCHAR(50), \"userStatus\" VARCHAR(20))");
+			s.execute("CREATE TABLE \"pet\" (\"id\" BIGINT PRIMARY KEY, \"name\" VARCHAR(200), \"species\" VARCHAR(20), \"price\" REAL, \"status\" VARCHAR(20), \"stock\" INTEGER)");
 			s.execute("CREATE TABLE \"audit\" (\"id\" BIGINT PRIMARY KEY, \"at\" TIMESTAMP WITH TIME ZONE, \"actor\" VARCHAR(200), \"action\" VARCHAR(50), \"entity\" VARCHAR(50), \"entityId\" VARCHAR(50), \"detail\" VARCHAR(2000))");
-			try (var p = c.prepareStatement("INSERT INTO \"pet\" VALUES (?, ?, ?, ?, ?)")) {
+			s.execute("CREATE TABLE \"account\" (\"id\" BIGINT PRIMARY KEY, \"name\" VARCHAR(200), \"industry\" VARCHAR(30), \"tier\" VARCHAR(20), \"city\" VARCHAR(100), \"region\" VARCHAR(50), \"owner\" VARCHAR(100), \"status\" VARCHAR(20), \"annualRevenue\" DOUBLE PRECISION, \"createdAt\" TIMESTAMP WITH TIME ZONE, \"lastActivityAt\" TIMESTAMP WITH TIME ZONE)");
+			s.execute("CREATE TABLE \"contact\" (\"id\" BIGINT PRIMARY KEY, \"accountId\" BIGINT, \"firstName\" VARCHAR(100), \"lastName\" VARCHAR(100), \"title\" VARCHAR(100), \"email\" VARCHAR(200), \"phone\" VARCHAR(50), \"primary\" BOOLEAN, \"owner\" VARCHAR(100), \"status\" VARCHAR(20), \"lastContactedAt\" TIMESTAMP WITH TIME ZONE)");
+			s.execute("CREATE TABLE \"deal\" (\"id\" BIGINT PRIMARY KEY, \"accountId\" BIGINT, \"contactId\" BIGINT, \"name\" VARCHAR(200), \"stage\" VARCHAR(20), \"amount\" DOUBLE PRECISION, \"lineCount\" INTEGER, \"probability\" INTEGER, \"pendingApprovals\" INTEGER, \"expectedClose\" DATE, \"owner\" VARCHAR(100), \"priority\" BOOLEAN, \"lostReason\" VARCHAR(500), \"createdAt\" TIMESTAMP WITH TIME ZONE, \"stageChangedAt\" TIMESTAMP WITH TIME ZONE)");
+			s.execute("CREATE TABLE \"deal_line\" (\"id\" BIGINT PRIMARY KEY, \"dealId\" BIGINT, \"petId\" BIGINT, \"quantity\" INTEGER, \"unitPrice\" DOUBLE PRECISION, \"discountPct\" DOUBLE PRECISION, \"discountApproved\" BOOLEAN, \"approvedBy\" VARCHAR(100), \"lineTotal\" DOUBLE PRECISION)");
+			s.execute("CREATE TABLE \"activity\" (\"id\" BIGINT PRIMARY KEY, \"kind\" VARCHAR(20), \"subject\" VARCHAR(500), \"body\" VARCHAR(4000), \"at\" TIMESTAMP WITH TIME ZONE, \"actor\" VARCHAR(100), \"accountId\" BIGINT, \"contactId\" BIGINT, \"dealId\" BIGINT, \"dueAt\" TIMESTAMP WITH TIME ZONE, \"done\" BOOLEAN)");
+			try (var p = c.prepareStatement("INSERT INTO \"pet\" VALUES (?, ?, ?, ?, ?, ?)")) {
 				for (var x : store.getPets()) {
 					p.setLong(1, x.getId());
 					p.setString(2, x.getName());
 					p.setString(3, x.getSpecies() == null ? null : x.getSpecies().name());
 					p.setFloat(4, x.getPrice());
 					p.setString(5, x.getStatus() == null ? null : x.getStatus().name());
+					p.setInt(6, x.getStock());
 					p.addBatch();
 				}
 				p.executeBatch();
 			}
-			try (var p = c.prepareStatement("INSERT INTO \"order\" VALUES (?, ?, ?, ?, ?, ?)")) {
-				for (var x : store.getOrders()) {
+			try (var p = c.prepareStatement("INSERT INTO \"account\" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+				for (var x : store.getAccounts()) {
 					p.setLong(1, x.getId());
-					p.setLong(2, x.getPetId());
-					p.setString(3, x.getShipDate());
-					p.setString(4, x.getStatus() == null ? null : x.getStatus().name());
-					p.setDouble(5, x.getTotal());
-					p.setBoolean(6, x.isExpedited());
+					p.setString(2, x.getName());
+					p.setString(3, name(x.getIndustry()));
+					p.setString(4, name(x.getTier()));
+					p.setString(5, x.getCity());
+					p.setString(6, x.getRegion());
+					p.setString(7, x.getOwner());
+					p.setString(8, name(x.getStatus()));
+					p.setDouble(9, x.getAnnualRevenue());
+					p.setObject(10, utc(x.getCreatedAt()));
+					p.setObject(11, utc(x.getLastActivityAt()));
 					p.addBatch();
 				}
 				p.executeBatch();
 			}
-			try (var p = c.prepareStatement("INSERT INTO \"app_user\" VALUES (?, ?, ?, ?, ?, ?)")) {
-				for (var x : store.getUsers()) {
-					p.setString(1, x.getUsername());
-					p.setString(2, x.getFirstName());
-					p.setString(3, x.getLastName());
-					p.setString(4, x.getEmail());
-					p.setString(5, x.getPhone());
-					p.setString(6, x.getUserStatus() == null ? null : x.getUserStatus().name());
+			try (var p = c.prepareStatement("INSERT INTO \"contact\" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+				for (var x : store.getContacts()) {
+					p.setLong(1, x.getId());
+					p.setLong(2, x.getAccountId());
+					p.setString(3, x.getFirstName());
+					p.setString(4, x.getLastName());
+					p.setString(5, x.getTitle());
+					p.setString(6, x.getEmail());
+					p.setString(7, x.getPhone());
+					p.setBoolean(8, x.isPrimary());
+					p.setString(9, x.getOwner());
+					p.setString(10, name(x.getStatus()));
+					p.setObject(11, utc(x.getLastContactedAt()));
+					p.addBatch();
+				}
+				p.executeBatch();
+			}
+			try (var p = c.prepareStatement("INSERT INTO \"deal\" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+				for (var x : store.getDeals()) {
+					p.setLong(1, x.getId());
+					p.setLong(2, x.getAccountId());
+					p.setLong(3, x.getContactId());
+					p.setString(4, x.getName());
+					p.setString(5, name(x.getStage()));
+					p.setDouble(6, x.getAmount());
+					p.setInt(7, x.getLineCount());
+					p.setInt(8, x.getProbability());
+					p.setInt(9, x.getPendingApprovals());
+					p.setObject(10, x.getExpectedClose());
+					p.setString(11, x.getOwner());
+					p.setBoolean(12, x.isPriority());
+					p.setString(13, x.getLostReason());
+					p.setObject(14, utc(x.getCreatedAt()));
+					p.setObject(15, utc(x.getStageChangedAt()));
+					p.addBatch();
+				}
+				p.executeBatch();
+			}
+			try (var p = c.prepareStatement("INSERT INTO \"deal_line\" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+				for (var x : store.getDealLines()) {
+					p.setLong(1, x.getId());
+					p.setLong(2, x.getDealId());
+					p.setLong(3, x.getPetId());
+					p.setInt(4, x.getQuantity());
+					p.setDouble(5, x.getUnitPrice());
+					p.setDouble(6, x.getDiscountPct());
+					p.setBoolean(7, x.isDiscountApproved());
+					p.setString(8, x.getApprovedBy());
+					p.setDouble(9, x.getLineTotal());
+					p.addBatch();
+				}
+				p.executeBatch();
+			}
+			try (var p = c.prepareStatement("INSERT INTO \"activity\" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+				for (var x : store.getActivities()) {
+					p.setLong(1, x.getId());
+					p.setString(2, name(x.getKind()));
+					p.setString(3, x.getSubject());
+					p.setString(4, x.getBody());
+					p.setObject(5, utc(x.getAt()));
+					p.setString(6, x.getActor());
+					p.setLong(7, x.getAccountId());
+					p.setObject(8, x.getContactId());
+					p.setObject(9, x.getDealId());
+					p.setObject(10, utc(x.getDueAt()));
+					p.setBoolean(11, x.isDone());
 					p.addBatch();
 				}
 				p.executeBatch();
@@ -115,6 +181,27 @@ public final class PetstoreSqlSchema {
 		return new PetstoreSqlSchema(url);
 	}
 
+	private static String name(Enum<?> value) {
+		return value == null ? null : value.name();
+	}
+
+	private static OffsetDateTime utc(Instant value) {
+		return value == null ? null : value.atOffset(ZoneOffset.UTC);
+	}
+
+	/**
+	 * Runs a query that returns one numeric value.
+	 *
+	 * @param sql The query; its first column of the first row is read.
+	 * @return The value, or 0 if the query returns no row or a null.
+	 * @throws SQLException On a query failure.
+	 */
+	public double scalar(String sql) throws SQLException {
+		try (var c = connect(); var st = c.createStatement(); var rs = st.executeQuery(sql)) {
+			return rs.next() ? rs.getDouble(1) : 0;
+		}
+	}
+
 	private Connection connect() {
 		try {
 			return DriverManager.getConnection(url);
@@ -133,59 +220,14 @@ public final class PetstoreSqlSchema {
 			.column("species", ENUM)
 			.column("price", NUMERIC)
 			.column("status", ENUM)
+			.column("stock", NUMERIC)
 			.rowMapper((rs, cols) -> new Pet()
 				.setId(rs.getLong("id"))
 				.setName(rs.getString("name"))
 				.setSpecies(rs.getString("species") == null ? null : Species.valueOf(rs.getString("species")))
 				.setPrice(rs.getFloat("price"))
-				.setStatus(rs.getString("status") == null ? null : PetStatus.valueOf(rs.getString("status"))))
-			.connectionSupplier(this::connect)
-			.build();
-	}
-
-	/** @return A query context over the {@code order} table, with the same columns as {@code PetStore.ORDER_QUERY}. */
-	public SqlBeanQueryContext<Order> orders() {
-		return SqlBeanQueryContext.create(Order.class)
-			.dialect(PostgresDialect.INSTANCE)
-			.table("order")
-			.column("id", NUMERIC)
-			.column("petId", NUMERIC)
-			.column("shipDate", TEXT)
-			.column("status", ENUM)
-			.column("total", NUMERIC)
-			.column("expedited", BOOLEAN)
-			.rowMapper((rs, cols) -> new Order()
-				.setId(rs.getLong("id"))
-				.setPetId(rs.getLong("petId"))
-				.setShipDate(rs.getString("shipDate"))
-				.setStatus(rs.getString("status") == null ? null : OrderStatus.valueOf(rs.getString("status")))
-				.setTotal(rs.getDouble("total"))
-				.setExpedited(rs.getBoolean("expedited")))
-			.connectionSupplier(this::connect)
-			.build();
-	}
-
-	/**
-	 * @return A query context over the {@code app_user} table, with the same columns as {@code PetStore.USER_QUERY}
-	 * 	(no {@code password}: it is write-only on {@link User}).
-	 */
-	public SqlBeanQueryContext<User> users() {
-		return SqlBeanQueryContext.create(User.class)
-			.dialect(PostgresDialect.INSTANCE)
-			.table("app_user")
-			.column("username", TEXT)
-			.column("firstName", TEXT)
-			.column("lastName", TEXT)
-			.column("email", TEXT)
-			.column("phone", TEXT)
-			.column("userStatus", ENUM)
-			.rowMapper((rs, cols) -> new User()
-				.setUsername(rs.getString("username"))
-				.setFirstName(rs.getString("firstName"))
-				.setLastName(rs.getString("lastName"))
-				.setEmail(rs.getString("email"))
-				.setPhone(rs.getString("phone"))
-				.setUserStatus(rs.getString("userStatus") == null ? null : UserStatus.valueOf(rs.getString("userStatus"))))
+				.setStatus(rs.getString("status") == null ? null : PetStatus.valueOf(rs.getString("status")))
+				.setStock(rs.getInt("stock")))
 			.connectionSupplier(this::connect)
 			.build();
 	}
