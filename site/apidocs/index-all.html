@@ -8892,6 +8892,14 @@ loadScripts(document, 'script');</script>
 <div class="block">The result of <a href="org/apache/juneau/console/views/AsyncJob.html#awaitUpdate(int,java.time.Duration)"><code>AsyncJob.awaitUpdate(int, Duration)</code></a>: the newly-available progress events and the terminal
  result (<jk>null</jk> while the job is still running).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#asyncJobRef(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">asyncJobRef(String, String, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/AsyncJobRef.html#of(java.lang.String,java.lang.String,java.lang.String)"><code>AsyncJobRef.of(String,String,String)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#asyncJobRef(org.apache.juneau.console.views.AsyncJob)" class="member-name-link">asyncJobRef(AsyncJob)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/AsyncJobRef.html#of(org.apache.juneau.console.views.AsyncJob)"><code>AsyncJobRef.of(AsyncJob)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/AsyncJobRef.html" class="type-name-link" title="class in org.apache.juneau.console.views">AsyncJobRef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The "job accepted" envelope a row action's submit returns <b>instead of</b> a terminal <a href="org/apache/juneau/console/views/ActionResult.html" title="class in org.apache.juneau.console.views"><code>ActionResult</code></a> when
@@ -10104,6 +10112,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/console/widgets/Badge.html#%3Cinit%3E()" class="member-name-link">Badge()</a> - Constructor for class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/Badge.html" title="class in org.apache.juneau.console.widgets">Badge</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#badgeDef(java.lang.String)" class="member-name-link">badgeDef(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/BadgeDef.html#create(java.lang.String)"><code>BadgeDef.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/BadgeDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">BadgeDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A count badge in the page contract, fed by a JSON endpoint and polled by <code>juneau-badges.js</code>.</div>
@@ -17466,6 +17478,10 @@ loadScripts(document, 'script');</script>
  (<a href="org/apache/juneau/console/views/RowAction.BulkMode.html#PER_ROW"><code>RowAction.BulkMode.PER_ROW</code></a>, the default) or a single call carrying every selected id
  (<a href="org/apache/juneau/console/views/RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#bulkMutateDef(org.apache.juneau.console.views.WritePermit,org.apache.juneau.console.views.SelectionDef)" class="member-name-link">bulkMutateDef(WritePermit, SelectionDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/BulkMutateDef.html#create(org.apache.juneau.console.views.WritePermit,org.apache.juneau.console.views.SelectionDef)"><code>BulkMutateDef.create(WritePermit,SelectionDef)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/BulkMutateDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">BulkMutateDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The bulk-mutate opt-in for a <a href="org/apache/juneau/console/views/ViewTable.html" title="class in org.apache.juneau.console.views"><code>ViewTable</code></a> &mdash; the second, INDEPENDENT half of the row-selection /
@@ -17487,6 +17503,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/console/views/BulkRequest.html#%3Cinit%3E()" class="member-name-link">BulkRequest()</a> - Constructor for class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/BulkRequest.html" title="class in org.apache.juneau.console.views">BulkRequest</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#bulkResult()" class="member-name-link">bulkResult()</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/BulkResult.html#create()"><code>BulkResult.create()</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/BulkResult.html" class="type-name-link" title="class in org.apache.juneau.console.views">BulkResult</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The response shape of an <code>aggregate</code>-mode bulk action (<a href="org/apache/juneau/console/views/RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>) &mdash;
@@ -17995,10 +18015,18 @@ loadScripts(document, 'script');</script>
 <div class="block">The browser keeps a local copy of every row (see <a href="org/apache/juneau/console/views/CacheDef.html" title="class in org.apache.juneau.console.views"><code>CacheDef</code></a> and <a href="org/apache/juneau/console/views/CachedRows.html" title="class in org.apache.juneau.console.views"><code>CachedRows</code></a>) and answers paging, sorting
  and search itself; <code>dataUrl</code> remains the server-mode fallback.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#cacheDef()" class="member-name-link">cacheDef()</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CacheDef.html#create()"><code>CacheDef.create()</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/CacheDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">CacheDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The browser-side row cache settings of a <a href="org/apache/juneau/console/views/TableSpec.html" title="class in org.apache.juneau.console.views"><code>TableSpec</code></a> whose <a href="org/apache/juneau/console/views/TableSpec.DataMode.html#CACHED"><code>TableSpec.DataMode.CACHED</code></a> data mode keeps a
  local copy of the table's rows.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#cachedRows(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">cachedRows(BeanQuerySession&lt;?&gt;, TableSpec)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CachedRows.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)"><code>CachedRows.of(BeanQuerySession,TableSpec)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/CachedRows.html" class="type-name-link" title="class in org.apache.juneau.console.views">CachedRows</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -18211,6 +18239,26 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/widgets/CalendarDef.WeekStart.html" class="type-name-link" title="enum class in org.apache.juneau.console.widgets">CalendarDef.WeekStart</a> - Enum Class in <a href="org/apache/juneau/console/widgets/package-summary.html">org.apache.juneau.console.widgets</a></dt>
 <dd>
 <div class="block">The first column of the week grid.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#calendarEmitter(org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendarEmitter(CalendarDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef)"><code>CalendarEmitter.of(CalendarDef)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#calendarEmitter(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">calendarEmitter(CalendarDef, Clock)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)"><code>CalendarEmitter.of(CalendarDef,Clock)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#calendarEmitter(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale)" class="member-name-link">calendarEmitter(CalendarDef, Clock, Locale)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.console.widgets.CalendarDef,java.time.Clock,java.util.Locale)"><code>CalendarEmitter.of(CalendarDef,Clock,Locale)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#calendarEmitter(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef)" class="member-name-link">calendarEmitter(RestRequest, CalendarDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef)"><code>CalendarEmitter.of(RestRequest,CalendarDef)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#calendarEmitter(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)" class="member-name-link">calendarEmitter(RestRequest, CalendarDef, Clock)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CalendarEmitter.html#of(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.console.widgets.CalendarDef,java.time.Clock)"><code>CalendarEmitter.of(RestRequest,CalendarDef,Clock)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/CalendarEmitter.html" class="type-name-link" title="class in org.apache.juneau.console.views">CalendarEmitter</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -18877,6 +18925,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Stacks the cards vertically in this view, with the card gap between them.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#cardSection(org.apache.juneau.console.freemarker.CardSpec)" class="member-name-link">cardSection(CardSpec)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/CardSection.html#of(org.apache.juneau.console.freemarker.CardSpec)"><code>CardSection.of(CardSpec)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#cardSection(org.apache.juneau.console.freemarker.ChartDef)" class="member-name-link">cardSection(ChartDef)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/CardSection.html#of(org.apache.juneau.console.freemarker.ChartDef)"><code>CardSection.of(ChartDef)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/CardSection.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">CardSection</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">A rail section holding one ordinary card.</div>
@@ -18889,6 +18945,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/CardSource.Builder.html" class="type-name-link" title="class in org.apache.juneau.console">CardSource.Builder</a> - Class in <a href="org/apache/juneau/console/package-summary.html">org.apache.juneau.console</a></dt>
 <dd>
 <div class="block">Builds a <a href="org/apache/juneau/console/CardSource.html" title="class in org.apache.juneau.console"><code>CardSource</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#cardSpec(java.lang.String,java.lang.String)" class="member-name-link">cardSpec(String, String)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/CardSpec.html#of(java.lang.String,java.lang.String)"><code>CardSpec.of(String,String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/freemarker/CardSpec.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">CardSpec</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
@@ -19342,6 +19402,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Per-cell opt-out from the clip/ellipsis default: <code>.juneau-view-table td.juneau-cell-wrap</code> restores the
  pre-10.0 wrapping behavior.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#cellPopover(org.apache.juneau.console.views.PopoverField...)" class="member-name-link">cellPopover(PopoverField...)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CellPopover.html#of(org.apache.juneau.console.views.PopoverField...)"><code>CellPopover.of(PopoverField...)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/CellPopover.html" class="type-name-link" title="class in org.apache.juneau.console.views">CellPopover</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">Author-declared per-cell popover attached to a <a href="org/apache/juneau/console/views/Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</div>
@@ -19443,6 +19507,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/petstore/service/PetStore.html#CHANGE_QUERY" class="member-name-link">CHANGE_QUERY</a> - Static variable in class org.apache.juneau.petstore.service.<a href="org/apache/juneau/petstore/service/PetStore.html" title="class in org.apache.juneau.petstore.service">PetStore</a></dt>
 <dd>
 <div class="block">Query context over staged changes.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#changeLog()" class="member-name-link">changeLog()</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/ChangeLog.html#create()"><code>ChangeLog.create()</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/ChangeLog.html" class="type-name-link" title="class in org.apache.juneau.console.views">ChangeLog</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -21563,6 +21631,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./org/apache/juneau/console/freemarker/ConsoleTemplateValidator.Finding.html#param-column"><code>column</code></a> record component.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#column(java.lang.String)" class="member-name-link">column(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/Column.html#create(java.lang.String)"><code>Column.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/RibbonItem.html#column(java.lang.String)" class="member-name-link">column(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/RibbonItem.html" title="class in org.apache.juneau.console.views">RibbonItem</a></dt>
 <dd>
 <div class="block">Scopes an <code>option</code> to a table column.</div>
@@ -22743,6 +22815,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/freemarker/ConsoleDirectiveModel.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">ConsoleDirectiveModel</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">The <code>&lt;@console&gt;</code> document-shell FreeMarker directive.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html" class="type-name-link" title="class in org.apache.juneau.console.views">ConsoleDsl</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">Terse alias facade for the console view builders.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#%3Cinit%3E()" class="member-name-link">ConsoleDsl()</a> - Constructor for class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Constructor; this class is meant to be subclassed.</div>
 </dd>
 <dt><a href="org/apache/juneau/microservice/Microservice.Builder.html#consoleEnabled(boolean)" class="member-name-link">consoleEnabled(boolean)</a> - Method in class org.apache.juneau.microservice.<a href="org/apache/juneau/microservice/Microservice.Builder.html" title="class in org.apache.juneau.microservice">Microservice.Builder</a></dt>
 <dd>
@@ -30085,6 +30165,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/dev/DashboardRest.html#%3Cinit%3E()" class="member-name-link">DashboardRest()</a> - Constructor for class org.apache.juneau.petstore.console.dev.<a href="org/apache/juneau/petstore/console/dev/DashboardRest.html" title="class in org.apache.juneau.petstore.console.dev">DashboardRest</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#dashboardSpec(java.lang.String)" class="member-name-link">dashboardSpec(String)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/DashboardSpec.html#create(java.lang.String)"><code>DashboardSpec.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/DashboardSpec.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">DashboardSpec</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">A dashboard: a rail of filter sections beside a grid of card panels, with a status header and optional persistence.</div>
@@ -30186,6 +30270,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Shorthand for <a href="org/apache/juneau/beanquery/sql/SqlBeanQueryContext.Builder.html#connectionSupplier(java.util.function.Supplier)"><code>connectionSupplier(ds::getConnection)</code></a>, with a
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html" title="class or interface in java.sql" class="external-link"><code>SQLException</code></a> wrapped as a <a href="org/apache/juneau/commons/beanquery/BeanQueryExecutionException.html" title="class in org.apache.juneau.commons.beanquery"><code>BeanQueryExecutionException</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#dataSourceDef(java.lang.String)" class="member-name-link">dataSourceDef(String)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/DataSourceDef.html#create(java.lang.String)"><code>DataSourceDef.create(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/freemarker/DataSourceDef.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">DataSourceDef</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
@@ -39757,6 +39845,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Test hook: when set, the export applies it to the table spec (for example to lower the row limit or the size
  above which an export runs as a background job).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#exportArtifact(java.lang.String,java.lang.String,java.lang.String,long,java.time.Instant,org.apache.juneau.console.views.ExportArtifact.IOSupplier)" class="member-name-link">exportArtifact(String, String, String, long, Instant, ExportArtifact.IOSupplier&lt;InputStream&gt;)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/ExportArtifact.html#of(java.lang.String,java.lang.String,java.lang.String,long,java.time.Instant,org.apache.juneau.console.views.ExportArtifact.IOSupplier)"><code>ExportArtifact.of(String,String,String,long,Instant,ExportArtifact.IOSupplier)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ExportArtifact.html" class="type-name-link" title="class in org.apache.juneau.console.views">ExportArtifact</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A finished export file held by an <a href="org/apache/juneau/console/views/ExportArtifactStore.html" title="interface in org.apache.juneau.console.views"><code>ExportArtifactStore</code></a> until it is downloaded or expires.</div>
@@ -39819,6 +39911,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Per-column cell conversion for server export.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#exportJobRef(java.lang.String,java.lang.String,java.lang.String,long)" class="member-name-link">exportJobRef(String, String, String, long)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/ExportJobRef.html#of(java.lang.String,java.lang.String,java.lang.String,long)"><code>ExportJobRef.of(String,String,String,long)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#exportJobRef(org.apache.juneau.console.views.AsyncJob,long)" class="member-name-link">exportJobRef(AsyncJob, long)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/ExportJobRef.html#of(org.apache.juneau.console.views.AsyncJob,long)"><code>ExportJobRef.of(AsyncJob,long)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ExportJobRef.html" class="type-name-link" title="class in org.apache.juneau.console.views">ExportJobRef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The 202 body for an export that runs as a background job: the <a href="org/apache/juneau/console/views/AsyncJobRef.html" title="class in org.apache.juneau.console.views"><code>AsyncJobRef</code></a> pointers plus the number of rows
@@ -39868,6 +39968,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/TableExport.ExportResultRow.html#%3Cinit%3E(java.lang.String,long,long,java.lang.String)" class="member-name-link">ExportResultRow(String, long, long, String)</a> - Constructor for class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TableExport.ExportResultRow.html" title="class in org.apache.juneau.console.views">TableExport.ExportResultRow</a></dt>
 <dd>
 <div class="block">Creates a result row.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#exportRowWriter(org.apache.juneau.console.views.ExportFileFormat,java.io.OutputStream,java.util.List)" class="member-name-link">exportRowWriter(ExportFileFormat, OutputStream, List&lt;Boolean&gt;)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/ExportWriters.html#of(org.apache.juneau.console.views.ExportFileFormat,java.io.OutputStream,java.util.List)"><code>ExportWriters.of(ExportFileFormat,OutputStream,List)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/ExportRowWriter.html" class="type-name-link" title="interface in org.apache.juneau.console.views">ExportRowWriter</a> - Interface in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -40925,6 +41029,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The default logging level for the log file.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#fileLineIndex(java.nio.file.Path)" class="member-name-link">fileLineIndex(Path)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/FileLineIndex.html#of(java.nio.file.Path)"><code>FileLineIndex.of(Path)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/FileLineIndex.html" class="type-name-link" title="class in org.apache.juneau.console.views">FileLineIndex</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A sparse, bounded index from 1-based line numbers to byte offsets in one UTF-8 text file that may keep growing
@@ -40937,6 +41045,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/FileLineIndex.Snapshot.html" class="type-name-link" title="class in org.apache.juneau.console.views">FileLineIndex.Snapshot</a> - Record Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The result of a <a href="org/apache/juneau/console/views/FileLineIndex.html#refresh()"><code>FileLineIndex.refresh()</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#fileLineIndexBuilder(java.nio.file.Path)" class="member-name-link">fileLineIndexBuilder(Path)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/FileLineIndex.html#create(java.nio.file.Path)"><code>FileLineIndex.create(Path)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/ExportArtifact.html#filename()" class="member-name-link">filename()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ExportArtifact.html" title="class in org.apache.juneau.console.views">ExportArtifact</a></dt>
 <dd>&nbsp;</dd>
@@ -41031,6 +41143,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/terminal/region/FileTerminalSource.Builder.html" class="type-name-link" title="class in org.apache.juneau.terminal.region">FileTerminalSource.Builder</a> - Class in <a href="org/apache/juneau/terminal/region/package-summary.html">org.apache.juneau.terminal.region</a></dt>
 <dd>
 <div class="block">Builder for <a href="org/apache/juneau/terminal/region/FileTerminalSource.html" title="class in org.apache.juneau.terminal.region"><code>FileTerminalSource</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#fileTerminalViewSource(java.nio.file.Path)" class="member-name-link">fileTerminalViewSource(Path)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/FileTerminalViewSource.html#create(java.nio.file.Path)"><code>FileTerminalViewSource.create(Path)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/FileTerminalViewSource.html" class="type-name-link" title="class in org.apache.juneau.console.views">FileTerminalViewSource</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -41264,6 +41380,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Remove all but the specified keys from this map.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#filterPreset(java.lang.String)" class="member-name-link">filterPreset(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/FilterPreset.html#create(java.lang.String)"><code>FilterPreset.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/TableSpec.html#filterPreset(org.apache.juneau.console.views.FilterPreset)" class="member-name-link">filterPreset(FilterPreset)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></dt>
 <dd>
 <div class="block">Adds an author-declared saved filter.</div>
@@ -41333,9 +41453,17 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the secret stored under the specified key.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/LabelSource.html#find(java.lang.String)" class="member-name-link">find(String)</a> - Method in interface org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/LabelSource.html" title="interface in org.apache.juneau.console.views">LabelSource</a></dt>
+<dd>
+<div class="block">Returns the label for a key.</div>
+</dd>
 <dt><a href="org/apache/juneau/marshall/collections/MarshalledNode.html#find(java.lang.String)" class="member-name-link">find(String)</a> - Method in class org.apache.juneau.marshall.collections.<a href="org/apache/juneau/marshall/collections/MarshalledNode.html" title="class in org.apache.juneau.marshall.collections">MarshalledNode</a></dt>
 <dd>
 <div class="block">Optional read variant of <a href="org/apache/juneau/marshall/collections/MarshalledNode.html#at(java.lang.String)"><code>MarshalledNode.at(String)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/petstore/console/pages/Labels.html#find(java.lang.String)" class="member-name-link">find(String)</a> - Method in interface org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/Labels.html" title="interface in org.apache.juneau.petstore.console.pages">Labels</a></dt>
+<dd>
+<div class="block">Returns the label for a key, or <jk>null</jk> when there is none.</div>
 </dd>
 <dt><a href="org/apache/juneau/secret/macos/keychain/KeychainSecretStore.html#find(java.lang.String)" class="member-name-link">find(String)</a> - Method in class org.apache.juneau.secret.macos.keychain.<a href="org/apache/juneau/secret/macos/keychain/KeychainSecretStore.html" title="class in org.apache.juneau.secret.macos.keychain">KeychainSecretStore</a></dt>
 <dd>&nbsp;</dd>
@@ -43574,6 +43702,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/rest/server/view/freemarker/FreemarkerDispatcher.Builder.html" class="type-name-link" title="class in org.apache.juneau.rest.server.view.freemarker">FreemarkerDispatcher.Builder</a> - Class in <a href="org/apache/juneau/rest/server/view/freemarker/package-summary.html">org.apache.juneau.rest.server.view.freemarker</a></dt>
 <dd>
 <div class="block">Builder for <a href="org/apache/juneau/rest/server/view/freemarker/FreemarkerDispatcher.html" title="class in org.apache.juneau.rest.server.view.freemarker"><code>FreemarkerDispatcher</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
+<dd>
+<div class="block">Terse alias facade for the console view builders plus the page builders of this module.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#%3Cinit%3E()" class="member-name-link">FreemarkerDsl()</a> - Constructor for class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Constructor; this class is meant to be subclassed.</div>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/dev/flavors/FreemarkerFlavorRest.html" class="type-name-link" title="class in org.apache.juneau.petstore.console.dev.flavors">FreemarkerFlavorRest</a> - Class in <a href="org/apache/juneau/petstore/console/dev/flavors/package-summary.html">org.apache.juneau.petstore.console.dev.flavors</a></dt>
 <dd>
@@ -64263,6 +64399,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the server-minted idempotency key value carried on the submit.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#idempotencyKey(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">idempotencyKey(String, String, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/IdempotencyKey.html#of(java.lang.String,java.lang.String,java.lang.String)"><code>IdempotencyKey.of(String,String,String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/IdempotencyKey.html" class="type-name-link" title="class in org.apache.juneau.console.views">IdempotencyKey</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A server-minted idempotency key for a row-action submit, bound at mint time to the <code>(action, targetId)</code> pair
@@ -72699,6 +72839,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./org/apache/juneau/console/views/JobKeyLedger.Grant.html#param-jobId"><code>jobId</code></a> record component.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#jobKeyLedger()" class="member-name-link">jobKeyLedger()</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/JobKeyLedger.html#create()"><code>JobKeyLedger.create()</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/JobKeyLedger.html" class="type-name-link" title="class in org.apache.juneau.console.views">JobKeyLedger</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The stock "record the minted key" store for row-bound job keys: issues an <a href="org/apache/juneau/console/views/IdempotencyKey.html" title="class in org.apache.juneau.console.views"><code>IdempotencyKey</code></a> bound to
@@ -72738,6 +72882,18 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Where a job-log declaration lives.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#jobLogDetail(java.lang.String,org.apache.juneau.console.views.RegionDef.Field...)" class="member-name-link">jobLogDetail(String, RegionDef.Field...)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/JobLogRegion.Detail.html#of(java.lang.String,org.apache.juneau.console.views.RegionDef.Field...)"><code>JobLogRegion.Detail.of(String,RegionDef.Field...)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#jobLogField(java.lang.String)" class="member-name-link">jobLogField(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/JobLogRegion.Field.html#of(java.lang.String)"><code>JobLogRegion.Field.of(String)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#jobLogRegion(java.lang.String)" class="member-name-link">jobLogRegion(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/JobLogRegion.html#create(java.lang.String)"><code>JobLogRegion.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/JobLogRegion.html" class="type-name-link" title="class in org.apache.juneau.console.views">JobLogRegion</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The author-facing declaration of a job-log row-detail region, compiled to a <a href="org/apache/juneau/console/views/RegionDef.html" title="class in org.apache.juneau.console.views"><code>RegionDef</code></a>.</div>
@@ -72757,6 +72913,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/JobLogRegion.Submit.html" class="type-name-link" title="class in org.apache.juneau.console.views">JobLogRegion.Submit</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The <code>submit</code> declaration.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#jobLogSubmit(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">jobLogSubmit(String, String, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/JobLogRegion.Submit.html#create(java.lang.String,java.lang.String,java.lang.String)"><code>JobLogRegion.Submit.create(String,String,String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/petstore/console/pages/OpsPageBuilders.html#jobs(org.apache.juneau.terminal.region.TerminalDef,org.apache.juneau.terminal.region.TerminalDef)" class="member-name-link">jobs(TerminalDef, TerminalDef)</a> - Static method in class org.apache.juneau.petstore.console.pages.<a href="org/apache/juneau/petstore/console/pages/OpsPageBuilders.html" title="class in org.apache.juneau.petstore.console.pages">OpsPageBuilders</a></dt>
 <dd>
@@ -75080,6 +75240,26 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the row-data field used as this row's human-readable label in a confirm dialog's target list.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/Column.html#labelKey()" class="member-name-link">labelKey()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/Column.html" title="class in org.apache.juneau.console.views">Column</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/FilterPreset.html#labelKey()" class="member-name-link">labelKey()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/FilterPreset.html" title="class in org.apache.juneau.console.views">FilterPreset</a></dt>
+<dd>
+<div class="block">Returns the label key segment.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/RowAction.html#labelKey()" class="member-name-link">labelKey()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/Column.html#labelKey(java.lang.String)" class="member-name-link">labelKey(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/Column.html" title="class in org.apache.juneau.console.views">Column</a></dt>
+<dd>
+<div class="block">Sets the key segment this column's label is looked up under, when the table resolves labels from a prefix.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/FilterPreset.html#labelKey(java.lang.String)" class="member-name-link">labelKey(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/FilterPreset.html" title="class in org.apache.juneau.console.views">FilterPreset</a></dt>
+<dd>
+<div class="block">Sets the key segment this preset's label is looked up under, when the table resolves labels from a prefix.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/RowAction.html#labelKey(java.lang.String)" class="member-name-link">labelKey(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></dt>
+<dd>
+<div class="block">Sets the key segment this action's label is looked up under, when the table resolves labels from a prefix.</div>
+</dd>
 <dt><a href="org/apache/juneau/marshall/html/HtmlSerializer.html#labelParameter" class="member-name-link">labelParameter</a> - Variable in class org.apache.juneau.marshall.html.<a href="org/apache/juneau/marshall/html/HtmlSerializer.html" title="class in org.apache.juneau.marshall.html">HtmlSerializer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/marshall/html/HtmlConfig.html#labelParameter()" class="member-name-link">labelParameter()</a> - Element in annotation interface org.apache.juneau.marshall.html.<a href="org/apache/juneau/marshall/html/HtmlConfig.html" title="annotation interface in org.apache.juneau.marshall.html">HtmlConfig</a></dt>
@@ -75094,6 +75274,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The label parameter name.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/TableSpec.html#labels(org.apache.juneau.console.views.LabelSource,java.lang.String)" class="member-name-link">labels(LabelSource, String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></dt>
+<dd>
+<div class="block">Resolves column, saved-filter and row-action labels from a label source by convention.</div>
+</dd>
 <dt><a href="org/apache/juneau/petstore/console/PetstoreConsolePage.html#labels(org.apache.juneau.rest.server.RestRequest)" class="member-name-link">labels(RestRequest)</a> - Static method in class org.apache.juneau.petstore.console.<a href="org/apache/juneau/petstore/console/PetstoreConsolePage.html" title="class in org.apache.juneau.petstore.console">PetstoreConsolePage</a></dt>
 <dd>
 <div class="block">The page labels in the request's language.</div>
@@ -75101,6 +75285,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/petstore/console/pages/Labels.html" class="type-name-link" title="interface in org.apache.juneau.petstore.console.pages">Labels</a> - Interface in <a href="org/apache/juneau/petstore/console/pages/package-summary.html">org.apache.juneau.petstore.console.pages</a></dt>
 <dd>
 <div class="block">Looks up a page label in the request language.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/LabelSource.html" class="type-name-link" title="interface in org.apache.juneau.console.views">LabelSource</a> - Interface in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
+<dd>
+<div class="block">Looks up display labels by key, for <a href="org/apache/juneau/console/views/TableSpec.html#labels(org.apache.juneau.console.views.LabelSource,java.lang.String)"><code>TableSpec.labels(LabelSource, String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/test/A11yRule.html#LANDMARKS" class="member-name-link">LANDMARKS</a> - Enum constant in enum class org.apache.juneau.console.test.<a href="org/apache/juneau/console/test/A11yRule.html" title="enum class in org.apache.juneau.console.test">A11yRule</a></dt>
 <dd>
@@ -82491,6 +82679,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/widgets/CalendarDef.CalendarView.html#MONTH" class="member-name-link">MONTH</a> - Enum constant in enum class org.apache.juneau.console.widgets.<a href="org/apache/juneau/console/widgets/CalendarDef.CalendarView.html" title="enum class in org.apache.juneau.console.widgets">CalendarDef.CalendarView</a></dt>
 <dd>
 <div class="block">The month grid view.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#monthLayout(org.apache.juneau.console.widgets.CalendarDef,int,int)" class="member-name-link">monthLayout(CalendarDef, int, int)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/CalendarLayout.html#of(org.apache.juneau.console.widgets.CalendarDef,int,int)"><code>CalendarLayout.of(CalendarDef,int,int)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html#%3Cinit%3E(java.time.LocalDate,int,java.util.List,java.util.Map)" class="member-name-link">MonthLayout(LocalDate, int, List&lt;CalendarLayout.Segment&gt;, Map&lt;LocalDate, CalendarLayout.DayCell&gt;)</a> - Constructor for record class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/CalendarLayout.MonthLayout.html" title="class in org.apache.juneau.console.views">CalendarLayout.MonthLayout</a></dt>
 <dd>
@@ -95706,6 +95898,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Sets the target page size in bytes.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#pageSpec()" class="member-name-link">pageSpec()</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/PageSpec.html#create()"><code>PageSpec.create()</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/PageSpec.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">PageSpec</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">Java description of one console page: the active tab, toolkits, page CSS and init scripts, per-request header
@@ -98719,6 +98915,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Text-shaped built-ins allowed on a <a href="org/apache/juneau/console/views/PopoverField.html" title="class in org.apache.juneau.console.views"><code>PopoverField</code></a> (no tags in <code>display()</code> when popup is forced
  off).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#popoverField(java.lang.String)" class="member-name-link">popoverField(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/PopoverField.html#of(java.lang.String)"><code>PopoverField.of(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/PopoverField.html" class="type-name-link" title="class in org.apache.juneau.console.views">PopoverField</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">One labelled value in a <a href="org/apache/juneau/console/views/CellPopover.html" title="class in org.apache.juneau.console.views"><code>CellPopover</code></a>, bound to a top-level row-data key.</div>
@@ -101317,6 +101517,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/freemarker/RangeSection.html#quick(java.lang.String...)" class="member-name-link">quick(String...)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/RangeSection.html" title="class in org.apache.juneau.console.freemarker">RangeSection</a></dt>
 <dd>
 <div class="block">Creates a range section.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#quickStat(java.lang.String,java.lang.String,java.lang.Object)" class="member-name-link">quickStat(String, String, Object)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/QuickStat.html#of(java.lang.String,java.lang.String,java.lang.Object)"><code>QuickStat.of(String,String,Object)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/QuickStat.html" class="type-name-link" title="class in org.apache.juneau.console.views">QuickStat</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -104990,6 +105194,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute carrying the region's type (<a href="org/apache/juneau/console/views/RegionDef.html#TYPE_ROW_DETAIL"><code>RegionDef.TYPE_ROW_DETAIL</code></a> and friends).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#regionDef(java.lang.String)" class="member-name-link">regionDef(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RegionDef.html#create(java.lang.String)"><code>RegionDef.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/RegionDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">RegionDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A page "region": a named container whose contents a client-side populator fills in, chosen by name via
@@ -105002,9 +105210,21 @@ loadScripts(document, 'script');</script>
 <div class="block">One entry in the field catalog: a label, an optional named renderer and its meta, an
  optional href template, a paint format, a grid span, and per-field action-bar ids.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#regionField(java.lang.String)" class="member-name-link">regionField(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RegionDef.Field.html#of(java.lang.String)"><code>RegionDef.Field.of(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/ViewsMixin.html#REGIONS_JS_PATH" class="member-name-link">REGIONS_JS_PATH</a> - Static variable in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ViewsMixin.html" title="class in org.apache.juneau.console.views">ViewsMixin</a></dt>
 <dd>
 <div class="block">The URL path at which the opt-in region-populate runtime is served (relative to the host mount).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#regionTable(org.apache.juneau.console.views.RegionDef)" class="member-name-link">regionTable(RegionDef)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RegionTable.html#of(org.apache.juneau.console.views.RegionDef)"><code>RegionTable.of(RegionDef)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#regionTable(org.apache.juneau.console.views.RegionDef,java.lang.String)" class="member-name-link">regionTable(RegionDef, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RegionTable.html#of(org.apache.juneau.console.views.RegionDef,java.lang.String)"><code>RegionTable.of(RegionDef,String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/RegionTable.html" class="type-name-link" title="class in org.apache.juneau.console.views">RegionTable</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -105871,6 +106091,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/Column.html#render(java.lang.String)" class="member-name-link">render(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/Column.html" title="class in org.apache.juneau.console.views">Column</a></dt>
 <dd>
 <div class="block">Sets this column's cell renderer from the compact <code>"id:field"</code> string sugar.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#render(java.lang.String)" class="member-name-link">render(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/Render.html#of(java.lang.String)"><code>Render.of(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/PopoverField.html#render(java.lang.String)" class="member-name-link">render(String)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></dt>
 <dd>
@@ -109770,6 +109994,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Attribute carrying <a href="org/apache/juneau/console/views/SelectionDef.html#rowIdField()"><code>SelectionDef.rowIdField()</code></a> &mdash; the row-data key the runtime stamps as each row's stable id.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#rowAction(java.lang.String)" class="member-name-link">rowAction(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RowAction.html#create(java.lang.String)"><code>RowAction.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/RowAction.html" class="type-name-link" title="class in org.apache.juneau.console.views">RowAction</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A per-row action descriptor in the <code>VIEW_META</code> wire contract (the transport-agnostic
@@ -109796,6 +110024,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/RowAction.Tone.html" class="type-name-link" title="enum class in org.apache.juneau.console.views">RowAction.Tone</a> - Enum Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The visual tone of a row action's confirmation.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#rowActionEnabledRule(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.Object,java.lang.String)" class="member-name-link">rowActionEnabledRule(String, Op, Object, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RowActionEnabledRule.html#of(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.Object,java.lang.String)"><code>RowActionEnabledRule.of(String,Op,Object,String)</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#rowActionEnabledRule(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.String)" class="member-name-link">rowActionEnabledRule(String, Op, String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RowActionEnabledRule.html#of(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.String)"><code>RowActionEnabledRule.of(String,Op,String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/RowActionEnabledRule.html" class="type-name-link" title="class in org.apache.juneau.console.views">RowActionEnabledRule</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -109833,6 +110069,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Appends a presence-based row-class rule: a row whose <code>field</code> is <a href="org/apache/juneau/console/widgets/Op.html#PRESENT"><code>present</code></a>/
  <a href="org/apache/juneau/console/widgets/Op.html#ABSENT"><code>absent</code></a> gets <code>cssClass</code> added to its <code>&lt;tr&gt;</code>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#rowDetail(java.lang.String)" class="member-name-link">rowDetail(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/RowDetail.html#create(java.lang.String)"><code>RowDetail.create(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/RowDetailMixin.html#rowDetail(java.lang.String,java.lang.String,org.apache.juneau.rest.server.RestResponse)" class="member-name-link">rowDetail(String, String, RestResponse)</a> - Method in interface org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/RowDetailMixin.html" title="interface in org.apache.juneau.console.views">RowDetailMixin</a></dt>
 <dd>
@@ -111394,6 +111634,10 @@ loadScripts(document, 'script');</script>
 <div class="block">The leaf predicate an application supplies for a <b>custom</b> search operator so the in-memory context can evaluate
  it against a cell value (design §5.3).</div>
 </dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#searchSection()" class="member-name-link">searchSection()</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/SearchSection.html#create()"><code>SearchSection.create()</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/SearchSection.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">SearchSection</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">A rail section with one text input.</div>
@@ -111852,6 +112096,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/TableSpec.html#selection(org.apache.juneau.console.views.SelectionDef)" class="member-name-link">selection(SelectionDef)</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></dt>
 <dd>
 <div class="block">Sets the row-selection opt-in.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#selectionDef(java.lang.String)" class="member-name-link">selectionDef(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/SelectionDef.html#create(java.lang.String)"><code>SelectionDef.create(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/SelectionDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">SelectionDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -122662,6 +122910,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Public no-arg constructor, required by <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ServiceLoader.html" title="class or interface in java.util" class="external-link"><code>ServiceLoader</code></a>.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#statDef(java.lang.String)" class="member-name-link">statDef(String)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/StatDef.html#create(java.lang.String)"><code>StatDef.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/StatDef.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">StatDef</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">Builder for a <code>stat</code> card: one KPI value with an optional sparkline and a delta against a prior value.</div>
@@ -125515,6 +125767,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Public no-arg constructor, required by <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ServiceLoader.html" title="class or interface in java.util" class="external-link"><code>ServiceLoader</code></a>.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html#switcherDef(java.lang.String)" class="member-name-link">switcherDef(String)</a> - Static method in class org.apache.juneau.console.freemarker.<a href="org/apache/juneau/console/freemarker/FreemarkerDsl.html" title="class in org.apache.juneau.console.freemarker">FreemarkerDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/freemarker/SwitcherDef.html#create(java.lang.String)"><code>SwitcherDef.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/freemarker/SwitcherDef.html" class="type-name-link" title="class in org.apache.juneau.console.freemarker">SwitcherDef</a> - Class in <a href="org/apache/juneau/console/freemarker/package-summary.html">org.apache.juneau.console.freemarker</a></dt>
 <dd>
 <div class="block">Builder for a <code>switcher</code> card: one card slot that shows one of several named views, each holding one card or a
@@ -125956,6 +126212,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Class stamped on every emitted <code>&lt;table&gt;</code> &mdash; top-level and nested alike &mdash; and the anchor of the
  toolkit's cell-overflow contract.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#tableExport(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">tableExport(BeanQuerySession&lt;?&gt;, TableSpec)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TableExport.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)"><code>TableExport.of(BeanQuerySession,TableSpec)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/TableExport.html" class="type-name-link" title="class in org.apache.juneau.console.views">TableExport</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">Runs a table export: validates the envelope, counts the matching rows, then streams them to the response or starts a
@@ -125980,6 +126240,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/marshall/markdown/MarkdownWriter.html#tableSeparator(int)" class="member-name-link">tableSeparator(int)</a> - Method in class org.apache.juneau.marshall.markdown.<a href="org/apache/juneau/marshall/markdown/MarkdownWriter.html" title="class in org.apache.juneau.marshall.markdown">MarkdownWriter</a></dt>
 <dd>
 <div class="block">Writes a Markdown table separator row.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#tableSpec(java.lang.String)" class="member-name-link">tableSpec(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TableSpec.html#create(java.lang.String)"><code>TableSpec.create(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/TableSpec.html" class="type-name-link" title="class in org.apache.juneau.console.views">TableSpec</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -126325,6 +126589,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/apache/juneau/http/HttpHeaders.html#teLazyWire(java.util.function.Supplier)" class="member-name-link">teLazyWire(Supplier&lt;String&gt;)</a> - Static method in class org.apache.juneau.http.<a href="org/apache/juneau/http/HttpHeaders.html" title="class in org.apache.juneau.http">HttpHeaders</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#tempFileExportArtifactStore()" class="member-name-link">tempFileExportArtifactStore()</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TempFileExportArtifactStore.html#create()"><code>TempFileExportArtifactStore.create()</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/TempFileExportArtifactStore.html" class="type-name-link" title="class in org.apache.juneau.console.views">TempFileExportArtifactStore</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">Default <a href="org/apache/juneau/console/views/ExportArtifactStore.html" title="interface in org.apache.juneau.console.views"><code>ExportArtifactStore</code></a>: finished exports live as files in one directory on the local disk.</div>
@@ -126768,6 +127036,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Shared validation grammar; not intended for application use.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#terminalViewDef(java.lang.String)" class="member-name-link">terminalViewDef(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TerminalViewDef.html#create(java.lang.String)"><code>TerminalViewDef.create(String)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/TerminalViewDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">TerminalViewDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">The author-facing declaration of a terminal-view region, compiled to a <a href="org/apache/juneau/console/views/RegionDef.html" title="class in org.apache.juneau.console.views"><code>RegionDef</code></a>.</div>
@@ -126780,6 +127052,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">[GET /juneau-terminal-view/{runId}/events] &mdash; one page of events as JSON.</div>
 </dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#terminalViewLog()" class="member-name-link">terminalViewLog()</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TerminalViewLog.html#create()"><code>TerminalViewLog.create()</code></a>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#terminalViewLog(int)" class="member-name-link">terminalViewLog(int)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TerminalViewLog.html#create(int)"><code>TerminalViewLog.create(int)</code></a>.</div>
+</dd>
 <dt><a href="org/apache/juneau/console/views/TerminalViewLog.html" class="type-name-link" title="class in org.apache.juneau.console.views">TerminalViewLog</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">A thread-safe, in-memory <a href="org/apache/juneau/console/views/TerminalViewSource.html" title="interface in org.apache.juneau.console.views"><code>TerminalViewSource</code></a> that a producer appends to directly.</div>
@@ -126787,6 +127067,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/views/TerminalViewMixin.html" class="type-name-link" title="interface in org.apache.juneau.console.views">TerminalViewMixin</a> - Interface in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
 <div class="block">Mixin interface that serves the terminal-view events endpoint.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#terminalViewPage(java.util.List,java.lang.String,boolean,boolean)" class="member-name-link">terminalViewPage(List&lt;TerminalEvent&gt;, String, boolean, boolean)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/TerminalViewPage.html#of(java.util.List,java.lang.String,boolean,boolean)"><code>TerminalViewPage.of(List,String,boolean,boolean)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/TerminalViewPage.html" class="type-name-link" title="class in org.apache.juneau.console.views">TerminalViewPage</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>
@@ -130797,6 +131081,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/terminal/bus/TerminalInput.html#TOPIC" class="member-name-link">TOPIC</a> - Static variable in class org.apache.juneau.terminal.bus.<a href="org/apache/juneau/terminal/bus/TerminalInput.html" title="class in org.apache.juneau.terminal.bus">TerminalInput</a></dt>
 <dd>
 <div class="block">The upstream topic carrying keystrokes.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#topicDecl(java.lang.String)" class="member-name-link">topicDecl(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/TopicDecl.html#of(java.lang.String)"><code>TopicDecl.of(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/TopicDecl.html" class="type-name-link" title="class in org.apache.juneau.console">TopicDecl</a> - Class in <a href="org/apache/juneau/console/package-summary.html">org.apache.juneau.console</a></dt>
 <dd>
@@ -134824,6 +135112,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/apache/juneau/console/test/AssetResolutionAssert.html#unresolved(java.lang.String,java.util.function.Function)" class="member-name-link">unresolved(String, Function&lt;String, Integer&gt;)</a> - Static method in class org.apache.juneau.console.test.<a href="org/apache/juneau/console/test/AssetResolutionAssert.html" title="class in org.apache.juneau.console.test">AssetResolutionAssert</a></dt>
 <dd>
 <div class="block">Returns a description of every linked asset that does not answer <code>200</code>.</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/TableSpec.html#unresolvedLabelKeys()" class="member-name-link">unresolvedLabelKeys()</a> - Method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a></dt>
+<dd>
+<div class="block">Returns the label keys that <a href="org/apache/juneau/console/views/TableSpec.html#labels(org.apache.juneau.console.views.LabelSource,java.lang.String)"><code>TableSpec.labels(LabelSource, String)</code></a> could not find in its source.</div>
 </dd>
 <dt><a href="org/apache/juneau/http/header/ContentSecurityPolicy.Builder.html#UNSAFE_EVAL" class="member-name-link">UNSAFE_EVAL</a> - Static variable in class org.apache.juneau.http.header.<a href="org/apache/juneau/http/header/ContentSecurityPolicy.Builder.html" title="class in org.apache.juneau.http.header">ContentSecurityPolicy.Builder</a></dt>
 <dd>
@@ -140169,6 +140461,10 @@ the order they are declared.</div>
 <div class="block">Returns a real, browser-fetchable <b>absolute</b> URL for a served asset, resolved against the given
  request's context path and mount &mdash; carrying the same <code>?v=&lt;buildVersion&gt;-&lt;hash8&gt;</code> content-
  sensitive cache-buster as <a href="org/apache/juneau/console/views/ViewsMixin.html#viewAssetUrl(java.lang.String)"><code>ViewsMixin.viewAssetUrl(String)</code></a> (see the class Javadoc's cache-busting section).</div>
+</dd>
+<dt><a href="org/apache/juneau/console/views/ConsoleDsl.html#viewDef(java.lang.String)" class="member-name-link">viewDef(String)</a> - Static method in class org.apache.juneau.console.views.<a href="org/apache/juneau/console/views/ConsoleDsl.html" title="class in org.apache.juneau.console.views">ConsoleDsl</a></dt>
+<dd>
+<div class="block">Alias for <a href="org/apache/juneau/console/views/ViewDef.html#create(java.lang.String)"><code>ViewDef.create(String)</code></a>.</div>
 </dd>
 <dt><a href="org/apache/juneau/console/views/ViewDef.html" class="type-name-link" title="class in org.apache.juneau.console.views">ViewDef</a> - Class in <a href="org/apache/juneau/console/views/package-summary.html">org.apache.juneau.console.views</a></dt>
 <dd>

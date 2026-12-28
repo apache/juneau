@@ -72,40 +72,47 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">JobKeyLedger.</span><code><a href="../JobKeyLedger.html#issue(java.lang.String,java.lang.String)" class="member-name-link">issue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Mints and records a key bound to <code>(action, targetId)</code> with no principal.</div>
-</div>
-<div class="col-first odd-row-color"><code><a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">JobKeyLedger.</span><code><a href="../JobKeyLedger.html#issue(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">issue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;principal)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Mints and records a key bound to <code>(action, targetId)</code> and to the actor.</div>
-</div>
-<div class="col-first even-row-color"><code><a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">JobKeyLedger.Grant.</span><code><a href="../JobKeyLedger.Grant.html#key()" class="member-name-link">key</a>()</code></div>
-<div class="col-last even-row-color">
-<div class="block">Returns the value of the <a href="../../../../../../org/apache/juneau/console/views/JobKeyLedger.Grant.html#param-key"><code>key</code></a> record component.</div>
-</div>
-<div class="col-first odd-row-color"><code>static <a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">IdempotencyKey.</span><code><a href="../IdempotencyKey.html#mint(java.lang.String,java.lang.String)" class="member-name-link">mint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Mints a fresh key bound to the specified <code>(action, targetId)</code> pair.</div>
-</div>
 <div class="col-first even-row-color"><code>static <a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">IdempotencyKey.</span><code><a href="../IdempotencyKey.html#mintSelfTargeted(java.lang.String)" class="member-name-link">mintSelfTargeted</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Mints a fresh key that is bound to <b>itself</b>: its <a href="../IdempotencyKey.html#targetId()"><code>targetId()</code></a> is its own <a href="../IdempotencyKey.html#value()"><code>value()</code></a>.</div>
-</div>
-<div class="col-first odd-row-color"><code>static <a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">IdempotencyKey.</span><code><a href="../IdempotencyKey.html#of(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="col-second even-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#idempotencyKey(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">idempotencyKey</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Alias for <a href="../IdempotencyKey.html#of(java.lang.String,java.lang.String,java.lang.String)"><code>of(String,String,String)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">JobKeyLedger.</span><code><a href="../JobKeyLedger.html#issue(java.lang.String,java.lang.String)" class="member-name-link">issue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Mints and records a key bound to <code>(action, targetId)</code> with no principal.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">JobKeyLedger.</span><code><a href="../JobKeyLedger.html#issue(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">issue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;principal)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Mints and records a key bound to <code>(action, targetId)</code> and to the actor.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">JobKeyLedger.Grant.</span><code><a href="../JobKeyLedger.Grant.html#key()" class="member-name-link">key</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Returns the value of the <a href="../../../../../../org/apache/juneau/console/views/JobKeyLedger.Grant.html#param-key"><code>key</code></a> record component.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">IdempotencyKey.</span><code><a href="../IdempotencyKey.html#mint(java.lang.String,java.lang.String)" class="member-name-link">mint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Mints a fresh key bound to the specified <code>(action, targetId)</code> pair.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">IdempotencyKey.</span><code><a href="../IdempotencyKey.html#mintSelfTargeted(java.lang.String)" class="member-name-link">mintSelfTargeted</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Mints a fresh key that is bound to <b>itself</b>: its <a href="../IdempotencyKey.html#targetId()"><code>targetId()</code></a> is its own <a href="../IdempotencyKey.html#value()"><code>value()</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../IdempotencyKey.html" title="class in org.apache.juneau.console.views">IdempotencyKey</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">IdempotencyKey.</span><code><a href="../IdempotencyKey.html#of(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;action,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;targetId)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Rehydrates a previously-minted key from its recorded value and binding.</div>
 </div>
 </div>

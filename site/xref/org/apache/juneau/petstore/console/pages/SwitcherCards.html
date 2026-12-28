@@ -24,37 +24,39 @@
 <a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.petstore.console.pages;
 <a class="jxr_linenumber" name="L18" href="#L18">18</a>  
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.freemarker.*;
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <em class="jxr_javadoccomment"> * Builds nested table cards for switcher views.</em>
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment"> * A page-level table is added with {@code PageSpec.table(...)}; a table inside a switcher view is a plain</em>
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment"> * {@code datatables} card whose body is the table's card body, exactly what a template authors inline.</em>
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> <a name="SwitcherCards" href="../../../../../../org/apache/juneau/petstore/console/pages/SwitcherCards.html#SwitcherCards">SwitcherCards</a> {
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  	<strong class="jxr_keyword">private</strong> <a name="SwitcherCards" href="../../../../../../org/apache/juneau/petstore/console/pages/SwitcherCards.html#SwitcherCards">SwitcherCards</a>() {}
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.freemarker.*;
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <em class="jxr_javadoccomment"> * Builds nested table cards for switcher views.</em>
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <em class="jxr_javadoccomment"> * A page-level table is added with {@code PageSpec.table(...)}; a table inside a switcher view is a plain</em>
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <em class="jxr_javadoccomment"> * {@code datatables} card whose body is the table's card body, exactly what a template authors inline.</em>
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> <a name="SwitcherCards" href="../../../../../../org/apache/juneau/petstore/console/pages/SwitcherCards.html#SwitcherCards">SwitcherCards</a> {
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment">	 * A {@code datatables} card for a table, for use as a switcher view or section card.</em>
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment">	 * @param table The table.  Validated here.</em>
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment">	 * @return The card.</em>
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  	<strong class="jxr_keyword">static</strong> <a name="CardSpec" href="../../../../../../org/apache/juneau/console/freemarker/CardSpec.html#CardSpec">CardSpec</a> table(TableSpec table) {
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  		table.validate();
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  		<strong class="jxr_keyword">var</strong> card = CardSpec.of(<span class="jxr_string">"datatables"</span>, table.id());
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  		<em class="jxr_comment">// CardSpec.body rejects the reserved "model" key (it has its own block); copy every other key through.</em>
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  		table.toCardBody().forEach((k, v) -&gt; {
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  			<strong class="jxr_keyword">if</strong> (! <span class="jxr_string">"model"</span>.equals(k))
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  				card.body(k, v);
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  		});
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  		<strong class="jxr_keyword">return</strong> card;
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  	}
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  }
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  	<strong class="jxr_keyword">private</strong> <a name="SwitcherCards" href="../../../../../../org/apache/juneau/petstore/console/pages/SwitcherCards.html#SwitcherCards">SwitcherCards</a>() {}
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment">	 * A {@code datatables} card for a table, for use as a switcher view or section card.</em>
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment">	 * @param table The table.  Validated here.</em>
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment">	 * @return The card.</em>
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  	<strong class="jxr_keyword">static</strong> <a name="CardSpec" href="../../../../../../org/apache/juneau/console/freemarker/CardSpec.html#CardSpec">CardSpec</a> table(TableSpec table) {
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  		table.validate();
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  		<strong class="jxr_keyword">var</strong> card = cardSpec(<span class="jxr_string">"datatables"</span>, table.id());
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  		<em class="jxr_comment">// CardSpec.body rejects the reserved "model" key (it has its own block); copy every other key through.</em>
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  		table.toCardBody().forEach((k, v) -&gt; {
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  			<strong class="jxr_keyword">if</strong> (! <span class="jxr_string">"model"</span>.equals(k))
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  				card.body(k, v);
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  		});
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  		<strong class="jxr_keyword">return</strong> card;
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	}
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>

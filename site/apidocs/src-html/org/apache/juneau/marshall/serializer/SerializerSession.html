@@ -537,7 +537,7 @@
 <span class="source-line-no">524</span><span id="line-524">         cm = object();</span>
 <span class="source-line-no">525</span><span id="line-525"></span>
 <span class="source-line-no">526</span><span id="line-526">      if (isTrimEmptyCollections()) {</span>
-<span class="source-line-no">527</span><span id="line-527">         if ((cm.isArray() || (cm.isObject() &amp;&amp; isArray(value))) &amp;&amp; ((Object[])value).length == 0)</span>
+<span class="source-line-no">527</span><span id="line-527">         if ((cm.isArray() || (cm.isObject() &amp;&amp; isArray(value))) &amp;&amp; Array.getLength(value) == 0)</span>
 <span class="source-line-no">528</span><span id="line-528">            return true;</span>
 <span class="source-line-no">529</span><span id="line-529">         if ((cm.isCollection() || (cm.isObject() &amp;&amp; info(value).isAssignableTo(Collection.class))) &amp;&amp; ((Collection&lt;?&gt;)value).isEmpty())</span>
 <span class="source-line-no">530</span><span id="line-530">            return true;</span>

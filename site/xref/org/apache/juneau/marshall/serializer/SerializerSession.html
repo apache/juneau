@@ -532,7 +532,7 @@
 <a class="jxr_linenumber" name="L524" href="#L524">524</a> 			cm = object();
 <a class="jxr_linenumber" name="L525" href="#L525">525</a> 
 <a class="jxr_linenumber" name="L526" href="#L526">526</a> 		<strong class="jxr_keyword">if</strong> (isTrimEmptyCollections()) {
-<a class="jxr_linenumber" name="L527" href="#L527">527</a> 			<strong class="jxr_keyword">if</strong> ((cm.isArray() || (cm.isObject() &amp;&amp; isArray(value))) &amp;&amp; ((Object[])value).length == 0)
+<a class="jxr_linenumber" name="L527" href="#L527">527</a> 			<strong class="jxr_keyword">if</strong> ((cm.isArray() || (cm.isObject() &amp;&amp; isArray(value))) &amp;&amp; Array.getLength(value) == 0)
 <a class="jxr_linenumber" name="L528" href="#L528">528</a> 				<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">true</strong>;
 <a class="jxr_linenumber" name="L529" href="#L529">529</a> 			<strong class="jxr_keyword">if</strong> ((cm.isCollection() || (cm.isObject() &amp;&amp; info(value).isAssignableTo(Collection.<strong class="jxr_keyword">class</strong>))) &amp;&amp; ((Collection&lt;?&gt;)value).isEmpty())
 <a class="jxr_linenumber" name="L530" href="#L530">530</a> 				<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">true</strong>;

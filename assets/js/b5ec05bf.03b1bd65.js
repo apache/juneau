@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkjuneau_documentation||=[]).push([[64933],{94553(s,t,u){u.r(t),u.d(t,{default:()=>e});var a=u(90612),c=u(74848);function e(){const{search:s}=(0,a.zy)();return(0,c.jsx)(a.rd,{to:`/docs/topics/Examples${s}`})}}}]);

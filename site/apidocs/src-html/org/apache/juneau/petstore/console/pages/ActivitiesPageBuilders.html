@@ -29,107 +29,108 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.petstore.console.pages;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.petstore.auth.PetstoreRoles.*;</span>
-<span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">import java.util.*;</span>
-<span class="source-line-no">022</span><span id="line-22"></span>
-<span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.commons.beanquery.*;</span>
-<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.console.freemarker.*;</span>
-<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.console.views.*;</span>
-<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.console.views.RowAction.*;</span>
-<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.console.views.TableSpec.*;</span>
-<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.widgets.*;</span>
-<span class="source-line-no">029</span><span id="line-29"></span>
-<span class="source-line-no">030</span><span id="line-30">/**</span>
-<span class="source-line-no">031</span><span id="line-31"> * Builder-only Activities page ({@code /console/activities}): a server-mode table of calls, emails, meetings, notes,</span>
-<span class="source-line-no">032</span><span id="line-32"> * tasks and the change log, with the open tasks as the default view and overdue tasks highlighted.</span>
-<span class="source-line-no">033</span><span id="line-33"> *</span>
-<span class="source-line-no">034</span><span id="line-34"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">036</span><span id="line-36"> *    &lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, ActivitiesPageBuilders.&lt;jsm&gt;activities&lt;/jsm&gt;(ConsoleWrites.&lt;jsm&gt;roles&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;)));</span>
-<span class="source-line-no">037</span><span id="line-37"> * &lt;/p&gt;</span>
-<span class="source-line-no">038</span><span id="line-38"> */</span>
-<span class="source-line-no">039</span><span id="line-39">@SuppressWarnings({</span>
-<span class="source-line-no">040</span><span id="line-40">   "java:S1192" // Page-definition ids and labels repeat as inline literals by design.</span>
-<span class="source-line-no">041</span><span id="line-41">})</span>
-<span class="source-line-no">042</span><span id="line-42">public final class ActivitiesPageBuilders {</span>
-<span class="source-line-no">043</span><span id="line-43"></span>
-<span class="source-line-no">044</span><span id="line-44">   /** The number of rows above which an export runs as a background job. */</span>
-<span class="source-line-no">045</span><span id="line-45">   public static final long EXPORT_ASYNC_ABOVE = 5000;</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">   private ActivitiesPageBuilders() {}</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">   /**</span>
-<span class="source-line-no">050</span><span id="line-50">    * The Activities page.</span>
-<span class="source-line-no">051</span><span id="line-51">    *</span>
-<span class="source-line-no">052</span><span id="line-52">    * @param roles The viewer's roles.</span>
-<span class="source-line-no">053</span><span id="line-53">    * @param user The viewer's principal name, or &lt;jk&gt;null&lt;/jk&gt; when nobody is signed in; it is the {@code viewer} fact the {@code $me} token resolves against.</span>
-<span class="source-line-no">054</span><span id="line-54">    * @param labels The label lookup for the request language.</span>
-<span class="source-line-no">055</span><span id="line-55">    * @return The page spec.</span>
-<span class="source-line-no">056</span><span id="line-56">    */</span>
-<span class="source-line-no">057</span><span id="line-57">   public static PageSpec activities(List&lt;String&gt; roles, String user, Labels labels) {</span>
-<span class="source-line-no">058</span><span id="line-58">      return PageSpec.create().tab("activities").toolkit("views", "datatables-buttons", "datatables-export")</span>
-<span class="source-line-no">059</span><span id="line-59">         .facts(Map.of("viewer", ViewerFacts.of(roles, user)))</span>
-<span class="source-line-no">060</span><span id="line-60">         .table(activitiesTable(roles, user, labels), c -&gt; c.title(labels.text("petstore.activities.title")));</span>
-<span class="source-line-no">061</span><span id="line-61">   }</span>
-<span class="source-line-no">062</span><span id="line-62"></span>
-<span class="source-line-no">063</span><span id="line-63">   /**</span>
-<span class="source-line-no">064</span><span id="line-64">    * The Activities table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on</span>
-<span class="source-line-no">065</span><span id="line-65">    * columns, labels and limits.</span>
-<span class="source-line-no">066</span><span id="line-66">    *</span>
-<span class="source-line-no">067</span><span id="line-67">    * @param roles The viewer's roles.</span>
-<span class="source-line-no">068</span><span id="line-68">    * @param labels The label lookup for the request language.</span>
-<span class="source-line-no">069</span><span id="line-69">    * @return A new table spec.</span>
-<span class="source-line-no">070</span><span id="line-70">    */</span>
-<span class="source-line-no">071</span><span id="line-71">   public static TableSpec activitiesTable(List&lt;String&gt; roles, Labels labels) {</span>
-<span class="source-line-no">072</span><span id="line-72">      return activitiesTable(roles, null, labels);</span>
-<span class="source-line-no">073</span><span id="line-73">   }</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">   /**</span>
-<span class="source-line-no">076</span><span id="line-76">    * The Activities table for a known viewer: as {@link #activitiesTable(List, Labels)}, plus the "mine" preset when a user is signed in,</span>
-<span class="source-line-no">077</span><span id="line-77">    * because its {@code $me} filter means nothing without one.</span>
-<span class="source-line-no">078</span><span id="line-78">    *</span>
-<span class="source-line-no">079</span><span id="line-79">    * @param roles The viewer's roles.</span>
-<span class="source-line-no">080</span><span id="line-80">    * @param user The viewer's principal name, or &lt;jk&gt;null&lt;/jk&gt; when nobody is signed in.</span>
-<span class="source-line-no">081</span><span id="line-81">    * @param labels The label lookup for the request language.</span>
-<span class="source-line-no">082</span><span id="line-82">    * @return A new table spec.</span>
-<span class="source-line-no">083</span><span id="line-83">    */</span>
-<span class="source-line-no">084</span><span id="line-84">   public static TableSpec activitiesTable(List&lt;String&gt; roles, String user, Labels labels) {</span>
-<span class="source-line-no">085</span><span id="line-85">      var writer = isManager(roles) || roles.contains(REP);</span>
-<span class="source-line-no">086</span><span id="line-86">      var ribbon = Ribbons.standard();</span>
-<span class="source-line-no">087</span><span id="line-87">      if (writer)</span>
-<span class="source-line-no">088</span><span id="line-88">         ribbon.create(RibbonItem.dialog("add-activity").title(labels.text("petstore.activities.add")).symbol("plus")</span>
-<span class="source-line-no">089</span><span id="line-89">            .form("/console/activities/form").endpoint("/console/activities").method(Method.POST).onSuccess(OnSuccess.REDRAW));</span>
-<span class="source-line-no">090</span><span id="line-90">      var t = TableSpec.create("activities").rowType("Activity").dataMode(DataMode.SERVER).dataUrl("/console/activities/query").rowIdField("id")</span>
-<span class="source-line-no">091</span><span id="line-91">         .exportUrl("/console/activities/export").exportAsyncAbove(EXPORT_ASYNC_ABOVE)</span>
-<span class="source-line-no">092</span><span id="line-92">         .columnConfig(true)</span>
-<span class="source-line-no">093</span><span id="line-93">         .operators(SearchOperatorSet.standard())</span>
-<span class="source-line-no">094</span><span id="line-94">         .defaultOrder("at", Sort.DESC)</span>
-<span class="source-line-no">095</span><span id="line-95">         .rowClass("overdue", Op.EQ, true, "is-overdue")</span>
-<span class="source-line-no">096</span><span id="line-96">         .filterPreset(FilterPreset.create("open-tasks").label(labels.text("petstore.activities.preset.openTasks")).filter("kind", "$eq(TASK)").filter("done", "$eq(false)").sort("dueAt", Sort.ASC))</span>
-<span class="source-line-no">097</span><span id="line-97">         .filterPreset(FilterPreset.create("changes").label(labels.text("petstore.activities.preset.changes")).filter("kind", "$eq(CHANGE)").sort("at", Sort.DESC))</span>
-<span class="source-line-no">098</span><span id="line-98">         .filterPreset(FilterPreset.create("all").label(labels.text("petstore.activities.preset.all")).sort("at", Sort.DESC))</span>
-<span class="source-line-no">099</span><span id="line-99">         .defaultFilter("open-tasks")</span>
-<span class="source-line-no">100</span><span id="line-100">         .columns(</span>
-<span class="source-line-no">101</span><span id="line-101">            Column.create("id").label(labels.text("petstore.activities.col.id")).searchType(SearchType.NUMERIC),</span>
-<span class="source-line-no">102</span><span id="line-102">            Column.create("at").label(labels.text("petstore.activities.col.when")).render("timestamp").searchType(SearchType.TIMESTAMP),</span>
-<span class="source-line-no">103</span><span id="line-103">            Column.create("kind").label(labels.text("petstore.activities.col.kind")).render(PillRenders.activityKind()).searchType(SearchType.ENUM),</span>
-<span class="source-line-no">104</span><span id="line-104">            Column.create("subject").label(labels.text("petstore.activities.col.subject")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">105</span><span id="line-105">            Column.create("accountName").label(labels.text("petstore.activities.col.account")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">106</span><span id="line-106">            Column.create("dealName").label(labels.text("petstore.activities.col.deal")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">107</span><span id="line-107">            Column.create("actor").label(labels.text("petstore.activities.col.by")).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">108</span><span id="line-108">            Column.create("dueAt").label(labels.text("petstore.activities.col.due")).render("date").searchType(SearchType.TIMESTAMP),</span>
-<span class="source-line-no">109</span><span id="line-109">            Column.create("done").label(labels.text("petstore.activities.col.done")).searchType(SearchType.BOOLEAN))</span>
-<span class="source-line-no">110</span><span id="line-110">         .ribbon(ribbon.export().copy().build());</span>
-<span class="source-line-no">111</span><span id="line-111">      if (user != null &amp;&amp; ! user.isBlank())</span>
-<span class="source-line-no">112</span><span id="line-112">         t.filterPreset(FilterPreset.create("mine").label(labels.text("petstore.activities.preset.mine")).filter("kind", "$eq(TASK)").filter("done", "$eq(false)").filter("actor", "$eq($me)").sort("dueAt", Sort.ASC));</span>
-<span class="source-line-no">113</span><span id="line-113">      if (writer)</span>
-<span class="source-line-no">114</span><span id="line-114">         t.rowActions(</span>
-<span class="source-line-no">115</span><span id="line-115">            RowAction.create("done").label(labels.text("petstore.activities.action.done")).endpoint("/console/activities/{id}/done").method(Method.PUT).onSuccess(OnSuccess.REDRAW)</span>
-<span class="source-line-no">116</span><span id="line-116">               .visibleWhen(VisibilityRule.when("canComplete").eq(true)));</span>
-<span class="source-line-no">117</span><span id="line-117">      return t;</span>
-<span class="source-line-no">118</span><span id="line-118">   }</span>
-<span class="source-line-no">119</span><span id="line-119">}</span>
+<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;</span>
+<span class="source-line-no">020</span><span id="line-20">import static org.apache.juneau.petstore.auth.PetstoreRoles.*;</span>
+<span class="source-line-no">021</span><span id="line-21"></span>
+<span class="source-line-no">022</span><span id="line-22">import java.util.*;</span>
+<span class="source-line-no">023</span><span id="line-23"></span>
+<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.commons.beanquery.*;</span>
+<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.console.freemarker.*;</span>
+<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.console.views.*;</span>
+<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.console.views.RowAction.*;</span>
+<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.views.TableSpec.*;</span>
+<span class="source-line-no">029</span><span id="line-29">import org.apache.juneau.console.widgets.*;</span>
+<span class="source-line-no">030</span><span id="line-30"></span>
+<span class="source-line-no">031</span><span id="line-31">/**</span>
+<span class="source-line-no">032</span><span id="line-32"> * Builder-only Activities page ({@code /console/activities}): a server-mode table of calls, emails, meetings, notes,</span>
+<span class="source-line-no">033</span><span id="line-33"> * tasks and the change log, with the open tasks as the default view and overdue tasks highlighted.</span>
+<span class="source-line-no">034</span><span id="line-34"> *</span>
+<span class="source-line-no">035</span><span id="line-35"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> *    &lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, ActivitiesPageBuilders.&lt;jsm&gt;activities&lt;/jsm&gt;(ConsoleWrites.&lt;jsm&gt;roles&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;)));</span>
+<span class="source-line-no">038</span><span id="line-38"> * &lt;/p&gt;</span>
+<span class="source-line-no">039</span><span id="line-39"> */</span>
+<span class="source-line-no">040</span><span id="line-40">@SuppressWarnings({</span>
+<span class="source-line-no">041</span><span id="line-41">   "java:S1192" // Page-definition ids and labels repeat as inline literals by design.</span>
+<span class="source-line-no">042</span><span id="line-42">})</span>
+<span class="source-line-no">043</span><span id="line-43">public final class ActivitiesPageBuilders {</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   /** The number of rows above which an export runs as a background job. */</span>
+<span class="source-line-no">046</span><span id="line-46">   public static final long EXPORT_ASYNC_ABOVE = 5000;</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">   private ActivitiesPageBuilders() {}</span>
+<span class="source-line-no">049</span><span id="line-49"></span>
+<span class="source-line-no">050</span><span id="line-50">   /**</span>
+<span class="source-line-no">051</span><span id="line-51">    * The Activities page.</span>
+<span class="source-line-no">052</span><span id="line-52">    *</span>
+<span class="source-line-no">053</span><span id="line-53">    * @param roles The viewer's roles.</span>
+<span class="source-line-no">054</span><span id="line-54">    * @param user The viewer's principal name, or &lt;jk&gt;null&lt;/jk&gt; when nobody is signed in; it is the {@code viewer} fact the {@code $me} token resolves against.</span>
+<span class="source-line-no">055</span><span id="line-55">    * @param labels The label lookup for the request language.</span>
+<span class="source-line-no">056</span><span id="line-56">    * @return The page spec.</span>
+<span class="source-line-no">057</span><span id="line-57">    */</span>
+<span class="source-line-no">058</span><span id="line-58">   public static PageSpec activities(List&lt;String&gt; roles, String user, Labels labels) {</span>
+<span class="source-line-no">059</span><span id="line-59">      return pageSpec().tab("activities").toolkit("views", "datatables-buttons", "datatables-export")</span>
+<span class="source-line-no">060</span><span id="line-60">         .facts(Map.of("viewer", ViewerFacts.of(roles, user)))</span>
+<span class="source-line-no">061</span><span id="line-61">         .table(activitiesTable(roles, user, labels), c -&gt; c.title(labels.text("petstore.activities.title")));</span>
+<span class="source-line-no">062</span><span id="line-62">   }</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">   /**</span>
+<span class="source-line-no">065</span><span id="line-65">    * The Activities table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on</span>
+<span class="source-line-no">066</span><span id="line-66">    * columns, labels and limits.</span>
+<span class="source-line-no">067</span><span id="line-67">    *</span>
+<span class="source-line-no">068</span><span id="line-68">    * @param roles The viewer's roles.</span>
+<span class="source-line-no">069</span><span id="line-69">    * @param labels The label lookup for the request language.</span>
+<span class="source-line-no">070</span><span id="line-70">    * @return A new table spec.</span>
+<span class="source-line-no">071</span><span id="line-71">    */</span>
+<span class="source-line-no">072</span><span id="line-72">   public static TableSpec activitiesTable(List&lt;String&gt; roles, Labels labels) {</span>
+<span class="source-line-no">073</span><span id="line-73">      return activitiesTable(roles, null, labels);</span>
+<span class="source-line-no">074</span><span id="line-74">   }</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * The Activities table for a known viewer: as {@link #activitiesTable(List, Labels)}, plus the "mine" preset when a user is signed in,</span>
+<span class="source-line-no">078</span><span id="line-78">    * because its {@code $me} filter means nothing without one.</span>
+<span class="source-line-no">079</span><span id="line-79">    *</span>
+<span class="source-line-no">080</span><span id="line-80">    * @param roles The viewer's roles.</span>
+<span class="source-line-no">081</span><span id="line-81">    * @param user The viewer's principal name, or &lt;jk&gt;null&lt;/jk&gt; when nobody is signed in.</span>
+<span class="source-line-no">082</span><span id="line-82">    * @param labels The label lookup for the request language.</span>
+<span class="source-line-no">083</span><span id="line-83">    * @return A new table spec.</span>
+<span class="source-line-no">084</span><span id="line-84">    */</span>
+<span class="source-line-no">085</span><span id="line-85">   public static TableSpec activitiesTable(List&lt;String&gt; roles, String user, Labels labels) {</span>
+<span class="source-line-no">086</span><span id="line-86">      var writer = isManager(roles) || roles.contains(REP);</span>
+<span class="source-line-no">087</span><span id="line-87">      var ribbon = Ribbons.standard();</span>
+<span class="source-line-no">088</span><span id="line-88">      if (writer)</span>
+<span class="source-line-no">089</span><span id="line-89">         ribbon.create(RibbonItem.dialog("add-activity").title(labels.text("petstore.activities.add")).symbol("plus")</span>
+<span class="source-line-no">090</span><span id="line-90">            .form("/console/activities/form").endpoint("/console/activities").method(Method.POST).onSuccess(OnSuccess.REDRAW));</span>
+<span class="source-line-no">091</span><span id="line-91">      var t = tableSpec("activities").labels(labels, "petstore.activities").rowType("Activity").dataMode(DataMode.SERVER).dataUrl("/console/activities/query").rowIdField("id")</span>
+<span class="source-line-no">092</span><span id="line-92">         .exportUrl("/console/activities/export").exportAsyncAbove(EXPORT_ASYNC_ABOVE)</span>
+<span class="source-line-no">093</span><span id="line-93">         .columnConfig(true)</span>
+<span class="source-line-no">094</span><span id="line-94">         .operators(SearchOperatorSet.standard())</span>
+<span class="source-line-no">095</span><span id="line-95">         .defaultOrder("at", Sort.DESC)</span>
+<span class="source-line-no">096</span><span id="line-96">         .rowClass("overdue", Op.EQ, true, "is-overdue")</span>
+<span class="source-line-no">097</span><span id="line-97">         .filterPreset(filterPreset("open-tasks").labelKey("openTasks").filter("kind", "$eq(TASK)").filter("done", "$eq(false)").sort("dueAt", Sort.ASC))</span>
+<span class="source-line-no">098</span><span id="line-98">         .filterPreset(filterPreset("changes").filter("kind", "$eq(CHANGE)").sort("at", Sort.DESC))</span>
+<span class="source-line-no">099</span><span id="line-99">         .filterPreset(filterPreset("all").sort("at", Sort.DESC))</span>
+<span class="source-line-no">100</span><span id="line-100">         .defaultFilter("open-tasks")</span>
+<span class="source-line-no">101</span><span id="line-101">         .columns(</span>
+<span class="source-line-no">102</span><span id="line-102">            column("id").searchType(SearchType.NUMERIC),</span>
+<span class="source-line-no">103</span><span id="line-103">            column("at").labelKey("when").render("timestamp").searchType(SearchType.TIMESTAMP),</span>
+<span class="source-line-no">104</span><span id="line-104">            column("kind").render(PillRenders.activityKind()).searchType(SearchType.ENUM),</span>
+<span class="source-line-no">105</span><span id="line-105">            column("subject").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">106</span><span id="line-106">            column("accountName").labelKey("account").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">107</span><span id="line-107">            column("dealName").labelKey("deal").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">108</span><span id="line-108">            column("actor").labelKey("by").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">109</span><span id="line-109">            column("dueAt").labelKey("due").render("date").searchType(SearchType.TIMESTAMP),</span>
+<span class="source-line-no">110</span><span id="line-110">            column("done").searchType(SearchType.BOOLEAN))</span>
+<span class="source-line-no">111</span><span id="line-111">         .ribbon(ribbon.export().copy().build());</span>
+<span class="source-line-no">112</span><span id="line-112">      if (user != null &amp;&amp; ! user.isBlank())</span>
+<span class="source-line-no">113</span><span id="line-113">         t.filterPreset(filterPreset("mine").filter("kind", "$eq(TASK)").filter("done", "$eq(false)").filter("actor", "$eq($me)").sort("dueAt", Sort.ASC));</span>
+<span class="source-line-no">114</span><span id="line-114">      if (writer)</span>
+<span class="source-line-no">115</span><span id="line-115">         t.rowActions(</span>
+<span class="source-line-no">116</span><span id="line-116">            rowAction("done").endpoint("/console/activities/{id}/done").method(Method.PUT).onSuccess(OnSuccess.REDRAW)</span>
+<span class="source-line-no">117</span><span id="line-117">               .visibleWhen(VisibilityRule.when("canComplete").eq(true)));</span>
+<span class="source-line-no">118</span><span id="line-118">      return t;</span>
+<span class="source-line-no">119</span><span id="line-119">   }</span>
+<span class="source-line-no">120</span><span id="line-120">}</span>
 
 
 

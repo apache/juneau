@@ -189,32 +189,42 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Sets the menu-item text.</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#link(java.lang.String,java.lang.String)" class="member-name-link">link</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;urlTemplate)</code></div>
+<div class="col-first odd-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#labelKey(java.lang.String)" class="member-name-link">labelKey</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;segment)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Sets the key segment this action's label is looked up under, when the table resolves labels from a prefix.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#link(java.lang.String,java.lang.String)" class="member-name-link">link</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;urlTemplate)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Starts a link action: a header button that navigates to a same-origin page instead of submitting.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#method(org.apache.juneau.console.views.RowAction.Method)" class="member-name-link">method</a><wbr>(<a href="../RowAction.Method.html" title="enum class in org.apache.juneau.console.views">RowAction.Method</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#method(org.apache.juneau.console.views.RowAction.Method)" class="member-name-link">method</a><wbr>(<a href="../RowAction.Method.html" title="enum class in org.apache.juneau.console.views">RowAction.Method</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the non-safe HTTP method this action submits with.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#noConfirm()" class="member-name-link">noConfirm</a>()</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#noConfirm()" class="member-name-link">noConfirm</a>()</code></div>
+<div class="col-last even-row-color">
 <div class="block">Marks this action as never requiring a confirm dialog, in bulk or otherwise &mdash; writes a literal
  <jk>false</jk> onto the same <a href="../RowAction.html#confirm"><code>confirm</code></a> wire key a confirm message would otherwise occupy.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#onSuccess(org.apache.juneau.console.views.RowAction.OnSuccess)" class="member-name-link">onSuccess</a><wbr>(<a href="../RowAction.OnSuccess.html" title="enum class in org.apache.juneau.console.views">RowAction.OnSuccess</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#onSuccess(org.apache.juneau.console.views.RowAction.OnSuccess)" class="member-name-link">onSuccess</a><wbr>(<a href="../RowAction.OnSuccess.html" title="enum class in org.apache.juneau.console.views">RowAction.OnSuccess</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the success-behavior hint.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#present(org.apache.juneau.console.views.RowAction.Present)" class="member-name-link">present</a><wbr>(<a href="../RowAction.Present.html" title="enum class in org.apache.juneau.console.views">RowAction.Present</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#present(org.apache.juneau.console.views.RowAction.Present)" class="member-name-link">present</a><wbr>(<a href="../RowAction.Present.html" title="enum class in org.apache.juneau.console.views">RowAction.Present</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets the presentation hint.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#rowAction(java.lang.String)" class="member-name-link">rowAction</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Alias for <a href="../RowAction.html#create(java.lang.String)"><code>create(String)</code></a>.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">RowAction.</span><code><a href="../RowAction.html#tone(org.apache.juneau.console.views.RowAction.Tone)" class="member-name-link">tone</a><wbr>(<a href="../RowAction.Tone.html" title="enum class in org.apache.juneau.console.views">RowAction.Tone</a>&nbsp;value)</code></div>

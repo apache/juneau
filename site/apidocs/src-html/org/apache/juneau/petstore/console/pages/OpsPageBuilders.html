@@ -29,133 +29,135 @@
 <span class="source-line-no">016</span><span id="line-16"> */</span>
 <span class="source-line-no">017</span><span id="line-17">package org.apache.juneau.petstore.console.pages;</span>
 <span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">import java.util.*;</span>
+<span class="source-line-no">019</span><span id="line-19">import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;</span>
 <span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">import org.apache.juneau.commons.beanquery.*;</span>
-<span class="source-line-no">022</span><span id="line-22">import org.apache.juneau.terminal.region.*;</span>
-<span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.console.freemarker.*;</span>
-<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.console.views.*;</span>
-<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.console.views.RowAction.*;</span>
-<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.console.views.TableSpec.*;</span>
-<span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">/**</span>
-<span class="source-line-no">029</span><span id="line-29"> * Builder twins of the Operations pages: P6 Jobs ({@code jobs.ftlh}) and P7 Audit ({@code audit.ftlh}).</span>
-<span class="source-line-no">030</span><span id="line-30"> *</span>
-<span class="source-line-no">031</span><span id="line-31"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;p class='bjava'&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> *    &lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, OpsPageBuilders.&lt;jsm&gt;audit&lt;/jsm&gt;());</span>
-<span class="source-line-no">034</span><span id="line-34"> * &lt;/p&gt;</span>
-<span class="source-line-no">035</span><span id="line-35"> */</span>
-<span class="source-line-no">036</span><span id="line-36">@SuppressWarnings({</span>
-<span class="source-line-no">037</span><span id="line-37">   "java:S1192" // Page-definition ids and labels repeat as inline literals by design.</span>
-<span class="source-line-no">038</span><span id="line-38">})</span>
-<span class="source-line-no">039</span><span id="line-39">public final class OpsPageBuilders {</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">   private OpsPageBuilders() {}</span>
+<span class="source-line-no">021</span><span id="line-21">import java.util.*;</span>
+<span class="source-line-no">022</span><span id="line-22"></span>
+<span class="source-line-no">023</span><span id="line-23">import org.apache.juneau.commons.beanquery.*;</span>
+<span class="source-line-no">024</span><span id="line-24">import org.apache.juneau.terminal.region.*;</span>
+<span class="source-line-no">025</span><span id="line-25">import org.apache.juneau.console.freemarker.*;</span>
+<span class="source-line-no">026</span><span id="line-26">import org.apache.juneau.console.views.*;</span>
+<span class="source-line-no">027</span><span id="line-27">import org.apache.juneau.console.views.RowAction.*;</span>
+<span class="source-line-no">028</span><span id="line-28">import org.apache.juneau.console.views.TableSpec.*;</span>
+<span class="source-line-no">029</span><span id="line-29"></span>
+<span class="source-line-no">030</span><span id="line-30">/**</span>
+<span class="source-line-no">031</span><span id="line-31"> * Builder twins of the Operations pages: P6 Jobs ({@code jobs.ftlh}) and P7 Audit ({@code audit.ftlh}).</span>
+<span class="source-line-no">032</span><span id="line-32"> *</span>
+<span class="source-line-no">033</span><span id="line-33"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</span>
+<span class="source-line-no">034</span><span id="line-34"> * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">035</span><span id="line-35"> *    &lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, OpsPageBuilders.&lt;jsm&gt;audit&lt;/jsm&gt;());</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;/p&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> */</span>
+<span class="source-line-no">038</span><span id="line-38">@SuppressWarnings({</span>
+<span class="source-line-no">039</span><span id="line-39">   "java:S1192" // Page-definition ids and labels repeat as inline literals by design.</span>
+<span class="source-line-no">040</span><span id="line-40">})</span>
+<span class="source-line-no">041</span><span id="line-41">public final class OpsPageBuilders {</span>
 <span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">   /**</span>
-<span class="source-line-no">044</span><span id="line-44">    * P6 Jobs.</span>
-<span class="source-line-no">045</span><span id="line-45">    *</span>
-<span class="source-line-no">046</span><span id="line-46">    * @param groomOutput The latest groom run's terminal.</span>
-<span class="source-line-no">047</span><span id="line-47">    * @param groomFile The latest groom run's transcript file.</span>
-<span class="source-line-no">048</span><span id="line-48">    * @return The page spec.</span>
-<span class="source-line-no">049</span><span id="line-49">    */</span>
-<span class="source-line-no">050</span><span id="line-50">   public static PageSpec jobs(TerminalDef groomOutput, TerminalDef groomFile) {</span>
-<span class="source-line-no">051</span><span id="line-51">      return PageSpec.create().tab("ops/jobs").toolkit("views", "datatables-buttons")</span>
-<span class="source-line-no">052</span><span id="line-52">         .card(SwitcherDef.create("jobs-sw").style(SwitcherDef.STYLE_SLIDER).initialView("restock")</span>
-<span class="source-line-no">053</span><span id="line-53">            .view("restock", "Restock", v -&gt; v.cards(</span>
-<span class="source-line-no">054</span><span id="line-54">               CardSpec.html("restock-help").title("Restocking").src("/console/ops/jobs/fragments/restock-help"),</span>
-<span class="source-line-no">055</span><span id="line-55">               restockJobLog()))</span>
-<span class="source-line-no">056</span><span id="line-56">            .view("jobs", "Jobs", v -&gt; v.section(SwitcherCards.table(jobsTable())))</span>
-<span class="source-line-no">057</span><span id="line-57">            .view("species", "Species", v -&gt; v.section(SwitcherCards.table(speciesTable())))</span>
-<span class="source-line-no">058</span><span id="line-58">            .view("groom", "Groom", v -&gt; v.cards(</span>
-<span class="source-line-no">059</span><span id="line-59">               CardSpec.of("terminal", "groom-output").title("Groom run").body("terminal", groomOutput.toMap()),</span>
-<span class="source-line-no">060</span><span id="line-60">               CardSpec.of("terminal", "groom-file").title("Groom transcript (file)").body("terminal", groomFile.toMap()),</span>
-<span class="source-line-no">061</span><span id="line-61">               SwitcherCards.table(groomRunsTable())))</span>
-<span class="source-line-no">062</span><span id="line-62">            .toCardSpec());</span>
-<span class="source-line-no">063</span><span id="line-63">   }</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">   private static CardSpec restockJobLog() {</span>
-<span class="source-line-no">066</span><span id="line-66">      return CardSpec.of("job-log", "restock").title("Restock inventory")</span>
-<span class="source-line-no">067</span><span id="line-67">            .body("submit", Map.of("endpoint", "/console/ops/jobs/restock", "submitLabel", "Restock", "fields", List.of(</span>
-<span class="source-line-no">068</span><span id="line-68">               Map.of("name", "DOG", "label", "Dogs (0-50)", "type", "number", "default", 1),</span>
-<span class="source-line-no">069</span><span id="line-69">               Map.of("name", "slowMs", "label", "Wait before restocking (ms, 0-10000)", "type", "number", "default", 0),</span>
-<span class="source-line-no">070</span><span id="line-70">               Map.of("name", "holdMs", "label", "Hold after restocking (ms, 0-10000)", "type", "number", "default", 1000))))</span>
-<span class="source-line-no">071</span><span id="line-71">            .body("urlParam", "job");</span>
-<span class="source-line-no">072</span><span id="line-72">   }</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   private static TableSpec jobsTable() {</span>
-<span class="source-line-no">075</span><span id="line-75">      return TableSpec.create("jobs").dataMode(DataMode.CLIENT).dataUrl("/console/ops/jobs/rows")</span>
-<span class="source-line-no">076</span><span id="line-76">            .pollIntervalMs(2000)</span>
-<span class="source-line-no">077</span><span id="line-77">            .columnConfig(true)</span>
-<span class="source-line-no">078</span><span id="line-78">            .columns(</span>
-<span class="source-line-no">079</span><span id="line-79">               Column.create("jobId").label("Job"),</span>
-<span class="source-line-no">080</span><span id="line-80">               Column.create("submitted").label("Submitted").render("timestamp"),</span>
-<span class="source-line-no">081</span><span id="line-81">               Column.create("state").label("State").render(PillRenders.jobState()),</span>
-<span class="source-line-no">082</span><span id="line-82">               Column.create("result.message").label("Result"))</span>
-<span class="source-line-no">083</span><span id="line-83">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
-<span class="source-line-no">084</span><span id="line-84">               .create(RibbonItem.dialog("restock").title("Restock").endpoint("/console/ops/jobs/restock").method(Method.POST).form("/console/ops/jobs/restock-form"))</span>
-<span class="source-line-no">085</span><span id="line-85">               .build());</span>
-<span class="source-line-no">086</span><span id="line-86">   }</span>
-<span class="source-line-no">087</span><span id="line-87"></span>
-<span class="source-line-no">088</span><span id="line-88">   private static TableSpec speciesTable() {</span>
-<span class="source-line-no">089</span><span id="line-89">      return TableSpec.create("species").dataMode(DataMode.CLIENT).dataUrl("/console/ops/jobs/species")</span>
-<span class="source-line-no">090</span><span id="line-90">            .pollIntervalMs(2000)</span>
-<span class="source-line-no">091</span><span id="line-91">            .columnConfig(true)</span>
-<span class="source-line-no">092</span><span id="line-92">            .columns(</span>
-<span class="source-line-no">093</span><span id="line-93">               Column.create("species").label("Species").render(PillRenders.species()),</span>
-<span class="source-line-no">094</span><span id="line-94">               Column.create("available").label("Available"))</span>
-<span class="source-line-no">095</span><span id="line-95">            .detail(RowDetail.create("/console/ops/jobs/species/{id}").region(JobLogRegion.create("restock-species")</span>
-<span class="source-line-no">096</span><span id="line-96">               .submit(JobLogRegion.Submit.create("/console/ops/jobs/species/{id}/restock", "restock-species", "/console/ops/jobs/species/{id}/key")</span>
-<span class="source-line-no">097</span><span id="line-97">                  .submitLabel("Restock")</span>
-<span class="source-line-no">098</span><span id="line-98">                  .field(JobLogRegion.Field.of("count").label("How many (1-50)").type("number").defaultValue(1).required(true))</span>
-<span class="source-line-no">099</span><span id="line-99">                  .field(JobLogRegion.Field.of("species").type("hidden").source("row.species")))</span>
-<span class="source-line-no">100</span><span id="line-100">               .detail(JobLogRegion.Detail.of("fieldGrid", RegionDef.Field.of("available").label("Available")))</span>
-<span class="source-line-no">101</span><span id="line-101">               .output(JobLogRegion.Output.field("available").from("row.available"))</span>
-<span class="source-line-no">102</span><span id="line-102">               .toRegion()))</span>
-<span class="source-line-no">103</span><span id="line-103">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build());</span>
-<span class="source-line-no">104</span><span id="line-104">   }</span>
-<span class="source-line-no">105</span><span id="line-105"></span>
-<span class="source-line-no">106</span><span id="line-106">   private static TableSpec groomRunsTable() {</span>
-<span class="source-line-no">107</span><span id="line-107">      return TableSpec.create("groom-runs").dataMode(DataMode.CLIENT).dataUrl("/console/ops/jobs/groom-rows")</span>
-<span class="source-line-no">108</span><span id="line-108">            .columns(</span>
-<span class="source-line-no">109</span><span id="line-109">               Column.create("pet").label("Pet"),</span>
-<span class="source-line-no">110</span><span id="line-110">               Column.create("submitted").label("Submitted").render("timestamp"),</span>
-<span class="source-line-no">111</span><span id="line-111">               Column.create("state").label("State").render(PillRenders.jobState()),</span>
-<span class="source-line-no">112</span><span id="line-112">               Column.create("lines").label("Lines"))</span>
-<span class="source-line-no">113</span><span id="line-113">            .detail(RowDetail.create("/console/ops/jobs/groom-runs/{id}")</span>
-<span class="source-line-no">114</span><span id="line-114">               .region(RegionDef.create("regroom").type(RegionDef.TYPE_ROW_DETAIL).populate("petstore-regroom").allowPopulators("petstore-regroom")))</span>
-<span class="source-line-no">115</span><span id="line-115">            .columnConfig(true)</span>
-<span class="source-line-no">116</span><span id="line-116">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
-<span class="source-line-no">117</span><span id="line-117">               .create(RibbonItem.dialog("groom").title("Groom").endpoint("/console/ops/jobs/groom").method(Method.POST).form("/console/ops/jobs/groom-form"))</span>
-<span class="source-line-no">118</span><span id="line-118">               .refreshId("groom-refresh")</span>
-<span class="source-line-no">119</span><span id="line-119">               .build());</span>
-<span class="source-line-no">120</span><span id="line-120">   }</span>
-<span class="source-line-no">121</span><span id="line-121"></span>
-<span class="source-line-no">122</span><span id="line-122">   /**</span>
-<span class="source-line-no">123</span><span id="line-123">    * P7 Audit.</span>
-<span class="source-line-no">124</span><span id="line-124">    *</span>
-<span class="source-line-no">125</span><span id="line-125">    * @return The page spec.</span>
-<span class="source-line-no">126</span><span id="line-126">    */</span>
-<span class="source-line-no">127</span><span id="line-127">   public static PageSpec audit() {</span>
-<span class="source-line-no">128</span><span id="line-128">      return PageSpec.create().tab("ops/audit").toolkit("views", "datatables-buttons")</span>
-<span class="source-line-no">129</span><span id="line-129">         .table(TableSpec.create("audit").dataMode(DataMode.SERVER).dataUrl("/console/ops/audit/query")</span>
-<span class="source-line-no">130</span><span id="line-130">            .stickyHeader("40vh")</span>
-<span class="source-line-no">131</span><span id="line-131">            .operators(SearchOperatorSet.standard())</span>
-<span class="source-line-no">132</span><span id="line-132">            .defaultOrder("at", Sort.DESC)</span>
-<span class="source-line-no">133</span><span id="line-133">            .detail(RowDetails.audit())</span>
-<span class="source-line-no">134</span><span id="line-134">            .columns(</span>
-<span class="source-line-no">135</span><span id="line-135">               Column.create("id").label("Id").defaultVisible(false),</span>
-<span class="source-line-no">136</span><span id="line-136">               Column.create("at").label("When").render("timestamp").searchType(SearchType.TIMESTAMP),</span>
-<span class="source-line-no">137</span><span id="line-137">               Column.create("actor").label("Actor").searchType(SearchType.TEXT),</span>
-<span class="source-line-no">138</span><span id="line-138">               Column.create("action").label("Action").render(PillRenders.auditAction()).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">139</span><span id="line-139">               Column.create("entity").label("Entity").render(PillRenders.entity()).searchType(SearchType.TEXT),</span>
-<span class="source-line-no">140</span><span id="line-140">               Column.create("entityId").label("Id").searchType(SearchType.TEXT),</span>
-<span class="source-line-no">141</span><span id="line-141">               Column.create("detail").label("Detail").searchType(SearchType.TEXT))</span>
-<span class="source-line-no">142</span><span id="line-142">            .columnConfig(true)</span>
-<span class="source-line-no">143</span><span id="line-143">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build()));</span>
-<span class="source-line-no">144</span><span id="line-144">   }</span>
-<span class="source-line-no">145</span><span id="line-145">}</span>
+<span class="source-line-no">043</span><span id="line-43">   private OpsPageBuilders() {}</span>
+<span class="source-line-no">044</span><span id="line-44"></span>
+<span class="source-line-no">045</span><span id="line-45">   /**</span>
+<span class="source-line-no">046</span><span id="line-46">    * P6 Jobs.</span>
+<span class="source-line-no">047</span><span id="line-47">    *</span>
+<span class="source-line-no">048</span><span id="line-48">    * @param groomOutput The latest groom run's terminal.</span>
+<span class="source-line-no">049</span><span id="line-49">    * @param groomFile The latest groom run's transcript file.</span>
+<span class="source-line-no">050</span><span id="line-50">    * @return The page spec.</span>
+<span class="source-line-no">051</span><span id="line-51">    */</span>
+<span class="source-line-no">052</span><span id="line-52">   public static PageSpec jobs(TerminalDef groomOutput, TerminalDef groomFile) {</span>
+<span class="source-line-no">053</span><span id="line-53">      return pageSpec().tab("ops/jobs").toolkit("views", "datatables-buttons")</span>
+<span class="source-line-no">054</span><span id="line-54">         .card(switcherDef("jobs-sw").style(SwitcherDef.STYLE_SLIDER).initialView("restock")</span>
+<span class="source-line-no">055</span><span id="line-55">            .view("restock", "Restock", v -&gt; v.cards(</span>
+<span class="source-line-no">056</span><span id="line-56">               CardSpec.html("restock-help").title("Restocking").src("/console/ops/jobs/fragments/restock-help"),</span>
+<span class="source-line-no">057</span><span id="line-57">               restockJobLog()))</span>
+<span class="source-line-no">058</span><span id="line-58">            .view("jobs", "Jobs", v -&gt; v.section(SwitcherCards.table(jobsTable())))</span>
+<span class="source-line-no">059</span><span id="line-59">            .view("species", "Species", v -&gt; v.section(SwitcherCards.table(speciesTable())))</span>
+<span class="source-line-no">060</span><span id="line-60">            .view("groom", "Groom", v -&gt; v.cards(</span>
+<span class="source-line-no">061</span><span id="line-61">               cardSpec("terminal", "groom-output").title("Groom run").body("terminal", groomOutput.toMap()),</span>
+<span class="source-line-no">062</span><span id="line-62">               cardSpec("terminal", "groom-file").title("Groom transcript (file)").body("terminal", groomFile.toMap()),</span>
+<span class="source-line-no">063</span><span id="line-63">               SwitcherCards.table(groomRunsTable())))</span>
+<span class="source-line-no">064</span><span id="line-64">            .toCardSpec());</span>
+<span class="source-line-no">065</span><span id="line-65">   }</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">   private static CardSpec restockJobLog() {</span>
+<span class="source-line-no">068</span><span id="line-68">      return cardSpec("job-log", "restock").title("Restock inventory")</span>
+<span class="source-line-no">069</span><span id="line-69">            .body("submit", Map.of("endpoint", "/console/ops/jobs/restock", "submitLabel", "Restock", "fields", List.of(</span>
+<span class="source-line-no">070</span><span id="line-70">               Map.of("name", "DOG", "label", "Dogs (0-50)", "type", "number", "default", 1),</span>
+<span class="source-line-no">071</span><span id="line-71">               Map.of("name", "slowMs", "label", "Wait before restocking (ms, 0-10000)", "type", "number", "default", 0),</span>
+<span class="source-line-no">072</span><span id="line-72">               Map.of("name", "holdMs", "label", "Hold after restocking (ms, 0-10000)", "type", "number", "default", 1000))))</span>
+<span class="source-line-no">073</span><span id="line-73">            .body("urlParam", "job");</span>
+<span class="source-line-no">074</span><span id="line-74">   }</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   private static TableSpec jobsTable() {</span>
+<span class="source-line-no">077</span><span id="line-77">      return tableSpec("jobs").dataMode(DataMode.CLIENT).dataUrl("/console/ops/jobs/rows")</span>
+<span class="source-line-no">078</span><span id="line-78">            .pollIntervalMs(2000)</span>
+<span class="source-line-no">079</span><span id="line-79">            .columnConfig(true)</span>
+<span class="source-line-no">080</span><span id="line-80">            .columns(</span>
+<span class="source-line-no">081</span><span id="line-81">               column("jobId").label("Job"),</span>
+<span class="source-line-no">082</span><span id="line-82">               column("submitted").label("Submitted").render("timestamp"),</span>
+<span class="source-line-no">083</span><span id="line-83">               column("state").label("State").render(PillRenders.jobState()),</span>
+<span class="source-line-no">084</span><span id="line-84">               column("result.message").label("Result"))</span>
+<span class="source-line-no">085</span><span id="line-85">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
+<span class="source-line-no">086</span><span id="line-86">               .create(RibbonItem.dialog("restock").title("Restock").endpoint("/console/ops/jobs/restock").method(Method.POST).form("/console/ops/jobs/restock-form"))</span>
+<span class="source-line-no">087</span><span id="line-87">               .build());</span>
+<span class="source-line-no">088</span><span id="line-88">   }</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">   private static TableSpec speciesTable() {</span>
+<span class="source-line-no">091</span><span id="line-91">      return tableSpec("species").dataMode(DataMode.CLIENT).dataUrl("/console/ops/jobs/species")</span>
+<span class="source-line-no">092</span><span id="line-92">            .pollIntervalMs(2000)</span>
+<span class="source-line-no">093</span><span id="line-93">            .columnConfig(true)</span>
+<span class="source-line-no">094</span><span id="line-94">            .columns(</span>
+<span class="source-line-no">095</span><span id="line-95">               column("species").label("Species").render(PillRenders.species()),</span>
+<span class="source-line-no">096</span><span id="line-96">               column("available").label("Available"))</span>
+<span class="source-line-no">097</span><span id="line-97">            .detail(rowDetail("/console/ops/jobs/species/{id}").region(jobLogRegion("restock-species")</span>
+<span class="source-line-no">098</span><span id="line-98">               .submit(jobLogSubmit("/console/ops/jobs/species/{id}/restock", "restock-species", "/console/ops/jobs/species/{id}/key")</span>
+<span class="source-line-no">099</span><span id="line-99">                  .submitLabel("Restock")</span>
+<span class="source-line-no">100</span><span id="line-100">                  .field(jobLogField("count").label("How many (1-50)").type("number").defaultValue(1).required(true))</span>
+<span class="source-line-no">101</span><span id="line-101">                  .field(jobLogField("species").type("hidden").source("row.species")))</span>
+<span class="source-line-no">102</span><span id="line-102">               .detail(jobLogDetail("fieldGrid", regionField("available").label("Available")))</span>
+<span class="source-line-no">103</span><span id="line-103">               .output(JobLogRegion.Output.field("available").from("row.available"))</span>
+<span class="source-line-no">104</span><span id="line-104">               .toRegion()))</span>
+<span class="source-line-no">105</span><span id="line-105">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build());</span>
+<span class="source-line-no">106</span><span id="line-106">   }</span>
+<span class="source-line-no">107</span><span id="line-107"></span>
+<span class="source-line-no">108</span><span id="line-108">   private static TableSpec groomRunsTable() {</span>
+<span class="source-line-no">109</span><span id="line-109">      return tableSpec("groom-runs").dataMode(DataMode.CLIENT).dataUrl("/console/ops/jobs/groom-rows")</span>
+<span class="source-line-no">110</span><span id="line-110">            .columns(</span>
+<span class="source-line-no">111</span><span id="line-111">               column("pet").label("Pet"),</span>
+<span class="source-line-no">112</span><span id="line-112">               column("submitted").label("Submitted").render("timestamp"),</span>
+<span class="source-line-no">113</span><span id="line-113">               column("state").label("State").render(PillRenders.jobState()),</span>
+<span class="source-line-no">114</span><span id="line-114">               column("lines").label("Lines"))</span>
+<span class="source-line-no">115</span><span id="line-115">            .detail(rowDetail("/console/ops/jobs/groom-runs/{id}")</span>
+<span class="source-line-no">116</span><span id="line-116">               .region(regionDef("regroom").type(RegionDef.TYPE_ROW_DETAIL).populate("petstore-regroom").allowPopulators("petstore-regroom")))</span>
+<span class="source-line-no">117</span><span id="line-117">            .columnConfig(true)</span>
+<span class="source-line-no">118</span><span id="line-118">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv")</span>
+<span class="source-line-no">119</span><span id="line-119">               .create(RibbonItem.dialog("groom").title("Groom").endpoint("/console/ops/jobs/groom").method(Method.POST).form("/console/ops/jobs/groom-form"))</span>
+<span class="source-line-no">120</span><span id="line-120">               .refreshId("groom-refresh")</span>
+<span class="source-line-no">121</span><span id="line-121">               .build());</span>
+<span class="source-line-no">122</span><span id="line-122">   }</span>
+<span class="source-line-no">123</span><span id="line-123"></span>
+<span class="source-line-no">124</span><span id="line-124">   /**</span>
+<span class="source-line-no">125</span><span id="line-125">    * P7 Audit.</span>
+<span class="source-line-no">126</span><span id="line-126">    *</span>
+<span class="source-line-no">127</span><span id="line-127">    * @return The page spec.</span>
+<span class="source-line-no">128</span><span id="line-128">    */</span>
+<span class="source-line-no">129</span><span id="line-129">   public static PageSpec audit() {</span>
+<span class="source-line-no">130</span><span id="line-130">      return pageSpec().tab("ops/audit").toolkit("views", "datatables-buttons")</span>
+<span class="source-line-no">131</span><span id="line-131">         .table(tableSpec("audit").dataMode(DataMode.SERVER).dataUrl("/console/ops/audit/query")</span>
+<span class="source-line-no">132</span><span id="line-132">            .stickyHeader("40vh")</span>
+<span class="source-line-no">133</span><span id="line-133">            .operators(SearchOperatorSet.standard())</span>
+<span class="source-line-no">134</span><span id="line-134">            .defaultOrder("at", Sort.DESC)</span>
+<span class="source-line-no">135</span><span id="line-135">            .detail(RowDetails.audit())</span>
+<span class="source-line-no">136</span><span id="line-136">            .columns(</span>
+<span class="source-line-no">137</span><span id="line-137">               column("id").label("Id").defaultVisible(false),</span>
+<span class="source-line-no">138</span><span id="line-138">               column("at").label("When").render("timestamp").searchType(SearchType.TIMESTAMP),</span>
+<span class="source-line-no">139</span><span id="line-139">               column("actor").label("Actor").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">140</span><span id="line-140">               column("action").label("Action").render(PillRenders.auditAction()).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">141</span><span id="line-141">               column("entity").label("Entity").render(PillRenders.entity()).searchType(SearchType.TEXT),</span>
+<span class="source-line-no">142</span><span id="line-142">               column("entityId").label("Id").searchType(SearchType.TEXT),</span>
+<span class="source-line-no">143</span><span id="line-143">               column("detail").label("Detail").searchType(SearchType.TEXT))</span>
+<span class="source-line-no">144</span><span id="line-144">            .columnConfig(true)</span>
+<span class="source-line-no">145</span><span id="line-145">            .ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build()));</span>
+<span class="source-line-no">146</span><span id="line-146">   }</span>
+<span class="source-line-no">147</span><span id="line-147">}</span>
 
 
 

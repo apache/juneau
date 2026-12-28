@@ -88,19 +88,24 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Creates a field bound to the specified row-data key.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PopoverField.</span><code><a href="../PopoverField.html#render(java.lang.String)" class="member-name-link">render</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-first odd-row-color"><code>static <a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#popoverField(java.lang.String)" class="member-name-link">popoverField</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Sets the named renderer using the <c>"id:field"</c> string sugar (see <a href="../Render.html#parse(java.lang.String)"><code>Render.parse(String)</code></a>).</div>
+<div class="block">Alias for <a href="../PopoverField.html#of(java.lang.String)"><code>of(String)</code></a>.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PopoverField.</span><code><a href="../PopoverField.html#render(org.apache.juneau.console.views.Render)" class="member-name-link">render</a><wbr>(<a href="../Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PopoverField.</span><code><a href="../PopoverField.html#render(java.lang.String)" class="member-name-link">render</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Sets the named renderer to a pre-built <a href="../Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</div>
+<div class="block">Sets the named renderer using the <c>"id:field"</c> string sugar (see <a href="../Render.html#parse(java.lang.String)"><code>Render.parse(String)</code></a>).</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">PopoverField.</span><code><a href="../PopoverField.html#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PopoverField.</span><code><a href="../PopoverField.html#render(org.apache.juneau.console.views.Render)" class="member-name-link">render</a><wbr>(<a href="../Render.html" title="class in org.apache.juneau.console.views">Render</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Sets the named renderer to a pre-built <a href="../Render.html" title="class in org.apache.juneau.console.views"><code>Render</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PopoverField.</span><code><a href="../PopoverField.html#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets the label shown beside the value.</div>
 </div>
 </div>
@@ -109,14 +114,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">CellPopover.</span><code><a href="../CellPopover.html#fields(org.apache.juneau.console.views.PopoverField...)" class="member-name-link">fields</a><wbr>(<a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;value)</code></div>
+<div class="col-first even-row-color"><code>static <a href="../CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#cellPopover(org.apache.juneau.console.views.PopoverField...)" class="member-name-link">cellPopover</a><wbr>(<a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;fields)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Alias for <a href="../CellPopover.html#of(org.apache.juneau.console.views.PopoverField...)"><code>CellPopover.of(PopoverField...)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CellPopover.</span><code><a href="../CellPopover.html#fields(org.apache.juneau.console.views.PopoverField...)" class="member-name-link">fields</a><wbr>(<a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the ordered fields.</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="../CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">CellPopover.</span><code><a href="../CellPopover.html#of(org.apache.juneau.console.views.PopoverField...)" class="member-name-link">of</a><wbr>(<a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;fields)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static <a href="../CellPopover.html" title="class in org.apache.juneau.console.views">CellPopover</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CellPopover.</span><code><a href="../CellPopover.html#of(org.apache.juneau.console.views.PopoverField...)" class="member-name-link">of</a><wbr>(<a href="../PopoverField.html" title="class in org.apache.juneau.console.views">PopoverField</a>...&nbsp;fields)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a popover with the specified fields.</div>
 </div>
 </div>

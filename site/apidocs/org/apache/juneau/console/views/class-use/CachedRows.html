@@ -77,51 +77,57 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Sets a listener told of each request, for an audit trail.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#changes(org.apache.juneau.console.views.ChangeSource)" class="member-name-link">changes</a><wbr>(<a href="../ChangeSource.html" title="interface in org.apache.juneau.console.views">ChangeSource</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color">
-<div class="block">Sets the source of row changes that backs <a href="../CachedRows.html#since(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)"><code>since(org.apache.juneau.rest.server.RestRequest, org.apache.juneau.rest.server.RestResponse)</code></a>.</div>
-</div>
-<div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#limiter(org.apache.juneau.console.views.ExportLimiter)" class="member-name-link">limiter</a><wbr>(<a href="../ExportLimiter.html" title="class in org.apache.juneau.console.views">ExportLimiter</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Sets the limiter that admits one running snapshot per principal per table.</div>
-</div>
 <div class="col-first odd-row-color"><code>static <a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">of</a><wbr>(<a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#cachedRows(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">cachedRows</a><wbr>(<a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
  <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;spec)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates the helper over the given (already pre-filtered) session.</div>
+<div class="block">Alias for <a href="../CachedRows.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)"><code>of(BeanQuerySession,TableSpec)</code></a>.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#ownSession()" class="member-name-link">ownSession</a>()</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#changes(org.apache.juneau.console.views.ChangeSource)" class="member-name-link">changes</a><wbr>(<a href="../ChangeSource.html" title="interface in org.apache.juneau.console.views">ChangeSource</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Makes this helper close the session when each call ends.</div>
+<div class="block">Sets the source of row changes that backs <a href="../CachedRows.html#since(org.apache.juneau.rest.server.RestRequest,org.apache.juneau.rest.server.RestResponse)"><code>since(org.apache.juneau.rest.server.RestRequest, org.apache.juneau.rest.server.RestResponse)</code></a>.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#scope(java.util.function.Function)" class="member-name-link">scope</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#limiter(org.apache.juneau.console.views.ExportLimiter)" class="member-name-link">limiter</a><wbr>(<a href="../ExportLimiter.html" title="class in org.apache.juneau.console.views">ExportLimiter</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Sets the limiter that admits one running snapshot per principal per table.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">of</a><wbr>(<a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
+ <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;spec)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates the helper over the given (already pre-filtered) session.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#ownSession()" class="member-name-link">ownSession</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Makes this helper close the session when each call ends.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#scope(java.util.function.Function)" class="member-name-link">scope</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets a tag that changes whenever the principal's visibility of this table changes (a role, a permission set), so
  the browser drops a copy made under the old permissions.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#secret(byte%5B%5D)" class="member-name-link">secret</a><wbr>(byte[]&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#secret(byte%5B%5D)" class="member-name-link">secret</a><wbr>(byte[]&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the key that signs the cache scope.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#snapshotsPerHour(int)" class="member-name-link">snapshotsPerHour</a><wbr>(int&nbsp;value)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#snapshotsPerHour(int)" class="member-name-link">snapshotsPerHour</a><wbr>(int&nbsp;value)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets how many snapshots one principal may start per hour on this table.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#tenant(java.util.function.Function)" class="member-name-link">tenant</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#tenant(java.util.function.Function)" class="member-name-link">tenant</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/security/Principal.html" title="class or interface in java.security" class="external-link">Principal</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets how the tenant is read from the principal, so one user in two tenants gets two copies.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="../CachedRows.html" title="class in org.apache.juneau.console.views">CachedRows</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CachedRows.</span><code><a href="../CachedRows.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Adds a condition every read must also satisfy (for example a tenant filter).</div>
 </div>
 </div>

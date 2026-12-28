@@ -405,6 +405,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the menu-item text.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#labelKey()" class="member-name-link">labelKey</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#labelKey(java.lang.String)" class="member-name-link">labelKey</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;segment)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the key segment this action's label is looked up under, when the table resolves labels from a prefix.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#link(java.lang.String,java.lang.String)" class="member-name-link">link</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;urlTemplate)</code></div>
@@ -476,14 +484,14 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="icon">
 <h3>icon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-311">icon</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-315">icon</a></span></div>
 <div class="block">Optional glyph/icon name (resolved by the shared icon registry).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="endpoint">
 <h3>endpoint</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-317">endpoint</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-321">endpoint</a></span></div>
 <div class="block">The URL this action submits to (see <a href="#endpoint(java.lang.String)"><code>endpoint</code></a> for the <code>{property}</code>
  substitution grammar).</div>
 </section>
@@ -491,7 +499,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="href">
 <h3>href</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-323">href</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-327">href</a></span></div>
 <div class="block">The same-origin path template of a link action (see <a href="#link(java.lang.String,java.lang.String)"><code>link(String,String)</code></a>); <code>{id}</code> and
  <code>{property}</code> are replaced from the row.</div>
 </section>
@@ -499,56 +507,56 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="method">
 <h3>method</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-326">method</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-330">method</a></span></div>
 <div class="block">The non-safe HTTP method wire token (see <a href="RowAction.Method.html#wire()"><code>RowAction.Method.wire()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="confirm">
 <h3>confirm</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-329">confirm</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-333">confirm</a></span></div>
 <div class="block">Optional confirmation prompt shown before the submit, or literal <jk>false</jk> for none (see <a href="#noConfirm()"><code>noConfirm()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="confirmTitle">
 <h3>confirmTitle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-332">confirmTitle</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-336">confirmTitle</a></span></div>
 <div class="block">Optional confirm-dialog title when this action is driven in bulk.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="bulkMode">
 <h3>bulkMode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-335">bulkMode</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-339">bulkMode</a></span></div>
 <div class="block">Optional bulk-mode wire token (see <a href="RowAction.BulkMode.html#wire()"><code>RowAction.BulkMode.wire()</code></a>); <jk>null</jk> means <code>perRow</code>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="form">
 <h3>form</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-338">form</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-342">form</a></span></div>
 <div class="block">Optional form-source URL supplying the action's input fields.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="present">
 <h3>present</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-341">present</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-345">present</a></span></div>
 <div class="block">Optional presentation hint wire token (see <a href="RowAction.Present.html#wire()"><code>RowAction.Present.wire()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="onSuccess">
 <h3>onSuccess</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-344">onSuccess</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-348">onSuccess</a></span></div>
 <div class="block">Optional success-behavior hint wire token (see <a href="RowAction.OnSuccess.html#wire()"><code>RowAction.OnSuccess.wire()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="enabledWhen">
 <h3>enabledWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowActionEnabledRule.html" title="class in org.apache.juneau.console.views">RowActionEnabledRule</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-355">enabledWhen</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="RowActionEnabledRule.html" title="class in org.apache.juneau.console.views">RowActionEnabledRule</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-359">enabledWhen</a></span></div>
 <div class="block">The row-state rules that must all match for this action to render enabled.
 
  <p>
@@ -561,7 +569,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="visibleWhen">
 <h3>visibleWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-368">visibleWhen</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-372">visibleWhen</a></span></div>
 <div class="block">The rules that must all match for this action to render at all.  <jk>null</jk> or empty means always visible.
 
  <p>
@@ -576,21 +584,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tone">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-371">tone</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-375">tone</a></span></div>
 <div class="block">Optional confirmation tone wire token (see <a href="RowAction.Tone.html#wire()"><code>RowAction.Tone.wire()</code></a>).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="confirmLabel">
 <h3>confirmLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-374">confirmLabel</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-378">confirmLabel</a></span></div>
 <div class="block">Optional text of the confirm button; <jk>null</jk> means the action's <a href="#label"><code>label</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="confirmRenderer">
 <h3>confirmRenderer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-377">confirmRenderer</a></span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-381">confirmRenderer</a></span></div>
 <div class="block">Optional name of a confirm renderer registered with the client runtime; <jk>null</jk> means the built-in modal.</div>
 </section>
 </li>
@@ -619,7 +627,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="create(java.lang.String)">
 <h3>create</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-386">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-390">create</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Starts a new <a href="RowAction.html" title="class in org.apache.juneau.console.views"><code>RowAction</code></a> with the specified stable action id.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -634,7 +642,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="link(java.lang.String,java.lang.String)">
 <h3>link</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-406">link</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-410">link</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;urlTemplate)</span></div>
 <div class="block">Starts a link action: a header button that navigates to a same-origin page instead of submitting.
 
@@ -655,7 +663,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="href(java.lang.String)">
 <h3>href</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-417">href</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;urlTemplate)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-421">href</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;urlTemplate)</span></div>
 <div class="block">Sets the link target, making this a link action.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -670,7 +678,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="label(java.lang.String)">
 <h3>label</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-442">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-446">label</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the menu-item text.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -681,9 +689,40 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="labelKey(java.lang.String)">
+<h3>labelKey</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-464">labelKey</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;segment)</span></div>
+<div class="block">Sets the key segment this action's label is looked up under, when the table resolves labels from a prefix.
+
+ <p>
+ Only meaningful with <a href="TableSpec.html#labels(org.apache.juneau.console.views.LabelSource,java.lang.String)"><code>TableSpec.labels(LabelSource, String)</code></a>: the label is then read from
+ <c>&lt;prefix&gt;.action.&lt;segment&gt;</c> instead of <c>&lt;prefix&gt;.action.&lt;id&gt;</c>.  The segment
+ is authoring-time state and is not serialized.  Combining it with <a href="#label(java.lang.String)"><code>label(String)</code></a> is rejected when the
+ table is validated.  Only the menu-item text is resolved this way; confirm text stays explicit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>segment</code> - The key segment.  Must not be <jk>null</jk> or blank.</dd>
+<dt>Returns:</dt>
+<dd>This object.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - If <code>segment</code> is <jk>null</jk> or blank.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="labelKey()">
+<h3>labelKey</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-472">labelKey</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The label key segment, or <jk>null</jk>.</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="icon(java.lang.String)">
 <h3>icon</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-453">icon</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-491">icon</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the glyph/icon name.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -696,7 +735,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="endpoint(java.lang.String)">
 <h3>endpoint</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-494">endpoint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-532">endpoint</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the URL this action submits to.
 
  <p>
@@ -739,7 +778,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="method(org.apache.juneau.console.views.RowAction.Method)">
 <h3>method</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-509">method</a></span><wbr><span class="parameters">(<a href="RowAction.Method.html" title="enum class in org.apache.juneau.console.views">RowAction.Method</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-547">method</a></span><wbr><span class="parameters">(<a href="RowAction.Method.html" title="enum class in org.apache.juneau.console.views">RowAction.Method</a>&nbsp;value)</span></div>
 <div class="block">Sets the non-safe HTTP method this action submits with.
 
  <p>
@@ -756,7 +795,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="confirm(java.lang.String)">
 <h3>confirm</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-531">confirm</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-569">confirm</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the confirmation prompt shown before the submit.
 
  <p>
@@ -780,7 +819,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="bulkMode(org.apache.juneau.console.views.RowAction.BulkMode)">
 <h3>bulkMode</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-544">bulkMode</a></span><wbr><span class="parameters">(<a href="RowAction.BulkMode.html" title="enum class in org.apache.juneau.console.views">RowAction.BulkMode</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-582">bulkMode</a></span><wbr><span class="parameters">(<a href="RowAction.BulkMode.html" title="enum class in org.apache.juneau.console.views">RowAction.BulkMode</a>&nbsp;value)</span></div>
 <div class="block">Sets how this action behaves when driven from a bulk-mutate toolbar: one call per selected row
  (<a href="RowAction.BulkMode.html#PER_ROW"><code>RowAction.BulkMode.PER_ROW</code></a>, the default) or a single call carrying every selected id
  (<a href="RowAction.BulkMode.html#AGGREGATE"><code>RowAction.BulkMode.AGGREGATE</code></a>).</div>
@@ -795,7 +834,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="confirmTitle(java.lang.String)">
 <h3>confirmTitle</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-555">confirmTitle</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-593">confirmTitle</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the confirm dialog's title when this action is driven in bulk (e.g. <code>"Abort {count} pending changes"</code>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -808,7 +847,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="noConfirm()">
 <h3>noConfirm</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-566">noConfirm</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-604">noConfirm</a></span>()</div>
 <div class="block">Marks this action as never requiring a confirm dialog, in bulk or otherwise &mdash; writes a literal
  <jk>false</jk> onto the same <a href="#confirm"><code>confirm</code></a> wire key a confirm message would otherwise occupy.</div>
 <dl class="notes">
@@ -820,7 +859,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="form(java.lang.String)">
 <h3>form</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-612">form</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-650">form</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the form-source URL supplying the action's input fields.
 
  <p>
@@ -868,7 +907,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="present(org.apache.juneau.console.views.RowAction.Present)">
 <h3>present</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-623">present</a></span><wbr><span class="parameters">(<a href="RowAction.Present.html" title="enum class in org.apache.juneau.console.views">RowAction.Present</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-661">present</a></span><wbr><span class="parameters">(<a href="RowAction.Present.html" title="enum class in org.apache.juneau.console.views">RowAction.Present</a>&nbsp;value)</span></div>
 <div class="block">Sets the presentation hint.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -881,7 +920,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="onSuccess(org.apache.juneau.console.views.RowAction.OnSuccess)">
 <h3>onSuccess</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-634">onSuccess</a></span><wbr><span class="parameters">(<a href="RowAction.OnSuccess.html" title="enum class in org.apache.juneau.console.views">RowAction.OnSuccess</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-672">onSuccess</a></span><wbr><span class="parameters">(<a href="RowAction.OnSuccess.html" title="enum class in org.apache.juneau.console.views">RowAction.OnSuccess</a>&nbsp;value)</span></div>
 <div class="block">Sets the success-behavior hint.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -894,7 +933,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="enabledWhen(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.Object,java.lang.String)">
 <h3>enabledWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-657">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-695">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
  <a href="../widgets/Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&nbsp;op,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reason)</span></div>
@@ -922,7 +961,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="enabledWhen(java.lang.String,org.apache.juneau.console.widgets.Op,java.lang.String)">
 <h3>enabledWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-674">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-712">enabledWhen</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field,
  <a href="../widgets/Op.html" title="enum class in org.apache.juneau.console.widgets">Op</a>&nbsp;op,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reason)</span></div>
 <div class="block">Gates this action on the presence or absence of a row field.
@@ -944,7 +983,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="visibleWhen(org.apache.juneau.console.views.VisibilityRule...)">
 <h3>visibleWhen</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-691">visibleWhen</a></span><wbr><span class="parameters">(<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>...&nbsp;rules)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-729">visibleWhen</a></span><wbr><span class="parameters">(<a href="VisibilityRule.html" title="class in org.apache.juneau.console.views">VisibilityRule</a>...&nbsp;rules)</span></div>
 <div class="block">Hides this action, per row, unless every rule matches (see <a href="#visibleWhen"><code>visibleWhen</code></a> for the semantics).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -957,7 +996,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="tone(org.apache.juneau.console.views.RowAction.Tone)">
 <h3>tone</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-702">tone</a></span><wbr><span class="parameters">(<a href="RowAction.Tone.html" title="enum class in org.apache.juneau.console.views">RowAction.Tone</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-740">tone</a></span><wbr><span class="parameters">(<a href="RowAction.Tone.html" title="enum class in org.apache.juneau.console.views">RowAction.Tone</a>&nbsp;value)</span></div>
 <div class="block">Sets the confirmation tone.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -970,7 +1009,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="confirmLabel(java.lang.String)">
 <h3>confirmLabel</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-713">confirmLabel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-751">confirmLabel</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the text of the confirm button.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -983,7 +1022,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="confirmRenderer(java.lang.String)">
 <h3>confirmRenderer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-732">confirmRenderer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="RowAction.html" title="class in org.apache.juneau.console.views">RowAction</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org/apache/juneau/console/views/RowAction.html#line-770">confirmRenderer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
 <div class="block">Sets the name of the confirm renderer to use for this action's confirmation.
 
  <p>

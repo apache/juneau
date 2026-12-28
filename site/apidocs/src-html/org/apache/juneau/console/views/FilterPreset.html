@@ -72,202 +72,242 @@
 <span class="source-line-no">059</span><span id="line-59"></span>
 <span class="source-line-no">060</span><span id="line-60">   private final String id;</span>
 <span class="source-line-no">061</span><span id="line-61">   private String label;</span>
-<span class="source-line-no">062</span><span id="line-62">   private String search;</span>
-<span class="source-line-no">063</span><span id="line-63">   private int revision = 1;</span>
-<span class="source-line-no">064</span><span id="line-64">   private final Map&lt;String,String&gt; filters = new LinkedHashMap&lt;&gt;();</span>
-<span class="source-line-no">065</span><span id="line-65">   private final List&lt;String&gt; sortColumns = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">066</span><span id="line-66">   private final List&lt;Sort&gt; sortDirs = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">067</span><span id="line-67">   private final List&lt;String&gt; visibleColumns = new ArrayList&lt;&gt;();</span>
-<span class="source-line-no">068</span><span id="line-68">   private final Map&lt;String,Object&gt; options = new LinkedHashMap&lt;&gt;();</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">   private FilterPreset(String id) {</span>
-<span class="source-line-no">071</span><span id="line-71">      this.id = id;</span>
-<span class="source-line-no">072</span><span id="line-72">   }</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">   /**</span>
-<span class="source-line-no">075</span><span id="line-75">    * Creates a preset.</span>
-<span class="source-line-no">076</span><span id="line-76">    *</span>
-<span class="source-line-no">077</span><span id="line-77">    * @param id The stable id, matching {@code [a-z0-9-]{1,64}}.</span>
-<span class="source-line-no">078</span><span id="line-78">    * @return A new preset.</span>
-<span class="source-line-no">079</span><span id="line-79">    * @throws IllegalArgumentException If the id is &lt;jk&gt;null&lt;/jk&gt; or not a valid id.</span>
-<span class="source-line-no">080</span><span id="line-80">    */</span>
-<span class="source-line-no">081</span><span id="line-81">   public static FilterPreset create(String id) {</span>
-<span class="source-line-no">082</span><span id="line-82">      if (id == null || ! ID_PATTERN.matcher(id).matches())</span>
-<span class="source-line-no">083</span><span id="line-83">         throw iaex("FilterPreset id must be 1 to 64 characters of a-z, 0-9 and hyphen: '%s'.", id);</span>
-<span class="source-line-no">084</span><span id="line-84">      return new FilterPreset(id);</span>
-<span class="source-line-no">085</span><span id="line-85">   }</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">   /**</span>
-<span class="source-line-no">088</span><span id="line-88">    * Returns the id.</span>
-<span class="source-line-no">089</span><span id="line-89">    *</span>
-<span class="source-line-no">090</span><span id="line-90">    * @return The id.</span>
-<span class="source-line-no">091</span><span id="line-91">    */</span>
-<span class="source-line-no">092</span><span id="line-92">   public String id() {</span>
-<span class="source-line-no">093</span><span id="line-93">      return id;</span>
-<span class="source-line-no">094</span><span id="line-94">   }</span>
-<span class="source-line-no">095</span><span id="line-95"></span>
-<span class="source-line-no">096</span><span id="line-96">   /**</span>
-<span class="source-line-no">097</span><span id="line-97">    * Returns the label shown in the Saved filters list.</span>
-<span class="source-line-no">098</span><span id="line-98">    *</span>
-<span class="source-line-no">099</span><span id="line-99">    * @return The label, or &lt;jk&gt;null&lt;/jk&gt; if not set.</span>
-<span class="source-line-no">100</span><span id="line-100">    */</span>
-<span class="source-line-no">101</span><span id="line-101">   public String label() {</span>
-<span class="source-line-no">102</span><span id="line-102">      return label;</span>
-<span class="source-line-no">103</span><span id="line-103">   }</span>
-<span class="source-line-no">104</span><span id="line-104"></span>
-<span class="source-line-no">105</span><span id="line-105">   /**</span>
-<span class="source-line-no">106</span><span id="line-106">    * Sets the label shown in the Saved filters list.</span>
-<span class="source-line-no">107</span><span id="line-107">    *</span>
-<span class="source-line-no">108</span><span id="line-108">    * @param v The label. Must not be blank.</span>
-<span class="source-line-no">109</span><span id="line-109">    * @return This object.</span>
-<span class="source-line-no">110</span><span id="line-110">    */</span>
-<span class="source-line-no">111</span><span id="line-111">   public FilterPreset label(String v) {</span>
-<span class="source-line-no">112</span><span id="line-112">      if (ib(v))</span>
-<span class="source-line-no">113</span><span id="line-113">         throw iaex("FilterPreset '%s' label must not be blank.", id);</span>
-<span class="source-line-no">114</span><span id="line-114">      label = v;</span>
-<span class="source-line-no">115</span><span id="line-115">      return this;</span>
-<span class="source-line-no">116</span><span id="line-116">   }</span>
-<span class="source-line-no">117</span><span id="line-117"></span>
-<span class="source-line-no">118</span><span id="line-118">   /**</span>
-<span class="source-line-no">119</span><span id="line-119">    * Sets the global search text.</span>
-<span class="source-line-no">120</span><span id="line-120">    *</span>
-<span class="source-line-no">121</span><span id="line-121">    * @param v The search text. &lt;jk&gt;null&lt;/jk&gt; or empty means no search text.</span>
-<span class="source-line-no">122</span><span id="line-122">    * @return This object.</span>
-<span class="source-line-no">123</span><span id="line-123">    */</span>
-<span class="source-line-no">124</span><span id="line-124">   public FilterPreset search(String v) {</span>
-<span class="source-line-no">125</span><span id="line-125">      search = v;</span>
-<span class="source-line-no">126</span><span id="line-126">      return this;</span>
-<span class="source-line-no">127</span><span id="line-127">   }</span>
-<span class="source-line-no">128</span><span id="line-128"></span>
-<span class="source-line-no">129</span><span id="line-129">   /**</span>
-<span class="source-line-no">130</span><span id="line-130">    * Sets the filter expression of one column.</span>
-<span class="source-line-no">131</span><span id="line-131">    *</span>
-<span class="source-line-no">132</span><span id="line-132">    * @param column The column key. Must not be blank.</span>
-<span class="source-line-no">133</span><span id="line-133">    * @param expression The filter expression, in the state URL's {@code filter(...)} language. Must not be blank.</span>
-<span class="source-line-no">134</span><span id="line-134">    * @return This object.</span>
-<span class="source-line-no">135</span><span id="line-135">    */</span>
-<span class="source-line-no">136</span><span id="line-136">   public FilterPreset filter(String column, String expression) {</span>
-<span class="source-line-no">137</span><span id="line-137">      if (ib(column) || ib(expression))</span>
-<span class="source-line-no">138</span><span id="line-138">         throw iaex("FilterPreset '%s' filter column and expression must not be blank.", id);</span>
-<span class="source-line-no">139</span><span id="line-139">      filters.put(column, expression);</span>
-<span class="source-line-no">140</span><span id="line-140">      return this;</span>
-<span class="source-line-no">141</span><span id="line-141">   }</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">   /**</span>
-<span class="source-line-no">144</span><span id="line-144">    * Appends one sort key.  Repeatable; later calls add secondary keys.</span>
-<span class="source-line-no">145</span><span id="line-145">    *</span>
-<span class="source-line-no">146</span><span id="line-146">    * @param column The column key. Must not be blank.</span>
-<span class="source-line-no">147</span><span id="line-147">    * @param dir The direction. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">148</span><span id="line-148">    * @return This object.</span>
-<span class="source-line-no">149</span><span id="line-149">    */</span>
-<span class="source-line-no">150</span><span id="line-150">   public FilterPreset sort(String column, Sort dir) {</span>
-<span class="source-line-no">151</span><span id="line-151">      if (ib(column) || dir == null)</span>
-<span class="source-line-no">152</span><span id="line-152">         throw iaex("FilterPreset '%s' sort column and direction are required.", id);</span>
-<span class="source-line-no">153</span><span id="line-153">      sortColumns.add(column);</span>
-<span class="source-line-no">154</span><span id="line-154">      sortDirs.add(dir);</span>
-<span class="source-line-no">155</span><span id="line-155">      return this;</span>
+<span class="source-line-no">062</span><span id="line-62">   private String labelKey;</span>
+<span class="source-line-no">063</span><span id="line-63">   private String derivedLabel;</span>
+<span class="source-line-no">064</span><span id="line-64">   private String search;</span>
+<span class="source-line-no">065</span><span id="line-65">   private int revision = 1;</span>
+<span class="source-line-no">066</span><span id="line-66">   private final Map&lt;String,String&gt; filters = new LinkedHashMap&lt;&gt;();</span>
+<span class="source-line-no">067</span><span id="line-67">   private final List&lt;String&gt; sortColumns = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">068</span><span id="line-68">   private final List&lt;Sort&gt; sortDirs = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">069</span><span id="line-69">   private final List&lt;String&gt; visibleColumns = new ArrayList&lt;&gt;();</span>
+<span class="source-line-no">070</span><span id="line-70">   private final Map&lt;String,Object&gt; options = new LinkedHashMap&lt;&gt;();</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">   private FilterPreset(String id) {</span>
+<span class="source-line-no">073</span><span id="line-73">      this.id = id;</span>
+<span class="source-line-no">074</span><span id="line-74">   }</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">   /**</span>
+<span class="source-line-no">077</span><span id="line-77">    * Creates a preset.</span>
+<span class="source-line-no">078</span><span id="line-78">    *</span>
+<span class="source-line-no">079</span><span id="line-79">    * @param id The stable id, matching {@code [a-z0-9-]{1,64}}.</span>
+<span class="source-line-no">080</span><span id="line-80">    * @return A new preset.</span>
+<span class="source-line-no">081</span><span id="line-81">    * @throws IllegalArgumentException If the id is &lt;jk&gt;null&lt;/jk&gt; or not a valid id.</span>
+<span class="source-line-no">082</span><span id="line-82">    */</span>
+<span class="source-line-no">083</span><span id="line-83">   public static FilterPreset create(String id) {</span>
+<span class="source-line-no">084</span><span id="line-84">      if (id == null || ! ID_PATTERN.matcher(id).matches())</span>
+<span class="source-line-no">085</span><span id="line-85">         throw iaex("FilterPreset id must be 1 to 64 characters of a-z, 0-9 and hyphen: '%s'.", id);</span>
+<span class="source-line-no">086</span><span id="line-86">      return new FilterPreset(id);</span>
+<span class="source-line-no">087</span><span id="line-87">   }</span>
+<span class="source-line-no">088</span><span id="line-88"></span>
+<span class="source-line-no">089</span><span id="line-89">   /**</span>
+<span class="source-line-no">090</span><span id="line-90">    * Returns the id.</span>
+<span class="source-line-no">091</span><span id="line-91">    *</span>
+<span class="source-line-no">092</span><span id="line-92">    * @return The id.</span>
+<span class="source-line-no">093</span><span id="line-93">    */</span>
+<span class="source-line-no">094</span><span id="line-94">   public String id() {</span>
+<span class="source-line-no">095</span><span id="line-95">      return id;</span>
+<span class="source-line-no">096</span><span id="line-96">   }</span>
+<span class="source-line-no">097</span><span id="line-97"></span>
+<span class="source-line-no">098</span><span id="line-98">   /**</span>
+<span class="source-line-no">099</span><span id="line-99">    * Returns the label shown in the Saved filters list.</span>
+<span class="source-line-no">100</span><span id="line-100">    *</span>
+<span class="source-line-no">101</span><span id="line-101">    * @return The label, or &lt;jk&gt;null&lt;/jk&gt; if not set.</span>
+<span class="source-line-no">102</span><span id="line-102">    */</span>
+<span class="source-line-no">103</span><span id="line-103">   public String label() {</span>
+<span class="source-line-no">104</span><span id="line-104">      return label;</span>
+<span class="source-line-no">105</span><span id="line-105">   }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">   /**</span>
+<span class="source-line-no">108</span><span id="line-108">    * Sets the label shown in the Saved filters list.</span>
+<span class="source-line-no">109</span><span id="line-109">    *</span>
+<span class="source-line-no">110</span><span id="line-110">    * @param v The label. Must not be blank.</span>
+<span class="source-line-no">111</span><span id="line-111">    * @return This object.</span>
+<span class="source-line-no">112</span><span id="line-112">    */</span>
+<span class="source-line-no">113</span><span id="line-113">   public FilterPreset label(String v) {</span>
+<span class="source-line-no">114</span><span id="line-114">      if (ib(v))</span>
+<span class="source-line-no">115</span><span id="line-115">         throw iaex("FilterPreset '%s' label must not be blank.", id);</span>
+<span class="source-line-no">116</span><span id="line-116">      label = v;</span>
+<span class="source-line-no">117</span><span id="line-117">      return this;</span>
+<span class="source-line-no">118</span><span id="line-118">   }</span>
+<span class="source-line-no">119</span><span id="line-119"></span>
+<span class="source-line-no">120</span><span id="line-120">   /**</span>
+<span class="source-line-no">121</span><span id="line-121">    * Sets the key segment this preset's label is looked up under, when the table resolves labels from a prefix.</span>
+<span class="source-line-no">122</span><span id="line-122">    *</span>
+<span class="source-line-no">123</span><span id="line-123">    * &lt;p&gt;</span>
+<span class="source-line-no">124</span><span id="line-124">    * Only meaningful with {@link TableSpec#labels(LabelSource, String)}: the label is then read from</span>
+<span class="source-line-no">125</span><span id="line-125">    * &lt;c&gt;&amp;lt;prefix&amp;gt;.preset.&amp;lt;segment&amp;gt;&lt;/c&gt; instead of &lt;c&gt;&amp;lt;prefix&amp;gt;.preset.&amp;lt;id&amp;gt;&lt;/c&gt;.  The segment</span>
+<span class="source-line-no">126</span><span id="line-126">    * is authoring-time state and is not part of the serialized preset.  Combining it with {@link #label(String)} is</span>
+<span class="source-line-no">127</span><span id="line-127">    * rejected when the table is validated.</span>
+<span class="source-line-no">128</span><span id="line-128">    *</span>
+<span class="source-line-no">129</span><span id="line-129">    * @param segment The key segment.  Must not be &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">130</span><span id="line-130">    * @return This object.</span>
+<span class="source-line-no">131</span><span id="line-131">    * @throws IllegalArgumentException If {@code segment} is &lt;jk&gt;null&lt;/jk&gt; or blank.</span>
+<span class="source-line-no">132</span><span id="line-132">    */</span>
+<span class="source-line-no">133</span><span id="line-133">   public FilterPreset labelKey(String segment) {</span>
+<span class="source-line-no">134</span><span id="line-134">      if (ib(segment))</span>
+<span class="source-line-no">135</span><span id="line-135">         throw iaex("FilterPreset '%s' labelKey must not be null or blank.", id);</span>
+<span class="source-line-no">136</span><span id="line-136">      labelKey = segment;</span>
+<span class="source-line-no">137</span><span id="line-137">      return this;</span>
+<span class="source-line-no">138</span><span id="line-138">   }</span>
+<span class="source-line-no">139</span><span id="line-139"></span>
+<span class="source-line-no">140</span><span id="line-140">   /**</span>
+<span class="source-line-no">141</span><span id="line-141">    * Returns the label key segment.</span>
+<span class="source-line-no">142</span><span id="line-142">    *</span>
+<span class="source-line-no">143</span><span id="line-143">    * @return The segment, or &lt;jk&gt;null&lt;/jk&gt; if not set.</span>
+<span class="source-line-no">144</span><span id="line-144">    */</span>
+<span class="source-line-no">145</span><span id="line-145">   public String labelKey() {</span>
+<span class="source-line-no">146</span><span id="line-146">      return labelKey;</span>
+<span class="source-line-no">147</span><span id="line-147">   }</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">   boolean labelIsExplicit() {</span>
+<span class="source-line-no">150</span><span id="line-150">      return label != null &amp;&amp; ! (derivedLabel != null &amp;&amp; eq(label, derivedLabel));</span>
+<span class="source-line-no">151</span><span id="line-151">   }</span>
+<span class="source-line-no">152</span><span id="line-152"></span>
+<span class="source-line-no">153</span><span id="line-153">   void derivedLabel(String value) {</span>
+<span class="source-line-no">154</span><span id="line-154">      label = value;</span>
+<span class="source-line-no">155</span><span id="line-155">      derivedLabel = value;</span>
 <span class="source-line-no">156</span><span id="line-156">   }</span>
 <span class="source-line-no">157</span><span id="line-157"></span>
 <span class="source-line-no">158</span><span id="line-158">   /**</span>
-<span class="source-line-no">159</span><span id="line-159">    * Sets the visible columns, in display order.  Only visibility and order are part of a preset's view.</span>
+<span class="source-line-no">159</span><span id="line-159">    * Sets the global search text.</span>
 <span class="source-line-no">160</span><span id="line-160">    *</span>
-<span class="source-line-no">161</span><span id="line-161">    * @param columns The column keys. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">161</span><span id="line-161">    * @param v The search text. &lt;jk&gt;null&lt;/jk&gt; or empty means no search text.</span>
 <span class="source-line-no">162</span><span id="line-162">    * @return This object.</span>
 <span class="source-line-no">163</span><span id="line-163">    */</span>
-<span class="source-line-no">164</span><span id="line-164">   public FilterPreset visibleColumns(String...columns) {</span>
-<span class="source-line-no">165</span><span id="line-165">      visibleColumns.clear();</span>
-<span class="source-line-no">166</span><span id="line-166">      visibleColumns.addAll(List.of(rnn(columns)));</span>
-<span class="source-line-no">167</span><span id="line-167">      return this;</span>
-<span class="source-line-no">168</span><span id="line-168">   }</span>
-<span class="source-line-no">169</span><span id="line-169"></span>
-<span class="source-line-no">170</span><span id="line-170">   /**</span>
-<span class="source-line-no">171</span><span id="line-171">    * Sets one ribbon option.</span>
-<span class="source-line-no">172</span><span id="line-172">    *</span>
-<span class="source-line-no">173</span><span id="line-173">    * @param name The option name. Must not be blank.</span>
-<span class="source-line-no">174</span><span id="line-174">    * @param value The value. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
-<span class="source-line-no">175</span><span id="line-175">    * @return This object.</span>
-<span class="source-line-no">176</span><span id="line-176">    */</span>
-<span class="source-line-no">177</span><span id="line-177">   public FilterPreset option(String name, Object value) {</span>
-<span class="source-line-no">178</span><span id="line-178">      if (ib(name) || value == null)</span>
-<span class="source-line-no">179</span><span id="line-179">         throw iaex("FilterPreset '%s' option name and value are required.", id);</span>
-<span class="source-line-no">180</span><span id="line-180">      options.put(name, value);</span>
-<span class="source-line-no">181</span><span id="line-181">      return this;</span>
-<span class="source-line-no">182</span><span id="line-182">   }</span>
-<span class="source-line-no">183</span><span id="line-183"></span>
-<span class="source-line-no">184</span><span id="line-184">   /**</span>
-<span class="source-line-no">185</span><span id="line-185">    * Sets the revision.  Raise it when the preset changes, so users with an edited copy are told.</span>
-<span class="source-line-no">186</span><span id="line-186">    *</span>
-<span class="source-line-no">187</span><span id="line-187">    * @param v The revision. Must be at least 1.</span>
+<span class="source-line-no">164</span><span id="line-164">   public FilterPreset search(String v) {</span>
+<span class="source-line-no">165</span><span id="line-165">      search = v;</span>
+<span class="source-line-no">166</span><span id="line-166">      return this;</span>
+<span class="source-line-no">167</span><span id="line-167">   }</span>
+<span class="source-line-no">168</span><span id="line-168"></span>
+<span class="source-line-no">169</span><span id="line-169">   /**</span>
+<span class="source-line-no">170</span><span id="line-170">    * Sets the filter expression of one column.</span>
+<span class="source-line-no">171</span><span id="line-171">    *</span>
+<span class="source-line-no">172</span><span id="line-172">    * @param column The column key. Must not be blank.</span>
+<span class="source-line-no">173</span><span id="line-173">    * @param expression The filter expression, in the state URL's {@code filter(...)} language. Must not be blank.</span>
+<span class="source-line-no">174</span><span id="line-174">    * @return This object.</span>
+<span class="source-line-no">175</span><span id="line-175">    */</span>
+<span class="source-line-no">176</span><span id="line-176">   public FilterPreset filter(String column, String expression) {</span>
+<span class="source-line-no">177</span><span id="line-177">      if (ib(column) || ib(expression))</span>
+<span class="source-line-no">178</span><span id="line-178">         throw iaex("FilterPreset '%s' filter column and expression must not be blank.", id);</span>
+<span class="source-line-no">179</span><span id="line-179">      filters.put(column, expression);</span>
+<span class="source-line-no">180</span><span id="line-180">      return this;</span>
+<span class="source-line-no">181</span><span id="line-181">   }</span>
+<span class="source-line-no">182</span><span id="line-182"></span>
+<span class="source-line-no">183</span><span id="line-183">   /**</span>
+<span class="source-line-no">184</span><span id="line-184">    * Appends one sort key.  Repeatable; later calls add secondary keys.</span>
+<span class="source-line-no">185</span><span id="line-185">    *</span>
+<span class="source-line-no">186</span><span id="line-186">    * @param column The column key. Must not be blank.</span>
+<span class="source-line-no">187</span><span id="line-187">    * @param dir The direction. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
 <span class="source-line-no">188</span><span id="line-188">    * @return This object.</span>
 <span class="source-line-no">189</span><span id="line-189">    */</span>
-<span class="source-line-no">190</span><span id="line-190">   public FilterPreset revision(int v) {</span>
-<span class="source-line-no">191</span><span id="line-191">      if (v &lt; 1)</span>
-<span class="source-line-no">192</span><span id="line-192">         throw iaex("FilterPreset '%s' revision must be at least 1.", id);</span>
-<span class="source-line-no">193</span><span id="line-193">      revision = v;</span>
-<span class="source-line-no">194</span><span id="line-194">      return this;</span>
-<span class="source-line-no">195</span><span id="line-195">   }</span>
-<span class="source-line-no">196</span><span id="line-196"></span>
-<span class="source-line-no">197</span><span id="line-197">   /**</span>
-<span class="source-line-no">198</span><span id="line-198">    * Returns the column keys this preset refers to in filters, sort keys and visible columns.</span>
-<span class="source-line-no">199</span><span id="line-199">    *</span>
-<span class="source-line-no">200</span><span id="line-200">    * @return The column keys, in a stable order.</span>
-<span class="source-line-no">201</span><span id="line-201">    */</span>
-<span class="source-line-no">202</span><span id="line-202">   List&lt;String&gt; referencedColumns() {</span>
-<span class="source-line-no">203</span><span id="line-203">      var l = tl(filters.keySet());</span>
-<span class="source-line-no">204</span><span id="line-204">      l.addAll(sortColumns);</span>
-<span class="source-line-no">205</span><span id="line-205">      l.addAll(visibleColumns);</span>
-<span class="source-line-no">206</span><span id="line-206">      return l;</span>
-<span class="source-line-no">207</span><span id="line-207">   }</span>
-<span class="source-line-no">208</span><span id="line-208"></span>
-<span class="source-line-no">209</span><span id="line-209">   int sortKeyCount() {</span>
-<span class="source-line-no">210</span><span id="line-210">      return sortColumns.size();</span>
-<span class="source-line-no">211</span><span id="line-211">   }</span>
-<span class="source-line-no">212</span><span id="line-212"></span>
-<span class="source-line-no">213</span><span id="line-213">   /**</span>
-<span class="source-line-no">214</span><span id="line-214">    * Serializes this preset to its contract-body map.</span>
-<span class="source-line-no">215</span><span id="line-215">    *</span>
-<span class="source-line-no">216</span><span id="line-216">    * &lt;p&gt;</span>
-<span class="source-line-no">217</span><span id="line-217">    * Only the parts that were set are present.</span>
-<span class="source-line-no">218</span><span id="line-218">    *</span>
-<span class="source-line-no">219</span><span id="line-219">    * @return The map.</span>
-<span class="source-line-no">220</span><span id="line-220">    * @throws IllegalStateException If no label was set.</span>
-<span class="source-line-no">221</span><span id="line-221">    */</span>
-<span class="source-line-no">222</span><span id="line-222">   public JsonMap toMap() {</span>
-<span class="source-line-no">223</span><span id="line-223">      if (ib(label))</span>
-<span class="source-line-no">224</span><span id="line-224">         throw isex("FilterPreset '%s' needs a label.", id);</span>
-<span class="source-line-no">225</span><span id="line-225">      var m = new JsonMap();</span>
-<span class="source-line-no">226</span><span id="line-226">      m.put("id", id);</span>
-<span class="source-line-no">227</span><span id="line-227">      m.put("label", label);</span>
-<span class="source-line-no">228</span><span id="line-228">      if (revision != 1)</span>
-<span class="source-line-no">229</span><span id="line-229">         m.put("revision", revision);</span>
-<span class="source-line-no">230</span><span id="line-230">      var f = new JsonMap();</span>
-<span class="source-line-no">231</span><span id="line-231">      if (! ib(search))</span>
-<span class="source-line-no">232</span><span id="line-232">         f.put("search", search);</span>
-<span class="source-line-no">233</span><span id="line-233">      if (! filters.isEmpty())</span>
-<span class="source-line-no">234</span><span id="line-234">         f.put("columns", cp(filters));</span>
-<span class="source-line-no">235</span><span id="line-235">      if (! options.isEmpty())</span>
-<span class="source-line-no">236</span><span id="line-236">         f.put("options", cp(options));</span>
-<span class="source-line-no">237</span><span id="line-237">      if (! f.isEmpty())</span>
-<span class="source-line-no">238</span><span id="line-238">         m.put("filter", f);</span>
-<span class="source-line-no">239</span><span id="line-239">      if (! sortColumns.isEmpty()) {</span>
-<span class="source-line-no">240</span><span id="line-240">         var s = new ArrayList&lt;JsonMap&gt;();</span>
-<span class="source-line-no">241</span><span id="line-241">         for (var i = 0; i &lt; sortColumns.size(); i++) {</span>
-<span class="source-line-no">242</span><span id="line-242">            var e = new JsonMap();</span>
-<span class="source-line-no">243</span><span id="line-243">            e.put("column", sortColumns.get(i));</span>
-<span class="source-line-no">244</span><span id="line-244">            e.put("dir", sortDirs.get(i).wire());</span>
-<span class="source-line-no">245</span><span id="line-245">            s.add(e);</span>
-<span class="source-line-no">246</span><span id="line-246">         }</span>
-<span class="source-line-no">247</span><span id="line-247">         m.put("sort", s);</span>
-<span class="source-line-no">248</span><span id="line-248">      }</span>
-<span class="source-line-no">249</span><span id="line-249">      if (! visibleColumns.isEmpty()) {</span>
-<span class="source-line-no">250</span><span id="line-250">         var v = new JsonMap();</span>
-<span class="source-line-no">251</span><span id="line-251">         v.put("visible", List.copyOf(visibleColumns));</span>
-<span class="source-line-no">252</span><span id="line-252">         v.put("order", List.copyOf(visibleColumns));</span>
-<span class="source-line-no">253</span><span id="line-253">         m.put("view", v);</span>
-<span class="source-line-no">254</span><span id="line-254">      }</span>
-<span class="source-line-no">255</span><span id="line-255">      return m;</span>
-<span class="source-line-no">256</span><span id="line-256">   }</span>
-<span class="source-line-no">257</span><span id="line-257">}</span>
+<span class="source-line-no">190</span><span id="line-190">   public FilterPreset sort(String column, Sort dir) {</span>
+<span class="source-line-no">191</span><span id="line-191">      if (ib(column) || dir == null)</span>
+<span class="source-line-no">192</span><span id="line-192">         throw iaex("FilterPreset '%s' sort column and direction are required.", id);</span>
+<span class="source-line-no">193</span><span id="line-193">      sortColumns.add(column);</span>
+<span class="source-line-no">194</span><span id="line-194">      sortDirs.add(dir);</span>
+<span class="source-line-no">195</span><span id="line-195">      return this;</span>
+<span class="source-line-no">196</span><span id="line-196">   }</span>
+<span class="source-line-no">197</span><span id="line-197"></span>
+<span class="source-line-no">198</span><span id="line-198">   /**</span>
+<span class="source-line-no">199</span><span id="line-199">    * Sets the visible columns, in display order.  Only visibility and order are part of a preset's view.</span>
+<span class="source-line-no">200</span><span id="line-200">    *</span>
+<span class="source-line-no">201</span><span id="line-201">    * @param columns The column keys. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">202</span><span id="line-202">    * @return This object.</span>
+<span class="source-line-no">203</span><span id="line-203">    */</span>
+<span class="source-line-no">204</span><span id="line-204">   public FilterPreset visibleColumns(String...columns) {</span>
+<span class="source-line-no">205</span><span id="line-205">      visibleColumns.clear();</span>
+<span class="source-line-no">206</span><span id="line-206">      visibleColumns.addAll(List.of(rnn(columns)));</span>
+<span class="source-line-no">207</span><span id="line-207">      return this;</span>
+<span class="source-line-no">208</span><span id="line-208">   }</span>
+<span class="source-line-no">209</span><span id="line-209"></span>
+<span class="source-line-no">210</span><span id="line-210">   /**</span>
+<span class="source-line-no">211</span><span id="line-211">    * Sets one ribbon option.</span>
+<span class="source-line-no">212</span><span id="line-212">    *</span>
+<span class="source-line-no">213</span><span id="line-213">    * @param name The option name. Must not be blank.</span>
+<span class="source-line-no">214</span><span id="line-214">    * @param value The value. Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">215</span><span id="line-215">    * @return This object.</span>
+<span class="source-line-no">216</span><span id="line-216">    */</span>
+<span class="source-line-no">217</span><span id="line-217">   public FilterPreset option(String name, Object value) {</span>
+<span class="source-line-no">218</span><span id="line-218">      if (ib(name) || value == null)</span>
+<span class="source-line-no">219</span><span id="line-219">         throw iaex("FilterPreset '%s' option name and value are required.", id);</span>
+<span class="source-line-no">220</span><span id="line-220">      options.put(name, value);</span>
+<span class="source-line-no">221</span><span id="line-221">      return this;</span>
+<span class="source-line-no">222</span><span id="line-222">   }</span>
+<span class="source-line-no">223</span><span id="line-223"></span>
+<span class="source-line-no">224</span><span id="line-224">   /**</span>
+<span class="source-line-no">225</span><span id="line-225">    * Sets the revision.  Raise it when the preset changes, so users with an edited copy are told.</span>
+<span class="source-line-no">226</span><span id="line-226">    *</span>
+<span class="source-line-no">227</span><span id="line-227">    * @param v The revision. Must be at least 1.</span>
+<span class="source-line-no">228</span><span id="line-228">    * @return This object.</span>
+<span class="source-line-no">229</span><span id="line-229">    */</span>
+<span class="source-line-no">230</span><span id="line-230">   public FilterPreset revision(int v) {</span>
+<span class="source-line-no">231</span><span id="line-231">      if (v &lt; 1)</span>
+<span class="source-line-no">232</span><span id="line-232">         throw iaex("FilterPreset '%s' revision must be at least 1.", id);</span>
+<span class="source-line-no">233</span><span id="line-233">      revision = v;</span>
+<span class="source-line-no">234</span><span id="line-234">      return this;</span>
+<span class="source-line-no">235</span><span id="line-235">   }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">   /**</span>
+<span class="source-line-no">238</span><span id="line-238">    * Returns the column keys this preset refers to in filters, sort keys and visible columns.</span>
+<span class="source-line-no">239</span><span id="line-239">    *</span>
+<span class="source-line-no">240</span><span id="line-240">    * @return The column keys, in a stable order.</span>
+<span class="source-line-no">241</span><span id="line-241">    */</span>
+<span class="source-line-no">242</span><span id="line-242">   List&lt;String&gt; referencedColumns() {</span>
+<span class="source-line-no">243</span><span id="line-243">      var l = tl(filters.keySet());</span>
+<span class="source-line-no">244</span><span id="line-244">      l.addAll(sortColumns);</span>
+<span class="source-line-no">245</span><span id="line-245">      l.addAll(visibleColumns);</span>
+<span class="source-line-no">246</span><span id="line-246">      return l;</span>
+<span class="source-line-no">247</span><span id="line-247">   }</span>
+<span class="source-line-no">248</span><span id="line-248"></span>
+<span class="source-line-no">249</span><span id="line-249">   int sortKeyCount() {</span>
+<span class="source-line-no">250</span><span id="line-250">      return sortColumns.size();</span>
+<span class="source-line-no">251</span><span id="line-251">   }</span>
+<span class="source-line-no">252</span><span id="line-252"></span>
+<span class="source-line-no">253</span><span id="line-253">   /**</span>
+<span class="source-line-no">254</span><span id="line-254">    * Serializes this preset to its contract-body map.</span>
+<span class="source-line-no">255</span><span id="line-255">    *</span>
+<span class="source-line-no">256</span><span id="line-256">    * &lt;p&gt;</span>
+<span class="source-line-no">257</span><span id="line-257">    * Only the parts that were set are present.</span>
+<span class="source-line-no">258</span><span id="line-258">    *</span>
+<span class="source-line-no">259</span><span id="line-259">    * @return The map.</span>
+<span class="source-line-no">260</span><span id="line-260">    * @throws IllegalStateException If no label was set.</span>
+<span class="source-line-no">261</span><span id="line-261">    */</span>
+<span class="source-line-no">262</span><span id="line-262">   public JsonMap toMap() {</span>
+<span class="source-line-no">263</span><span id="line-263">      if (ib(label))</span>
+<span class="source-line-no">264</span><span id="line-264">         throw isex("FilterPreset '%s' needs a label.", id);</span>
+<span class="source-line-no">265</span><span id="line-265">      var m = new JsonMap();</span>
+<span class="source-line-no">266</span><span id="line-266">      m.put("id", id);</span>
+<span class="source-line-no">267</span><span id="line-267">      m.put("label", label);</span>
+<span class="source-line-no">268</span><span id="line-268">      if (revision != 1)</span>
+<span class="source-line-no">269</span><span id="line-269">         m.put("revision", revision);</span>
+<span class="source-line-no">270</span><span id="line-270">      var f = new JsonMap();</span>
+<span class="source-line-no">271</span><span id="line-271">      if (! ib(search))</span>
+<span class="source-line-no">272</span><span id="line-272">         f.put("search", search);</span>
+<span class="source-line-no">273</span><span id="line-273">      if (! filters.isEmpty())</span>
+<span class="source-line-no">274</span><span id="line-274">         f.put("columns", cp(filters));</span>
+<span class="source-line-no">275</span><span id="line-275">      if (! options.isEmpty())</span>
+<span class="source-line-no">276</span><span id="line-276">         f.put("options", cp(options));</span>
+<span class="source-line-no">277</span><span id="line-277">      if (! f.isEmpty())</span>
+<span class="source-line-no">278</span><span id="line-278">         m.put("filter", f);</span>
+<span class="source-line-no">279</span><span id="line-279">      if (! sortColumns.isEmpty()) {</span>
+<span class="source-line-no">280</span><span id="line-280">         var s = new ArrayList&lt;JsonMap&gt;();</span>
+<span class="source-line-no">281</span><span id="line-281">         for (var i = 0; i &lt; sortColumns.size(); i++) {</span>
+<span class="source-line-no">282</span><span id="line-282">            var e = new JsonMap();</span>
+<span class="source-line-no">283</span><span id="line-283">            e.put("column", sortColumns.get(i));</span>
+<span class="source-line-no">284</span><span id="line-284">            e.put("dir", sortDirs.get(i).wire());</span>
+<span class="source-line-no">285</span><span id="line-285">            s.add(e);</span>
+<span class="source-line-no">286</span><span id="line-286">         }</span>
+<span class="source-line-no">287</span><span id="line-287">         m.put("sort", s);</span>
+<span class="source-line-no">288</span><span id="line-288">      }</span>
+<span class="source-line-no">289</span><span id="line-289">      if (! visibleColumns.isEmpty()) {</span>
+<span class="source-line-no">290</span><span id="line-290">         var v = new JsonMap();</span>
+<span class="source-line-no">291</span><span id="line-291">         v.put("visible", List.copyOf(visibleColumns));</span>
+<span class="source-line-no">292</span><span id="line-292">         v.put("order", List.copyOf(visibleColumns));</span>
+<span class="source-line-no">293</span><span id="line-293">         m.put("view", v);</span>
+<span class="source-line-no">294</span><span id="line-294">      }</span>
+<span class="source-line-no">295</span><span id="line-295">      return m;</span>
+<span class="source-line-no">296</span><span id="line-296">   }</span>
+<span class="source-line-no">297</span><span id="line-297">}</span>
 
 
 

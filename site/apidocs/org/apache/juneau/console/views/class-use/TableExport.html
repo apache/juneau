@@ -98,14 +98,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Sets the store large exports are written to.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../TableExport.html" title="class in org.apache.juneau.console.views">TableExport</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">TableExport.</span><code><a href="../TableExport.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
+<div class="col-first odd-row-color"><code>static <a href="../TableExport.html" title="class in org.apache.juneau.console.views">TableExport</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#tableExport(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)" class="member-name-link">tableExport</a><wbr>(<a href="../../../commons/beanquery/BeanQuerySession.html" title="class in org.apache.juneau.commons.beanquery">BeanQuerySession</a>&lt;?&gt;&nbsp;session,
+ <a href="../TableSpec.html" title="class in org.apache.juneau.console.views">TableSpec</a>&nbsp;spec)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Adds a condition every export query must also satisfy, whatever the client sent (for example a tenant filter).</div>
+<div class="block">Alias for <a href="../TableExport.html#of(org.apache.juneau.commons.beanquery.BeanQuerySession,org.apache.juneau.console.views.TableSpec)"><code>of(BeanQuerySession,TableSpec)</code></a>.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../TableExport.html" title="class in org.apache.juneau.console.views">TableExport</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">TableExport.</span><code><a href="../TableExport.html#timeout(java.time.Duration)" class="member-name-link">timeout</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">TableExport.</span><code><a href="../TableExport.html#tenantGuard(java.util.function.UnaryOperator)" class="member-name-link">tenantGuard</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../commons/beanquery/BeanQuery.Builder.html" title="class in org.apache.juneau.commons.beanquery">BeanQuery.Builder</a>&gt;&nbsp;guard)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Adds a condition every export query must also satisfy, whatever the client sent (for example a tenant filter).</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../TableExport.html" title="class in org.apache.juneau.console.views">TableExport</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">TableExport.</span><code><a href="../TableExport.html#timeout(java.time.Duration)" class="member-name-link">timeout</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the hard timeout for a background export started by this object.</div>
 </div>
 </div>

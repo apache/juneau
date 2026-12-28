@@ -77,14 +77,19 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Creates a builder.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../FileTerminalViewSource.Builder.html" title="class in org.apache.juneau.console.views">FileTerminalViewSource.Builder</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">FileTerminalViewSource.Builder.</span><code><a href="../FileTerminalViewSource.Builder.html#index(org.apache.juneau.console.views.FileLineIndex)" class="member-name-link">index</a><wbr>(<a href="../FileLineIndex.html" title="class in org.apache.juneau.console.views">FileLineIndex</a>&nbsp;value)</code></div>
+<div class="col-first odd-row-color"><code>static <a href="../FileTerminalViewSource.Builder.html" title="class in org.apache.juneau.console.views">FileTerminalViewSource.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">ConsoleDsl.</span><code><a href="../ConsoleDsl.html#fileTerminalViewSource(java.nio.file.Path)" class="member-name-link">fileTerminalViewSource</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Sets the index (default <a href="../FileLineIndex.html#of(java.nio.file.Path)"><code>FileLineIndex.of(Path)</code></a>), so one index can be shared across requests.</div>
+<div class="block">Alias for <a href="../FileTerminalViewSource.html#create(java.nio.file.Path)"><code>FileTerminalViewSource.create(Path)</code></a>.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../FileTerminalViewSource.Builder.html" title="class in org.apache.juneau.console.views">FileTerminalViewSource.Builder</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">FileTerminalViewSource.Builder.</span><code><a href="../FileTerminalViewSource.Builder.html#terminal(java.util.function.BooleanSupplier)" class="member-name-link">terminal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;value)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">FileTerminalViewSource.Builder.</span><code><a href="../FileTerminalViewSource.Builder.html#index(org.apache.juneau.console.views.FileLineIndex)" class="member-name-link">index</a><wbr>(<a href="../FileLineIndex.html" title="class in org.apache.juneau.console.views">FileLineIndex</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Sets the index (default <a href="../FileLineIndex.html#of(java.nio.file.Path)"><code>FileLineIndex.of(Path)</code></a>), so one index can be shared across requests.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../FileTerminalViewSource.Builder.html" title="class in org.apache.juneau.console.views">FileTerminalViewSource.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">FileTerminalViewSource.Builder.</span><code><a href="../FileTerminalViewSource.Builder.html#terminal(java.util.function.BooleanSupplier)" class="member-name-link">terminal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Sets the supplier that reports whether the producer will write no more, called once per request before the
  file is read.</div>
 </div>

@@ -24,124 +24,125 @@
 <a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.petstore.console.pages;
 <a class="jxr_linenumber" name="L18" href="#L18">18</a>  
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.petstore.auth.PetstoreRoles.*;
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  
-<a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> java.util.*;
-<a class="jxr_linenumber" name="L22" href="#L22">22</a>  
-<a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.beanquery.*;
-<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.*;
-<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.TopicDecl.*;
-<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.freemarker.*;
-<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
-<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.RowAction.*;
-<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.TableSpec.*;
-<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.console.data.*;
-<a class="jxr_linenumber" name="L31" href="#L31">31</a>  
-<a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment"> * Builder-only Contacts page ({@code /console/contacts}): a cached table of the people at the customer accounts.</em>
-<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
-<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * The browser keeps a private copy of the rows and patches it from live-row frames on {@link #ROWS_TOPIC}.  A viewer</em>
-<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * gets the table without the create dialog and the edit and delete row actions.</em>
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> *</em>
-<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
-<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> * &lt;p class='bjava'&gt;</em>
-<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, ContactsPageBuilders.&lt;jsm&gt;contacts&lt;/jsm&gt;(ConsoleWrites.&lt;jsm&gt;roles&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;)));</em>
-<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <em class="jxr_javadoccomment"> * &lt;/p&gt;</em>
-<a class="jxr_linenumber" name="L43" href="#L43">43</a>  <em class="jxr_javadoccomment"> */</em>
-<a class="jxr_linenumber" name="L44" href="#L44">44</a>  @SuppressWarnings({
-<a class="jxr_linenumber" name="L45" href="#L45">45</a>  	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Page-definition ids and labels repeat as inline literals by design.</em>
-<a class="jxr_linenumber" name="L46" href="#L46">46</a>  })
-<a class="jxr_linenumber" name="L47" href="#L47">47</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> ContactsPageBuilders {
-<a class="jxr_linenumber" name="L48" href="#L48">48</a>  
-<a class="jxr_linenumber" name="L49" href="#L49">49</a>  	<em class="jxr_javadoccomment">/** The topic that carries live row frames to the Contacts table and keeps its cached copy current. */</em>
-<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String ROWS_TOPIC = Topics.custom(<span class="jxr_string">"petstore"</span>, <span class="jxr_string">"contacts"</span>);
-<a class="jxr_linenumber" name="L51" href="#L51">51</a>  
-<a class="jxr_linenumber" name="L52" href="#L52">52</a>  	<strong class="jxr_keyword">private</strong> ContactsPageBuilders() {}
-<a class="jxr_linenumber" name="L53" href="#L53">53</a>  
-<a class="jxr_linenumber" name="L54" href="#L54">54</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L55" href="#L55">55</a>  <em class="jxr_javadoccomment">	 * The Contacts page.</em>
-<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment">	 * @param roles The viewer's roles.</em>
-<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 * @param user The viewer's principal name, or &lt;jk&gt;null&lt;/jk&gt; when nobody is signed in.</em>
-<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment">	 * @param labels The label lookup for the request language.</em>
-<a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment">	 * @return The page spec.</em>
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L62" href="#L62">62</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> PageSpec contacts(List&lt;String&gt; roles, String user, <a name="Labels" href="../../../../../../org/apache/juneau/petstore/console/pages/Labels.html#Labels">Labels</a> labels) {
-<a class="jxr_linenumber" name="L63" href="#L63">63</a>  		<strong class="jxr_keyword">return</strong> PageSpec.create().tab(<span class="jxr_string">"contacts"</span>).toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"datatables-buttons"</span>, <span class="jxr_string">"datatables-export"</span>)
-<a class="jxr_linenumber" name="L64" href="#L64">64</a>  			.facts(Map.of(<span class="jxr_string">"viewer"</span>, ViewerFacts.of(roles, user)))
-<a class="jxr_linenumber" name="L65" href="#L65">65</a>  			.topic(TopicDecl.of(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
-<a class="jxr_linenumber" name="L66" href="#L66">66</a>  			.bridge(BridgeDecl.sse(<span class="jxr_string">"contacts-feed"</span>, <span class="jxr_string">"servlet:/juneau-bus/session"</span>).downstream(ROWS_TOPIC))
-<a class="jxr_linenumber" name="L67" href="#L67">67</a>  			.table(contactsTable(roles, labels), c -&gt; c.title(labels.text(<span class="jxr_string">"petstore.contacts.title"</span>)).subscribes(Subscription.to(ROWS_TOPIC).as(<span class="jxr_string">"rows"</span>)));
-<a class="jxr_linenumber" name="L68" href="#L68">68</a>  	}
-<a class="jxr_linenumber" name="L69" href="#L69">69</a>  
-<a class="jxr_linenumber" name="L70" href="#L70">70</a>  	<em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L71" href="#L71">71</a>  <em class="jxr_javadoccomment">	 * The Contacts table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on</em>
-<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment">	 * columns, labels and limits.</em>
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">	 *</em>
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">	 * @param roles The viewer's roles.</em>
-<a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment">	 * @param labels The label lookup for the request language.</em>
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment">	 * @return A new table spec.</em>
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>  <em class="jxr_javadoccomment">	 */</em>
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> TableSpec contactsTable(List&lt;String&gt; roles, <a name="Labels" href="../../../../../../org/apache/juneau/petstore/console/pages/Labels.html#Labels">Labels</a> labels) {
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>  		<strong class="jxr_keyword">var</strong> writer = isManager(roles) || roles.contains(REP);
-<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">var</strong> ribbon = Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>);
-<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		<strong class="jxr_keyword">if</strong> (writer)
-<a class="jxr_linenumber" name="L82" href="#L82">82</a>  			ribbon.create(RibbonItem.dialog(<span class="jxr_string">"add-contact"</span>).title(labels.text(<span class="jxr_string">"petstore.contacts.add"</span>)).symbol(<span class="jxr_string">"plus"</span>)
-<a class="jxr_linenumber" name="L83" href="#L83">83</a>  				.form(<span class="jxr_string">"/console/contacts/form"</span>).endpoint(<span class="jxr_string">"/console/contacts"</span>).method(Method.POST).onSuccess(OnSuccess.REDRAW));
-<a class="jxr_linenumber" name="L84" href="#L84">84</a>  		<strong class="jxr_keyword">var</strong> owner = Column.create(<span class="jxr_string">"owner"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.owner"</span>)).searchType(SearchType.TEXT);
-<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">if</strong> (writer)
-<a class="jxr_linenumber" name="L86" href="#L86">86</a>  			owner.render(ownerRender());
-<a class="jxr_linenumber" name="L87" href="#L87">87</a>  		<strong class="jxr_keyword">var</strong> t = TableSpec.create(<span class="jxr_string">"contacts"</span>).rowType(<span class="jxr_string">"Contact"</span>).dataMode(DataMode.CACHED).cache(CacheDef.create().syncTopic(ROWS_TOPIC))
-<a class="jxr_linenumber" name="L88" href="#L88">88</a>  			.rowIdField(<span class="jxr_string">"id"</span>).dataUrl(<span class="jxr_string">"/console/contacts/query"</span>)
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>  			.columnConfig(<strong class="jxr_keyword">true</strong>)
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>  			.operators(SearchOperatorSet.standard())
-<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			.defaultOrder(<span class="jxr_string">"lastName"</span>, Sort.ASC)
-<a class="jxr_linenumber" name="L92" href="#L92">92</a>  			.filterPreset(FilterPreset.create(<span class="jxr_string">"active"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.preset.active"</span>)).filter(<span class="jxr_string">"status"</span>, <span class="jxr_string">"$eq(ACTIVE)"</span>).sort(<span class="jxr_string">"lastName"</span>, Sort.ASC))
-<a class="jxr_linenumber" name="L93" href="#L93">93</a>  			.filterPreset(FilterPreset.create(<span class="jxr_string">"primary"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.preset.primary"</span>)).filter(<span class="jxr_string">"primary"</span>, <span class="jxr_string">"$eq(true)"</span>).sort(<span class="jxr_string">"lastName"</span>, Sort.ASC))
-<a class="jxr_linenumber" name="L94" href="#L94">94</a>  			.filterPreset(FilterPreset.create(<span class="jxr_string">"all"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.preset.all"</span>)).sort(<span class="jxr_string">"lastName"</span>, Sort.ASC))
-<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			.defaultFilter(<span class="jxr_string">"active"</span>)
-<a class="jxr_linenumber" name="L96" href="#L96">96</a>  			.detail(RowDetails.contact(labels))
-<a class="jxr_linenumber" name="L97" href="#L97">97</a>  			.columns(
-<a class="jxr_linenumber" name="L98" href="#L98">98</a>  				Column.create(<span class="jxr_string">"accountId"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.accountId"</span>)).searchType(SearchType.NUMERIC).defaultVisible(false),
-<a class="jxr_linenumber" name="L99" href="#L99">99</a>  				Column.create(<span class="jxr_string">"firstName"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.firstName"</span>)).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L100" href="#L100">100</a> 				Column.create(<span class="jxr_string">"lastName"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.lastName"</span>)).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L101" href="#L101">101</a> 				Column.create(<span class="jxr_string">"accountName"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.account"</span>)).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L102" href="#L102">102</a> 				Column.create(<span class="jxr_string">"title"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.title"</span>)).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L103" href="#L103">103</a> 				Column.create(<span class="jxr_string">"email"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.email"</span>)).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L104" href="#L104">104</a> 				Column.create(<span class="jxr_string">"phone"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.phone"</span>)).searchType(SearchType.TEXT),
-<a class="jxr_linenumber" name="L105" href="#L105">105</a> 				Column.create(<span class="jxr_string">"primary"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.primary"</span>)).searchType(SearchType.BOOLEAN),
-<a class="jxr_linenumber" name="L106" href="#L106">106</a> 				owner,
-<a class="jxr_linenumber" name="L107" href="#L107">107</a> 				Column.create(<span class="jxr_string">"status"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.status"</span>)).render(statusRender(writer)).searchType(SearchType.ENUM),
-<a class="jxr_linenumber" name="L108" href="#L108">108</a> 				Column.create(<span class="jxr_string">"lastContactedAt"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.col.lastContacted"</span>)).render(<span class="jxr_string">"timestamp"</span>).searchType(SearchType.TEXT))
-<a class="jxr_linenumber" name="L109" href="#L109">109</a> 			.ribbon(ribbon.build());
-<a class="jxr_linenumber" name="L110" href="#L110">110</a> 		<strong class="jxr_keyword">if</strong> (writer)
-<a class="jxr_linenumber" name="L111" href="#L111">111</a> 			t.rowActions(
-<a class="jxr_linenumber" name="L112" href="#L112">112</a> 				inlineEdit(<span class="jxr_string">"edit-status"</span>, labels), inlineEdit(<span class="jxr_string">"edit-owner"</span>, labels),
-<a class="jxr_linenumber" name="L113" href="#L113">113</a> 				RowAction.create(<span class="jxr_string">"edit"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.action.edit"</span>)).form(<span class="jxr_string">"/console/contacts/form?id={id}"</span>).present(Present.DIALOG)
-<a class="jxr_linenumber" name="L114" href="#L114">114</a> 					.endpoint(<span class="jxr_string">"/console/contacts/{id}"</span>).method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
-<a class="jxr_linenumber" name="L115" href="#L115">115</a> 					.visibleWhen(VisibilityRule.when(<span class="jxr_string">"canEdit"</span>).eq(<strong class="jxr_keyword">true</strong>)),
-<a class="jxr_linenumber" name="L116" href="#L116">116</a> 				RowAction.create(<span class="jxr_string">"delete"</span>).label(labels.text(<span class="jxr_string">"petstore.contacts.action.delete"</span>)).endpoint(<span class="jxr_string">"/console/contacts/{id}"</span>).method(Method.DELETE)
-<a class="jxr_linenumber" name="L117" href="#L117">117</a> 					.confirm(labels.text(<span class="jxr_string">"petstore.contacts.action.deleteConfirm"</span>)).confirmLabel(labels.text(<span class="jxr_string">"petstore.contacts.action.delete"</span>)).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)
-<a class="jxr_linenumber" name="L118" href="#L118">118</a> 					.visibleWhen(VisibilityRule.when(<span class="jxr_string">"canEdit"</span>).eq(<strong class="jxr_keyword">true</strong>)));
-<a class="jxr_linenumber" name="L119" href="#L119">119</a> 		<strong class="jxr_keyword">return</strong> t;
-<a class="jxr_linenumber" name="L120" href="#L120">120</a> 	}
-<a class="jxr_linenumber" name="L121" href="#L121">121</a> 
-<a class="jxr_linenumber" name="L122" href="#L122">122</a> 	<em class="jxr_javadoccomment">/** The owner cell of a writer: a select of the sales owners. */</em>
-<a class="jxr_linenumber" name="L123" href="#L123">123</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Render ownerRender() {
-<a class="jxr_linenumber" name="L124" href="#L124">124</a> 		<strong class="jxr_keyword">return</strong> Render.editSelect(<span class="jxr_string">"edit-owner"</span>, <span class="jxr_string">"owner"</span>).options(PetstoreSeed.OWNERS.toArray(String[]::<strong class="jxr_keyword">new</strong>));
-<a class="jxr_linenumber" name="L125" href="#L125">125</a> 	}
-<a class="jxr_linenumber" name="L126" href="#L126">126</a> 
-<a class="jxr_linenumber" name="L127" href="#L127">127</a> 	<em class="jxr_javadoccomment">/** The status cell: a select for a writer, the status pill otherwise. */</em>
-<a class="jxr_linenumber" name="L128" href="#L128">128</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Render statusRender(<strong class="jxr_keyword">boolean</strong> writer) {
-<a class="jxr_linenumber" name="L129" href="#L129">129</a> 		<strong class="jxr_keyword">return</strong> writer ? Render.editSelect(<span class="jxr_string">"edit-status"</span>, <span class="jxr_string">"status"</span>).options(<span class="jxr_string">"ACTIVE"</span>, <span class="jxr_string">"INACTIVE"</span>) : PillRenders.contactStatus();
-<a class="jxr_linenumber" name="L130" href="#L130">130</a> 	}
-<a class="jxr_linenumber" name="L131" href="#L131">131</a> 
-<a class="jxr_linenumber" name="L132" href="#L132">132</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> RowAction inlineEdit(String id, <a name="Labels" href="../../../../../../org/apache/juneau/petstore/console/pages/Labels.html#Labels">Labels</a> labels) {
-<a class="jxr_linenumber" name="L133" href="#L133">133</a> 		<strong class="jxr_keyword">return</strong> RowAction.create(id).label(labels.text(<span class="jxr_string">"petstore.contacts.action.edit"</span>)).endpoint(<span class="jxr_string">"/console/contacts/{id}"</span>).method(Method.PUT).noConfirm()
-<a class="jxr_linenumber" name="L134" href="#L134">134</a> 			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when(<span class="jxr_string">"canEdit"</span>).eq(<strong class="jxr_keyword">true</strong>));
-<a class="jxr_linenumber" name="L135" href="#L135">135</a> 	}
-<a class="jxr_linenumber" name="L136" href="#L136">136</a> }
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.console.freemarker.FreemarkerDsl.*;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.petstore.auth.PetstoreRoles.*;
+<a class="jxr_linenumber" name="L21" href="#L21">21</a>  
+<a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> java.util.*;
+<a class="jxr_linenumber" name="L23" href="#L23">23</a>  
+<a class="jxr_linenumber" name="L24" href="#L24">24</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.commons.beanquery.*;
+<a class="jxr_linenumber" name="L25" href="#L25">25</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.*;
+<a class="jxr_linenumber" name="L26" href="#L26">26</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.TopicDecl.*;
+<a class="jxr_linenumber" name="L27" href="#L27">27</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.freemarker.*;
+<a class="jxr_linenumber" name="L28" href="#L28">28</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.*;
+<a class="jxr_linenumber" name="L29" href="#L29">29</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.RowAction.*;
+<a class="jxr_linenumber" name="L30" href="#L30">30</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.console.views.TableSpec.*;
+<a class="jxr_linenumber" name="L31" href="#L31">31</a>  <strong class="jxr_keyword">import</strong> org.apache.juneau.petstore.console.data.*;
+<a class="jxr_linenumber" name="L32" href="#L32">32</a>  
+<a class="jxr_linenumber" name="L33" href="#L33">33</a>  <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L34" href="#L34">34</a>  <em class="jxr_javadoccomment"> * Builder-only Contacts page ({@code /console/contacts}): a cached table of the people at the customer accounts.</em>
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
+<a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * The browser keeps a private copy of the rows and patches it from live-row frames on {@link #ROWS_TOPIC}.  A viewer</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> * gets the table without the create dialog and the edit and delete row actions.</em>
+<a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> *</em>
+<a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> * &lt;h2 class='section'&gt;Example:&lt;/h2&gt;</em>
+<a class="jxr_linenumber" name="L41" href="#L41">41</a>  <em class="jxr_javadoccomment"> * &lt;p class='bjava'&gt;</em>
+<a class="jxr_linenumber" name="L42" href="#L42">42</a>  <em class="jxr_javadoccomment"> * 	&lt;jk&gt;return&lt;/jk&gt; &lt;jsm&gt;twin&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;, ContactsPageBuilders.&lt;jsm&gt;contacts&lt;/jsm&gt;(ConsoleWrites.&lt;jsm&gt;roles&lt;/jsm&gt;(&lt;jv&gt;req&lt;/jv&gt;)));</em>
+<a class="jxr_linenumber" name="L43" href="#L43">43</a>  <em class="jxr_javadoccomment"> * &lt;/p&gt;</em>
+<a class="jxr_linenumber" name="L44" href="#L44">44</a>  <em class="jxr_javadoccomment"> */</em>
+<a class="jxr_linenumber" name="L45" href="#L45">45</a>  @SuppressWarnings({
+<a class="jxr_linenumber" name="L46" href="#L46">46</a>  	<span class="jxr_string">"java:S1192"</span> <em class="jxr_comment">// Page-definition ids and labels repeat as inline literals by design.</em>
+<a class="jxr_linenumber" name="L47" href="#L47">47</a>  })
+<a class="jxr_linenumber" name="L48" href="#L48">48</a>  <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">class</strong> ContactsPageBuilders {
+<a class="jxr_linenumber" name="L49" href="#L49">49</a>  
+<a class="jxr_linenumber" name="L50" href="#L50">50</a>  	<em class="jxr_javadoccomment">/** The topic that carries live row frames to the Contacts table and keeps its cached copy current. */</em>
+<a class="jxr_linenumber" name="L51" href="#L51">51</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> String ROWS_TOPIC = Topics.custom(<span class="jxr_string">"petstore"</span>, <span class="jxr_string">"contacts"</span>);
+<a class="jxr_linenumber" name="L52" href="#L52">52</a>  
+<a class="jxr_linenumber" name="L53" href="#L53">53</a>  	<strong class="jxr_keyword">private</strong> ContactsPageBuilders() {}
+<a class="jxr_linenumber" name="L54" href="#L54">54</a>  
+<a class="jxr_linenumber" name="L55" href="#L55">55</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L56" href="#L56">56</a>  <em class="jxr_javadoccomment">	 * The Contacts page.</em>
+<a class="jxr_linenumber" name="L57" href="#L57">57</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L58" href="#L58">58</a>  <em class="jxr_javadoccomment">	 * @param roles The viewer's roles.</em>
+<a class="jxr_linenumber" name="L59" href="#L59">59</a>  <em class="jxr_javadoccomment">	 * @param user The viewer's principal name, or &lt;jk&gt;null&lt;/jk&gt; when nobody is signed in.</em>
+<a class="jxr_linenumber" name="L60" href="#L60">60</a>  <em class="jxr_javadoccomment">	 * @param labels The label lookup for the request language.</em>
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  <em class="jxr_javadoccomment">	 * @return The page spec.</em>
+<a class="jxr_linenumber" name="L62" href="#L62">62</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L63" href="#L63">63</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> PageSpec contacts(List&lt;String&gt; roles, String user, <a name="Labels" href="../../../../../../org/apache/juneau/petstore/console/pages/Labels.html#Labels">Labels</a> labels) {
+<a class="jxr_linenumber" name="L64" href="#L64">64</a>  		<strong class="jxr_keyword">return</strong> pageSpec().tab(<span class="jxr_string">"contacts"</span>).toolkit(<span class="jxr_string">"views"</span>, <span class="jxr_string">"datatables-buttons"</span>, <span class="jxr_string">"datatables-export"</span>)
+<a class="jxr_linenumber" name="L65" href="#L65">65</a>  			.facts(Map.of(<span class="jxr_string">"viewer"</span>, ViewerFacts.of(roles, user)))
+<a class="jxr_linenumber" name="L66" href="#L66">66</a>  			.topic(topicDecl(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
+<a class="jxr_linenumber" name="L67" href="#L67">67</a>  			.bridge(BridgeDecl.sse(<span class="jxr_string">"contacts-feed"</span>, <span class="jxr_string">"servlet:/juneau-bus/session"</span>).downstream(ROWS_TOPIC))
+<a class="jxr_linenumber" name="L68" href="#L68">68</a>  			.table(contactsTable(roles, labels), c -&gt; c.title(labels.text(<span class="jxr_string">"petstore.contacts.title"</span>)).subscribes(Subscription.to(ROWS_TOPIC).as(<span class="jxr_string">"rows"</span>)));
+<a class="jxr_linenumber" name="L69" href="#L69">69</a>  	}
+<a class="jxr_linenumber" name="L70" href="#L70">70</a>  
+<a class="jxr_linenumber" name="L71" href="#L71">71</a>  	<em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L72" href="#L72">72</a>  <em class="jxr_javadoccomment">	 * The Contacts table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on</em>
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">	 * columns, labels and limits.</em>
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">	 *</em>
+<a class="jxr_linenumber" name="L75" href="#L75">75</a>  <em class="jxr_javadoccomment">	 * @param roles The viewer's roles.</em>
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>  <em class="jxr_javadoccomment">	 * @param labels The label lookup for the request language.</em>
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>  <em class="jxr_javadoccomment">	 * @return A new table spec.</em>
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>  <em class="jxr_javadoccomment">	 */</em>
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>  	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">static</strong> TableSpec contactsTable(List&lt;String&gt; roles, <a name="Labels" href="../../../../../../org/apache/juneau/petstore/console/pages/Labels.html#Labels">Labels</a> labels) {
+<a class="jxr_linenumber" name="L80" href="#L80">80</a>  		<strong class="jxr_keyword">var</strong> writer = isManager(roles) || roles.contains(REP);
+<a class="jxr_linenumber" name="L81" href="#L81">81</a>  		<strong class="jxr_keyword">var</strong> ribbon = Ribbons.standard().exportButtons(<span class="jxr_string">"export-copy"</span>, <span class="jxr_string">"csv"</span>);
+<a class="jxr_linenumber" name="L82" href="#L82">82</a>  		<strong class="jxr_keyword">if</strong> (writer)
+<a class="jxr_linenumber" name="L83" href="#L83">83</a>  			ribbon.create(RibbonItem.dialog(<span class="jxr_string">"add-contact"</span>).title(labels.text(<span class="jxr_string">"petstore.contacts.add"</span>)).symbol(<span class="jxr_string">"plus"</span>)
+<a class="jxr_linenumber" name="L84" href="#L84">84</a>  				.form(<span class="jxr_string">"/console/contacts/form"</span>).endpoint(<span class="jxr_string">"/console/contacts"</span>).method(Method.POST).onSuccess(OnSuccess.REDRAW));
+<a class="jxr_linenumber" name="L85" href="#L85">85</a>  		<strong class="jxr_keyword">var</strong> owner = column(<span class="jxr_string">"owner"</span>).searchType(SearchType.TEXT);
+<a class="jxr_linenumber" name="L86" href="#L86">86</a>  		<strong class="jxr_keyword">if</strong> (writer)
+<a class="jxr_linenumber" name="L87" href="#L87">87</a>  			owner.render(ownerRender());
+<a class="jxr_linenumber" name="L88" href="#L88">88</a>  		<strong class="jxr_keyword">var</strong> t = tableSpec(<span class="jxr_string">"contacts"</span>).labels(labels, <span class="jxr_string">"petstore.contacts"</span>).rowType(<span class="jxr_string">"Contact"</span>).dataMode(DataMode.CACHED).cache(cacheDef().syncTopic(ROWS_TOPIC))
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>  			.rowIdField(<span class="jxr_string">"id"</span>).dataUrl(<span class="jxr_string">"/console/contacts/query"</span>)
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>  			.columnConfig(<strong class="jxr_keyword">true</strong>)
+<a class="jxr_linenumber" name="L91" href="#L91">91</a>  			.operators(SearchOperatorSet.standard())
+<a class="jxr_linenumber" name="L92" href="#L92">92</a>  			.defaultOrder(<span class="jxr_string">"lastName"</span>, Sort.ASC)
+<a class="jxr_linenumber" name="L93" href="#L93">93</a>  			.filterPreset(filterPreset(<span class="jxr_string">"active"</span>).filter(<span class="jxr_string">"status"</span>, <span class="jxr_string">"$eq(ACTIVE)"</span>).sort(<span class="jxr_string">"lastName"</span>, Sort.ASC))
+<a class="jxr_linenumber" name="L94" href="#L94">94</a>  			.filterPreset(filterPreset(<span class="jxr_string">"primary"</span>).filter(<span class="jxr_string">"primary"</span>, <span class="jxr_string">"$eq(true)"</span>).sort(<span class="jxr_string">"lastName"</span>, Sort.ASC))
+<a class="jxr_linenumber" name="L95" href="#L95">95</a>  			.filterPreset(filterPreset(<span class="jxr_string">"all"</span>).sort(<span class="jxr_string">"lastName"</span>, Sort.ASC))
+<a class="jxr_linenumber" name="L96" href="#L96">96</a>  			.defaultFilter(<span class="jxr_string">"active"</span>)
+<a class="jxr_linenumber" name="L97" href="#L97">97</a>  			.detail(RowDetails.contact(labels))
+<a class="jxr_linenumber" name="L98" href="#L98">98</a>  			.columns(
+<a class="jxr_linenumber" name="L99" href="#L99">99</a>  				column(<span class="jxr_string">"accountId"</span>).searchType(SearchType.NUMERIC).defaultVisible(false),
+<a class="jxr_linenumber" name="L100" href="#L100">100</a> 				column(<span class="jxr_string">"firstName"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L101" href="#L101">101</a> 				column(<span class="jxr_string">"lastName"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L102" href="#L102">102</a> 				column(<span class="jxr_string">"accountName"</span>).labelKey(<span class="jxr_string">"account"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L103" href="#L103">103</a> 				column(<span class="jxr_string">"title"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L104" href="#L104">104</a> 				column(<span class="jxr_string">"email"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L105" href="#L105">105</a> 				column(<span class="jxr_string">"phone"</span>).searchType(SearchType.TEXT),
+<a class="jxr_linenumber" name="L106" href="#L106">106</a> 				column(<span class="jxr_string">"primary"</span>).searchType(SearchType.BOOLEAN),
+<a class="jxr_linenumber" name="L107" href="#L107">107</a> 				owner,
+<a class="jxr_linenumber" name="L108" href="#L108">108</a> 				column(<span class="jxr_string">"status"</span>).render(statusRender(writer)).searchType(SearchType.ENUM),
+<a class="jxr_linenumber" name="L109" href="#L109">109</a> 				column(<span class="jxr_string">"lastContactedAt"</span>).labelKey(<span class="jxr_string">"lastContacted"</span>).render(<span class="jxr_string">"timestamp"</span>).searchType(SearchType.TEXT))
+<a class="jxr_linenumber" name="L110" href="#L110">110</a> 			.ribbon(ribbon.build());
+<a class="jxr_linenumber" name="L111" href="#L111">111</a> 		<strong class="jxr_keyword">if</strong> (writer)
+<a class="jxr_linenumber" name="L112" href="#L112">112</a> 			t.rowActions(
+<a class="jxr_linenumber" name="L113" href="#L113">113</a> 				inlineEdit(<span class="jxr_string">"edit-status"</span>, labels), inlineEdit(<span class="jxr_string">"edit-owner"</span>, labels),
+<a class="jxr_linenumber" name="L114" href="#L114">114</a> 				rowAction(<span class="jxr_string">"edit"</span>).form(<span class="jxr_string">"/console/contacts/form?id={id}"</span>).present(Present.DIALOG)
+<a class="jxr_linenumber" name="L115" href="#L115">115</a> 					.endpoint(<span class="jxr_string">"/console/contacts/{id}"</span>).method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
+<a class="jxr_linenumber" name="L116" href="#L116">116</a> 					.visibleWhen(VisibilityRule.when(<span class="jxr_string">"canEdit"</span>).eq(<strong class="jxr_keyword">true</strong>)),
+<a class="jxr_linenumber" name="L117" href="#L117">117</a> 				rowAction(<span class="jxr_string">"delete"</span>).endpoint(<span class="jxr_string">"/console/contacts/{id}"</span>).method(Method.DELETE)
+<a class="jxr_linenumber" name="L118" href="#L118">118</a> 					.confirm(labels.text(<span class="jxr_string">"petstore.contacts.action.deleteConfirm"</span>)).confirmLabel(labels.text(<span class="jxr_string">"petstore.contacts.action.delete"</span>)).tone(Tone.DANGER).onSuccess(OnSuccess.REDRAW)
+<a class="jxr_linenumber" name="L119" href="#L119">119</a> 					.visibleWhen(VisibilityRule.when(<span class="jxr_string">"canEdit"</span>).eq(<strong class="jxr_keyword">true</strong>)));
+<a class="jxr_linenumber" name="L120" href="#L120">120</a> 		<strong class="jxr_keyword">return</strong> t;
+<a class="jxr_linenumber" name="L121" href="#L121">121</a> 	}
+<a class="jxr_linenumber" name="L122" href="#L122">122</a> 
+<a class="jxr_linenumber" name="L123" href="#L123">123</a> 	<em class="jxr_javadoccomment">/** The owner cell of a writer: a select of the sales owners. */</em>
+<a class="jxr_linenumber" name="L124" href="#L124">124</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Render ownerRender() {
+<a class="jxr_linenumber" name="L125" href="#L125">125</a> 		<strong class="jxr_keyword">return</strong> Render.editSelect(<span class="jxr_string">"edit-owner"</span>, <span class="jxr_string">"owner"</span>).options(PetstoreSeed.OWNERS.toArray(String[]::<strong class="jxr_keyword">new</strong>));
+<a class="jxr_linenumber" name="L126" href="#L126">126</a> 	}
+<a class="jxr_linenumber" name="L127" href="#L127">127</a> 
+<a class="jxr_linenumber" name="L128" href="#L128">128</a> 	<em class="jxr_javadoccomment">/** The status cell: a select for a writer, the status pill otherwise. */</em>
+<a class="jxr_linenumber" name="L129" href="#L129">129</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> Render statusRender(<strong class="jxr_keyword">boolean</strong> writer) {
+<a class="jxr_linenumber" name="L130" href="#L130">130</a> 		<strong class="jxr_keyword">return</strong> writer ? Render.editSelect(<span class="jxr_string">"edit-status"</span>, <span class="jxr_string">"status"</span>).options(<span class="jxr_string">"ACTIVE"</span>, <span class="jxr_string">"INACTIVE"</span>) : PillRenders.contactStatus();
+<a class="jxr_linenumber" name="L131" href="#L131">131</a> 	}
+<a class="jxr_linenumber" name="L132" href="#L132">132</a> 
+<a class="jxr_linenumber" name="L133" href="#L133">133</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> RowAction inlineEdit(String id, <a name="Labels" href="../../../../../../org/apache/juneau/petstore/console/pages/Labels.html#Labels">Labels</a> labels) {
+<a class="jxr_linenumber" name="L134" href="#L134">134</a> 		<strong class="jxr_keyword">return</strong> rowAction(id).labelKey(<span class="jxr_string">"edit"</span>).endpoint(<span class="jxr_string">"/console/contacts/{id}"</span>).method(Method.PUT).noConfirm()
+<a class="jxr_linenumber" name="L135" href="#L135">135</a> 			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when(<span class="jxr_string">"canEdit"</span>).eq(<strong class="jxr_keyword">true</strong>));
+<a class="jxr_linenumber" name="L136" href="#L136">136</a> 	}
+<a class="jxr_linenumber" name="L137" href="#L137">137</a> }
 </pre>
 <hr/>
 <div id="footer">© 2016–2026 <a href="https://www.apache.org/">The Apache Software Foundation</a></div>
