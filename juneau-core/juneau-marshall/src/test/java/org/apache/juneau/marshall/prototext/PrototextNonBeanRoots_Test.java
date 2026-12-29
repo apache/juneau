@@ -38,34 +38,34 @@ class PrototextNonBeanRoots_Test {
 	}
 
 	@Test
-	void a01_rootList() throws Exception {
+	void a01_rootList() {
 		var s = PrototextSerializer.DEFAULT.write(List.of(1, 2));
 		assertTrue(s.contains("_value: [1, 2]"), s);
 		assertEquals(List.of(1, 2), PrototextParser.DEFAULT.read(s, List.class, Integer.class));
 	}
 
 	@Test
-	void a02_rootPrimitiveArray() throws Exception {
+	void a02_rootPrimitiveArray() {
 		var s = PrototextSerializer.DEFAULT.write(new int[]{1, 2});
 		assertTrue(s.contains("_value: [1, 2]"), s);
 		assertArrayEquals(new int[]{1, 2}, PrototextParser.DEFAULT.read(s, int[].class));
 	}
 
 	@Test
-	void a03_rootStringArray() throws Exception {
+	void a03_rootStringArray() {
 		var s = PrototextSerializer.DEFAULT.write(new String[]{"a", "b"});
 		assertArrayEquals(new String[]{"a", "b"}, PrototextParser.DEFAULT.read(s, String[].class));
 	}
 
 	@Test
-	void a04_rootMap() throws Exception {
+	void a04_rootMap() {
 		var s = PrototextSerializer.DEFAULT.write(Map.of("k", "v"));
 		assertTrue(s.contains("k: \"v\""), s);
 		assertEquals(Map.of("k", "v"), PrototextParser.DEFAULT.read(s, Map.class));
 	}
 
 	@Test
-	void a05_rootScalars() throws Exception {
+	void a05_rootScalars() {
 		var s = PrototextSerializer.DEFAULT.write("text");
 		assertTrue(s.contains("_value: \"text\""), s);
 		assertEquals("text", PrototextParser.DEFAULT.read(s, String.class));
@@ -73,7 +73,7 @@ class PrototextNonBeanRoots_Test {
 	}
 
 	@Test
-	void a06_rootListOfBeans() throws Exception {
+	void a06_rootListOfBeans() {
 		var s = PrototextSerializer.DEFAULT.write(List.of(new Item(), new Item()));
 		List<Item> l = PrototextParser.DEFAULT.read(s, List.class, Item.class);
 		assertEquals(2, l.size());
@@ -82,13 +82,13 @@ class PrototextNonBeanRoots_Test {
 	}
 
 	@Test
-	void a07_rootEmptyList() throws Exception {
+	void a07_rootEmptyList() {
 		var s = PrototextSerializer.DEFAULT.write(List.of());
 		assertEquals(List.of(), PrototextParser.DEFAULT.read(s, List.class));
 	}
 
 	@Test
-	void a08_rootMapOfBeans() throws Exception {
+	void a08_rootMapOfBeans() {
 		var s = PrototextSerializer.DEFAULT.write(Map.of("k", new Item()));
 		Map<String,Item> m = PrototextParser.DEFAULT.read(s, Map.class, String.class, Item.class);
 		assertEquals(Item.class, m.get("k").getClass());
@@ -100,7 +100,7 @@ class PrototextNonBeanRoots_Test {
 	}
 
 	@Test
-	void a09_beanPropertyMapOfBeans() throws Exception {
+	void a09_beanPropertyMapOfBeans() {
 		var h = new Holder();
 		h.items.put("k", new Item());
 		var s = PrototextSerializer.DEFAULT.write(h);

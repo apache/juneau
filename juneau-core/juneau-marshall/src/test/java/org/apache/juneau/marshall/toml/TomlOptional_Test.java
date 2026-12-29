@@ -99,7 +99,7 @@ class TomlOptional_Test {
 	}
 
 	@Test
-	void b01_presentValueRoundTrips() throws Exception {
+	void b01_presentValueRoundTrips() {
 		var toml = TomlSerializer.DEFAULT.write(new A());
 		var a = TomlParser.DEFAULT.read(toml, A.class);
 		assertEquals(Optional.of("w"), a.present);

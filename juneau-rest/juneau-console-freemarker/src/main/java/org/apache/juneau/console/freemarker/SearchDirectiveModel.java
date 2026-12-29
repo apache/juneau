@@ -19,7 +19,6 @@ package org.apache.juneau.console.freemarker;
 import java.io.*;
 import java.util.*;
 
-import org.apache.juneau.console.views.*;
 
 import freemarker.core.*;
 import freemarker.template.*;
